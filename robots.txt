@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danieljeon85-hash.github.io/sitemap.xml

@@ -24,7 +24,15 @@ cd work/personal-site && python3 -m http.server 8825
 
 ## 배포 (GitHub Pages — 무료·글로벌 CDN)
 
-1. GitHub에 **Public** 저장소를 하나 만들고 이 폴더의 파일 4개(`index.html`, `portrait.jpg`, `fonts/`)를 그대로 올립니다.
+**현재 상태: 배포 완료 — https://danieljeon85-hash.github.io/**
+
+- 리포지토리: `danieljeon85-hash/danieljeon85-hash.github.io` (Public, main 브랜치 루트)
+- Pages는 `<아이디>.github.io` 이름의 리포지토리라 별도 설정 없이 자동 활성화됐습니다(HTTPS 강제, Fastly CDN).
+- 수정 후 반영은 `git add -A && git commit -m "..." && git push` → 1분 안에 자동 재배포.
+
+새로 배포할 때 절차:
+
+1. GitHub에 **Public** 저장소를 하나 만들고 이 폴더의 파일들을 그대로 올립니다.
 2. 저장소 → **Settings → Pages → Source: Deploy from a branch → main / (root)** → Save.
 3. 1~2분 뒤 `https://<아이디>.github.io/<저장소>/` 로 전 세계 어디서나 접속됩니다.
 4. 원하는 주소가 있으면 **Custom domain**에 도메인을 넣고, 도메인 업체에서 CNAME/A 레코드를 안내된 값으로 설정합니다.
