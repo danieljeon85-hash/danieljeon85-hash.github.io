@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BPS 판매">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>BPS 판매·재고 데스크</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E5E8EB; --line-soft:#EEF1F4; --fill:#F2F4F6;
+  --text:#191F28; --sub:#6B7684; --muted:#5A6675; --faint:#98A2AE;
+  --blue:#3182F6; --blue-ink:#1D64D8; --blue-weak:#EAF2FE;
+  --green:#0CA678; --green-ink:#0A7F5C; --green-weak:#E6F6F0;
+  --amber:#F59F00; --amber-ink:#945800; --amber-weak:#FFF3D6;
+  --orange-ink:#B45309; --orange-weak:#FFEAD2;
+  --red:#F03E3E; --red-ink:#C92A2A; --red-weak:#FDECEC;
+  --r:18px; --r-sm:12px; --r-xs:10px;
+  --shadow:0 1px 2px rgba(17,24,39,.04), 0 6px 18px rgba(17,24,39,.05);
+  --topH:56px;
+  color-scheme:light;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+body{
+  background:var(--bg); color:var(--text);
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size:15px; line-height:1.45; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4,p{ margin:0; }
+button,input,select,textarea{ font-family:inherit; color:inherit; }
+button{ background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; text-decoration:none; }
+.sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+.ic{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.mt{ margin-top:10px; }
+
+/* ---------- app bar ---------- */
+.appbar{ position:sticky; top:0; z-index:30; background:rgba(245,246,248,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 10px) 16px 8px; }
+.appbar-in{ max-width:1180px; margin:0 auto; display:flex; align-items:center; gap:10px; }
+.bpsmark{ width:30px; height:30px; border-radius:9px; background:var(--text); color:#fff; display:grid; place-items:center; font-size:10.5px; font-weight:800; letter-spacing:.06em; flex:none; }
+.appbar h1{ font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.appbar .who{ font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; flex:none; }
+@media (max-width:379px){ .appbar .who{ display:none; } }
+
+/* ---------- layout ---------- */
+.wrap{ max-width:1180px; margin:0 auto; padding:8px 16px 28px; }
+.panel{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+.panel[hidden]{ display:none !important; }
+.card{ background:var(--card); border-radius:var(--r); padding:16px; box-shadow:var(--shadow); min-width:0; }
+@media (min-width:480px){ .card{ padding:20px; } }
+.card + .card{ margin-top:0; }
+.card-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+.card-head h2{ font-size:16px; font-weight:800; letter-spacing:-.02em; }
+.sec-note{ font-size:12px; color:var(--sub); font-weight:600; }
+.hint{ font-size:12.5px; color:var(--sub); line-height:1.55; margin-top:8px; }
+.hint b{ color:var(--text); font-weight:700; }
+.empty{ padding:26px 14px; text-align:center; color:var(--sub); font-size:13.5px; line-height:1.6; }
+.sub-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:16px 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.01em; }
+.sub-head:first-child{ margin-top:0; }
+.sub-head .sec-note{ font-weight:600; }
+
+/* ---------- badges ---------- */
+.badge{ display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; line-height:1.35; }
+.badge i{ width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; flex:none; }
+.badge.ex{ background:var(--line-soft); color:var(--muted); }
+.badge.st-free{ background:var(--green-weak); color:var(--green-ink); }
+.badge.st-show{ background:var(--blue-weak); color:var(--blue-ink); }
+.badge.st-prep{ background:var(--amber-weak); color:var(--amber-ink); }
+.badge.st-cont{ background:#EEF0F3; color:#3E4A5A; }
+.badge.st-incoming{ background:var(--orange-weak); color:var(--orange-ink); }
+.badge.grp{ background:var(--fill); color:var(--sub); }
+.badge.mgr{ background:var(--text); color:#fff; }
+.badge.mis{ background:var(--line-soft); color:var(--muted); }
+.badge.blue{ background:var(--blue-weak); color:var(--blue-ink); }
+
+/* ---------- buttons ---------- */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 14px; border-radius:var(--r-sm); font-size:14px; font-weight:700; background:var(--fill); color:var(--text); transition:transform .12s ease-out, opacity .12s; text-align:center; line-height:1.25; }
+.btn:active{ transform:scale(.97); }
+.btn.primary{ background:var(--blue); color:#fff; }
+.btn.subtle{ background:var(--fill); color:var(--muted); font-size:13px; min-height:40px; }
+.btn.sm{ min-height:38px; padding:0 11px; font-size:12.5px; border-radius:10px; }
+.btn.danger{ background:var(--red-weak); color:var(--red-ink); }
+.btn.ghost{ background:transparent; color:var(--blue-ink); }
+.btn[disabled]{ opacity:.45; pointer-events:none; }
+.btn .ic{ width:17px; height:17px; }
+.linkbtn{ font-size:12.5px; font-weight:700; color:var(--blue-ink); padding:6px 2px; min-height:32px; }
+.linkbtn:active{ opacity:.6; }
+.iconbtn{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--fill); color:var(--muted); flex:none; }
+.iconbtn:active{ transform:scale(.94); }
+.prompt-link{ color:var(--blue-ink); font-weight:700; }
+
+/* ---------- chips ---------- */
+.chips{ display:flex; flex-wrap:wrap; gap:7px; min-width:0; }
+.chips + .chips{ margin-top:8px; }
+.chip{ display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 12px; border-radius:999px; background:var(--fill); color:var(--muted); font-size:12.5px; font-weight:700; white-space:nowrap; transition:transform .1s ease-out; }
+.chip:active{ transform:scale(.96); }
+.chip em{ font-style:normal; font-weight:700; font-size:11px; opacity:.7; }
+.chip.on{ background:var(--text); color:#fff; }
+.chip.warm.on{ background:var(--orange-ink); color:#fff; }
+
+/* ---------- fields ---------- */
+.fld{ display:flex; flex-direction:column; gap:5px; min-width:0; margin-top:10px; }
+.fld > span{ font-size:12px; font-weight:700; color:var(--sub); }
+.ctl{ width:100%; min-height:46px; padding:0 12px; border-radius:var(--r-sm); background:var(--fill); border:2px solid transparent; font-size:16px; font-weight:600; outline:none; appearance:none; -webkit-appearance:none; min-width:0; }
+.ctl:focus{ border-color:var(--blue); background:#fff; }
+textarea.ctl{ padding:10px 12px; min-height:78px; resize:vertical; line-height:1.5; font-size:15px; }
+.sel-wrap{ position:relative; display:block; }
+.sel-wrap .ctl{ padding-right:36px; }
+.sel-ico{ position:absolute; right:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--sub); pointer-events:none; }
+.grid2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.grid3{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+@media (max-width:359px){ .grid3{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.chk{ display:flex; align-items:center; gap:9px; min-height:44px; font-size:13.5px; font-weight:600; color:var(--text); cursor:pointer; margin-top:4px; }
+.chk input{ width:22px; height:22px; border-radius:7px; appearance:none; -webkit-appearance:none; border:1.5px solid var(--faint); background:#fff; margin:0; flex:none; display:grid; place-items:center; }
+.chk input:checked{ background:var(--blue); border-color:var(--blue); }
+.chk input:checked::after{ content:""; width:11px; height:6px; border-left:2.2px solid #fff; border-bottom:2.2px solid #fff; transform:rotate(-45deg) translate(1px,-1px); }
+.seg{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px; padding:4px; border-radius:14px; background:var(--fill); }
+.seg button{ min-height:40px; border-radius:11px; font-size:13px; font-weight:700; color:var(--sub); }
+.seg button.on{ background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(17,24,39,.10); }
+
+/* ---------- stock ---------- */
+.syncbar{ display:flex; align-items:center; gap:10px; background:var(--card); border-radius:var(--r); padding:12px 14px; box-shadow:var(--shadow); }
+.syncbar .sdot{ width:9px; height:9px; border-radius:50%; background:var(--amber); flex:none; box-shadow:0 0 0 3px var(--amber-weak); }
+.sync-txt{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.sync-txt b{ font-size:12.5px; font-weight:800; }
+.sync-txt span{ font-size:11.5px; color:var(--sub); font-weight:600; }
+.syncbar .btn{ flex:none; }
+@media (max-width:400px){ .syncbar{ flex-wrap:wrap; } .syncbar .btn{ width:100%; } }
+.searchbar{ display:flex; align-items:center; gap:8px; background:var(--card); border-radius:var(--r); padding:6px 8px 6px 14px; box-shadow:var(--shadow); }
+.searchbar .ic{ color:var(--faint); }
+.searchbar input{ flex:1; min-width:0; min-height:44px; border:0; background:transparent; font-size:16px; font-weight:600; outline:none; }
+.searchbar .clr{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:var(--sub); background:var(--fill); }
+.countline{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12.5px; color:var(--sub); font-weight:600; padding:0 2px; }
+.countline b{ color:var(--text); font-weight:800; }
+.veh-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+@media (min-width:760px){ .veh-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (min-width:1180px){ .veh-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+.veh-card{ background:var(--card); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; cursor:pointer; transition:transform .12s ease-out; min-width:0; }
+.veh-card:active{ transform:scale(.985); }
+.veh-thumb{ position:relative; aspect-ratio:16 / 9.2; background:#E5EAF0; overflow:hidden; }
+.veh-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.veh-thumb .badges{ position:absolute; left:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+.veh-thumb .badges .badge{ background:rgba(255,255,255,.92); backdrop-filter:blur(6px); }
+.veh-thumb .badges .badge.ex{ color:var(--muted); }
+.veh-thumb .badges .badge.st-free{ color:var(--green-ink); }
+.veh-thumb .badges .badge.st-show{ color:var(--blue-ink); }
+.veh-thumb .badges .badge.st-prep{ color:var(--amber-ink); }
+.veh-thumb .badges .badge.st-cont{ color:#3E4A5A; }
+.veh-thumb .badges .badge.st-incoming{ color:var(--orange-ink); }
+.veh-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; }
+.veh-brand{ font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--sub); }
+.veh-name{ font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.3; }
+.veh-meta{ font-size:12.5px; color:var(--sub); font-weight:600; }
+.veh-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:5px; flex-wrap:wrap; }
+.veh-price{ font-size:19px; font-weight:800; letter-spacing:-.03em; }
+.veh-price small{ font-size:12px; font-weight:700; color:var(--sub); margin-left:2px; }
+.veh-ew{ font-size:11.5px; color:var(--green-ink); font-weight:700; background:var(--green-weak); padding:3px 7px; border-radius:999px; }
+.veh-eta{ font-size:12px; color:var(--orange-ink); font-weight:700; }
+
+/* ---------- quote ---------- */
+.viewbar{ position:sticky; top:calc(env(safe-area-inset-top) + 48px); z-index:20; background:rgba(245,246,248,.94); padding:2px 0 4px; }
+.quote-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+.qcol{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+@media (max-width:979px){ .qcol.side{ order:-1; } }
+@media (min-width:980px){
+  .quote-grid{ grid-template-columns:minmax(0,1.06fr) minmax(340px,.94fr); gap:18px; align-items:start; }
+  .qcol.side{ position:sticky; top:calc(env(safe-area-inset-top) + 92px); }
+}
+#p-quote[data-view="customer"] .mgr-only{ display:none !important; }
+.qveh{ display:flex; gap:12px; align-items:center; background:var(--fill); border-radius:var(--r-sm); padding:12px; }
+.qveh img{ width:86px; height:58px; border-radius:9px; object-fit:cover; flex:none; background:#DCE3EC; }
+.qveh .qi{ min-width:0; flex:1; }
+.qveh .qi b{ display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; }
+.qveh .qi span{ display:block; font-size:12px; color:var(--sub); font-weight:600; margin-top:1px; }
+.qveh .qi small{ display:block; font-size:12px; color:var(--blue-ink); font-weight:700; margin-top:2px; }
+.rows{ display:flex; flex-direction:column; }
+.row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:7px 0; font-size:13.5px; }
+.row .k{ color:var(--sub); font-weight:600; min-width:0; }
+.row .k small{ display:block; font-size:11px; color:var(--faint); font-weight:600; margin-top:1px; }
+.row .v{ font-weight:700; white-space:nowrap; }
+.row.neg .v{ color:var(--green-ink); }
+.row.total{ margin-top:4px; padding-top:10px; border-top:1px solid var(--line-soft); font-size:14px; }
+.row.total .k{ color:var(--text); font-weight:800; }
+.row.total .v{ font-size:17px; font-weight:800; letter-spacing:-.02em; }
+.row.minor{ padding:4px 0; font-size:12.5px; }
+.row.minor .k,.row.minor .v{ color:var(--muted); font-weight:600; }
+.hero-card{ display:flex; flex-direction:column; gap:10px; }
+.hero-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.hero-label{ font-size:13px; font-weight:700; color:var(--sub); }
+.hero-value{ font-size:clamp(32px, 9.4vw, 40px); font-weight:800; letter-spacing:-.04em; line-height:1.05; color:var(--blue-ink); }
+.hero-value small{ font-size:16px; font-weight:700; color:var(--sub); margin-left:3px; letter-spacing:0; }
+.hero-sub{ font-size:12.5px; font-weight:600; color:var(--sub); }
+.hero-alts{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.altbox{ background:var(--fill); border-radius:var(--r-sm); padding:9px 10px; min-width:0; }
+.altbox span{ display:block; font-size:11.5px; color:var(--sub); font-weight:600; }
+.altbox b{ display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.altbox b small{ font-size:10.5px; color:var(--sub); font-weight:600; margin-left:1px; }
+.action-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:4px; }
+.action-grid .btn{ padding:0 8px; }
+.action-grid .wide{ grid-column:1 / -1; }
+.mgr-card{ background:#FBFCFD; }
+.mgr-note{ background:var(--line-soft); border-radius:var(--r-sm); padding:12px; }
+.fin-tabs{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; }
+.fin-tab{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:10px 11px; border-radius:var(--r-sm); background:var(--fill); text-align:left; min-height:66px; min-width:0; }
+.fin-tab b{ font-size:13px; font-weight:800; }
+.fin-tab span{ font-size:11px; color:var(--sub); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.fin-tab.on{ background:var(--blue-weak); box-shadow:inset 0 0 0 2px var(--blue); }
+.fin-tab.on b{ color:var(--blue-ink); }
+.fin-tab.on span{ color:var(--blue-ink); }
+.fin-detail{ margin-top:12px; background:var(--fill); border-radius:var(--r-sm); padding:12px; }
+.fin-detail .row{ padding:5px 0; }
+.fin-detail .row.big .v{ font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--blue-ink); }
+details.adv{ margin-top:12px; border-radius:var(--r-sm); background:var(--fill); padding:0 12px; }
+details.adv summary{ min-height:44px; display:flex; align-items:center; font-size:12.5px; font-weight:700; color:var(--sub); cursor:pointer; list-style:none; }
+details.adv summary::-webkit-details-marker{ display:none; }
+details.adv[open]{ padding-bottom:12px; }
+
+/* ---------- saved ---------- */
+.saved-card{ display:flex; flex-direction:column; gap:6px; }
+.saved-card + .saved-card{ margin-top:12px; }
+.sv-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.sv-date{ font-size:11.5px; color:var(--faint); font-weight:600; }
+.saved-card h3{ font-size:15.5px; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
+.saved-card .sv-meta{ font-size:12.5px; color:var(--sub); font-weight:600; }
+.saved-card .sv-amt{ font-size:13.5px; font-weight:800; margin-top:2px; }
+.saved-card .sv-amt small{ font-weight:600; color:var(--sub); font-size:12px; }
+.saved-card .sv-memo{ font-size:12.5px; color:var(--muted); background:var(--fill); border-radius:9px; padding:8px 10px; margin-top:4px; }
+.sv-actions{ display:grid; grid-template-columns:1.1fr .9fr .7fr; gap:7px; margin-top:8px; }
+.sv-actions .btn{ min-height:42px; font-size:13px; padding:0 6px; }
+
+/* ---------- sheets ---------- */
+.sheet-wrap{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; }
+.sheet-back{ position:absolute; inset:0; background:rgba(15,23,42,.45); }
+.sheet{ position:relative; width:100%; max-width:640px; max-height:93vh; background:var(--card); border-radius:22px 22px 0 0; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 8px 28px rgba(15,23,42,.18); }
+@media (min-width:720px){ .sheet-wrap{ align-items:center; padding:24px; } .sheet{ border-radius:22px; max-height:88vh; } }
+.sheet-top{ display:flex; align-items:center; gap:10px; padding:14px 16px 10px; flex:none; }
+.sheet-top h2{ font-size:16px; font-weight:800; flex:1; min-width:0; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sheet-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 16px 18px; min-width:0; }
+.sheet-body .card{ background:var(--fill); box-shadow:none; border-radius:var(--r-sm); padding:14px; margin-top:12px; }
+.sheet-body .card:first-child{ margin-top:0; }
+.sheet-body .card .card-head{ margin-bottom:10px; }
+.sheet-body .card h3{ font-size:14px; font-weight:800; }
+.sheet-foot{ flex:none; padding:10px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--card); box-shadow:0 -6px 18px rgba(17,24,39,.07); display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; }
+.sheet-foot .btn{ min-height:44px; font-size:12.5px; padding:0 4px; }
+.sheet-foot .wide{ grid-column:1 / -1; min-height:50px; font-size:15px; }
+
+/* vehicle detail */
+.vd-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.vd-head .tags{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+.vd-head h3{ font-size:20px; font-weight:800; letter-spacing:-.025em; line-height:1.25; }
+.vd-head .vd-sub{ font-size:12.5px; color:var(--sub); font-weight:600; margin-top:3px; }
+.vd-price{ text-align:right; flex:none; }
+.vd-price b{ font-size:22px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+.vd-price b small{ font-size:12px; color:var(--sub); font-weight:700; margin-left:2px; }
+.vd-price span{ display:block; font-size:11px; color:var(--sub); font-weight:600; }
+.factgrid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:12px; }
+.fact{ background:var(--fill); border-radius:10px; padding:8px 9px; min-width:0; }
+.fact span{ display:block; font-size:10.5px; color:var(--sub); font-weight:600; }
+.fact b{ display:block; font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
+
+/* gallery */
+.gal{ display:flex; gap:9px; overflow-x:auto; padding-bottom:6px; margin:0 -2px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+.shot{ position:relative; flex:none; width:228px; border-radius:12px; overflow:hidden; background:#DCE3EC; scroll-snap-align:start; }
+.shot img{ display:block; width:100%; aspect-ratio:16 / 10.5; object-fit:cover; }
+.shot .shot-lb{ position:absolute; left:8px; bottom:8px; font-size:10.5px; font-weight:700; background:rgba(25,31,40,.72); color:#fff; padding:3px 7px; border-radius:999px; }
+.shot .shot-save{ position:absolute; right:7px; top:7px; min-height:30px; padding:0 9px; border-radius:999px; background:rgba(255,255,255,.94); color:var(--text); font-size:11px; font-weight:700; display:inline-flex; align-items:center; gap:4px; }
+.shot .shot-save:active{ transform:scale(.95); }
+.gal-tools{ display:flex; gap:7px; margin-top:8px; flex-wrap:wrap; }
+.file-btn{ position:relative; overflow:hidden; }
+.file-btn input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; font-size:100px; }
+
+/* inspection */
+.insp-list{ display:flex; flex-direction:column; gap:7px; }
+.insp-item{ display:flex; align-items:center; gap:9px; background:#fff; border-radius:10px; padding:8px 10px; min-width:0; }
+.insp-item .nm{ font-size:13px; font-weight:800; flex:none; width:78px; }
+.insp-item .mm{ flex:1; min-width:0; font-size:11.5px; color:var(--sub); font-weight:600; }
+.st-btn{ flex:none; min-height:32px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:800; }
+.st-btn.done{ background:var(--green-weak); color:var(--green-ink); }
+.st-btn.wip{ background:var(--blue-weak); color:var(--blue-ink); }
+.st-btn.need{ background:var(--amber-weak); color:var(--amber-ink); }
+.kv{ display:flex; flex-direction:column; gap:0; background:#fff; border-radius:10px; padding:4px 12px; }
+.kv .row{ padding:6px 0; font-size:12.5px; }
+.kv .row + .row{ border-top:1px solid var(--line-soft); }
+.kv .row .k{ color:var(--sub); }
+.kv .row .v{ text-align:right; white-space:normal; font-weight:700; }
+.doclist{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.doc{ display:flex; align-items:center; gap:8px; background:#fff; border-radius:10px; padding:8px 10px; min-width:0; }
+.doc .dn{ flex:1; min-width:0; font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.doc .ds{ font-size:11px; color:var(--faint); font-weight:600; flex:none; }
+.doc .iconbtn{ width:34px; height:34px; border-radius:9px; }
+
+/* ad links */
+.adrow{ background:#fff; border-radius:10px; padding:10px 12px; }
+.adrow + .adrow{ margin-top:7px; }
+.adrow .at{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.adrow .an{ font-size:13px; font-weight:800; display:flex; align-items:center; gap:6px; min-width:0; }
+.adrow .an small{ font-size:10.5px; color:var(--faint); font-weight:600; }
+.adrow .au{ font-size:11.5px; color:var(--sub); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:3px; }
+.adrow .abtns{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.ad-edit{ display:flex; gap:6px; margin-top:8px; }
+.ad-edit input{ flex:1; min-width:0; }
+
+/* toast */
+.toast{ position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); z-index:90; transform:translateX(-50%) translateY(8px); opacity:0; pointer-events:none; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:#191F28; color:#fff; padding:10px 16px; border-radius:999px; font-size:13px; font-weight:600; transition:opacity .18s ease-out, transform .18s ease-out; }
+.toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- tab bar ---------- */
+.tabbar{ position:fixed; left:0; right:0; bottom:0; z-index:40; background:rgba(255,255,255,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line-soft); padding-bottom:env(safe-area-inset-bottom); }
+.tabbar-in{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); }
+.tb{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:62px; font-size:11px; font-weight:700; color:var(--faint); }
+.tb .ic{ width:22px; height:22px; }
+.tb.on{ color:var(--blue-ink); font-weight:800; }
+.tb:active{ transform:scale(.96); }
+.tb .tbdot{ width:5px; height:5px; border-radius:50%; background:var(--orange); margin-top:1px; }
+.tb[data-tab="stock"] .ic{ stroke-width:1.9; }
+
+/* settings */
+.set-status{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); font-weight:700; background:var(--fill); padding:8px 11px; border-radius:10px; margin-bottom:4px; }
+.set-status i{ width:7px; height:7px; border-radius:50%; background:var(--amber); flex:none; }
+.set-status.ok i{ background:var(--green); }
+.savedflash{ font-size:11.5px; color:var(--green-ink); font-weight:700; opacity:0; transition:opacity .2s; }
+.savedflash.on{ opacity:1; }
+.warnbox{ background:var(--blue-weak); color:var(--blue-ink); border-radius:12px; padding:11px 12px; font-size:12.5px; font-weight:700; line-height:1.5; }
+@media print{ .tabbar,.appbar,.viewbar{ display:none !important; } body{ padding:0; background:#fff; } }
+
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="ic-stock" viewBox="0 0 24 24"><path d="M4 15.5v-2.6l1.9-4.8A2 2 0 0 1 7.8 6.8h8.4a2 2 0 0 1 1.9 1.3l1.9 4.8v2.6"/><path d="M3.5 15.5h17v3.2h-2.4v-1.2H5.9v1.2H3.5z"/><path d="M7 12.6h.01M17 12.6h.01M9.5 9.8h5"/></symbol>
+  <symbol id="ic-quote" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+  <symbol id="ic-saved" viewBox="0 0 24 24"><path d="M6.5 4h11a1 1 0 0 1 1 1v15.2L12 16.4l-6.5 3.8V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="ic-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="ic-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.8a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v9.4a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="ic-sms" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M7.5 10h9M7.5 13h6"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12M9 7V4.8h6V7"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4.5 17l4.6-4.3 3.3 3 2.4-2.2 4.7 4.2"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.2L12 4.7l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 3L5.5 13.5H11l-1 7.5 7.5-10.5H12z"/></symbol>
+  <symbol id="ic-sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.8M4.5 12a7.5 7.5 0 0 1 13.2-4.8"/><path d="M18.2 3.5v4h-4M5.8 20.5v-4h4"/></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4.1L16 4.8a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.6 18.6z"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2h.01"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="ic-car" viewBox="0 0 24 24"><path d="M4 15.5v-2.6l1.9-4.8A2 2 0 0 1 7.8 6.8h8.4a2 2 0 0 1 1.9 1.3l1.9 4.8v2.6"/><path d="M3.5 15.5h17v3.2h-2.4v-1.2H5.9v1.2H3.5z"/><path d="M7 12.6h.01M17 12.6h.01"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <span class="bpsmark">BPS</span>
+    <h1>BPS 판매·재고 데스크</h1>
+    <span class="who">바바리안 BPS · 매니저 데스크</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ================= ① 재고 ================= -->
+  <section class="panel" id="p-stock" aria-label="재고">
+    <div class="syncbar">
+      <span class="sdot"></span>
+      <div class="sync-txt">
+        <b>재고 동기화</b>
+        <span>이직 후 회사 사이트 연동 예정 · 지금은 [연동 예시]</span>
+      </div>
+      <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
+    </div>
+
+    <div class="searchbar">
+      <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+      <input type="search" id="stockSearch" placeholder="차량번호 · 모델 · 트림 · 색상 검색" autocomplete="off" aria-label="재고 검색">
+      <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+
+    <div class="card" style="padding:13px 14px">
+      <div class="chips" id="chipStatus" role="group" aria-label="재고 상태 필터"></div>
+      <div class="chips" id="chipGroup" role="group" aria-label="모델군 필터"></div>
+    </div>
+
+    <div class="countline" id="stockCount"></div>
+    <div class="veh-grid" id="vehGrid"></div>
+    <p class="hint" style="text-align:center">예시 차량·성능 요약은 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.</p>
+  </section>
+
+  <!-- ================= ② 견적 ================= -->
+  <section class="panel" id="p-quote" data-view="customer" aria-label="견적" hidden>
+    <div class="viewbar">
+      <div class="seg" id="viewbar" role="group" aria-label="화면 모드">
+        <button type="button" data-view="customer" class="on" aria-pressed="true">고객 화면</button>
+        <button type="button" data-view="manager" aria-pressed="false">매니저 화면</button>
+      </div>
+    </div>
+
+    <div class="quote-grid">
+      <div class="qcol main">
+        <!-- 선택 차량 -->
+        <section class="card">
+          <div class="card-head">
+            <h2>선택 차량</h2>
+            <button type="button" class="linkbtn" data-act="open-picker">차량 변경</button>
+          </div>
+          <div class="qveh" id="qVehBox"></div>
+          <div class="grid2">
+            <label class="fld"><span>차량가 (만원)</span><input type="number" id="qPrice" class="ctl" inputmode="numeric" step="10" min="0"></label>
+            <label class="fld"><span>등록 지역 (사용본거지)</span>
+              <span class="sel-wrap"><select id="qRegion" class="ctl" aria-label="등록 지역"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+            </label>
+          </div>
+          <label class="chk"><input type="checkbox" id="qPlate"><span>번호판 교체 (2줄 번호판 15,000원)</span></label>
+        </section>
+
+        <!-- 부대비용 -->
+        <section class="card">
+          <div class="card-head">
+            <h2>취득·등록 부대비용</h2>
+            <span class="sec-note">2026년 기준 · 자동 계산</span>
+          </div>
+          <div class="rows" id="qBreak"></div>
+          <p class="hint" id="qTaxHint"></p>
+
+          <details class="adv">
+            <summary>공채 매입률 · 할인율 직접 조정</summary>
+            <div class="grid2">
+              <label class="fld"><span>공채 매입률 (%)</span><input type="number" id="qBondRate" class="ctl" inputmode="decimal" step="0.1" min="0" max="30" placeholder="지역 참고율 자동"></label>
+              <label class="fld"><span>즉시매도 할인율 (%)</span><input type="number" id="qBondDisc" class="ctl" inputmode="decimal" step="0.1" min="0" max="30"></label>
+            </div>
+            <button type="button" class="btn subtle mt" data-act="bond-auto" style="width:100%">지역 참고율로 되돌리기</button>
+          </details>
+
+          <div class="grid2">
+            <label class="fld"><span>관리비용 · 등록대행 (원)</span><input type="number" id="qAdminFee" class="ctl" inputmode="numeric" step="1000" min="0"></label>
+            <label class="fld"><span>BPS 보증(EW) 옵션</span>
+              <span class="sel-wrap"><select id="qEw" class="ctl" aria-label="BPS 보증 옵션"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="fld"><span>트레이드인 차감 (만원)</span><input type="number" id="qTrade" class="ctl" inputmode="numeric" step="10" min="0"></label>
+            <label class="fld"><span>트레이드인 메모 (선택)</span><input type="text" id="qTradeMemo" class="ctl" placeholder="예: 2020년 320i · 시세 확인 후" maxlength="60"></label>
+          </div>
+        </section>
+
+        <!-- 결제 방식 -->
+        <section class="card">
+          <div class="card-head">
+            <h2>결제 방식 비교</h2>
+            <span class="sec-note">참고 계산 · 금융사 심사 조건 반영 시 달라짐</span>
+          </div>
+          <div class="fin-tabs" id="qFinTabs" role="tablist" aria-label="결제 방식">
+            <button type="button" class="fin-tab on" data-fin="cash" role="tab" aria-selected="true"><b>현금</b><span id="ftCash">—</span></button>
+            <button type="button" class="fin-tab" data-fin="install" role="tab" aria-selected="false"><b>할부</b><span id="ftHp">—</span></button>
+            <button type="button" class="fin-tab" data-fin="lease" role="tab" aria-selected="false"><b>운용리스</b><span id="ftLs">—</span></button>
+          </div>
+          <div class="fin-detail" id="qFinDetail"></div>
+        </section>
+
+        <!-- 매니저 전용 -->
+        <section class="card mgr-card mgr-only" aria-label="내부 관리">
+          <div class="card-head">
+            <h2>내부 관리 <span class="badge mgr">매니저 전용</span></h2>
+            <span class="sec-note">고객 화면·문구·A4에서 숨김</span>
+          </div>
+          <label class="fld" style="margin-top:0"><span>매입원가 (만원)</span><input type="number" id="qCost" class="ctl" inputmode="numeric" step="10" min="0"></label>
+          <div class="rows mt" id="qMgrOut"></div>
+          <label class="fld"><span>내부 메모 (고객에게 절대 표시 안 됨)</span><textarea id="qMgrMemo" class="ctl" maxlength="400" placeholder="예: 경쟁 재고 2대 · 금요일까지 계약 유도"></textarea></label>
+          <p class="hint">이 카드의 원가·예상 마진·판매수당·메모는 <b>고객 화면</b>, 카톡 문구, A4 견적서, 저장 견적 고객 안내에 모두 빠집니다.</p>
+        </section>
+      </div>
+
+      <div class="qcol side">
+        <section class="card hero-card" aria-label="견적 요약">
+          <div class="hero-top">
+            <span class="hero-label">현금 기준 총 결제금액</span>
+            <span class="badge ex">연동 예시</span>
+          </div>
+          <div class="hero-value" id="qCashTotal">—</div>
+          <div class="hero-sub" id="qHeroSub"></div>
+          <div class="hero-alts">
+            <div class="altbox"><span>할부 월 납입금</span><b id="qAltHp">—</b></div>
+            <div class="altbox"><span>운용리스 월 리스료</span><b id="qAltLs">—</b></div>
+          </div>
+          <div class="rows" id="qSumRows"></div>
+          <div class="mgr-note mgr-only" id="qMgrStrip"></div>
+          <div class="action-grid">
+            <button type="button" class="btn" data-act="copy-quote"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>견적 문구 복사</button>
+            <button type="button" class="btn" id="qSms" data-act="sms-quote"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 보내기</button>
+            <button type="button" class="btn" data-act="dl-quote"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 견적서 저장</button>
+            <button type="button" class="btn primary" data-act="save-quote"><svg class="ic" aria-hidden="true"><use href="#ic-saved"></use></svg>고객 견적 저장</button>
+          </div>
+          <p class="hint" id="qHeroHint">고객 화면에서는 내부 마진·수당·원가·메모가 숨겨진 채로 문구·A4 견적서가 만들어져요.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ③ 저장 견적 ================= -->
+  <section class="panel" id="p-saved" aria-label="저장 견적" hidden>
+    <section class="card" style="padding:13px 14px">
+      <div class="card-head" style="margin-bottom:8px">
+        <h2>저장 견적</h2>
+        <span class="sec-note" id="savedCount"></span>
+      </div>
+      <div class="searchbar" style="box-shadow:none;background:var(--fill);padding-left:10px">
+        <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+        <input type="search" id="savedSearch" placeholder="차량번호 · 모델 · 고객명 검색" autocomplete="off" aria-label="저장 견적 검색">
+      </div>
+      <div class="chips mt" id="savedFilters" role="group" aria-label="상태 필터"></div>
+    </section>
+    <div id="savedList"></div>
+  </section>
+
+  <!-- ================= ④ 연동 설정 ================= -->
+  <section class="panel" id="p-set" aria-label="연동 설정" hidden>
+    <section class="card">
+      <div class="card-head">
+        <h2>회사 재고 사이트</h2>
+        <span class="sec-note">연동 설정</span>
+      </div>
+      <div class="set-status" id="coStatus"><i></i>미연동 · 이직 후 자동 동기화 예정</div>
+      <label class="fld"><span>회사 재고 사이트 URL</span><input type="url" id="sCoUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://stock.company.co.kr" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>동기화 메모 (로그인 방식·메뉴 위치 등 · 비밀번호는 적지 마세요)</span><input type="text" id="sCoMemo" class="ctl" maxlength="120" placeholder="예: 정회원 로그인 후 BPS 재고 메뉴" autocomplete="off"></label>
+      <div class="warnbox mt">비밀번호는 여기에 적지 않아요. 나중에 <b>볼트 보안 카드</b>로 안전하게 연동할게요.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn primary" href="prompt:BPS 판매·재고 데스크 미니앱에 회사 재고 사이트 연동을 설정해 줘. bpss:settings에 저장한 회사 재고 사이트 URL을 사용해.">내 피클에 회사 재고 사이트 연동 요청</a>
+      </div>
+      <p class="hint">연동되면 <b>① 재고</b> 탭의 [연동 예시] 차량이 회사 재고 사이트의 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>상품화팀 검수 게시판</h2>
+        <span class="sec-note">검수 자료 슬롯</span>
+      </div>
+      <div class="set-status" id="boardStatus"><i></i>미설정 · 이직 후 회사 사이트 연동 예정</div>
+      <label class="fld"><span>상품화팀 검수 게시판 URL</span><input type="url" id="sBoardUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://board.company.co.kr/bps" autocomplete="off" spellcheck="false"></label>
+      <p class="hint">차량 상세의 <b>상품화팀 검수 자료</b>(검수사진·특이사항·상품화 체크리스트)가 이 게시판에서 자동으로 채워질 슬롯이에요. 지금은 직접 첨부로 확인할 수 있어요.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>광고 사이트 4곳 기본 URL</h2>
+        <span class="sec-note">차량 상세 광고 링크에 사용</span>
+      </div>
+      <label class="fld"><span>SK엔카</span><input type="url" id="sAdEnka" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>케이카</span><input type="url" id="sAdKcar" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>회사 사이트 A · 바바리안 BPS 인증중고</span><input type="url" id="sAdA" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>회사 사이트 B · 바바리안 모터스</span><input type="url" id="sAdB" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+      <p class="hint">차량별 실제 광고 URL은 <b>차량 상세 → 광고 링크 카드</b>에서 입력·수정할 수 있어요. URL이 없는 곳은 <b>미등록</b>으로 표시됩니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>매니저 명함 정보</h2>
+        <span class="sec-note">문구·A4 견적서 하단에 표시</span>
+      </div>
+      <div class="grid2">
+        <label class="fld"><span>이름</span><input type="text" id="sMgrName" class="ctl" maxlength="30" placeholder="매니저명" autocomplete="off"></label>
+        <label class="fld"><span>지점</span><input type="text" id="sMgrBranch" class="ctl" maxlength="40" placeholder="예: BPS 송도" autocomplete="off"></label>
+        <label class="fld"><span>연락처</span><input type="tel" id="sMgrPhone" class="ctl" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off"></label>
+        <label class="fld"><span>이메일</span><input type="email" id="sMgrEmail" class="ctl" inputmode="email" maxlength="60" placeholder="예: name@company.co.kr" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="hint">비워 두면 문구에 <b>매니저명</b>이 그대로 표시돼요. 채팅이나 오프라인 이름을 넣어 두면 카톡·문자·A4 견적서에 자동으로 붙습니다.</p>
+    </section>
+
+    <p class="hint" style="text-align:center">이 앱은 영진님 전용 미니앱이에요 · 저장값은 모두 <b>bpss:</b> 네임스페이스에 저장되며 기존 앱 저장값은 건드리지 않아요. <span class="savedflash" id="setSaved">저장됨</span></p>
+  </section>
+</div>
+
+<!-- ================= 탭바 ================= -->
+<nav class="tabbar" aria-label="화면 이동">
+  <div class="tabbar-in">
+    <button type="button" class="tb on" data-tab="stock" id="tbStock" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#ic-stock"></use></svg><span>재고</span></button>
+    <button type="button" class="tb" data-tab="quote" id="tbQuote"><svg class="ic" aria-hidden="true"><use href="#ic-quote"></use></svg><span>견적</span></button>
+    <button type="button" class="tb" data-tab="saved" id="tbSaved"><svg class="ic" aria-hidden="true"><use href="#ic-saved"></use></svg><span>저장 견적</span></button>
+    <button type="button" class="tb" data-tab="set" id="tbSet"><svg class="ic" aria-hidden="true"><use href="#ic-set"></use></svg><span>연동 설정</span></button>
+  </div>
+</nav>
+
+<!-- ================= 차량 상세 시트 ================= -->
+<div class="sheet-wrap" id="sheetVeh" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetVehTitle">
+    <div class="sheet-top">
+      <h2 id="sheetVehTitle">차량 상세</h2>
+      <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body" id="vehSheetBody"></div>
+    <div class="sheet-foot" id="vehSheetFoot"></div>
+  </div>
+</div>
+
+<!-- ================= 차량 선택 시트 ================= -->
+<div class="sheet-wrap" id="sheetPick" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetPickTitle">
+    <div class="sheet-top">
+      <h2 id="sheetPickTitle">견적 차량 선택</h2>
+      <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body" id="pickBody"></div>
+  </div>
+</div>
+
+<!-- ================= 견적 저장 시트 ================= -->
+<div class="sheet-wrap" id="sheetSave" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetSaveTitle">
+    <div class="sheet-top">
+      <h2 id="sheetSaveTitle">고객 견적 저장</h2>
+      <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="qveh" id="saveVehBox" style="margin-bottom:4px"></div>
+      <label class="fld"><span>고객명 (메모용 · 실명 아니어도 됨)</span><input type="text" id="svName" class="ctl" maxlength="30" placeholder="예: 김고객 · 카톡문의A" autocomplete="off"></label>
+      <label class="fld"><span>상태</span>
+        <span class="sel-wrap"><select id="svStatus" class="ctl" aria-label="견적 상태">
+          <option value="상담중">상담중</option>
+          <option value="계약대기">계약대기</option>
+          <option value="출고">출고</option>
+        </select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+      </label>
+      <label class="fld"><span>메모 (선택)</span><textarea id="svMemo" class="ctl" maxlength="200" placeholder="예: 주말 시승 예약 · 트레이드인 상담"></textarea></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-bottom:6px">
+        <button type="button" class="btn" data-act="close-sheet">취소</button>
+        <button type="button" class="btn primary" data-act="confirm-save">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 문구 복사 · 문자 보내기 시트 ================= -->
+<div class="sheet-wrap" id="sheetCopy" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetCopyTitle">
+    <div class="sheet-top">
+      <h2 id="sheetCopyTitle">문구 복사 · 문자 보내기</h2>
+      <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" id="copyHint" style="margin-top:0"></p>
+      <textarea id="copyText" class="ctl" readonly spellcheck="false" aria-label="복사할 문구" style="min-height:250px;margin-top:8px;font-size:14px;line-height:1.6"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+        <button type="button" class="btn" data-act="copy-select">전체 선택</button>
+        <button type="button" class="btn primary" data-act="copy-sheet-copy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>복사하기</button>
+      </div>
+      <p class="hint">길게 눌러 <b>전체 선택 → 복사</b>한 뒤 아이폰 <b>문자 · 카카오톡</b>에 붙여 넣어 보내세요. 픽클 화면에서는 바깥 문자 앱으로 바로 넘어가지 않아요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LS = window.localStorage;
+  var SS = window.sessionStorage;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function get(k, d) { try { var v = LS.getItem(k); return (v === null || v === undefined) ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { LS.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function del(k) { try { LS.removeItem(k); } catch (e) { } }
+  function ssGet(k, d) { try { var v = SS.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function ssSet(k, v) { try { SS.setItem(k, v); } catch (e) { } }
+
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function manStr(w) {
+    var m = (Number(w) || 0) / 10000;
+    if (Math.abs(m - Math.round(m)) < 0.05) return Math.round(m).toLocaleString('ko-KR');
+    return m.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  function man(w) { return manStr(w) + '만원'; }
+  function won(w) { return fmt(w) + '원'; }
+  function clampNum(v, def, min, max) {
+    var n = Number(v);
+    if (!isFinite(n)) n = def;
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { d = d || new Date(); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function ymdCompact(d) { d = d || new Date(); return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function dateLabel(iso) { return iso ? iso.slice(0, 10).replace(/-/g, '.') : ''; }
+  function stampLabel(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; return ymd(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function kDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2000);
+    var l = $('#live'); if (l) l.textContent = msg;
+  }
+
+  /* ============================== constants & data ============================== */
+  var STATUS_LIST = ['전체', '판매가능', '전시중', '상품화중', '계약중', '매입예정·검수중'];
+  var GROUP_LIST = ['전체', '세단', 'SUV', 'MINI', '전기'];
+  var SAVE_STATUS = ['상담중', '계약대기', '출고'];
+  var EW_BASE = {
+    '1, MINI': 210000, '2, 3, 4, i3, i4': 310000, '5, 6, i5': 420000, '8': 520000,
+    '7, i7, i8': 830000, 'X1, X2, iX1': 310000, 'X3, X4, iX3': 360000,
+    'X5, X6, iX': 670000, 'X7': 830000, 'Z': 470000
+  };
+
+  var REGIONS = [
+    { id: '서울', bond: '도시철도채권', r16: 6, r20: 6, evRate: 6, evRelief: 2500000, hyRelief: 1400000, note: '1,600cc 미만 면제 · 7인승 이상 13만원 · 전기 250만·하이브리드 140만원 감면(~2026)' },
+    { id: '부산', bond: '도시철도채권', r16: 4, r20: 4, evRate: 0, evRelief: 0, note: '1,600cc 미만 면제 · 친환경차 면제(~2026)' },
+    { id: '대구', bond: '도시철도채권', r16: 0, r20: 0, evRate: 0, evRelief: 0, note: '이전등록 전면 면제(~2029)' },
+    { id: '인천', bond: '지역개발채권', r16: 3, r20: 5, evRate: 5, evRelief: 2500000, note: '중형 3% · 대형 5% · 전기 250만원 감면' },
+    { id: '광주', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '대전', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '울산', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '세종', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '경기', bond: '지역개발채권', r16: 4, r20: 6, over1600: true, evRate: 0, evRelief: 0, note: '1,600cc 초과 4% · 2,000cc 초과 6% · 전기 면제' },
+    { id: '강원', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '충북', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '이전등록 4% / 6%' },
+    { id: '충남', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '이전등록 3% / 4%' },
+    { id: '전북', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '전남', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '경북', bond: '지역개발채권', r16: 2, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '경남', bond: '지역개발채권', r16: 0, r20: 0, evRate: 0, evRelief: 0, note: '조례상 자동차 항목 없음(확인 필요)' },
+    { id: '제주', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' }
+  ];
+
+  var SITE_META = [
+    { key: 'enka', name: 'SK엔카', sub: 'encar.com' },
+    { key: 'kcar', name: '케이카', sub: 'kcar.com' },
+    { key: 'a', name: '회사 사이트 A', sub: '바바리안 BPS 인증중고' },
+    { key: 'b', name: '회사 사이트 B', sub: '바바리안 모터스' }
+  ];
+
+  function insp(a) { return a.map(function (x) { return { k: x[0], st: x[1], m: x[2] || '' }; }); }
+
+  var VEHICLES = [
+    {
+      id: 'v1', kind: 'stock', status: '판매가능', group: '세단', brand: 'BMW', name: '520i M 스포츠', trim: 'G30 LCI · 2.0 가솔린 터보',
+      year: 2023, month: 4, mileage: 28400, color: '알파인 화이트 / 블랙', fuel: '가솔린', cc: 1998, series: '5, 6, i5',
+      price: 5980, cost: 5380, plate: '예시 001', place: 'BPS 송도', arrived: '2026-12-18',
+      perf: { flood: '없음', total: '없음', damage: '1건 · 82만원', replace: '없음' },
+      special: { '교환부위': '없음', '판금': '1면 · 우측 앞 휀더', '도색': '2면 · 우측 앞 휀더, 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 82만원', '경고등': '없음', '타이어': '앞 70% · 뒤 65%', '브레이크': '패드 60% · 디스크 양호', '기타': '정비 이력 3건 · 실내 냄새 없음' },
+      insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '진행중', '시트 스팀 1일'], ['도색', '필요', '리어 범퍼 · 2일'], ['덴트', '필요', '우측 도어 1건'], ['타이어', '완료', '앞 2본 신품'], ['키 복제', '완료', '스페어 키 1개'], ['경정비', '완료', '엔진오일·와이퍼'], ['휠 복원', '필요', '좌측 앞 경미']]),
+      ads: { enka: 'https://www.encar.com', kcar: '', a: '', b: 'https://www.bavarian-bps.co.kr/index.php' },
+      photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v2', kind: 'stock', status: '전시중', group: 'SUV', brand: 'BMW', name: 'X3 xDrive20i M 스포츠', trim: 'G01 LCI · 2.0 가솔린 xDrive',
+      year: 2022, month: 9, mileage: 41200, color: '카본 블랙 / 코냑', fuel: '가솔린', cc: 1998, series: 'X3, X4, iX3',
+      price: 5250, cost: 4720, plate: '예시 002', place: 'BPS 송도', arrived: '2026-12-10',
+      perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
+      special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 55% · 뒤 60%', '브레이크': '패드 50%', '기타': '정비 이력 5건 · 루프랙 포함' },
+      insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '진행중', '리어 범퍼 · 1일'], ['덴트', '완료', '해당 없음'], ['타이어', '필요', '앞 2본 교체 권장'], ['키 복제', '완료', '키 2개'], ['경정비', '진행중', '브레이크 오일'], ['휠 복원', '완료', '손상 없음']]),
+      ads: { enka: '', kcar: 'https://www.kcar.com', a: '', b: '' },
+      photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v3', kind: 'stock', status: '상품화중', group: '세단', brand: 'BMW', name: '320i Sedan M 스포츠', trim: 'G20 LCI · 2.0 가솔린 터보',
+      year: 2023, month: 1, mileage: 19800, color: '포티마오 블루 / 블랙', fuel: '가솔린', cc: 1998, series: '2, 3, 4, i3, i4',
+      price: 4780, cost: 4300, plate: '예시 003', place: 'BPS 송도', arrived: '2026-12-20',
+      perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
+      special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 80% · 뒤 80%', '브레이크': '패드 70%', '기타': '정비 이력 2건 · 무사고 추정' },
+      insp: insp([['광택', '진행중', '예약 12/23'], ['실내클리닝', '필요', '실내 클리닝'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일'], ['휠 복원', '완료', '손상 없음']]),
+      ads: { enka: '', kcar: '', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v4', kind: 'stock', status: '판매가능', group: 'MINI', brand: 'MINI', name: '쿠퍼 S 5도어', trim: 'F55 LCI · 2.0 가솔린 터보',
+      year: 2022, month: 11, mileage: 33500, color: '브리티시 레이싱 그린 / 블랙', fuel: '가솔린', cc: 1998, series: '1, MINI',
+      price: 3150, cost: 2820, plate: '예시 004', place: 'BPS 송도', arrived: '2026-12-12',
+      perf: { flood: '없음', total: '없음', damage: '1건 · 45만원', replace: '없음' },
+      special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 앞 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 45만원', '경고등': '없음', '타이어': '앞 65% · 뒤 70%', '브레이크': '패드 65%', '기타': '정비 이력 4건 · 선루프' },
+      insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '앞 범퍼 완료'], ['덴트', '진행중', '좌측 도어 1건'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일·필터'], ['휠 복원', '완료', '손상 없음']]),
+      ads: { enka: 'https://www.encar.com', kcar: '', a: '', b: '' },
+      photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v5', kind: 'stock', status: '계약중', group: '전기', brand: 'BMW', name: 'i4 eDrive40 M 스포츠', trim: 'G26 · 전기 · 250kW',
+      year: 2023, month: 6, mileage: 22600, color: '포티마오 블루 / 블랙', fuel: '전기', cc: 0, series: '2, 3, 4, i3, i4',
+      price: 5480, cost: 4950, plate: '예시 005', place: 'BPS 송도', arrived: '2026-12-15',
+      perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
+      special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 75% · 뒤 70%', '브레이크': '패드 75%', '기타': '배터리 상태 우수 · 충전 케이블 포함' },
+      insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '배터리 점검'], ['휠 복원', '완료', '손상 없음']]),
+      ads: { enka: '', kcar: '', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v6', kind: 'incoming', status: '검수중', group: '세단', brand: 'BMW', name: '530e xDrive M 스포츠', trim: 'G60 · 플러그인 하이브리드',
+      year: 2023, month: 8, mileage: 24500, color: '소피스토 그레이 / 블랙', fuel: '하이브리드', cc: 1998, series: '5, 6, i5',
+      price: 6200, priceMin: 6200, priceMax: 6450, cost: 5650, plate: '예시 006', place: 'BPS 송도', arrived: '2026-12-21', eta: '2027-01-03',
+      memo: '고객 문의 다수 · 선점 상담 접수 가능(계약금 예약은 상품화 완료 후)',
+      perf: { flood: '없음', total: '없음', damage: '확인 중', replace: '확인 중' },
+      special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '없음 / 없음', '내차피해': '확인 중', '경고등': '없음', '타이어': '확인 중', '브레이크': '확인 중', '기타': '검수 진행 중 · 성능지 발급 예정' },
+      insp: insp([['광택', '필요', '입고 후 진행'], ['실내클리닝', '필요', '입고 후 진행'], ['도색', '진행중', '범퍼 1면 예상'], ['덴트', '필요', '확인 중'], ['타이어', '필요', '교체 여부 확인'], ['키 복제', '필요', '키 확인 중'], ['경정비', '필요', '오일·배터리 점검'], ['휠 복원', '필요', '확인 중']]),
+      ads: { enka: '', kcar: '', a: '', b: '' },
+      photos: ['검수 전 · 외관', '검수 전 · 측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    },
+    {
+      id: 'v7', kind: 'incoming', status: '매입예정', group: 'MINI', brand: 'MINI', name: '컨트리맨 쿠퍼 S', trim: 'F60 · 2.0 가솔린 터보',
+      year: 2022, month: 5, mileage: 47800, color: '멜팅 실버 / 블랙', fuel: '가솔린', cc: 1998, series: 'X1, X2, iX1',
+      price: 2950, priceMin: 2950, priceMax: 3150, cost: 2700, plate: '예시 007', place: 'BPS 송도', arrived: '2026-12-22', eta: '2027-01-09',
+      memo: '매입 품의 진행 중 · 정식 등록 전 · 선점 상담만 가능',
+      perf: { flood: '확인 중', total: '확인 중', damage: '확인 중', replace: '확인 중' },
+      special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '확인 중 / 확인 중', '내차피해': '확인 중', '경고등': '확인 중', '타이어': '확인 중', '브레이크': '확인 중', '기타': '매입 품의 중 · 입고 후 검수' },
+      insp: insp([['광택', '필요', '입고 후 진행'], ['실내클리닝', '필요', '입고 후 진행'], ['도색', '필요', '확인 중'], ['덴트', '필요', '확인 중'], ['타이어', '필요', '확인 중'], ['키 복제', '필요', '확인 중'], ['경정비', '필요', '확인 중'], ['휠 복원', '필요', '확인 중']]),
+      ads: { enka: '', kcar: '', a: '', b: '' },
+      photos: ['검수 전 · 외관', '검수 전 · 측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
+    }
+  ];
+  function findVeh(id) { for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) return VEHICLES[i]; return VEHICLES[0]; }
+
+  var DEFAULT_SETTINGS = {
+    coUrl: '', coMemo: '', boardUrl: '',
+    adEnka: 'https://www.encar.com',
+    adKcar: 'https://www.kcar.com',
+    adA: 'https://www.bavarian-bps.co.kr/index.php',
+    adB: 'https://bavarian.co.kr/page/bmw-premium-selection',
+    mgrName: '매니저명', mgrBranch: '', mgrPhone: '', mgrEmail: ''
+  };
+  var DEFAULT_QUOTE = {
+    vid: 'v1', price: 5980, region: '인천', plate: false, bondRate: null, bondDisc: 5, adminFee: 30000,
+    ew: 'included', trade: 0, tradeMemo: '', finance: 'cash',
+    hp: { downPct: 20, months: 60, rate: 5.9 },
+    ls: { depositPct: 20, residPct: 45, months: 48, rate: 6.5 },
+    cost: 5380, mgrMemo: '', customer: '', memo: '', status: '상담중'
+  };
+
+  var S = { tab: 'stock', viewMode: 'customer', st: '전체', gr: '전체', sq: '', svq: '', svf: '전체', pendingDel: null };
+  var booting = true;
+  var settings = Object.assign({}, DEFAULT_SETTINGS, get('bpss:settings', {}) || {});
+  var q = null;
+  var savedCache = [];
+  var UPL = {}; // in-memory uploads: { vid: { photo:[], insp:[], doc:[] } }
+
+  function ups(vid, kind) {
+    if (!UPL[vid]) UPL[vid] = { photo: [], insp: [], doc: [] };
+    if (!UPL[vid][kind]) UPL[vid][kind] = [];
+    return UPL[vid][kind];
+  }
+
+  function normalizeQuote(d) {
+    var out = JSON.parse(JSON.stringify(DEFAULT_QUOTE));
+    if (d && typeof d === 'object') {
+      Object.keys(out).forEach(function (k) {
+        if (d[k] !== undefined && d[k] !== null) out[k] = d[k];
+      });
+      if (d.hp && typeof d.hp === 'object') out.hp = Object.assign({}, DEFAULT_QUOTE.hp, d.hp);
+      if (d.ls && typeof d.ls === 'object') out.ls = Object.assign({}, DEFAULT_QUOTE.ls, d.ls);
+    }
+    out.vid = findVeh(out.vid).id;
+    out.price = clampNum(out.price, 5980, 0, 99999);
+    out.trade = clampNum(out.trade, 0, 0, 99999);
+    out.cost = clampNum(out.cost, 5380, 0, 99999);
+    out.bondDisc = clampNum(out.bondDisc, 5, 0, 30);
+    out.adminFee = clampNum(out.adminFee, 30000, 0, 10000000);
+    out.bondRate = (out.bondRate === null || out.bondRate === undefined || out.bondRate === '') ? null : clampNum(out.bondRate, 0, 0, 30);
+    if (!REGIONS.some(function (r) { return r.id === out.region; })) out.region = '인천';
+    if (['included', 'ew6', 'ew12'].indexOf(out.ew) < 0) out.ew = 'included';
+    if (['cash', 'install', 'lease'].indexOf(out.finance) < 0) out.finance = 'cash';
+    if (SAVE_STATUS.indexOf(out.status) < 0) out.status = '상담중';
+    out.hp.downPct = clampNum(out.hp.downPct, 20, 0, 90); out.hp.months = clampNum(out.hp.months, 60, 12, 84); out.hp.rate = clampNum(out.hp.rate, 5.9, 0, 30);
+    out.ls.depositPct = clampNum(out.ls.depositPct, 20, 0, 90); out.ls.residPct = clampNum(out.ls.residPct, 45, 10, 80); out.ls.months = clampNum(out.ls.months, 48, 12, 72); out.ls.rate = clampNum(out.ls.rate, 6.5, 0, 30);
+    return out;
+  }
+  function saveDraft() { set('bpss:quote:draft', q); }
+
+  /* ============================== placeholder art ============================== */
+  function ph(label, model, plain) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF1F6"/><stop offset="1" stop-color="#D8E0EB"/></linearGradient></defs>' +
+      '<rect width="640" height="420" fill="url(#g)"/>' +
+      '<ellipse cx="320" cy="336" rx="238" ry="22" fill="#B9C5D4" opacity=".5"/>' +
+      '<path d="M96 292 q10-50 64-58 l58-56 q16-14 44-14 h92 q30 0 50 18 l44 52 q56 6 66 58 v14 h-418 z" fill="#2C3644"/>' +
+      '<path d="M212 236 l44-42 q10-9 28-9 h68 q20 0 32 12 l30 39 z" fill="#9FB2C8" opacity=".55"/>' +
+      '<circle cx="196" cy="304" r="35" fill="#11161D"/><circle cx="196" cy="304" r="14" fill="#AEB9C6"/>' +
+      '<circle cx="452" cy="304" r="35" fill="#11161D"/><circle cx="452" cy="304" r="14" fill="#AEB9C6"/>' +
+      (plain ? '' :
+        '<text x="320" y="62" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="21" font-weight="700" fill="#5B6675">' + esc(label) + '</text>' +
+        '<text x="320" y="90" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#8B98A8">' + esc(model) + ' · 예시 이미지</text>' +
+        '<text x="320" y="404" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#94A1B1">실제 차량 사진은 연동·첨부 후 표시돼요</text>') +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function phThumb(label, model) { return ph(label, model, true); }
+
+  /* ============================== storage-merged vehicle extras ============================== */
+  function getAds(v) {
+    var o = get('bpss:veh:links:' + v.id, null);
+    return Object.assign({}, v.ads || {}, o || {});
+  }
+  function saveAds(vid, ads) { set('bpss:veh:links:' + vid, ads); }
+  function getInsp(v) {
+    var o = get('bpss:veh:insp:' + vid2(v), {}) || {};
+    return v.insp.map(function (it) { return { k: it.k, st: o[it.k] || it.st, m: it.m }; });
+  }
+  function vid2(v) { return v.id; }
+  function setInsp(v, k, st) {
+    var o = get('bpss:veh:insp:' + v.id, {}) || {};
+    o[k] = st; set('bpss:veh:insp:' + v.id, o);
+  }
+
+  /* ============================== 계산 ============================== */
+  function regionById(id) { for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].id === id) return REGIONS[i]; return REGIONS[0]; }
+
+  function calcTax(v, priceWon) {
+    var rate = 0.07, relLabel = '';
+    var gross = Math.floor(priceWon * rate / 10) * 10;
+    var relief = 0;
+    if (v.fuel === '전기') { relief = Math.min(gross, 1400000); relLabel = '전기차 감면 140만원(2026-12-31 취득분)'; }
+    else if (v.fuel === '수소') { relief = Math.min(gross, 1400000); relLabel = '수소차 감면 140만원'; }
+    else if (v.fuel === '경차') { rate = 0.04; gross = Math.floor(priceWon * rate / 10) * 10; relief = Math.min(gross, 750000); relLabel = '경차 감면 75만원'; }
+    var due = Math.max(0, gross - relief);
+    return { rate: rate, gross: gross, relief: relief, due: due, relLabel: relLabel };
+  }
+
+  function calcBond(v, priceWon, region, overrideRate) {
+    var r = region, ratePct = 0, relief = 0, autoLabel = '';
+    if (v.fuel === '전기' && r.evRate !== undefined && r.evRate !== null) {
+      ratePct = r.evRate; relief = r.evRelief || 0;
+    } else {
+      if (v.cc >= 2000) ratePct = r.r20;
+      else if (v.cc >= 1600) ratePct = (r.over1600 && v.cc === 1600) ? 0 : r.r16;
+      else ratePct = 0;
+      if (v.fuel === '하이브리드' && r.hyRelief) relief = r.hyRelief;
+    }
+    var autoRate = ratePct;
+    if (overrideRate !== null && overrideRate !== undefined) ratePct = overrideRate;
+    var raw = Math.floor(priceWon * ratePct / 100 / 5000) * 5000;
+    var amt = Math.max(0, raw - relief);
+    return { ratePct: ratePct, autoRate: autoRate, relief: relief, face: amt, note: r.note, bondName: r.bond };
+  }
+
+  function ewAmount(v, sel) {
+    var base = EW_BASE[v.series] || 310000;
+    if (sel === 'ew6') return Math.round(base * 0.8 / 1000) * 1000;
+    if (sel === 'ew12') return base;
+    return 0;
+  }
+  function ewLabel(sel) {
+    return sel === 'ew6' ? 'EW 연장 +6개월' : sel === 'ew12' ? 'EW 연장 +12개월' : '기본 포함 · BPS 12개월 책임보증';
+  }
+
+  function pmt(P, r, n) {
+    if (n <= 0) return 0;
+    if (r <= 0) return P / n;
+    return P * r / (1 - Math.pow(1 + r, -n));
+  }
+
+  function calcQuote() {
+    var v = findVeh(q.vid);
+    var priceWon = Math.round(q.price * 10000);
+    var tradeWon = Math.round(q.trade * 10000);
+    var tax = calcTax(v, priceWon);
+    var region = regionById(q.region);
+    var bond = calcBond(v, priceWon, region, q.bondRate);
+    var bondCost = Math.round(bond.face * (q.bondDisc / 100));
+    var bondDiscWon = bond.face - bondCost;
+    var stamp = 4000; // 증지 1,000 + 인지 3,000
+    var plateFee = q.plate ? 15000 : 0;
+    var adminFee = Math.round(q.adminFee);
+    var ewAmt = ewAmount(v, q.ew);
+    var feeSum = bondCost + stamp + plateFee + adminFee;
+    var extra = tax.due + feeSum + ewAmt;
+    var priceNet = Math.max(0, priceWon - tradeWon);
+    var cash = Math.max(0, priceNet + extra);
+
+    // 할부
+    var hp = q.hp;
+    var hpDown = Math.round(priceNet * hp.downPct / 100 / 1000) * 1000;
+    var hpPrincipal = Math.max(0, priceNet - hpDown) + extra;
+    var hpMonthly = Math.round(pmt(hpPrincipal, hp.rate / 1200, hp.months));
+    var hpTotal = hpDown + hpMonthly * hp.months;
+    var hpInterest = Math.max(0, hpTotal - hpDown - hpPrincipal);
+
+    // 운용리스
+    var ls = q.ls;
+    var lsDeposit = Math.round(priceNet * ls.depositPct / 100 / 1000) * 1000;
+    var lsResid = Math.round(priceWon * ls.residPct / 100 / 1000) * 1000;
+    var lr = ls.rate / 1200, ln = ls.months;
+    var lsBase = Math.max(0, priceNet - lsDeposit - lsResid / Math.pow(1 + lr, ln));
+    var lsMonthly = Math.round(pmt(lsBase, lr, ln));
+    var lsTotal = lsDeposit + lsMonthly * ln;
+
+    // 매니저
+    var costWon = Math.round(q.cost * 10000);
+    var margin = priceNet - costWon;
+    var marginRate = priceNet > 0 ? margin / priceNet * 100 : 0;
+    var commission = Math.max(0, Math.round(margin * 0.20));
+
+    return {
+      v: v, priceWon: priceWon, tradeWon: tradeWon, tax: tax, region: region, bond: bond, bondCost: bondCost, bondDiscWon: bondDiscWon,
+      stamp: stamp, plateFee: plateFee, adminFee: adminFee, ewAmt: ewAmt, feeSum: feeSum, extra: extra, priceNet: priceNet, cash: cash,
+      hp: { down: hpDown, principal: hpPrincipal, monthly: hpMonthly, total: hpTotal, interest: hpInterest },
+      ls: { deposit: lsDeposit, resid: lsResid, monthly: lsMonthly, total: lsTotal, principalBase: lsBase },
+      mgr: { cost: costWon, margin: margin, rate: marginRate, commission: commission }
+    };
+  }
+
+  /* ============================== messages ============================== */
+  function signLine() {
+    var parts = [];
+    if (settings.mgrName) parts.push(settings.mgrName);
+    if (settings.mgrBranch) parts.push('(' + settings.mgrBranch + ')');
+    if (settings.mgrPhone) parts.push(settings.mgrPhone);
+    return parts.join(' ');
+  }
+  function adLinksText(v) {
+    var ads = getAds(v);
+    var out = [];
+    SITE_META.forEach(function (m) { if (ads[m.key]) out.push(m.name.replace('회사 사이트 A', 'BPS').replace('회사 사이트 B', '바바리안') + ' ' + ads[m.key]); });
+    return out.join(' / ');
+  }
+  function perfLine(v) {
+    var p = v.perf;
+    return '침수 ' + p.flood + ' · 전손 ' + p.total + ' · 내차피해 ' + p.damage + ' · 교환부위 ' + p.replace;
+  }
+  function buildVehicleMsg(v) {
+    var incoming = v.kind === 'incoming';
+    var L = [];
+    if (incoming) {
+      L.push('[BPS 인증중고 · 곧 입고 예정] ' + v.brand + ' ' + v.name);
+      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+      L.push('· 예상 판매가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원 (상품화 후 확정)');
+      L.push('· 예상 입고일 ' + kDate(v.eta) + ' · ' + v.status);
+      L.push('· ' + v.memo);
+    } else {
+      L.push('[BPS 인증중고] ' + v.brand + ' ' + v.name);
+      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+      L.push('· 판매가 ' + manStr(v.price * 10000) + '만원 · BPS 12개월 책임보증 포함');
+      L.push('· 성능·이력: ' + perfLine(v));
+      var insp = getInsp(v).filter(function (it) { return it.st === '진행중' || it.st === '필요'; }).map(function (it) { return it.k + ' ' + it.st; });
+      if (insp.length) L.push('· 상품화: ' + insp.join(', '));
+    }
+    var links = adLinksText(v);
+    if (links) L.push('· 광고: ' + links);
+    L.push('· 문의: ' + signLine());
+    L.push('※ 실제 재고·성능지는 상담 시 최신본으로 확인해 드려요.');
+    return L.filter(function (x) { return x.replace(/·\s*/g, '').trim().length > 0; }).join('\n');
+  }
+
+  function quoteLines() {
+    var c = calcQuote(), v = c.v;
+    var L = [];
+    var incoming = v.kind === 'incoming';
+    L.push('[BPS 인증중고 견적] ' + v.brand + ' ' + v.name + (incoming ? ' (입고 예정)' : ''));
+    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+    L.push('· 판매가 ' + manStr(c.priceWon) + '만원' + (incoming ? ' (예상가 기준)' : '') + ' · BPS 12개월 책임보증 포함');
+    L.push('');
+    L.push('[총 구입 비용 · 현금 기준 · ' + c.region.id + ' 등록]');
+    L.push('· 차량가 ' + manStr(c.priceWon) + '만원');
+    L.push('· 취득세 ' + manStr(c.tax.due) + '만원' + (c.tax.relief ? ' (감면 ' + manStr(c.tax.relief) + '만원 반영)' : ''));
+    L.push('· 공채 실부담 ' + manStr(c.bondCost) + '만원 (' + c.region.id + ' ' + c.region.bond + ' ' + c.bond.ratePct + '% 기준)');
+    L.push('· 등록 부대비 ' + manStr(c.stamp + c.plateFee + c.adminFee) + '만원 (증지·인지, 번호판, 관리비용)');
+    L.push('· BPS 보증(EW) ' + (c.ewAmt ? manStr(c.ewAmt) + '만원 (' + ewLabel(q.ew) + ')' : ewLabel(q.ew) + ' 0원'));
+    if (c.tradeWon > 0) L.push('· 트레이드인 차감 −' + manStr(c.tradeWon) + '만원' + (q.tradeMemo ? ' (' + q.tradeMemo + ')' : ''));
+    L.push('= 총 ' + manStr(c.cash) + '만원');
+    L.push('');
+    L.push('[결제 방법]');
+    L.push('· 현금: ' + manStr(c.cash) + '만원');
+    L.push('· 할부(선수금 ' + q.hp.downPct + '%·' + q.hp.months + '개월·연 ' + q.hp.rate + '%): 월 ' + manStr(c.hp.monthly) + '만원');
+    L.push('· 운용리스(보증금 ' + q.ls.depositPct + '%·잔존 ' + q.ls.residPct + '%·' + q.ls.months + '개월·연 ' + q.ls.rate + '%): 월 ' + manStr(c.ls.monthly) + '만원 (취득세·부대비 별도)');
+    L.push('');
+    L.push('※ 취득세 감면·공채율은 등록 지자체와 등록일 기준에 따라 달라질 수 있어요.');
+    L.push('※ 할부·리스는 참고 계산이며 금융사 심사 조건에 따라 달라집니다.');
+    L.push('담당: ' + signLine());
+    return L.join('\n');
+  }
+
+  function inspectSummary(v) {
+    var insp = getInsp(v);
+    var L = [];
+    L.push('[상품화팀 검수 요약] ' + v.brand + ' ' + v.name + ' · ' + v.plate);
+    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color + ' · ' + v.fuel);
+    L.push('· 상태: ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : v.status) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : ''));
+    L.push('');
+    L.push('[특이사항 & 사고내역]');
+    Object.keys(v.special).forEach(function (k) { L.push('· ' + k + ': ' + v.special[k]); });
+    L.push('');
+    L.push('[상품화 필요 항목]');
+    insp.forEach(function (it) { L.push('· ' + it.k + ': ' + it.st + (it.m ? ' — ' + it.m : '')); });
+    L.push('');
+    L.push('[광고 링크]');
+    var ads = getAds(v), any = false;
+    SITE_META.forEach(function (m) { if (ads[m.key]) { any = true; L.push('· ' + m.name + ': ' + ads[m.key]); } });
+    if (!any) L.push('· 미등록');
+    L.push('');
+    L.push('※ [연동 예시] 예시 검수 데이터 · 실제 상품화팀 검수 자료는 연동·첨부 후 확정됩니다.');
+    return L.join('\n');
+  }
+
+  function docCss() {
+    return '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;color:#191F28;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '.page{max-width:760px;margin:0 auto;padding:22px 24px 30px}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #191F28;padding-bottom:10px;margin-bottom:18px}' +
+      '.top .brand{font-size:14pt;font-weight:800;letter-spacing:.02em}.top .brand small{display:block;font-size:8.5pt;font-weight:600;color:#6B7684;letter-spacing:0}' +
+      '.top .meta{font-size:8.5pt;color:#6B7684;text-align:right;line-height:1.5}h1{font-size:17pt;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}' +
+      '.lead{font-size:9.5pt;color:#6B7684;margin:0 0 16px}.box{border:1px solid #DDE2E8;border-radius:10px;padding:12px 14px;margin-bottom:12px}' +
+      '.box h2{font-size:10.5pt;font-weight:800;margin:0 0 8px}.veh b{font-size:13pt;display:block}.veh span{font-size:9.5pt;color:#4B5563}' +
+      'table{width:100%;border-collapse:collapse;font-size:9.8pt}td{padding:5px 0;vertical-align:top}td.k{color:#6B7684;width:44%}td.v{text-align:right;font-weight:700;white-space:nowrap}' +
+      'tr.sep td{border-top:1px solid #E5E8EB}tr.total td{border-top:2px solid #191F28;padding-top:9px;font-size:12pt;font-weight:800}' +
+      '.big{font-size:15pt;font-weight:800;color:#1D64D8;margin:6px 0 2px}.badge{display:inline-block;font-size:8pt;font-weight:700;padding:2px 7px;border-radius:99px;background:#F2F4F6;color:#5A6675;margin-left:5px;vertical-align:2px}' +
+      '.note{font-size:8.5pt;color:#6B7684;line-height:1.55;margin-top:10px}.sign{margin-top:18px;border-top:1px solid #DDE2E8;padding-top:10px;font-size:9.5pt}.sign b{font-size:11pt}' +
+      '.prtbar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#F2F4F6;border-bottom:1px solid #DDE2E8;padding:10px 12px}' +
+      '.prt{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;padding:11px 22px;min-height:44px;cursor:pointer;font-family:inherit}' +
+      '.prt:active{transform:scale(.97)}.prttip{font-size:11px;color:#4E5A68}' +
+      '@media print{.prtbar{display:none !important}.page{padding:0;max-width:none}}';
+  }
+  function docShell(title, body, printBtn) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + docCss() + '</style></head><body>' +
+      (printBtn ? '<div class="prtbar"><button type="button" class="prt" onclick="window.print()">인쇄 / PDF 저장</button><span class="prttip">PC는 인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</span></div>' : '') +
+      '<div class="page">' + body + '</div></body></html>';
+  }
+  function docTop(sub, date) {
+    return '<div class="top"><div class="brand">BMW BPS<small>바바리안 모터스 인증중고</small></div><div class="meta">' + esc(sub) + '<br>' + esc(date) + '</div></div>';
+  }
+
+  function buildQuoteA4() {
+    var c = calcQuote(), v = c.v;
+    var stats = (v.kind === 'incoming' ? '검수중 · 매입예정' : v.status);
+    var rows = [
+      ['차량가', won(c.priceWon), ''],
+      ['취득세 (' + Math.round(c.tax.rate * 100) + '%' + (c.tax.relief ? ' · 감면 −' + won(c.tax.relief) : '') + ')', won(c.tax.due), 'sep'],
+      ['공채 실부담 (' + esc(c.region.id) + ' ' + esc(c.region.bond) + ' ' + c.bond.ratePct + '% · 할인율 ' + q.bondDisc + '%)', won(c.bondCost), ''],
+      ['증지·인지', won(c.stamp), ''],
+      ['번호판 교체', c.plateFee ? won(c.plateFee) : '—', ''],
+      ['관리비용 · 등록대행', won(c.adminFee), ''],
+      ['BPS 보증(EW) — ' + esc(ewLabel(q.ew)), c.ewAmt ? won(c.ewAmt) : '0원', ''],
+      ['트레이드인 차감' + (q.tradeMemo ? ' (' + esc(q.tradeMemo) + ')' : ''), c.tradeWon ? '−' + won(c.tradeWon) : '—', '']
+    ].map(function (r) { return '<tr class="' + r[2] + '"><td class="k">' + r[0] + '</td><td class="v">' + r[1] + '</td></tr>'; }).join('');
+    var fin = [
+      ['현금 일시불', won(c.cash)],
+      ['할부 · 선수금 ' + q.hp.downPct + '% · ' + q.hp.months + '개월 · 연 ' + q.hp.rate + '%', '월 ' + won(c.hp.monthly) + ' (총 ' + won(c.hp.total) + ')'],
+      ['운용리스 · 보증금 ' + q.ls.depositPct + '% · 잔존 ' + q.ls.residPct + '% · ' + q.ls.months + '개월 · 연 ' + q.ls.rate + '%', '월 ' + won(c.ls.monthly) + ' (보증금 ' + won(c.ls.deposit) + ' 별도 · 취득세·부대비 별도)']
+    ].map(function (r) { return '<tr class="sep"><td class="k">' + r[0] + '</td><td class="v" style="white-space:normal">' + r[1] + '</td></tr>'; }).join('');
+    var body = docTop('BPS 판매 견적서', ymd()) +
+      '<h1>BPS 인증중고 판매 견적서</h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' <span class="badge">연동 예시</span></p>' +
+      '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span></div>' +
+      '<div class="box"><h2>총 구입 비용 (현금 기준 · ' + esc(c.region.id) + ' 등록)</h2><table>' + rows +
+      '<tr class="total"><td class="k">총 결제금액</td><td class="v">' + won(c.cash) + '</td></tr></table></div>' +
+      '<div class="box"><h2>결제 방법 비교</h2><table>' + fin + '</table><p class="note">할부·운용리스는 참고 계산이며 금융사 심사 조건(신용등급, 차량 연식·주행거리 등)에 따라 달라질 수 있어요. 운용리스는 보증금·취득세·등록 부대비가 별도입니다.</p></div>' +
+      '<p class="note">※ 본 견적서는 [연동 예시] 차량 기준 참고 견적입니다. 취득세 감면과 공채 매입률은 등록 지자체·등록일 고시에 따라 달라질 수 있으며, 최종 금액은 등록 시 확정됩니다.<br>※ BPS 인증중고는 BPS 기준에 따라 상품화된 차량으로 12개월 책임 보증 수리를 제공합니다. (위탁 차량 제외)</p>' +
+      '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
+    return docShell('BPS 판매 견적서 · ' + v.plate, body, true);
+  }
+
+  function buildInspectReport(v) {
+    var insp = getInsp(v);
+    var sp = Object.keys(v.special).map(function (k) { return '<tr><td class="k">' + esc(k) + '</td><td class="v" style="white-space:normal">' + esc(v.special[k]) + '</td></tr>'; }).join('');
+    var ck = insp.map(function (it) { return '<tr><td class="k">' + esc(it.k) + '</td><td class="v" style="white-space:normal">' + esc(it.st) + (it.m ? ' · ' + esc(it.m) : '') + '</td></tr>'; }).join('');
+    var body = docTop('상품화팀 검수 리포트', ymd()) +
+      '<h1>상품화팀 검수 리포트 <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + '</p>' +
+      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.trim) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : '') + '</span></div>' +
+      '<div class="box"><h2>특이사항 &amp; 사고내역</h2><table>' + sp + '</table></div>' +
+      '<div class="box"><h2>상품화 필요 항목 체크리스트</h2><table>' + ck + '</table></div>' +
+      '<div class="box"><h2>첨부 검수사진</h2><p class="note" style="margin:0">검수사진 ' + ups(v.id, 'insp').length + '건 첨부' + (ups(v.id, 'insp').length ? ' (' + esc(ups(v.id, 'insp').map(function (u) { return u.name; }).join(', ')) + ')' : ' · 연동/첨부 대기') + '. 사진 파일은 차량 상세 화면의 갤러리에서 개별·전체 저장할 수 있어요.</p></div>' +
+      '<p class="note">※ 본 리포트는 [연동 예시] 데이터 기준이며, 실제 상품화팀 검수 결과는 회사 검수 게시판 연동 또는 첨부 파일로 확정됩니다.</p>';
+    return docShell('BPS 검수 리포트 · ' + v.plate, body, true);
+  }
+
+  function buildVehicleDoc(v) {
+    var ads = getAds(v);
+    var adRows = SITE_META.map(function (m) { return '<tr><td class="k">' + esc(m.name) + ' <small>' + esc(m.sub) + '</small></td><td class="v" style="white-space:normal">' + (ads[m.key] ? esc(ads[m.key]) : '미등록') + '</td></tr>'; }).join('');
+    var sp = Object.keys(v.special).map(function (k) { return '<tr><td class="k">' + esc(k) + '</td><td class="v" style="white-space:normal">' + esc(v.special[k]) + '</td></tr>'; }).join('');
+    var ck = getInsp(v).map(function (it) { return '<tr><td class="k">' + esc(it.k) + '</td><td class="v" style="white-space:normal">' + esc(it.st) + (it.m ? ' · ' + esc(it.m) : '') + '</td></tr>'; }).join('');
+    var body = docTop('차량 요약 문서', ymd()) +
+      '<h1>' + esc(v.brand) + ' ' + esc(v.name) + ' <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + (v.kind === 'incoming' ? ' · 예상 판매가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원 · 예상 입고 ' + kDate(v.eta) : ' · 판매가 ' + manStr(v.price * 10000) + '만원') + '</p>' +
+      '<div class="box veh"><h2>차량 정보</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.trim) + '</span></div>' +
+      '<div class="box"><h2>성능지 · 사고/보험이력 요약</h2><table><tr><td class="k">침수</td><td class="v">' + esc(v.perf.flood) + '</td></tr><tr><td class="k">전손</td><td class="v">' + esc(v.perf.total) + '</td></tr><tr><td class="k">내차피해</td><td class="v">' + esc(v.perf.damage) + '</td></tr><tr><td class="k">교환부위</td><td class="v">' + esc(v.perf.replace) + '</td></tr></table><p class="note">성능점검기록부 첨부 ' + ups(v.id, 'doc').length + '건 · 실제 성능지·보험이력은 연동 또는 첨부 후 확정됩니다.</p></div>' +
+      '<div class="box"><h2>상품화팀 검수 — 특이사항</h2><table>' + sp + '</table></div>' +
+      '<div class="box"><h2>상품화 체크리스트</h2><table>' + ck + '</table></div>' +
+      '<div class="box"><h2>광고 링크</h2><table>' + adRows + '</table></div>' +
+      (v.kind === 'incoming' ? '<div class="box"><h2>선점 · 상담 문의 메모</h2><p style="margin:0;font-size:9.8pt">' + esc(v.memo) + '</p></div>' : '') +
+      '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
+    return docShell('BPS 차량 요약 · ' + v.plate, body, true);
+  }
+
+  /* ============================== clipboard & download ============================== */
+  var copyBuf = '';
+  function openCopySheet(text, label) {
+    copyBuf = text;
+    var ta = $('#copyText');
+    if (ta) ta.value = text;
+    var hi = $('#copyHint');
+    if (hi) hi.innerHTML = '<b>' + esc(label || '보낼 문구') + '</b> — 아래 문구를 그대로 복사해 고객 카톡·문자에 붙여 넣어 보내세요.' +
+      (settings.mgrPhone ? ' (보내는 사람: ' + esc(signLine()) + ')' : '');
+    openSheet('sheetCopy');
+    setTimeout(function () {
+      try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) { }
+    }, 120);
+  }
+  function copyText(t, okMsg, sheetLabel) {
+    /* 픽클 화면(웹뷰)에서는 클립보드 API가 막혀 있어, 선택 복사(execCommand)를 먼저 시도하고
+       실패하면 전체 선택된 문구 시트를 열어 길게 눌러 복사할 수 있게 해요. */
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) toast(okMsg || '복사했어요');
+    else openCopySheet(t, sheetLabel || okMsg || '보낼 문구');
+  }
+  function downloadBlob(name, text, type) {
+    try {
+      var blob = new Blob([text], { type: type || 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } a.remove(); }, 2000);
+      return true;
+    } catch (e) { toast('다운로드가 안 됐어요'); return false; }
+  }
+  function openDocPrint(name, html) {
+    /* 웹(GitHub Pages): 새 탭에 A4 문서를 띄워 「인쇄 / PDF 저장」 버튼(window.print)으로 인쇄·PDF 저장.
+       팝업이 막히면 기존처럼 HTML 파일 다운로드로 대체한다. */
+    try {
+      var w = window.open('', '_blank');
+      if (w) {
+        try {
+          w.document.open();
+          w.document.write(html);
+          w.document.close();
+          try { w.focus(); } catch (e) { }
+          return 'window';
+        } catch (e) { try { w.close(); } catch (e2) { } }
+      }
+    } catch (e) { }
+    return downloadBlob(name, html) ? 'download' : 'fail';
+  }
+  function docToast(res, label) {
+    toast(res === 'window' ? (label + '를 새 탭에 열었어요 · 「인쇄 / PDF 저장」 버튼을 누르세요')
+      : res === 'download' ? (label + '를 내려받았어요 · 파일을 열어 인쇄하세요')
+      : '인쇄 문서를 만들지 못했어요');
+  }
+  function downloadUrl(name, url) {
+    var a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); }, 800);
+  }
+  function safeName(s) { return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '-').replace(/-+/g, '-'); }
+
+  /* ============================== tabs ============================== */
+  function switchTab(tab) {
+    S.tab = tab; ssSet('bpss:tab', tab);
+    ['stock', 'quote', 'saved', 'set'].forEach(function (t) {
+      var p = $('#p-' + t); if (p) p.hidden = (t !== tab);
+    });
+    $$('.tb').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (tab === 'saved') renderSaved();
+    if (tab === 'quote') updateQuoteOutputs();
+    if (tab === 'set') applySettingsStatus();
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================== ① 재고 ============================== */
+  function matchStatus(v, st) {
+    if (st === '전체') return true;
+    if (st === '매입예정·검수중') return v.kind === 'incoming';
+    return v.kind === 'stock' && v.status === st;
+  }
+  function matchGroup(v, gr) { return gr === '전체' || v.group === gr; }
+  function matchSearch(v, text) {
+    if (!text) return true;
+    var hay = [v.plate, v.brand, v.name, v.trim, v.color, String(v.year), v.status, v.group, v.fuel, v.kind === 'incoming' ? '매입예정 검수중' : ''].join(' ').toLowerCase();
+    return text.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+  }
+  function statusBadge(v) {
+    if (v.kind === 'incoming') return '<span class="badge st-incoming"><i></i>검수중 · 매입예정</span>';
+    var cls = v.status === '판매가능' ? 'st-free' : v.status === '전시중' ? 'st-show' : v.status === '상품화중' ? 'st-prep' : 'st-cont';
+    return '<span class="badge ' + cls + '"><i></i>' + esc(v.status) + '</span>';
+  }
+  function renderChips() {
+    var counts = {};
+    STATUS_LIST.forEach(function (st) { counts[st] = VEHICLES.filter(function (v) { return matchStatus(v, st); }).length; });
+    $('#chipStatus').innerHTML = STATUS_LIST.map(function (st) {
+      var warm = st === '매입예정·검수중';
+      return '<button type="button" class="chip' + (warm ? ' warm' : '') + (S.st === st ? ' on' : '') + '" data-st="' + esc(st) + '" aria-pressed="' + (S.st === st) + '">' + esc(st) + ' <em>' + counts[st] + '</em></button>';
+    }).join('');
+    var gcounts = {};
+    GROUP_LIST.forEach(function (gr) { gcounts[gr] = VEHICLES.filter(function (v) { return matchGroup(v, gr); }).length; });
+    $('#chipGroup').innerHTML = GROUP_LIST.map(function (gr) {
+      return '<button type="button" class="chip' + (S.gr === gr ? ' on' : '') + '" data-gr="' + esc(gr) + '" aria-pressed="' + (S.gr === gr) + '">' + esc(gr) + ' <em>' + gcounts[gr] + '</em></button>';
+    }).join('');
+  }
+  function renderStock() {
+    renderChips();
+    var list = VEHICLES.filter(function (v) { return matchStatus(v, S.st) && matchGroup(v, S.gr) && matchSearch(v, S.sq); });
+    var inc = list.filter(function (v) { return v.kind === 'incoming'; }).length;
+    $('#stockCount').innerHTML = '총 <b>' + list.length + '대</b> · 정식 재고 <b>' + (list.length - inc) + '</b> · 매입예정·검수중 <b>' + inc + '</b> <span class="badge ex">연동 예시</span>';
+    if (!list.length) {
+      $('#vehGrid').innerHTML = '<div class="card empty">조건에 맞는 예시 차량이 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    $('#vehGrid').innerHTML = list.map(function (v) {
+      var img = phThumb(v.photos[0], v.brand + ' ' + v.name);
+      var incm = v.kind === 'incoming';
+      return '<article class="veh-card" role="button" tabindex="0" data-act="open-veh" data-vid="' + v.id + '" aria-label="' + esc(v.brand + ' ' + v.name + ' 상세 보기') + '">' +
+        '<div class="veh-thumb"><img src="' + img + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지" loading="lazy">' +
+        '<div class="badges"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '</div></div>' +
+        '<div class="veh-body">' +
+        '<span class="veh-brand">' + esc(v.brand) + (v.group !== v.brand ? ' · ' + esc(v.group) : '') + '</span>' +
+        '<h3 class="veh-name">' + esc(v.name) + '</h3>' +
+        '<p class="veh-meta">' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + '</p>' +
+        (incm
+          ? '<div class="veh-foot"><span class="veh-price">' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small></span><span class="veh-eta">입고 ' + kDate(v.eta) + '</span></div>'
+          : '<div class="veh-foot"><span class="veh-price">' + fmt(v.price) + '<small>만원</small></span><span class="veh-ew">BPS 보증 12개월</span></div>') +
+        '</div></article>';
+    }).join('');
+  }
+
+  /* ============================== 차량 상세 시트 ============================== */
+  var sheetVid = null;
+  function openSheet(id) { var el = $('#' + id); if (el) { el.hidden = false; document.body.style.overflow = 'hidden'; } }
+  function closeSheets() {
+    ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
+    document.body.style.overflow = '';
+  }
+  function openVeh(vid) {
+    sheetVid = vid;
+    renderSheet();
+    openSheet('sheetVeh');
+    var sc = $('#vehSheetBody'); if (sc) sc.scrollTop = 0;
+  }
+  function galHtml(v, kind, title) {
+    var list = ups(v.id, kind);
+    var labels = kind === 'photo' ? v.photos : v.inspPhotos;
+    var slides = '';
+    list.forEach(function (u, i) {
+      slides += '<div class="shot"><img src="' + u.url + '" alt="' + esc(u.name) + '"><span class="shot-lb">첨부 · ' + esc(u.name) + '</span>' +
+        '<button type="button" class="shot-save" data-act="dl-photo" data-vid="' + v.id + '" data-kind="up-' + kind + '" data-idx="' + i + '">저장</button></div>';
+    });
+    labels.forEach(function (lb, i) {
+      slides += '<div class="shot"><img src="' + ph(lb, v.brand + ' ' + v.name) + '" alt="' + esc(lb) + ' 예시 이미지">' +
+        '<span class="shot-lb">' + esc(lb) + '</span>' +
+        '<button type="button" class="shot-save" data-act="dl-photo" data-vid="' + v.id + '" data-kind="' + kind + '" data-idx="' + i + '">저장</button></div>';
+    });
+    return '<div class="gal" role="group" aria-label="' + esc(title) + '">' + slides + '</div>' +
+      '<div class="gal-tools">' +
+      '<label class="btn subtle file-btn"><svg class="ic" aria-hidden="true"><use href="#ic-' + (kind === 'photo' ? 'image' : 'upload') + '"></use></svg>' + (kind === 'photo' ? '사진 추가' : '검수사진 첨부') +
+      '<input type="file" accept="image/*" multiple data-file="' + kind + '" data-vid="' + v.id + '" aria-label="' + esc(title) + ' 파일 추가"></label>' +
+      '<button type="button" class="btn subtle" data-act="dl-all" data-vid="' + v.id + '" data-kind="' + kind + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>전체 저장</button>' +
+      '<a class="btn ghost sm" href="prompt:BPS 판매·재고 데스크 ' + esc(v.plate) + ' 차량의 ' + (kind === 'photo' ? '차량 사진' : '상품화팀 검수 사진') + '을 회사 사이트·검수 게시판에서 가져와 채워 줘.">연동 요청</a>' +
+      '</div>' +
+      '<p class="hint">개별 저장은 사진 오른쪽 <b>저장</b>, 전체는 <b>전체 저장</b>을 누르면 파일로 내려받아요. 아이폰 사진 앱에는 길게 눌러 저장할 수 있어요. 첨부 사진은 이 화면 미리보기용이라 새로고침 후 다시 첨부해요.</p>';
+  }
+
+  function renderSheet() {
+    var v = findVeh(sheetVid);
+    if (!v) return;
+    var incm = v.kind === 'incoming';
+    var ads = getAds(v);
+    var insp = getInsp(v);
+    var docs = ups(v.id, 'doc');
+    var h = [];
+
+    $('#sheetVehTitle').textContent = v.plate + ' · ' + v.brand + ' ' + v.name;
+
+    // head
+    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '<span class="badge grp">' + esc(v.group) + '</span></div>' +
+      '<h3>' + esc(v.brand) + ' ' + esc(v.name) + '</h3>' +
+      '<p class="vd-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + '</p></div>' +
+      '<div class="vd-price"><b>' + (incm ? manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small>' : fmt(v.price) + '<small>만원</small>') + '</b><span>' + (incm ? '예상 판매가 범위' : '판매가 · BPS 보증 12개월 포함') + '</span></div></div>');
+    h.push('<div class="factgrid">' +
+      '<div class="fact"><span>색상</span><b>' + esc(v.color.split('/')[0].trim()) + '</b></div>' +
+      '<div class="fact"><span>트림</span><b>' + esc(v.trim.split('·')[0].trim()) + '</b></div>' +
+      '<div class="fact"><span>' + (incm ? '예상 입고일' : '입고일') + '</span><b>' + (incm ? kDate(v.eta) : dateLabel(v.arrived)) + '</b></div>' +
+      '<div class="fact"><span>전시장</span><b>' + esc(v.place) + '</b></div>' +
+      '<div class="fact"><span>BPS 보증</span><b>12개월 포함</b></div>' +
+      '<div class="fact"><span>실시간 재고</span><b>이직 후 연동</b></div>' +
+      '</div>');
+
+    // incoming card
+    if (incm) {
+      h.push('<div class="card"><div class="card-head"><h3>매입예정 · 검수중</h3><span class="badge st-incoming"><i></i>검수중 · 매입예정</span></div>' +
+        '<div class="kv">' +
+        '<div class="row"><span class="k">예상 입고일</span><span class="v">' + kDate(v.eta) + '</span></div>' +
+        '<div class="row"><span class="k">예상 판매가 범위</span><span class="v">' + manStr(v.priceMin * 10000) + ' ~ ' + manStr(v.priceMax * 10000) + '만원</span></div>' +
+        '<div class="row"><span class="k">선점·상담 문의 메모</span><span class="v">' + esc(v.memo) + '</span></div>' +
+        '</div>' +
+        '<div class="gal-tools"><button type="button" class="btn primary sm" data-act="copy-incoming" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 안내 문구 복사 (곧 입고 예정)</button></div>' +
+        '<p class="hint">정식 재고 등록 전이라 <b>계약금 예약은 상품화 완료 후</b> 진행돼요. 원하는 고객이 있으면 입고 전 미리 상담·선점 접수해 두세요.</p></div>');
+    }
+
+    // photo gallery
+    h.push('<div class="card"><div class="card-head"><h3>차량 사진</h3><span class="sec-note">예시 3장 · 직접 추가 가능</span></div>' + galHtml(v, 'photo', '차량 사진') + '</div>');
+
+    // 상품화팀 검수 자료
+    var stCount = { '완료': 0, '진행중': 0, '필요': 0 };
+    insp.forEach(function (it) { stCount[it.st] = (stCount[it.st] || 0) + 1; });
+    var spRows = Object.keys(v.special).map(function (k) {
+      return '<div class="row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v.special[k]) + '</span></div>';
+    }).join('');
+    var ckRows = insp.map(function (it) {
+      var cls = it.st === '완료' ? 'done' : it.st === '진행중' ? 'wip' : 'need';
+      return '<div class="insp-item"><span class="nm">' + esc(it.k) + '</span><span class="mm">' + esc(it.m || '') + '</span>' +
+        '<button type="button" class="st-btn ' + cls + '" data-act="cycle-insp" data-vid="' + v.id + '" data-k="' + esc(it.k) + '" aria-label="' + esc(it.k) + ' 상태 변경 (' + esc(it.st) + ')" title="눌러서 상태 변경">' + esc(it.st) + '</button></div>';
+    }).join('');
+    h.push('<div class="card"><div class="card-head"><h3>상품화팀 검수 자료</h3><span class="badge ex">연동 예시</span></div>' +
+      '<div class="sub-head"><span>검수사진 갤러리</span><span class="sec-note">상품화팀 업로드 슬롯 · ' + ups(v.id, 'insp').length + '건 첨부</span></div>' +
+      galHtml(v, 'insp', '상품화팀 검수사진') +
+      '<div class="sub-head"><span>특이사항 &amp; 사고내역</span><span class="sec-note">교환·판금·도색·침수·경고등</span></div>' +
+      '<div class="kv">' + spRows + '</div>' +
+      '<div class="sub-head"><span>상품화 필요 항목 체크리스트</span><span class="sec-note">완료 ' + stCount['완료'] + ' · 진행중 ' + stCount['진행중'] + ' · 필요 ' + stCount['필요'] + '</span></div>' +
+      '<div class="insp-list">' + ckRows + '</div>' +
+      '<p class="hint">상태 배지를 누르면 <b>완료 → 진행중 → 필요</b> 순서로 바뀌고 자동 저장돼요. 예상 소요 메모는 항목 옆에 표시됩니다.</p>' +
+      '<div class="gal-tools">' +
+      '<button type="button" class="btn" data-act="dl-inspect" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>검수 리포트 다운로드(.html)</button>' +
+      '<button type="button" class="btn" data-act="copy-inspect" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>전체 요약 복사</button>' +
+      '</div></div>');
+
+    // 성능지 · 사고/보험이력
+    h.push('<div class="card"><div class="card-head"><h3>성능지 · 사고/보험이력</h3>' + (docs.length ? '<span class="badge blue">첨부 ' + docs.length + '건</span>' : '<span class="badge mis"><i></i>미연동 · 첨부 대기</span>') + '</div>' +
+      '<div class="kv">' +
+      '<div class="row"><span class="k">침수</span><span class="v">' + esc(v.perf.flood) + '</span></div>' +
+      '<div class="row"><span class="k">전손</span><span class="v">' + esc(v.perf.total) + '</span></div>' +
+      '<div class="row"><span class="k">내차피해</span><span class="v">' + esc(v.perf.damage) + '</span></div>' +
+      '<div class="row"><span class="k">교환부위</span><span class="v">' + esc(v.perf.replace) + '</span></div>' +
+      '</div>' +
+      '<div class="gal-tools">' +
+      '<label class="btn subtle file-btn"><svg class="ic" aria-hidden="true"><use href="#ic-upload"></use></svg>성능점검기록부 · 보험이력 첨부 (PDF·사진)' +
+      '<input type="file" accept=".pdf,image/*" multiple data-file="doc" data-vid="' + v.id + '" aria-label="성능지·보험이력 파일 첨부"></label>' +
+      '</div>' +
+      (docs.length ? '<div class="doclist">' + docs.map(function (d, i) {
+        return '<div class="doc"><span class="dn">' + esc(d.name) + '</span><span class="ds">' + fmt(Math.round(d.size / 1024)) + 'KB</span>' +
+          '<button type="button" class="iconbtn" data-act="dl-doc" data-vid="' + v.id + '" data-idx="' + i + '" aria-label="' + esc(d.name) + ' 저장"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg></button>' +
+          '<button type="button" class="iconbtn" data-act="rm-doc" data-vid="' + v.id + '" data-idx="' + i + '" aria-label="' + esc(d.name) + ' 삭제"><svg class="ic" aria-hidden="true"><use href="#ic-trash"></use></svg></button></div>';
+      }).join('') + '</div>' : '') +
+      '<p class="hint">실제 성능점검기록부·보험이력 PDF는 <b>회사 사이트 연동 또는 파일 첨부</b> 후 확정돼요. 지금 보이는 요약은 <b>[연동 예시]</b>예요. 첨부 파일은 이 화면 미리보기·저장용이며 새로고침 후 다시 첨부해요.</p></div>');
+
+    // 광고 링크
+    var adRows = SITE_META.map(function (m) {
+      var url = ads[m.key] || '';
+      return '<div class="adrow"><div class="at"><span class="an">' + esc(m.name) + ' <small>' + esc(m.sub) + '</small></span>' + (url ? '<span class="badge blue">등록됨</span>' : '<span class="badge mis">미등록</span>') + '</div>' +
+        '<div class="ad-edit"><input type="url" class="ctl" data-ad-input="' + m.key + '" data-vid="' + v.id + '" value="' + esc(url) + '" placeholder="광고 URL 입력 · 비우면 미등록" inputmode="url" autocomplete="off" spellcheck="false" aria-label="' + esc(m.name) + ' 광고 URL">' +
+        '<button type="button" class="btn sm primary" data-act="ad-save" data-vid="' + v.id + '" data-site="' + m.key + '">저장</button></div>' +
+        (url ? '<div class="abtns"><a class="btn sm" href="' + esc(url) + '" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-link"></use></svg>' + esc(m.name) + ' 광고 열기</a>' +
+          '<button type="button" class="btn sm subtle" data-act="ad-clear" data-vid="' + v.id + '" data-site="' + m.key + '">링크 지우기</button></div>' : '') +
+        '</div>';
+    }).join('');
+    h.push('<div class="card"><div class="card-head"><h3>현재 광고 중인 사이트 링크</h3><span class="sec-note">원탭 열기 · URL 수정</span></div>' + adRows +
+      '<p class="hint">기본 사이트 주소는 <b>연동 설정 → 광고 사이트 4곳 기본 URL</b>에서 바꿀 수 있어요. 실제 광고 URL은 회사 사이트 연동 후 자동으로 채워질 예정이에요.</p></div>');
+
+    $('#vehSheetBody').innerHTML = h.join('');
+
+    // foot action bar
+    $('#vehSheetFoot').innerHTML =
+      '<button type="button" class="btn primary wide" data-act="to-quote" data-vid="' + v.id + '">→ 이 차량으로 견적 만들기</button>' +
+      '<button type="button" class="btn" data-act="copy-veh" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 문구 복사</button>' +
+      '<button type="button" class="btn" data-act="sms-veh" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 보내기</button>' +
+      '<button type="button" class="btn" data-act="dl-veh-doc" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>문서/요약 저장</button>';
+  }
+
+  function handleFiles(input) {
+    var kind = input.getAttribute('data-file');
+    var vid = input.getAttribute('data-vid');
+    var files = Array.prototype.slice.call(input.files || []);
+    if (!files.length) return;
+    var list = ups(vid, kind);
+    files.forEach(function (f) {
+      var url = ''; try { url = URL.createObjectURL(f); } catch (e) { }
+      list.push({ name: f.name, size: f.size, url: url });
+    });
+    input.value = '';
+    toast(files.length + '개 첨부했어요');
+    if (sheetVid === vid) renderSheet();
+  }
+
+  /* ============================== ② 견적 ============================== */
+  function applyViewMode() {
+    var mode = S.viewMode === 'manager' ? 'manager' : 'customer';
+    $('#p-quote').setAttribute('data-view', mode);
+    $$('#viewbar button').forEach(function (b) {
+      var on = b.getAttribute('data-view') === mode;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function vehQuotePrice(v) { return v.kind === 'incoming' ? v.priceMin : v.price; }
+
+  function touchEwOptions(v) {
+    var base = EW_BASE[v.series] || 310000;
+    var sel = $('#qEw');
+    sel.innerHTML =
+      '<option value="included">기본 포함 · 12개월 (0원)</option>' +
+      '<option value="ew6">EW +6개월 (' + fmt(Math.round(base * 0.8 / 1000) * 1000) + '원)</option>' +
+      '<option value="ew12">EW +12개월 (' + fmt(base) + '원)</option>';
+    sel.value = q.ew;
+  }
+  function buildRegionOptions() {
+    var sel = $('#qRegion');
+    sel.innerHTML = REGIONS.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.id) + '</option>'; }).join('');
+    sel.value = q.region;
+  }
+  function syncQuoteInputs() {
+    var v = findVeh(q.vid);
+    $('#qPrice').value = q.price;
+    $('#qRegion').value = q.region;
+    $('#qPlate').checked = !!q.plate;
+    $('#qBondRate').value = q.bondRate === null ? '' : q.bondRate;
+    $('#qBondDisc').value = q.bondDisc;
+    $('#qAdminFee').value = q.adminFee;
+    $('#qTrade').value = q.trade;
+    $('#qTradeMemo').value = q.tradeMemo || '';
+    $('#qCost').value = q.cost;
+    $('#qMgrMemo').value = q.mgrMemo || '';
+    touchEwOptions(v);
+    $$('#qFinTabs .fin-tab').forEach(function (b) {
+      var on = b.getAttribute('data-fin') === q.finance;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderFinDetail();
+    updateQuoteOutputs();
+  }
+
+  function renderFinDetail() {
+    var box = $('#qFinDetail');
+    if (q.finance === 'cash') {
+      box.innerHTML = '<div class="rows" id="fdRows"></div>';
+    } else if (q.finance === 'install') {
+      box.innerHTML =
+        '<div class="grid3">' +
+        '<label class="fld" style="margin-top:0"><span>선수금 (%)</span><input type="number" id="fdHpDown" class="ctl" inputmode="decimal" min="0" max="90" step="1" value="' + q.hp.downPct + '"></label>' +
+        '<label class="fld" style="margin-top:0"><span>기간</span><span class="sel-wrap"><select id="fdHpMonths" class="ctl">' + [12, 24, 36, 48, 60, 72, 84].map(function (m) { return '<option value="' + m + '"' + (m === q.hp.months ? ' selected' : '') + '>' + m + '개월</option>'; }).join('') + '</select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span></label>' +
+        '<label class="fld" style="margin-top:0"><span>금리 (연 %)</span><input type="number" id="fdHpRate" class="ctl" inputmode="decimal" min="0" max="30" step="0.1" value="' + q.hp.rate + '"></label>' +
+        '</div>' +
+        '<div class="rows mt">' +
+        '<div class="row big"><span class="k">월 납입금</span><span class="v" id="fdHpMonthly">—</span></div>' +
+        '<div class="row"><span class="k">선수금</span><span class="v" id="fdHpDownW">—</span></div>' +
+        '<div class="row"><span class="k">할부원금 (선수금 제외 · 부대비용 포함)</span><span class="v" id="fdHpPrincipal">—</span></div>' +
+        '<div class="row"><span class="k">총 납입액</span><span class="v" id="fdHpTotal">—</span></div>' +
+        '<div class="row"><span class="k">총 이자</span><span class="v" id="fdHpInterest">—</span></div>' +
+        '</div>' +
+        '<p class="hint">원리금균등 상환 기준 참고 계산이에요. 실제 금리·한도는 금융사 심사(신용등급·차량 연식·주행거리)에 따라 달라져요.</p>';
+    } else {
+      box.innerHTML =
+        '<div class="grid3">' +
+        '<label class="fld" style="margin-top:0"><span>보증금 (%)</span><input type="number" id="fdLsDep" class="ctl" inputmode="decimal" min="0" max="90" step="1" value="' + q.ls.depositPct + '"></label>' +
+        '<label class="fld" style="margin-top:0"><span>잔존가치 (%)</span><input type="number" id="fdLsRes" class="ctl" inputmode="decimal" min="10" max="80" step="1" value="' + q.ls.residPct + '"></label>' +
+        '<label class="fld" style="margin-top:0"><span>기간</span><span class="sel-wrap"><select id="fdLsMonths" class="ctl">' + [12, 24, 36, 48, 60, 72].map(function (m) { return '<option value="' + m + '"' + (m === q.ls.months ? ' selected' : '') + '>' + m + '개월</option>'; }).join('') + '</select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span></label>' +
+        '</div>' +
+        '<div class="grid2"><label class="fld"><span>금리 (연 %)</span><input type="number" id="fdLsRate" class="ctl" inputmode="decimal" min="0" max="30" step="0.1" value="' + q.ls.rate + '"></label>' +
+        '<div class="fld"><span>잔존가치 금액</span><div class="ctl" id="fdLsResidW" style="display:flex;align-items:center">—</div></div></div>' +
+        '<div class="rows mt">' +
+        '<div class="row big"><span class="k">월 리스료</span><span class="v" id="fdLsMonthly">—</span></div>' +
+        '<div class="row"><span class="k">보증금</span><span class="v" id="fdLsDepW">—</span></div>' +
+        '<div class="row"><span class="k">총 납입액 (보증금 포함)</span><span class="v" id="fdLsTotal">—</span></div>' +
+        '<div class="row"><span class="k">취득세·공채·등록 부대비</span><span class="v" id="fdLsExtra">—</span></div>' +
+        '</div>' +
+        '<p class="hint">운용리스 참고 계산이에요. 취득세·공채·등록 부대비는 리스료와 별도로 고객이 부담해요. 만기 잔존가치·금리는 금융사 조건에 따라 달라져요.</p>';
+    }
+  }
+
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function updateQuoteOutputs() {
+    var c = calcQuote(), v = c.v;
+    var incm = v.kind === 'incoming';
+
+    // vehicle box
+    $('#qVehBox').innerHTML = '<img src="' + phThumb(v.photos[0], v.brand + ' ' + v.name) + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지">' +
+      '<div class="qi"><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + '</span>' +
+      '<small>' + (incm ? '검수중 · 매입예정 · 예상가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원' : esc(v.status) + ' · BPS 보증 12개월 포함') + '</small></div>';
+
+    // cost breakdown
+    var taxNote = '과세표준 ' + manStr(c.priceWon) + '만 × ' + Math.round(c.tax.rate * 100) + '% = ' + manStr(c.tax.gross) + '만원' + (c.tax.relief ? ' − ' + c.tax.relLabel : '');
+    var bondSub = c.bond.ratePct > 0
+      ? c.region.id + ' ' + c.region.bond + ' ' + c.bond.ratePct + '% → 매입액 ' + manStr(c.bond.face) + '만원 × 할인율 ' + q.bondDisc + '%' + (c.bond.relief ? ' (감면 ' + manStr(c.bond.relief) + '만원 반영)' : '')
+      : c.region.id + ' ' + c.region.bond + ' · ' + c.region.note;
+    var rows = [
+      ['차량가', won(c.priceWon), ''],
+      ['취득세 <small>' + esc(taxNote) + '</small>', won(c.tax.due), ''],
+      ['공채 실부담 <small>' + esc(bondSub) + '</small>', won(c.bondCost), ''],
+      ['증지·인지 <small>증지 1,000원 + 인지세 3,000원</small>', won(c.stamp), ''],
+      ['번호판 교체 <small>' + (q.plate ? '2줄 번호판' : '미체크 · 교체 안 함') + '</small>', q.plate ? won(c.plateFee) : '—', ''],
+      ['관리비용 · 등록대행', won(c.adminFee), ''],
+      ['BPS 보증(EW) <small>' + esc(ewLabel(q.ew)) + ' · ' + esc(v.series) + ' 시리즈</small>', c.ewAmt ? won(c.ewAmt) : '0원', ''],
+      ['트레이드인 차감' + (q.tradeMemo ? ' <small>' + esc(q.tradeMemo) + '</small>' : ''), c.tradeWon ? '−' + won(c.tradeWon) : '—', c.tradeWon ? 'neg' : '']
+    ];
+    $('#qBreak').innerHTML = rows.map(function (r) {
+      return '<div class="row ' + r[2] + '"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>';
+    }).join('') +
+      '<div class="row total"><span class="k">취득·등록 비용 합계</span><span class="v">' + won(c.extra) + '</span></div>';
+
+    $('#qTaxHint').innerHTML = (incm ? '<b>예상 판매가 기준</b> 참고 견적이에요. 실제 판매가 확정 시 차량가만 바꾸면 자동 재계산됩니다.<br>' : '') +
+      '취득세 ' + Math.round(c.tax.rate * 100) + '%' + (c.tax.relief ? ' · ' + c.tax.relLabel : '') + ' · 지역: <b>' + esc(c.region.id) + '</b> — ' + esc(c.region.note) + '.<br>공채율·감면은 2026년 이전등록 참고 기준이라 등록일·지자체 고시에 따라 달라질 수 있어요(직접 조정 가능).';
+
+    // hero
+    $('#qCashTotal').innerHTML = manStr(c.cash) + '<small>만원</small>';
+    $('#qHeroSub').textContent = v.brand + ' ' + v.name + ' · ' + (incm ? '예상가' : '판매가') + ' ' + manStr(c.priceWon) + '만원 · ' + c.region.id + ' 등록 · ' + (q.finance === 'cash' ? '현금' : q.finance === 'install' ? '할부' : '운용리스') + ' 선택';
+    $('#qAltHp').innerHTML = manStr(c.hp.monthly) + '<small>만원/월</small>';
+    $('#qAltLs').innerHTML = manStr(c.ls.monthly) + '<small>만원/월</small>';
+    $('#qSumRows').innerHTML =
+      '<div class="row"><span class="k">차량가</span><span class="v">' + won(c.priceWon) + '</span></div>' +
+      '<div class="row"><span class="k">취득세</span><span class="v">' + won(c.tax.due) + '</span></div>' +
+      '<div class="row"><span class="k">공채 · 등록 부대비</span><span class="v">' + won(c.bondCost + c.stamp + c.plateFee + c.adminFee) + '</span></div>' +
+      '<div class="row"><span class="k">BPS 보증(EW)</span><span class="v">' + (c.ewAmt ? won(c.ewAmt) : '0원') + '</span></div>' +
+      '<div class="row ' + (c.tradeWon ? 'neg' : '') + '"><span class="k">트레이드인 차감</span><span class="v">' + (c.tradeWon ? '−' + won(c.tradeWon) : '—') + '</span></div>' +
+      '<div class="row total"><span class="k">현금 총 결제금액</span><span class="v">' + won(c.cash) + '</span></div>';
+
+    $('#qMgrStrip').innerHTML = '<div class="row minor"><span class="k">예상 마진 (매니저 전용)</span><span class="v">' + won(c.mgr.margin) + ' · ' + c.mgr.rate.toFixed(1) + '%</span></div>' +
+      '<div class="row minor"><span class="k">판매수당 20% (참고)</span><span class="v">' + won(c.mgr.commission) + '</span></div>';
+
+    // finance tabs
+    setText('ftCash', manStr(c.cash) + '만');
+    setText('ftHp', '월 ' + manStr(c.hp.monthly) + '만');
+    setText('ftLs', '월 ' + manStr(c.ls.monthly) + '만');
+
+    // finance detail outputs
+    if (q.finance === 'cash') {
+      var fd = $('#fdRows');
+      if (fd) fd.innerHTML =
+        '<div class="row"><span class="k">차량가</span><span class="v">' + won(c.priceWon) + '</span></div>' +
+        '<div class="row"><span class="k">취득·등록 부대비용</span><span class="v">' + won(c.tax.due + c.feeSum) + '</span></div>' +
+        '<div class="row"><span class="k">BPS 보증(EW)</span><span class="v">' + (c.ewAmt ? won(c.ewAmt) : '0원') + '</span></div>' +
+        '<div class="row ' + (c.tradeWon ? 'neg' : '') + '"><span class="k">트레이드인 차감</span><span class="v">' + (c.tradeWon ? '−' + won(c.tradeWon) : '—') + '</span></div>' +
+        '<div class="row big total"><span class="k">현금 총 결제금액</span><span class="v">' + won(c.cash) + '</span></div>' +
+        '<p class="hint" style="margin-top:6px">취득세·공채·등록 부대비·BPS 보증 옵션·트레이드인까지 모두 반영된 금액이에요.</p>';
+    } else if (q.finance === 'install') {
+      setText('fdHpMonthly', won(c.hp.monthly) + ' / 월');
+      setText('fdHpDownW', won(c.hp.down));
+      setText('fdHpPrincipal', won(c.hp.principal));
+      setText('fdHpTotal', won(c.hp.total));
+      setText('fdHpInterest', won(c.hp.interest));
+    } else {
+      setText('fdLsMonthly', won(c.ls.monthly) + ' / 월');
+      setText('fdLsDepW', won(c.ls.deposit));
+      setText('fdLsTotal', won(c.ls.total));
+      setText('fdLsExtra', won(c.tax.due + c.feeSum + c.ewAmt));
+      setText('fdLsResidW', won(c.ls.resid));
+      var rw = $('#fdLsResidW'); if (rw) { rw.style.fontWeight = '800'; rw.style.fontSize = '15px'; }
+    }
+
+    // manager block
+    $('#qMgrOut').innerHTML =
+      '<div class="row"><span class="k">판매가 (트레이드인 차감 후)</span><span class="v">' + won(c.priceNet) + '</span></div>' +
+      '<div class="row"><span class="k">매입원가</span><span class="v">−' + won(c.mgr.cost) + '</span></div>' +
+      '<div class="row total"><span class="k">예상 마진</span><span class="v" style="color:' + (c.mgr.margin >= 0 ? 'var(--green-ink)' : 'var(--red-ink)') + '">' + won(c.mgr.margin) + '</span></div>' +
+      '<div class="row"><span class="k">마진율</span><span class="v">' + c.mgr.rate.toFixed(1) + '%</span></div>' +
+      '<div class="row"><span class="k">판매수당 20% (참고)</span><span class="v">' + won(c.mgr.commission) + '</span></div>';
+
+    if (!booting) saveDraft();
+  }
+
+  /* vehicle picker */
+  function openPicker() {
+    $('#pickBody').innerHTML = VEHICLES.map(function (v) {
+      var incm = v.kind === 'incoming';
+      return '<article class="veh-card" role="button" tabindex="0" data-act="pick-veh" data-vid="' + v.id + '" style="margin-bottom:10px;box-shadow:none;background:var(--fill)">' +
+        '<div class="veh-body" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+        '<div style="min-width:0"><span class="veh-brand">' + esc(v.brand) + (v.group !== v.brand ? ' · ' + esc(v.group) : '') + '</span>' +
+        '<h3 class="veh-name">' + esc(v.name) + '</h3>' +
+        '<p class="veh-meta">' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + '</p></div>' +
+        '<div style="text-align:right;flex:none"><div class="veh-price">' + (incm ? manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) : fmt(v.price)) + '<small>만원</small></div>' + statusBadge(v) + '</div>' +
+        '</div></div></article>';
+    }).join('');
+    openSheet('sheetPick');
+  }
+  function pickVehicle(vid) {
+    var v = findVeh(vid);
+    q.vid = v.id;
+    q.price = vehQuotePrice(v);
+    q.cost = v.cost;
+    touchEwOptions(v);
+    $('#qPrice').value = q.price;
+    $('#qCost').value = q.cost;
+    closeSheets();
+    updateQuoteOutputs();
+    toast(v.brand + ' ' + v.name + ' 차량을 선택했어요');
+  }
+
+  /* ============================== ③ 저장 견적 ============================== */
+  function loadSavedRecords() {
+    var ids = get('bpss:quotes:ids', []);
+    if (!Array.isArray(ids)) ids = [];
+    savedCache = ids.map(function (id) { var r = get('bpss:quote:' + id, null); return r; }).filter(Boolean);
+  }
+  function savedMatches(r, text, st) {
+    if (st !== '전체' && r.status !== st) return false;
+    if (!text) return true;
+    var s = r.snap || {};
+    var hay = [r.customer, r.memo, s.plate, s.brand, s.name, s.trim, String(s.year || '')].join(' ').toLowerCase();
+    return text.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+  }
+  function renderSaved() {
+    loadSavedRecords();
+    var counts = { '전체': savedCache.length };
+    SAVE_STATUS.forEach(function (st) { counts[st] = savedCache.filter(function (r) { return r.status === st; }).length; });
+    $('#savedFilters').innerHTML = ['전체'].concat(SAVE_STATUS).map(function (st) {
+      return '<button type="button" class="chip' + (S.svf === st ? ' on' : '') + '" data-svf="' + st + '" aria-pressed="' + (S.svf === st) + '">' + st + ' <em>' + counts[st] + '</em></button>';
+    }).join('');
+    $('#savedCount').textContent = savedCache.length + '건';
+    var list = savedCache.filter(function (r) { return savedMatches(r, S.svq, S.svf); });
+    if (!list.length) {
+      $('#savedList').innerHTML = '<div class="card empty">' + (savedCache.length ? '조건에 맞는 저장 견적이 없어요.' : '저장한 견적이 없어요.<br>견적 탭에서 <b>고객 견적 저장</b>을 누르면 여기에 모여요.') + '</div>';
+      return;
+    }
+    $('#savedList').innerHTML = list.map(function (r) {
+      var s = r.snap || {}, c = r.calc || {};
+      var stCls = r.status === '출고' ? 'st-free' : r.status === '계약대기' ? 'st-prep' : 'st-show';
+      var delArm = S.pendingDel === r.id;
+      return '<article class="card saved-card" data-sid="' + r.id + '">' +
+        '<div class="sv-top"><span class="badge ' + stCls + '"><i></i>' + esc(r.status) + '</span><span class="sv-date">' + stampLabel(r.savedAt) + '</span></div>' +
+        '<h3>' + esc(r.customer || '이름 없음') + ' · ' + esc(s.brand) + ' ' + esc(s.name) + '</h3>' +
+        '<p class="sv-meta">' + esc(s.plate) + ' · ' + (s.year || '') + '년 · ' + fmt(s.mileage || 0) + 'km · ' + esc(r.state ? (r.state.region || '') : '') + ' 등록</p>' +
+        '<p class="sv-amt">현금 ' + manStr(c.cash || 0) + '만원 <small>· 할부 월 ' + manStr(c.hpMonthly || 0) + '만 · 리스 월 ' + manStr(c.lsMonthly || 0) + '만</small></p>' +
+        (r.memo ? '<p class="sv-memo">' + esc(r.memo) + '</p>' : '') +
+        '<div class="sv-actions">' +
+        '<button type="button" class="btn primary" data-act="load-saved" data-id="' + r.id + '">견적으로 불러오기</button>' +
+        '<button type="button" class="btn" data-act="cycle-status" data-id="' + r.id + '">상태: ' + esc(r.status) + '</button>' +
+        '<button type="button" class="btn ' + (delArm ? 'danger' : 'subtle') + '" data-act="del-saved" data-id="' + r.id + '">' + (delArm ? '정말 삭제?' : '삭제') + '</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function saveQuoteRecord() {
+    var name = ($('#svName').value || '').trim();
+    var memo = ($('#svMemo').value || '').trim();
+    var status = $('#svStatus').value || '상담중';
+    q.customer = name; q.memo = memo; q.status = status;
+    var c = calcQuote(), v = c.v;
+    var id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var rec = {
+      id: id, savedAt: new Date().toISOString(), status: status, customer: name, memo: memo,
+      snap: { vid: v.id, brand: v.brand, name: v.name, trim: v.trim, plate: v.plate, year: v.year, mileage: v.mileage, color: v.color, kind: v.kind },
+      state: JSON.parse(JSON.stringify(q)),
+      calc: { cash: c.cash, hpMonthly: c.hp.monthly, lsMonthly: c.ls.monthly, tax: c.tax.due, bondCost: c.bondCost, ewAmt: c.ewAmt }
+    };
+    set('bpss:quote:' + id, rec);
+    var ids = get('bpss:quotes:ids', []);
+    if (!Array.isArray(ids)) ids = [];
+    ids.unshift(id);
+    set('bpss:quotes:ids', ids);
+    closeSheets();
+    toast('고객 견적을 저장했어요 · 저장 견적 탭에서 볼 수 있어요');
+    saveDraft();
+  }
+  function loadSavedQuote(id) {
+    var r = get('bpss:quote:' + id, null);
+    if (!r || !r.state) { toast('저장한 견적을 찾을 수 없어요'); return; }
+    q = normalizeQuote(r.state);
+    q.customer = r.customer || ''; q.memo = r.memo || ''; q.status = r.status || '상담중';
+    saveDraft();
+    syncQuoteInputs();
+    switchTab('quote');
+    toast((r.customer || '고객') + ' 견적을 불러왔어요');
+  }
+  function cycleStatus(id) {
+    var r = get('bpss:quote:' + id, null); if (!r) return;
+    var i = SAVE_STATUS.indexOf(r.status);
+    r.status = SAVE_STATUS[(i + 1) % SAVE_STATUS.length];
+    set('bpss:quote:' + id, r);
+    renderSaved();
+    toast('상태를 ' + r.status + '(으)로 바꿨어요');
+  }
+  function deleteSaved(id) {
+    if (S.pendingDel !== id) {
+      S.pendingDel = id; renderSaved();
+      clearTimeout(deleteSaved._t);
+      deleteSaved._t = setTimeout(function () { if (S.pendingDel === id) { S.pendingDel = null; if (S.tab === 'saved') renderSaved(); } }, 4000);
+      return;
+    }
+    S.pendingDel = null;
+    del('bpss:quote:' + id);
+    var ids = get('bpss:quotes:ids', []).filter(function (x) { return x !== id; });
+    set('bpss:quotes:ids', ids);
+    renderSaved();
+    toast('저장 견적을 삭제했어요');
+  }
+
+  /* ============================== ④ 연동 설정 ============================== */
+  function fillSettingsInputs() {
+    $('#sCoUrl').value = settings.coUrl || '';
+    $('#sCoMemo').value = settings.coMemo || '';
+    $('#sBoardUrl').value = settings.boardUrl || '';
+    $('#sAdEnka').value = settings.adEnka || '';
+    $('#sAdKcar').value = settings.adKcar || '';
+    $('#sAdA').value = settings.adA || '';
+    $('#sAdB').value = settings.adB || '';
+    $('#sMgrName').value = settings.mgrName || '';
+    $('#sMgrBranch').value = settings.mgrBranch || '';
+    $('#sMgrPhone').value = settings.mgrPhone || '';
+    $('#sMgrEmail').value = settings.mgrEmail || '';
+  }
+  function applySettingsStatus() {
+    var co = $('#coStatus');
+    if (co) {
+      var ok = !!(settings.coUrl || '').trim();
+      co.classList.toggle('ok', ok);
+      co.innerHTML = '<i></i>' + (ok ? '재고 사이트 URL 입력됨 · 이직 후 자동 동기화 예정' : '미연동 · 이직 후 자동 동기화 예정');
+    }
+    var bd = $('#boardStatus');
+    if (bd) {
+      var ok2 = !!(settings.boardUrl || '').trim();
+      bd.classList.toggle('ok', ok2);
+      bd.innerHTML = '<i></i>' + (ok2 ? '검수 게시판 URL 입력됨 · 이직 후 자동 연동 예정' : '미설정 · 이직 후 회사 사이트 연동 예정');
+    }
+  }
+  var flashT = null;
+  function flashSaved() {
+    var el = $('#setSaved'); if (!el) return;
+    el.classList.add('on'); clearTimeout(flashT);
+    flashT = setTimeout(function () { el.classList.remove('on'); }, 1400);
+  }
+  var SETTING_IDS = { sCoUrl: 'coUrl', sCoMemo: 'coMemo', sBoardUrl: 'boardUrl', sAdEnka: 'adEnka', sAdKcar: 'adKcar', sAdA: 'adA', sAdB: 'adB', sMgrName: 'mgrName', sMgrBranch: 'mgrBranch', sMgrPhone: 'mgrPhone', sMgrEmail: 'mgrEmail' };
+  function onSettingInput(e) {
+    var el = e.target;
+    if (!el || !el.id || !SETTING_IDS[el.id]) return;
+    settings[SETTING_IDS[el.id]] = el.value;
+    set('bpss:settings', settings);
+    applySettingsStatus();
+    flashSaved();
+    if (S.tab === 'quote') updateQuoteOutputs();
+  }
+
+  /* ============================== actions (delegated) ============================== */
+  function act(actName, el) {
+    var vid = el.getAttribute('data-vid');
+    switch (actName) {
+      case 'open-veh': openVeh(vid); break;
+      case 'close-sheet': closeSheets(); break;
+      case 'close-veh': closeSheets(); break;
+      case 'to-quote': {
+        var v = findVeh(vid);
+        q.vid = v.id; q.price = vehQuotePrice(v); q.cost = v.cost;
+        touchEwOptions(v); $('#qPrice').value = q.price; $('#qCost').value = q.cost;
+        closeSheets(); switchTab('quote'); updateQuoteOutputs();
+        toast(v.brand + ' ' + v.name + ' 차량으로 견적을 시작해요');
+        break;
+      }
+      case 'copy-veh': copyText(buildVehicleMsg(findVeh(vid)), '차량 안내 문구를 복사했어요'); break;
+      case 'copy-incoming': copyText(buildVehicleMsg(findVeh(vid)), '곧 입고 예정 안내 문구를 복사했어요'); break;
+      case 'copy-inspect': copyText(inspectSummary(findVeh(vid)), '상품화팀 검수 요약을 복사했어요'); break;
+      case 'dl-veh-doc': {
+        var vv = findVeh(vid);
+        docToast(openDocPrint('BPS-차량요약-' + safeName(vv.plate) + '-' + ymdCompact() + '.html', buildVehicleDoc(vv)), '차량 요약 문서');
+        break;
+      }
+      case 'dl-inspect': {
+        var vi = findVeh(vid);
+        docToast(openDocPrint('BPS-검수리포트-' + safeName(vi.plate) + '-' + ymdCompact() + '.html', buildInspectReport(vi)), '검수 리포트');
+        break;
+      }
+      case 'cycle-insp': {
+        var vc = findVeh(vid), k = el.getAttribute('data-k');
+        var cur = getInsp(vc).filter(function (it) { return it.k === k; })[0];
+        var order = ['완료', '진행중', '필요'];
+        var nx = order[(order.indexOf(cur ? cur.st : '필요') + 1) % 3];
+        setInsp(vc, k, nx);
+        renderSheet();
+        toast(k + ' → ' + nx);
+        break;
+      }
+      case 'dl-photo': {
+        var vp = findVeh(vid), kind = el.getAttribute('data-kind'), idx = Number(el.getAttribute('data-idx'));
+        if (kind.indexOf('up-') === 0) {
+          var kk = kind.slice(3), u = ups(vp.id, kk)[idx];
+          if (u && u.url) { downloadUrl(u.name || ('첨부-' + (idx + 1)), u.url); toast('사진을 내려받았어요'); }
+        } else {
+          var labels = kind === 'photo' ? vp.photos : vp.inspPhotos;
+          var lb = labels[idx] || '사진';
+          var svg = decodeURIComponent(ph(lb, vp.brand + ' ' + vp.name).split(',')[1]);
+          downloadBlob('BPS-' + safeName(vp.plate) + '-' + safeName(lb) + '.svg', svg, 'image/svg+xml;charset=utf-8');
+          toast('예시 사진을 내려받았어요');
+        }
+        break;
+      }
+      case 'dl-all': {
+        var va = findVeh(vid), akind = el.getAttribute('data-kind');
+        var list = ups(va.id, akind).slice();
+        var labels2 = akind === 'photo' ? va.photos : va.inspPhotos;
+        var n = 0;
+        list.forEach(function (u, i) {
+          setTimeout(function () { downloadUrl(u.name || ('첨부-' + (i + 1)), u.url); }, n * 180); n++;
+        });
+        labels2.forEach(function (lb, i) {
+          setTimeout(function () {
+            var svg = decodeURIComponent(ph(lb, va.brand + ' ' + va.name).split(',')[1]);
+            downloadBlob('BPS-' + safeName(va.plate) + '-' + safeName(lb) + '.svg', svg, 'image/svg+xml;charset=utf-8');
+          }, n * 180); n++;
+        });
+        toast((list.length + labels2.length) + '장을 내려받아요');
+        break;
+      }
+      case 'dl-doc': {
+        var vd = findVeh(vid), di = Number(el.getAttribute('data-idx'));
+        var dd = ups(vd.id, 'doc')[di];
+        if (dd && dd.url) { downloadUrl(dd.name, dd.url); toast('첨부 파일을 내려받았어요'); }
+        break;
+      }
+      case 'rm-doc': {
+        var vr = findVeh(vid), ri = Number(el.getAttribute('data-idx'));
+        var arr = ups(vr.id, 'doc');
+        arr.splice(ri, 1);
+        renderSheet();
+        toast('첨부를 삭제했어요');
+        break;
+      }
+      case 'ad-save': {
+        var vs = findVeh(vid), site = el.getAttribute('data-site');
+        var inp = $('[data-ad-input="' + site + '"][data-vid="' + vs.id + '"]');
+        var url = (inp && inp.value || '').trim();
+        var ads = getAds(vs);
+        if (url && !/^https?:\/\//i.test(url)) { url = 'https://' + url; }
+        ads[site] = url;
+        saveAds(vs.id, ads);
+        renderSheet();
+        toast(url ? '광고 링크를 저장했어요' : '광고 링크를 비웠어요');
+        break;
+      }
+      case 'ad-clear': {
+        var vcl = findVeh(vid), sitec = el.getAttribute('data-site');
+        var adsc = getAds(vcl); adsc[sitec] = '';
+        saveAds(vcl.id, adsc); renderSheet(); toast('광고 링크를 지웠어요');
+        break;
+      }
+      case 'open-picker': openPicker(); break;
+      case 'pick-veh': pickVehicle(vid); break;
+      case 'copy-quote': copyText(quoteLines(), '견적 문구를 복사했어요', '고객용 견적 문구'); break;
+      case 'sms-quote': openCopySheet(quoteLines(), '고객 문자용 견적 문구'); break;
+      case 'sms-veh': openCopySheet(buildVehicleMsg(findVeh(vid)), '고객 문자용 차량 안내 문구'); break;
+      case 'copy-select': {
+        var cta = $('#copyText');
+        if (cta) { cta.focus(); cta.setSelectionRange(0, cta.value.length); toast('전체 선택했어요 — 길게 눌러 복사하세요'); }
+        break;
+      }
+      case 'copy-sheet-copy': copyText(copyBuf || ($('#copyText') ? $('#copyText').value : ''), '복사했어요', '보낼 문구'); break;
+      case 'dl-quote': {
+        var cq = calcQuote();
+        docToast(openDocPrint('BPS-견적서-' + safeName(cq.v.plate) + '-' + ymdCompact() + '.html', buildQuoteA4()), 'A4 견적서');
+        break;
+      }
+      case 'save-quote': {
+        var vq = findVeh(q.vid);
+        $('#saveVehBox').innerHTML = '<img src="' + phThumb(vq.photos[0], vq.brand + ' ' + vq.name) + '" alt=""><div class="qi"><b>' + esc(vq.brand) + ' ' + esc(vq.name) + '</b><span>' + esc(vq.plate) + ' · ' + manStr(calcQuote().cash) + '만원 · ' + esc(q.region) + ' 등록</span></div>';
+        $('#svName').value = q.customer || '';
+        $('#svMemo').value = q.memo || '';
+        $('#svStatus').value = q.status || '상담중';
+        openSheet('sheetSave');
+        break;
+      }
+      case 'confirm-save': saveQuoteRecord(); break;
+      case 'load-saved': loadSavedQuote(el.getAttribute('data-id')); break;
+      case 'cycle-status': cycleStatus(el.getAttribute('data-id')); break;
+      case 'del-saved': deleteSaved(el.getAttribute('data-id')); break;
+      case 'bond-auto': {
+        q.bondRate = null; $('#qBondRate').value = '';
+        updateQuoteOutputs(); toast('지역 참고율로 되돌렸어요');
+        break;
+      }
+    }
+  }
+
+  function bind() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (t) { act(t.getAttribute('data-act'), t); return; }
+      var chip = e.target.closest ? e.target.closest('#chipStatus .chip') : null;
+      if (chip) { S.st = chip.getAttribute('data-st'); renderStock(); return; }
+      var chipG = e.target.closest ? e.target.closest('#chipGroup .chip') : null;
+      if (chipG) { S.gr = chipG.getAttribute('data-gr'); renderStock(); return; }
+      var svf = e.target.closest ? e.target.closest('#savedFilters .chip') : null;
+      if (svf) { S.svf = svf.getAttribute('data-svf'); renderSaved(); return; }
+      var tb = e.target.closest ? e.target.closest('.tb') : null;
+      if (tb) { switchTab(tb.getAttribute('data-tab')); return; }
+      var vb = e.target.closest ? e.target.closest('#viewbar button') : null;
+      if (vb) {
+        S.viewMode = vb.getAttribute('data-view') === 'manager' ? 'manager' : 'customer';
+        set('bpss:viewMode', S.viewMode);
+        applyViewMode();
+        toast(S.viewMode === 'manager' ? '매니저 화면 — 내부 마진·수당·원가가 보여요' : '고객 화면 — 내부 정보를 숨겼어요');
+        return;
+      }
+      var ft = e.target.closest ? e.target.closest('#qFinTabs .fin-tab') : null;
+      if (ft) {
+        q.finance = ft.getAttribute('data-fin');
+        $$('#qFinTabs .fin-tab').forEach(function (b) {
+          var on = b.getAttribute('data-fin') === q.finance;
+          b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderFinDetail(); updateQuoteOutputs(); saveDraft();
+        return;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeSheets(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-act') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+        e.preventDefault(); act(e.target.getAttribute('data-act'), e.target);
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el) return;
+      if (el.matches && el.matches('input[type=file][data-file]')) { handleFiles(el); return; }
+      if (el.id === 'qRegion') { q.region = el.value; updateQuoteOutputs(); return; }
+      if (el.id === 'qPlate') { q.plate = el.checked; updateQuoteOutputs(); return; }
+      if (el.id === 'qEw') { q.ew = el.value; updateQuoteOutputs(); return; }
+      if (el.id === 'fdHpMonths') { q.hp.months = clampNum(el.value, 60, 12, 84); updateQuoteOutputs(); return; }
+      if (el.id === 'fdLsMonths') { q.ls.months = clampNum(el.value, 48, 12, 72); updateQuoteOutputs(); return; }
+      if (SETTING_IDS[el.id]) onSettingInput(e);
+    });
+
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el || !el.id) return;
+      if (el.id === 'stockSearch') {
+        S.sq = el.value || '';
+        $('#stockClr').hidden = !S.sq;
+        renderStock(); return;
+      }
+      if (el.id === 'savedSearch') { S.svq = el.value || ''; renderSaved(); return; }
+      if (el.id === 'qPrice') { q.price = clampNum(el.value, 0, 0, 99999); updateQuoteOutputs(); return; }
+      if (el.id === 'qBondRate') { q.bondRate = el.value === '' ? null : clampNum(el.value, 0, 0, 30); updateQuoteOutputs(); return; }
+      if (el.id === 'qBondDisc') { q.bondDisc = clampNum(el.value, 5, 0, 30); updateQuoteOutputs(); return; }
+      if (el.id === 'qAdminFee') { q.adminFee = clampNum(el.value, 0, 0, 10000000); updateQuoteOutputs(); return; }
+      if (el.id === 'qTrade') { q.trade = clampNum(el.value, 0, 0, 99999); updateQuoteOutputs(); return; }
+      if (el.id === 'qTradeMemo') { q.tradeMemo = el.value || ''; updateQuoteOutputs(); return; }
+      if (el.id === 'qCost') { q.cost = clampNum(el.value, 0, 0, 99999); updateQuoteOutputs(); return; }
+      if (el.id === 'qMgrMemo') { q.mgrMemo = el.value || ''; saveDraft(); return; }
+      if (el.id === 'fdHpDown') { q.hp.downPct = clampNum(el.value, 20, 0, 90); updateQuoteOutputs(); return; }
+      if (el.id === 'fdHpRate') { q.hp.rate = clampNum(el.value, 5.9, 0, 30); updateQuoteOutputs(); return; }
+      if (el.id === 'fdLsDep') { q.ls.depositPct = clampNum(el.value, 20, 0, 90); updateQuoteOutputs(); return; }
+      if (el.id === 'fdLsRes') { q.ls.residPct = clampNum(el.value, 45, 10, 80); updateQuoteOutputs(); return; }
+      if (el.id === 'fdLsRate') { q.ls.rate = clampNum(el.value, 6.5, 0, 30); updateQuoteOutputs(); return; }
+      if (SETTING_IDS[el.id]) onSettingInput(e);
+    });
+
+    var clr = $('#stockClr');
+    if (clr) clr.addEventListener('click', function () { S.sq = ''; $('#stockSearch').value = ''; clr.hidden = true; renderStock(); });
+  }
+
+  /* ============================== init ============================== */
+  function init() {
+    q = normalizeQuote(get('bpss:quote:draft', null));
+    S.viewMode = get('bpss:viewMode', 'customer') === 'manager' ? 'manager' : 'customer';
+    S.tab = ssGet('bpss:tab', 'stock');
+    if (['stock', 'quote', 'saved', 'set'].indexOf(S.tab) < 0) S.tab = 'stock';
+
+    buildRegionOptions();
+    fillSettingsInputs();
+    applySettingsStatus();
+    applyViewMode();
+    bind();
+    renderStock();
+    syncQuoteInputs();
+    renderSaved();
+    switchTab(S.tab);
+    booting = false;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script>
+/* 웹(GitHub Pages) 배포본 전용: Pickle 앱 전용 prompt: 링크는 웹에서 동작하지 않으므로 안내만 띄운다. */
+(function(){
+  if (window.__bpsWebHint) return; window.__bpsWebHint = true;
+  function msg(t){
+    var d=document.createElement('div');
+    d.textContent=t;
+    d.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#191F28;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:99999;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none';
+    document.body.appendChild(d);
+    setTimeout(function(){ try{ d.remove(); }catch(e){} }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href^="prompt:"]') : null;
+    if(!a) return;
+    e.preventDefault();
+    msg('이 버튼은 Pickle 앱에서만 동작해요.');
+  }, true);
+})();
+</script>
+</body>
+</html>

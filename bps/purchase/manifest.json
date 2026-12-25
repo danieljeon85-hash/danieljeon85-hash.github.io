@@ -1,0 +1,25 @@
+{
+  "name": "BPS 매입 데스크",
+  "short_name": "BPS 매입",
+  "description": "올브랜드 중고차·BPS 매입 데스크 — 조회·시세, BPS 매입·리스, 광고·업로드, 보관함",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F6F8",
+  "theme_color": "#F5F6F8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
