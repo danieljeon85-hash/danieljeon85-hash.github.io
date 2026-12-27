@@ -223,6 +223,104 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#191F28; color:#fff; padding:10px 16px; border-radius:12px; font-size:13px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
 .toast.on{ opacity:1; }
 
+/* ── 매물 카드 헤더 좌측 묶음 + 거래 상태 칩 ── */
+.mhead-left{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.bidtop-tag{ display:inline-block; font-size:10px; font-weight:800; font-style:normal; color:var(--blue-ink); background:var(--card); border:1px solid rgba(28,105,212,.25); padding:1px 5px; border-radius:99px; margin-right:3px; vertical-align:1px; }
+.dstate{ font-size:11px; font-weight:800; padding:3px 8px; border-radius:99px; white-space:nowrap; background:var(--fill); color:var(--muted); }
+.dstate.inspect{ background:var(--blue-weak); color:var(--blue-ink); }
+.dstate.match2{ background:var(--amber-weak); color:var(--amber-ink); }
+.dstate.deduct{ background:var(--red-weak); color:var(--red-ink); }
+.dstate.pay{ background:var(--obsidian); color:#fff; }
+.dstate.done{ background:var(--green-weak); color:var(--green-ink); }
+
+/* ── 협력사 1등 vs 헤이딜러 1등 비교판 + 2차 매칭 ── */
+.cmpbox{ border:1px solid var(--line); border-radius:var(--r-sm); padding:12px; display:flex; flex-direction:column; gap:10px; min-width:0; background:var(--card); }
+.cmp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.cmp-title{ font-size:12.5px; font-weight:800; letter-spacing:-.01em; }
+.cmp-verdict{ font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap; background:var(--fill); color:var(--muted); }
+.cmp-verdict.coop{ background:var(--blue-weak); color:var(--blue-ink); }
+.cmp-verdict.hd{ background:var(--amber-weak); color:var(--amber-ink); }
+.cmp-verdict.tie{ background:var(--fill); color:var(--muted); }
+.cmp-grid{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr); gap:8px; align-items:stretch; }
+.cmp-side{ display:flex; flex-direction:column; gap:4px; border-radius:10px; padding:9px 10px; min-width:0; background:var(--fill); }
+.cmp-side.coop{ background:var(--blue-weak); }
+.cmp-side.hd{ background:var(--amber-weak); }
+.cmp-k{ font-size:11.5px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:4px; flex-wrap:wrap; line-height:1.3; }
+.cmp-side.coop .cmp-k{ color:var(--blue-ink); }
+.cmp-side.hd .cmp-k{ color:var(--amber-ink); }
+.cmp-k small{ font-size:10.5px; font-weight:700; opacity:.8; }
+.cmp-v{ font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--blue-ink); white-space:nowrap; line-height:1.25; }
+.cmp-side.hd .cmp-v{ color:var(--amber-ink); }
+.cmp-sub{ font-size:11px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; line-height:1.35; }
+.cmp-vs{ align-self:center; font-size:10.5px; font-weight:800; color:var(--faint); letter-spacing:.04em; }
+.cmp-input{ min-height:40px; padding:7px 10px; font-size:16px; font-weight:800; text-align:right; background:var(--card); border:1px solid rgba(184,106,0,.28); border-radius:8px; }
+.cmp-input:focus{ border-color:var(--amber); box-shadow:0 0 0 3px rgba(184,106,0,.14); }
+.cmp-result{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.cmp-diff{ display:flex; align-items:baseline; gap:6px; font-size:12px; font-weight:700; color:var(--muted); }
+.cmp-diff strong{ font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--text); }
+.cmp-diff strong.plus{ color:var(--amber-ink); }
+.cmp-diff strong.minus{ color:var(--blue-ink); }
+.cmp-pick{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.cmp-pick .cmp-k{ white-space:nowrap; flex-wrap:nowrap; }
+.pickbtn{ min-height:38px; padding:0 12px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:12px; font-weight:800; color:var(--muted); white-space:nowrap; }
+.pickbtn.on{ background:var(--obsidian); color:#fff; border-color:var(--obsidian); }
+.cmp-match{ display:flex; flex-direction:column; gap:8px; background:var(--fill); border-radius:10px; padding:10px; }
+.match-head{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; font-weight:800; }
+.match-head small{ font-size:11px; font-weight:600; color:var(--muted); }
+.match-row{ display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; }
+.match-field{ display:flex; flex-direction:column; gap:4px; flex:1 1 132px; min-width:0; }
+.match-field label{ font-size:11.5px; font-weight:700; color:var(--muted); }
+.match-field label small{ font-size:10.5px; opacity:.8; }
+.match-field input{ min-height:44px; padding:8px 11px; font-size:15px; font-weight:800; }
+.matchbtn{ flex:1 1 150px; width:auto; min-height:44px; font-size:13px; background:var(--cobalt); color:#fff; }
+.match-recv{ font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.6; overflow-wrap:anywhere; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
+.match-recv b{ color:var(--text); font-weight:800; flex:none; }
+.rcvchip{ font-size:11px; font-weight:700; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:2px 8px; white-space:nowrap; }
+.rcvchip small{ font-weight:600; color:var(--muted); }
+.rcvchip.bid{ border-color:rgba(28,105,212,.3); color:var(--blue-ink); }
+.rcv-empty{ font-weight:700; color:var(--amber-ink); }
+.draft-preview{ font-size:12px; color:var(--muted); }
+.draft-preview summary{ cursor:pointer; font-weight:700; padding:2px 0; }
+.draft-preview pre{ margin:6px 0 0; padding:10px 11px; background:#08111F; color:#E8EEF5; border-radius:var(--r-sm); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.cmp-note{ font-size:11px; color:var(--muted); line-height:1.5; }
+
+/* ── 검수 · 감가 · 정산 장부 ── */
+.lgr{ border:1px solid var(--line); border-radius:var(--r-sm); min-width:0; }
+.lgr > summary{ list-style:none; display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; padding:11px 12px; cursor:pointer; font-size:12.5px; font-weight:800; }
+.lgr > summary::-webkit-details-marker{ display:none; }
+.lgr > summary::after{ content:'▾'; margin-left:auto; color:var(--muted); font-size:11px; }
+.lgr[open] > summary::after{ content:'▴'; }
+.lgr-title{ color:var(--text); }
+.lgr-sum{ font-size:11.5px; font-weight:700; color:var(--muted); }
+.lgr-body{ border-top:1px solid var(--line-soft); padding:12px; display:flex; flex-direction:column; gap:10px; }
+.inspectbtn{ min-height:46px; background:var(--obsidian); color:#fff; font-size:13.5px; }
+.lgr-fields{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.lf{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.lf label{ font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lf label small{ font-size:10.5px; opacity:.85; font-weight:600; }
+.lf input{ min-height:44px; padding:8px 10px; font-size:15px; font-weight:800; text-align:right; }
+.calcbox{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.calc-item{ display:flex; flex-direction:column; gap:3px; background:var(--fill); border-radius:10px; padding:9px 11px; min-width:0; }
+.calc-k{ font-size:11.5px; font-weight:800; color:var(--muted); display:flex; flex-direction:column; gap:1px; }
+.calc-k small{ font-size:10.5px; font-weight:600; color:var(--faint); }
+.calc-vwrap{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.calc-v{ font-size:17px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+.calc-item:first-child .calc-v{ color:var(--blue-ink); }
+.taxbtn{ font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:99px; background:var(--card); border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+.calc-sub{ font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.4; }
+.lgr-state{ display:flex; flex-direction:column; gap:6px; }
+.lgr-label{ font-size:11.5px; font-weight:800; color:var(--muted); }
+.flow{ display:flex; flex-wrap:wrap; gap:6px; }
+.flowbtn{ min-height:38px; padding:0 10px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap; }
+.flowbtn.on{ background:var(--obsidian); color:#fff; border-color:var(--obsidian); }
+.lgr-memo input{ text-align:left; font-weight:600; font-size:13.5px; }
+
+/* ── CSV 장부 다운로드 바 ── */
+.ledgerbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.csvbtn{ background:var(--obsidian); color:#fff; min-height:42px; font-size:12.5px; padding:0 13px; width:auto; }
+.ledgerhint{ font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5; flex:1 1 180px; min-width:0; }
+.ledgerhint b{ color:var(--text); font-weight:800; }
+
 /* ───────── 반응형: 태블릿·PC ───────── */
 @media (min-width:768px){
   .tabs{ gap:8px; }
@@ -408,7 +506,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   <section class="panel" id="panel-manage" hidden>
     <div class="panel-head">
       <h2>매물 · 입찰 관리</h2>
-      <p>신차 파트너와 영진님이 올린 <b>모든 매물과 상사 입찰가</b>를 비교하고 낙찰 처리합니다.</p>
+      <p>신차 파트너와 영진님이 올린 <b>모든 매물과 상사 입찰가</b>를 비교하고 낙찰 처리합니다. 카드마다 <b>헤이딜러 1등가 비교 · 2차 매칭 · 검수·감가·정산 장부</b>가 함께 있어요.</p>
     </div>
 
     <div class="card" id="needKeyCard" hidden>
@@ -433,6 +531,11 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         <button type="button" class="filter" data-filter="awarded">낙찰</button>
         <button type="button" class="filter" data-filter="closed">마감</button>
         <button type="button" class="filter" id="reloadBtn" style="margin-left:auto">↻ 새로고침</button>
+      </div>
+
+      <div class="ledgerbar">
+        <button type="button" class="btn small csvbtn" id="csvBtn">↓ CSV 장부 다운로드</button>
+        <span class="ledgerhint">비교·검수·감가·정산 기록은 <b>이 기기에만</b> 저장되고 구글 시트에는 쓰지 않아요. 엑셀·세무사 전달용 <b>UTF-8 CSV</b>로 내보냅니다.</span>
       </div>
 
       <div class="listings" id="manageList"></div>
@@ -536,6 +639,334 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
   var state = { listings: [], bids: [], partners: [], filter: 'all', loaded: false, live: false };
+
+  /* ───────── 헤이딜러 비교 · 2차 매칭 · 검수·감가·정산 장부 (이 기기 localStorage 전용 · 시트 쓰기 없음) ───────── */
+  var DEAL_PREFIX = 'fdp:admin:deal:';
+  var DEAL_STATES = [
+    { k: 'inspect', label: '검수대기' },
+    { k: 'match2', label: '2차 매칭 중' },
+    { k: 'deduct', label: '감가확인' },
+    { k: 'pay', label: '대금지급' },
+    { k: 'done', label: '정산완료' }
+  ];
+  var CHECKUP_PHONE = '010-4083-3205';
+
+  function dealStateLabel(k) {
+    for (var i = 0; i < DEAL_STATES.length; i++) if (DEAL_STATES[i].k === k) return DEAL_STATES[i].label;
+    return '';
+  }
+  function readDeal(id) {
+    try {
+      var raw = localStorage.getItem(DEAL_PREFIX + id);
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function writeDeal(id, d) {
+    try { localStorage.setItem(DEAL_PREFIX + id, JSON.stringify(d)); } catch (e) { }
+  }
+  function digitsOnly(v) { return String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); }
+  function numOrNull(v) { var s = digitsOnly(v); if (!s) return null; var n = Number(s); return isFinite(n) ? n : null; }
+  function wonToMan(won) { var n = Number(digitsOnly(won)); return n > 0 ? Math.round(n / 10000) : null; }
+  function fmtManNum(n) {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '만 원';
+  }
+  function fmtManRaw(n) {
+    if (n === null || n === undefined || !isFinite(n)) return '';
+    return Math.round(n * 100) / 100;
+  }
+  function dealStatusOf(l, d) {
+    if (d && d.status) return d.status;
+    return (l && l.status === 'awarded') ? 'inspect' : '';
+  }
+  function effectiveAward(l, d) {
+    var a = numOrNull(d && d.award);
+    if (a !== null) return a;
+    return wonToMan(l.awarded_price);
+  }
+  function effectiveTarget(d) {
+    if (!d) return null;
+    if (d.targetAuto === false) {
+      var t = numOrNull(d.target);
+      return t !== null ? t : numOrNull(d.hd);
+    }
+    var hd = numOrNull(d.hd);
+    return hd !== null ? hd : numOrNull(d.target);
+  }
+  function coopBestOf(listingId) {
+    var bids = bidsOf(listingId);
+    if (!bids.length) return null;
+    var top = bids[0];
+    return { bid: top, man: wonToMan(top.bid_price), label: top.dealer_name + ' (' + top.dealer_code + ')' };
+  }
+  function dealCalc(l, d) {
+    var coop = coopBestOf(l.id);
+    var hd = numOrNull(d.hd);
+    var diff = (hd !== null && coop && coop.man !== null) ? (hd - coop.man) : null;
+    var award = effectiveAward(l, d);
+    var ded = numOrNull(d.ded);
+    if (ded === null) ded = 0;
+    var finalBuy = (award !== null) ? (award - ded) : null;
+    var cust = numOrNull(d.cust);
+    var margin = (cust !== null && finalBuy !== null) ? (cust - finalBuy) : null;
+    var tax = margin !== null ? Math.round(margin * 0.033 * 100) / 100 : null;
+    var afterTax = margin !== null ? Math.round((margin - tax) * 100) / 100 : null;
+    return { coop: coop, hd: hd, diff: diff, award: award, ded: ded, finalBuy: finalBuy, cust: cust, margin: margin, tax: tax, afterTax: afterTax };
+  }
+  function verdictInfo(calc) {
+    if (calc.diff === null) {
+      if (calc.hd === null) return { cls: '', text: '비교 대기' };
+      return { cls: '', text: '협력사 입찰 없음' };
+    }
+    if (calc.diff > 0) return { cls: 'hd', text: '헤이딜러 우위' };
+    if (calc.diff < 0) return { cls: 'coop', text: '협력사 우위' };
+    return { cls: 'tie', text: '동일' };
+  }
+  function diffText(diff) {
+    if (diff === null) return '—';
+    if (diff > 0) return '+' + diff.toLocaleString('ko-KR') + '만원';
+    if (diff < 0) return '-' + Math.abs(diff).toLocaleString('ko-KR') + '만원';
+    return '0만원';
+  }
+  function ledgerSummaryText(calc) {
+    var parts = [];
+    if (calc.finalBuy !== null) parts.push('최종 매입 ' + fmtManNum(calc.finalBuy));
+    if (calc.margin !== null) parts.push('차액 ' + fmtManNum(calc.margin));
+    return parts.join(' · ');
+  }
+  function customerPhoneFromMemo(l) {
+    var m = String((l && l.memo) || '').match(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/);
+    return m ? m[0].replace(/[.\s]+/g, '-') : '';
+  }
+  function vehicleLine(l) {
+    var parts = [];
+    if (l.year_month) parts.push(l.year_month);
+    var km = FDP.fmtKm(l.mileage_km);
+    if (km) parts.push(km);
+    return String(l.brand_model || '차량') + (parts.length ? ' / ' + parts.join(' / ') : '');
+  }
+  function buildMatchDraft(l, d) {
+    var t = effectiveTarget(d);
+    var priceTxt = (t !== null) ? t.toLocaleString('ko-KR') + '만원' : '미정';
+    return '안녕하세요, BMW · MINI BPS 전영진 매니저입니다. ' + vehicleLine(l) + ' 건 외부 최고가 ' + priceTxt + '이 확인됐습니다. 동일·이상 조건 매입 가능하시면 편하게 회신 부탁드립니다. (가능 상사 우선 검수 연결 · ' + CHECKUP_PHONE + ')';
+  }
+  function buildInspectDraft(l, d) {
+    var lines = [];
+    lines.push('[검수 요청] ' + (l.brand_model || '차량 검수'));
+    var spec = [];
+    if (l.year_month) spec.push(l.year_month);
+    var km = FDP.fmtKm(l.mileage_km); if (km) spec.push(km);
+    if (l.fuel) spec.push(l.fuel);
+    if (l.color) spec.push(l.color);
+    if (l.accident_history) spec.push(l.accident_history);
+    if (spec.length) lines.push('· 차량: ' + spec.join(' · '));
+    lines.push('· 접수번호: ' + l.id);
+    var award = effectiveAward(l, d);
+    var dealer = l.awarded_dealer || '';
+    if (dealer && award !== null) lines.push('· 낙찰: ' + dealer + ' · ' + award.toLocaleString('ko-KR') + '만 원');
+    else if (award !== null) lines.push('· 낙찰가: ' + award.toLocaleString('ko-KR') + '만 원');
+    else if (dealer) lines.push('· 낙찰 상사: ' + dealer);
+    var cust = customerPhoneFromMemo(l);
+    if (cust) lines.push('· 고객 연락처: ' + cust);
+    lines.push('검수 일정과 장소를 편하게 회신해 주세요. 확인되는 대로 검수 연결 도와드리겠습니다.');
+    lines.push('— BMW · MINI BPS 전영진 매니저 · ' + CHECKUP_PHONE);
+    return lines.join('\n');
+  }
+  function recipientChipsHtml(l) {
+    var act = state.partners.filter(function (p) { return p.active; });
+    if (!act.length) return '<span class="rcv-empty">활성 상사 코드가 없어요 · [파트너 코드] 탭에서 먼저 등록하세요</span>';
+    var html = '';
+    for (var i = 0; i < act.length; i++) {
+      var code = FDP.normCode(act[i].dealer_code);
+      var didBid = false;
+      for (var j = 0; j < state.bids.length; j++) {
+        if (state.bids[j].listing_id === l.id && FDP.normCode(state.bids[j].dealer_code) === code) { didBid = true; break; }
+      }
+      html += '<span class="rcvchip' + (didBid ? ' bid' : '') + '">' + FDP.esc(act[i].dealer_name) + ' <small>' + FDP.esc(code) + (didBid ? ' · 입찰' : '') + '</small></span>';
+    }
+    return html;
+  }
+  function cmpBoxHtml(l, d) {
+    var calc = dealCalc(l, d);
+    var v = verdictInfo(calc);
+    var coopVal = calc.coop && calc.coop.man !== null ? calc.coop.man.toLocaleString('ko-KR') + '만 원' : '입찰 없음';
+    var coopSub = calc.coop ? calc.coop.label : '아직 상사 입찰이 없어요';
+    var hdVal = digitsOnly(d.hd);
+    var targetVal = (d.targetAuto === false) ? digitsOnly(d.target) : hdVal;
+    var st = dealStatusOf(l, d);
+    var showMatch = (calc.hd !== null) || (numOrNull(d.target) !== null) || (st === 'match2');
+    var recv = state.partners.filter(function (p) { return p.active; });
+    return '' +
+      '<section class="cmpbox" data-cmp aria-label="협력사 1등 vs 헤이딜러 1등">' +
+        '<div class="cmp-head">' +
+          '<span class="cmp-title">협력사 1등 vs 헤이딜러 1등</span>' +
+          '<span class="cmp-verdict ' + v.cls + '" data-role="verdict">' + FDP.esc(v.text) + '</span>' +
+        '</div>' +
+        '<div class="cmp-grid">' +
+          '<div class="cmp-side coop">' +
+            '<span class="cmp-k">협력사 1등</span>' +
+            '<strong class="cmp-v" data-role="coopVal">' + FDP.esc(coopVal) + '</strong>' +
+            '<span class="cmp-sub" data-role="coopName">' + FDP.esc(coopSub) + '</span>' +
+          '</div>' +
+          '<span class="cmp-vs" aria-hidden="true">VS</span>' +
+          '<div class="cmp-side hd">' +
+            '<label class="cmp-k" for="hd-' + FDP.esc(l.id) + '">헤이딜러 1등가 <small>만원</small></label>' +
+            '<input class="cmp-input" id="hd-' + FDP.esc(l.id) + '" data-deal="hd" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4350" value="' + FDP.esc(hdVal) + '" aria-label="헤이딜러 1등가 만원">' +
+            '<span class="cmp-sub">직접 입력 · 이 기기에 자동 저장</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cmp-result">' +
+          '<div class="cmp-diff"><span>차액</span><strong data-role="diff"' + (calc.diff === null ? '' : (calc.diff > 0 ? ' class="plus"' : calc.diff < 0 ? ' class="minus"' : '')) + '>' + FDP.esc(diffText(calc.diff)) + '</strong></div>' +
+          '<div class="cmp-pick" role="group" aria-label="최종 선택">' +
+            '<span class="cmp-k">최종 선택</span>' +
+            '<button type="button" class="pickbtn' + (d.final === 'coop' ? ' on' : '') + '" data-act="final" data-val="coop" data-role="pickCoop">협력사</button>' +
+            '<button type="button" class="pickbtn' + (d.final === 'hd' ? ' on' : '') + '" data-act="final" data-val="hd" data-role="pickHd">헤이딜러</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cmp-match" data-role="matchBox"' + (showMatch ? '' : ' hidden') + '>' +
+          '<div class="match-head">2차 매칭 <small>외부 최고가 이상으로 협력사에 한 번 더 제안</small></div>' +
+          '<div class="match-row">' +
+            '<div class="match-field"><label for="tg-' + FDP.esc(l.id) + '">목표가 <small>만원</small></label>' +
+            '<input id="tg-' + FDP.esc(l.id) + '" data-deal="target" type="text" inputmode="numeric" autocomplete="off" placeholder="헤이딜러 1등가 자동" value="' + FDP.esc(targetVal) + '" aria-label="2차 매칭 목표가 만원"></div>' +
+            '<button type="button" class="btn small matchbtn" data-act="copyMatch" data-label="2차 매칭 문자 복사">2차 매칭 문자 복사</button>' +
+          '</div>' +
+          '<div class="match-recv"><b>수신 가능 상사 ' + recv.length + '곳</b> · ' + recipientChipsHtml(l) + '</div>' +
+          '<details class="draft-preview" data-role="matchPreview"><summary>2차 매칭 문구 미리보기</summary><pre data-role="matchDraft">' + FDP.esc(buildMatchDraft(l, d)) + '</pre></details>' +
+        '</div>' +
+        '<p class="cmp-note">※ 헤이딜러는 고객/본인 동의하에 직접 등록 후 1등가를 입력해 비교하세요.</p>' +
+      '</section>';
+  }
+  function ledgerHtml(l, d) {
+    var calc = dealCalc(l, d);
+    var st = dealStatusOf(l, d);
+    var taxMode = d.tax === 'post' ? 'post' : 'pre';
+    var awardVal = (d.award !== undefined && d.award !== '') ? digitsOnly(d.award) : (calc.award !== null ? String(calc.award) : '');
+    var dedVal = (d.ded !== undefined && d.ded !== '') ? digitsOnly(d.ded) : '';
+    var custVal = (d.cust !== undefined && d.cust !== '') ? digitsOnly(d.cust) : '';
+    var marginMain = calc.margin === null ? null : (taxMode === 'post' ? calc.afterTax : calc.margin);
+    var marginNote = '';
+    if (calc.margin !== null) {
+      marginNote = taxMode === 'post'
+        ? '세전 ' + fmtManNum(calc.margin) + ' · 3.3% 공제 ' + fmtManNum(calc.tax)
+        : '3.3% 공제 시 ' + fmtManNum(calc.afterTax) + ' (참고)';
+    } else {
+      marginNote = '3.3% 세전/세후 참고 계산';
+    }
+    var flowHtml = '';
+    for (var i = 0; i < DEAL_STATES.length; i++) {
+      var s = DEAL_STATES[i];
+      flowHtml += '<button type="button" class="flowbtn' + (st === s.k ? ' on' : '') + '" data-act="dstate" data-val="' + s.k + '">' + s.label + '</button>';
+    }
+    return '' +
+      '<details class="lgr" data-role="ledger"' + ((l.status === 'awarded' || !!d.status) ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span class="lgr-title">검수 · 감가 · 정산 장부</span>' +
+          '<span class="dstate ' + FDP.esc(st) + '" data-role="sumChip"' + (st ? '' : ' hidden') + '>' + FDP.esc(dealStateLabel(st)) + '</span>' +
+          '<span class="lgr-sum" data-role="ledgerSum">' + FDP.esc(ledgerSummaryText(calc)) + '</span>' +
+        '</summary>' +
+        '<div class="lgr-body">' +
+          '<button type="button" class="btn small inspectbtn" data-act="copyInspect" data-label="검수 요청 문자 복사">검수 요청 문자 복사</button>' +
+          '<details class="draft-preview" data-role="inspectPreview"><summary>검수 요청 문구 미리보기</summary><pre data-role="inspectDraft">' + FDP.esc(buildInspectDraft(l, d)) + '</pre></details>' +
+          '<div class="lgr-fields">' +
+            '<div class="lf"><label for="aw-' + FDP.esc(l.id) + '">낙찰가 <small>만원</small></label>' +
+              '<input id="aw-' + FDP.esc(l.id) + '" data-deal="award" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4210" value="' + FDP.esc(awardVal) + '" aria-label="낙찰가 만원"></div>' +
+            '<div class="lf"><label for="dd-' + FDP.esc(l.id) + '">감가액 <small>만원</small></label>' +
+              '<input id="dd-' + FDP.esc(l.id) + '" data-deal="ded" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="' + FDP.esc(dedVal) + '" aria-label="감가액 만원"></div>' +
+            '<div class="lf"><label for="cs-' + FDP.esc(l.id) + '">고객 안내가 <small>만원</small></label>' +
+              '<input id="cs-' + FDP.esc(l.id) + '" data-deal="cust" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4300" value="' + FDP.esc(custVal) + '" aria-label="고객 안내가 만원"></div>' +
+          '</div>' +
+          '<div class="calcbox">' +
+            '<div class="calc-item"><span class="calc-k">최종 매입가<small>낙찰가 − 감가액 · 자동</small></span><strong class="calc-v" data-role="finalBuy">' + FDP.esc(fmtManNum(calc.finalBuy)) + '</strong></div>' +
+            '<div class="calc-item"><span class="calc-k">수수료/차액<small>고객 안내가 − 최종 매입가</small></span>' +
+              '<span class="calc-vwrap"><strong class="calc-v" data-role="margin">' + FDP.esc(fmtManNum(marginMain)) + '</strong>' +
+              '<button type="button" class="taxbtn" data-act="taxmode" data-role="taxbtn">' + (taxMode === 'post' ? '세후 3.3%' : '세전') + ' ▾</button></span>' +
+              '<small class="calc-sub" data-role="taxNote">' + FDP.esc(marginNote) + '</small></div>' +
+          '</div>' +
+          '<div class="lgr-state"><span class="lgr-label">검수/입금 상태</span><div class="flow">' + flowHtml + '</div></div>' +
+          '<div class="lf lgr-memo"><label for="mm-' + FDP.esc(l.id) + '">장부 메모</label>' +
+            '<input id="mm-' + FDP.esc(l.id) + '" data-deal="memo" type="text" maxlength="300" autocomplete="off" placeholder="예: 검수 12/29 오전 · 감가 사유 · 대금 지급 예정일" value="' + FDP.esc(d.memo || '') + '"></div>' +
+        '</div>' +
+      '</details>';
+  }
+  function updateDealDom(card, l) {
+    if (!card || !l) return;
+    var d = readDeal(l.id);
+    var calc = dealCalc(l, d);
+    var v = verdictInfo(calc);
+    var setText = function (role, text) { var el = card.querySelector('[data-role="' + role + '"]'); if (el) el.textContent = text; };
+
+    var vEl = card.querySelector('[data-role="verdict"]');
+    if (vEl) { vEl.className = 'cmp-verdict ' + v.cls; vEl.textContent = v.text; }
+    var dEl = card.querySelector('[data-role="diff"]');
+    if (dEl) {
+      dEl.textContent = diffText(calc.diff);
+      dEl.className = calc.diff === null ? '' : (calc.diff > 0 ? 'plus' : calc.diff < 0 ? 'minus' : '');
+    }
+    setText('coopVal', calc.coop && calc.coop.man !== null ? calc.coop.man.toLocaleString('ko-KR') + '만 원' : '입찰 없음');
+    setText('coopName', calc.coop ? calc.coop.label : '아직 상사 입찰이 없어요');
+
+    var pCoop = card.querySelector('[data-role="pickCoop"]'); if (pCoop) pCoop.classList.toggle('on', d.final === 'coop');
+    var pHd = card.querySelector('[data-role="pickHd"]'); if (pHd) pHd.classList.toggle('on', d.final === 'hd');
+
+    var st = dealStatusOf(l, d);
+    var chip = card.querySelector('[data-role="dealChip"]');
+    if (chip) { chip.hidden = !st; chip.className = 'dstate ' + st; chip.textContent = dealStateLabel(st); }
+    var sumChip = card.querySelector('[data-role="sumChip"]');
+    if (sumChip) { sumChip.hidden = !st; sumChip.className = 'dstate ' + st; sumChip.textContent = dealStateLabel(st); }
+
+    var matchBox = card.querySelector('[data-role="matchBox"]');
+    var showMatch = (calc.hd !== null) || (numOrNull(d.target) !== null) || (st === 'match2');
+    if (matchBox) matchBox.hidden = !showMatch;
+    var hdIn = card.querySelector('[data-deal="hd"]');
+    var tgIn = card.querySelector('[data-deal="target"]');
+    if (hdIn && tgIn) tgIn.placeholder = hdIn.value ? digitsOnly(hdIn.value) + ' (자동)' : '헤이딜러 1등가 자동';
+    setText('matchDraft', buildMatchDraft(l, d));
+
+    var marginMain = calc.margin === null ? null : ((d.tax === 'post') ? calc.afterTax : calc.margin);
+    setText('finalBuy', fmtManNum(calc.finalBuy));
+    setText('margin', fmtManNum(marginMain));
+    var taxBtn = card.querySelector('[data-role="taxbtn"]');
+    if (taxBtn) taxBtn.textContent = (d.tax === 'post' ? '세후 3.3%' : '세전') + ' ▾';
+    var note = '3.3% 세전/세후 참고 계산';
+    if (calc.margin !== null) {
+      note = (d.tax === 'post')
+        ? '세전 ' + fmtManNum(calc.margin) + ' · 3.3% 공제 ' + fmtManNum(calc.tax)
+        : '3.3% 공제 시 ' + fmtManNum(calc.afterTax) + ' (참고)';
+    }
+    setText('taxNote', note);
+    setText('inspectDraft', buildInspectDraft(l, d));
+    setText('ledgerSum', ledgerSummaryText(calc));
+
+    var fbtns = card.querySelectorAll('.flowbtn');
+    for (var i = 0; i < fbtns.length; i++) fbtns[i].classList.toggle('on', fbtns[i].getAttribute('data-val') === st);
+  }
+  function doDraftCopy(card, l, which, btn, d) {
+    var text = which === 'match' ? buildMatchDraft(l, d) : buildInspectDraft(l, d);
+    var orig = btn.getAttribute('data-label') || btn.textContent;
+    FDP.copyText(text).then(function (ok) {
+      if (ok) {
+        FDP.toast(which === 'match' ? '2차 매칭 문자 복사됨! 협력사에 붙여넣으세요' : '검수 요청 문자 복사됨! 낙찰 상사에 붙여넣으세요', 2600);
+        btn.classList.add('copied');
+        btn.textContent = '복사됨! ✓';
+        setTimeout(function () { btn.classList.remove('copied'); btn.textContent = orig; }, 1500);
+        if (which === 'match') {
+          var st = dealStatusOf(l, d);
+          if (st === '' || st === 'inspect') {
+            d.status = 'match2';
+            writeDeal(l.id, d);
+            updateDealDom(card, l);
+          }
+        }
+      } else {
+        var pv = card.querySelector(which === 'match' ? '[data-role="matchPreview"]' : '[data-role="inspectPreview"]');
+        if (pv) pv.open = true;
+        FDP.toast('복사가 막혀 있어요. 열린 문구 미리보기를 길게 눌러 복사해 주세요.', 3200);
+      }
+    });
+  }
 
   /* ───────── 공통 ───────── */
   function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
@@ -727,7 +1158,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
           '<span class="bidrank">' + (i + 1) + '</span>' +
           '<span class="bidmain">' +
             '<span class="bidname">' + FDP.esc(b.dealer_name) + ' <small style="font-weight:700;color:var(--muted)">(' + FDP.esc(b.dealer_code) + ')</small></span>' +
-            '<span class="bidmemo">' + FDP.esc((b.memo || '메모 없음') + ' · ' + FDP.fmtTime(b.created_at)) + '</span>' +
+            '<span class="bidmemo">' + (i === 0 ? '<b class="bidtop-tag">협력사 1등</b> ' : '') + FDP.esc((b.memo || '메모 없음') + ' · ' + FDP.fmtTime(b.created_at)) + '</span>' +
           '</span>' +
           '<span class="bidprice">' + FDP.esc(FDP.fmtMan(b.bid_price)) + '</span>' +
           pick +
@@ -751,11 +1182,16 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 
     var phone = String(l.submitter_phone || '');
     var phoneHtml = phone ? ' · <a href="tel:' + FDP.esc(phone.replace(/[^0-9+]/g, '')) + '">' + FDP.esc(phone) + '</a>' : '';
+    var deal = readDeal(l.id);
+    var dSt = dealStatusOf(l, deal);
 
     return '' +
       '<article class="card mcard" data-id="' + FDP.esc(l.id) + '">' +
         '<div class="mhead">' +
-          '<span class="src' + (l.source_role === 'admin' ? ' admin' : '') + '">' + FDP.esc(FDP.roleLabel(l.source_role)) + '</span>' +
+          '<div class="mhead-left">' +
+            '<span class="src' + (l.source_role === 'admin' ? ' admin' : '') + '">' + FDP.esc(FDP.roleLabel(l.source_role)) + '</span>' +
+            '<span class="dstate ' + FDP.esc(dSt) + '" data-role="dealChip"' + (dSt ? '' : ' hidden') + '>' + FDP.esc(dealStateLabel(dSt)) + '</span>' +
+          '</div>' +
           '<span class="st ' + FDP.esc(status) + '">' + FDP.esc(FDP.statusLabel(status)) + '</span>' +
         '</div>' +
         '<h3 class="lmodel">' + FDP.esc(l.brand_model) + '</h3>' +
@@ -772,7 +1208,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
           bidsHtml +
         '</div>' +
         awardHtml +
-        '<div class="memo-edit"><input type="text" class="memo-input" placeholder="관리 메모 (예: 다음 주 재입찰)" value="' + FDP.esc(l.memo || '') + '" maxlength="300" aria-label="관리 메모"><button type="button" class="btn small" data-act="savememo">메모 저장</button></div>' +
+        cmpBoxHtml(l, deal) +
+        ledgerHtml(l, deal) +
+        '<div class="memo-edit"><input type="text" class="memo-input" placeholder="관리 메모 (예: 다음 주 재입찰 · 고객 연락처)" value="' + FDP.esc(l.memo || '') + '" maxlength="300" aria-label="관리 메모"><button type="button" class="btn small" data-act="savememo">메모 저장</button></div>' +
         '<div class="actions">' + actions + '</div>' +
       '</article>';
   }
@@ -878,7 +1316,155 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
       }).catch(function (err) { btn.disabled = false; FDP.toast((err && err.message) || '메모 저장에 실패했어요'); });
       return;
     }
+
+    if (act === 'final') {
+      var pick = btn.getAttribute('data-val');
+      var df = readDeal(listingId);
+      df.final = (df.final === pick) ? '' : pick;
+      writeDeal(listingId, df);
+      updateDealDom(card, l);
+      if (df.final) FDP.toast('최종 선택: ' + (df.final === 'hd' ? '헤이딜러' : '협력사'), 1800);
+      else FDP.toast('최종 선택을 해제했어요', 1600);
+      return;
+    }
+
+    if (act === 'taxmode') {
+      var dt = readDeal(listingId);
+      dt.tax = (dt.tax === 'post') ? 'pre' : 'post';
+      writeDeal(listingId, dt);
+      updateDealDom(card, l);
+      FDP.toast(dt.tax === 'post' ? '세후(3.3% 공제) 기준으로 표시' : '세전 기준으로 표시', 1600);
+      return;
+    }
+
+    if (act === 'dstate') {
+      var ds = readDeal(listingId);
+      var next = btn.getAttribute('data-val');
+      ds.status = (ds.status === next) ? '' : next;
+      writeDeal(listingId, ds);
+      updateDealDom(card, l);
+      FDP.toast(ds.status ? '상태: ' + dealStateLabel(ds.status) : '상태를 비웠어요', 1600);
+      return;
+    }
+
+    if (act === 'copyMatch') {
+      doDraftCopy(card, l, 'match', btn, readDeal(listingId));
+      return;
+    }
+
+    if (act === 'copyInspect') {
+      doDraftCopy(card, l, 'inspect', btn, readDeal(listingId));
+      return;
+    }
   }
+
+  /* ───────── 장부 입력 → 이 기기 localStorage 자동 저장 ───────── */
+  $('#manageList').addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var kind = t.getAttribute('data-deal');
+    if (!kind) return;
+    var card = t.closest ? t.closest('.mcard') : null;
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var l = findListing(id);
+    if (!l) return;
+    var d = readDeal(id);
+    if (kind === 'hd' || kind === 'target' || kind === 'award' || kind === 'ded' || kind === 'cust') {
+      var raw = digitsOnly(t.value).slice(0, 8);
+      if (raw !== t.value) t.value = raw;
+      if (kind === 'target') {
+        d.target = raw;
+        d.targetAuto = raw === '' ? true : false;
+      } else {
+        d[kind] = raw;
+        if (kind === 'hd' && d.targetAuto !== false) {
+          d.target = raw;
+          var tin = card.querySelector('[data-deal="target"]');
+          if (tin) tin.value = raw;
+        }
+      }
+    } else if (kind === 'memo') {
+      d.memo = String(t.value || '').slice(0, 300);
+    }
+    writeDeal(id, d);
+    updateDealDom(card, l);
+  });
+
+  $('#manageList').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-deal') !== 'award') return;
+    var card = t.closest ? t.closest('.mcard') : null;
+    if (!card) return;
+    var l = findListing(card.getAttribute('data-id'));
+    if (!l) return;
+    if (digitsOnly(t.value) === '') {
+      var derived = wonToMan(l.awarded_price);
+      if (derived !== null) t.value = String(derived);
+    }
+    updateDealDom(card, l);
+  });
+
+  /* ───────── CSV 장부 다운로드 (UTF-8 BOM · 모든 거래 기록) ───────── */
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function ymdStr() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  function buildLedgerCsv() {
+    var head = ['접수번호', '접수일시', '등록구분', '작성자', '연락처', '차종', '연식', '주행거리(km)', '연료', '색상', '사고이력', '매물상태',
+      '협력사1등가(만원)', '협력사1등상사', '헤이딜러1등가(만원)', '차액_헤이딜러-협력사(만원)', '추천', '최종선택', '2차매칭목표가(만원)',
+      '낙찰상사', '낙찰가(만원)', '감가액(만원)', '최종매입가(만원)', '고객안내가(만원)', '수수료차액_세전(만원)', '수수료차액_세후3.3%(만원)', '검수입금상태', '장부메모'];
+    var rows = [head];
+    var order = { open: 0, awarded: 1, closed: 2 };
+    var list = state.listings.slice().sort(function (a, b) {
+      var df = (order[a.status || 'open'] || 0) - (order[b.status || 'open'] || 0);
+      if (df !== 0) return df;
+      return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    });
+    for (var i = 0; i < list.length; i++) {
+      var l = list[i];
+      var d = readDeal(l.id);
+      var calc = dealCalc(l, d);
+      var v = verdictInfo(calc);
+      var st = dealStatusOf(l, d);
+      var awardedDealer = l.awarded_dealer || (calc.coop && l.status === 'awarded' ? '' : '');
+      rows.push([
+        l.id, l.created_at, l.source_role === 'admin' ? '파트너 등록' : '신차 파트너 등록', l.submitter_name, l.submitter_phone,
+        l.brand_model, l.year_month, digitsOnly(l.mileage_km), l.fuel, l.color, l.accident_history, FDP.statusLabel(l.status || 'open'),
+        calc.coop ? fmtManRaw(calc.coop.man) : '', calc.coop ? calc.coop.label : '', calc.hd !== null ? calc.hd : '', calc.diff !== null ? calc.diff : '',
+        v.text === '비교 대기' || v.text === '협력사 입찰 없음' ? '' : v.text,
+        d.final === 'coop' ? '협력사' : d.final === 'hd' ? '헤이딜러' : '',
+        effectiveTarget(d) !== null ? effectiveTarget(d) : '',
+        awardedDealer, calc.award !== null ? calc.award : '', calc.ded,
+        calc.finalBuy !== null ? fmtManRaw(calc.finalBuy) : '', calc.cust !== null ? calc.cust : '',
+        calc.margin !== null ? fmtManRaw(calc.margin) : '', calc.afterTax !== null ? fmtManRaw(calc.afterTax) : '',
+        dealStateLabel(st), d.memo || ''
+      ]);
+    }
+    return rows;
+  }
+  $('#csvBtn').addEventListener('click', function () {
+    if (!state.listings.length) { FDP.toast('내보낼 매물이 없어요'); return; }
+    var rows = buildLedgerCsv();
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'BPS_정산장부_' + ymdStr() + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 2000);
+    FDP.toast('CSV 장부 다운로드 · ' + state.listings.length + '건 (UTF-8 BOM)', 2600);
+  });
 
   $$('.filter').forEach(function (f) {
     if (f.id === 'reloadBtn') return;
