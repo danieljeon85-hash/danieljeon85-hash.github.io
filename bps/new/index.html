@@ -61,7 +61,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(28,105,212,.38) 0%, rgba(28,105,212,0) 55%),
     linear-gradient(160deg, #0a1e3c 0%, #12294d 55%, #143467 100%);
-  color:#fff; padding:calc(env(safe-area-inset-top) + 24px) 0 96px;
+  color:#fff; padding:calc(env(safe-area-inset-top) + 20px) 0 88px;
 }
 .hero-in{ max-width:560px; margin:0 auto; padding:0 20px; }
 .hero-badge{
@@ -71,9 +71,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   font-size:12px; font-weight:700; letter-spacing:.01em; color:#e8f0ff;
 }
 .hero-badge .dot{ width:7px; height:7px; border-radius:50%; background:#5aa2ff; flex:none; }
-.hero h1{ margin-top:14px; font-size:31px; line-height:1.24; font-weight:800; letter-spacing:-.035em; }
+.hero h1{ margin-top:12px; font-size:31px; line-height:1.24; font-weight:800; letter-spacing:-.035em; }
 .hero-sub{ margin-top:10px; font-size:13.5px; line-height:1.55; color:rgba(232,240,255,.78); font-weight:500; }
-.stat-chips{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:20px; }
+.stat-chips{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; }
 .stat{
   background:rgba(255,255,255,.085); border:1px solid rgba(255,255,255,.14);
   border-radius:14px; padding:10px 6px 9px; text-align:center; min-width:0;
@@ -82,18 +82,18 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .stat span{ display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:rgba(232,240,255,.72); white-space:nowrap; }
 
 /* ───────── Wrap / Main card ───────── */
-.wrap{ max-width:560px; margin:-72px auto 0; padding:0 16px; position:relative; z-index:2; }
+.wrap{ max-width:560px; margin:-68px auto 0; padding:0 16px; position:relative; z-index:2; }
 .modebar{ display:flex; align-items:center; gap:8px; background:#fff3d6; color:#7a4d00; border-radius:12px; padding:9px 12px; font-size:12px; font-weight:700; line-height:1.5; margin-bottom:10px; }
 .modebar .mdot{ width:8px; height:8px; border-radius:50%; background:#f59f00; flex:none; }
 .modebar small{ display:block; font-size:11px; font-weight:600; opacity:.86; }
 
 .maincard{
   background:var(--card); border-radius:var(--r); box-shadow:var(--shadow);
-  padding:18px 18px 20px; min-width:0;
+  padding:16px 16px 18px; min-width:0;
 }
 
 /* Stepper */
-.stepper{ list-style:none; display:flex; align-items:center; gap:4px; margin:0 0 16px; padding:0; min-width:0; }
+.stepper{ list-style:none; display:flex; align-items:center; gap:4px; margin:0 0 12px; padding:0; min-width:0; }
 .stp{ flex:none; min-width:0; }
 .stp-btn{ display:flex; align-items:center; gap:5px; min-height:28px; }
 .stp .num{
@@ -109,17 +109,17 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .stp.conn{ flex:1 1 8px; height:1.5px; background:#e6ebf2; min-width:6px; border-radius:2px; }
 
 /* Step 1 */
-.bigtitle{ font-size:26px; line-height:1.25; font-weight:800; letter-spacing:-.035em; color:#0d1b31; }
-.step-sub{ margin-top:8px; font-size:13px; line-height:1.55; color:var(--sub); font-weight:500; }
+.bigtitle{ font-size:24px; line-height:1.25; font-weight:800; letter-spacing:-.035em; color:#0d1b31; }
+.step-sub{ margin-top:6px; font-size:13px; line-height:1.55; color:var(--sub); font-weight:500; }
 .hero-input{
-  height:62px !important; min-height:62px !important; margin-top:14px;
+  height:58px !important; min-height:58px !important; margin-top:10px;
   text-align:center; font-size:24px !important; font-weight:800 !important; letter-spacing:.01em;
   border:1.5px solid #cdd7e4 !important; border-radius:16px !important; background:#fbfcfe !important;
 }
 .hero-input::placeholder{ font-weight:700; color:#abb6c5; }
 .hero-input.bad{ border-color:#e58f88 !important; box-shadow:0 0 0 3px rgba(194,39,27,.10) !important; }
-.km-label{ display:block; margin-top:12px; font-size:13px; font-weight:700; color:#1d2c42; }
-.km-label + .hero-input{ margin-top:6px; height:56px !important; min-height:56px !important; font-size:22px !important; font-weight:800 !important; letter-spacing:.005em; }
+.km-label{ display:block; margin-top:8px; font-size:13px; font-weight:700; color:#1d2c42; }
+.km-label + .hero-input{ margin-top:6px; height:52px !important; min-height:52px !important; font-size:22px !important; font-weight:800 !important; letter-spacing:.005em; }
 .step-err{ margin-top:8px; font-size:12.5px; font-weight:700; color:var(--red-ink); }
 
 .btn{
@@ -131,10 +131,10 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .btn:active{ transform:scale(.985); }
 .btn:disabled{ opacity:.55; }
 .btn.primary{ background:linear-gradient(135deg,#1c69d4 0%,#1150ad 100%); color:#fff; }
-.btn.primary.big{ min-height:54px; margin-top:16px; font-size:16px; border-radius:16px; letter-spacing:-.01em; box-shadow:0 6px 16px rgba(28,105,212,.24); }
+.btn.primary.big{ min-height:52px; margin-top:12px; font-size:16px; border-radius:16px; letter-spacing:-.01em; box-shadow:0 6px 16px rgba(28,105,212,.24); }
 .btn.ghost{ background:transparent; color:#475a74; font-weight:700; min-height:44px; font-size:13.5px; }
-.hero-note{ margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--muted); text-align:center; font-weight:500; }
-.quicklinks{ margin-top:12px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+.hero-note{ margin-top:10px; font-size:11.5px; line-height:1.6; color:var(--muted); text-align:center; font-weight:500; }
+.quicklinks{ margin-top:8px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
 .linkbtn{ font-size:12.5px; font-weight:700; color:#33455f; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#9fb0c6; min-height:32px; padding:0 2px; }
 .quicklinks .sep{ color:#c3ccd9; font-size:11px; }
 
@@ -172,6 +172,11 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .cls-basis{ flex:1 1 160px; min-width:0; font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.45; }
 
 .price-card{ margin-top:12px; background:#f7f9fc; border:1px solid #e1e8f2; border-radius:16px; padding:13px 13px 12px; min-width:0; }
+.pc-range{ margin-top:9px; background:#eef5ff; border:1px solid #c9ddf8; border-radius:14px; padding:11px 13px 12px; min-width:0; }
+.pc-range-k{ display:flex; align-items:center; flex-wrap:wrap; gap:5px 6px; font-size:11.5px; font-weight:800; color:#2f5c9e; }
+.pc-range-k em{ font-style:normal; font-size:10.5px; font-weight:700; color:#4a6ea8; background:#fff; border:1px solid #c9ddf8; padding:1px 7px; border-radius:999px; white-space:nowrap; }
+.pc-range b{ display:block; margin-top:4px; font-size:23px; font-weight:800; letter-spacing:-.025em; color:#0f4fae; line-height:1.25; overflow-wrap:anywhere; }
+.pc-tier-note{ margin-top:7px; font-size:11px; font-weight:600; color:#5b6b82; line-height:1.5; }
 .pc-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
 .pc-k{ font-size:11.5px; font-weight:800; color:var(--blue-ink); letter-spacing:.01em; }
 .pc-badge{ font-size:10.5px; font-weight:700; color:#64748b; background:#eef2f8; padding:2px 8px; border-radius:999px; white-space:nowrap; }
@@ -215,8 +220,11 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .more[open] summary::after{ transform:rotate(180deg); }
 .more .more-body{ padding-bottom:12px; }
 .mchips{ display:flex; flex-wrap:wrap; gap:6px; }
-.mchip{ font-size:11.5px; font-weight:700; padding:7px 10px; border-radius:999px; border:1px solid #d9e1ec; background:#f7f9fc; color:#2c3e57; min-height:36px; }
+.mchip{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; text-align:left; font-size:11.5px; font-weight:700; padding:7px 12px; border-radius:13px; border:1px solid #d9e1ec; background:#f7f9fc; color:#2c3e57; min-height:44px; }
+.mchip .mchip-t{ font-size:12px; font-weight:800; color:#1d2c42; line-height:1.3; }
+.mchip .mchip-r{ font-size:11px; font-weight:700; color:#0f4fae; line-height:1.3; }
 .mchip.on{ background:var(--blue-weak); border-color:#9dc0ee; color:#0f4fae; }
+.mchip.on .mchip-t{ color:#0f4fae; }
 
 .profile-box{ margin-top:14px; padding-top:4px; border-top:1px solid var(--line-soft); }
 .profile-saved{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; background:var(--fill); border-radius:13px; padding:10px 12px; }
@@ -309,13 +317,26 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 }
 .nc-top{ display:flex; align-items:center; gap:12px; }
 .nc-ava{ width:56px; height:56px; border-radius:50%; flex:none; display:grid; place-items:center; background:rgba(255,255,255,.14); border:1.5px solid rgba(255,255,255,.32); font-size:21px; font-weight:800; color:#fff; }
-.nc-name{ font-size:19px; font-weight:800; letter-spacing:-.02em; }
+.nc-id{ min-width:0; flex:1; }
+.nc-name{ font-size:20px; font-weight:800; letter-spacing:-.02em; }
 .nc-role{ margin-top:1px; font-size:11.5px; font-weight:600; color:rgba(220,232,250,.78); }
+.nc-chip{ flex:none; align-self:flex-start; font-size:10.5px; font-weight:800; letter-spacing:.02em; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#dbe8ff; white-space:nowrap; }
 .nc-intro{ margin-top:12px; font-size:12.5px; line-height:1.6; color:rgba(232,240,255,.88); }
-.nc-phone{ margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:8px 10px 8px 12px; }
-.nc-phone b{ font-size:15px; font-weight:800; letter-spacing:.01em; }
-.nc-phone button{ flex:none; min-height:34px; padding:0 12px; border-radius:9px; background:#fff; color:var(--navy); font-size:12px; font-weight:800; }
+.nc-phone{ margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:10px 12px; }
+.nc-tel-l{ font-size:10.5px; font-weight:700; color:rgba(220,232,250,.72); letter-spacing:.02em; }
+.nc-phone b{ font-size:19px; font-weight:800; letter-spacing:.02em; }
+.nc-actions{ margin-top:10px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.nc-act{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 10px; border-radius:12px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.20); color:#fff; font-size:13px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; }
+.nc-act svg{ width:16px; height:16px; flex:none; }
+.nc-act.primary{ background:#fff; border-color:#fff; color:var(--navy); }
+.nc-act:active{ transform:scale(.98); }
 .nc-tag{ margin-top:10px; font-size:10.5px; color:rgba(200,216,240,.66); font-weight:600; }
+.btn.soft{ background:var(--blue-weak); color:var(--blue-ink); min-height:46px; font-size:13.5px; border-radius:12px; margin-top:8px; }
+.cust-info{ margin-top:10px; }
+.cust-info > summary{ font-size:12.5px; }
+.cust-help{ margin:0 0 9px; font-size:11.5px; line-height:1.55; color:#42536b; font-weight:600; }
+.cust-help b{ color:#0f4fae; font-weight:800; }
+.cc-copy{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; margin-top:8px; padding:0 12px; border-radius:10px; background:var(--blue-weak); color:var(--blue-ink); font-size:12px; font-weight:800; width:100%; }
 
 .infocard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:4px 14px; }
 .infocard > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; font-size:14px; font-weight:800; color:#0d1b31; }
@@ -338,7 +359,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 /* Bottom pill nav */
 .bottomnav{
   position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); transform:translateX(-50%);
-  width:calc(100% - 24px); max-width:528px; z-index:50;
+  width:calc(100% - 24px); max-width:520px; z-index:50;
   background:#fff; border-radius:999px; padding:5px;
   box-shadow:0 10px 28px rgba(10,30,60,.18), 0 1px 2px rgba(10,30,60,.08);
   border:1px solid var(--line);
@@ -401,6 +422,93 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .toast{ position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#0f1b2d; color:#fff; padding:10px 16px; border-radius:12px; font-size:12.5px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
 .toast.on{ opacity:1; }
 
+/* ───────── 반응형: 폴드(≥680) · 태블릿(≥960) · PC(≥1200) ───────── */
+body[data-view="card"] .hero, body[data-view="cases"] .hero{ padding-bottom:22px; }
+body[data-view="card"] .wrap, body[data-view="cases"] .wrap{ margin-top:0; padding-top:14px; }
+
+@media (min-width:680px){
+  .hero{ padding:calc(env(safe-area-inset-top) + 30px) 0 104px; }
+  .hero-in, .wrap{ max-width:720px; }
+  .hero-in{ display:grid; grid-template-columns:minmax(0,1fr) 264px; column-gap:24px; align-items:center; }
+  .hero-badge{ grid-column:1; justify-self:start; }
+  .hero h1{ grid-column:1; margin-top:12px; font-size:36px; }
+  .hero-sub{ grid-column:1; margin-top:8px; font-size:14.5px; }
+  .stat-chips{ grid-column:2; grid-row:1 / span 3; margin-top:0; }
+  .stat{ padding:14px 6px 12px; }
+  .stat b{ font-size:24px; }
+  .stat span{ font-size:12px; }
+
+  .maincard{ padding:22px 24px 26px; border-radius:24px; }
+  .stepper{ margin-bottom:18px; gap:6px; }
+  .stp .num{ width:24px; height:24px; font-size:12px; }
+  .stp .lbl{ font-size:12.5px; }
+  .bigtitle{ font-size:30px; }
+  .step-sub{ margin-top:8px; font-size:14px; }
+
+  #step1{ max-width:560px; margin:0 auto; }
+  .hero-input{ height:62px !important; min-height:62px !important; }
+  .km-label + .hero-input{ height:56px !important; min-height:56px !important; }
+
+  .ext-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .field-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+  .field.col2{ grid-column:1 / -1; }
+  .profile-box .field-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .step-nav{ flex-direction:row; align-items:stretch; gap:8px; }
+  .step-nav .btn.primary{ flex:2 1 0; }
+  .step-nav .btn.ghost{ flex:1 1 0; }
+
+  .up-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .sec-h{ font-size:16px; }
+  .seg{ max-width:420px; }
+  .pc-range b{ font-size:26px; }
+  .mchips{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
+  .fin-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+
+  .view-head{ padding:8px 4px 2px; }
+  .view-head h2{ font-size:25px; }
+  .view-head p{ font-size:13.5px; max-width:720px; }
+}
+
+@media (min-width:960px){
+  .hero-in, .wrap{ max-width:960px; }
+  .hero-in{ grid-template-columns:minmax(0,1fr) 300px; column-gap:32px; }
+  .hero h1{ font-size:40px; }
+
+  #step1{ max-width:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; align-items:center; }
+  #step1 .bigtitle{ font-size:36px; }
+  #step1 .step-sub{ font-size:14.5px; }
+
+  #step2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start; }
+  .s2-sum > :first-child, .s2-form > :first-child{ margin-top:0; }
+  #step2 .ext-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  #step2 .field-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  #step2 .field.col2{ grid-column:1 / -1; }
+
+  #step3{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start; }
+  .s3-b > .chip-label:first-child{ margin-top:0; }
+  #step3 .up-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  #step3 .sec-h{ margin-top:0; }
+
+  #viewCard .stack{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; align-items:start; }
+  #viewCard .stack > #secFaq{ grid-column:1 / -1; }
+  #viewCases .stack{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; align-items:start; }
+  #viewCases .stack > .empty{ grid-column:1 / -1; }
+
+  .promo{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:20px; align-items:center; padding:20px 22px; }
+  .promo h3{ grid-column:1 / -1; }
+  .promo p{ grid-column:1; }
+  .promo .pfoot{ grid-column:1; }
+  .promo .promo-link{ grid-column:2; grid-row:2 / span 2; align-self:center; margin-top:0; }
+}
+
+@media (min-width:1200px){
+  .hero-in, .wrap{ max-width:1040px; }
+  .hero-in{ grid-template-columns:minmax(0,1fr) 330px; }
+  .hero h1{ font-size:44px; }
+  .maincard{ padding:26px 28px 30px; }
+  #viewCard .stack, #viewCases .stack{ gap:14px; }
+}
+
 @media (max-width:340px){
   .hero h1{ font-size:27px; }
   .field-grid{ grid-template-columns:1fr; }
@@ -410,13 +518,13 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
 </style>
 </head>
-<body>
+<body data-view="lookup">
 
 <header class="hero" id="hero">
   <div class="hero-in">
-    <span class="hero-badge"><i class="dot"></i>For Daniel's Partners</span>
-    <h1>차량번호 하나로<br>트레이드인 입찰까지</h1>
-    <p class="hero-sub">BMW BPS · 전영진 트레이드인 차량, 빠르고 정확하게 도와드립니다</p>
+    <span class="hero-badge"><i class="dot"></i>BMW BPS · 전영진</span>
+    <h1>For Daniel's Partners</h1>
+    <p class="hero-sub">신차 파트너 전용 · 중고차 매각·트레이드인 지원</p>
     <div class="stat-chips" aria-label="내 접수 요약">
       <div class="stat"><b id="stTotal">0</b><span>내 접수</span></div>
       <div class="stat"><b id="stOpen">0</b><span>입찰 중</span></div>
@@ -448,23 +556,30 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 
         <!-- STEP 1 -->
         <div class="step" id="step1">
-          <h2 class="bigtitle">차량번호만<br>입력하세요</h2>
-          <p class="step-sub">허브 등록이력·간편 시세표 자동 조회 · 카히스토리/자동차365/엔카/헤이딜러 바로가기 제공</p>
-          <input id="plateInput" class="hero-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="12가3456" aria-label="차량번호 또는 차대번호(VIN)" maxlength="24">
-          <label class="km-label" for="kmInput">현재 주행거리 (km)</label>
-          <input id="kmInput" class="hero-input" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
-          <p class="step-err" id="step1Err" hidden></p>
-          <button type="button" class="btn primary big" id="lookupBtn">차량 정보 불러오기</button>
-          <p class="hero-note">차대번호 17자리로도 조회할 수 있어요. 지금은 허브 등록이력과 간편 시세표가 자동 조회되고, 카히스토리·자동차365·엔카·헤이딜러는 연동되는 즉시 같은 버튼으로 함께 조회됩니다.</p>
-          <div class="quicklinks">
-            <button type="button" class="linkbtn" id="noPlateBtn">차량번호를 모르겠어요</button>
-            <span class="sep" aria-hidden="true">|</span>
-            <button type="button" class="linkbtn" id="goCasesBtn">내 접수 현황</button>
+          <div class="s1-copy">
+            <h2 class="bigtitle">차량번호만<br>입력하세요</h2>
+            <p class="step-sub">허브 등록이력·간편 시세표 자동 조회 · 카히스토리/자동차365/엔카/헤이딜러 바로가기 제공</p>
+          </div>
+          <div class="s1-form">
+            <input id="plateInput" class="hero-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="12가3456" aria-label="차량번호 또는 차대번호(VIN)" maxlength="24">
+            <label class="km-label" for="kmInput">현재 주행거리 (km)</label>
+            <input id="kmInput" class="hero-input" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
+            <p class="step-err" id="step1Err" hidden></p>
+            <button type="button" class="btn primary big" id="lookupBtn">차량 정보 불러오기</button>
+            <p class="hero-note">차대번호 17자리로도 조회할 수 있어요. 지금은 허브 등록이력과 간편 시세표가 자동 조회되고, 카히스토리·자동차365·엔카·헤이딜러는 연동되는 즉시 같은 버튼으로 함께 조회됩니다.</p>
+            <div class="quicklinks">
+              <button type="button" class="linkbtn" id="shareCardBtnStep1">명함 보내기</button>
+              <span class="sep" aria-hidden="true">|</span>
+              <button type="button" class="linkbtn" id="noPlateBtn">차량번호를 모르겠어요</button>
+              <span class="sep" aria-hidden="true">|</span>
+              <button type="button" class="linkbtn" id="goCasesBtn">내 접수 현황</button>
+            </div>
           </div>
         </div>
 
         <!-- STEP 2 -->
         <div class="step" id="step2" hidden>
+          <div class="s2-sum">
           <div class="veh-bar">
             <div class="veh-plate"><span class="k" id="sPlateK">차량번호</span><b id="sPlate">미입력</b></div>
             <button type="button" class="mini-link" id="editPlateBtn">변경</button>
@@ -506,7 +621,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
             </div>
             <p class="fineprint">카히스토리·자동차365 상세 이력은 인증/유료 조회가 필요해 아래 바로가기로 확인 후, 확인된 내용만 골라 담아 주세요.</p>
           </div>
+          </div>
 
+          <div class="s2-form">
           <!-- 차량 정보 -->
           <div class="sec-label">차량 정보 <span>조회 결과 자동 채움 · 수정 가능</span></div>
           <div class="field-grid">
@@ -598,14 +715,34 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
             </div>
           </div>
 
+          <!-- 고객 정보 (선택 · collapsible) — memo에만 저장되어 상사 화면에 노출되지 않음 -->
+          <details class="more cust-info" id="custInfo">
+            <summary>고객 정보 입력 (선택 · 관리자 전영진만 열람)</summary>
+            <div class="more-body">
+              <p class="cust-help">직접 고객 연락이 필요한 경우에만 입력해 주세요. <b>중고차 상사 화면에는 절대 보이지 않습니다.</b></p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="fCustName">고객 이름 <span class="opt">선택</span></label>
+                  <input id="fCustName" type="text" autocomplete="off" placeholder="예: 홍길동" maxlength="30">
+                </div>
+                <div class="field">
+                  <label for="fCustPhone">고객 연락처 <span class="opt">선택</span></label>
+                  <input id="fCustPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" maxlength="20">
+                </div>
+              </div>
+            </div>
+          </details>
+
           <div class="step-nav">
             <button type="button" class="btn primary" id="toStep3Btn">다음 · 상태·특이사항 입력</button>
             <button type="button" class="btn ghost" id="backStep1Btn">← 차량번호 다시 입력</button>
+          </div>
           </div>
         </div>
 
         <!-- STEP 3 -->
         <div class="step" id="step3" hidden>
+          <div class="s3-a">
           <div class="sum-bar" id="step3Sum"></div>
 
           <h3 class="sec-h">사고 · 데미지 부위</h3>
@@ -629,7 +766,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
             <button type="button" class="chip" data-fin="장기렌트">장기렌트</button>
             <button type="button" class="chip" data-fin="미확인">미확인</button>
           </div>
+          </div>
 
+          <div class="s3-b">
           <!-- 서류 첨부 (전부 선택 — 0개로도 접수 가능) -->
           <div class="chip-label">서류 첨부 <small>모두 선택 · 0개로도 접수 가능</small></div>
           <div class="up-grid">
@@ -694,6 +833,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
           <button type="button" class="btn primary big" id="submitBtn">매물 올리기</button>
           <button type="button" class="btn ghost" id="backStep2Btn">← 이전 단계</button>
           <p class="note">올린 내용은 담당자(영진)가 확인한 뒤 블라인드 입찰에 연결해 드려요. 연락처는 상사에게 보이지 않습니다.</p>
+          </div>
         </div>
       </div>
 
@@ -703,7 +843,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         <h3>접수 완료!</h3>
         <p class="done-sub">차량 정보가 담당자에게 전달됐어요. 확인 후 회신 가격을 안내드립니다.</p>
         <div class="rec" id="doneRec"></div>
+        <button type="button" class="btn soft" id="doneAckCopyBtn">고객 접수 안내 문자 복사</button>
         <button type="button" class="btn primary" id="doneCasesBtn">내 접수 보기</button>
+        <button type="button" class="btn ghost" id="doneShareCardBtn">명함 보내기</button>
         <button type="button" class="btn ghost" id="againBtn">다른 차량 접수</button>
       </div>
     </div>
@@ -736,18 +878,34 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     </div>
 
     <div class="stack">
+      <!-- 전영진 모바일 명함 — 고객 바로 전달 -->
       <div class="namecard">
         <div class="nc-top">
           <div class="nc-ava" aria-hidden="true">전</div>
-          <div>
+          <div class="nc-id">
             <div class="nc-name">전영진</div>
             <div class="nc-role">BMW BPS · 매니저</div>
           </div>
+          <span class="nc-chip">모바일 명함</span>
         </div>
         <p class="nc-intro">트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.</p>
         <div class="nc-phone">
+          <span class="nc-tel-l">휴대폰</span>
           <b>010-4083-3205</b>
-          <button type="button" id="copyPhoneBtn">연락처 복사</button>
+        </div>
+        <div class="nc-actions">
+          <button type="button" class="nc-act primary" id="shareCardBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>명함 공유
+          </button>
+          <a class="nc-act" id="smsCardBtn" href="sms:?body=">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>문자 보내기
+          </a>
+          <button type="button" class="nc-act" id="vcfCardBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.4 3.5-5.5 7-5.5s6.2 2.1 7 5.5"/></svg>연락처 저장
+          </button>
+          <button type="button" class="nc-act" id="copyCardBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>복사
+          </button>
         </div>
         <div class="nc-tag">For Daniel's Partners · BMW BPS 트레이드인 입찰 허브</div>
       </div>
@@ -791,29 +949,13 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
             <div class="hl"><span>지원금 포함 실체감 매입가</span><b id="calcTotal">—</b></div>
             <div><span>신차 실부담 차액</span><b id="calcNet">—</b></div>
           </div>
-          <p class="fineprint">공식 지원율은 매월 바바리안모터스 공문 기준 · 참고용입니다. 지원금은 신차 가격의 지원율(%) 또는 정액(만원) 중 입력한 값을 사용해요. 정액을 입력하면 정액이 우선 적용됩니다.</p>
+          <p class="fineprint">공식 지원율은 매월 바바리안모터스 공문 기준 · 참고용입니다. 지원금은 신차 가격의 지원율(%) 또는 정액(만원) 중 입력한 값을 사용해요. 정액을 입력하면 정액이 우선 적용됩니다. 차량 조회 시 기존차 예상 매입가는 보수적 매입 참고 범위의 중간값으로 자동 입력돼요(직접 입력 가능).</p>
         </div>
       </details>
 
-      <!-- 3. 차량 처분 필수 서류 안내 -->
-      <details class="infocard" open id="secDocs">
-        <summary>3. 차량 처분 필수 서류 — 해당 유형 선택</summary>
-        <div class="ic-body">
-          <div class="pilltabs" id="ownerTabs">
-            <button type="button" data-owner="개인" class="on">개인</button>
-            <button type="button" data-owner="개인사업자">개인사업자</button>
-            <button type="button" data-owner="법인">법인</button>
-            <button type="button" data-owner="공동명의">공동명의</button>
-            <button type="button" data-owner="전기차">전기차(추가)</button>
-          </div>
-          <div class="doclist" id="ownerDocs"></div>
-          <p class="fineprint">유형이 겹치면(예: 공동명의 + 할부) 각 목록의 서류를 함께 준비해 주세요. 체크 표시는 이 기기에만 저장돼요.</p>
-        </div>
-      </details>
-
-      <!-- 4. 금융방식별 서류 + 매각 예상 기간 -->
+      <!-- 3. 금융방식별 서류 + 매각 예상 기간 -->
       <details class="infocard" open id="secFinance">
-        <summary>4. 금융방식별 필요 서류 · 매각 예상 기간</summary>
+        <summary>3. 금융방식별 필요 서류 · 매각 예상 기간</summary>
         <div class="ic-body">
           <div class="fin-grid">
             <div class="fin-card"><div class="fc-top"><b>현금(완납)</b><span class="dur">당일~영업일 1~2일</span></div><p>일반 양도서류 — 등록증 원본 · 등록원부 · 인감·매도용 인감 · 신분증 · 주민등록초본</p></div>
@@ -825,6 +967,23 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         </div>
       </details>
 
+      <!-- 4. 차량 처분 필수 서류 안내 -->
+      <details class="infocard" open id="secDocs">
+        <summary>4. 차량 처분 필수 서류 — 해당 유형 선택</summary>
+        <div class="ic-body">
+          <div class="pilltabs" id="ownerTabs">
+            <button type="button" data-owner="개인" class="on">개인</button>
+            <button type="button" data-owner="개인사업자">개인사업자</button>
+            <button type="button" data-owner="법인">법인</button>
+            <button type="button" data-owner="공동명의">공동명의</button>
+            <button type="button" data-owner="전기차">전기차(추가)</button>
+          </div>
+          <div class="doclist" id="ownerDocs"></div>
+          <button type="button" class="btn soft" id="docsCopyBtn">서류 목록 문자 복사</button>
+          <p class="fineprint">유형이 겹치면(예: 공동명의 + 할부) 각 목록의 서류를 함께 준비해 주세요. 체크 표시는 이 기기에만 저장돼요.</p>
+        </div>
+      </details>
+
       <!-- 원본 서류 전달 안내 (Step 3 업로드 영역과 동일 안내) -->
       <div class="notice-box">
         <b>원본 제출 필요 서류 안내</b>
@@ -832,7 +991,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인</p>
       </div>
 
-      <details class="infocard" open>
+      <details class="infocard" open id="secFaq">
         <summary>자주 묻는 질문</summary>
         <div class="ic-body">
           <div class="faq-item">
@@ -840,8 +999,8 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
             <div class="faq-a">차량 상태를 확인한 뒤 블라인드 입찰로 회신 가격을 정리해 안내드립니다. 접수 후 보통 당일~다음 영업일 안에 연락드려요.</div>
           </div>
           <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>판매가와 매입가가 다른 이유는?</div>
-            <div class="faq-a">상품화 비용, 보증, 마진, 시세 변동 리스크가 있기 때문이에요. 간편 시세는 참고용이며 확정 가격은 입찰 후 회신됩니다.</div>
+            <div class="faq-q"><i>Q.</i>간편 시세와 확정 매입가가 다른 이유는?</div>
+            <div class="faq-a">무사고·기본 조건 기준의 보수적 참고 범위라서 주행거리·사고 이력·색상·옵션·실시간 시세에 따라 달라져요. 확정 매입가는 입찰·검수 후 회신됩니다.</div>
           </div>
           <div class="faq-item">
             <div class="faq-q"><i>Q.</i>차량번호만으로 모든 이력이 조회되나요?</div>
@@ -853,7 +1012,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
           </div>
           <div class="faq-item">
             <div class="faq-q"><i>Q.</i>제 연락처가 상사에게 보이나요?</div>
-            <div class="faq-a">아니요. 신차 파트너 연락처는 상사에게 보이지 않습니다.</div>
+            <div class="faq-a">아니요. 신차 파트너 연락처와 작성자 정보, 관리 메모는 상사에게 보이지 않습니다.</div>
           </div>
         </div>
       </details>
@@ -894,6 +1053,13 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   var CACHE_KEY = 'fdp:sales:lookupCache';
   var DOCS_KEY = 'fdp:sales:docs';
 
+  /* ───────── 명함 공유 · 고객 안내 문구 ───────── */
+  var CARD_TITLE = '전영진 · BMW BPS 매니저';
+  var CARD_SHARE_TEXT = '안녕하세요, BMW BPS 전영진 매니저입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n010-4083-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
+  var CARD_SMS_TEXT = '안녕하세요, BMW BPS 전영진 매니저입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205';
+  var CARD_COPY_TEXT = '[전영진 · BMW BPS 매니저]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205';
+  var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW BPS 전영진 매니저 · 010-4083-3205)가 확인 후 안내드리겠습니다.';
+
   if (!FDP.isLive()) $('#modeBar').hidden = false;
 
   /* ───────── 저장소 유틸 ───────── */
@@ -906,20 +1072,33 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   function nowStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
   function clamp(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n).trim() : s; }
 
-  /* ───────── 간편 시세표 10종 (2026-12-25 기준) ───────── */
+  /* ───────── 간편 시세표 10종 (2026-12-25 기준) · 보수적 매입 참고 범위 ─────────
+   *  · 소매 시세 값은 저장하지 않음 — 화면은 보수적 매입 참고 범위만 표시합니다.
+   *  · band: 급별 변동 폭(만원) — 엔트리 300~350 / 중형 주력 420~450 / 대형·고가 650~750 */
   var TABLE = [
-    { id: '320i-23', label: 'BMW 320i M스포츠 2023', model: 'BMW 320i', trim: 'M스포츠', year: 2023, sale: 3670, buyUpper: 2990, fuel: '가솔린', brand: 'BMW' },
-    { id: '320i-22', label: 'BMW 320i M스포츠 2022', model: 'BMW 320i', trim: 'M스포츠', year: 2022, sale: 2850, buyUpper: 2190, fuel: '가솔린', brand: 'BMW' },
-    { id: '520i-22', label: 'BMW 520i M스포츠 G30 2022', model: 'BMW 520i', trim: 'M스포츠', year: 2022, sale: 3190, buyUpper: 2590, fuel: '가솔린', brand: 'BMW' },
-    { id: '520i-23', label: 'BMW 520i M스포츠 2023', model: 'BMW 520i', trim: 'M스포츠', year: 2023, sale: 3706, buyUpper: 3306, fuel: '가솔린', brand: 'BMW' },
-    { id: 'x3-22', label: 'BMW X3 xDrive20i 2022', model: 'BMW X3 xDrive20i', trim: 'xDrive20i', year: 2022, sale: [3500, 4500], buyUpper: 3100, fuel: '가솔린', brand: 'BMW' },
-    { id: 'x3-23', label: 'BMW X3 xDrive20i 2023', model: 'BMW X3 xDrive20i', trim: 'xDrive20i', year: 2023, sale: [4000, 5200], buyUpper: 3600, fuel: '가솔린', brand: 'BMW' },
-    { id: 'x5-30d-23', label: 'BMW X5 30d xLine 2023', model: 'BMW X5 30d', trim: 'xLine', year: 2023, sale: 6726, buyUpper: 6326, fuel: '디젤', brand: 'BMW' },
-    { id: 'x5-40i-23', label: 'BMW X5 40i M스포츠 2023', model: 'BMW X5 40i', trim: 'M스포츠', year: 2023, sale: 7850, buyUpper: 7090, fuel: '가솔린', brand: 'BMW' },
-    { id: 'countryman', label: 'MINI 컨트리맨 2022~2024', model: 'MINI 컨트리맨', trim: '', year: null, defaultYear: 2023, sale: 2680, buyUpper: 1970, fuel: '가솔린', brand: 'MINI' },
-    { id: 'cooper', label: 'MINI 쿠퍼 F/L 2021~2024', model: 'MINI 쿠퍼', trim: 'F/L', year: null, defaultYear: 2023, sale: 2270, buyUpper: 1520, fuel: '가솔린', brand: 'MINI' }
+    { id: '320i-23', label: 'BMW 320i M스포츠 2023', model: 'BMW 320i', trim: 'M스포츠', year: 2023, buyUpper: 2990, band: 340, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'BMW' },
+    { id: '320i-22', label: 'BMW 320i M스포츠 2022', model: 'BMW 320i', trim: 'M스포츠', year: 2022, buyUpper: 2190, band: 320, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'BMW' },
+    { id: '520i-22', label: 'BMW 520i M스포츠 G30 2022', model: 'BMW 520i', trim: 'M스포츠', year: 2022, buyUpper: 2590, band: 440, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린', brand: 'BMW' },
+    { id: '520i-23', label: 'BMW 520i M스포츠 2023', model: 'BMW 520i', trim: 'M스포츠', year: 2023, buyUpper: 3306, band: 440, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린', brand: 'BMW' },
+    { id: 'x3-22', label: 'BMW X3 xDrive20i 2022', model: 'BMW X3 xDrive20i', trim: 'xDrive20i', year: 2022, buyUpper: 3100, band: 430, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린', brand: 'BMW' },
+    { id: 'x3-23', label: 'BMW X3 xDrive20i 2023', model: 'BMW X3 xDrive20i', trim: 'xDrive20i', year: 2023, buyUpper: 3600, band: 440, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린', brand: 'BMW' },
+    { id: 'x5-30d-23', label: 'BMW X5 30d xLine 2023', model: 'BMW X5 30d', trim: 'xLine', year: 2023, buyUpper: 6326, band: 700, tier: 'large', tierLabel: '대형·고가급', fuel: '디젤', brand: 'BMW' },
+    { id: 'x5-40i-23', label: 'BMW X5 40i M스포츠 2023', model: 'BMW X5 40i', trim: 'M스포츠', year: 2023, buyUpper: 7090, band: 750, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린', brand: 'BMW' },
+    { id: 'countryman', label: 'MINI 컨트리맨 2022~2024', model: 'MINI 컨트리맨', trim: '', year: null, defaultYear: 2023, buyUpper: 1970, band: 300, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'MINI' },
+    { id: 'cooper', label: 'MINI 쿠퍼 F/L 2021~2024', model: 'MINI 쿠퍼', trim: 'F/L', year: null, defaultYear: 2023, buyUpper: 1520, band: 300, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'MINI' }
   ];
   function entryById(id) { for (var i = 0; i < TABLE.length; i++) { if (TABLE[i].id === id) return TABLE[i]; } return null; }
+  function priceRange(e) {
+    var hi = Math.floor(e.buyUpper / 10) * 10;
+    var lo = hi - (e.band || 430);
+    return { lo: lo, hi: hi, mid: Math.floor(((lo + hi) / 2) / 10) * 10 };
+  }
+  function rangeTxt(e) { var r = priceRange(e); return '약 ' + cm(r.lo) + ' ~ ' + cm(r.hi) + '만 원대'; }
+  function tierNoteOf(e) {
+    if (e.tier === 'large') return '고가 차종은 시세 변동 폭이 넓어 여유 있게 잡은 보수적 참고 범위예요.';
+    if (e.tier === 'entry') return '엔트리급 모델은 변동 폭을 비교적 좁게 잡은 보수적 참고 범위예요.';
+    return '중형 주력급은 표준 변동 폭으로 잡은 보수적 참고 범위예요.';
+  }
 
   var STATUS_CHIPS = ['무사고', '단순교환', '판금', '도색', '덴트', '교환', '보험이력 있음', '미확인'];
   var PART_CHIPS = ['앞범퍼', '뒷범퍼', '본넷', '트렁크', '운전석 휀다/도어', '조수석 휀다/도어', '뒤휀다(쿼터)', '루프', '휠/타이어', '유리', '하체/엔진', '실내'];
@@ -1101,29 +1280,28 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     var pc = $('#priceCard');
     var e = info.price;
     if (!e) {
-      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">10차종 시세표</span></div>'
-        + '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 예상 판매가와 매입 참고 범위를 바로 보여드려요.</p>';
+      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 10차종</span></div>'
+        + '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요.</p>';
       return;
     }
-    var saleTxt = Array.isArray(e.sale) ? (cm(e.sale[0]) + '~' + cm(e.sale[1]) + '만 원') : (cm(e.sale) + '만 원');
-    var low = e.buyUpper - 200;
+    var r = priceRange(e);
     var warn = info.km >= 100000 ? '<p class="pc-warn">주행거리 10만km 이상은 매입 시세를 더 낮춰 잡아야 해요.</p>' : '';
-    pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">시세표 2026-12-25 기준</span></div>'
+    pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 시세표 2026-12-25</span></div>'
       + '<div class="pc-name">' + FDP.esc(e.label) + '</div>'
-      + '<div class="pc-grid">'
-      + '<div class="pc-cell"><span>예상 판매 시세</span><b>' + saleTxt + '</b></div>'
-      + '<div class="pc-cell buy"><span>매입 참고 범위</span><b>' + cm(low) + '~' + cm(e.buyUpper) + '만 원</b></div>'
+      + '<div class="pc-range">'
+      + '<span class="pc-range-k">매입 참고 범위 <em>' + FDP.esc(e.tierLabel || '') + '</em></span>'
+      + '<b>약 ' + cm(r.lo) + ' ~ ' + cm(r.hi) + '만 원대</b>'
       + '</div>'
-      + '<p class="pc-rule">매입 참고 상한 = 예상 판매가 − 최소 마진 300만 − 비용·리스크 버퍼 100만</p>'
+      + '<p class="pc-tier-note">' + FDP.esc(tierNoteOf(e)) + '</p>'
       + warn
-      + '<p class="pc-disc">판매가와 매입가가 다른 이유: 상품화 비용, 보증, 마진, 시세 변동 리스크 · 참고용이며 확정 가격은 입찰 후 회신</p>'
+      + '<p class="pc-disc">무사고·기본 조건 기준 매입 참고 범위입니다. 주행거리·사고·색상·옵션·실시간 시세에 따라 달라지며, 확정 매입가는 입찰·검수 후 최종 회신됩니다.</p>'
       + '<p class="pc-fine">엔카·헤이딜러 실시간 시세 연동 예정 — 위 바로가기에서 현재 시세를 함께 확인하세요.</p>';
     // highlight matched quick chip
     $$('#modelChips .mchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === e.id); });
     if (state.lastPriceId !== e.id) {
       state.lastPriceId = e.id;
       var ct = $('#calcTrade');
-      if (ct) ct.value = String(e.buyUpper);
+      if (ct) ct.value = String(r.mid);
       updateCalc();
     }
   }
@@ -1131,7 +1309,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     var box = $('#modelChips');
     if (box.getAttribute('data-ready') === '1') return;
     box.innerHTML = TABLE.map(function (e) {
-      return '<button type="button" class="mchip" data-id="' + e.id + '">' + FDP.esc(e.label) + '</button>';
+      return '<button type="button" class="mchip" data-id="' + e.id + '">'
+        + '<span class="mchip-t">' + FDP.esc(e.label) + '</span>'
+        + '<span class="mchip-r">' + FDP.esc(rangeTxt(e)) + '</span></button>';
     }).join('');
     box.setAttribute('data-ready', '1');
   }
@@ -1384,10 +1564,19 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     tn.push('마감 ' + state.deadline);
     var targetNote = clamp(tn.join(' · '), 200);
 
-    var memoParts = [docSummary()];
+    var custName = $('#fCustName').value.trim();
+    var custPhone = $('#fCustPhone').value.trim();
+    var memoParts = [];
+    // 고객 정보는 오직 memo에만 저장 — 상사 API(listingForDealer_)가 memo를 제거하므로 상사 화면에 노출되지 않음
+    if (custName || custPhone) memoParts.push('고객: ' + [custName, custPhone].filter(Boolean).join(' / '));
+    memoParts.push(docSummary());
     if (edition) memoParts.push('에디션: ' + edition);
-    if (special) memoParts.push(special);
-    var memo = clamp(memoParts.join(' · '), 300);
+    var memoHead = memoParts.join(' · ');
+    if (special) {
+      var room = 300 - memoHead.length - 3;
+      if (room > 0) memoHead += ' · ' + special.slice(0, room);
+    }
+    var memo = clamp(memoHead, 300);
 
     return {
       source_role: 'new_car',
@@ -1490,7 +1679,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   }
 
   function resetForm() {
-    ['#plateInput', '#kmInput', '#kmInput2', '#fModel', '#fTrim', '#fYear', '#fPrevKm', '#fExt', '#fInt', '#fOptions', '#fEdition', '#fSpecial', '#fTarget'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
+    ['#plateInput', '#kmInput', '#kmInput2', '#fModel', '#fTrim', '#fYear', '#fPrevKm', '#fExt', '#fInt', '#fOptions', '#fEdition', '#fSpecial', '#fTarget', '#fCustName', '#fCustPhone'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     $('#fFuel').value = '';
     $('#fInsurance').value = '';
     $('#plateInput').classList.remove('bad');
@@ -1532,6 +1721,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         + '<div class="cc-meta">' + FDP.esc(meta) + '</div>'
         + (x.reply ? '<div class="cc-reply">회신 가격 <b>' + FDP.esc(x.reply) + '</b></div>' : '')
         + '<div class="cc-id">접수번호 <code>' + FDP.esc(x.id || '—') + '</code></div>'
+        + '<button type="button" class="cc-copy" data-copy-ack="1">고객 접수 안내 문자 복사</button>'
         + '</div>';
     }).join('');
   }
@@ -1643,6 +1833,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   /* ───────── 뷰 전환 ───────── */
   function switchView(v) {
     state.view = v;
+    document.body.setAttribute('data-view', v);
     $('#viewLookup').hidden = v !== 'lookup';
     $('#viewCases').hidden = v !== 'cases';
     $('#viewCard').hidden = v !== 'card';
@@ -1783,15 +1974,75 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     switchView(b.getAttribute('data-view'));
   });
 
-  // 내 접수 — empty state button (delegated)
+  // 내 접수 — empty state button + 고객 접수 안내 문자 복사 (delegated)
   $('#casesList').addEventListener('click', function (ev) {
-    if (ev.target.closest('#emptyGoLookup')) switchView('lookup');
+    if (ev.target.closest('#emptyGoLookup')) { switchView('lookup'); return; }
+    if (ev.target.closest('[data-copy-ack]')) {
+      FDP.copyText(CASE_ACK_TEXT).then(function (ok) {
+        FDP.toast(ok ? '고객 접수 안내 문구 복사됨 · 카톡에 붙여넣으세요' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+      });
+    }
   });
 
-  // 명함 — copy phone
-  $('#copyPhoneBtn').addEventListener('click', function () {
-    FDP.copyText('010-4083-3205').then(function (ok) {
-      FDP.toast(ok ? '연락처 복사됨 · 010-4083-3205' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+  // 명함 — 공유 · 문자 · 연락처(.vcf) · 복사
+  function shareCard() {
+    if (navigator.share) {
+      navigator.share({ title: CARD_TITLE, text: CARD_SHARE_TEXT }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        FDP.copyText(CARD_SHARE_TEXT).then(function (ok) {
+          FDP.toast(ok ? '명함 문구 복사됨 · 카톡에 붙여넣으세요' : '공유를 지원하지 않아요. 길게 눌러 복사해 주세요.');
+        });
+      });
+      return;
+    }
+    FDP.copyText(CARD_SHARE_TEXT).then(function (ok) {
+      FDP.toast(ok ? '명함 문구 복사됨 · 카톡에 붙여넣으세요' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+    });
+  }
+  function saveVCard() {
+    var vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:전;영진;;;', 'FN:전영진', 'ORG:BMW BPS', 'TITLE:매니저', 'TEL;TYPE=CELL:010-4083-3205',
+      'NOTE:트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 정리해 드립니다.', 'END:VCARD'].join('\r\n');
+    try {
+      var blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = '전영진_BMW-BPS_명함.vcf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 1500);
+      FDP.toast('연락처 파일(.vcf) 다운로드 · 열어서 연락처에 저장하세요');
+    } catch (e) {
+      FDP.toast('연락처 저장을 지원하지 않아요');
+    }
+  }
+  function copyAck() {
+    FDP.copyText(CASE_ACK_TEXT).then(function (ok) {
+      FDP.toast(ok ? '고객 접수 안내 문구 복사됨 · 카톡에 붙여넣으세요' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+    });
+  }
+  $('#shareCardBtn').addEventListener('click', shareCard);
+  $('#shareCardBtnStep1').addEventListener('click', shareCard);
+  $('#doneShareCardBtn').addEventListener('click', shareCard);
+  $('#copyCardBtn').addEventListener('click', function () {
+    FDP.copyText(CARD_COPY_TEXT).then(function (ok) {
+      FDP.toast(ok ? '명함 문구 복사됨 · 010-4083-3205' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+    });
+  });
+  $('#vcfCardBtn').addEventListener('click', saveVCard);
+  $('#doneAckCopyBtn').addEventListener('click', copyAck);
+  (function () {
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    $('#smsCardBtn').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(CARD_SMS_TEXT));
+  })();
+  // 서류 목록 문자 복사 — 현재 선택된 유형 탭 기준
+  $('#docsCopyBtn').addEventListener('click', function () {
+    var tab = state.ownerTab || '개인';
+    var list = OWNER_DOCS[tab] || [];
+    var lines = ['[BMW BPS · 차량 처분 서류 안내 · ' + tab + ']', '안녕하세요, BMW BPS 전영진 매니저입니다.', '차량 처분(매각·트레이드인) 진행에 아래 서류를 준비해 주세요.', ''];
+    for (var i = 0; i < list.length; i++) lines.push((i + 1) + '. ' + list[i]);
+    lines.push('', '문의: BMW BPS 전영진 매니저 (010-4083-3205)');
+    var txt = lines.join('\n');
+    FDP.copyText(txt).then(function (ok) {
+      FDP.toast(ok ? '서류 목록 문자 복사됨 · ' + tab + ' 기준' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
     });
   });
 
