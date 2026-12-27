@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F6F8">
+<meta name="theme-color" content="#08111F">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,15 +14,23 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <title>For Daniel's Partners — 중고차 상사 블라인드 입찰</title>
 <style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
-  --bg:#F5F6F8; --card:#FFFFFF; --line:#E5E8EB; --line-soft:#EEF1F4; --fill:#F2F4F6;
-  --text:#191F28; --sub:#6B7684; --muted:#5A6675; --faint:#98A2AE;
-  --blue:#3182F6; --blue-ink:#1D64D8; --blue-weak:#EAF2FE;
-  --green:#0CA678; --green-ink:#0A7F5C; --green-weak:#E6F6F0;
-  --amber:#F59F00; --amber-ink:#945800; --amber-weak:#FFF3D6;
-  --red:#F03E3E; --red-ink:#C92A2A; --red-weak:#FDECEC;
-  --r:18px; --r-sm:12px; --r-xs:10px;
-  --shadow:0 1px 2px rgba(17,24,39,.04), 0 6px 18px rgba(17,24,39,.05);
+  --obsidian:#08111F; --cobalt:#1C69D4;
+  --bg:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
+  --text:#08111F; --sub:#5C6B80; --muted:#5A6675; --faint:#8E9CAF;
+  --blue:#1C69D4; --blue-ink:#1453AD; --blue-weak:#E9F1FC;
+  --green:#0E7A55; --green-ink:#0A6A49; --green-weak:#E8F5EF;
+  --amber:#B86A00; --amber-ink:#7A4700; --amber-weak:#FFF4DC;
+  --red:#C2271B; --red-ink:#B42318; --red-weak:#FDECEB;
+  --r:12px; --r-sm:10px; --r-xs:10px;
+  --shadow:0 1px 2px rgba(8,17,31,.04), 0 6px 18px -6px rgba(8,17,31,.10);
   color-scheme:light;
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -42,11 +50,11 @@ a{ color:inherit; text-decoration:none; }
 button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 
 /* appbar */
-.appbar{ position:sticky; top:0; z-index:30; background:rgba(245,246,248,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 10px) 16px 8px; }
+.appbar{ position:sticky; top:0; z-index:30; background:rgba(8,17,31,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
 .appbar-in{ max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:10px; }
-.bpsmark{ width:30px; height:30px; border-radius:9px; background:var(--text); color:#fff; display:grid; place-items:center; font-size:10px; font-weight:800; letter-spacing:.04em; flex:none; }
-.appbar h1{ font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
-.appbar .who{ font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; flex:none; }
+.bpsmark{ width:30px; height:30px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F7FAFF; display:grid; place-items:center; font-size:10px; font-weight:700; letter-spacing:.04em; flex:none; }
+.appbar h1{ font-size:16px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.appbar .who{ font-size:12px; color:#B4C6DD; font-weight:500; white-space:nowrap; flex:none; }
 @media (max-width:359px){ .appbar .who{ display:none; } }
 
 .wrap{ max-width:720px; margin:0 auto; padding:8px 16px 24px; display:flex; flex-direction:column; gap:14px; }
@@ -57,7 +65,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 #gateWrap .gate{ width:100%; max-width:440px; margin-left:auto; margin-right:auto; }
 
 .hero{ padding:10px 4px 2px; }
-.hero h2{ font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.3; }
+.hero h2{ font-size:23px; font-weight:700; letter-spacing:-.035em; line-height:1.3; color:var(--text); }
 .hero p{ margin-top:6px; font-size:13.5px; color:var(--sub); line-height:1.55; }
 .hero b{ color:var(--text); font-weight:700; }
 
@@ -84,7 +92,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 14px; border-radius:var(--r-sm); font-size:14.5px; font-weight:800; background:var(--fill); color:var(--text); width:100%; transition:transform .12s ease-out, opacity .12s; }
 .btn:active{ transform:scale(.985); }
 .btn:disabled{ opacity:.55; }
-.btn.primary{ background:var(--blue); color:#fff; min-height:52px; font-size:15px; }
+.btn.primary{ background:var(--cobalt); color:#fff; min-height:52px; font-size:15px; box-shadow:0 12px 24px -12px rgba(28,105,212,.55); }
 
 /* room */
 .dealerbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; }
