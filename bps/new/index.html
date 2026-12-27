@@ -180,11 +180,15 @@ body[data-step="1"] .stepper{ display:none; }
 .lookup-msg.info{ background:#F8FAFC; color:#42536B; }
 
 .banner{ display:flex; align-items:flex-start; gap:10px; border-radius:10px; padding:12px 12px; margin-top:12px; border:1px solid; }
-.banner.ok{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
+.banner.ok, .banner.b2b{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
+.banner.bps{ background:var(--cobalt-weak); border-color:#C5DAF8; color:#12488F; }
 .banner.no{ background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink); }
+.banner.none{ background:#F4F6FA; border-color:var(--line); color:#41536B; }
 .bnr-ico{ width:24px; height:24px; border-radius:50%; display:grid; place-items:center; flex:none; font-size:13px; font-weight:800; margin-top:1px; }
-.banner.ok .bnr-ico{ background:var(--green); color:#fff; }
+.banner.ok .bnr-ico, .banner.b2b .bnr-ico{ background:var(--green); color:#fff; }
+.banner.bps .bnr-ico{ background:var(--cobalt); color:#fff; }
 .banner.no .bnr-ico{ background:var(--red); color:#fff; }
+.banner.none .bnr-ico{ background:#8FA0B6; color:#fff; }
 .bnr-title{ font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.35; }
 .bnr-basis{ margin-top:2px; font-size:11.5px; font-weight:600; line-height:1.5; opacity:.92; }
 .fineprint{ margin-top:6px; font-size:11px; line-height:1.55; color:var(--muted); font-weight:500; }
@@ -192,8 +196,9 @@ body[data-step="1"] .stepper{ display:none; }
 
 .cls-row{ display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
 .cls-tag{ display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; flex:none; }
-.cls-tag.bps{ background:var(--obsidian); color:#fff; }
-.cls-tag.b2b{ background:#fff; color:#33455F; border:1px solid var(--line); }
+.cls-tag.bps{ background:var(--cobalt); color:#fff; }
+.cls-tag.b2b{ background:var(--green-bg); color:var(--green-ink); border:1px solid var(--green-line); }
+.cls-tag.check{ background:var(--red-bg); color:var(--red-ink); border:1px solid var(--red-line); }
 .cls-tag.none{ background:#EEF1F6; color:#7E8DA1; }
 .cls-basis{ flex:1 1 160px; min-width:0; font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.45; }
 
@@ -239,6 +244,10 @@ body[data-step="1"] .stepper{ display:none; }
 .field label{ font-size:12px; font-weight:600; color:#2A3A52; display:flex; align-items:center; gap:5px; }
 .req{ font-size:10px; font-weight:700; color:#33455F; background:#EEF1F6; padding:1px 6px; border-radius:99px; }
 .opt{ font-size:10px; font-weight:600; color:var(--sub); background:#EEF1F6; padding:1px 6px; border-radius:99px; }
+.welcome-hint{ margin-top:10px; padding:9px 11px; border-radius:10px; background:#F8FAFC; border:1px solid var(--line); font-size:11px; line-height:1.5; color:#42536B; font-weight:600; }
+.welcome-hint b{ display:block; font-size:12px; color:var(--ink); font-weight:700; }
+.welcome-hint span{ display:block; margin-top:1px; }
+.field-help{ font-size:10.5px; line-height:1.45; color:var(--muted); font-weight:600; }
 
 .more{ border:1px solid var(--line); border-radius:10px; padding:0 12px; margin-top:10px; background:#fff; }
 .more summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:44px; font-size:12.5px; font-weight:700; color:#2A3A52; }
@@ -383,6 +392,23 @@ body[data-step="1"] .stepper{ display:none; }
 .doc-item{ display:flex; align-items:flex-start; gap:9px; padding:8px 2px; font-size:12.5px; font-weight:600; color:#2A3A52; line-height:1.45; cursor:pointer; }
 .doc-item input{ width:18px; height:18px; margin:1px 0 0; accent-color:var(--cobalt); flex:none; }
 .doc-item.done span{ color:#95A1B2; text-decoration:line-through; }
+.doc-item .doc-txt{ flex:1 1 auto; min-width:0; }
+.doc-tag{ flex:none; font-style:normal; margin-top:1px; font-size:9.5px; font-weight:700; line-height:1.4; padding:1px 6px; border-radius:999px; border:1px solid var(--line); background:var(--fill); color:#5C6B80; white-space:nowrap; }
+.doc-tag.t-owner{ background:var(--cobalt-weak); border-color:#C5DAF8; color:#1453AD; }
+.doc-tag.t-ev{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
+.doc-tag.t-fin{ background:#FFF4DC; border-color:#F0DCA8; color:#7A4D00; }
+.combo-builder{ display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:10px; padding:2px 10px; background:#F8FAFC; }
+.combo-row{ display:flex; flex-direction:column; gap:5px; padding:8px 0; border-top:1px dashed var(--line); min-width:0; }
+.combo-row:first-child{ border-top:0; }
+.combo-k{ display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:#26364D; }
+.combo-k i{ font-style:normal; width:16px; height:16px; border-radius:50%; background:var(--obsidian); color:#fff; font-size:10px; font-weight:700; display:grid; place-items:center; flex:none; }
+.combo-tabs{ margin-bottom:0; gap:4px; }
+.combo-tabs button{ min-height:32px; padding:0 10px; font-size:11px; }
+.combo-summary{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; margin-top:9px; padding:8px 11px; border-radius:10px; background:var(--cobalt-weak); border:1px solid #C5DAF8; color:#12488F; font-size:11.5px; font-weight:600; }
+.combo-summary b{ font-weight:800; }
+.combo-summary .cs-lead{ font-weight:700; }
+.combo-summary .cs-sep{ color:#7FA3D8; }
+.doclist + #docsCopyBtn{ margin-top:8px; }
 .faq-item{ border-top:1px solid var(--line-soft); padding:10px 0; }
 .faq-item:first-child{ border-top:0; }
 .faq-q{ font-size:13px; font-weight:700; color:var(--ink); display:flex; gap:6px; }
@@ -417,12 +443,13 @@ body[data-step="1"] .stepper{ display:none; }
 
 /* ───────── 명함·안내 추가 섹션 ───────── */
 .promo-link{ margin-top:10px; display:inline-flex; align-items:center; min-height:38px; padding:0 12px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:#DCE7F5; font-size:12px; font-weight:600; }
-.judge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.jbox{ border-radius:10px; padding:10px 10px; border:1px solid; min-width:0; }
-.jbox b{ display:block; font-size:12.5px; font-weight:700; }
+.judge-grid{ display:grid; grid-template-columns:1fr; gap:8px; }
+.jbox{ border-radius:10px; padding:10px 10px 10px 12px; border:1px solid; min-width:0; }
+.jbox b{ display:block; font-size:12.5px; font-weight:700; line-height:1.35; }
 .jbox span{ display:block; margin-top:3px; font-size:11px; font-weight:600; line-height:1.45; }
-.jbox.ok{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
-.jbox.no{ background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink); }
+.jbox.bps{ background:var(--cobalt-weak); border-color:#C5DAF8; color:#12488F; box-shadow:inset 3px 0 0 var(--cobalt); }
+.jbox.b2b{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); box-shadow:inset 3px 0 0 var(--green); }
+.jbox.no{ background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink); box-shadow:inset 3px 0 0 var(--red); }
 .calc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .calc-grid .full{ grid-column:1 / -1; }
 .calc-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
@@ -511,6 +538,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   .pc-range b{ font-size:26px; }
   .mchips{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
   .fin-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .judge-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
 
   .view-head{ padding:18px 4px 2px; }
   .view-head h2{ font-size:25px; }
@@ -573,7 +601,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   <div class="hero-in">
     <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS · 전영진</span>
     <h1>For Daniel's <br><span class="soft">Partners</span></h1>
-    <p class="hero-sub">신차 파트너 전용 · 중고차 매각·트레이드인 지원</p>
+    <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 · 연식/주행거리 무관 접수</p>
     <div class="stat-chips" aria-label="내 접수 요약" hidden>
       <div class="stat"><b id="stTotal">0</b><span>내 접수</span></div>
       <div class="stat"><b id="stOpen">0</b><span>입찰 중</span></div>
@@ -619,6 +647,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
               <span class="sep" aria-hidden="true">·</span>
               <button type="button" class="tiny-link" id="goCasesBtn">내 접수 현황</button>
             </div>
+            <p class="welcome-hint"><b>국산·수입 전 차종 · 연식/주행거리 무관 접수</b><span>BMW · MINI 5년 이내·10만km 미만은 BPS 직접, 그 외 차량도 협력 상사 최고가 입찰로 연결합니다.</span></p>
           </div>
         </div>
 
@@ -636,20 +665,20 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
           <div class="lookup-msg" id="lookupMsg" hidden></div>
 
-          <!-- 지원금 배너 -->
-          <div class="banner no" id="grantBanner">
-            <div class="bnr-ico" id="grantIco">!</div>
+          <!-- 3색 분류 배너 — 파랑 BPS 직접 · 초록 기타 차종 · 빨강 사전 확인 -->
+          <div class="banner none" id="grantBanner">
+            <div class="bnr-ico" id="grantIco">i</div>
             <div>
-              <div class="bnr-title" id="grantTitle">지원금 적용 미확인</div>
-              <div class="bnr-basis" id="grantBasis">차종·연식·주행거리를 입력하면 자동 판정돼요.</div>
+              <div class="bnr-title" id="grantTitle">트레이드인 · 접수 가능 기준</div>
+              <div class="bnr-basis" id="grantBasis">국산·수입 전 차종 접수 가능 — 차종·연식·주행거리를 입력하면 자동으로 분류돼요.</div>
             </div>
           </div>
-          <p class="fineprint center">기본 판정 기준(2026-12) · BMW · MINI 5년 이내 또는 10만km 미만 · 큰 사고 없음 — 실제 지원금은 당월 프로모션 조건에 따라 달라져요.</p>
+          <p class="fineprint center">기본 기준(2026-12) · 파랑 BMW · MINI 5년 이내·10만km 미만·큰 사고 없음 → BPS 직접 / 초록 그 외 국산·수입 전 차종 → 협력 상사 입찰 / 빨강 침수·전손·압류·소유권 분쟁 → 사전 확인 · 실제 조건은 당월 프로모션에 따라 달라져요.</p>
 
-          <!-- BPS 직접 / B2B 분류 -->
+          <!-- BPS 직접 / 기타 차종 상사 입찰 분류 -->
           <div class="cls-row">
             <span class="cls-tag none" id="clsTag">분류 대기</span>
-            <span class="cls-basis" id="clsBasis">차종을 입력하면 BPS 직접 / B2B 로 자동 분류돼요.</span>
+            <span class="cls-basis" id="clsBasis">차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.</span>
           </div>
 
           <!-- 간편 매입 시세 카드 -->
@@ -674,7 +703,8 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           <div class="field-grid">
             <div class="field col2">
               <label for="fModel">차종 <span class="req">필수</span></label>
-              <input id="fModel" type="text" placeholder="예: BMW 520i M스포츠" maxlength="60" autocomplete="off">
+              <input id="fModel" type="text" placeholder="예: BMW 520i · 현대 그랜저 · 벤츠 E300" maxlength="60" autocomplete="off">
+              <span class="field-help">국산·수입 전 차종 입력 가능 (현대·기아·제네시스·벤츠·아우디·포르쉐·테슬라·볼보·BMW·MINI 등) · 연식·주행거리 무관</span>
             </div>
             <div class="field">
               <label for="fTrim">등급 · 트림</label>
@@ -738,7 +768,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
           <details class="more" id="modelPick">
             <summary>차종 빠른 선택 · 간편 시세표 10종</summary>
-            <div class="more-body"><div class="mchips" id="modelChips"></div></div>
+            <div class="more-body"><div class="mchips" id="modelChips"></div><p class="fineprint">간편 시세표는 BMW · MINI 10차종 기준이에요. 현대·기아·제네시스·벤츠·아우디·포르쉐·테슬라·볼보 등 국산·수입 전 차종도 차종만 입력하면 그대로 접수됩니다.</p></div>
           </details>
 
           <!-- 작성자 (1회 입력 자동 기억) -->
@@ -919,7 +949,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   <section id="viewCard" hidden>
     <div class="view-head">
       <h2>명함 · 안내</h2>
-      <p>신차직원이 매일 묻는 4가지 — 트레이드인 가능 여부, 체감가 계산, 필수 서류, 금융방식별 서류·기간을 정리했어요.</p>
+      <p>신차직원이 매일 묻는 4가지 — 트레이드인 접수 기준(3색), 체감가 계산, 필수 서류, 금융방식별 서류·기간을 정리했어요.</p>
     </div>
 
     <div class="stack">
@@ -957,12 +987,14 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
       <!-- 1. 트레이드인 가능 유무 판정 -->
       <details class="infocard" open id="secJudge">
-        <summary>1. 트레이드인 가능 여부 — 한눈에 기준</summary>
+        <summary>1. 트레이드인 · 접수 가능 기준 — 3색 한눈에</summary>
         <div class="ic-body">
           <div class="judge-grid">
-            <div class="jbox ok"><b>✓ 적용 가능 (초록)</b><span>BMW · MINI · 5년 이내 · 10만km 미만 · 큰 사고 없음(무사고·단순 교환·판금·도색)</span></div>
-            <div class="jbox no"><b>! 불가·확인 필요 (빨강)</b><span>5년 초과 또는 10만km 이상 · 타 브랜드 · 침수·전손 · 보험이력 있음 · 미확인</span></div>
+            <div class="jbox bps"><b>● BPS 직접 · 트레이드인 가능</b><span>BMW · MINI · 5년 이내 · 10만km 미만 · 큰 사고 없음</span></div>
+            <div class="jbox b2b"><b>● 기타 차종 · 상사 입찰 가능</b><span>국산·수입 타 브랜드 · 5년 초과 · 10만km 이상</span></div>
+            <div class="jbox no"><b>● 진행 불가 · 사전 확인</b><span>침수 · 전손 · 압류/체납 과다 · 소유권 분쟁</span></div>
           </div>
+          <p class="fineprint">국산·수입 전 차종 · 연식/주행거리 무관 접수 — 위 3색 기준은 참고용이며, 실제 조건은 담당자 확인 후 안내드려요.</p>
           <p class="fineprint">사업자·명의 기본 조건: 개인·개인사업자·법인·공동명의 모두 접수 가능(유형별 서류 상이) · 할부·리스·렌트는 정산 후 진행. 이달 공식 조건은 매월 초 공문 기준으로 업데이트되며, 확정 전에는 담당자에게 확인해 주세요.</p>
         </div>
       </details>
@@ -1012,20 +1044,42 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
         </div>
       </details>
 
-      <!-- 4. 차량 처분 필수 서류 안내 -->
+      <!-- 4. 차량 처분 필수 서류 — 3초 조합 계산기 -->
       <details class="infocard" open id="secDocs">
-        <summary>4. 차량 처분 필수 서류 — 해당 유형 선택</summary>
+        <summary>4. 차량 처분 필수 서류 — 3초 조합 계산기</summary>
         <div class="ic-body">
-          <div class="pilltabs" id="ownerTabs">
-            <button type="button" data-owner="개인" class="on">개인</button>
-            <button type="button" data-owner="개인사업자">개인사업자</button>
-            <button type="button" data-owner="법인">법인</button>
-            <button type="button" data-owner="공동명의">공동명의</button>
-            <button type="button" data-owner="전기차">전기차(추가)</button>
+          <div class="combo-builder" id="docCombo">
+            <div class="combo-row">
+              <div class="combo-k"><i>1</i>명의</div>
+              <div class="pilltabs combo-tabs" id="ownerTabs" role="group" aria-label="명의">
+                <button type="button" data-owner="개인" class="on">개인</button>
+                <button type="button" data-owner="개인사업자">개인사업자</button>
+                <button type="button" data-owner="법인">법인</button>
+                <button type="button" data-owner="공동명의">공동명의</button>
+              </div>
+            </div>
+            <div class="combo-row">
+              <div class="combo-k"><i>2</i>연료</div>
+              <div class="pilltabs combo-tabs" id="fuelTabs" role="group" aria-label="연료">
+                <button type="button" data-fuel="일반" class="on">일반(가솔린·디젤·HEV)</button>
+                <button type="button" data-fuel="전기차">전기차(EV)</button>
+              </div>
+            </div>
+            <div class="combo-row">
+              <div class="combo-k"><i>3</i>금융·저당</div>
+              <div class="pilltabs combo-tabs" id="finComboTabs" role="group" aria-label="금융·저당">
+                <button type="button" data-fincombo="현금(완납)" class="on">현금(완납)</button>
+                <button type="button" data-fincombo="할부(저당)">할부(저당)</button>
+                <button type="button" data-fincombo="리스">리스</button>
+                <button type="button" data-fincombo="장기렌트">장기렌트</button>
+              </div>
+            </div>
           </div>
+          <div class="combo-summary" id="comboSummary" aria-live="polite"></div>
           <div class="doclist" id="ownerDocs"></div>
           <button type="button" class="btn soft" id="docsCopyBtn">서류 목록 문자 복사</button>
-          <p class="fineprint">유형이 겹치면(예: 공동명의 + 할부) 각 목록의 서류를 함께 준비해 주세요. 체크 표시는 이 기기에만 저장돼요.</p>
+          <p class="fineprint">등록증·정산서 사진 자동 판독(AI OCR)은 추후 연동 예정입니다.</p>
+          <p class="fineprint">체크 표시는 이 기기에만 저장돼요 · 명의·연료·금융이 겹치는 서류는 자동으로 한 번만 표시됩니다.</p>
         </div>
       </details>
 
@@ -1052,8 +1106,8 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             <div class="faq-a">허브에 한 번 등록한 차량은 등록이력에서 바로 불러오고, 처음 보는 차량은 간편 시세표로 매입 참고 범위를 보여드려요. 실차 이력은 카히스토리·자동차365 바로가기에서 확인한 내용을 골라 담아 주세요.</div>
           </div>
           <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>BPS 직접 검토와 B2B 상사 입찰은 어떻게 다른가요?</div>
-            <div class="faq-a">BMW · MINI 중 5년 이내 또는 10만km 미만은 BPS 직접 검토, 그 외(5년·10만km 초과, 타 브랜드)는 B2B 상사 입찰로 자동 분류됩니다.</div>
+            <div class="faq-q"><i>Q.</i>BPS 직접과 기타 차종 상사 입찰은 어떻게 다른가요?</div>
+            <div class="faq-a">BMW · MINI 5년 이내·10만km 미만·큰 사고 없음은 BPS 직접(트레이드인 가능)으로, 그 외 국산·수입 전 차종(타 브랜드·5년 초과·10만km 이상 포함)은 협력 상사 최고가 입찰로 연결됩니다. 어느 쪽이든 모두 정상 접수 가능합니다.</div>
           </div>
           <div class="faq-item">
             <div class="faq-q"><i>Q.</i>제 연락처가 상사에게 보이나요?</div>
@@ -1147,7 +1201,76 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
   var STATUS_CHIPS = ['무사고', '단순교환', '판금', '도색', '덴트', '교환', '보험이력 있음', '미확인'];
   var PART_CHIPS = ['앞범퍼', '뒷범퍼', '본넷', '트렁크', '운전석 휀다/도어', '조수석 휀다/도어', '뒤휀다(쿼터)', '루프', '휠/타이어', '유리', '하체/엔진', '실내'];
-  var OWNER_DOCS = {
+  /* ───────── 차량 처분 필수 서류 — 3초 조합 (명의 · 연료 · 금융·저당) ───────── */
+  var DOC_COMMON = [
+    { id: 'common-reg', t: '자동차 등록증 원본' },
+    { id: 'common-wonbu', t: '자동차 등록원부 (갑·을)' },
+    { id: 'common-tax', t: '자동차세 완납증명서' }
+  ];
+  var OWNER_DOC_GROUPS = {
+    '개인': [
+      { id: 'p-id', t: '소유자 신분증 사본' },
+      { id: 'p-cho', t: '주민등록초본' },
+      { id: 'p-ingam', t: '인감증명서 (또는 본인서명사실확인서)' },
+      { id: 'p-seal', t: '매도용 인감' },
+      { id: 'p-bank', t: '통장 사본 (매각 대금)' }
+    ],
+    '개인사업자': [
+      { id: 'p-id', t: '소유자 신분증 사본' },
+      { id: 'p-cho', t: '주민등록초본' },
+      { id: 'p-ingam', t: '인감증명서 (또는 본인서명사실확인서)' },
+      { id: 'p-seal', t: '매도용 인감' },
+      { id: 'biz-reg', t: '사업자등록증 사본' },
+      { id: 'biz-bank', t: '사업자 명의 통장 사본' },
+      { id: 'biz-tax', t: '세금계산서 발행 정보 (거래처 정산 시)' }
+    ],
+    '법인': [
+      { id: 'corp-reg', t: '법인등기사항증명서' },
+      { id: 'corp-ingamcert', t: '법인인감증명서' },
+      { id: 'corp-ingam', t: '법인 인감' },
+      { id: 'corp-warrant', t: '법인 위임장 (대리인)' },
+      { id: 'corp-ceo-id', t: '대표자 신분증 사본' },
+      { id: 'corp-biz-reg', t: '사업자등록증 사본' },
+      { id: 'corp-bank', t: '법인 통장 사본' },
+      { id: 'corp-board', t: '이사회 결의서 (정관상 필요 시)' }
+    ],
+    '공동명의': [
+      { id: 'co-id', t: '공동명의자 전원 신분증' },
+      { id: 'co-ingamcert', t: '공동명의자 전원 인감증명서 (또는 본인서명사실확인서)' },
+      { id: 'co-seal', t: '공동명의자 인감 · 매도용 인감' },
+      { id: 'co-agree', t: '공동명의 합의 확인 (위임 시 위임장)' },
+      { id: 'co-bank', t: '통장 사본 (매각 대금)' }
+    ]
+  };
+  var FUEL_DOC_GROUPS = {
+    '일반': [],
+    '전기차': [
+      { id: 'ev-subsidy', t: '보조금 수령 사실 확인 (국고·지자체)' },
+      { id: 'ev-duty', t: '보조금 의무운행기간 확인 (지자체별 상이)' },
+      { id: 'ev-return', t: '보조금 반환 여부 확인' },
+      { id: 'ev-card', t: '충전카드 · 보조금 계좌 정보' }
+    ]
+  };
+  var FIN_COMBO = {
+    '현금(완납)': { tag: '공통', lead: '당일~영업일 1~2일', docs: [] },
+    '할부(저당)': { tag: '할부', lead: '영업일 2~4일', docs: [
+      { id: 'fin-payoff', t: '금융사 상환(완납) 정산서' },
+      { id: 'fin-release', t: '저당해지 서류 (근저당 말소 동의서)' },
+      { id: 'fin-schedule', t: '상환 스케줄표 (금융사 발급)' }
+    ] },
+    '리스': { tag: '리스', lead: '영업일 3~7일', docs: [
+      { id: 'lease-settle', t: '리스사 중도해지·양도승계 정산서' },
+      { id: 'lease-warrant', t: '리스사 양식 위임장' },
+      { id: 'lease-id', t: '리스사 제출용 인감 · 법인서류' },
+      { id: 'lease-contract', t: '리스계약서 사본 (잔여기간·양도 조건 확인)' }
+    ] },
+    '장기렌트': { tag: '장기렌트', lead: '영업일 5~10일', docs: [
+      { id: 'rent-return', t: '렌트사 반납·인수 조건 확인서' },
+      { id: 'rent-penalty', t: '위약금·정산서' }
+    ] }
+  };
+  /* 기존 저장값(탭별 인덱스 배열) → 새 체크키(서류명 정규화) 마이그레이션용 */
+  var LEGACY_OWNER_DOCS = {
     '개인': ['자동차 등록증 원본', '자동차 등록원부 (갑·을)', '소유자 신분증 사본', '주민등록초본', '인감증명서 (또는 본인서명사실확인서)', '매도용 인감', '자동차세 완납증명서', '통장 사본 (매각 대금)'],
     '개인사업자': ['개인 기본 서류 일체', '사업자등록증 사본', '사업자 명의 통장 사본', '세금계산서 발행 정보 (거래처 정산 시)'],
     '법인': ['법인등기사항증명서', '법인인감증명서', '법인 인감', '법인 위임장 (대리인)', '대표자 신분증 사본', '사업자등록증 사본', '법인 통장 사본', '이사회 결의서 (정관상 필요 시)'],
@@ -1158,7 +1281,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   var UPLOAD_SLOTS = ['차량등록증', '사업자등록증', '리스·할부 정산서', '상환 스케줄표'];
 
   /* ───────── 상태 ───────── */
-  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, ownerTab: '개인', lastPriceId: null, calcManual: false };
+  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false };
 
   /* ───────── 프로필 (fdp:sales:profile) ───────── */
   function getProfile() { var p = readJSON(PROF_KEY, null); return (p && typeof p === 'object' && p.name) ? p : null; }
@@ -1260,73 +1383,79 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     };
   }
 
-  /* ───────── 지원금 배너 판정 ───────── */
-  function evalGrant(info) {
-    if (!info.model) {
-      return { ok: false, title: '지원금 적용 미확인', basis: '차종·연식·주행거리를 입력하면 자동 판정돼요 — 기본 기준: BMW · MINI 5년 이내 · 10만km 미만 · 큰 사고 없음' };
-    }
-    var bad = [];
-    if (!info.brand) bad.push('BMW · MINI 외 브랜드');
-    if (info.year == null) bad.push('연식 미입력');
-    else if (info.age > 5) bad.push(info.year + '년식(' + info.age + '년 · 5년 초과)');
-    if (!info.km) bad.push('주행거리 미입력');
-    else if (info.km >= 100000) bad.push('주행 ' + fmtNum(info.km) + 'km(10만km 이상)');
-    var accBad = '';
-    if (info.ins === '사고(침수·전손) 이력') accBad = '침수·전손 이력';
-    else if (info.ins === '미확인') accBad = '사고 이력 미확인';
-    if (state.statuses.indexOf('보험이력 있음') >= 0) accBad = accBad || '보험이력 있음';
-    if (state.statuses.indexOf('미확인') >= 0) accBad = accBad || '사고 이력 미확인';
-    if (accBad) bad.push(accBad);
-    if (!bad.length) {
-      var accTxt = (info.ins === '무사고' || state.statuses.indexOf('무사고') >= 0) ? '무사고'
-        : (state.statuses.length ? state.statuses.join('/') : '사고 이력 미입력');
-      return {
-        ok: true, title: '트레이드인 지원금 적용 가능',
-        basis: info.brand + ' ' + info.year + '년식(' + info.age + '년) · ' + fmtNum(info.km) + 'km · ' + accTxt + ' — 5년 이내·10만km 미만·큰 사고 없음 조건 충족'
-      };
-    }
-    return { ok: false, title: '트레이드인 지원금 불가 · 확인 필요', basis: bad.join(' · ') };
+  /* ───────── 3색 분류 — 파랑 BPS 직접 · 초록 기타 차종 상사 입찰 · 빨강 사전 확인 ───────── */
+  function hardStopsOf(info) {
+    var bits = [];
+    if (info.ins === '사고(침수·전손) 이력') bits.push('침수·전손 이력');
+    var blob = [state.statuses.join(' '), $('#fEdition') ? $('#fEdition').value : '', $('#fSpecial') ? $('#fSpecial').value : '', $('#fOptions') ? $('#fOptions').value : ''].join(' ');
+    if (bits.indexOf('침수·전손 이력') < 0 && /침수|전손/.test(blob)) bits.push('침수·전손');
+    if (/압류/.test(blob)) bits.push('압류');
+    if (/체납/.test(blob)) bits.push('체납');
+    if (/소유권\s*분쟁|명의\s*분쟁/.test(blob)) bits.push('소유권 분쟁');
+    return bits;
   }
-
-  /* ───────── BPS 직접 / B2B 분류 ───────── */
   function evalClass(info) {
-    if (!info.model) return { cls: '', label: '', basis: '차종을 입력하면 BPS 직접 / B2B 로 자동 분류돼요.' };
-    var bpsBrand = info.brand === 'BMW' || info.brand === 'MINI';
-    var within5 = info.age != null && info.age <= 5;
-    var under10 = info.km > 0 && info.km < 100000;
-    if (bpsBrand && info.age == null && !info.km) return { cls: '', label: '', basis: '연식·주행거리를 입력하면 자동 분류돼요.' };
-    var desc = (info.brand || '브랜드 미확인') + ' ' + (info.year != null ? info.year + '년식(' + info.age + '년)' : '연식 미입력') + ' · ' + (info.km ? fmtNum(info.km) + 'km' : '주행거리 미입력');
-    if (bpsBrand && (within5 || under10)) {
-      var why = (within5 && under10) ? '5년 이내·10만km 미만 충족' : (within5 ? '5년 이내 충족' : '10만km 미만 충족');
-      return { cls: 'bps', label: 'BPS 직접 검토', basis: desc + ' → ' + why + ' (BMW · MINI)' };
+    if (!info.model) {
+      return { cls: '', label: '', short: '차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.', basis: '차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.' };
     }
-    var why2 = !bpsBrand ? '타 브랜드' : ((info.age != null && info.age > 5 && !info.km) ? '5년 초과 · 주행거리 입력 시 재판정' : '5년 초과·10만km 이상');
-    return { cls: 'b2b', label: 'B2B 상사 입찰', basis: desc + ' → ' + why2 + ' · B2B 상사 입찰' };
+    var hard = hardStopsOf(info);
+    var desc = (info.brand || '기타 차종') + ' ' + (info.year != null ? info.year + '년식(' + info.age + '년)' : '연식 미입력') + ' · ' + (info.km ? fmtNum(info.km) + 'km' : '주행거리 미입력');
+    if (hard.length) {
+      return { cls: 'no', label: '진행 불가 · 사전 확인', short: '→ ' + hard.join(' · ') + ' 사전 확인 후 안내', basis: desc + ' → ' + hard.join(' · ') + ' · 사전 확인 후 안내' };
+    }
+    var bpsBrand = info.brand === 'BMW' || info.brand === 'MINI';
+    if (bpsBrand) {
+      if (info.age == null || !info.km) {
+        return { cls: '', label: '', short: '연식·주행거리를 입력하면 자동 분류돼요.', basis: desc + ' → 연식·주행거리를 입력하면 자동 분류돼요.' };
+      }
+      var within5 = info.age <= 5;
+      var under10 = info.km < 100000;
+      if (within5 && under10) {
+        var accNote = (info.ins === '미확인' || state.statuses.indexOf('미확인') >= 0) ? ' · 사고 이력 미확인(접수 후 확인)' : '';
+        return { cls: 'bps', label: 'BPS 직접 · 트레이드인 가능', short: '→ BMW · MINI · 5년 이내 · 10만km 미만 · 큰 사고 없음', basis: desc + ' → BMW · MINI · 5년 이내 · 10만km 미만 · 큰 사고 없음' + accNote };
+      }
+      var why = [];
+      if (info.age > 5) why.push('5년 초과');
+      if (info.km >= 100000) why.push('10만km 이상');
+      return { cls: 'b2b', label: '기타 차종 · 상사 입찰 가능', short: '→ ' + why.join(' · ') + ' · 협력 상사 최고가 입찰로 연결', basis: desc + ' → ' + why.join(' · ') + ' · 협력 상사 최고가 입찰로 연결' };
+    }
+    return { cls: 'b2b', label: '기타 차종 · 상사 입찰 가능', short: '→ 국산·수입 타 브랜드 · 협력 상사 최고가 입찰로 연결', basis: desc + ' → 국산·수입 타 브랜드 · 협력 상사 최고가 입찰로 연결' };
+  }
+  function evalGrant(info) {
+    var c = evalClass(info);
+    if (c.cls === 'bps') return { state: 'bps', icon: '✓', title: 'BPS 직접 · 트레이드인 가능', basis: c.basis };
+    if (c.cls === 'b2b') return { state: 'b2b', icon: '✓', title: '기타 차종 · 상사 입찰 가능', basis: c.basis };
+    if (c.cls === 'no') return { state: 'no', icon: '!', title: '진행 불가 · 사전 확인', basis: c.basis };
+    return { state: 'none', icon: 'i', title: '트레이드인 · 접수 가능 기준', basis: '국산·수입 전 차종 접수 가능 — ' + c.basis };
   }
 
   /* ───────── 렌더 ───────── */
   function renderGrant(info) {
     var g = evalGrant(info);
     var b = $('#grantBanner');
-    b.className = 'banner ' + (g.ok ? 'ok' : 'no');
-    $('#grantIco').textContent = g.ok ? '✓' : '!';
+    b.className = 'banner ' + g.state;
+    $('#grantIco').textContent = g.icon;
     $('#grantTitle').textContent = g.title;
     $('#grantBasis').textContent = g.basis;
   }
   function renderClass(info) {
     var c = evalClass(info);
     var tag = $('#clsTag');
-    if (c.cls === 'bps') { tag.className = 'cls-tag bps'; tag.textContent = 'BPS 직접 검토'; }
-    else if (c.cls === 'b2b') { tag.className = 'cls-tag b2b'; tag.textContent = 'B2B 상사 입찰'; }
+    if (c.cls === 'bps') { tag.className = 'cls-tag bps'; tag.textContent = 'BPS 직접 · 트레이드인 가능'; }
+    else if (c.cls === 'b2b') { tag.className = 'cls-tag b2b'; tag.textContent = '기타 차종 · 상사 입찰 가능'; }
+    else if (c.cls === 'no') { tag.className = 'cls-tag check'; tag.textContent = '진행 불가 · 사전 확인'; }
     else { tag.className = 'cls-tag none'; tag.textContent = '분류 대기'; }
-    $('#clsBasis').textContent = c.basis;
+    $('#clsBasis').textContent = c.short || c.basis;
   }
   function renderPrice(info) {
     var pc = $('#priceCard');
     var e = info.price;
     if (!e) {
-      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 10차종</span></div>'
-        + '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요.</p>';
+      var hasModel = !!info.model;
+      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · BMW·MINI 10차종</span></div>'
+        + (hasModel
+          ? '<p class="pc-empty"><b>' + FDP.esc(info.model) + '</b> — 간편 시세표에 없어도 <b>국산·수입 전 차종 접수 가능</b>해요. 입력한 차종 그대로 접수되고, 실시간 시세·입찰로 회신드려요.</p>'
+          : '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요. 간편 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>');
       return;
     }
     var r = priceRange(e);
@@ -1772,17 +1901,101 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     }).join('');
   }
 
-  /* ───────── 명함·안내 — 4대 질문 ───────── */
-  function renderOwnerDocs() {
-    var tab = state.ownerTab || '개인';
-    var saved = readJSON(OWNER_KEY, {}); if (!saved || typeof saved !== 'object') saved = {};
-    var sel = Array.isArray(saved[tab]) ? saved[tab] : [];
-    var list = OWNER_DOCS[tab] || [];
-    $('#ownerDocs').innerHTML = list.map(function (t, i) {
-      var on = sel.indexOf(i) >= 0;
-      return '<label class="doc-item' + (on ? ' done' : '') + '"><input type="checkbox" data-owner-doc="' + i + '"' + (on ? ' checked' : '') + '><span>' + FDP.esc(t) + '</span></label>';
+  /* ───────── 명함·안내 — 3초 서류 조합 ───────── */
+  function normDocText(t) { return String(t || '').replace(/\s+/g, '').replace(/[()·,.\-]/g, ''); }
+  function getDocChecked() {
+    var raw = readJSON(OWNER_KEY, null);
+    if (!raw || typeof raw !== 'object') return [];
+    if (Array.isArray(raw.checked)) return raw.checked.slice();
+    // 레거시(탭별 인덱스 배열) → 서류명 정규화 키로 변환
+    var out = [];
+    for (var tab in raw) {
+      if (!Object.prototype.hasOwnProperty.call(raw, tab)) continue;
+      var arr = raw[tab]; if (!Array.isArray(arr)) continue;
+      var oldList = LEGACY_OWNER_DOCS[tab] || [];
+      for (var i = 0; i < arr.length; i++) {
+        var txt = oldList[arr[i]];
+        if (txt) { var k = normDocText(txt); if (out.indexOf(k) < 0) out.push(k); }
+      }
+    }
+    if (out.length) writeJSON(OWNER_KEY, { v: 2, checked: out });
+    return out;
+  }
+  function setDocChecked(keys) { writeJSON(OWNER_KEY, { v: 2, checked: keys }); }
+  function buildDocCombo() {
+    var c = state.combo || {};
+    var owner = c.owner || '개인', fuel = c.fuel || '일반', fin = c.finance || '현금(완납)';
+    var items = [], seen = {};
+    function push(list, tag) {
+      for (var i = 0; i < list.length; i++) {
+        var d = list[i], key = normDocText(d.t);
+        if (seen[key]) continue;
+        seen[key] = true;
+        items.push({ id: d.id, t: d.t, tag: tag });
+      }
+    }
+    push(DOC_COMMON, '공통');
+    push(OWNER_DOC_GROUPS[owner] || [], owner);
+    if (fuel === '전기차') push(FUEL_DOC_GROUPS['전기차'], 'EV');
+    var f = FIN_COMBO[fin] || FIN_COMBO['현금(완납)'];
+    push(f.docs || [], f.tag || '공통');
+    return items;
+  }
+  function comboLabel() {
+    var c = state.combo || {};
+    return [c.owner || '개인', c.fuel === '전기차' ? '전기차' : '일반', c.finance || '현금(완납)'].join(' · ');
+  }
+  function docTagClass(tag) {
+    if (tag === '공통') return 't-common';
+    if (tag === 'EV') return 't-ev';
+    if (tag === '할부' || tag === '리스' || tag === '장기렌트') return 't-fin';
+    return 't-owner';
+  }
+  function renderDocCombo() {
+    var c = state.combo;
+    $$('#ownerTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-owner') === c.owner); });
+    $$('#fuelTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fuel') === c.fuel); });
+    $$('#finComboTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fincombo') === c.finance); });
+    var items = buildDocCombo();
+    var checked = getDocChecked();
+    $('#ownerDocs').innerHTML = items.map(function (it, i) {
+      var on = checked.indexOf(normDocText(it.t)) >= 0;
+      return '<label class="doc-item' + (on ? ' done' : '') + '"><input type="checkbox" data-doc-idx="' + i + '"' + (on ? ' checked' : '') + '><span class="doc-txt">' + FDP.esc(it.t) + '</span><em class="doc-tag ' + docTagClass(it.tag) + '">' + FDP.esc(it.tag) + '</em></label>';
     }).join('');
-    $$('#ownerTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-owner') === tab); });
+    var f = FIN_COMBO[c.finance] || FIN_COMBO['현금(완납)'];
+    var sum = $('#comboSummary');
+    if (sum) sum.innerHTML = '<span>총 <b>' + items.length + '</b>가지</span><span class="cs-sep" aria-hidden="true">·</span><span class="cs-lead">예상 소요 ' + FDP.esc(f.lead) + '</span>';
+  }
+  function docsSmsText() {
+    var items = buildDocCombo();
+    var c = state.combo || {};
+    var f = FIN_COMBO[c.finance || '현금(완납)'] || FIN_COMBO['현금(완납)'];
+    var lines = [
+      '안녕하세요, BMW · MINI BPS 전영진 매니저입니다.',
+      '차량 처분(매각·트레이드인) 준비 서류를 정리해 드립니다.',
+      '',
+      '[' + comboLabel() + ']',
+      '예상 소요: ' + f.lead + ' · 총 ' + items.length + '가지',
+      ''
+    ];
+    for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].t);
+    lines.push('', '문의: BMW · MINI BPS 전영진 매니저 (010-4083-3205)');
+    return lines.join('\n');
+  }
+  function fuelComboFromStep2() { return ($('#fFuel') && $('#fFuel').value === '전기') ? '전기차' : '일반'; }
+  function finComboFromStep3() {
+    var f = state.finType || '';
+    if (f === '할부') return '할부(저당)';
+    if (f === '리스') return '리스';
+    if (f === '장기렌트') return '장기렌트';
+    if (f === '현금(완납)') return '현금(완납)';
+    return null;
+  }
+  function syncComboFromSession() {
+    if (state.comboManual) return;
+    var fu = fuelComboFromStep2(), fi = finComboFromStep3();
+    if (state.combo.fuel !== fu) state.combo.fuel = fu;
+    if (fi && state.combo.finance !== fi) state.combo.finance = fi;
   }
 
   /* ───────── 체감가 계산기 ───────── */
@@ -1889,7 +2102,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (v === 'cases') renderCases();
-    if (v === 'card') { renderOwnerDocs(); updateCalc(); }
+    if (v === 'card') { syncComboFromSession(); renderDocCombo(); updateCalc(); }
     window.scrollTo(0, 0);
   }
 
@@ -2007,6 +2220,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var b = ev.target.closest('button'); if (!b) return;
     setDeadline(b.getAttribute('data-v'));
   });
+  ['#fEdition', '#fSpecial', '#fOptions'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', refreshEval); });
   ['#fEdition', '#fSpecial', '#fTarget'].forEach(function (s) { $(s).addEventListener('input', renderStep3Sum); });
   submitBtn.addEventListener('click', doSubmit);
 
@@ -2079,36 +2293,43 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('#smsCardBtn').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(CARD_SMS_TEXT));
   })();
-  // 서류 목록 문자 복사 — 현재 선택된 유형 탭 기준
+  // 서류 목록 문자 복사 — 현재 3초 조합 기준
   $('#docsCopyBtn').addEventListener('click', function () {
-    var tab = state.ownerTab || '개인';
-    var list = OWNER_DOCS[tab] || [];
-    var lines = ['[BMW · MINI BPS · 차량 처분 서류 안내 · ' + tab + ']', '안녕하세요, BMW · MINI BPS 전영진 매니저입니다.', '차량 처분(매각·트레이드인) 진행에 아래 서류를 준비해 주세요.', ''];
-    for (var i = 0; i < list.length; i++) lines.push((i + 1) + '. ' + list[i]);
-    lines.push('', '문의: BMW · MINI BPS 전영진 매니저 (010-4083-3205)');
-    var txt = lines.join('\n');
+    var txt = docsSmsText();
     FDP.copyText(txt).then(function (ok) {
-      FDP.toast(ok ? '서류 목록 문자 복사됨 · ' + tab + ' 기준' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+      FDP.toast(ok ? '서류 목록 문자 복사됨 · ' + comboLabel() + ' 기준' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
     });
   });
 
-  // 명함·안내 — 유형별 서류 탭
+  // 명함·안내 — 3초 서류 조합 (명의 · 연료 · 금융·저당)
   $('#ownerTabs').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-owner]'); if (!b) return;
-    state.ownerTab = b.getAttribute('data-owner');
-    renderOwnerDocs();
+    state.combo.owner = b.getAttribute('data-owner');
+    state.comboManual = true;
+    renderDocCombo();
+  });
+  $('#fuelTabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-fuel]'); if (!b) return;
+    state.combo.fuel = b.getAttribute('data-fuel');
+    state.comboManual = true;
+    renderDocCombo();
+  });
+  $('#finComboTabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-fincombo]'); if (!b) return;
+    state.combo.finance = b.getAttribute('data-fincombo');
+    state.comboManual = true;
+    renderDocCombo();
   });
   $('#ownerDocs').addEventListener('change', function (ev) {
-    var cb = ev.target.closest('input[data-owner-doc]'); if (!cb) return;
-    var tab = state.ownerTab || '개인';
-    var i = Number(cb.getAttribute('data-owner-doc'));
-    var all = readJSON(OWNER_KEY, {}); if (!all || typeof all !== 'object') all = {};
-    var cur = Array.isArray(all[tab]) ? all[tab].slice() : [];
-    var at = cur.indexOf(i);
-    if (cb.checked && at < 0) cur.push(i);
+    var cb = ev.target.closest('input[data-doc-idx]'); if (!cb) return;
+    var items = buildDocCombo();
+    var it = items[Number(cb.getAttribute('data-doc-idx'))]; if (!it) return;
+    var key = normDocText(it.t);
+    var cur = getDocChecked();
+    var at = cur.indexOf(key);
+    if (cb.checked && at < 0) cur.push(key);
     if (!cb.checked && at >= 0) cur.splice(at, 1);
-    all[tab] = cur;
-    writeJSON(OWNER_KEY, all);
+    setDocChecked(cur);
     var lab = cb.closest('.doc-item'); if (lab) lab.classList.toggle('done', cb.checked);
   });
 
@@ -2132,7 +2353,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   // 프로모션 패널 → 명함·안내 빠른 이동
   $('#promoGoCard').addEventListener('click', function () {
     switchView('card');
-    renderOwnerDocs();
+    syncComboFromSession(); renderDocCombo();
     var t = document.getElementById('secJudge');
     if (t) { try { t.scrollIntoView({ block: 'start' }); } catch (e) { } }
   });
@@ -2140,7 +2361,8 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   /* ───────── 초기화 ───────── */
   renderModelChips();
   renderChips();
-  renderOwnerDocs();
+  syncComboFromSession();
+  renderDocCombo();
   renderFinType();
   initUploads();
   updateCalc();
