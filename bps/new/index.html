@@ -1388,10 +1388,15 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var bits = [];
     if (info.ins === '사고(침수·전손) 이력') bits.push('침수·전손 이력');
     var blob = [state.statuses.join(' '), $('#fEdition') ? $('#fEdition').value : '', $('#fSpecial') ? $('#fSpecial').value : '', $('#fOptions') ? $('#fOptions').value : ''].join(' ');
-    if (bits.indexOf('침수·전손 이력') < 0 && /침수|전손/.test(blob)) bits.push('침수·전손');
-    if (/압류/.test(blob)) bits.push('압류');
-    if (/체납/.test(blob)) bits.push('체납');
-    if (/소유권\s*분쟁|명의\s*분쟁/.test(blob)) bits.push('소유권 분쟁');
+    var hit = function (re) {
+      var m = blob.match(re); if (!m) return false;
+      var after = blob.slice(m.index + m[0].length, m.index + m[0].length + 4);
+      return !/^\s*(없|무|해당)/.test(after);
+    };
+    if (bits.indexOf('침수·전손 이력') < 0 && hit(/침수|전손/)) bits.push('침수·전손');
+    if (hit(/압류/)) bits.push('압류');
+    if (hit(/체납/)) bits.push('체납');
+    if (hit(/소유권\s*분쟁|명의\s*분쟁/)) bits.push('소유권 분쟁');
     return bits;
   }
   function evalClass(info) {
