@@ -1,7 +1,7 @@
 {
-  "name": "BPS 데스크 — 매입·판매·입찰",
-  "short_name": "BPS 데스크",
-  "description": "BMW BPS 매니저용 매입·판매·입찰 3종 데스크 허브",
+  "name": "For Daniel's Partners — 매입·판매·입찰",
+  "short_name": "Partners",
+  "description": "For Daniel's Partners — 매입·판매·입찰 3종 데스크 허브",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
