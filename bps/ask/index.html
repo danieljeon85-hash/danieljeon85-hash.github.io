@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#08111F">
+<title>간편 문의 — BMW · MINI 인증중고 · 전영진 과장</title>
+<meta name="description" content="전화 부담 없이, 원하는 방식으로 편하게 물어보세요. 내 차 매각 견적 · BMW · MINI 구매 찾기 · 트레이드인 상담을 30초 간편 문의로 남겨 주세요. BMW · MINI 인증중고 · 전영진 과장 010-4083-3205.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="간편 문의 — BMW · MINI 인증중고 · 전영진 과장">
+<meta property="og:description" content="전화 부담 없이, 원하는 방식으로 편하게 물어보세요. 문자만 · 카카오톡 · 전화 상담 중 편한 방법으로만 답변드립니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="간편 문의">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  /* 시안 A · BMW · MINI Showroom Minimal — obsidian / cobalt / hairline */
+  --obsidian:#08111F; --obsidian-2:#0A1424; --cobalt:#1C69D4; --cobalt-ink:#1453AD; --cobalt-weak:#E9F1FC;
+  --surface:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
+  --ink:#08111F; --sub:#5C6B80; --muted:#7E8DA1; --faint:#A4B0C0;
+  --green:#0E7A55; --green-ink:#0A6A49; --green-bg:#E8F5EF; --green-line:#B4DDCB;
+  --red:#C2271B; --red-ink:#B42318; --red-bg:#FDECEB; --red-line:#F4BCB6;
+  --r:12px;
+  --shadow:0 1px 2px rgba(8,17,31,.05), 0 24px 44px -20px rgba(8,17,31,.30);
+  color-scheme:light;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--surface); -webkit-text-size-adjust:100%; }
+body{
+  background:var(--surface); color:var(--ink);
+  font-family:'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size:15px; line-height:1.45; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,dl,dd,dt{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+
+/* ───────── Hero — obsidian navy + quiet radial spotlight ───────── */
+.hero{
+  position:relative; overflow:hidden;
+  padding:calc(env(safe-area-inset-top) + 16px) 0 128px;
+  color:#F7FAFF;
+  background:
+    radial-gradient(95% 72% at 86% -6%, rgba(28,105,212,.22) 0%, rgba(28,105,212,0) 58%),
+    radial-gradient(70% 55% at 8% 108%, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 65%),
+    var(--obsidian);
+}
+.hero::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 100%);
+}
+.hero-in{ max-width:680px; margin:0 auto; padding:0 22px; }
+.hero-nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:34px; }
+.brand{ display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600; letter-spacing:-.01em; color:#C9D8EB; min-width:0; }
+.brand-mark{ width:30px; height:30px; border-radius:8px; display:grid; place-items:center; flex:none; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F7FAFF; font-size:10px; font-weight:800; letter-spacing:.05em; }
+.brand em{ font-style:normal; opacity:.45; }
+.brand .bn{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:7px;
+  margin-top:40px; padding:4px 11px 4px 9px; border-radius:999px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  font-size:11.5px; font-weight:600; letter-spacing:.01em; color:#B4C6DD;
+}
+.hero-badge .dot{ width:6px; height:6px; border-radius:50%; background:#4F96F0; flex:none; }
+.hero h1{ margin-top:16px; font-size:33px; line-height:1.17; font-weight:700; letter-spacing:-.035em; color:#F7FAFF; }
+.hero h1 .soft{ font-weight:300; color:#B4C6DD; }
+.hero-sub{ margin-top:14px; font-size:14px; line-height:1.6; font-weight:500; letter-spacing:-.011em; color:rgba(219,230,245,.72); max-width:520px; }
+.hero-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:18px; }
+.hero-chips span{ display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-size:11.5px; font-weight:600; color:#C9D8EB; white-space:nowrap; }
+
+/* ───────── Wrap / Main card ───────── */
+.wrap{ max-width:680px; margin:-100px auto 0; padding:0 18px; position:relative; z-index:2; display:flex; flex-direction:column; gap:12px; }
+.maincard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:24px 20px 20px; min-width:0;
+}
+.mc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.mc-head .mh{ min-width:0; }
+.mc-head h2{ font-size:21px; font-weight:700; letter-spacing:-.03em; line-height:1.25; }
+.mc-head p{ margin-top:5px; font-size:12.5px; line-height:1.55; color:var(--sub); font-weight:600; }
+.recent-btn{ flex:none; display:inline-flex; align-items:center; min-height:34px; padding:0 11px; border-radius:999px; background:var(--cobalt-weak); color:var(--cobalt-ink); font-size:11.5px; font-weight:700; white-space:nowrap; }
+.recent-btn:active{ transform:scale(.97); }
+
+.fgroup{ border:0; margin:18px 0 0; padding:0; min-width:0; }
+.flabel{ display:flex; align-items:center; gap:6px; padding:0; margin-bottom:8px; font-size:12.5px; font-weight:700; letter-spacing:-.005em; color:#3B4A5F; }
+.flabel .req{ font-size:10px; font-weight:700; color:var(--cobalt-ink); background:var(--cobalt-weak); padding:1px 6px; border-radius:999px; }
+.flabel .opt{ font-size:10px; font-weight:600; color:var(--muted); }
+.fhint{ margin-top:6px; font-size:11.5px; line-height:1.5; color:var(--muted); font-weight:500; }
+.ferr{ margin-top:6px; font-size:12px; line-height:1.45; font-weight:700; color:var(--red-ink); }
+
+/* 문의 유형 tiles */
+.types{ display:grid; grid-template-columns:1fr; gap:8px; }
+.type-btn{
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  padding:11px 12px; min-height:58px; border-radius:10px;
+  border:1px solid #D3DCE8; background:#fff;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.type-btn .t-ico{ width:34px; height:34px; border-radius:9px; background:var(--fill); display:grid; place-items:center; flex:none; color:#5C6B80; transition:background .15s ease, color .15s ease; }
+.type-btn .t-ico svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.type-btn .t-tx{ min-width:0; }
+.type-btn b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.35; color:var(--ink); }
+.type-btn small{ display:block; margin-top:1px; font-size:11.5px; font-weight:600; line-height:1.4; color:var(--muted); }
+.type-btn[aria-pressed="true"]{ border-color:var(--cobalt); background:#F5F9FF; box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.type-btn[aria-pressed="true"] .t-ico{ background:var(--cobalt); color:#fff; }
+.type-btn.bad{ border-color:#E58F88; box-shadow:0 0 0 3px rgba(194,39,27,.10); }
+
+/* 답변 방식 */
+.methods{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.method-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 6px;
+  border-radius:10px; border:1px solid #D3DCE8; background:#fff;
+  font-size:13px; font-weight:700; letter-spacing:-.02em; color:#3B4A5F; white-space:nowrap;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.method-btn[aria-pressed="true"]{ border-color:var(--cobalt); background:var(--cobalt-weak); color:var(--cobalt-ink); box-shadow:0 0 0 3px rgba(28,105,212,.10); }
+
+/* inputs */
+input[type=text], input[type=tel]{
+  display:block; width:100%; min-width:0; min-height:48px; padding:11px 13px;
+  border:1px solid #D3DCE8; border-radius:10px; background:#F8FAFC; color:var(--ink);
+  font-family:inherit; font-size:15.5px; font-weight:600; letter-spacing:-.01em; line-height:1.4;
+  -webkit-appearance:none; appearance:none; outline:none;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+input::placeholder{ color:var(--faint); font-weight:600; opacity:1; }
+input:focus{ border-color:var(--cobalt); background:#fff; box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+input.bad{ border-color:#E58F88; box-shadow:0 0 0 3px rgba(194,39,27,.10); }
+.grid2{ display:grid; grid-template-columns:1fr; gap:14px; }
+@media (min-width:560px){
+  .grid2{ grid-template-columns:1fr 1fr; gap:12px; }
+  .types{ grid-template-columns:repeat(3,1fr); }
+  .type-btn{ flex-direction:column; align-items:flex-start; gap:9px; padding:13px 13px 12px; min-height:112px; }
+  .type-btn small{ margin-top:3px; }
+}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; min-height:48px; padding:0 14px; border-radius:10px;
+  font-size:14.5px; font-weight:700; letter-spacing:-.01em; text-align:center;
+  background:var(--fill); color:var(--ink);
+  transition:transform .1s ease, background .15s ease, opacity .12s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn svg{ width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.btn.primary{ background:var(--cobalt); color:#fff; }
+.btn.primary:hover{ background:#185EC0; }
+.btn.primary.big{ min-height:56px; margin-top:20px; font-size:16.5px; box-shadow:0 12px 24px -10px rgba(28,105,212,.55); }
+.btn.copy{ background:#fff; border:1px solid #D3DCE8; color:var(--ink); min-height:52px; margin-top:10px; font-size:15px; }
+.btn.ghost{ background:transparent; color:#67768B; font-weight:600; min-height:44px; font-size:13.5px; margin-top:6px; }
+.btn:focus-visible, .type-btn:focus-visible, .method-btn:focus-visible, .recent-btn:focus-visible{ outline:2px solid #0B2E66; outline-offset:2px; }
+
+.promise{
+  display:flex; align-items:flex-start; gap:8px; margin-top:12px; padding:11px 12px;
+  border-radius:10px; background:var(--green-bg); border:1px solid var(--green-line);
+  color:var(--green-ink); font-size:12px; font-weight:600; line-height:1.55;
+}
+.promise svg{ width:16px; height:16px; flex:none; margin-top:1px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.promise b{ font-weight:800; }
+
+/* confirmation */
+.confirm{ padding-top:26px; }
+.conf-ico{ width:46px; height:46px; border-radius:50%; background:var(--green-bg); border:1px solid var(--green-line); color:var(--green); display:grid; place-items:center; margin:0 auto; }
+.conf-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.confirm h2{ margin-top:12px; text-align:center; font-size:21px; font-weight:700; letter-spacing:-.03em; }
+.confirm .lead{ margin-top:6px; text-align:center; font-size:13px; line-height:1.6; color:var(--sub); font-weight:600; }
+.sum{ margin-top:16px; border:1px solid var(--line); border-radius:12px; background:#F8FAFC; overflow:hidden; }
+.sum-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 13px; border-top:1px solid var(--line-soft); font-size:13px; line-height:1.5; }
+.sum-row:first-child{ border-top:0; }
+.sum-row dt{ flex:none; color:var(--muted); font-weight:600; font-size:12px; padding-top:1px; }
+.sum-row dd{ min-width:0; text-align:right; font-weight:700; color:var(--ink); overflow-wrap:anywhere; white-space:pre-wrap; }
+.confirm .btn.primary.big{ margin-top:16px; }
+.conf-note{ margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--muted); text-align:center; font-weight:500; }
+.conf-note b{ color:#3B4A5F; font-weight:700; }
+
+/* trust bar */
+.trust{ display:grid; grid-template-columns:1fr; gap:10px; }
+.tcard{ display:flex; align-items:flex-start; gap:11px; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:14px; box-shadow:0 1px 2px rgba(8,17,31,.04); min-width:0; }
+.tico{ flex:none; width:38px; height:38px; border-radius:10px; background:var(--cobalt-weak); color:var(--cobalt-ink); display:grid; place-items:center; font-size:12px; font-weight:800; letter-spacing:-.02em; }
+.tcard .tt{ min-width:0; }
+.tcard b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.35; }
+.tcard p{ margin-top:3px; font-size:11.5px; line-height:1.55; color:var(--sub); font-weight:500; }
+@media (min-width:560px){ .trust{ grid-template-columns:1fr 1fr; } }
+
+/* footer */
+.foot{ padding-top:6px; }
+.footcard{ display:flex; align-items:center; gap:11px; padding:13px 14px; background:#fff; border:1px solid var(--line); border-radius:var(--r); }
+.footcard img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.footcard .fi{ flex:1; min-width:0; }
+.footcard b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; }
+.footcard span{ display:block; margin-top:1px; font-size:11.5px; line-height:1.5; color:var(--sub); font-weight:500; }
+.footcard a{ flex:none; font-size:13px; font-weight:800; color:var(--cobalt-ink); white-space:nowrap; }
+.fine{ margin-top:12px; font-size:11px; line-height:1.65; color:var(--muted); text-align:center; }
+.fine a{ color:var(--sub); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+.noscript{ max-width:680px; margin:12px auto 0; padding:0 18px; font-size:12px; color:var(--sub); }
+
+.toast{ position:fixed; left:50%; bottom:calc(32px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--obsidian); color:#F7FAFF; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 12px 30px rgba(8,17,31,.35); opacity:0; pointer-events:none; transition:opacity .18s; }
+.toast.on{ opacity:1; }
+
+/* ───────── 반응형: 태블릿(≥720) · PC(≥1100) ───────── */
+@media (min-width:720px){
+  .hero{ padding:calc(env(safe-area-inset-top) + 22px) 0 144px; }
+  .hero h1{ font-size:42px; line-height:1.14; }
+  .hero-badge{ margin-top:52px; }
+  .hero-sub{ font-size:15px; }
+  .wrap{ margin-top:-112px; gap:14px; }
+  .maincard{ padding:30px 28px 26px; }
+  .mc-head h2{ font-size:23px; }
+  .fgroup{ margin-top:20px; }
+}
+@media (min-width:1100px){
+  .hero h1{ font-size:46px; }
+  .hero-in, .wrap{ max-width:720px; }
+}
+@media (max-width:359px){
+  .hero h1{ font-size:29px; }
+  .method-btn{ font-size:12px; }
+  .brand em, .brand .bn .b-long{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ Hero ══════════ -->
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-nav">
+      <div class="brand">
+        <span class="brand-mark">BPS</span>
+        <span class="bn">BMW · MINI 인증중고 <em>·</em> <span class="b-long">전영진 과장</span></span>
+      </div>
+    </div>
+    <span class="hero-badge"><span class="dot"></span>BMW · MINI 인증중고 · 전영진 과장</span>
+    <h1>전화 부담 없이,<br><span class="soft">원하는 방식으로</span> 편하게 물어보세요</h1>
+    <p class="hero-sub">내 차 매각 견적 · BMW · MINI 구매 찾기 · 트레이드인 상담을 30초 간편 문의로 남겨 주시면, 고르신 방식으로만 답변드립니다.</p>
+    <div class="hero-chips">
+      <span>30초 간편 문의</span>
+      <span>원하는 방식으로만 답변</span>
+      <span>영업 전화 먼저 없음</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ══════════ 간편 문의 폼 ══════════ -->
+  <section class="maincard" id="formCard" aria-labelledby="formTitle">
+    <div class="mc-head">
+      <div class="mh">
+        <h2 id="formTitle">30초 간편 문의</h2>
+        <p>필수는 문의 유형 · 차량 정보 · 이름 · 연락처 4가지예요.</p>
+      </div>
+      <button type="button" class="recent-btn" id="recentBtn" hidden>최근 문의 불러오기</button>
+    </div>
+
+    <form id="askForm" novalidate autocomplete="on">
+      <fieldset class="fgroup">
+        <legend class="flabel">1. 문의 유형 <span class="req">필수</span></legend>
+        <div class="types" role="group" aria-label="문의 유형">
+          <button type="button" class="type-btn" data-type="내 차 팔기 (매각 견적)" aria-pressed="false">
+            <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+            <span class="t-tx"><b>내 차 팔기 (매각 견적)</b><small>지금 타는 차, 얼마에 팔 수 있을까</small></span>
+          </button>
+          <button type="button" class="type-btn" data-type="BMW · MINI 구매 찾기" aria-pressed="false">
+            <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <span class="t-tx"><b>BMW · MINI 구매 찾기</b><small>원하는 차종·예산으로 찾아 드려요</small></span>
+          </button>
+          <button type="button" class="type-btn" data-type="트레이드인 · 기변 상담" aria-pressed="false">
+            <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h14m0 0-3.5-3.5M18 8l-3.5 3.5"/><path d="M20 16H6m0 0 3.5-3.5M6 16l3.5 3.5"/></svg></span>
+            <span class="t-tx"><b>트레이드인 · 기변 상담</b><small>내 차 팔고 바꾸면 차액은?</small></span>
+          </button>
+        </div>
+        <p class="ferr" id="errType" hidden></p>
+      </fieldset>
+
+      <div class="fgroup">
+        <label class="flabel" for="fVehicle">2. 희망 차량 / 내 차 정보 <span class="req">필수</span></label>
+        <input type="text" id="fVehicle" name="vehicle" maxlength="80" autocomplete="off" placeholder="예: BMW 520i 2022 · 4.5만km" aria-describedby="hintVehicle">
+        <p class="fhint" id="hintVehicle">차종·연식·주행거리만 짧게 적어 주세요.</p>
+        <p class="ferr" id="errVehicle" hidden></p>
+      </div>
+
+      <fieldset class="fgroup">
+        <legend class="flabel">3. 원하는 답변 방식</legend>
+        <div class="methods" role="group" aria-label="원하는 답변 방식">
+          <button type="button" class="method-btn" data-method="문자만" aria-pressed="true">문자만</button>
+          <button type="button" class="method-btn" data-method="카카오톡" aria-pressed="false">카카오톡</button>
+          <button type="button" class="method-btn" data-method="전화 상담" aria-pressed="false">전화 상담</button>
+        </div>
+        <p class="fhint" id="methodHint">선택하신 방식으로만 답변드립니다. 영업 전화를 먼저 드리지 않아요.</p>
+      </fieldset>
+
+      <div class="fgroup grid2">
+        <div>
+          <label class="flabel" for="fName">4. 이름 (또는 닉네임) <span class="req">필수</span></label>
+          <input type="text" id="fName" name="name" maxlength="30" autocomplete="name" placeholder="예: 김민수 / 민수">
+          <p class="ferr" id="errName" hidden></p>
+        </div>
+        <div>
+          <label class="flabel" for="fPhone">연락처 <span class="req">필수</span></label>
+          <input type="tel" id="fPhone" name="phone" maxlength="13" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          <p class="ferr" id="errPhone" hidden></p>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label class="flabel" for="fMemo">5. 한 줄 메모 <span class="opt">선택</span></label>
+        <input type="text" id="fMemo" name="memo" maxlength="120" autocomplete="off" placeholder="예산 · 색상 · 시기 · 희망가 등 (예: 화이트 / 1월 중 / 3천만 원대)">
+      </div>
+
+      <button type="submit" class="btn primary big" id="submitBtn">
+        문의 내용 확인하고 보내기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+
+      <div class="promise" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span><b>영업 전화 먼저 드리지 않습니다.</b> 선택하신 방식으로만 답변드립니다.</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- ══════════ 보낼 내용 확인 ══════════ -->
+  <section class="maincard confirm" id="confirmCard" aria-labelledby="confirmTitle" hidden>
+    <div class="conf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="confirmTitle">보내기 직전 확인</h2>
+    <p class="lead">내용이 정리됐어요. 아래 버튼 중 편한 방법으로<br>보내 주시면 접수 완료돼요.</p>
+    <dl class="sum" id="sumBox"></dl>
+    <a class="btn primary big" id="smsBtn" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>
+      문자 앱으로 이 내용 바로 보내기
+    </a>
+    <button type="button" class="btn copy" id="copyBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      내용 복사해서 카톡 보내기
+    </button>
+    <button type="button" class="btn ghost" id="editBtn">← 내용 수정하기</button>
+    <p class="conf-note">문자 앱이 열리면 받는 사람이 <b>010-4083-3205</b>(전영진 과장)인지 확인하고 전송만 눌러 주세요.<br>이 페이지는 입력 내용을 서버로 보내지 않아요. 보내신 문자·카톡으로만 접수돼요.</p>
+  </section>
+
+  <!-- ══════════ 신뢰 안내 ══════════ -->
+  <section class="trust" aria-label="고객 혜택 안내">
+    <div class="tcard">
+      <span class="tico">1%</span>
+      <div class="tt">
+        <b>재구매 1% 할인 (10만 원 단위 절삭)</b>
+        <p>다음 차 구매 시 차량가의 1% 할인 · 10만 원 단위 절삭<br>예: 5,450만 원 → 54.5만 원 → 50만 원</p>
+      </div>
+    </div>
+    <div class="tcard">
+      <span class="tico">1Y</span>
+      <div class="tt">
+        <b>BPS 1년/2만km 기본 보증</b>
+        <p>5년/10만km 이내 BPS 인증중고차 기준<br>상세 보증 조건은 상담 시 안내드려요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ Footer ══════════ -->
+  <footer class="foot">
+    <div class="footcard">
+      <img src="../new/daniel-avatar.jpg" alt="전영진 과장 프로필 사진" width="44" height="44">
+      <div class="fi">
+        <b>전영진 과장</b>
+        <span>BMW · MINI 인증중고 · 바바리안모터스 BMW · MINI BPS 신흥동 지점 (2027년 1월 중순 오픈 예정)</span>
+      </div>
+      <a href="tel:01040833205">010-4083-3205</a>
+    </div>
+    <p class="fine">영업 전화 먼저 드리지 않습니다. 선택하신 방식으로만 답변드립니다.<br>출고 고객이신가요? <a href="../care/">사고·접촉 대처 카드 →</a></p>
+  </footer>
+</main>
+
+<noscript>
+  <p class="noscript">간편 문의를 사용하려면 브라우저에서 자바스크립트를 허용해 주세요. 또는 010-4083-3205 로 문자 주세요.</p>
+</noscript>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../partners-config.js"></script>
+<script src="../partners-core.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var TEL = '01040833205';
+  var TEL_FMT = '010-4083-3205';
+  var LAST_KEY = 'fdp:ask:last';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  /* partners-config.js · partners-core.js 는 읽기 전용으로만 사용합니다 (서버 전송 없음) */
+  var CFG = (window.PARTNERS_CONFIG && typeof window.PARTNERS_CONFIG === 'object') ? window.PARTNERS_CONFIG : null;
+  var COPIED = !!(window.FDP && typeof window.FDP.copyText === 'function');
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function toast(msg) {
+    if (window.FDP && typeof window.FDP.toast === 'function') { try { window.FDP.toast(msg, 2600); return; } catch (e) { } }
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+  function copyText(text) {
+    if (window.FDP && typeof window.FDP.copyText === 'function') {
+      try { return window.FDP.copyText(text); } catch (e) { }
+    }
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(legacyCopy);
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function digits(v) { return String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); }
+  function fmtPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d;
+  }
+  function readJSON(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  /* ───────── 유입 경로 (UTM · src · referrer) 자동 기록 ───────── */
+  function readSource() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    var get = function (k) { if (!q) return ''; var v = q.get(k); return v ? String(v).trim().slice(0, 60) : ''; };
+    var u = {
+      utm_source: get('utm_source') || get('src') || get('ref'),
+      utm_medium: get('utm_medium'),
+      utm_campaign: get('utm_campaign'),
+      utm_content: get('utm_content'),
+      referrer: ''
+    };
+    if (!u.utm_source && document.referrer) {
+      try {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (h && h !== location.hostname) u.referrer = h.slice(0, 60);
+      } catch (e) { }
+    }
+    var parts = [];
+    if (u.utm_source) parts.push(u.utm_source);
+    if (u.utm_medium) parts.push(u.utm_medium);
+    if (u.utm_campaign) parts.push(u.utm_campaign);
+    if (!parts.length && u.referrer) parts.push('referrer:' + u.referrer);
+    u.label = parts.join(' / ').slice(0, 90);
+    return u;
+  }
+  var SOURCE = readSource();
+
+  /* ───────── 상태 ───────── */
+  var state = { type: '', method: '문자만' };
+  var lastData = null;
+
+  var TYPE_PLACEHOLDER = {
+    '내 차 팔기 (매각 견적)': '예: BMW 520i 2022 · 4.5만km',
+    'BMW · MINI 구매 찾기': '예: BMW X3 2022~2024 · 예산 3~4천만 원',
+    '트레이드인 · 기변 상담': '예: 타는 차 그랜저 2021 · 바꿀 차 BMW 520i'
+  };
+  var TYPE_HINT = {
+    '내 차 팔기 (매각 견적)': '타고 계신 차의 차종·연식·주행거리를 짧게 적어 주세요.',
+    'BMW · MINI 구매 찾기': '찾으시는 차종·연식·예산을 짧게 적어 주세요.',
+    '트레이드인 · 기변 상담': '타고 계신 차와 바꿀 차(또는 예산)를 짧게 적어 주세요.'
+  };
+
+  /* ───────── 문의 유형 선택 ───────── */
+  function setType(type) {
+    state.type = type;
+    $$('.type-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false');
+      b.classList.remove('bad');
+    });
+    $('errType').hidden = true;
+    var v = $('fVehicle');
+    v.placeholder = TYPE_PLACEHOLDER[type] || '예: BMW 520i 2022 · 4.5만km';
+    $('hintVehicle').textContent = TYPE_HINT[type] || '차종·연식·주행거리만 짧게 적어 주세요.';
+  }
+  $$('.type-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+  });
+
+  /* ───────── 답변 방식 선택 ───────── */
+  function setMethod(m) {
+    state.method = m;
+    $$('.method-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-method') === m ? 'true' : 'false');
+    });
+    $('methodHint').textContent = m === '전화 상담'
+      ? '편한 시간대가 있으면 메모에 적어 주세요. 그 시간에 맞춰 연락드립니다.'
+      : '선택하신 방식으로만 답변드립니다. 영업 전화를 먼저 드리지 않아요.';
+  }
+  $$('.method-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setMethod(b.getAttribute('data-method')); });
+  });
+
+  /* ───────── 입력 오류 표시 ───────── */
+  function setErr(input, errEl, msg) {
+    if (msg) {
+      if (input) { input.classList.add('bad'); input.setAttribute('aria-invalid', 'true'); }
+      errEl.textContent = msg; errEl.hidden = false;
+    } else {
+      if (input) { input.classList.remove('bad'); input.removeAttribute('aria-invalid'); }
+      errEl.hidden = true; errEl.textContent = '';
+    }
+  }
+  ['fVehicle', 'fName', 'fPhone'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var errId = 'err' + id.slice(1);
+      setErr($(id), $(errId), '');
+    });
+  });
+  $('fPhone').addEventListener('blur', function () {
+    var d = digits(this.value);
+    if (d.length >= 9) this.value = fmtPhone(d);
+  });
+
+  /* ───────── 최근 문의 불러오기 (fdp:ask:last) ───────── */
+  function showRecentIfAny() {
+    var last = readJSON(LAST_KEY, null);
+    if (last && typeof last === 'object' && last.type && last.name) $('recentBtn').hidden = false;
+  }
+  $('recentBtn').addEventListener('click', function () {
+    var last = readJSON(LAST_KEY, null);
+    if (!last) return;
+    if (last.type) setType(last.type);
+    if (last.method) setMethod(last.method);
+    $('fVehicle').value = last.vehicle || '';
+    $('fName').value = last.name || '';
+    $('fPhone').value = last.phone || '';
+    $('fMemo').value = last.memo || '';
+    $('recentBtn').hidden = true;
+    $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('최근 문의 내용을 불러왔어요');
+  });
+
+  /* ───────── 검증 ───────── */
+  function collect() {
+    var type = state.type;
+    var vehicle = $('fVehicle').value.trim().replace(/\s+/g, ' ');
+    var method = state.method || '문자만';
+    var name = $('fName').value.trim().replace(/\s+/g, ' ');
+    var phone = fmtPhone(digits($('fPhone').value));
+    var memo = $('fMemo').value.trim().replace(/\s+/g, ' ');
+    return { type: type, vehicle: vehicle, method: method, name: name, phone: phone, memo: memo, source: SOURCE.label, sourceRaw: SOURCE };
+  }
+
+  function validate(d) {
+    var first = null;
+    if (!d.type) {
+      $('errType').textContent = '문의 유형을 하나 선택해 주세요.';
+      $('errType').hidden = false;
+      $$('.type-btn').forEach(function (b) { b.classList.add('bad'); });
+      first = first || $$('.type-btn')[0];
+    }
+    if (!d.vehicle) {
+      setErr($('fVehicle'), $('errVehicle'), d.type === 'BMW · MINI 구매 찾기'
+        ? '찾으시는 차량 정보를 짧게 적어 주세요.' : '차량 정보를 짧게 적어 주세요. (차종·연식·주행거리)');
+      first = first || $('fVehicle');
+    } else setErr($('fVehicle'), $('errVehicle'), '');
+    if (!d.name) {
+      setErr($('fName'), $('errName'), '이름 또는 닉네임을 입력해 주세요.');
+      first = first || $('fName');
+    } else setErr($('fName'), $('errName'), '');
+    if (digits(d.phone).length < 9) {
+      setErr($('fPhone'), $('errPhone'), '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      first = first || $('fPhone');
+    } else setErr($('fPhone'), $('errPhone'), '');
+    return first;
+  }
+
+  /* ───────── 문의 문구 만들기 ───────── */
+  function makeRef() {
+    var d = new Date();
+    var r = String(Math.floor(1000 + Math.random() * 9000));
+    return 'ASK-' + String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + r;
+  }
+  function buildMessage(d) {
+    var lines = [];
+    lines.push('[BMW · MINI 인증중고 간편 문의 · ' + d.ref + ']');
+    lines.push('· 문의 유형: ' + d.type);
+    lines.push('· 차량 정보: ' + d.vehicle);
+    lines.push('· 답변 방식: ' + d.method);
+    lines.push('· 이름: ' + d.name);
+    lines.push('· 연락처: ' + d.phone);
+    if (d.memo) lines.push('· 메모: ' + d.memo);
+    if (d.source) lines.push('· 유입: ' + d.source);
+    return lines.join('\n');
+  }
+  function smsHref(body) {
+    var enc = encodeURIComponent(body);
+    return 'sms:' + TEL + (isIOS ? '&body=' : '?body=') + enc;
+  }
+
+  /* ───────── 확인 카드 표시 ───────── */
+  function showConfirm(d) {
+    lastData = d;
+    var rows = [
+      ['문의 번호', d.ref],
+      ['문의 유형', d.type],
+      ['차량 정보', d.vehicle],
+      ['답변 방식', d.method],
+      ['이름', d.name],
+      ['연락처', d.phone]
+    ];
+    if (d.memo) rows.push(['메모', d.memo]);
+    if (d.source) rows.push(['유입 경로', d.source]);
+
+    var box = $('sumBox');
+    box.innerHTML = rows.map(function (r) {
+      return '<div class="sum-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+
+    $('smsBtn').setAttribute('href', smsHref(d.message));
+    $('formCard').hidden = true;
+    $('confirmCard').hidden = false;
+    try { $('confirmCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+
+    writeJSON(LAST_KEY, {
+      ref: d.ref, ts: new Date().toISOString(), type: d.type, vehicle: d.vehicle, method: d.method,
+      name: d.name, phone: d.phone, memo: d.memo, source: d.source, sourceRaw: d.sourceRaw, message: d.message
+    });
+    $('recentBtn').hidden = false;
+  }
+
+  $('askForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = collect();
+    var first = validate(d);
+    if (first) {
+      toast('빠진 항목을 확인해 주세요');
+      try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      if (first.focus) first.focus({ preventScroll: true });
+      return;
+    }
+    d.ref = makeRef();
+    d.message = buildMessage(d);
+    showConfirm(d);
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    if (!lastData) return;
+    copyText(lastData.message).then(function (ok) {
+      toast(ok ? '복사됐어요. 카카오톡 전영진 과장(010-4083-3205)에게 붙여넣기 해주세요'
+        : '복사가 안 됐어요. 확인 카드의 내용을 길게 눌러 복사해 주세요');
+    });
+  });
+
+  $('editBtn').addEventListener('click', function () {
+    $('confirmCard').hidden = true;
+    $('formCard').hidden = false;
+    try { $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+  });
+
+  /* ───────── 초기화 ───────── */
+  setType('');
+  setMethod('문자만');
+  showRecentIfAny();
+  // config 읽기 전용 확인 — 값이 있으면 그대로 활용 가능(추후 연동용), 없으면 무시
+  if (CFG && CFG.LINKS && CFG.LINKS.hub) { document.documentElement.setAttribute('data-hub', 'ok'); }
+})();
+</script>
+</body>
+</html>
