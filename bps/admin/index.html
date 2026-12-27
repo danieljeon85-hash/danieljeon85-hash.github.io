@@ -888,6 +888,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
           '<div class="lgr-state"><span class="lgr-label">검수/입금 상태</span><div class="flow">' + flowHtml + '</div></div>' +
           '<div class="lf lgr-memo"><label for="mm-' + FDP.esc(l.id) + '">장부 메모</label>' +
             '<input id="mm-' + FDP.esc(l.id) + '" data-deal="memo" type="text" maxlength="300" autocomplete="off" placeholder="예: 검수 12/29 오전 · 감가 사유 · 대금 지급 예정일" value="' + FDP.esc(d.memo || '') + '"></div>' +
+          '<p class="cmp-note">※ 공식 거래·정산 기록용 장부입니다. 실제 거래 금액 그대로 기장하고, 세무 신고는 세무사와 확인하세요.</p>' +
         '</div>' +
       '</details>';
   }
