@@ -7,7 +7,7 @@
  */
 window.PARTNERS_CONFIG = {
   VERSION: '2026-12-27',
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxPhIS36LkngsmB2cFLs3SyEM5mXyi3JseeU1xuROmpkZiHhnUiQMsumTs591nwHaVw/exec',
 
   LINKS: {
     hub: 'https://danieljeon85-hash.github.io/bps/',
