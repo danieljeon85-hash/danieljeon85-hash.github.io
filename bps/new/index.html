@@ -262,6 +262,23 @@ body[data-step="1"] .stepper{ display:none; }
 .mchip.on{ background:#fff; border-color:var(--cobalt); color:var(--ink); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
 .mchip.on .mchip-t{ color:var(--ink); }
 
+/* ───────── 간편 시세표 브랜드 필터 ───────── */
+.bfchips{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; }
+.bfchip{ min-height:32px; padding:0 11px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:11.5px; font-weight:700; color:#465872; white-space:nowrap; transition:background .12s, color .12s, border-color .12s; }
+.bfchip.on{ background:var(--obsidian); border-color:var(--obsidian); color:#fff; }
+#modelChips{ max-height:356px; overflow-y:auto; overscroll-behavior:contain; padding:2px; margin:-2px; border-bottom:1px solid var(--line-soft); }
+
+/* ───────── 핵심 속성 원탭 칩 (외부·내부 색상 · 등급 · 옵션) ───────── */
+.attr-field{ gap:6px; }
+.achips{ display:flex; flex-wrap:wrap; gap:5px; }
+.achip{ min-height:34px; padding:0 10px; border-radius:999px; border:1px solid var(--line); background:#fff; color:#33455F; font-size:11.5px; font-weight:700; letter-spacing:-.01em; line-height:1.25; transition:background .12s, color .12s, border-color .12s; }
+.achip.on{ background:var(--cobalt-weak); border-color:var(--cobalt); color:var(--cobalt-ink); box-shadow:0 0 0 2px rgba(28,105,212,.10); }
+.achip.etc{ border-style:dashed; color:#5C6B80; }
+.achip.etc.on{ border-style:solid; }
+.achip:active{ transform:scale(.97); }
+.attr-field input{ min-height:40px; padding:8px 11px; font-size:13.5px; }
+.auto-hint{ font-size:9.5px; font-weight:600; color:var(--cobalt-ink); background:var(--cobalt-weak); border:1px solid #C5DAF8; padding:1px 6px; border-radius:99px; white-space:nowrap; }
+
 .profile-box{ margin-top:14px; padding-top:4px; border-top:1px solid var(--line-soft); }
 .profile-saved{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; background:var(--fill); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
 .profile-saved > div{ min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 6px; }
@@ -707,10 +724,6 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
               <span class="field-help">국산·수입 전 차종 입력 가능 (현대·기아·제네시스·벤츠·아우디·포르쉐·테슬라·볼보·BMW·MINI 등) · 연식·주행거리 무관</span>
             </div>
             <div class="field">
-              <label for="fTrim">등급 · 트림</label>
-              <input id="fTrim" type="text" placeholder="예: M스포츠" maxlength="30" autocomplete="off">
-            </div>
-            <div class="field">
               <label for="fYear">연식</label>
               <input id="fYear" type="text" inputmode="numeric" placeholder="예: 2023" maxlength="10" autocomplete="off">
             </div>
@@ -726,26 +739,29 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
                 <option value="기타">기타</option>
               </select>
             </div>
+            <div class="field col2 attr-field">
+              <label for="fExt">외부 색상 <span class="auto-hint" id="autoHintExt" hidden>자동 입력됨 · 수정 가능</span></label>
+              <div class="achips" id="extChips" role="group" aria-label="외부 색상 빠른 선택"></div>
+              <input id="fExt" type="text" placeholder="기타 직접 입력 · 예: 탄자니트블루" maxlength="20" autocomplete="off">
+            </div>
+            <div class="field col2 attr-field">
+              <label for="fInt">내부 색상 <span class="auto-hint" id="autoHintInt" hidden>자동 입력됨 · 수정 가능</span></label>
+              <div class="achips" id="intChips" role="group" aria-label="내부 색상 빠른 선택"></div>
+              <input id="fInt" type="text" placeholder="기타 직접 입력 · 예: 꼬냑" maxlength="20" autocomplete="off">
+            </div>
+            <div class="field col2 attr-field">
+              <label for="fTrim">등급 (트림) <span class="auto-hint" id="autoHintTrim" hidden>자동 입력됨 · 수정 가능</span></label>
+              <div class="achips" id="trimChips" role="group" aria-label="등급 빠른 선택"></div>
+              <input id="fTrim" type="text" placeholder="기타 직접 입력 · 예: M스포츠" maxlength="30" autocomplete="off">
+            </div>
+            <div class="field col2 attr-field">
+              <label for="fOptions">핵심 옵션 <span class="opt">다중 선택</span> <span class="auto-hint" id="autoHintOpt" hidden>자동 입력됨 · 수정 가능</span></label>
+              <div class="achips" id="optChips" role="group" aria-label="핵심 옵션 빠른 선택"></div>
+              <input id="fOptions" type="text" placeholder="기타 직접 입력 · 예: 컴포트 패키지, 앰비언트 라이트" maxlength="200" autocomplete="off">
+            </div>
             <div class="field">
               <label for="fPrevKm">이전 주행거리 <span class="opt">선택</span></label>
               <input id="fPrevKm" type="text" inputmode="numeric" placeholder="예: 38,000" maxlength="12" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="fExt">외장 색상</label>
-              <input id="fExt" type="text" list="extColors" placeholder="예: 탄자니트블루" maxlength="20" autocomplete="off">
-              <datalist id="extColors">
-                <option value="탄자니트블루"></option><option value="알파인화이트"></option><option value="블랙사파이어"></option>
-                <option value="포티마오블루"></option><option value="브루클린그레이"></option><option value="스노우드롭화이트"></option>
-                <option value="메테오라이트그레이"></option><option value="카본블랙"></option>
-              </datalist>
-            </div>
-            <div class="field">
-              <label for="fInt">실내 색상</label>
-              <input id="fInt" type="text" list="intColors" placeholder="예: 꼬냑" maxlength="20" autocomplete="off">
-              <datalist id="intColors">
-                <option value="꼬냑"></option><option value="블랙"></option><option value="베이지"></option>
-                <option value="오이스터"></option><option value="화이트"></option><option value="모카"></option>
-              </datalist>
             </div>
             <div class="field col2">
               <label for="fInsurance">보험이력</label>
@@ -759,17 +775,15 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </div>
           </div>
 
-          <details class="more" id="moreOptions">
-            <summary>주요 옵션 입력 <span class="opt">선택</span></summary>
+          <details class="more" id="modelPick">
+            <summary>차종 빠른 선택 · 간편 시세표 29종</summary>
             <div class="more-body">
-              <textarea id="fOptions" rows="2" placeholder="예: 파노라마 선루프, 드라이빙 어시스턴트, 컴포트 패키지" maxlength="200"></textarea>
+              <div class="bfchips" id="brandFilter" role="group" aria-label="브랜드 필터"></div>
+              <div class="mchips" id="modelChips"></div>
+              <p class="fineprint">간편 시세표는 BMW·MINI·현대·기아·제네시스·벤츠·아우디·테슬라·볼보·포르쉐 29차종 기준이에요. 그 외 국산·수입 전 차종도 차종만 입력하면 그대로 접수됩니다.<br>SK엔카 공개 실매물 기반 참고 추정치(2026-12-27) · 실제 매입가는 상태·옵션 확인 후 확정됩니다.</p>
             </div>
           </details>
 
-          <details class="more" id="modelPick">
-            <summary>차종 빠른 선택 · 간편 시세표 10종</summary>
-            <div class="more-body"><div class="mchips" id="modelChips"></div><p class="fineprint">간편 시세표는 BMW · MINI 10차종 기준이에요. 현대·기아·제네시스·벤츠·아우디·포르쉐·테슬라·볼보 등 국산·수입 전 차종도 차종만 입력하면 그대로 접수됩니다.</p></div>
-          </details>
 
           <!-- 작성자 (1회 입력 자동 기억) -->
           <div class="profile-box">
@@ -1171,9 +1185,10 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   function nowStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
   function clamp(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n).trim() : s; }
 
-  /* ───────── 간편 시세표 10종 (2026-12-25 기준) · 보수적 매입 참고 범위 ─────────
-   *  · 소매 시세 값은 저장하지 않음 — 화면은 보수적 매입 참고 범위만 표시합니다.
-   *  · band: 급별 변동 폭(만원) — 엔트리 300~350 / 중형 주력 420~450 / 대형·고가 650~750 */
+  /* ───────── 간편 시세표 29종 (2026-12-27 기준) · 보수적 매입 참고 범위 ─────────
+   *  · 화면에는 보수적 매입 참고 범위만 표시합니다 — 그 외 시세 값은 저장·노출하지 않음.
+   *  · buyUpper = 보수적 매입 참고 범위 상단, band = 범위 폭(만원) → 화면엔 (상단-band) ~ 상단만 노출.
+   *  · BMW·MINI 10종 + 국산·수입 19종(현대·기아·제네시스·벤츠·아우디·테슬라·볼보·포르쉐) = 29종 */
   var TABLE = [
     { id: '320i-23', label: 'BMW 320i M스포츠 2023', model: 'BMW 320i', trim: 'M스포츠', year: 2023, buyUpper: 2990, band: 340, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'BMW' },
     { id: '320i-22', label: 'BMW 320i M스포츠 2022', model: 'BMW 320i', trim: 'M스포츠', year: 2022, buyUpper: 2190, band: 320, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'BMW' },
@@ -1184,8 +1199,37 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     { id: 'x5-30d-23', label: 'BMW X5 30d xLine 2023', model: 'BMW X5 30d', trim: 'xLine', year: 2023, buyUpper: 6326, band: 700, tier: 'large', tierLabel: '대형·고가급', fuel: '디젤', brand: 'BMW' },
     { id: 'x5-40i-23', label: 'BMW X5 40i M스포츠 2023', model: 'BMW X5 40i', trim: 'M스포츠', year: 2023, buyUpper: 7090, band: 750, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린', brand: 'BMW' },
     { id: 'countryman', label: 'MINI 컨트리맨 2022~2024', model: 'MINI 컨트리맨', trim: '', year: null, defaultYear: 2023, buyUpper: 1970, band: 300, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'MINI' },
-    { id: 'cooper', label: 'MINI 쿠퍼 F/L 2021~2024', model: 'MINI 쿠퍼', trim: 'F/L', year: null, defaultYear: 2023, buyUpper: 1520, band: 300, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'MINI' }
+    { id: 'cooper', label: 'MINI 쿠퍼 F/L 2021~2024', model: 'MINI 쿠퍼', trim: 'F/L', year: null, defaultYear: 2023, buyUpper: 1520, band: 300, tier: 'entry', tierLabel: '엔트리급', fuel: '가솔린', brand: 'MINI' },
+    /* 국산 — 현대·기아·제네시스 */
+    { id: 'grandeur-gn7', label: '그랜저 (GN7) 2022~2025', model: '그랜저 (GN7)', trim: '', year: null, defaultYear: 2023, buyUpper: 2990, band: 590, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·하이브리드·LPG', brand: '현대' },
+    { id: 'santafe-mx5', label: '싼타페 (MX5) 2022~2025', model: '싼타페 (MX5)', trim: '', year: null, defaultYear: 2023, buyUpper: 3380, band: 670, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·하이브리드', brand: '현대' },
+    { id: 'palisade', label: '팰리세이드 2022~2025', model: '팰리세이드', trim: '', year: null, defaultYear: 2023, buyUpper: 4170, band: 1750, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린·디젤·하이브리드', brand: '현대' },
+    { id: 'ioniq5', label: '아이오닉5 2022~2025', model: '아이오닉5', trim: '', year: null, defaultYear: 2023, buyUpper: 3310, band: 560, tier: 'mid', tierLabel: '중형 주력급', fuel: '전기', brand: '현대' },
+    { id: 'sorento-mq4', label: '쏘렌토 (MQ4) 2022~2025', model: '쏘렌토 (MQ4)', trim: '', year: null, defaultYear: 2023, buyUpper: 3270, band: 840, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·디젤·하이브리드', brand: '기아' },
+    { id: 'carnival-ka4', label: '카니발 (KA4) 2022~2025', model: '카니발 (KA4)', trim: '', year: null, defaultYear: 2023, buyUpper: 3540, band: 1230, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·디젤·하이브리드', brand: '기아' },
+    { id: 'ev6', label: 'EV6 2022~2025', model: 'EV6', trim: '', year: null, defaultYear: 2023, buyUpper: 3120, band: 560, tier: 'mid', tierLabel: '중형 주력급', fuel: '전기', brand: '기아' },
+    { id: 'g80-rg3', label: 'G80 (RG3) 2022~2025', model: 'G80 (RG3)', trim: '', year: null, defaultYear: 2023, buyUpper: 4090, band: 730, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린', brand: '제네시스' },
+    { id: 'gv70', label: 'GV70 2022~2025', model: 'GV70', trim: '', year: null, defaultYear: 2023, buyUpper: 3960, band: 590, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린', brand: '제네시스' },
+    { id: 'gv80', label: 'GV80 2022~2025', model: 'GV80', trim: '', year: null, defaultYear: 2023, buyUpper: 5620, band: 1580, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린', brand: '제네시스' },
+    /* 수입 — 벤츠·아우디·테슬라·볼보·포르쉐 */
+    { id: 'eclass-w213-w214', label: 'E-클래스 (W213/W214) 2022~2025', model: 'E-클래스 (W213/W214)', trim: '', year: null, defaultYear: 2023, buyUpper: 5040, band: 1690, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린·디젤·하이브리드', brand: '벤츠' },
+    { id: 'glc-x253-x254', label: 'GLC-클래스 (X253/X254) 2022~2025', model: 'GLC-클래스 (X253/X254)', trim: '', year: null, defaultYear: 2023, buyUpper: 5540, band: 1610, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린·디젤·하이브리드', brand: '벤츠' },
+    { id: 'a6-c8', label: 'A6 (C8) 2022~2025', model: 'A6 (C8)', trim: '', year: null, defaultYear: 2023, buyUpper: 3310, band: 600, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·디젤', brand: '아우디' },
+    { id: 'q5', label: 'Q5 (FY/80A) 2022~2025', model: 'Q5 (FY/80A)', trim: '', year: null, defaultYear: 2023, buyUpper: 3780, band: 690, tier: 'mid', tierLabel: '중형 주력급', fuel: '가솔린·디젤', brand: '아우디' },
+    { id: 'model-y', label: '모델 Y 2022~2025', model: '모델 Y', trim: '', year: null, defaultYear: 2023, buyUpper: 3780, band: 770, tier: 'mid', tierLabel: '중형 주력급', fuel: '전기', brand: '테슬라' },
+    { id: 'model-3', label: '모델 3 2022~2025', model: '모델 3', trim: '', year: null, defaultYear: 2023, buyUpper: 3950, band: 780, tier: 'mid', tierLabel: '중형 주력급', fuel: '전기', brand: '테슬라' },
+    { id: 'xc60', label: 'XC60 (2세대) 2022~2025', model: 'XC60 (2세대)', trim: '', year: null, defaultYear: 2023, buyUpper: 4220, band: 740, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린·하이브리드', brand: '볼보' },
+    { id: 'cayenne-po536', label: '카이엔 (PO536) 2022~2025', model: '카이엔 (PO536)', trim: '', year: null, defaultYear: 2023, buyUpper: 11040, band: 3020, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린·하이브리드', brand: '포르쉐' },
+    { id: 'macan', label: '마칸 (95B) 2022~2025', model: '마칸 (95B)', trim: '', year: null, defaultYear: 2023, buyUpper: 7000, band: 1380, tier: 'large', tierLabel: '대형·고가급', fuel: '가솔린', brand: '포르쉐' }
   ];
+  /* 브랜드 필터 칩 — 간편 시세표 29종을 전체 / BMW·MINI / 국산 / 수입으로 좁혀 보기 */
+  var BRAND_FILTERS = [
+    { id: 'all', label: '전체', match: function () { return true; } },
+    { id: 'bmw', label: 'BMW·MINI', match: function (e) { return e.brand === 'BMW' || e.brand === 'MINI'; } },
+    { id: 'dom', label: '국산', match: function (e) { return e.brand === '현대' || e.brand === '기아' || e.brand === '제네시스'; } },
+    { id: 'imp', label: '수입', match: function (e) { return e.brand !== 'BMW' && e.brand !== 'MINI' && e.brand !== '현대' && e.brand !== '기아' && e.brand !== '제네시스'; } }
+  ];
+  function brandFilterById(id) { for (var i = 0; i < BRAND_FILTERS.length; i++) { if (BRAND_FILTERS[i].id === id) return BRAND_FILTERS[i]; } return BRAND_FILTERS[0]; }
   function entryById(id) { for (var i = 0; i < TABLE.length; i++) { if (TABLE[i].id === id) return TABLE[i]; } return null; }
   function priceRange(e) {
     var hi = Math.floor(e.buyUpper / 10) * 10;
@@ -1197,6 +1241,139 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     if (e.tier === 'large') return '고가 차종은 시세 변동 폭이 넓어 여유 있게 잡은 보수적 참고 범위예요.';
     if (e.tier === 'entry') return '엔트리급 모델은 변동 폭을 비교적 좁게 잡은 보수적 참고 범위예요.';
     return '중형 주력급은 표준 변동 폭으로 잡은 보수적 참고 범위예요.';
+  }
+
+  /* ───────── 핵심 속성 원탭 칩 — 외부·내부 색상 / 등급(트림) / 핵심 옵션 ─────────
+   *  · 칩 = 빠른 선택, 아래 입력칸 = 항상 100% 직접 수정 가능(자동 입력값 포함).
+   *  · '기타' 칩을 누르면 입력칸으로 포커스가 이동해 바로 입력할 수 있습니다.
+   *  · 등급 칩은 차종 브랜드에 맞는 트림명으로 채워집니다(예: BMW → M스포츠, 벤츠 → AMG 라인). */
+  var EXT_CHIPS = [
+    { id: 'white', label: '화이트', re: /화이트|white/i },
+    { id: 'black', label: '블랙', re: /블랙|black/i },
+    { id: 'gray', label: '그레이', re: /그레이|gray|grey/i },
+    { id: 'silver', label: '실버', re: /실버|silver/i },
+    { id: 'blue', label: '블루', re: /블루|blue/i }
+  ];
+  var INT_CHIPS = [
+    { id: 'black', label: '블랙', re: /블랙|black/i },
+    { id: 'brown', label: '브라운/꼬냑', re: /브라운|꼬냑|코냑|brown|cognac|모카/i },
+    { id: 'beige', label: '베이지/화이트', re: /베이지|화이트|beige|white|오이스터|아이보리/i },
+    { id: 'red', label: '레드', re: /레드|red/i }
+  ];
+  var TRIM_CHIPS = [
+    { id: 'base', label: '기본/럭셔리', def: '기본', re: /럭셔리|기본|클래식|어드밴티지|스탠다드|standard|base/i,
+      byBrand: { BMW: '럭셔리', MINI: '클래식' } },
+    { id: 'sport', label: 'M스포츠/AMG/S라인', def: '스포츠', re: /M\s*스포츠|M\s*sport|AMG\s*라인|S\s*라인|스포츠|N\s*라인|GT\s*라인|R-?디자인/i,
+      byBrand: { BMW: 'M스포츠', MINI: '스포츠', 벤츠: 'AMG 라인', 아우디: 'S라인', 제네시스: '스포츠', 현대: 'N라인', 기아: 'GT라인', 볼보: 'R-디자인' } },
+    { id: 'top', label: '최상위/인스크립션/프레스티지', def: '최상위', re: /M\s*스포츠\s*프로|인스크립션|프레스티지|캘리그래피|시그니처|최상위|롱레인지|프리미엄|익사이트먼트|prestige/i,
+      byBrand: { BMW: 'M스포츠 프로', MINI: '익사이트먼트', 벤츠: '프레스티지', 아우디: '프리미엄', 제네시스: '인스크립션', 현대: '캘리그래피', 기아: '시그니처', 테슬라: '롱레인지', 볼보: '인스크립션', 포르쉐: '터보' } },
+    { id: 'perf', label: 'JCW/고성능', def: '고성능', re: /JCW|고성능|AMG(?!\s*라인)|RS\b|퍼포먼스|performance|GTS|터보|(^|\s)M($|\s)|(^|\s)N($|\s)/i,
+      byBrand: { BMW: 'M', MINI: 'JCW', 벤츠: 'AMG', 아우디: 'RS', 현대: 'N', 기아: 'GT', 테슬라: '퍼포먼스', 볼보: '폴스타', 포르쉐: 'GTS' } }
+  ];
+  var OPT_CHIPS = [
+    { id: 'sunroof', label: '선루프/파노라마', canon: '파노라마 선루프', re: /선루프|썬루프|파노라마|sunroof|panoram/i },
+    { id: 'hud', label: 'HUD', canon: 'HUD', re: /HUD|헤드업|head[\s-]?up/i },
+    { id: 'avm', label: '어라운드뷰', canon: '어라운드뷰', re: /어라운드\s*뷰|서라운드|360|surround|AVM/i },
+    { id: 'vent', label: '통풍시트', canon: '통풍시트', re: /통풍/ },
+    { id: 'adas', label: '드라이빙어시스턴트/반자율', canon: '드라이빙어시스턴트', re: /드라이빙|반자율|오토파일럿|autopilot|FSD|HDA|주행\s*보조/i },
+    { id: 'audio', label: '하만카돈/보스/부메스터', canon: '하만카돈', re: /하만|보스|부메스터|bose|burmester|harman|뱅앤올룹슨/i }
+  ];
+  var ATTR_KEYS = ['ext', 'int', 'trim', 'opt'];
+  var ATTR_GROUPS = {
+    ext: { input: '#fExt', box: '#extChips', chips: EXT_CHIPS, hint: '#autoHintExt' },
+    int: { input: '#fInt', box: '#intChips', chips: INT_CHIPS, hint: '#autoHintInt' },
+    trim: { input: '#fTrim', box: '#trimChips', chips: TRIM_CHIPS, hint: '#autoHintTrim' },
+    opt: { input: '#fOptions', box: '#optChips', chips: OPT_CHIPS, hint: '#autoHintOpt' }
+  };
+  function chipById(list, id) { for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; } return null; }
+  function optTokens() { return String($('#fOptions').value || '').split(/[,\n]+/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function optExtraTokens() {
+    return optTokens().filter(function (t) {
+      for (var i = 0; i < OPT_CHIPS.length; i++) { if (OPT_CHIPS[i].re.test(t)) return false; }
+      return true;
+    });
+  }
+  function trimIdOf(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    var order = ['top', 'perf', 'sport', 'base'];
+    for (var i = 0; i < order.length; i++) { var c = chipById(TRIM_CHIPS, order[i]); if (c && c.re.test(s)) return c.id; }
+    return '';
+  }
+  function buildAttrChips() {
+    ATTR_KEYS.forEach(function (k) {
+      var g = ATTR_GROUPS[k];
+      var html = g.chips.map(function (c) {
+        return '<button type="button" class="achip" data-chip="' + c.id + '" aria-pressed="false">' + c.label + '</button>';
+      }).join('') + '<button type="button" class="achip etc" data-chip="__etc" aria-pressed="false">기타</button>';
+      $(g.box).innerHTML = html;
+    });
+  }
+  function syncAttrChips() {
+    ATTR_KEYS.forEach(function (k) {
+      var g = ATTR_GROUPS[k];
+      var val = String($(g.input).value || '').trim();
+      var onMap = {}, etcOn = false;
+      if (val) {
+        if (k === 'trim') { var tid = trimIdOf(val); if (tid) onMap[tid] = true; else etcOn = true; }
+        else if (k === 'opt') {
+          g.chips.forEach(function (c) { if (c.re.test(val)) onMap[c.id] = true; });
+          if (optExtraTokens().length) etcOn = true;
+        } else {
+          var any = false;
+          g.chips.forEach(function (c) { if (c.re.test(val)) { onMap[c.id] = true; any = true; } });
+          if (!any) etcOn = true;
+        }
+      }
+      $$(g.box + ' .achip').forEach(function (b) {
+        var id = b.getAttribute('data-chip');
+        var on = id === '__etc' ? etcOn : !!onMap[id];
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var hint = $(g.hint);
+      if (hint) {
+        hint.hidden = !val;
+        hint.textContent = state.autoFill[k] ? '자동 입력됨 · 수정 가능' : '수정 가능';
+      }
+    });
+  }
+  function onAttrChipClick(key, ev) {
+    var b = ev.target.closest('.achip'); if (!b) return;
+    var g = ATTR_GROUPS[key];
+    var input = $(g.input);
+    var id = b.getAttribute('data-chip');
+    if (id === '__etc') {
+      // 기타 = 직접 입력칸으로 포커스(기존 값 유지 → 바로 수정 가능)
+      try { input.focus(); if (input.select) input.select(); } catch (e) { }
+      try { input.scrollIntoView({ block: 'nearest' }); } catch (e2) { }
+      return;
+    }
+    if (key === 'opt') {
+      var oc = chipById(OPT_CHIPS, id); if (!oc) return;
+      var cur = input.value.trim();
+      var toks = cur ? cur.split(/[,\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+      if (oc.re.test(cur)) toks = toks.filter(function (t) { return !oc.re.test(t); });
+      else toks.push(oc.canon);
+      input.value = toks.join(', ');
+      state.autoFill.opt = false;
+      syncAttrChips();
+      refreshEval();
+      return;
+    }
+    if (key === 'trim') {
+      var tc = chipById(TRIM_CHIPS, id); if (!tc) return;
+      var brand = currentInfo().brand || '';
+      input.value = (tc.byBrand && tc.byBrand[brand]) || tc.def || tc.label;
+      state.autoFill.trim = false;
+      syncAttrChips();
+      refreshEval();
+      return;
+    }
+    var c = chipById(g.chips, id); if (!c) return;
+    input.value = c.label;
+    state.autoFill[key] = false;
+    syncAttrChips();
   }
 
   var STATUS_CHIPS = ['무사고', '단순교환', '판금', '도색', '덴트', '교환', '보험이력 있음', '미확인'];
@@ -1281,7 +1458,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   var UPLOAD_SLOTS = ['차량등록증', '사업자등록증', '리스·할부 정산서', '상환 스케줄표'];
 
   /* ───────── 상태 ───────── */
-  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false };
+  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false, brandFilter: 'all', autoFill: { ext: false, int: false, trim: false, opt: false } };
 
   /* ───────── 프로필 (fdp:sales:profile) ───────── */
   function getProfile() { var p = readJSON(PROF_KEY, null); return (p && typeof p === 'object' && p.name) ? p : null; }
@@ -1352,13 +1529,44 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   function matchPrice(text, yearVal, fuelVal) {
     var t = String(text || '').toLowerCase();
     var y = parseYear(yearVal);
+    // BMW · MINI
     if (/컨트리맨|countryman/.test(t)) return entryById('countryman');
     if (/쿠퍼|cooper/.test(t)) return entryById('cooper');
-    if (/x5|엑스5/.test(t)) { if (/40i/.test(t) || fuelVal === '가솔린') return entryById('x5-40i-23'); return entryById('x5-30d-23'); }
-    if (/x3|엑스3|xdrive\s*20i/.test(t)) return entryById((y && y <= 2022) ? 'x3-22' : 'x3-23');
+    if (/(^|[^a-z0-9])x\s*5([^0-9]|$)|엑스5/.test(t)) { if (/40i/.test(t) || fuelVal === '가솔린') return entryById('x5-40i-23'); return entryById('x5-30d-23'); }
+    if (/(^|[^a-z0-9])x\s*3([^0-9]|$)|엑스3|xdrive\s*20i/.test(t)) return entryById((y && y <= 2022) ? 'x3-22' : 'x3-23');
     if (/520|5시리즈|5\s*series/.test(t)) return entryById((y && y <= 2022) ? '520i-22' : '520i-23');
     if (/320|3시리즈|3\s*series/.test(t)) return entryById((y && y <= 2022) ? '320i-22' : '320i-23');
+    // 국산 — 현대·기아·제네시스
+    if (/그랜저|grandeur/.test(t)) return entryById('grandeur-gn7');
+    if (/싼타페|santa\s*fe/.test(t)) return entryById('santafe-mx5');
+    if (/팰리세이드|palisade/.test(t)) return entryById('palisade');
+    if (/아이오닉\s*5|ioniq\s*5/.test(t)) return entryById('ioniq5');
+    if (/쏘렌토|sorento/.test(t)) return entryById('sorento-mq4');
+    if (/카니발|carnival/.test(t)) return entryById('carnival-ka4');
+    if (/(^|[^a-z0-9])ev\s*6([^0-9]|$)/.test(t)) return entryById('ev6');
+    if (/gv\s*70/.test(t)) return entryById('gv70');
+    if (/gv\s*80/.test(t)) return entryById('gv80');
+    if (/(^|[^a-z0-9])g\s*80([^0-9]|$)/.test(t)) return entryById('g80-rg3');
+    // 수입 — 벤츠·아우디·테슬라·볼보·포르쉐
+    if (/glc/.test(t)) return entryById('glc-x253-x254');
+    if (/e[-\s]?클래스|e\s*class|w\s*21[34]|(^|[^a-z0-9])e\s*(200|220|250|300|350|400|450|53)([^0-9]|$)/.test(t)) return entryById('eclass-w213-w214');
+    if (/(^|[^a-z0-9])a\s*6([^0-9a-z]|$)/.test(t)) return entryById('a6-c8');
+    if (/(^|[^a-z0-9])q\s*5([^0-9a-z]|$)/.test(t)) return entryById('q5');
+    if (/모델\s*y|model\s*y/.test(t)) return entryById('model-y');
+    if (/모델\s*3|model\s*3/.test(t)) return entryById('model-3');
+    if (/xc\s*60/.test(t)) return entryById('xc60');
+    if (/카이엔|cayenne/.test(t)) return entryById('cayenne-po536');
+    if (/마칸|macan/.test(t)) return entryById('macan');
     return null;
+  }
+
+  function fuelForEntry(e) {
+    var fsel = $('#fFuel'), cur = fsel.value, v = (e && e.fuel) || '';
+    for (var i = 0; i < fsel.options.length; i++) { if (fsel.options[i].value === v && v) return v; }
+    // 복합 연료 문자열이면 현재 선택값이 포함될 때 유지해요
+    var parts = v.split(/[·,\/]/).map(function (s) { return s.trim(); });
+    if (cur && parts.indexOf(cur) >= 0) return cur;
+    return '';
   }
 
   function currentInfo() {
@@ -1371,10 +1579,19 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var ins = $('#fInsurance').value;
     var pl = normPlate($('#plateInput').value);
     var text = (model + ' ' + trim).toLowerCase();
+    var price = matchPrice(model + ' ' + trim, yRaw, fuel);
     var brand = '';
     if (/mini|미니|쿠퍼|컨트리맨|countryman|cooper/.test(text)) brand = 'MINI';
     else if (/bmw|비엠|320|520|3시리즈|5시리즈|(^|\s)x[1-7]|엑스/.test(text)) brand = 'BMW';
-    var price = matchPrice(model + ' ' + trim, yRaw, fuel);
+    else if (price && price.brand) brand = price.brand;
+    else if (/벤츠|메르세데스|mercedes/.test(text)) brand = '벤츠';
+    else if (/아우디|audi/.test(text)) brand = '아우디';
+    else if (/제네시스|genesis/.test(text)) brand = '제네시스';
+    else if (/현대|hyundai/.test(text)) brand = '현대';
+    else if (/기아|kia/.test(text)) brand = '기아';
+    else if (/테슬라|tesla/.test(text)) brand = '테슬라';
+    else if (/볼보|volvo/.test(text)) brand = '볼보';
+    else if (/포르쉐|porsche/.test(text)) brand = '포르쉐';
     var refY = new Date().getFullYear();
     return {
       plateRaw: $('#plateInput').value.trim(), key: pl, vin: isVin(pl) ? pl : '',
@@ -1457,15 +1674,16 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var e = info.price;
     if (!e) {
       var hasModel = !!info.model;
-      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · BMW·MINI 10차종</span></div>'
+      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 29차종</span></div>'
         + (hasModel
           ? '<p class="pc-empty"><b>' + FDP.esc(info.model) + '</b> — 간편 시세표에 없어도 <b>국산·수입 전 차종 접수 가능</b>해요. 입력한 차종 그대로 접수되고, 실시간 시세·입찰로 회신드려요.</p>'
-          : '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요. 간편 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>');
+          : '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요. 간편 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>')
+        + '<p class="pc-fine">SK엔카 공개 실매물 기반 참고 추정치(2026-12-27) · 실제 매입가는 상태·옵션 확인 후 확정됩니다.</p>';
       return;
     }
     var r = priceRange(e);
     var warn = info.km >= 100000 ? '<p class="pc-warn">주행거리 10만km 이상은 매입 시세를 더 낮춰 잡아야 해요.</p>' : '';
-    pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 시세표 2026-12-25</span></div>'
+    pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 시세표 2026-12-27</span></div>'
       + '<div class="pc-name">' + FDP.esc(e.label) + '</div>'
       + '<div class="pc-range">'
       + '<span class="pc-range-k">매입 참고 범위 <em>' + FDP.esc(e.tierLabel || '') + '</em></span>'
@@ -1473,7 +1691,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       + '</div>'
       + '<p class="pc-tier-note">' + FDP.esc(tierNoteOf(e)) + '</p>'
       + warn
-      + '<p class="pc-disc">무사고·기본 조건 기준 매입 참고 범위입니다. 주행거리·사고·색상·옵션·실시간 시세에 따라 달라지며, 확정 매입가는 입찰·검수 후 최종 회신됩니다.</p>'
+      + '<p class="pc-disc">SK엔카 공개 실매물 기반 참고 추정치(2026-12-27) · 실제 매입가는 상태·옵션 확인 후 확정됩니다. 주행거리·사고·색상·옵션·실시간 시세에 따라 달라지며, 확정 매입가는 입찰·검수 후 최종 회신됩니다.</p>'
       + '<p class="pc-fine">엔카·헤이딜러 실시간 시세 연동 예정 — 위 바로가기에서 현재 시세를 함께 확인하세요.</p>';
     // highlight matched quick chip
     $$('#modelChips .mchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === e.id); });
@@ -1484,15 +1702,26 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       updateCalc();
     }
   }
-  function renderModelChips() {
+  function renderBrandFilter() {
+    var box = $('#brandFilter');
+    box.innerHTML = BRAND_FILTERS.map(function (f) {
+      var on = state.brandFilter === f.id;
+      return '<button type="button" class="bfchip' + (on ? ' on' : '') + '" data-bf="' + f.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + f.label + '</button>';
+    }).join('');
+  }
+  function renderModelChips(force) {
     var box = $('#modelChips');
-    if (box.getAttribute('data-ready') === '1') return;
-    box.innerHTML = TABLE.map(function (e) {
+    if (!force && box.getAttribute('data-ready') === '1' && box.getAttribute('data-filter') === state.brandFilter) return;
+    var f = brandFilterById(state.brandFilter);
+    box.innerHTML = TABLE.filter(f.match).map(function (e) {
       return '<button type="button" class="mchip" data-id="' + e.id + '">'
         + '<span class="mchip-t">' + FDP.esc(e.label) + '</span>'
         + '<span class="mchip-r">' + FDP.esc(rangeTxt(e)) + '</span></button>';
     }).join('');
     box.setAttribute('data-ready', '1');
+    box.setAttribute('data-filter', state.brandFilter);
+    var hit = matchPrice($('#fModel').value + ' ' + $('#fTrim').value, $('#fYear').value, $('#fFuel').value);
+    if (hit) $$('#modelChips .mchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === hit.id); });
   }
 
   function modelFull() {
@@ -1541,6 +1770,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     $('#fFuel').value = hit.fuel || '';
     $('#fExt').value = hit.ext || '';
     $('#fInt').value = hit.int || '';
+    $('#fOptions').value = hit.options || '';
     $('#fInsurance').value = hit.insurance || '';
     $('#fPrevKm').value = hit.km ? fmtNum(hit.km) : '';
     $('#fEdition').value = hit.edition || '';
@@ -1548,14 +1778,18 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     $('#fTarget').value = hit.target || '';
     state.statuses = Array.isArray(hit.statuses) ? hit.statuses.slice() : [];
     state.parts = Array.isArray(hit.parts) ? hit.parts.slice() : [];
+    state.autoFill = { ext: !!hit.ext, int: !!hit.int, trim: !!hit.trim, opt: !!hit.options };
     renderChips();
+    syncAttrChips();
     setDeadline(hit.deadline || '2시간');
   }
   function applyEntry(e) {
     $('#fModel').value = e.model || '';
     $('#fTrim').value = e.trim || '';
     $('#fYear').value = String(e.year != null ? e.year : (e.defaultYear || ''));
-    $('#fFuel').value = e.fuel || '';
+    $('#fFuel').value = fuelForEntry(e);
+    state.autoFill.trim = !!e.trim;
+    syncAttrChips();
   }
   function findInPreview(key) {
     // preview mode only: search local preview listings by plate/VIN in target_note
@@ -1816,7 +2050,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       // lookup cache: next time this plate fills everything
       var cacheVal = {
         model: info.model, trim: info.trim, year: payload.year_month, fuel: payload.fuel,
-        ext: $('#fExt').value.trim(), int: $('#fInt').value.trim(), insurance: $('#fInsurance').value,
+        ext: $('#fExt').value.trim(), int: $('#fInt').value.trim(), options: $('#fOptions').value.trim(), insurance: $('#fInsurance').value,
         km: kmv, statuses: state.statuses.slice(), parts: state.parts.slice(),
         edition: $('#fEdition').value.trim(), special: $('#fSpecial').value.trim(), target: $('#fTarget').value.trim(),
         deadline: state.deadline, savedAt: caseRec.at
@@ -1868,10 +2102,15 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     hideLookupMsg();
     state.statuses = []; state.parts = [];
     state.finType = ''; state.lastPriceId = null; state.calcManual = false;
+    state.autoFill = { ext: false, int: false, trim: false, opt: false };
+    state.brandFilter = 'all';
     renderFinType();
     clearUploads();
     setDeadline('2시간');
     renderChips();
+    renderBrandFilter();
+    renderModelChips(true);
+    syncAttrChips();
     state.maxStep = 1;
     try { $('#modelPick').open = false; } catch (e) { }
     $('#done').hidden = true;
@@ -2164,10 +2403,21 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       var yEl = $('#fYear'), fEl = $('#fFuel');
       if (!yEl.value.trim() && document.activeElement !== yEl && document.activeElement !== fEl) {
         yEl.value = String(e.year != null ? e.year : (e.defaultYear || ''));
-        if (!fEl.value) fEl.value = e.fuel || '';
+        if (!fEl.value) fEl.value = fuelForEntry(e);
         refreshEval();
       }
     }, 0);
+  });
+  $('#brandFilter').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.bfchip'); if (!b) return;
+    var id = b.getAttribute('data-bf'); if (!id || id === state.brandFilter) return;
+    state.brandFilter = id;
+    renderBrandFilter();
+    renderModelChips(true);
+  });
+  // 핵심 속성 원탭 칩 (외부·내부 색상 · 등급 · 핵심 옵션)
+  ATTR_KEYS.forEach(function (k) {
+    $(ATTR_GROUPS[k].box).addEventListener('click', function (ev) { onAttrChipClick(k, ev); });
   });
   $('#modelChips').addEventListener('click', function (ev) {
     var b = ev.target.closest('.mchip'); if (!b) return;
@@ -2226,6 +2476,13 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     setDeadline(b.getAttribute('data-v'));
   });
   ['#fEdition', '#fSpecial', '#fOptions'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', refreshEval); });
+  // 핵심 속성 입력칸은 항상 100% 직접 수정 가능 — 입력할 때마다 칩 하이라이트·자동입력 힌트 동기화
+  ATTR_KEYS.forEach(function (k) {
+    $(ATTR_GROUPS[k].input).addEventListener('input', function () {
+      state.autoFill[k] = false;
+      syncAttrChips();
+    });
+  });
   ['#fEdition', '#fSpecial', '#fTarget'].forEach(function (s) { $(s).addEventListener('input', renderStep3Sum); });
   submitBtn.addEventListener('click', doSubmit);
 
@@ -2364,6 +2621,9 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   });
 
   /* ───────── 초기화 ───────── */
+  buildAttrChips();
+  syncAttrChips();
+  renderBrandFilter();
   renderModelChips();
   renderChips();
   syncComboFromSession();
