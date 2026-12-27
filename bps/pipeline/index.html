@@ -433,7 +433,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </section>
 
-  <p class="foot">For Daniel's Partners · BMW · MINI BPS 매입·출고 현황판 (비공개 업무용 · 검색 비노출)<br>자동 문자 발송(SOLAPI)은 연동 후 연결됩니다 · 담당 전영진 과장</p>
+  <p class="foot">For Daniel's Partners · BMW · MINI BPS 매입·출고 현황판 (비공개 업무용 · 검색 비노출)<br>자동 문자 발송(SOLAPI)은 연동 후 연결됩니다 · 담당 전영진 과장 · 010-4083-3205 · 팩스 0504-376-3205</p>
 
 </main>
 
@@ -549,6 +549,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   var STORE_KEY = 'fdp:pipeline:v1';
   var SIGNER = '전영진 과장';
   var PHONE = '010-4083-3205';
+  var FAX = '0504-376-3205';
   var DEFAULT_WARRANTY = '5년/10만km 이내 차량 기준 1년/2만km';
   var STAGES = {
     purchase: ['접수/문의', '시세·입찰', '매입 확정', '검수/이전', '상품화', '광고 완료'],
@@ -1203,6 +1204,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     L.push('');
     L.push(SIGNER);
     L.push(PHONE);
+    L.push('팩스 ' + FAX);
     return L.join('\n');
   }
 
@@ -1242,6 +1244,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     L.push('');
     L.push(SIGNER);
     L.push(PHONE);
+    L.push('팩스 ' + FAX);
     return L.join('\n');
   }
 
@@ -1272,6 +1275,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     L.push('');
     L.push(SIGNER);
     L.push(PHONE);
+    L.push('팩스 ' + FAX);
     return L.join('\n');
   }
   function careMessage(it, kind, m) {

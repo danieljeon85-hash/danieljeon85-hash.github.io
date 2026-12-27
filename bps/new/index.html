@@ -383,9 +383,13 @@ body[data-step="1"] .stepper{ display:none; }
 .nc-role{ margin-top:1px; font-size:11.5px; font-weight:500; color:rgba(180,198,221,.86); }
 .nc-chip{ flex:none; align-self:flex-start; font-size:10.5px; font-weight:600; letter-spacing:.02em; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:#B4C6DD; white-space:nowrap; }
 .nc-intro{ margin-top:12px; font-size:12.5px; line-height:1.6; color:rgba(219,230,245,.78); }
-.nc-phone{ margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:10px 12px; }
+.nc-phones{ margin-top:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:10px; overflow:hidden; }
+.nc-phone{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; }
+.nc-phone + .nc-phone{ border-top:1px solid rgba(255,255,255,.09); }
 .nc-tel-l{ font-size:10.5px; font-weight:600; color:rgba(180,198,221,.78); letter-spacing:.02em; }
 .nc-phone b{ font-size:19px; font-weight:700; letter-spacing:.02em; }
+.nc-cpy{ flex:none; min-height:26px; padding:0 8px; border-radius:7px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); color:#B4C6DD; font-size:10.5px; font-weight:700; letter-spacing:-.01em; cursor:pointer; }
+.nc-cpy:active{ transform:scale(.97); }
 .nc-actions{ margin-top:10px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .nc-act{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 10px; border-radius:10px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:#F7FAFF; font-size:13px; font-weight:600; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; }
 .nc-act svg{ width:16px; height:16px; flex:none; }
@@ -897,12 +901,12 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </label>
           </div>
           <div class="callout" id="finCallout" hidden><b>정산서 권장</b>할부·리스 차량은 정산서가 있어야 정확한 매입가·실수령액 계산이 가능해요. 최초 시세문의는 서류 없이도 가능하지만, 정확한 견적을 위해 함께 올려 주시면 가장 빠릅니다!</div>
-          <p class="fineprint">현재 버전은 접수 시 첨부 파일명·종류·보유 여부가 시트에 기록됩니다. 원본 사진·PDF 파일은 담당자 확인 후 카톡으로 전달해 주세요. (추후 드라이브 자동 업로드 연동 예정)</p>
+          <p class="fineprint">현재 버전은 접수 시 첨부 파일명·종류·보유 여부가 시트에 기록됩니다. 원본 사진·PDF 파일은 담당자 확인 후 카톡 또는 팩스(0504-376-3205)로 전달해 주세요. (추후 드라이브 자동 업로드 연동 예정)</p>
 
           <div class="notice-box" style="margin-top:10px">
             <b>원본 제출 필요 서류 안내</b>
             <p>인감증명서(또는 본인서명사실확인서)·매도용 인감·자동차등록증 원본·법인 등기/위임장(법인)·리스/할부 해지 원본 서류 등 사본만으로 이전이 불가능한 원본 서류는 빠른등기 · 퀵 · 담당자 직접 수령 중 편하신 방법으로 전달해 주세요.</p>
-            <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인</p>
+            <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인 · 확인용 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.</p>
           </div>
 
           <div class="chip-label">마감 시간</div>
@@ -978,9 +982,16 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           <span class="nc-chip">모바일 명함</span>
         </div>
         <p class="nc-intro">트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.</p>
-        <div class="nc-phone">
-          <span class="nc-tel-l">휴대폰</span>
-          <b>010-4083-3205</b>
+        <div class="nc-phones">
+          <div class="nc-phone">
+            <span class="nc-tel-l">휴대폰</span>
+            <b>010-4083-3205</b>
+          </div>
+          <div class="nc-phone">
+            <span class="nc-tel-l">팩스</span>
+            <b>0504-376-3205</b>
+            <button type="button" class="nc-cpy" id="faxCopyBtn" aria-label="팩스 번호 복사">복사</button>
+          </div>
         </div>
         <div class="nc-actions">
           <button type="button" class="nc-act primary" id="shareCardBtn">
@@ -1101,7 +1112,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       <div class="notice-box">
         <b>원본 제출 필요 서류 안내</b>
         <p>인감증명서(또는 본인서명사실확인서)·매도용 인감·자동차등록증 원본·법인 등기/위임장(법인)·리스/할부 해지 원본 서류 등 사본만으로 이전이 불가능한 원본 서류는 빠른등기 · 퀵 · 담당자 직접 수령 중 편하신 방법으로 전달해 주세요.</p>
-        <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인</p>
+        <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인 · 확인용 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.</p>
       </div>
 
       <details class="infocard" open id="secFaq">
@@ -1168,10 +1179,10 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
   /* ───────── 명함 공유 · 고객 안내 문구 ───────── */
   var CARD_TITLE = '전영진 · BMW · MINI BPS 과장';
-  var CARD_SHARE_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n010-4083-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
-  var CARD_SMS_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205';
-  var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 과장]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205';
-  var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW · MINI BPS 전영진 과장 · 010-4083-3205)가 확인 후 안내드리겠습니다.';
+  var CARD_SHARE_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n휴대폰 010-4083-3205 · 팩스 0504-376-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
+  var CARD_SMS_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205 (팩스 0504-376-3205)';
+  var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 과장]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205 · 팩스 0504-376-3205';
+  var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW · MINI BPS 전영진 과장 · 010-4083-3205 · 팩스 0504-376-3205)가 확인 후 안내드리겠습니다.';
 
   if (!FDP.isLive()) $('#modeBar').hidden = false;
 
@@ -2223,7 +2234,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       ''
     ];
     for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].t);
-    lines.push('', '문의: BMW · MINI BPS 전영진 과장 (010-4083-3205)');
+    lines.push('', '서류 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.', '문의: BMW · MINI BPS 전영진 과장 (010-4083-3205 · 팩스 0504-376-3205)');
     return lines.join('\n');
   }
   function fuelComboFromStep2() { return ($('#fFuel') && $('#fFuel').value === '전기') ? '전기차' : '일반'; }
@@ -2522,7 +2533,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     });
   }
   function saveVCard() {
-    var vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:전;영진;;;', 'FN:전영진', 'ORG:BMW · MINI BPS', 'TITLE:과장', 'TEL;TYPE=CELL:010-4083-3205',
+    var vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:전;영진;;;', 'FN:전영진', 'ORG:BMW · MINI BPS', 'TITLE:과장', 'TEL;TYPE=CELL:010-4083-3205', 'TEL;TYPE=FAX:0504-376-3205',
       'NOTE:트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 정리해 드립니다.', 'END:VCARD'].join('\r\n');
     try {
       var blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
@@ -2546,7 +2557,12 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   $('#doneShareCardBtn').addEventListener('click', shareCard);
   $('#copyCardBtn').addEventListener('click', function () {
     FDP.copyText(CARD_COPY_TEXT).then(function (ok) {
-      FDP.toast(ok ? '명함 문구 복사됨 · 010-4083-3205' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+      FDP.toast(ok ? '명함 문구 복사됨 · 010-4083-3205 · 팩스 0504-376-3205' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
+    });
+  });
+  $('#faxCopyBtn').addEventListener('click', function () {
+    FDP.copyText('0504-376-3205').then(function (ok) {
+      FDP.toast(ok ? '팩스 번호 복사됨 · 0504-376-3205' : '복사에 실패했어요. 길게 눌러 복사해 주세요.');
     });
   });
   $('#vcfCardBtn').addEventListener('click', saveVCard);

@@ -664,6 +664,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     { k: 'done', label: '정산완료' }
   ];
   var CHECKUP_PHONE = '010-4083-3205';
+  var CHECKUP_FAX = '0504-376-3205';
 
   function dealStateLabel(k) {
     for (var i = 0; i < DEAL_STATES.length; i++) if (DEAL_STATES[i].k === k) return DEAL_STATES[i].label;
@@ -786,7 +787,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   function buildMatchDraft(l, d) {
     var t = effectiveTarget(d);
     var priceTxt = (t !== null) ? t.toLocaleString('ko-KR') + '만원' : '미정';
-    return '안녕하세요, BMW · MINI BPS 전영진 과장입니다. ' + vehicleLine(l) + ' 건 외부 최고가 ' + priceTxt + '이 확인됐습니다. 동일·이상 조건 매입 가능하시면 편하게 회신 부탁드립니다. (가능 상사 우선 검수 연결 · ' + CHECKUP_PHONE + ')';
+    return '안녕하세요, BMW · MINI BPS 전영진 과장입니다. ' + vehicleLine(l) + ' 건 외부 최고가 ' + priceTxt + '이 확인됐습니다. 동일·이상 조건 매입 가능하시면 편하게 회신 부탁드립니다. (가능 상사 우선 검수 연결 · ' + CHECKUP_PHONE + ' · 팩스 ' + CHECKUP_FAX + ')';
   }
   function buildInspectDraft(l, d) {
     var lines = [];
@@ -807,7 +808,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     var cust = customerPhoneFromMemo(l);
     if (cust) lines.push('· 고객 연락처: ' + cust);
     lines.push('검수 일정과 장소를 편하게 회신해 주세요. 확인되는 대로 검수 연결 도와드리겠습니다.');
-    lines.push('— BMW · MINI BPS 전영진 과장 · ' + CHECKUP_PHONE);
+    lines.push('— BMW · MINI BPS 전영진 과장 · ' + CHECKUP_PHONE + ' · 팩스 ' + CHECKUP_FAX);
     return lines.join('\n');
   }
   function recipientChipsHtml(l) {
