@@ -109,6 +109,17 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .btn.danger{ background:var(--red-weak); color:var(--red-ink); }
 .btn.armed{ background:var(--red); color:#fff; }
 
+/* partner portal quick copy */
+.portal{ display:flex; flex-direction:column; gap:10px; }
+.portal-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.portal-btns .btn{ margin-top:0; min-height:48px; font-size:13.5px; padding:0 10px; }
+.portal-btns .btn.blue{ background:var(--blue); color:#fff; }
+.portal-btns .btn.amber{ background:var(--amber); color:#fff; }
+.portal-btns .btn.line{ background:var(--card); border:1px solid var(--line); color:var(--text); }
+.portal-btns .span2{ grid-column:1 / -1; }
+.portal-links{ display:flex; gap:6px 14px; flex-wrap:wrap; font-size:12.5px; font-weight:700; }
+.portal-links a{ color:var(--blue-ink); }
+
 .foot{ text-align:center; font-size:12px; color:var(--faint); padding:6px 0 4px; line-height:1.6; }
 
 .toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#191F28; color:#fff; padding:10px 16px; border-radius:12px; font-size:13px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
@@ -130,6 +141,20 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   <section class="hero">
     <h2>BMW BPS 3종 데스크</h2>
     <p>매입·판매·입찰 업무를 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
+  </section>
+
+  <section class="card portal" aria-label="파트너 포털 원탭 링크 복사">
+    <h3>파트너 포털 · 원탭 링크 복사</h3>
+    <span class="sub">버튼 한 번 → 카톡용 문구 복사 · 신차직원 / 중고차 상사 / 관리자</span>
+    <div class="portal-btns">
+      <button type="button" class="btn blue" data-copy="newCar">신차직원용 복사</button>
+      <button type="button" class="btn amber" data-copy="dealer">상사용 복사</button>
+      <a class="btn line span2" href="./admin/">관리자 열기 →</a>
+    </div>
+    <div class="portal-links">
+      <a href="./new/">신차직원 화면 열기 ↗</a>
+      <a href="./partner/">상사 입찰 화면 열기 ↗</a>
+    </div>
   </section>
 
   <section class="grid" aria-label="For Daniel's Partners 데스크 3종">
@@ -211,6 +236,30 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="partners-config.js"></script>
+<script src="partners-core.js"></script>
+<script>
+(function () {
+  if (!window.FDP) return;
+  var btns = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var kind = btn.getAttribute('data-copy');
+        var text = FDP.buildCopy(kind, { code: '' });
+        FDP.copyText(text).then(function (ok) {
+          if (ok) {
+            FDP.toast(kind === 'dealer' ? '복사됨! 카톡에 붙여넣으세요 · 상사용 (상사 코드는 관리자 페이지에서)' : '복사됨! 카톡에 붙여넣으세요 · 신차직원용', 2800);
+          } else {
+            FDP.toast('복사가 막혀 있어요. 관리자 페이지에서 원탭 복사를 써 주세요.', 3000);
+          }
+        });
+      });
+    })(btns[i]);
+  }
+})();
+</script>
 
 <script>
 (function () {
