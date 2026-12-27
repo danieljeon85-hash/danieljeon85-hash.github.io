@@ -1128,9 +1128,19 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     if (g) { setTab(g.getAttribute('data-goto-tab')); }
   });
 
-  /* ───────── 시작: 저장된 코드가 있으면 바로 입장 ───────── */
+  /* ───────── 시작: 링크의 ?code= 또는 저장된 코드가 있으면 바로 입장 ───────── */
+  var urlCode = '';
+  try {
+    var m = String(location.search || '').match(/[?&]code=([0-9]{4})(?:&|$)/);
+    if (m) urlCode = FDP.normCode(m[1]);
+  } catch (e) { }
   var saved = FDP.savedDealerCode();
-  if (saved.length === 4) {
+  if (urlCode.length === 4) {
+    codeInput.value = urlCode;
+    enter(urlCode, { auto: true });
+    /* 주소창에는 번호를 남기지 않음 (스크린샷·링크 공유 시 노출 방지) */
+    try { if (window.history && history.replaceState) history.replaceState(null, '', location.pathname); } catch (e) { }
+  } else if (saved.length === 4) {
     codeInput.value = saved;
     enter(saved, { auto: true });
   }
