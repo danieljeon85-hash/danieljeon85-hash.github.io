@@ -89,8 +89,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .app.green .go{ color:var(--green-ink); }
 .app.amber .go{ color:var(--amber-ink); }
 .app.cobalt .go{ color:var(--blue-ink); }
-.app-ico.pipe-ico{ display:grid; place-items:center; background:radial-gradient(120% 120% at 82% 0%, rgba(28,105,212,.55), rgba(28,105,212,0) 62%), #08111F; color:#F7FAFF; border:1px solid rgba(8,17,31,.14); }
-.pipe-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.app-ico.pipe-ico, .app-ico.solid-ico{ display:grid; place-items:center; background:radial-gradient(120% 120% at 82% 0%, rgba(28,105,212,.55), rgba(28,105,212,0) 62%), #08111F; color:#F7FAFF; border:1px solid rgba(8,17,31,.14); }
+.pipe-ico svg, .solid-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .app ul{ margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; }
 .app li{ font-size:12.5px; color:var(--muted); padding-left:12px; position:relative; }
 .app li::before{ content:""; position:absolute; left:2px; top:7px; width:4px; height:4px; border-radius:50%; background:var(--faint); }
@@ -149,7 +149,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   .info-grid{ display:grid; grid-template-columns:1fr; gap:14px; align-items:start; }
 }
 @media (min-width:1024px){
-  .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
   .grid > .app:last-child:nth-child(odd){ grid-column:auto; }
   .info-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .portal{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:24px; align-items:center; padding:18px 22px; }
@@ -173,7 +173,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <main class="wrap">
 
   <section class="hero">
-    <h2>BMW · MINI BPS 3종 데스크 · 매입·출고 현황판</h2>
+    <h2>BMW · MINI BPS 3종 데스크 · 현황판 · 고객 문의·케어</h2>
     <p>매입·판매·입찰 업무를 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
   </section>
 
@@ -191,7 +191,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     </div>
   </section>
 
-  <section class="grid" aria-label="For Daniel's Partners 데스크 3종">
+  <section class="grid" aria-label="For Daniel's Partners 데스크 · 고객 문의·케어">
 
     <a class="app blue" href="./purchase/">
       <div class="app-top">
@@ -253,6 +253,40 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
         <li>고객 케어 3단계 (D+0 · 10개월 D-60 · 2~3년 기변)</li>
       </ul>
       <span class="go">현황판 열기 →</span>
+    </a>
+
+    <a class="app cobalt" href="./ask/">
+      <div class="app-top">
+        <span class="app-ico solid-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span class="app-tag blue">고객 문의</span>
+      </div>
+      <h3>고객 공개 문의<br>접수</h3>
+      <p>전화 부담 없는 1분 접수. 원하는 방식으로만 답변드려요.</p>
+      <ul>
+        <li>내 차 팔기 · 구매 찾기 · 트레이드인 상담</li>
+        <li>문자 · 카카오톡 · 전화 중 원하는 방식</li>
+        <li>간단 입력 → 영업 전화 없이 답변</li>
+      </ul>
+      <span class="go">문의 페이지 열기 →</span>
+    </a>
+
+    <a class="app cobalt" href="./care/">
+      <div class="app-top">
+        <span class="app-ico solid-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="app-tag blue">사고 케어</span>
+      </div>
+      <h3>사고·보증<br>원스톱 케어</h3>
+      <p>출고 후 사고 접수·보증 안내 카드. 사고 직후 4단계 체크.</p>
+      <ul>
+        <li>사고·접촉 시 바로 전화 · 위치 문자 보내기</li>
+        <li>공식 BMW · MINI 서비스센터 입고·대차·수리 안내</li>
+        <li>현장 저장용 카드 이미지 (1080×1920)</li>
+      </ul>
+      <span class="go">사고 케어 열기 →</span>
     </a>
 
   </section>
