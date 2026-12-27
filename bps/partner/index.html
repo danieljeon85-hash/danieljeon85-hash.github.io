@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Partners">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
@@ -22,163 +22,341 @@
   font-display:swap;
 }
 :root{
-  --obsidian:#08111F; --cobalt:#1C69D4;
-  --bg:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
-  --text:#08111F; --sub:#5C6B80; --muted:#5A6675; --faint:#8E9CAF;
+  /* 시안 A · BMW · MINI Showroom Minimal — obsidian / cobalt / hairline */
+  --obsidian:#08111F; --obsidian-2:#0A1424; --cobalt:#1C69D4; --cobalt-ink:#1453AD; --cobalt-weak:#E9F1FC;
+  --surface:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
+  --ink:#08111F; --sub:#5C6B80; --muted:#7E8DA1; --faint:#A4B0C0;
   --blue:#1C69D4; --blue-ink:#1453AD; --blue-weak:#E9F1FC;
-  --green:#0E7A55; --green-ink:#0A6A49; --green-weak:#E8F5EF;
-  --amber:#B86A00; --amber-ink:#7A4700; --amber-weak:#FFF4DC;
-  --red:#C2271B; --red-ink:#B42318; --red-weak:#FDECEB;
-  --r:12px; --r-sm:10px; --r-xs:10px;
-  --shadow:0 1px 2px rgba(8,17,31,.04), 0 6px 18px -6px rgba(8,17,31,.10);
+  --green:#0E7A55; --green-ink:#0A6A49; --green-bg:#E8F5EF; --green-line:#B4DDCB;
+  --amber:#B86A00; --amber-ink:#7A4700; --amber-bg:#FFF4DC; --amber-line:#F0DCA8;
+  --red:#C2271B; --red-ink:#B42318; --red-bg:#FDECEB; --red-line:#F4BCB6;
+  --r:12px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(8,17,31,.05), 0 24px 44px -20px rgba(8,17,31,.34);
   color-scheme:light;
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 [hidden]{ display:none !important; }
 html,body{ margin:0; padding:0; }
-html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+html{ background:var(--surface); -webkit-text-size-adjust:100%; }
 body{
-  background:var(--bg); color:var(--text);
-  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background:var(--surface); color:var(--ink);
+  font-family:'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   font-size:15px; line-height:1.45; letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;
   word-break:keep-all; overflow-wrap:break-word;
-  padding-bottom:calc(36px + env(safe-area-inset-bottom));
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
+body[data-view="room"]{ padding-bottom:calc(108px + env(safe-area-inset-bottom)); }
 h1,h2,h3,p{ margin:0; }
 a{ color:inherit; text-decoration:none; }
 button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+input{ font-family:inherit; }
+input:focus{ outline:none; }
 
-/* appbar */
-.appbar{ position:sticky; top:0; z-index:30; background:rgba(8,17,31,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
-.appbar-in{ max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:10px; }
-.bpsmark{ width:30px; height:30px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F7FAFF; display:grid; place-items:center; font-size:10px; font-weight:700; letter-spacing:.04em; flex:none; }
-.appbar h1{ font-size:16px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
-.appbar .who{ font-size:12px; color:#B4C6DD; font-weight:500; white-space:nowrap; flex:none; }
-@media (max-width:359px){ .appbar .who{ display:none; } }
-
-.wrap{ max-width:720px; margin:0 auto; padding:8px 16px 24px; display:flex; flex-direction:column; gap:14px; }
-
-/* 상사 코드 입장 게이트 — 가운데 정렬 */
-#gateWrap{ display:flex; flex-direction:column; }
-#gateWrap .hero{ text-align:center; max-width:560px; margin:0 auto; }
-#gateWrap .gate{ width:100%; max-width:440px; margin-left:auto; margin-right:auto; }
-
-.hero{ padding:10px 4px 2px; }
-.hero h2{ font-size:23px; font-weight:700; letter-spacing:-.035em; line-height:1.3; color:var(--text); }
-.hero p{ margin-top:6px; font-size:13.5px; color:var(--sub); line-height:1.55; }
-.hero b{ color:var(--text); font-weight:700; }
-
-.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px; min-width:0; }
-
-.modebar{ display:flex; align-items:center; gap:8px; background:var(--amber-weak); color:var(--amber-ink); border-radius:var(--r-sm); padding:10px 12px; font-size:12.5px; font-weight:700; line-height:1.5; }
-.modebar .mdot{ width:8px; height:8px; border-radius:50%; background:var(--amber); flex:none; }
-.modebar small{ display:block; font-size:11.5px; font-weight:600; opacity:.86; }
-
-/* gate */
-.gate{ display:flex; flex-direction:column; gap:12px; padding:18px 16px 16px; }
-.gate label{ font-size:13px; font-weight:700; }
-.code-input{
-  display:block; width:100%; min-width:0; height:60px; padding:0 12px;
-  border:1.5px solid var(--line); border-radius:14px; background:var(--card); color:var(--text);
-  font-family:inherit; font-size:28px; font-weight:800; letter-spacing:.34em; text-align:center;
-  outline:none; -webkit-appearance:none; appearance:none; text-indent:.34em;
+/* ───────── Hero — obsidian navy + quiet cobalt spotlight ───────── */
+.hero{
+  position:relative; overflow:hidden;
+  padding:calc(env(safe-area-inset-top) + 44px) 0 150px;
+  color:#F7FAFF;
+  background:
+    radial-gradient(95% 72% at 86% -6%, rgba(28,105,212,.20) 0%, rgba(28,105,212,0) 58%),
+    radial-gradient(70% 55% at 8% 108%, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 65%),
+    var(--obsidian);
 }
-.code-input::placeholder{ color:#D5DAE0; font-weight:800; }
-.code-input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(49,130,246,.14); }
-.code-hint{ font-size:12px; color:var(--muted); line-height:1.55; text-align:center; }
-.formerr{ background:var(--red-weak); color:var(--red-ink); border-radius:var(--r-sm); padding:10px 12px; font-size:13px; font-weight:700; line-height:1.5; }
+.hero::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 100%);
+}
+.hero-in{ position:relative; max-width:560px; margin:0 auto; padding:0 24px; }
+.hero-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:26px; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:4px 11px 4px 9px; border-radius:999px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  font-size:11.5px; font-weight:600; letter-spacing:.01em; color:#B4C6DD;
+}
+.hero-badge .dot{ width:6px; height:6px; border-radius:50%; background:#4F96F0; flex:none; }
+.hero h1{ margin-top:16px; font-size:38px; line-height:1.13; font-weight:700; letter-spacing:-.035em; color:#F7FAFF; }
+.hero h1 .soft{ display:inline-block; font-weight:300; color:#B4C6DD; }
+.hero-sub{ margin-top:14px; font-size:14px; line-height:1.55; font-weight:500; letter-spacing:-.011em; color:rgba(219,230,245,.68); }
 
-.btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 14px; border-radius:var(--r-sm); font-size:14.5px; font-weight:800; background:var(--fill); color:var(--text); width:100%; transition:transform .12s ease-out, opacity .12s; }
-.btn:active{ transform:scale(.985); }
+.codechip{
+  display:inline-flex; align-items:center; gap:4px; flex:none;
+  min-height:32px; padding:0 12px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+  color:#DCE7F5; font-size:12px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+  transition:background .15s ease, transform .1s ease;
+}
+.codechip b{ color:#FFFFFF; font-weight:700; letter-spacing:.04em; }
+.codechip:active{ transform:scale(.97); background:rgba(255,255,255,.14); }
+.codechip svg{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+
+/* room view — slim obsidian masthead with the code-change chip */
+body[data-view="room"] .hero{ padding:calc(env(safe-area-inset-top) + 14px) 0 14px; }
+body[data-view="room"] .hero-in{ max-width:720px; padding:0 18px; }
+body[data-view="room"] .hero-badge{ display:none; }
+body[data-view="room"] .hero-top{ position:absolute; top:calc(env(safe-area-inset-top) + 9px); right:18px; min-height:0; }
+body[data-view="room"] .hero h1{ margin-top:0; padding-right:132px; font-size:21px; line-height:1.22; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body[data-view="room"] .hero h1 br{ display:none; }
+body[data-view="room"] .hero h1 .soft{ display:inline; }
+body[data-view="room"] .hero-sub{ margin-top:2px; font-size:12px; color:rgba(219,230,245,.62); }
+
+/* ───────── Wrap / cards ───────── */
+.wrap{ max-width:560px; margin:-128px auto 0; padding:0 18px; position:relative; z-index:2; display:flex; flex-direction:column; gap:14px; }
+body[data-view="room"] .wrap{ margin-top:0; max-width:720px; padding:12px 16px 0; gap:12px; }
+
+.modebar{ display:flex; align-items:center; gap:8px; background:var(--amber-bg); color:var(--amber-ink); border:1px solid var(--amber-line); border-radius:10px; padding:9px 12px; font-size:12px; font-weight:700; line-height:1.5; }
+.modebar .mdot{ width:8px; height:8px; border-radius:50%; background:#D99A1A; flex:none; }
+.modebar small{ display:block; font-size:11px; font-weight:600; opacity:.86; }
+
+.maincard{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 1px 2px rgba(8,17,31,.05), 0 24px 44px -20px rgba(8,17,31,.34);
+  padding:24px 20px 22px; min-width:0;
+}
+.bigtitle{ font-size:22px; line-height:1.25; font-weight:700; letter-spacing:-.035em; color:var(--ink); }
+.step-sub{ margin-top:6px; font-size:13px; line-height:1.55; color:var(--sub); font-weight:500; }
+.step-sub b{ color:var(--ink); font-weight:700; }
+.field-label{ display:block; margin:18px 0 8px 2px; font-size:12.5px; line-height:1.4; font-weight:600; letter-spacing:-.005em; color:#3B4A5F; }
+.hero-input{
+  display:block; width:100%; min-width:0; height:62px; padding:0 12px;
+  border:1px solid #D3DCE8; border-radius:10px; background:#F8FAFC; color:var(--ink);
+  font-size:26px; font-weight:800; letter-spacing:.34em; text-indent:.34em; text-align:center; line-height:1;
+  -webkit-appearance:none; appearance:none;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.hero-input::placeholder{ color:#C2CCDA; font-weight:700; }
+.hero-input:focus{ border-color:var(--cobalt); background:#FFFFFF; box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.hero-input.bad{ border-color:#E58F88; box-shadow:0 0 0 3px rgba(194,39,27,.10); }
+.step-err{ margin-top:10px; font-size:12.5px; font-weight:700; color:var(--red-ink); line-height:1.5; }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:48px; padding:0 14px; border-radius:10px; font-size:14.5px; font-weight:700; background:var(--fill); color:var(--ink); transition:transform .1s ease, opacity .12s, background .16s ease; }
+.btn:active{ transform:translateY(1px); }
 .btn:disabled{ opacity:.55; }
-.btn.primary{ background:var(--cobalt); color:#fff; min-height:52px; font-size:15px; box-shadow:0 12px 24px -12px rgba(28,105,212,.55); }
+.btn.primary{ background:var(--cobalt); color:#fff; }
+.btn.primary:hover{ background:#185EC0; }
+.btn.primary.big{ min-height:56px; margin-top:12px; font-size:16.5px; letter-spacing:-.02em; box-shadow:0 12px 24px -10px rgba(28,105,212,.55); }
+.btn.primary.big svg{ width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.btn.primary:focus-visible{ outline:2px solid #0B2E66; outline-offset:3px; }
+.hero-note{ margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--muted); text-align:center; font-weight:500; }
+.gate-blind{ margin-top:14px; display:flex; align-items:center; gap:7px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12px; line-height:1.5; color:#42536B; font-weight:600; }
 
-/* room */
-.dealerbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; }
-.dealerbar .db-l{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-.dealerbar .dname{ font-size:15px; font-weight:800; letter-spacing:-.02em; overflow-wrap:anywhere; }
-.dealerbar .dcode{ font-size:12px; color:var(--sub); font-weight:700; }
-.mini{ display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 12px; border-radius:99px; background:var(--fill); color:var(--muted); font-size:12.5px; font-weight:800; white-space:nowrap; flex:none; }
-.mini:active{ transform:scale(.97); }
+/* ───────── Room · dealer strip ───────── */
+.dealerstrip{ display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+.ds-dot{ width:8px; height:8px; border-radius:50%; background:#12A26B; box-shadow:0 0 0 3px rgba(18,162,107,.14); flex:none; }
+.ds-t{ flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3; }
+.ds-t b{ font-size:14.5px; font-weight:700; letter-spacing:-.02em; color:var(--ink); overflow-wrap:anywhere; }
+.ds-t span{ font-size:11px; font-weight:600; color:var(--sub); }
+.ds-t span b{ font-size:11px; font-weight:700; color:#33455F; letter-spacing:.02em; }
+.ds-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:0 12px; border-radius:10px; background:#fff; border:1px solid var(--line); color:#33455F; font-size:12px; font-weight:700; white-space:nowrap; }
+.ds-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.ds-btn:disabled{ opacity:.55; }
+.ds-btn:active{ transform:scale(.97); }
 
-.listhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 4px 0; }
-.listhead h2{ font-size:17px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
-.count{ display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 7px; border-radius:99px; background:var(--blue-weak); color:var(--blue-ink); font-size:12px; font-weight:800; }
-.blindnote{ display:flex; align-items:center; gap:7px; background:var(--green-weak); color:var(--green-ink); border-radius:var(--r-sm); padding:9px 12px; font-size:12.5px; font-weight:700; line-height:1.45; }
+#roomWrap{ display:flex; flex-direction:column; gap:12px; min-width:0; }
 
-.listings{ display:flex; flex-direction:column; gap:12px; }
-.lcard{ display:flex; flex-direction:column; gap:9px; padding:16px 16px 14px; }
-.lhead{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.src{ font-size:11px; font-weight:800; letter-spacing:.01em; padding:3px 8px; border-radius:99px; background:var(--blue-weak); color:var(--blue-ink); white-space:nowrap; }
-.src.admin{ background:var(--green-weak); color:var(--green-ink); }
-.ltime{ font-size:11.5px; color:var(--faint); font-weight:600; white-space:nowrap; }
-.lmodel{ font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.35; overflow-wrap:anywhere; }
-.chips{ display:flex; flex-wrap:wrap; gap:6px; }
-.chip{ font-size:12px; font-weight:700; color:var(--text); background:var(--fill); border-radius:8px; padding:4px 8px; white-space:nowrap; }
-.spec{ margin:0; display:flex; flex-direction:column; gap:6px; background:var(--line-soft); border-radius:var(--r-sm); padding:10px 12px; }
-.spec > div{ display:flex; gap:10px; font-size:12.5px; line-height:1.5; }
-.spec dt{ color:var(--muted); font-weight:700; white-space:nowrap; flex:none; width:62px; }
-.spec dd{ margin:0; font-weight:600; min-width:0; overflow-wrap:anywhere; }
-.spec dd.hl{ color:var(--blue-ink); font-weight:800; }
+.panel{ min-width:0; }
+.panel-head{ display:flex; align-items:center; justify-content:space-between; gap:6px 8px; flex-wrap:wrap; padding:2px 2px 9px; }
+.panel-head h2{ font-size:18px; font-weight:700; letter-spacing:-.025em; color:var(--ink); display:flex; align-items:center; gap:7px; }
+.count{ display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 7px; border-radius:999px; background:var(--cobalt-weak); color:var(--cobalt-ink); font-size:12px; font-weight:700; }
+.blindpill{ display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; color:#42536B; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 10px; line-height:1.35; white-space:nowrap; }
+.blindpill b{ font-weight:700; color:#26364D; }
+.listings{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.listings > .empty, .listings > .demobar{ width:100%; }
 
-.bidbox{ display:flex; flex-direction:column; gap:8px; border-top:1px dashed var(--line); padding-top:10px; margin-top:2px; }
-.mybid{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:var(--blue-weak); color:var(--blue-ink); border-radius:10px; padding:8px 11px; font-size:13px; font-weight:800; }
-.mybid.none{ background:var(--fill); color:var(--sub); }
-.mybid small{ font-size:11px; font-weight:600; opacity:.8; }
-.bidrow{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.bidrow .field{ display:flex; flex-direction:column; gap:5px; min-width:0; }
-.bidrow label{ font-size:11.5px; font-weight:700; color:var(--muted); }
-.bidrow input{
-  display:block; width:100%; min-width:0; height:44px; padding:0 11px;
-  border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text);
-  font-family:inherit; font-size:15px; font-weight:700; outline:none; -webkit-appearance:none; appearance:none;
+/* ───────── Bid card — 3-second one-handed ───────── */
+.lcard{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 14px; box-shadow:0 1px 2px rgba(8,17,31,.04); display:flex; flex-direction:column; gap:9px; min-width:0; }
+.lcard.demo{ border-color:#E9C67C; background:#FFFDF7; }
+.lc-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+.lc-top-l{ display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap; }
+.lc-src{ font-size:10.5px; font-weight:600; letter-spacing:.01em; padding:2px 8px; border-radius:999px; background:#EEF1F6; border:1px solid var(--line); color:#4A5B72; white-space:nowrap; }
+.lc-demo{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:700; color:var(--amber-ink); background:var(--amber-bg); border:1px solid var(--amber-line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.lc-time{ font-size:10.5px; color:var(--muted); font-weight:600; white-space:nowrap; flex:none; }
+.lc-model{ font-size:18px; font-weight:700; letter-spacing:-.025em; line-height:1.3; color:var(--ink); overflow-wrap:anywhere; }
+.lc-line{ margin-top:-5px; font-size:13px; font-weight:600; color:#3B4A5F; line-height:1.45; overflow-wrap:anywhere; }
+.lc-line i{ font-style:normal; color:#C3CCD9; margin:0 4px; font-weight:400; }
+.lc-tags{ display:flex; flex-wrap:wrap; gap:5px; }
+.tag{ display:inline-flex; align-items:center; min-height:24px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--fill); color:#42536B; border:1px solid var(--line-soft); white-space:nowrap; line-height:1.2; }
+.tag.ok{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
+.tag.warn{ background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink); }
+.tag.hope{ background:var(--cobalt-weak); border-color:#CFE0F7; color:var(--cobalt-ink); }
+.tag.due{ background:#fff; border-color:#C6D1DF; color:#26364D; }
+
+.lc-more{ border-top:1px solid var(--line-soft); margin-top:1px; }
+.lc-more > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:32px; font-size:11.5px; font-weight:600; color:#67768B; }
+.lc-more > summary::-webkit-details-marker{ display:none; }
+.lc-more > summary::after{ content:"▾"; font-size:10px; color:#8FA0B6; transition:transform .15s; }
+.lc-more[open] > summary::after{ transform:rotate(180deg); }
+.lc-morebody{ padding:0 0 8px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:500; line-height:1.55; color:#42536B; }
+.lc-morebody b{ font-weight:700; color:#26364D; margin-right:4px; }
+
+.bidbox{ display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--line-soft); padding-top:10px; }
+.mybid{ display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--cobalt-weak); border:1px solid #CFE0F7; border-radius:10px; padding:8px 11px; min-height:48px; }
+.mybid .mb-l{ display:flex; flex-direction:column; line-height:1.3; min-width:0; }
+.mybid .k{ font-size:10.5px; font-weight:700; color:#3E67A6; letter-spacing:.01em; white-space:nowrap; }
+.mybid .t{ font-size:10.5px; font-weight:600; color:#6D8CBB; white-space:nowrap; }
+.mybid .v{ font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--cobalt-ink); white-space:nowrap; }
+.mybid.none{ justify-content:center; background:var(--fill); border-color:var(--line-soft); color:var(--sub); font-size:12px; font-weight:600; min-height:38px; padding:6px 10px; text-align:center; }
+
+.pricerow{ display:flex; flex-direction:column; gap:6px; }
+.plabel{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-height:16px; }
+.plabel .pl-k{ font-size:11.5px; font-weight:600; color:#42536B; }
+.plabel .pl-k em{ font-style:normal; color:var(--muted); font-weight:500; }
+.pprev{ font-size:12px; font-weight:700; color:var(--cobalt-ink); white-space:nowrap; }
+.pprev:empty{ display:none; }
+.pricebox{ display:flex; align-items:center; height:56px; padding:0 12px 0 0; border:1.5px solid #CFD8E5; border-radius:10px; background:#F8FAFC; transition:border-color .16s ease, box-shadow .16s ease, background .16s ease; }
+.pricebox:focus-within{ border-color:var(--cobalt); background:#fff; box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.pricebox input{
+  flex:1; min-width:0; height:100%; border:0; background:transparent; padding:0 6px 0 10px;
+  font-size:27px; font-weight:700; letter-spacing:-.01em; text-align:right; color:var(--ink); line-height:1;
+  -webkit-appearance:none; appearance:none; font-variant-numeric:tabular-nums;
 }
-.bidrow input::placeholder{ color:var(--faint); font-weight:500; font-size:13.5px; }
-.bidrow input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(49,130,246,.14); }
-.bidprev{ font-size:12.5px; font-weight:800; color:var(--blue-ink); min-height:18px; }
-.bidprev:empty{ display:none; }
-.bidbtn{ min-height:46px; }
-.bidbtn.has{ background:var(--fill); color:var(--text); }
-.biderr{ background:var(--red-weak); color:var(--red-ink); border-radius:10px; padding:9px 11px; font-size:12.5px; font-weight:700; line-height:1.45; }
+.pricebox input::placeholder{ color:#C2CCDA; font-weight:600; }
+.pricebox .unit{ flex:none; font-size:13px; font-weight:700; color:#54688A; padding-top:5px; }
+.steps{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.step{ min-height:46px; border-radius:10px; background:var(--fill); border:1px solid var(--line); color:var(--ink); font-size:14px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; transition:transform .08s ease, background .12s ease, opacity .12s ease; }
+.step.minus{ color:#33455F; }
+.step.plus{ color:var(--cobalt-ink); }
+.step:active{ transform:scale(.97); background:#E9EEF5; }
+.step:disabled{ opacity:.55; cursor:default; }
+.bid-memo{ display:block; width:100%; min-width:0; height:44px; padding:0 12px; border:1px solid #D3DCE8; border-radius:10px; background:#fff; color:var(--ink); font-size:13.5px; font-weight:600; letter-spacing:-.01em; -webkit-appearance:none; appearance:none; transition:border-color .16s ease, box-shadow .16s ease; }
+.bid-memo::placeholder{ color:var(--faint); font-weight:500; }
+.bid-memo:focus{ border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.biderr{ background:var(--red-bg); color:var(--red-ink); border:1px solid var(--red-line); border-radius:10px; padding:8px 11px; font-size:12.5px; font-weight:600; line-height:1.45; }
+.bidbtn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; border-radius:10px; background:var(--cobalt); color:#fff; font-size:16px; font-weight:700; letter-spacing:-.02em; box-shadow:0 12px 24px -12px rgba(28,105,212,.55); transition:transform .08s ease, background .15s ease, opacity .12s ease; }
+.bidbtn:hover{ background:#185EC0; }
+.bidbtn:active{ transform:translateY(1px); }
+.bidbtn:disabled{ opacity:.55; }
+.bidbtn.has{ background:var(--obsidian); box-shadow:0 12px 24px -12px rgba(8,17,31,.5); }
+.bidbtn.has:hover{ background:#0E1A2E; }
+.lcard.demo .bidbtn{ background:var(--obsidian); box-shadow:none; }
+.bidbtn svg{ width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 
-.empty{ text-align:center; padding:28px 16px; color:var(--sub); font-size:13.5px; line-height:1.6; }
-.empty b{ display:block; font-size:15px; color:var(--text); font-weight:800; margin-bottom:4px; }
-.loading{ text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; font-weight:600; }
+/* closed-bid / result card */
+.lcard.closed{ background:#FAFBFD; }
+.lc-memo{ font-size:12px; font-weight:600; color:#42536B; line-height:1.5; overflow-wrap:anywhere; }
+.closednote{ font-size:11.5px; font-weight:600; color:var(--sub); line-height:1.5; }
+.resbadge{ display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap; }
+.resbadge.won{ background:var(--green-bg); border:1px solid var(--green-line); color:var(--green-ink); }
+.resbadge.off{ background:#EEF1F6; border:1px solid var(--line); color:#4A5B72; }
 
-.foot{ text-align:center; font-size:12px; color:var(--faint); padding:6px 0 4px; line-height:1.6; }
+/* ───────── Empty / demo ───────── */
+.empty{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:26px 16px 22px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.empty-ico{ width:48px; height:48px; border-radius:50%; background:#EEF1F6; display:grid; place-items:center; color:#7E8DA1; }
+.empty-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.empty b{ font-size:15px; font-weight:700; letter-spacing:-.02em; margin-top:4px; }
+.empty p{ font-size:12.5px; color:var(--sub); line-height:1.6; font-weight:500; }
+.empty-cta{ margin-top:8px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.demo-toggle{ margin-top:10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 16px; border-radius:10px; background:#fff; border:1px solid var(--line); color:#33455F; font-size:13px; font-weight:700; transition:background .12s ease, transform .08s ease; }
+.demo-toggle svg{ width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.demo-toggle:active{ transform:scale(.98); }
+.demo-tiny{ margin-top:2px; font-size:11px; font-weight:600; color:var(--muted); }
 
-.toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#191F28; color:#fff; padding:10px 16px; border-radius:12px; font-size:13px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
+.demobar{ display:flex; align-items:center; gap:9px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:10px; padding:9px 10px 9px 12px; font-size:12px; font-weight:700; line-height:1.45; }
+.demobar > div{ flex:1; min-width:0; }
+.demobar small{ display:block; font-size:11px; font-weight:600; opacity:.9; }
+.demobar .x{ flex:none; min-height:34px; padding:0 11px; border-radius:8px; background:#fff; border:1px solid #E6CB8C; color:var(--amber-ink); font-size:11.5px; font-weight:700; white-space:nowrap; }
+
+/* ───────── Contact strip + footer ───────── */
+.contact{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+.ct-l{ display:flex; align-items:center; gap:10px; min-width:0; }
+.ct-ava{ width:38px; height:38px; border-radius:50%; background:var(--obsidian); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none; border:1px solid rgba(255,255,255,.2); box-shadow:0 0 0 1px rgba(8,17,31,.08); }
+.ct-t{ min-width:0; display:flex; flex-direction:column; line-height:1.32; }
+.ct-t b{ font-size:13.5px; font-weight:700; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+.ct-t span{ font-size:11.5px; font-weight:600; color:var(--sub); white-space:nowrap; }
+.ct-actions{ display:flex; gap:6px; flex:none; }
+.ct-btn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:40px; padding:0 13px; border-radius:10px; font-size:12.5px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); white-space:nowrap; transition:transform .08s ease; }
+.ct-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.ct-btn.primary{ background:var(--obsidian); border-color:var(--obsidian); color:#fff; }
+.ct-btn:active{ transform:scale(.97); }
+
+.foot{ text-align:center; font-size:11px; color:var(--faint); padding:2px 0 4px; line-height:1.65; }
+.foot b{ display:block; color:#67768B; font-weight:700; font-size:11.5px; margin-bottom:2px; }
+
+/* ───────── Bottom dock — 3 tabs ───────── */
+.bottomnav{
+  position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  width:calc(100% - 28px); max-width:520px; height:66px; z-index:50;
+  background:#0A1424; border:1px solid rgba(255,255,255,.09); border-radius:12px;
+  box-shadow:0 18px 34px -12px rgba(8,17,31,.42), inset 0 1px 0 rgba(255,255,255,.045);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:0;
+}
+.bottomnav button{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  height:100%; border-radius:12px; color:#7E8DA3; font-size:11px; font-weight:600; letter-spacing:-.01em;
+  transition:color .15s ease;
+}
+.bottomnav button svg{ width:21px; height:21px; display:block; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.bottomnav button.on{ color:#F4F8FD; }
+.bottomnav button.on svg{ color:#4F96F0; }
+.bottomnav button.on::before{
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:22px; height:2px; border-radius:0 0 2px 2px;
+  background:var(--cobalt); box-shadow:0 2px 10px rgba(28,105,212,.9);
+}
+.bottomnav button:hover{ color:#C9D4E3; }
+.bottomnav button.on:hover{ color:#FFFFFF; }
+.tbadge{ position:absolute; top:9px; left:calc(50% + 9px); min-width:17px; height:17px; padding:0 5px; border-radius:999px; background:var(--cobalt); color:#fff; font-size:10px; font-weight:700; display:inline-grid; place-items:center; line-height:1; }
+.tbadge.zero{ display:none; }
+
+.toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--obsidian); color:#F7FAFF; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 12px 30px rgba(8,17,31,.35); opacity:0; pointer-events:none; transition:opacity .18s; }
 .toast.on{ opacity:1; }
+body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); }
 
-/* ───────── 반응형: 폴드(≥720) · 태블릿 · PC(≥1200) ───────── */
+/* ───────── 반응형: 폴드(≥680) · 패드(≥720) · 태블릿(≥960) · PC(≥1200) ───────── */
+@media (min-width:680px){
+  .hero{ padding:calc(env(safe-area-inset-top) + 60px) 0 184px; }
+  .hero-in{ max-width:720px; }
+  .hero h1{ font-size:44px; margin-top:18px; }
+  .hero-sub{ margin-top:16px; font-size:14.5px; }
+  .wrap{ margin-top:-152px; max-width:720px; }
+  .maincard{ padding:30px 34px 28px; }
+  body[data-view="room"] .hero{ padding:calc(env(safe-area-inset-top) + 16px) 0 16px; }
+  body[data-view="room"] .hero-in{ max-width:680px; padding:0 24px; }
+  body[data-view="room"] .hero-top{ right:24px; }
+  body[data-view="room"] .hero h1{ font-size:22px; }
+  body[data-view="room"] .wrap{ margin-top:0; max-width:680px; padding:14px 24px 0; }
+  body[data-view="room"] .toast{ bottom:calc(100px + env(safe-area-inset-bottom)); }
+}
 @media (min-width:720px){
-  .appbar-in, .wrap{ max-width:960px; }
-  .hero{ padding:14px 4px 4px; }
-  .hero h2{ font-size:27px; }
-  .hero p{ font-size:14px; }
   .listings{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; align-items:start; }
-  .listings > .empty{ grid-column:1 / -1; }
-  .bidrow{ grid-template-columns:1fr; }
-  .lcard{ padding:18px 18px 16px; }
-  .lmodel{ font-size:18px; }
+  .listings > .empty, .listings > .demobar{ grid-column:1 / -1; }
+  .dealerstrip{ padding:12px 14px; }
 }
-@media (min-width:1000px){
-  .bidrow{ grid-template-columns:1fr 1fr; }
-}
-@media (min-width:1200px){
-  .appbar-in, .wrap{ max-width:1080px; }
+@media (min-width:960px){
+  .hero-in, body[data-view="room"] .hero-in{ max-width:960px; }
+  body[data-view="room"] .wrap{ max-width:960px; }
+  .hero h1{ font-size:52px; }
   .listings{ gap:14px; }
 }
+@media (min-width:1200px){
+  .hero-in, body[data-view="room"] .hero-in{ max-width:1040px; }
+  body[data-view="room"] .wrap{ max-width:1040px; }
+  .maincard{ padding:34px 42px 32px; }
+}
+@media (max-width:350px){
+  .hero h1{ font-size:32px; }
+  .steps{ gap:5px; }
+  .step{ font-size:13px; }
+  .ct-t span{ font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
 </style>
 </head>
-<body>
+<body data-view="gate">
 
-<header class="appbar">
-  <div class="appbar-in">
-    <span class="bpsmark">FDP</span>
-    <h1>For Daniel's Partners</h1>
-    <span class="who">중고차 상사 · 입찰</span>
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS · 전영진</span>
+      <button type="button" class="codechip" id="codeChip" hidden aria-label="입장한 상사 코드 변경">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7h3a5 5 0 0 1 0 10h-3"/><path d="M9 17H6a5 5 0 0 1 0-10h3"/></svg>
+        코드 <b id="chipCode">0000</b> · 변경
+      </button>
+    </div>
+    <h1>For Daniel's <br><span class="soft">Partners</span></h1>
+    <p class="hero-sub">중고차 파트너 전용 · 블라인드 최고가 입찰</p>
   </div>
 </header>
 
@@ -190,44 +368,99 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   </div>
 
   <!-- 1단계 · 상사 코드 입장 -->
-  <div id="gateWrap">
-    <section class="hero">
-      <h2>상사 코드로 입장</h2>
-      <p>발급받은 <b>상사 코드 4자리</b>를 입력하면 입찰 중인 매물이 열려요. 입찰가는 <b>다른 상사에게 보이지 않습니다.</b></p>
-    </section>
-
-    <section class="card gate" style="margin-top:14px">
-      <label for="codeInput">상사 코드 (4자리)</label>
-      <input id="codeInput" class="code-input" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" autocorrect="off" spellcheck="false">
-      <p class="formerr" id="gateErr" hidden></p>
-      <button type="button" class="btn primary" id="gateBtn">입장하기</button>
-      <p class="code-hint">코드를 모르시면 담당자 영진에게 문의해 주세요.<br>한 번 입장한 기기에서는 다음부터 바로 열려요.</p>
-    </section>
-  </div>
-
-  <!-- 2단계 · 매물 목록 + 블라인드 입찰 -->
-  <div id="roomWrap" hidden style="display:flex;flex-direction:column;gap:14px">
-    <section class="card dealerbar">
-      <div class="db-l">
-        <span class="dname" id="dName">—</span>
-        <span class="dcode" id="dCode">코드 —</span>
-      </div>
-      <button type="button" class="mini" id="logoutBtn">코드 변경</button>
-    </section>
-
-    <div class="listhead">
-      <h2>입찰 중인 매물 <span class="count" id="count">0</span></h2>
-      <button type="button" class="mini" id="refreshBtn">새로고침</button>
+  <section id="gateWrap">
+    <div class="maincard gatecard">
+      <h2 class="bigtitle">상사 코드로 입장</h2>
+      <p class="step-sub">발급받은 <b>상사 코드 4자리</b>를 입력하면 입찰 중인 매물이 열려요. 입찰가는 <b>다른 상사에게 보이지 않습니다.</b></p>
+      <label class="field-label" for="codeInput">상사 코드 (4자리)</label>
+      <input id="codeInput" class="hero-input" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" autocorrect="off" spellcheck="false">
+      <p class="step-err" id="gateErr" hidden></p>
+      <button type="button" class="btn primary big" id="gateBtn"><span>입장하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      <p class="hero-note">한 번 입장한 기기에서는 다음부터 바로 열려요 · 코드를 모르시면 담당자에게 문의해 주세요.</p>
+      <div class="gate-blind">🔒 블라인드 입찰 · 내 입찰가만 표시</div>
     </div>
+  </section>
 
-    <div class="blindnote">🔒 블라인드 입찰 · 내 입찰가만 보이고 다른 상사의 입찰가는 보이지 않아요.</div>
+  <!-- 2단계 · 매물 목록 + 3초 한손 입찰 -->
+  <div id="roomWrap" hidden>
 
-    <div class="listings" id="listings"></div>
+    <section class="dealerstrip" aria-label="입장한 상사 정보">
+      <span class="ds-dot" aria-hidden="true"></span>
+      <div class="ds-t">
+        <b id="dName">—</b>
+        <span>상사 코드 <b id="dCode">0000</b> · <span id="dTime">최신 확인 중</span></span>
+      </div>
+      <button type="button" class="ds-btn" id="refreshBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
+      </button>
+    </section>
+
+    <!-- TAB 1 · 입찰 중 -->
+    <section class="panel" id="panelOpen" data-panel="open" role="tabpanel" aria-label="입찰 중">
+      <div class="panel-head">
+        <h2>입찰 중 <span class="count" id="cntOpen">0</span></h2>
+        <span class="blindpill">🔒 블라인드 입찰 · 내 입찰가만 표시</span>
+      </div>
+      <div class="listings" id="listOpen"></div>
+    </section>
+
+    <!-- TAB 2 · 내 입찰 -->
+    <section class="panel" id="panelMine" data-panel="mine" role="tabpanel" aria-label="내 입찰" hidden>
+      <div class="panel-head">
+        <h2>내 입찰 <span class="count" id="cntMine">0</span></h2>
+        <span class="blindpill">입찰가를 바꾸려면 카드에서 바로 수정</span>
+      </div>
+      <div class="listings" id="listMine"></div>
+    </section>
+
+    <!-- TAB 3 · 낙찰 결과 -->
+    <section class="panel" id="panelResult" data-panel="result" role="tabpanel" aria-label="낙찰 결과" hidden>
+      <div class="panel-head">
+        <h2>낙찰 결과</h2>
+        <span class="blindpill">낙찰·마감은 담당자가 가장 먼저 안내</span>
+      </div>
+      <div class="listings" id="listResult"></div>
+    </section>
+
   </div>
 
-  <p class="foot">For Daniel's Partners · 중고차 상사 블라인드 입찰<br>GitHub Pages 웹버전 (비공개 업무용)</p>
+  <!-- 담당자 연락처 -->
+  <section class="contact" id="contactStrip" aria-label="담당자 연락처">
+    <div class="ct-l">
+      <span class="ct-ava" aria-hidden="true">전</span>
+      <div class="ct-t">
+        <b>전영진 매니저</b>
+        <span>010-4083-3205</span>
+      </div>
+    </div>
+    <div class="ct-actions">
+      <a class="ct-btn primary" href="tel:+821040833205" aria-label="전영진 매니저에게 전화">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화
+      </a>
+      <a class="ct-btn" href="sms:01040833205" aria-label="전영진 매니저에게 문자">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>문자
+      </a>
+    </div>
+  </section>
+
+  <p class="foot"><b>For Daniel's Partners</b>중고차 파트너 전용 · 블라인드 최고가 입찰<br>GitHub Pages 웹버전 (비공개 업무용)</p>
 
 </main>
+
+<nav class="bottomnav" id="tabbar" role="tablist" aria-label="입찰 메뉴" hidden>
+  <button type="button" data-tab="open" class="on" role="tab" aria-selected="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+    입찰 중<span class="tbadge zero" id="tbOpen">0</span>
+  </button>
+  <button type="button" data-tab="mine" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    내 입찰<span class="tbadge zero" id="tbMine">0</span>
+  </button>
+  <button type="button" data-tab="result" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    낙찰 결과<span class="tbadge zero" id="tbResult">0</span>
+  </button>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -236,208 +469,488 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <script>
 (function () {
   'use strict';
-  var $ = function (s) { return document.querySelector(s); };
-  var state = { code: '', dealer: null, listings: [], bids: [] };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var TEL_HREF = 'tel:+821040833205';
+  var SMS_HREF = 'sms:01040833205';
+  var STEP_MIN = 10;          // 만원 — − 버튼으로 내려갈 수 있는 최소 금액
+  var MAX_MAN = 99999;        // 만원 (9억 9,999만 원)
+
+  var ICON = {
+    gavel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+  };
+
+  /* 시연용 예시 매물 — 실제 시트/입찰과 무관 (절대 전송되지 않음) */
+  var SAMPLE = [
+    {
+      id: 'DEMO-1', demo: true, created_at: '2026-12-27 09:40', source_role: 'new_car',
+      brand_model: 'BMW 5시리즈 520d xDrive M스포츠', year_month: '2022-09', mileage_km: 41200,
+      fuel: '디젤', color: '탄자니트블루',
+      options: '결제: 할부 · 보험이력: 무사고 · 옵션: 파노라마 선루프, 드라이빙 어시스턴트 플러스, 컴포트 패키지',
+      accident_history: '무사고', target_note: '이전 30,000km · 희망 4,250만 원 · 마감 2시간', status: 'open'
+    },
+    {
+      id: 'DEMO-2', demo: true, created_at: '2026-12-27 08:15', source_role: 'admin',
+      brand_model: 'MINI 컨트리맨 JCW', year_month: '2023-04', mileage_km: 18500,
+      fuel: '가솔린', color: '브리티시 레이싱 그린',
+      options: '결제: 일시불 · 보험이력: 무사고 · 옵션: 파노라마 글라스 루프, 하만카돈 사운드',
+      accident_history: '무사고', target_note: '희망 4,900만 원 · 마감 당일', status: 'open'
+    },
+    {
+      id: 'DEMO-3', demo: true, created_at: '2026-12-26 18:30', source_role: 'new_car',
+      brand_model: 'BMW 3시리즈 320i M스포츠', year_month: '2021-11', mileage_km: 58400,
+      fuel: '가솔린', color: '알파인화이트',
+      options: '결제: 리스 · 보험이력: 1회 · 옵션: 컴포트 패키지, 하만카돈 사운드',
+      accident_history: '앞범퍼 교환 1회', target_note: '희망 3,050만 원 · 마감 30분', status: 'open'
+    }
+  ];
+  var SAMPLE_BIDS = {
+    'DEMO-2': { bid_price: 48000000, memo: '즉시 입고 가능', created_at: '2026-12-27 09:10' }
+  };
+
+  var state = {
+    code: '', dealer: null, listings: [], bids: [], serverTime: '',
+    tab: 'open', demo: false, demoBids: {}
+  };
 
   if (!FDP.isLive()) $('#modeBar').hidden = false;
 
-  function gateErr(msg) {
-    var el = $('#gateErr');
-    if (!msg) { el.hidden = true; el.textContent = ''; return; }
-    el.textContent = msg;
-    el.hidden = false;
+  /* ───────── 표시용 안전 처리 (고객 이름·전화·메모는 아예 가져오지 않음) ───────── */
+
+  function scrub(s) {
+    s = String(s === null || s === undefined ? '' : s);
+    s = s.replace(/(?:\+?82[-\s.]?)?0?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g, '***');
+    s = s.replace(/(?:^|[^\d])0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4}/g, function (m) { return m.charAt(0).replace(/\d/, '') + '***'; });
+    s = s.replace(/\b[A-HJ-NPR-Z0-9]{17}\b/g, '***');
+    s = s.replace(/\b\d{2,3}[가-힣]\s?\d{4}\b/g, '***');
+    return s;
   }
 
-  function showGate() {
-    $('#roomWrap').hidden = true;
-    $('#gateWrap').hidden = false;
-    $('#gateErr').hidden = true;
-    window.scrollTo(0, 0);
+  /* 화이트리스트 — 상사에게 보여도 되는 필드만 복사 (submitter_name / submitter_phone / memo 등은 절대 복사하지 않음) */
+  function safeListings(arr) {
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var l = arr[i];
+      if (!l || !l.id) continue;
+      out.push({
+        id: String(l.id),
+        created_at: String(l.created_at || ''),
+        source_role: l.source_role === 'admin' ? 'admin' : 'new_car',
+        brand_model: scrub(l.brand_model),
+        year_month: scrub(l.year_month),
+        mileage_km: l.mileage_km,
+        fuel: scrub(l.fuel),
+        color: scrub(l.color),
+        options: String(l.options || ''),
+        accident_history: scrub(l.accident_history),
+        target_note: String(l.target_note || ''),
+        status: String(l.status || 'open'),
+        region: scrub(l.region || ''),
+        won: l.won === true
+      });
+    }
+    return out;
   }
 
-  function showRoom() {
-    $('#gateWrap').hidden = true;
-    $('#roomWrap').hidden = false;
-    window.scrollTo(0, 0);
+  function safeBids(arr) {
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length; i++) {
+      var b = arr[i];
+      if (!b || !b.listing_id) continue;
+      var price = Number(String(b.bid_price === null || b.bid_price === undefined ? '' : b.bid_price).replace(/[^0-9.]/g, ''));
+      out.push({
+        id: String(b.id || ''),
+        created_at: String(b.created_at || ''),
+        listing_id: String(b.listing_id),
+        bid_price: isFinite(price) ? price : 0,
+        memo: scrub(b.memo)
+      });
+    }
+    return out;
   }
 
-  /* ───── 코드 입력 ───── */
-  var codeInput = $('#codeInput');
-  codeInput.addEventListener('input', function () {
-    var v = codeInput.value.replace(/[^0-9]/g, '').slice(0, 4);
-    if (codeInput.value !== v) codeInput.value = v;
-  });
-  codeInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') $('#gateBtn').click(); });
+  /* ───────── 문자열 파싱 ───────── */
 
-  $('#gateBtn').addEventListener('click', function () {
-    var code = codeInput.value.replace(/[^0-9]/g, '');
-    if (code.length !== 4) { gateErr('상사 코드 4자리를 입력해 주세요.'); codeInput.focus(); return; }
-    gateErr('');
-    enter(code, true);
-  });
-
-  /* ───── 입장 & 데이터 ───── */
-  function enter(code, remember) {
-    var btn = $('#gateBtn');
-    btn.disabled = true; btn.textContent = '확인 중...';
-    FDP.getDealerData(code).then(function (data) {
-      state.code = code;
-      state.dealer = data.dealer;
-      state.listings = data.listings || [];
-      state.bids = data.bids || [];
-      if (remember) FDP.saveDealerCode(code);
-      renderRoom();
-      showRoom();
-    }).catch(function (err) {
-      gateErr((err && err.message) || '입장에 실패했어요.');
-      if (remember) FDP.saveDealerCode('');
-    }).then(function () {
-      btn.disabled = false; btn.textContent = '입장하기';
-    });
+  function parseOptions(raw) {
+    raw = String(raw || '');
+    var fin = '', ins = '', opts = '', m;
+    m = raw.match(/(?:^|·\s*)결제\s*[:：]\s*([^·]+)/); if (m) fin = m[1].trim();
+    m = raw.match(/(?:^|·\s*)보험(?:이력)?\s*[:：]\s*([^·]+)/); if (m) ins = m[1].trim();
+    m = raw.match(/(?:^|·\s*)옵션\s*[:：]\s*([\s\S]+)$/); if (m) opts = m[1].trim();
+    if (!fin && !ins && !opts) opts = raw.trim();
+    return { fin: scrub(fin), ins: scrub(ins), opts: scrub(opts) };
   }
 
-  function refresh(silent) {
-    if (!state.code) return;
-    FDP.getDealerData(state.code).then(function (data) {
-      state.dealer = data.dealer;
-      state.listings = data.listings || [];
-      state.bids = data.bids || [];
-      renderRoom();
-      if (!silent) FDP.toast('최신 매물로 새로고침했어요');
-    }).catch(function (err) {
-      if (!silent) FDP.toast((err && err.message) || '새로고침에 실패했어요');
-    });
+  function parseNote(raw) {
+    raw = String(raw || '');
+    var out = { hope: '', deadline: '', prev: '' };
+    var segs = raw.split('·');
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i].trim();
+      if (!s) continue;
+      if (/^(희망|목표)/.test(s)) out.hope = scrub(s);
+      else if (/^마감/.test(s)) out.deadline = scrub(s.replace(/^마감\s*/, ''));
+      else if (/^이전/.test(s)) out.prev = scrub(s.replace(/^이전\s*/, ''));
+    }
+    return out;
   }
 
-  $('#refreshBtn').addEventListener('click', function () { refresh(false); });
+  function deadlineLabel(v) {
+    if (!v) return '';
+    if (/^\d/.test(v)) return v + ' 내 마감';
+    return v.indexOf('마감') >= 0 ? v : v + ' 마감';
+  }
 
-  $('#logoutBtn').addEventListener('click', function () {
-    FDP.saveDealerCode('');
-    state.code = ''; state.dealer = null; state.listings = []; state.bids = [];
-    codeInput.value = '';
-    showGate();
-  });
+  function shortTime(s) {
+    s = FDP.fmtTime(s);
+    if (!s) return '';
+    var m = s.match(/^\d{4}-(\d{2}-\d{2} \d{2}:\d{2})/);
+    return m ? m[1] : s.slice(-11);
+  }
 
-  /* ───── 렌더 ───── */
-  function myBidFor(listingId) {
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function nowShort() {
+    var d = new Date();
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function digits(v) { return String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); }
+
+  /* ───────── 카드 렌더 ───────── */
+
+  function bidFor(listingId) {
     for (var i = 0; i < state.bids.length; i++) {
       if (state.bids[i].listing_id === listingId) return state.bids[i];
     }
     return null;
   }
 
-  function specRow(k, v, cls) {
-    if (!v) return '';
-    return '<div><dt>' + FDP.esc(k) + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + FDP.esc(v) + '</dd></div>';
+  function tagsHtml(l) {
+    var o = parseOptions(l.options), n = parseNote(l.target_note);
+    var t = '';
+    var acc = String(l.accident_history || '').trim() || o.ins;
+    if (acc) {
+      var clean = /무사고|없음|0\s*회/.test(acc) && !/교환|판금|수리|사고/.test(acc.replace(/무사고/g, ''));
+      t += '<span class="tag ' + (clean ? 'ok' : 'warn') + '">' + FDP.esc(acc) + '</span>';
+    }
+    if (o.fin) t += '<span class="tag">' + FDP.esc(o.fin) + '</span>';
+    if (l.region) t += '<span class="tag">' + FDP.esc(l.region) + '</span>';
+    if (n.hope) t += '<span class="tag hope">' + FDP.esc(n.hope) + '</span>';
+    var dl = deadlineLabel(n.deadline);
+    if (dl) t += '<span class="tag due">' + FDP.esc(dl) + '</span>';
+    return t;
   }
 
-  function cardHtml(l) {
-    var bid = myBidFor(l.id);
-    var chips = '';
-    if (l.year_month) chips += '<span class="chip">' + FDP.esc(l.year_month) + '</span>';
+  function summaryHtml(l) {
+    var ym = String(l.year_month || '').replace(/[-./]/g, '.').trim();
     var km = FDP.fmtKm(l.mileage_km);
-    if (km) chips += '<span class="chip">' + FDP.esc(km) + '</span>';
-    if (l.fuel) chips += '<span class="chip">' + FDP.esc(l.fuel) + '</span>';
-    if (l.color) chips += '<span class="chip">' + FDP.esc(l.color) + '</span>';
+    var parts = [ym, km, l.color].filter(Boolean).map(FDP.esc);
+    if (!parts.length) parts = [FDP.esc(l.fuel)].filter(Boolean);
+    return parts.join(' <i>·</i> ');
+  }
 
-    var myBid;
-    if (bid) {
-      myBid = '<div class="mybid"><span>내 입찰가 ' + FDP.esc(FDP.fmtMan(bid.bid_price)) + '</span>' +
-        '<small>' + FDP.esc(FDP.fmtTime(bid.created_at)) + ' 기준</small></div>';
+  function moreHtml(l) {
+    var o = parseOptions(l.options), n = parseNote(l.target_note);
+    var rows = [];
+    if (o.opts) rows.push('<div><b>옵션</b>' + FDP.esc(o.opts) + '</div>');
+    if (o.ins && o.ins !== l.accident_history) rows.push('<div><b>보험 이력</b>' + FDP.esc(o.ins) + '</div>');
+    if (l.fuel) rows.push('<div><b>연료</b>' + FDP.esc(l.fuel) + '</div>');
+    if (n.prev) rows.push('<div><b>이전 주행</b>' + FDP.esc(n.prev) + '</div>');
+    if (!l.demo && l.id) rows.push('<div><b>매물번호</b>' + FDP.esc(l.id) + '</div>');
+    if (!rows.length) return '';
+    return '<details class="lc-more"><summary>옵션 · 상세 정보</summary><div class="lc-morebody">' + rows.join('') + '</div></details>';
+  }
+
+  function bidBoxHtml(l, bid, demo) {
+    var has = !!bid;
+    var priceMan = has ? String(Math.round(Number(bid.bid_price) / 10000)) : '';
+    var memoVal = has ? String(bid.memo || '') : '';
+    var mybid;
+    if (has) {
+      mybid = '<div class="mybid"><div class="mb-l"><span class="k">' + (demo ? '예시 입찰가' : '내 현재 입찰가') + '</span>' +
+        '<small class="t">' + FDP.esc(shortTime(bid.created_at)) + (demo ? '' : ' 수정') + '</small></div>' +
+        '<b class="v">' + FDP.esc(FDP.fmtMan(bid.bid_price)) + '</b></div>';
     } else {
-      myBid = '<div class="mybid none">아직 입찰 전 · 아래에서 입찰가를 입력해 주세요</div>';
+      mybid = '<div class="mybid none">아직 입찰 전 · 아래에서 입찰가를 입력해 주세요</div>';
     }
-
-    var priceVal = bid ? String(Math.round(Number(bid.bid_price) / 10000)) : '';
-    var memoVal = bid ? (bid.memo || '') : '';
-    var btnLabel = bid ? '입찰가 수정' : '입찰하기';
-
     return '' +
-      '<article class="card lcard" data-id="' + FDP.esc(l.id) + '">' +
-        '<div class="lhead">' +
-          '<span class="src' + (l.source_role === 'admin' ? ' admin' : '') + '">' + FDP.esc(FDP.roleLabel(l.source_role)) + '</span>' +
-          '<span class="ltime">' + FDP.esc(FDP.fmtTime(l.created_at)) + '</span>' +
-        '</div>' +
-        '<h3 class="lmodel">' + FDP.esc(l.brand_model) + '</h3>' +
-        '<div class="chips">' + chips + '</div>' +
-        '<dl class="spec">' +
-          specRow('주요 옵션', l.options) +
-          specRow('사고 이력', l.accident_history) +
-          specRow('희망 시세', l.target_note, 'hl') +
-        '</dl>' +
-        '<div class="bidbox">' +
-          myBid +
-          '<div class="bidrow">' +
-            '<div class="field"><label>입찰가 (만원)</label>' +
-              '<input class="bid-price" type="text" inputmode="numeric" placeholder="예: 4150" value="' + FDP.esc(priceVal) + '" aria-label="입찰가 만원">' +
-            '</div>' +
-            '<div class="field"><label>조건 메모 (선택)</label>' +
-              '<input class="bid-memo" type="text" placeholder="예: 즉시 입고 가능" value="' + FDP.esc(memoVal) + '" maxlength="200" aria-label="조건 메모">' +
-            '</div>' +
+      '<div class="bidbox">' +
+        mybid +
+        '<div class="pricerow">' +
+          '<div class="plabel"><span class="pl-k">입찰가 <em>(만원)</em></span><span class="pprev"></span></div>' +
+          '<div class="pricebox">' +
+            '<input class="bid-price" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0" value="' + FDP.esc(priceMan) + '" aria-label="입찰가 (만원)">' +
+            '<span class="unit">만원</span>' +
           '</div>' +
-          '<div class="bidprev"></div>' +
+          '<div class="steps" role="group" aria-label="입찰가 빠른 조정">' +
+            '<button type="button" class="step minus" data-step="-50">−50만</button>' +
+            '<button type="button" class="step plus" data-step="50">+50만</button>' +
+            '<button type="button" class="step plus" data-step="100">+100만</button>' +
+          '</div>' +
+          '<input class="bid-memo" type="text" maxlength="120" autocomplete="off" placeholder="메모 (선택) · 감가 사유 / 출고 조건" value="' + FDP.esc(memoVal) + '" aria-label="조건 메모 (선택)">' +
           '<p class="biderr" hidden></p>' +
-          '<button type="button" class="btn bidbtn' + (bid ? ' has' : ' primary') + '">' + btnLabel + '</button>' +
+          '<button type="button" class="bidbtn' + (has ? ' has' : '') + '">' + (has ? '입찰가 수정' : '입찰 제출') + '</button>' +
         '</div>' +
+      '</div>';
+  }
+
+  function cardHtml(l, bid, demo) {
+    var isDemo = !!demo || !!l.demo;
+    var topLeft = isDemo
+      ? '<span class="lc-demo">예시 미리보기 · 실제 입찰 불가</span>'
+      : '<span class="lc-src">' + FDP.esc(FDP.roleLabel(l.source_role)) + '</span>';
+    return '' +
+      '<article class="lcard' + (isDemo ? ' demo' : '') + '" data-id="' + FDP.esc(l.id) + '"' + (isDemo ? ' data-demo="1"' : '') + '>' +
+        '<div class="lc-top">' +
+          '<div class="lc-top-l">' + topLeft + '</div>' +
+          '<span class="lc-time">' + (isDemo ? FDP.esc(shortTime(l.created_at)) : FDP.esc(shortTime(l.created_at)) + ' 등록') + '</span>' +
+        '</div>' +
+        '<h3 class="lc-model">' + FDP.esc(l.brand_model) + '</h3>' +
+        '<p class="lc-line">' + summaryHtml(l) + '</p>' +
+        '<div class="lc-tags">' + tagsHtml(l) + '</div>' +
+        moreHtml(l) +
+        bidBoxHtml(l, bid, isDemo) +
       '</article>';
+  }
+
+  function closedBidCardHtml(b, withNote) {
+    return '' +
+      '<article class="lcard closed" data-id="' + FDP.esc(b.listing_id) + '">' +
+        '<div class="lc-top"><div class="lc-top-l"><span class="lc-src">마감된 입찰</span></div>' +
+          '<span class="lc-time">' + FDP.esc(shortTime(b.created_at)) + '</span></div>' +
+        '<h3 class="lc-model">매물 ' + FDP.esc(b.listing_id) + '</h3>' +
+        '<p class="lc-line">입찰이 마감되어 매물 정보는 더 이상 표시되지 않아요.</p>' +
+        '<div class="mybid"><div class="mb-l"><span class="k">내 입찰가</span>' +
+          '<small class="t">' + FDP.esc(shortTime(b.created_at)) + ' 수정</small></div>' +
+          '<b class="v">' + FDP.esc(FDP.fmtMan(b.bid_price)) + '</b></div>' +
+        (b.memo ? '<p class="lc-memo"><b>메모</b> · ' + FDP.esc(b.memo) + '</p>' : '') +
+        (withNote ? '<p class="closednote">낙찰 여부는 전영진 매니저가 전화·문자로 안내드려요.</p>' : '') +
+      '</article>';
+  }
+
+  function resultCardHtml(l) {
+    var bid = bidFor(l.id);
+    var won = l.won === true || (!!l.awarded_dealer && !!state.dealer && String(l.awarded_dealer).trim() === String(state.dealer.dealer_name).trim());
+    var badge = won
+      ? '<span class="resbadge won">낙찰</span>'
+      : '<span class="resbadge off">' + FDP.esc(FDP.statusLabel(l.status)) + '</span>';
+    return '' +
+      '<article class="lcard closed" data-id="' + FDP.esc(l.id) + '">' +
+        '<div class="lc-top"><div class="lc-top-l">' + badge + '</div><span class="lc-time">' + FDP.esc(shortTime(l.created_at)) + ' 등록</span></div>' +
+        '<h3 class="lc-model">' + FDP.esc(l.brand_model) + '</h3>' +
+        '<p class="lc-line">' + summaryHtml(l) + '</p>' +
+        (bid ? '<div class="mybid"><div class="mb-l"><span class="k">내 입찰가</span><small class="t">' + FDP.esc(shortTime(bid.created_at)) + ' 수정</small></div><b class="v">' + FDP.esc(FDP.fmtMan(bid.bid_price)) + '</b></div>' : '') +
+      '</article>';
+  }
+
+  /* ───────── 패널 렌더 ───────── */
+
+  function demoToggleBtn() {
+    return '<button type="button" class="demo-toggle" data-demo-toggle="1">' + ICON.eye + '시연용 예시 매물 미리보기</button>';
+  }
+
+  function renderOpenPanel(open) {
+    var box = $('#listOpen');
+    if (open.length) {
+      state.demo = false;
+      box.innerHTML = open.map(function (l) { return cardHtml(l, bidFor(l.id), false); }).join('');
+      bindCards(box);
+      return;
+    }
+    if (!state.demo) {
+      box.innerHTML = '' +
+        '<div class="empty">' +
+          '<div class="empty-ico">' + ICON.gavel + '</div>' +
+          '<b>지금 입찰 중인 매물이 없어요</b>' +
+          '<p>새 매물이 올라오면 이 화면에 바로 나타납니다.<br>[새로고침]을 눌러 최신 매물을 확인해 보세요.</p>' +
+          demoToggleBtn() +
+          '<div class="demo-tiny">실제 입찰은 전송되지 않는 화면 시연용이에요</div>' +
+        '</div>';
+      return;
+    }
+    var html = '' +
+      '<div class="demobar"><div>예시 미리보기 · 실제 입찰 불가<small>아래 매물은 화면 시연용 예시예요. 입찰을 눌러도 실제로 전송되지 않습니다.</small></div>' +
+      '<button type="button" class="x" data-demo-toggle="0">예시 닫기</button></div>';
+    html += SAMPLE.map(function (l) { return cardHtml(l, state.demoBids[l.id] || null, true); }).join('');
+    box.innerHTML = html;
+    bindCards(box);
+  }
+
+  function renderMinePanel(mineOpen, closedBids) {
+    var box = $('#listMine');
+    var html = '';
+    if (!mineOpen.length && !closedBids.length) {
+      box.innerHTML = '' +
+        '<div class="empty">' +
+          '<div class="empty-ico">' + ICON.pencil + '</div>' +
+          '<b>아직 입찰한 매물이 없어요</b>' +
+          '<p>입찰 중 탭에서 마음에 드는 매물에<br>입찰가를 넣으면 여기에 모여요.</p>' +
+          '<div class="empty-cta"><button type="button" class="ct-btn primary" data-goto-tab="open">입찰 중 매물 보기</button></div>' +
+        '</div>';
+      return;
+    }
+    for (var i = 0; i < mineOpen.length; i++) html += cardHtml(mineOpen[i], bidFor(mineOpen[i].id), false);
+    for (var j = 0; j < closedBids.length; j++) html += closedBidCardHtml(closedBids[j], false);
+    box.innerHTML = html;
+    bindCards(box);
+  }
+
+  function renderResultPanel(resultListings, closedBids) {
+    var box = $('#listResult');
+    var html = '';
+    for (var i = 0; i < resultListings.length; i++) html += resultCardHtml(resultListings[i]);
+    for (var j = 0; j < closedBids.length; j++) html += closedBidCardHtml(closedBids[j], true);
+    if (!html) {
+      html = '' +
+        '<div class="empty">' +
+          '<div class="empty-ico">' + ICON.trophy + '</div>' +
+          '<b>아직 낙찰 결과가 없어요</b>' +
+          '<p>낙찰·마감된 매물의 결과는 전영진 매니저가<br>전화·문자로 가장 먼저 안내드립니다.</p>' +
+          '<div class="empty-cta">' +
+            '<a class="ct-btn primary" href="' + TEL_HREF + '">전화</a>' +
+            '<a class="ct-btn" href="' + SMS_HREF + '">문자</a>' +
+          '</div>' +
+        '</div>';
+      box.innerHTML = html;
+      return;
+    }
+    box.innerHTML = html;
+  }
+
+  function setBadge(el, n) {
+    el.textContent = String(n);
+    el.classList.toggle('zero', !(n > 0));
   }
 
   function renderRoom() {
     if (!state.dealer) return;
-    $('#dName').textContent = state.dealer.dealer_name;
-    $('#dCode').textContent = '상사 코드 ' + state.dealer.dealer_code;
-    $('#count').textContent = String(state.listings.length);
+    $('#dName').textContent = state.dealer.dealer_name || '—';
+    $('#dCode').textContent = state.dealer.dealer_code || state.code;
+    $('#chipCode').textContent = state.dealer.dealer_code || state.code;
+    $('#dTime').textContent = state.serverTime ? ('기준 ' + shortTime(state.serverTime)) : '최신 확인됨';
 
-    var box = $('#listings');
-    if (!state.listings.length) {
-      box.innerHTML = '<div class="card empty"><b>지금 입찰 중인 매물이 없어요</b>새 매물이 올라오면 이 화면에 바로 나타납니다.<br>잠시 후 [새로고침]을 눌러 보세요.</div>';
-      return;
-    }
-    var html = '';
-    for (var i = 0; i < state.listings.length; i++) html += cardHtml(state.listings[i]);
-    box.innerHTML = html;
+    var open = state.listings.filter(function (l) { return l.status === 'open'; });
+    var resultListings = state.listings.filter(function (l) { return l.status !== 'open'; });
+    var mineOpen = open.filter(function (l) { return !!bidFor(l.id); });
+    var closedBids = state.bids.filter(function (b) {
+      for (var i = 0; i < open.length; i++) if (open[i].id === b.listing_id) return false;
+      for (var j = 0; j < resultListings.length; j++) if (resultListings[j].id === b.listing_id) return false;
+      return true;
+    });
 
-    // 입찰가 미리보기 + 입찰 버튼 연결
-    var cards = box.querySelectorAll('.lcard');
-    for (var c = 0; c < cards.length; c++) bindCard(cards[c]);
+    $('#cntOpen').textContent = String(open.length);
+    $('#cntMine').textContent = String(mineOpen.length + closedBids.length);
+    setBadge($('#tbOpen'), open.length);
+    setBadge($('#tbMine'), mineOpen.length + closedBids.length);
+    setBadge($('#tbResult'), resultListings.length + closedBids.length);
+
+    renderOpenPanel(open);
+    renderMinePanel(mineOpen, closedBids);
+    renderResultPanel(resultListings, closedBids);
+    applyTab();
+  }
+
+  function applyTab() {
+    $$('#tabbar button').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === state.tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('#roomWrap .panel').forEach(function (p) {
+      p.hidden = p.getAttribute('data-panel') !== state.tab;
+    });
+  }
+
+  function setTab(tab) {
+    if (state.tab === tab) return;
+    state.tab = tab;
+    applyTab();
+    window.scrollTo(0, 0);
+  }
+
+  /* ───────── 카드 바인딩 ───────── */
+
+  function bindCards(box) {
+    $$('.lcard', box).forEach(bindCard);
   }
 
   function bindCard(card) {
-    var priceEl = card.querySelector('.bid-price');
-    var memoEl = card.querySelector('.bid-memo');
-    var prevEl = card.querySelector('.bidprev');
-    var errEl = card.querySelector('.biderr');
-    var btn = card.querySelector('.bidbtn');
     var listingId = card.getAttribute('data-id');
+    var isDemo = card.getAttribute('data-demo') === '1';
+    var priceEl = $('.bid-price', card);
+    var memoEl = $('.bid-memo', card);
+    var prevEl = $('.pprev', card);
+    var errEl = $('.biderr', card);
+    var btn = $('.bidbtn', card);
+    var steps = $$('.step', card);
+    if (!priceEl || !btn) return;
 
-    function wonFromInput() {
-      var digits = priceEl.value.replace(/[^0-9]/g, '');
-      if (!digits) return 0;
-      return Math.round(Number(digits) * 10000);
+    function manOf() {
+      var d = digits(priceEl.value);
+      if (!d) return 0;
+      return Math.min(MAX_MAN, Math.round(Number(d)));
     }
-    function updatePrev() {
-      var won = wonFromInput();
-      prevEl.textContent = won > 0 ? ('= ' + FDP.fmtMan(won)) : '';
+
+    function update() {
+      var man = manOf();
+      prevEl.textContent = man > 0 ? ('= ' + man.toLocaleString('ko-KR') + '만 원') : '';
+      for (var i = 0; i < steps.length; i++) steps[i].disabled = !(man > 0);
     }
+
     priceEl.addEventListener('input', function () {
-      var digits = priceEl.value.replace(/[^0-9]/g, '').slice(0, 9);
-      var pos = priceEl.selectionStart;
-      if (priceEl.value !== digits) priceEl.value = digits;
-      updatePrev();
-      // 입력값이 지워지면 미리보기도 즉시 비움
-      if (pos === 0 && digits === '') prevEl.textContent = '';
+      var d = digits(priceEl.value).replace(/^0+(?=\d)/, '').slice(0, 5);
+      if (priceEl.value !== d) priceEl.value = d;
+      errEl.hidden = true;
+      update();
     });
-    updatePrev();
+
+    for (var s = 0; s < steps.length; s++) {
+      steps[s].addEventListener('click', function () {
+        var man = manOf();
+        if (!(man > 0)) return;
+        var delta = Number(this.getAttribute('data-step')) || 0;
+        var next = man + delta;
+        if (next < 0) next = STEP_MIN;
+        if (next > MAX_MAN) next = MAX_MAN;
+        priceEl.value = String(next);
+        errEl.hidden = true;
+        update();
+      });
+    }
+
+    update();
 
     btn.addEventListener('click', function () {
       errEl.hidden = true;
-      var won = wonFromInput();
-      if (!(won > 0)) {
+      var man = manOf();
+      if (!(man > 0)) {
         errEl.textContent = '입찰가를 만원 단위 숫자로 입력해 주세요. (예: 4150)';
         errEl.hidden = false;
         priceEl.focus();
         return;
       }
+      var memo = memoEl ? memoEl.value.trim() : '';
+      var won = man * 10000;
+
+      if (isDemo) {
+        var cur = state.demoBids[listingId];
+        state.demoBids[listingId] = {
+          bid_price: won, memo: memo,
+          created_at: cur && cur.created_at ? cur.created_at : nowShort()
+        };
+        FDP.toast('예시 미리보기 · 실제 입찰은 전송되지 않았어요');
+        var y0 = window.scrollY;
+        renderRoom();
+        window.scrollTo(0, y0);
+        return;
+      }
+
       btn.disabled = true;
       var oldLabel = btn.textContent;
       btn.textContent = '입찰 중...';
@@ -446,9 +959,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
         code: state.code,
         listing_id: listingId,
         bid_price: won,
-        memo: memoEl.value.trim()
+        memo: memo
       }).then(function (res) {
-        // 내 입찰 목록 갱신
         var bid = res.bid;
         var replaced = false;
         for (var i = 0; i < state.bids.length; i++) {
@@ -456,7 +968,9 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
         }
         if (!replaced) state.bids.push(bid);
         FDP.toast((res.updated ? '입찰가 수정 완료 · ' : '입찰 완료 · ') + FDP.fmtMan(bid.bid_price));
+        var y = window.scrollY;
         renderRoom();
+        window.scrollTo(0, y);
       }).catch(function (err) {
         errEl.textContent = (err && err.message) || '입찰에 실패했어요. 잠시 후 다시 시도해 주세요.';
         errEl.hidden = false;
@@ -466,11 +980,157 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     });
   }
 
-  /* ───── 시작: 저장된 코드가 있으면 바로 입장 ───── */
+  /* ───────── 게이트 / 입장 ───────── */
+
+  function gateErr(msg) {
+    var el = $('#gateErr');
+    var inp = $('#codeInput');
+    if (!msg) { el.hidden = true; el.textContent = ''; inp.classList.remove('bad'); return; }
+    el.textContent = msg;
+    el.hidden = false;
+    inp.classList.add('bad');
+  }
+
+  function showGate() {
+    document.body.setAttribute('data-view', 'gate');
+    $('#roomWrap').hidden = true;
+    $('#gateWrap').hidden = false;
+    $('#tabbar').hidden = true;
+    $('#codeChip').hidden = true;
+    $('#gateErr').hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  function showRoom() {
+    document.body.setAttribute('data-view', 'room');
+    $('#gateWrap').hidden = true;
+    $('#roomWrap').hidden = false;
+    $('#tabbar').hidden = false;
+    $('#codeChip').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  var codeInput = $('#codeInput');
+  codeInput.addEventListener('input', function () {
+    var v = digits(codeInput.value).slice(0, 4);
+    if (codeInput.value !== v) codeInput.value = v;
+    if (!$('#gateErr').hidden) gateErr('');
+  });
+  codeInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); $('#gateBtn').click(); } });
+
+  $('#gateBtn').addEventListener('click', function () {
+    var code = digits(codeInput.value);
+    if (code.length !== 4) { gateErr('상사 코드 4자리를 입력해 주세요.'); codeInput.focus(); return; }
+    gateErr('');
+    enter(code, { auto: false });
+  });
+
+  var entering = false;
+  function enter(code, opts) {
+    opts = opts || {};
+    if (entering) return;
+    entering = true;
+    var btn = $('#gateBtn');
+    var old = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = '확인 중...';
+
+    FDP.getDealerData(code).then(function (data) {
+      state.code = code;
+      state.dealer = data.dealer || null;
+      state.listings = safeListings(data.listings);
+      state.bids = safeBids(data.bids);
+      state.serverTime = data.server_time || '';
+      state.demo = false;
+      state.demoBids = {};
+      for (var k in SAMPLE_BIDS) { if (Object.prototype.hasOwnProperty.call(SAMPLE_BIDS, k)) state.demoBids[k] = SAMPLE_BIDS[k]; }
+      state.tab = 'open';
+      FDP.saveDealerCode(code);
+      codeInput.classList.remove('bad');
+      showRoom();
+      renderRoom();
+    }).catch(function (err) {
+      var msg = (err && err.message) || '입장에 실패했어요.';
+      if (opts.auto) {
+        FDP.saveDealerCode('');
+        state.code = ''; state.dealer = null; state.listings = []; state.bids = [];
+        showGate();
+        gateErr(msg + ' 상사 코드를 다시 입력해 주세요.');
+      } else {
+        gateErr(msg);
+      }
+    }).then(function () {
+      entering = false;
+      btn.disabled = false;
+      btn.innerHTML = old;
+    });
+  }
+
+  function refresh(silent) {
+    if (!state.code || !state.dealer) return;
+    var btn = $('#refreshBtn');
+    btn.disabled = true;
+    FDP.getDealerData(state.code).then(function (data) {
+      state.dealer = data.dealer || state.dealer;
+      state.listings = safeListings(data.listings);
+      state.bids = safeBids(data.bids);
+      state.serverTime = data.server_time || '';
+      var y = window.scrollY;
+      renderRoom();
+      if (!silent) FDP.toast('최신 매물로 새로고침했어요');
+      window.scrollTo(0, y);
+    }).catch(function (err) {
+      if (!silent) FDP.toast((err && err.message) || '새로고침에 실패했어요');
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+
+  $('#refreshBtn').addEventListener('click', function () { refresh(false); });
+
+  function logout() {
+    FDP.saveDealerCode('');
+    state.code = ''; state.dealer = null; state.listings = []; state.bids = [];
+    state.demo = false; state.demoBids = {}; state.tab = 'open';
+    codeInput.value = '';
+    gateErr('');
+    showGate();
+    try { codeInput.focus(); } catch (e) { }
+  }
+
+  $('#codeChip').addEventListener('click', logout);
+
+  /* ───────── 탭 · 예시 토글 (위임) ───────── */
+
+  $('#tabbar').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-tab]') : null;
+    if (!b) return;
+    setTab(b.getAttribute('data-tab'));
+  });
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-demo-toggle]') : null;
+    if (t) {
+      state.demo = t.getAttribute('data-demo-toggle') === '1';
+      if (state.demo && state.listings.some(function (l) { return l.status === 'open'; })) state.demo = false;
+      var y = window.scrollY;
+      renderRoom();
+      window.scrollTo(0, y);
+      if (state.demo) {
+        var bar = $('.demobar');
+        if (bar && bar.scrollIntoView) { try { bar.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { } }
+      }
+      return;
+    }
+    var g = ev.target.closest ? ev.target.closest('[data-goto-tab]') : null;
+    if (g) { setTab(g.getAttribute('data-goto-tab')); }
+  });
+
+  /* ───────── 시작: 저장된 코드가 있으면 바로 입장 ───────── */
   var saved = FDP.savedDealerCode();
   if (saved.length === 4) {
     codeInput.value = saved;
-    enter(saved, false);
+    enter(saved, { auto: true });
   }
 })();
 </script>
