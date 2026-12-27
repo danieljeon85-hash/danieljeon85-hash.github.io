@@ -88,6 +88,9 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .app.blue .go{ color:var(--blue-ink); }
 .app.green .go{ color:var(--green-ink); }
 .app.amber .go{ color:var(--amber-ink); }
+.app.cobalt .go{ color:var(--blue-ink); }
+.app-ico.pipe-ico{ display:grid; place-items:center; background:radial-gradient(120% 120% at 82% 0%, rgba(28,105,212,.55), rgba(28,105,212,0) 62%), #08111F; color:#F7FAFF; border:1px solid rgba(8,17,31,.14); }
+.pipe-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .app ul{ margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; }
 .app li{ font-size:12.5px; color:var(--muted); padding-left:12px; position:relative; }
 .app li::before{ content:""; position:absolute; left:2px; top:7px; width:4px; height:4px; border-radius:50%; background:var(--faint); }
@@ -107,6 +110,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .st-row .k{ font-weight:700; display:flex; align-items:center; gap:8px; min-width:0; }
 .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
 .dot.blue{ background:var(--blue); } .dot.green{ background:var(--green); } .dot.amber{ background:var(--amber); }
+.dot.navy{ background:var(--obsidian); }
 .st-row .v{ color:var(--sub); font-weight:700; white-space:nowrap; }
 .hint{ margin-top:10px; font-size:12px; color:var(--muted); line-height:1.55; }
 .hint code{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; background:var(--fill); padding:1px 5px; border-radius:6px; }
@@ -145,7 +149,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   .info-grid{ display:grid; grid-template-columns:1fr; gap:14px; align-items:start; }
 }
 @media (min-width:1024px){
-  .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
   .grid > .app:last-child:nth-child(odd){ grid-column:auto; }
   .info-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .portal{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:24px; align-items:center; padding:18px 22px; }
@@ -162,14 +166,14 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   <div class="appbar-in">
     <span class="bpsmark">BPS</span>
     <h1>For Daniel's Partners</h1>
-    <span class="who">매입 · 판매 · 입찰</span>
+    <span class="who">매입 · 판매 · 입찰 · 현황판</span>
   </div>
 </header>
 
 <main class="wrap">
 
   <section class="hero">
-    <h2>BMW · MINI BPS 3종 데스크</h2>
+    <h2>BMW · MINI BPS 3종 데스크 · 매입·출고 현황판</h2>
     <p>매입·판매·입찰 업무를 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
   </section>
 
@@ -234,6 +238,23 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
       <span class="go">입찰 데스크 열기 →</span>
     </a>
 
+    <a class="app cobalt" href="./pipeline/">
+      <div class="app-top">
+        <span class="app-ico pipe-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        </span>
+        <span class="app-tag blue">현황판</span>
+      </div>
+      <h3>매입·출고<br>현황판</h3>
+      <p>주·월간 실적 · 출고 감사 문자 · 보증 D-60까지 한 화면에서.</p>
+      <ul>
+        <li>매입 6단계 · 출고 5단계 원탭 이동</li>
+        <li>출고 완료 &amp; 감사 문자 · 1% 할인 계산</li>
+        <li>고객 케어 3단계 (D+0 · 10개월 D-60 · 2~3년 기변)</li>
+      </ul>
+      <span class="go">현황판 열기 →</span>
+    </a>
+
   </section>
 
   <div class="info-grid">
@@ -256,9 +277,10 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
       <div class="st-row"><span class="k"><span class="dot blue"></span>매입 데스크 (보관함 · 기록)</span><span class="v" id="stPurchase">—</span></div>
       <div class="st-row"><span class="k"><span class="dot green"></span>판매 데스크 (저장 견적)</span><span class="v" id="stSales">—</span></div>
       <div class="st-row"><span class="k"><span class="dot amber"></span>입찰 데스크 (입찰 일지)</span><span class="v" id="stBid">—</span></div>
+      <div class="st-row"><span class="k"><span class="dot navy"></span>매입·출고 현황판 (파이프라인)</span><span class="v" id="stPipeline">—</span></div>
     </div>
 
-    <p class="hint">세 앱은 <code>ucd:</code>·<code>bps:</code> / <code>bpss:</code> / <code>bpsb:</code> 처럼 앱마다 다른 저장소 이름을 써서 서로 영향을 주지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 기록도 지워집니다.</p>
+    <p class="hint">네 목록은 <code>ucd:</code>·<code>bps:</code> / <code>bpss:</code> / <code>bpsb:</code> / <code>fdp:pipeline:v1</code> 처럼 서로 다른 저장소 이름을 써서 영향을 주지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 기록도 지워집니다. 현황판 기록은 하단 <b>전체 초기화</b>에 포함되지 않으니 현황판 안의 JSON 백업을 쓰세요.</p>
     <button type="button" class="btn danger" id="resetAll">이 기기의 BPS 저장 기록 전체 초기화</button>
   </section>
   </div>
@@ -347,6 +369,11 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     // 입찰: 입찰 일지(bpsb:bid:)
     var bN = countKeys(['bpsb:bid:']);
     $('#stBid').textContent = bN + '건';
+
+    // 매입·출고 현황판: 파이프라인(fdp:pipeline:v1)
+    var pipe = readJSON('fdp:pipeline:v1', null);
+    var pipeN = pipe && Array.isArray(pipe.items) ? pipe.items.length : 0;
+    $('#stPipeline').textContent = pipeN + '건';
   }
 
   var armTimer = null;

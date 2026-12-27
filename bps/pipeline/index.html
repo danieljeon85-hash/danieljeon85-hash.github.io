@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#08111F">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="매입·출고 현황판">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<title>For Daniel's Partners — 매입·출고 현황판</title>
+<style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  /* 시안 A · BMW · MINI Showroom Minimal — obsidian / cobalt / hairline */
+  --obsidian:#08111F; --obsidian-2:#0A1424; --cobalt:#1C69D4; --cobalt-ink:#1453AD; --cobalt-weak:#E9F1FC;
+  --surface:#F3F5F8; --bg:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
+  --ink:#08111F; --text:#08111F; --sub:#5C6B80; --muted:#6B7A8E; --faint:#8E9CAF;
+  --blue:#1C69D4; --blue-ink:#1453AD; --blue-weak:#E9F1FC;
+  --green:#0E7A55; --green-ink:#0A6A49; --green-bg:#E8F5EF; --green-line:#B4DDCB;
+  --amber:#B86A00; --amber-ink:#7A4700; --amber-weak:#FFF4DC; --amber-line:#F0DCA8;
+  --red:#C2271B; --red-ink:#B42318; --red-weak:#FDECEB;
+  --r:12px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(8,17,31,.05), 0 6px 18px -8px rgba(8,17,31,.14);
+  color-scheme:light;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--surface); -webkit-text-size-adjust:100%; }
+body{
+  background:var(--surface); color:var(--ink);
+  font-family:'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size:15px; line-height:1.45; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:calc(36px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.modal-open{ overflow:hidden; }
+h1,h2,h3,h4,p{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+
+/* ───────── appbar ───────── */
+.appbar{ position:sticky; top:0; z-index:30; background:rgba(8,17,31,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 11px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
+.appbar-in{ max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:10px; }
+.bpsmark{ width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F7FAFF; display:grid; place-items:center; font-size:9.5px; font-weight:700; letter-spacing:.05em; flex:none; }
+.bpsmark:active{ transform:scale(.96); }
+.appbar h1{ font-size:16px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.appbar .who{ font-size:12px; color:#B4C6DD; font-weight:600; white-space:nowrap; flex:none; }
+@media (max-width:389px){ .appbar .who{ display:none; } }
+
+.wrap{ max-width:1120px; margin:0 auto; padding:10px 16px 28px; display:flex; flex-direction:column; gap:12px; }
+
+/* ───────── 공통 컨트롤 ───────── */
+.seg{ display:inline-flex; background:var(--fill); border-radius:10px; padding:3px; gap:2px; min-width:0; }
+.seg-btn{ min-height:34px; padding:0 11px; border-radius:8px; font-size:12px; font-weight:700; color:var(--sub); white-space:nowrap; transition:background .14s ease, color .14s ease; }
+.seg-btn.on{ background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(8,17,31,.14); }
+
+.badge{ display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:99px; font-size:11px; font-weight:700; white-space:nowrap; line-height:1.4; }
+.badge.blue{ background:var(--blue-weak); color:var(--blue-ink); }
+.badge.amber{ background:var(--amber-weak); color:var(--amber-ink); }
+.badge.green{ background:var(--green-bg); color:var(--green-ink); }
+.badge.gray{ background:var(--fill); color:var(--sub); }
+.badge.sample{ background:#EEF0F3; color:#44505F; border:1px dashed #AEB9C7; }
+
+.chip{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:8px; background:var(--fill); color:var(--sub); line-height:1.35; }
+.chip.amber{ background:var(--amber-weak); color:var(--amber-ink); }
+.chip.blue{ background:var(--blue-weak); color:var(--blue-ink); }
+.chip.green{ background:var(--green-bg); color:var(--green-ink); }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:0 13px; border-radius:10px; font-size:13px; font-weight:800; background:var(--fill); color:var(--ink); border:1px solid transparent; text-align:center; line-height:1.25; transition:transform .12s ease-out, opacity .12s ease-out; }
+.btn:active{ transform:scale(.97); }
+.btn.sm{ min-height:38px; padding:0 11px; font-size:12.5px; }
+.btn.primary{ background:var(--cobalt); color:#fff; }
+.btn.line{ background:var(--card); border-color:var(--line); }
+.btn.danger{ background:var(--red-weak); color:var(--red-ink); }
+.btn.armed{ background:var(--red); color:#fff; }
+.btn.wide{ width:100%; }
+.btn[disabled]{ opacity:.38; pointer-events:none; }
+.linkbtn{ font-size:12px; font-weight:700; color:var(--sub); padding:8px 6px; min-height:36px; white-space:nowrap; }
+.linkbtn.danger{ color:var(--red-ink); }
+.linkbtn.danger.armed{ font-weight:800; text-decoration:underline; }
+
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; min-width:0; }
+
+/* ───────── 상단 요약 (obsidian) ───────── */
+.summary{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(90% 70% at 88% -12%, rgba(28,105,212,.30) 0%, rgba(28,105,212,0) 60%),
+    radial-gradient(70% 55% at 4% 112%, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 65%),
+    var(--obsidian);
+  color:#F7FAFF; border-radius:14px; padding:16px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 24px 44px -22px rgba(8,17,31,.55);
+  display:flex; flex-direction:column; gap:12px; min-width:0;
+}
+.sum-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.sum-kicker{ display:block; font-size:10px; font-weight:700; letter-spacing:.1em; color:#7FA6D9; }
+.sum-head h2{ font-size:17px; font-weight:800; letter-spacing:-.025em; margin-top:2px; }
+.summary .seg{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10); }
+.summary .seg-btn{ color:#B4C6DD; min-height:32px; }
+.summary .seg-btn.on{ background:#F7FAFF; color:var(--obsidian); box-shadow:none; }
+
+.kpis{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.kpi{ background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:10px 12px 9px; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.kpi-l{ font-size:11px; font-weight:600; color:#9DB3CE; letter-spacing:.01em; }
+.kpi-vw{ display:flex; align-items:baseline; gap:3px; min-width:0; }
+.kpi-v{ font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.2; color:#fff; }
+.kpi-u{ font-size:12px; font-weight:700; color:#B4C6DD; }
+.kpi-sub{ font-size:10.5px; color:#8AA2BF; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.d60{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10); border-radius:10px; padding:9px 12px; color:#F7FAFF; transition:background .14s ease; }
+.d60:active{ transform:scale(.99); }
+.d60.alert{ background:linear-gradient(90deg, rgba(255,178,60,.20), rgba(255,178,60,.05)); border-color:rgba(255,196,92,.46); }
+.d60-ic{ width:32px; height:32px; border-radius:9px; background:rgba(28,105,212,.30); display:grid; place-items:center; flex:none; color:#DCEBFF; }
+.d60.alert .d60-ic{ background:rgba(255,178,60,.25); color:#FFE2B0; }
+.d60-tx{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.d60-tx b{ font-size:13px; font-weight:700; letter-spacing:-.01em; }
+.d60-tx small{ font-size:10.5px; color:#9DB3CE; font-weight:600; line-height:1.4; }
+.d60.alert .d60-tx small{ color:#E3C48F; }
+.d60-nw{ display:flex; align-items:baseline; gap:2px; flex:none; }
+.d60-n{ font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1; }
+.d60-nw small{ font-size:11px; font-weight:700; color:#B4C6DD; }
+.d60-go{ color:#7F97B5; font-size:11px; flex:none; }
+
+.bars{ display:flex; flex-direction:column; gap:12px; }
+.bargrp{ min-width:0; }
+.bargrp-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:700; color:#C9D8EA; margin-bottom:5px; }
+.bargrp-h small{ font-size:10px; color:#7F97B5; font-weight:600; white-space:nowrap; }
+.bars-row{ display:grid; grid-template-columns:repeat(var(--n,6), minmax(0,1fr)); gap:6px; }
+.bar{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
+.bar-n{ font-size:11px; font-weight:800; color:#fff; line-height:14px; height:14px; }
+.bar.zero .bar-n{ color:#6F87A6; }
+.bar-track{ width:100%; max-width:34px; height:34px; border-radius:5px; background:rgba(255,255,255,.07); display:flex; align-items:flex-end; overflow:hidden; }
+.bar-fill{ width:100%; background:linear-gradient(180deg,#5AA2F5 0%,#1C69D4 100%); border-radius:5px; }
+.bar.zero .bar-fill{ background:rgba(255,255,255,.16); }
+.bar-l{ font-size:9.5px; font-weight:600; color:#9DB3CE; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; letter-spacing:-.03em; line-height:1.3; }
+.sum-note{ font-size:10px; color:#6F87A6; font-weight:600; }
+
+/* ───────── 탭 바 ───────── */
+.tabs{ display:flex; flex-direction:column; gap:8px; }
+.tabs .seg{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; width:100%; background:var(--card); border:1px solid var(--line); padding:4px; border-radius:12px; box-shadow:var(--shadow); }
+.tabs .seg-btn{ min-height:40px; font-size:13px; padding:0 4px; }
+.tabs .seg-btn.on{ background:var(--obsidian); color:#fff; box-shadow:none; }
+.newbtn{ width:100%; min-height:46px; font-size:13.5px; }
+
+/* ───────── 뷰 / 단계 그룹 ───────── */
+.view{ display:flex; flex-direction:column; gap:14px; }
+.stageblk{ display:flex; flex-direction:column; gap:8px; }
+.stage-head{ display:flex; align-items:center; gap:8px; padding:2px; }
+.stage-no{ width:22px; height:22px; border-radius:50%; background:var(--blue-weak); color:var(--blue-ink); font-size:11.5px; font-weight:800; display:grid; place-items:center; flex:none; }
+.stage-head h3{ font-size:14px; font-weight:800; letter-spacing:-.02em; }
+.stage-cnt{ font-size:11.5px; font-weight:700; color:var(--sub); background:var(--fill); border-radius:99px; padding:2px 8px; }
+.stage-hint{ font-size:11.5px; color:var(--amber-ink); background:var(--amber-weak); border:1px solid var(--amber-line); border-radius:8px; padding:7px 10px; line-height:1.55; }
+.stage-hint b{ font-weight:800; }
+.cards{ display:grid; grid-template-columns:1fr; gap:10px; }
+
+/* ───────── 카드 ───────── */
+.pcard{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.pc-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.pc-tags{ display:flex; flex-wrap:wrap; gap:5px; min-width:0; }
+.pc-margin{ flex:none; text-align:right; line-height:1.15; }
+.pc-margin b{ display:block; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+.pc-margin small{ font-size:10.5px; font-weight:700; color:var(--sub); white-space:nowrap; }
+.pc-margin.urgent b{ color:var(--amber-ink); }
+.pc-name{ font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; }
+.pc-phone{ font-size:12px; font-weight:600; color:var(--sub); margin-left:6px; letter-spacing:0; }
+.pc-car{ font-size:13px; font-weight:600; color:var(--ink); line-height:1.5; }
+.pc-car .dim{ color:var(--sub); font-weight:600; }
+.pc-meta{ display:flex; flex-wrap:wrap; gap:5px 6px; }
+.pc-memo{ font-size:12.5px; color:var(--sub); background:var(--fill); border-radius:8px; padding:7px 9px; line-height:1.5; }
+.pc-actions{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px; }
+.pc-actions .step{ flex:1 1 0; min-width:0; }
+.pc-actions .step + .step{ margin-left:0; }
+.completebtn{ width:100%; min-height:46px; font-size:13.5px; letter-spacing:-.01em; }
+.tradein{ display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--muted); }
+
+/* 1% 할인 계산기 (details) */
+.calc{ font-size:12px; }
+.calc summary{ cursor:pointer; font-weight:700; color:var(--blue-ink); padding:5px 0; list-style:none; display:flex; align-items:center; gap:4px; min-height:32px; font-size:12.5px; }
+.calc summary::-webkit-details-marker{ display:none; }
+.calc summary::before{ content:"▸"; font-size:10px; }
+.calc[open] summary::before{ content:"▾"; }
+.calc-box{ background:var(--fill); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
+.calc-in{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--sub); }
+.calc-in input{ flex:1; min-width:0; min-height:38px; padding:6px 9px; border:1px solid #D3DCE8; border-radius:8px; background:#fff; font-family:inherit; font-size:13.5px; font-weight:700; color:var(--ink); -webkit-appearance:none; appearance:none; outline:none; }
+.calc-in input:focus{ border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.calc-out{ font-size:12.5px; font-weight:700; color:var(--sub); line-height:1.5; }
+.calc-out b{ color:var(--ink); font-weight:800; }
+
+/* 빈 상태 */
+.empty{ background:var(--card); border:1px dashed var(--line); border-radius:var(--r); padding:26px 16px; text-align:center; font-size:13px; color:var(--sub); line-height:1.65; }
+.empty b{ color:var(--ink); }
+.empty .btn{ margin-top:12px; }
+.d60-lead{ font-size:12.5px; color:var(--sub); line-height:1.6; padding:0 2px; }
+.d60-lead b{ color:var(--ink); }
+
+/* ───────── 고객 케어 3단계 ───────── */
+.care-head{ display:flex; flex-direction:column; gap:8px; }
+.pills{ display:flex; flex-wrap:wrap; gap:6px; }
+.pill{ min-height:36px; padding:0 12px; border-radius:99px; background:var(--card); border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--sub); display:inline-flex; align-items:center; gap:4px; white-space:nowrap; transition:background .14s ease, color .14s ease; }
+.pill.on{ background:var(--obsidian); border-color:var(--obsidian); color:#fff; }
+.miles{ display:flex; flex-direction:column; gap:8px; }
+.mile{ border:1px solid var(--line-soft); border-radius:10px; padding:10px 11px; display:flex; flex-direction:column; gap:6px; background:#FAFBFD; min-width:0; }
+.mile.due{ border-color:var(--amber-line); background:#FFFBF2; }
+.mile.done{ background:var(--fill); }
+.mile-head{ display:flex; align-items:center; gap:8px; min-width:0; }
+.mile-tag{ flex:none; font-size:10.5px; font-weight:800; letter-spacing:.01em; padding:4px 8px; border-radius:7px; background:var(--obsidian); color:#fff; white-space:nowrap; }
+.mile-tag.m300{ background:var(--cobalt); }
+.mile-tag.m730{ background:var(--green-ink); }
+.mile-title{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.mile-title b{ font-size:13px; font-weight:800; letter-spacing:-.015em; line-height:1.3; }
+.mile-title small{ font-size:11px; font-weight:600; color:var(--sub); line-height:1.4; }
+.mile-note{ font-size:12px; color:var(--sub); line-height:1.5; }
+.mile-note b{ color:var(--ink); font-weight:700; }
+.mile-btns{ display:flex; gap:6px; flex-wrap:wrap; }
+.mile-btns .btn{ min-height:38px; font-size:12px; }
+.chip.ew{ cursor:pointer; }
+.chip.ew:active{ transform:scale(.97); }
+
+.checkrow{ position:relative; display:flex; align-items:flex-start; gap:9px; background:var(--fill); border:1px solid var(--line-soft); border-radius:10px; padding:10px 11px; cursor:pointer; margin-bottom:12px; }
+.checkrow input{ position:absolute; left:11px; top:10px; width:24px; height:24px; margin:0; opacity:0; cursor:pointer; }
+.checkbox-ui{ width:22px; height:22px; border-radius:6px; border:1.5px solid #C3CEDC; background:#fff; flex:none; display:grid; place-items:center; margin-top:1px; transition:background .12s ease, border-color .12s ease; pointer-events:none; }
+.checkbox-ui::after{ content:""; width:11px; height:6px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translate(1px,-1.5px); opacity:0; }
+.checkrow input:checked + .checkbox-ui{ background:var(--cobalt); border-color:var(--cobalt); }
+.checkrow input:checked + .checkbox-ui::after{ opacity:1; }
+.checkrow input:focus-visible + .checkbox-ui{ box-shadow:0 0 0 3px rgba(28,105,212,.2); }
+.check-tx{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.check-tx b{ font-size:13px; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+.check-tx small{ font-size:11px; font-weight:600; color:var(--sub); line-height:1.45; }
+
+/* ───────── 데이터 관리 ───────── */
+.data-card{ display:flex; flex-direction:column; gap:8px; }
+.data-card h3{ font-size:14.5px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
+.note{ font-size:12px; color:var(--sub); line-height:1.6; }
+.note code{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; background:var(--fill); padding:1px 5px; border-radius:5px; }
+.data-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.data-btns .btn{ min-height:42px; font-size:12.5px; padding:0 8px; }
+
+.foot{ text-align:center; font-size:11.5px; color:var(--faint); padding:4px 6px 0; line-height:1.65; }
+
+/* ───────── 토스트 ───────── */
+.toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#191F28; color:#fff; padding:10px 16px; border-radius:12px; font-size:13px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
+.toast.on{ opacity:1; }
+
+/* ───────── 모달 (바텀시트 → PC 중앙) ───────── */
+.overlay{ position:fixed; inset:0; z-index:100; background:rgba(8,17,31,.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); display:flex; align-items:flex-end; justify-content:center; }
+.sheet{
+  background:var(--card); width:100%; max-width:580px; max-height:92vh; overflow-y:auto;
+  border-radius:18px 18px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 44px rgba(8,17,31,.35); display:flex; flex-direction:column; gap:10px;
+  -webkit-overflow-scrolling:touch;
+}
+.sheet-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sheet-head h3{ font-size:17px; font-weight:800; letter-spacing:-.025em; }
+.x{ width:36px; height:36px; border-radius:50%; background:var(--fill); color:var(--sub); font-size:13px; font-weight:700; display:grid; place-items:center; flex:none; }
+
+.fl{ display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:700; color:var(--sub); min-width:0; }
+.fl input[type=text], .fl input[type=tel], .fl input[type=date], .fl select, .fl textarea{
+  display:block; width:100%; min-width:0; min-height:44px; padding:9px 11px;
+  border:1px solid #D3DCE8; border-radius:10px; background:#fff; color:var(--ink);
+  font-family:inherit; font-size:15px; font-weight:600; letter-spacing:-.01em; line-height:1.4;
+  -webkit-appearance:none; appearance:none; outline:none;
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+.fl select{ padding-right:30px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236B7A8E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 11px center; background-size:11px; }
+.fl textarea{ resize:vertical; min-height:74px; line-height:1.5; }
+.fl input::placeholder, .fl textarea::placeholder{ color:var(--faint); font-weight:600; }
+.fl input:focus, .fl select:focus, .fl textarea:focus{ border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.fl .seg{ width:100%; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:3px; border:1px solid var(--line); }
+.fl .seg-btn{ min-height:36px; font-size:13px; }
+.fl .seg-btn.on{ background:var(--obsidian); color:#fff; box-shadow:none; }
+
+.fl-row{ display:grid; grid-template-columns:1fr; gap:10px; }
+.fl-row.two{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.fl-row.three{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.fl-row.three > label:nth-child(3){ grid-column:1 / -1; }
+.f-hint{ font-size:11px; font-weight:600; color:var(--sub); line-height:1.5; }
+.f-hint b{ color:var(--amber-ink); font-weight:800; }
+.calcbox{ font-size:12.5px; font-weight:700; color:var(--blue-ink); background:var(--blue-weak); border-radius:10px; padding:9px 11px; line-height:1.55; }
+.calcbox b{ font-weight:800; color:var(--ink); }
+.chiprow{ display:flex; flex-wrap:wrap; gap:6px; }
+.sheet-actions{ display:flex; gap:8px; margin-top:4px; }
+.sheet-actions .btn{ flex:1; min-height:48px; }
+.sheet-actions .btn.danger{ flex:0 0 auto; }
+
+/* 메시지 모달 */
+.msg-info{ background:var(--fill); border-radius:10px; padding:10px 12px; display:grid; gap:4px; font-size:12.5px; }
+.msg-row{ display:flex; justify-content:space-between; gap:10px; }
+.msg-row .k{ color:var(--sub); font-weight:600; flex:none; }
+.msg-row .v{ font-weight:700; text-align:right; min-width:0; overflow-wrap:anywhere; }
+.msg-row.strong .v{ color:var(--blue-ink); }
+#msgText{ width:100%; min-height:250px; padding:11px 12px; border:1px solid #D3DCE8; border-radius:10px; background:#fff; font-family:inherit; font-size:13.5px; line-height:1.62; font-weight:500; color:var(--ink); resize:vertical; outline:none; letter-spacing:-.01em; }
+#msgText:focus{ border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+#msgWarranty{ display:block; width:100%; min-height:42px; padding:8px 11px; border:1px solid #D3DCE8; border-radius:10px; background:#fff; font-family:inherit; font-size:13.5px; font-weight:700; color:var(--ink); outline:none; -webkit-appearance:none; appearance:none; }
+#msgWarranty:focus{ border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(28,105,212,.12); }
+.msg-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.msg-actions .btn{ min-height:48px; font-size:13.5px; }
+.msg-actions .btn.primary{ grid-column:1 / -1; }
+.msg-note{ font-size:11px; color:var(--muted); line-height:1.55; }
+
+/* ───────── 반응형: 폴드(≥680) · 태블릿(≥980) · PC ───────── */
+@media (min-width:680px){
+  .wrap{ padding:14px 20px 32px; gap:14px; }
+  .summary{ padding:20px; gap:14px; }
+  .sum-head h2{ font-size:19px; }
+  .kpis{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+  .kpi-v{ font-size:26px; }
+  .bars{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
+  .tabs{ flex-direction:row; align-items:center; }
+  .tabs .seg{ flex:1; }
+  .newbtn{ width:auto; flex:none; padding:0 20px; }
+  .data-btns{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .fl-row.three{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .fl-row.three > label:nth-child(3){ grid-column:auto; }
+  .overlay{ align-items:center; padding:24px; }
+  .sheet{ border-radius:16px; padding:20px 22px; max-height:88vh; }
+  .msg-actions{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .msg-actions .btn.primary{ grid-column:auto; }
+}
+@media (min-width:980px){
+  .cards{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .pcard{ padding:16px; }
+}
+@media (max-width:359px){
+  .kpi-v{ font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="bpsmark" href="../" aria-label="For Daniel's Partners 허브로">BPS</a>
+    <h1>매입·출고 현황판</h1>
+    <span class="who">전영진 과장</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═════ 상단 요약 대시보드 ═════ -->
+  <section class="summary" aria-label="현황 요약">
+    <div class="sum-head">
+      <div>
+        <span class="sum-kicker">BMW · MINI BPS</span>
+        <h2>매입·출고 현황 요약</h2>
+      </div>
+      <div class="seg" id="periodSeg" role="group" aria-label="기간 선택">
+        <button type="button" class="seg-btn" data-period="week">이번 주</button>
+        <button type="button" class="seg-btn on" data-period="month">이번 달</button>
+        <button type="button" class="seg-btn" data-period="all">전체</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <span class="kpi-l">매입 건수</span>
+        <span class="kpi-vw"><span class="kpi-v" id="kPurchase">0</span><span class="kpi-u">건</span></span>
+        <span class="kpi-sub" id="kPurchaseSub">매입 파이프라인</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-l">출고 건수</span>
+        <span class="kpi-vw"><span class="kpi-v" id="kDelivery">0</span><span class="kpi-u">건</span></span>
+        <span class="kpi-sub" id="kDeliverySub">출고 완료 기준</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-l">진행 중</span>
+        <span class="kpi-vw"><span class="kpi-v" id="kActive">0</span><span class="kpi-u">건</span></span>
+        <span class="kpi-sub" id="kActiveSub">매입 + 출고</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-l">예상·확정 마진 합계</span>
+        <span class="kpi-vw"><span class="kpi-v" id="kMargin">0</span><span class="kpi-u">만</span></span>
+        <span class="kpi-sub" id="kMarginSub">확정 0 · 예상 0</span>
+      </div>
+    </div>
+
+    <button type="button" class="d60" id="d60Btn" aria-label="고객 케어 3단계 현황 보기">
+      <span class="d60-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M12 8.2v4.1l2.6 1.6"/></svg>
+      </span>
+      <span class="d60-tx">
+        <b>보증 만료 D-60 예정</b>
+        <small id="d60Sub">10개월(+300일) 0건 · 2~3년 기변(+730일) 0건 · 30일 이내 또는 도래</small>
+      </span>
+      <span class="d60-nw"><span class="d60-n" id="d60Cnt">0</span><small>건</small></span>
+      <span class="d60-go" aria-hidden="true">›</span>
+    </button>
+
+    <div class="bars" id="bars"></div>
+    <p class="sum-note">KPI는 선택 기간 기준 · 단계별 막대와 고객 케어 카운트는 전체 기준</p>
+  </section>
+
+  <!-- ═════ 탭 + 신규 등록 ═════ -->
+  <nav class="tabs" aria-label="현황판 보기 전환">
+    <div class="seg" role="tablist" aria-label="현황판 탭">
+      <button type="button" class="seg-btn on" data-tab="purchase" role="tab" aria-selected="true">매입 현황</button>
+      <button type="button" class="seg-btn" data-tab="delivery" role="tab" aria-selected="false">출고 현황</button>
+      <button type="button" class="seg-btn" data-tab="d60" role="tab" aria-selected="false">고객 케어 3단계</button>
+    </div>
+    <button type="button" class="btn primary newbtn" data-act="new" id="newBtn">+ 신규 등록</button>
+  </nav>
+
+  <!-- ═════ 뷰 3종 ═════ -->
+  <section id="viewPurchase" class="view" aria-label="매입 현황"></section>
+  <section id="viewDelivery" class="view" aria-label="출고 현황" hidden></section>
+  <section id="viewD60" class="view" aria-label="고객 케어 3단계" hidden></section>
+
+  <!-- ═════ 데이터 관리 ═════ -->
+  <section class="card data-card" aria-label="데이터 관리">
+    <h3>데이터 관리 · 이 기기 전용 저장</h3>
+    <p class="note">기록은 <b>이 기기·이 브라우저의 비공개 저장소</b>(localStorage <code>fdp:pipeline:v1</code>)에만 저장됩니다. 기기나 브라우저를 바꾸면 남지 않으니 <b>JSON 백업</b>을 받아 두세요. 구글 시트 동기화는 1월에 선택 연동 예정입니다.</p>
+    <div class="data-btns">
+      <button type="button" class="btn line" id="csvBtn">CSV 다운로드 (UTF-8 BOM)</button>
+      <button type="button" class="btn line" id="jsonBtn">JSON 내보내기</button>
+      <button type="button" class="btn line" id="importBtn">JSON 가져오기</button>
+      <button type="button" class="btn danger" id="clearSampleBtn">예시 지우기</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </section>
+
+  <p class="foot">For Daniel's Partners · BMW · MINI BPS 매입·출고 현황판 (비공개 업무용 · 검색 비노출)<br>자동 문자 발송(SOLAPI)은 연동 후 연결됩니다 · 담당 전영진 과장</p>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═════ 신규 등록 / 수정 모달 ═════ -->
+<div class="overlay" id="editOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="sheet-head">
+      <h3 id="editTitle">신규 등록</h3>
+      <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="editForm" novalidate>
+      <div class="fl-row two" style="margin-bottom:10px;">
+        <label class="fl">구분
+          <div class="seg" id="fPipelineSeg" role="group" aria-label="매입/출고 구분">
+            <button type="button" class="seg-btn" data-pipe="purchase">매입</button>
+            <button type="button" class="seg-btn" data-pipe="delivery">출고</button>
+          </div>
+        </label>
+        <label class="fl">단계
+          <select id="fStage"></select>
+        </label>
+      </div>
+      <div class="fl-row two" style="margin-bottom:10px;">
+        <label class="fl">고객명<input type="text" id="fName" placeholder="예: 홍길동" autocomplete="off"></label>
+        <label class="fl">연락처 (선택)<input type="tel" id="fPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+      </div>
+      <label class="fl" style="margin-bottom:10px;">차종<input type="text" id="fModel" placeholder="예: BMW X3 20d xDrive" autocomplete="off"></label>
+      <div class="fl-row three" style="margin-bottom:10px;">
+        <label class="fl">연식<input type="text" id="fYear" inputmode="numeric" placeholder="예: 2022"></label>
+        <label class="fl">주행 (km)<input type="text" id="fKm" inputmode="numeric" placeholder="예: 45200"></label>
+        <label class="fl">색상·옵션<input type="text" id="fColor" placeholder="예: 블랙 / 파노라마"></label>
+      </div>
+      <div class="fl-row two" style="margin-bottom:6px;">
+        <label class="fl">매입유형
+          <select id="fBuyType">
+            <option value="">선택 없음</option>
+            <option value="일반매입">일반매입</option>
+            <option value="데모카">데모카</option>
+            <option value="랜딩">랜딩</option>
+            <option value="비딩">비딩</option>
+          </select>
+        </label>
+        <label class="fl">구매유형 (출고 기준)
+          <select id="fPurchaseType">
+            <option value="">선택 없음</option>
+            <option value="리스">리스</option>
+            <option value="할부">할부</option>
+            <option value="현금">현금</option>
+          </select>
+        </label>
+      </div>
+      <p class="f-hint" id="fPurchaseHint" hidden style="margin-bottom:8px;">현금·할부(비리스) 선택 → 카드에 <b>구청 이전등록 서류 확인</b> 리마인더 배지가 자동으로 붙어요.</p>
+      <div class="fl-row three" style="margin-bottom:10px;">
+        <label class="fl">신차파트너 (선택)<input type="text" id="fPartner" placeholder="예: 김민수 주임" autocomplete="off"></label>
+        <label class="fl">마진 (만원)<input type="text" id="fMargin" inputmode="decimal" placeholder="예: 120"></label>
+        <label class="fl">구매차량가 (만원)<input type="text" id="fCarPrice" inputmode="decimal" placeholder="예: 5450"></label>
+      </div>
+      <div class="calcbox" id="fCalcOut" style="margin-bottom:10px;" aria-live="polite">재구매 1% 할인: 구매차량가를 입력하면 10만 원 단위 절삭 결과를 자동 계산해 드려요.</div>
+      <label class="fl" id="fDeliveryWrap" style="margin-bottom:10px;">출고일
+        <input type="date" id="fDeliveryDate">
+        <span class="f-hint">비워 두면 <b>출고 완료</b> 단계를 누를 때 오늘 날짜로 자동 입력되고, 출고일 기준 보증 만료일(+1년) · 10개월 D-60(+300일) · 2~3년 기변(+730일)이 자동 계산됩니다.</span>
+      </label>
+      <label class="fl" style="margin-bottom:10px;">특이사항 메모
+        <textarea id="fMemo" rows="3" placeholder="예: 타이어 2본 교체 · 선팅 쿠폰 안내"></textarea>
+      </label>
+      <label class="checkrow" id="fEwWrap" for="fEw">
+        <input type="checkbox" id="fEw">
+        <span class="checkbox-ui" aria-hidden="true"></span>
+        <span class="check-tx"><b>최초 구매 시 보증연장(EW) 가입함</b><small>미가입(기본보증) → 10개월 D-60 문자에 2년 보증연장(EW) 구매 안내 · 가입완료 → 안부·점검 예약 안내만</small></span>
+      </label>
+      <div class="chiprow" style="margin-bottom:12px;">
+        <span class="chip">중고 트레이드인 안내 · 고객 혜택 없음</span>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="fDelete" hidden>삭제</button>
+        <button type="button" class="btn" data-close>취소</button>
+        <button type="submit" class="btn primary" id="fSave">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═════ 출고 완료 & 감사 문자 모달 ═════ -->
+<div class="overlay" id="msgOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+    <div class="sheet-head">
+      <h3 id="msgTitle">출고 완료 &amp; 감사 문자</h3>
+      <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="msg-info" id="msgInfo"></div>
+    <label class="fl">BPS 기본 보증 문구 (수정 가능)
+      <input type="text" id="msgWarranty" value="" autocomplete="off">
+    </label>
+    <label class="fl">감사 문자 내용 (수정 가능)
+      <textarea id="msgText" rows="12"></textarea>
+    </label>
+    <div class="msg-actions">
+      <a class="btn primary" id="msgSms" href="sms:">문자 앱 바로 열기 (sms:)</a>
+      <button type="button" class="btn line" id="msgCopy">문구 복사</button>
+      <button type="button" class="btn" data-close>닫기</button>
+    </div>
+    <p class="msg-note">지금은 문자 앱이 열리면 내용이 채워진 채로 열려요(기기에 따라 붙여넣기). 자동 발송은 SOLAPI 연동 후 연결됩니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ═════════════ 상수 ═════════════ */
+  var STORE_KEY = 'fdp:pipeline:v1';
+  var SIGNER = '전영진 과장';
+  var PHONE = '010-4083-3205';
+  var DEFAULT_WARRANTY = '5년/10만km 이내 차량 기준 1년/2만km';
+  var STAGES = {
+    purchase: ['접수/문의', '시세·입찰', '매입 확정', '검수/이전', '상품화', '광고 완료'],
+    delivery: ['문의/상담', '리스심사·계약', '이전·서류', '출고 준비', '출고 완료']
+  };
+  var BAR_LABELS = {
+    purchase: ['접수/문의', '시세·입찰', '매입 확정', '검수/이전', '상품화', '광고 완료'],
+    delivery: ['상담', '심사·계약', '이전·서류', '출고 준비', '출고 완료']
+  };
+  var BUY_TYPES = ['일반매입', '데모카', '랜딩', '비딩'];
+  var PURCHASE_TYPES = ['리스', '할부', '현금'];
+
+  var state = { items: [], tab: 'purchase', period: 'month', careFilter: 'all' };
+  var armDel = null, armTimer = null;
+  var editState = { id: null, pipeline: 'purchase' };
+  var fDeleteArmed = false;
+  var msgCtx = null;
+  var toastTimer = null;
+
+  /* ═════════════ 유틸 ═════════════ */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function str(v) { return String(v === null || v === undefined ? '' : v).trim(); }
+  function numOrBlank(v) {
+    if (v === null || v === undefined || v === '') return '';
+    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : '';
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseYmd(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function todayYmd() { return ymd(today0()); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function addYears(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setFullYear(x.getFullYear() + n); return x; }
+  function daysFromToday(s) {
+    var d = parseYmd(s); if (!d) return null;
+    return Math.round((d.getTime() - today0().getTime()) / 86400000);
+  }
+  function genId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function fmtManNum(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '—';
+    return (Math.round(n * 10) / 10).toLocaleString('ko-KR');
+  }
+  function fmtManWon(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '—';
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '만 원';
+  }
+  function fmtKm(v) {
+    var digits = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, '');
+    if (!digits) return '';
+    return Number(digits).toLocaleString('ko-KR') + 'km';
+  }
+
+  /* ═════════════ 토스트 / 복사 ═════════════ */
+  function toast(msg, ms) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 2400);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+    } catch (e) { }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* ═════════════ 계산 로직 ═════════════ */
+  /* 재구매 1% 할인: 구매차량가(만원) → 1% → 10만 원 단위 절삭 */
+  function calcDiscount(v) {
+    var p = Number(String(v === null || v === undefined ? '' : v).replace(/[^0-9.]/g, ''));
+    if (!isFinite(p) || p <= 0) return null;
+    var one = p / 100;                       // 만원
+    var cut = Math.floor(one / 10) * 10;     // 만원, 10만 원 단위 절삭
+    return { price: p, one: one, cut: cut };
+  }
+  function calcResultHtml(v) {
+    var r = calcDiscount(v);
+    if (!r) return '<span class="dim">구매차량가를 만원 단위로 입력하세요 (예: 5450)</span>';
+    return '1% = <b>' + fmtManWon(r.one) + '</b> → 10만 원 단위 절삭 <b>' + fmtManWon(r.cut) + '</b>';
+  }
+
+  /* 고객 케어 3단계 마일스톤 (출고일 기준)
+   *  · D+0 (±0일): 출고 당일 감사 인사 + 사고차 입고 안내
+   *  · 10개월 (+300일): 보증 만료 D-60 — 기본보증이면 점검 + 2년 보증연장(EW) 구매 안내 / EW 가입완료면 안부·점검 예약 안내
+   *  · 2~3년 기변 (+730일): 월 납입료 큰 차이 없는 기변 가능성 + 재구매 1% 할인(10만 원 단위 절삭)
+   *  · 보증 만료일은 출고일 +1년 */
+  function milestonesOf(it) {
+    if (!it || it.pipeline !== 'delivery') return null;
+    var del = parseYmd(it.deliveryDate);
+    if (!del) return null;
+    var m300 = ymd(addDays(del, 300));
+    var m730 = ymd(addDays(del, 730));
+    var expiry = ymd(addYears(del, 1));
+    return {
+      delivery: it.deliveryDate, expiry: expiry, m300: m300, m730: m730,
+      d0: daysFromToday(it.deliveryDate), d300: daysFromToday(m300), d730: daysFromToday(m730), dExpiry: daysFromToday(expiry)
+    };
+  }
+  /* 30일 이내 또는 도래(지난 뒤 60일까지) */
+  function isDueWithin(d) { return d !== null && d <= 30 && d >= -60; }
+  function mileStatus(days) {
+    if (days > 30) return { cls: 'blue', txt: '예정 · D-' + days };
+    if (days > 0) return { cls: 'amber', txt: '임박 · D-' + days };
+    if (days === 0) return { cls: 'amber', txt: '오늘 · 지금 발송' };
+    if (days >= -60) return { cls: 'amber', txt: '도래 · D+' + Math.abs(days) };
+    return { cls: 'gray', txt: '지남 · D+' + Math.abs(days) };
+  }
+  function nextCare(m) {
+    var cands = [];
+    if (m.d0 >= 0) cands.push({ k: 'm0', d: m.d0, name: 'D+0 출고 감사' });
+    cands.push({ k: 'm300', d: m.d300, name: '10개월 보증 D-60' });
+    cands.push({ k: 'm730', d: m.d730, name: '2~3년 기변' });
+    // 1) 지금 케어 대상(30일 이내 또는 도래 60일 이내) 중 가장 급한 일정
+    var due = cands.filter(function (a) { return a.d <= 30 && a.d >= -60; });
+    if (due.length) {
+      due.sort(function (a, b) { return a.d - b.d; });
+      var x = due[0];
+      return { k: x.k, d: x.d, name: x.name, urgent: true };
+    }
+    // 2) 아직 안 온 다음 일정
+    var up = cands.filter(function (a) { return a.d > 30; });
+    if (up.length) {
+      up.sort(function (a, b) { return a.d - b.d; });
+      return up[0];
+    }
+    return { k: 'm730', d: m.d730, name: '2~3년 기변', past: true };
+  }
+  function isDone(it) { return it.stage >= STAGES[it.pipeline].length - 1; }
+  function itemDate(it) {
+    if (it.pipeline === 'delivery' && it.stage === STAGES.delivery.length - 1 && it.deliveryDate) return it.deliveryDate;
+    return it.createdAt || '';
+  }
+  function inPeriod(it, period) {
+    if (period === 'all') return true;
+    var d = parseYmd(itemDate(it)); if (!d) return false;
+    var t = today0();
+    if (period === 'week') {
+      var dow = (t.getDay() + 6) % 7; // 월요일 시작
+      var mon = addDays(t, -dow), sun = addDays(mon, 6);
+      return d.getTime() >= mon.getTime() && d.getTime() <= sun.getTime();
+    }
+    return d.getFullYear() === t.getFullYear() && d.getMonth() === t.getMonth();
+  }
+  function isNonLease(it) { return it.purchaseType === '현금' || it.purchaseType === '할부'; }
+  function carShort(it) {
+    var m = str(it.carModel);
+    if (!m) return '';
+    return it.carYear ? (m + ' (' + it.carYear + ')') : m;
+  }
+  function carLine(it) {
+    var parts = [];
+    if (it.carModel) parts.push(str(it.carModel));
+    if (it.carYear) parts.push(/^\d{4}$/.test(it.carYear) ? it.carYear + '년' : it.carYear);
+    if (it.carKm) parts.push(fmtKm(it.carKm));
+    if (it.carColor) parts.push(str(it.carColor));
+    return parts;
+  }
+
+  /* ═════════════ 저장소 ═════════════ */
+  function normItem(raw) {
+    var pipeline = raw && raw.pipeline === 'delivery' ? 'delivery' : 'purchase';
+    var n = STAGES[pipeline].length;
+    var st = parseInt(raw && raw.stage, 10);
+    if (!isFinite(st)) st = 0;
+    st = Math.max(0, Math.min(n - 1, st));
+    return {
+      id: raw && raw.id ? String(raw.id) : genId(),
+      pipeline: pipeline,
+      stage: st,
+      sample: !!(raw && raw.sample),
+      createdAt: /^\d{4}-\d{2}-\d{2}$/.test((raw && raw.createdAt) || '') ? raw.createdAt : todayYmd(),
+      updatedAt: (raw && raw.updatedAt) || new Date().toISOString(),
+      name: str(raw && raw.name),
+      phone: str(raw && raw.phone),
+      carModel: str(raw && raw.carModel),
+      carYear: str(raw && raw.carYear),
+      carKm: str(raw && raw.carKm),
+      carColor: str(raw && raw.carColor),
+      buyType: raw && BUY_TYPES.indexOf(raw.buyType) >= 0 ? raw.buyType : '',
+      purchaseType: raw && PURCHASE_TYPES.indexOf(raw.purchaseType) >= 0 ? raw.purchaseType : '',
+      ewPurchased: !!(raw && raw.ewPurchased),
+      partner: str(raw && raw.partner),
+      margin: numOrBlank(raw && raw.margin),
+      memo: str(raw && raw.memo),
+      deliveryDate: /^\d{4}-\d{2}-\d{2}$/.test((raw && raw.deliveryDate) || '') ? raw.deliveryDate : '',
+      carPrice: numOrBlank(raw && raw.carPrice)
+    };
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, seeded: true, savedAt: new Date().toISOString(), items: state.items }));
+    } catch (e) { }
+  }
+  function buildSamples() {
+    var t = today0();
+    var mStart = new Date(t.getFullYear(), t.getMonth(), 1);
+    var s2Date = addDays(t, -12);
+    if (s2Date.getTime() < mStart.getTime()) s2Date = mStart;
+    // 출고 완료 예시 2건: 10개월(+300일) D-60 알림일 기준으로 출고일 역산
+    var delBase = addDays(t, -291);   // 기본보증(EW 미가입) → +300일 = 오늘 +9일 (임박)
+    var delEw = addDays(t, -302);     // EW 가입완료 → +300일 = 오늘 −2일 (도래)
+    var nowIso = new Date().toISOString();
+    return [
+      {
+        id: 'sample-p1', pipeline: 'purchase', stage: 1, sample: true,
+        createdAt: ymd(t), updatedAt: nowIso,
+        name: '홍길동', phone: '',
+        carModel: 'BMW X3 20d xDrive', carYear: '2022', carKm: '45200', carColor: '블랙 / 파노라마',
+        buyType: '일반매입', purchaseType: '', ewPurchased: false, partner: '',
+        margin: 120, memo: '1차 시세 완료 · 입찰 2곳 회신 대기', deliveryDate: '', carPrice: ''
+      },
+      {
+        id: 'sample-p2', pipeline: 'purchase', stage: 5, sample: true,
+        createdAt: ymd(s2Date), updatedAt: nowIso,
+        name: '이몽룡', phone: '',
+        carModel: 'MINI Cooper S 5도어', carYear: '2023', carKm: '21500', carColor: '브리티시 레이싱 그린',
+        buyType: '데모카', purchaseType: '', ewPurchased: false, partner: '김민수 주임',
+        margin: 85, memo: '데모카 중복 광고 — SK엔카 1곳만 노출', deliveryDate: '', carPrice: ''
+      },
+      {
+        id: 'sample-d1', pipeline: 'delivery', stage: 3, sample: true,
+        createdAt: ymd(t), updatedAt: nowIso,
+        name: '성춘향', phone: '',
+        carModel: 'BMW 520i M 스포츠', carYear: '2026', carKm: '0', carColor: '카본 블랙 / 드라이빙 어시스턴트',
+        buyType: '', purchaseType: '할부', ewPurchased: false, partner: '김민수 주임',
+        margin: 150, memo: '구청 이전등록 서류 확인 후 출고일 확정', deliveryDate: '', carPrice: 5450
+      },
+      {
+        id: 'sample-d2', pipeline: 'delivery', stage: 4, sample: true,
+        createdAt: ymd(addDays(delBase, -14)), updatedAt: nowIso,
+        name: '변학도', phone: '',
+        carModel: 'BMW i4 eDrive40', carYear: '2025', carKm: '8200', carColor: '미네랄 화이트',
+        buyType: '', purchaseType: '리스', ewPurchased: false, partner: '김민수 주임',
+        margin: 210, memo: '기본보증(EW 미가입) · 10개월 D-60 점검 + 2년 EW 안내 예정', deliveryDate: ymd(delBase), carPrice: 4980
+      },
+      {
+        id: 'sample-d3', pipeline: 'delivery', stage: 4, sample: true,
+        createdAt: ymd(addDays(delEw, -14)), updatedAt: nowIso,
+        name: '심청', phone: '',
+        carModel: 'MINI Countryman S ALL4', carYear: '2025', carKm: '6150', carColor: '선셋 오렌지',
+        buyType: '', purchaseType: '할부', ewPurchased: true, partner: '김민수 주임',
+        margin: 130, memo: 'EW 가입완료 · 10개월 안부·점검 예약 안내', deliveryDate: ymd(delEw), carPrice: 4620
+      }
+    ];
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
+    if (raw) {
+      try {
+        var d = JSON.parse(raw);
+        var arr = d && Array.isArray(d.items) ? d.items : [];
+        state.items = arr.map(normItem);
+        return;
+      } catch (e) { }
+    }
+    state.items = buildSamples().map(normItem);
+    save();
+  }
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+
+  /* ═════════════ 요약 렌더 ═════════════ */
+  function computeKpis(period) {
+    var list = state.items.filter(function (x) { return inPeriod(x, period); });
+    var pCnt = 0, dCnt = 0, active = 0, mAll = 0, mConf = 0, mEst = 0;
+    list.forEach(function (x) {
+      if (x.pipeline === 'purchase') pCnt++;
+      if (x.pipeline === 'delivery' && isDone(x)) dCnt++;
+      if (!isDone(x)) active++;
+      var m = Number(x.margin);
+      if (x.margin !== '' && isFinite(m)) {
+        mAll += m;
+        if (x.pipeline === 'delivery' && isDone(x)) mConf += m; else mEst += m;
+      }
+    });
+    return { pCnt: pCnt, dCnt: dCnt, active: active, mAll: mAll, mConf: mConf, mEst: mEst };
+  }
+  function barsHtml(pipeline, label) {
+    var stages = STAGES[pipeline];
+    var counts = stages.map(function (_, i) {
+      return state.items.filter(function (x) { return x.pipeline === pipeline && x.stage === i; }).length;
+    });
+    var max = Math.max.apply(null, counts.concat([1]));
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var bars = counts.map(function (c, i) {
+      var h = c > 0 ? Math.max(6, Math.round(c / max * 34)) : 2;
+      return '<div class="bar' + (c === 0 ? ' zero' : '') + '" title="' + esc(stages[i] + ' · ' + c + '건') + '">' +
+        '<span class="bar-n">' + c + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="height:' + h + 'px"></span></span>' +
+        '<span class="bar-l">' + esc(BAR_LABELS[pipeline][i]) + '</span>' +
+        '</div>';
+    }).join('');
+    return '<div class="bargrp"><div class="bargrp-h"><span>' + label + ' ' + stages.length + '단계</span><small>' + total + '건 · 전체 기준</small></div>' +
+      '<div class="bars-row" style="--n:' + stages.length + '">' + bars + '</div></div>';
+  }
+  function renderSummary() {
+    var k = computeKpis(state.period);
+    $('#kPurchase').textContent = k.pCnt;
+    $('#kDelivery').textContent = k.dCnt;
+    $('#kActive').textContent = k.active;
+    $('#kMargin').textContent = fmtManNum(k.mAll);
+    $('#kMarginSub').textContent = '확정 ' + fmtManNum(k.mConf) + ' · 예상 ' + fmtManNum(k.mEst);
+    $('#kPurchaseSub').textContent = state.period === 'all' ? '전체 매입 파이프라인' : (state.period === 'week' ? '이번 주 등록' : '이번 달 등록');
+    $('#kDeliverySub').textContent = state.period === 'all' ? '전체 출고 완료' : (state.period === 'week' ? '이번 주 출고 완료' : '이번 달 출고 완료');
+    $('#kActiveSub').textContent = '완료 전 단계 · 매입+출고';
+
+    var due300 = 0, due730 = 0;
+    state.items.forEach(function (x) {
+      if (x.pipeline !== 'delivery' || !isDone(x)) return;
+      var mm = milestonesOf(x); if (!mm) return;
+      if (isDueWithin(mm.d300)) due300++;
+      if (isDueWithin(mm.d730)) due730++;
+    });
+    $('#d60Cnt').textContent = due300;
+    $('#d60Btn').classList.toggle('alert', due300 > 0 || due730 > 0);
+    $('#d60Sub').textContent = '10개월(+300일) ' + due300 + '건 · 2~3년 기변(+730일) ' + due730 + '건 · 30일 이내 또는 도래';
+
+    $('#bars').innerHTML = barsHtml('purchase', '매입') + barsHtml('delivery', '출고');
+
+    $$('#periodSeg .seg-btn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-period') === state.period);
+    });
+  }
+
+  /* ═════════════ 카드 렌더 ═════════════ */
+  function tagsHtml(it) {
+    var tags = [];
+    if (it.sample) tags.push('<span class="badge sample">[예시]</span>');
+    if (it.pipeline === 'purchase') {
+      if (it.buyType) tags.push('<span class="badge blue">' + esc(it.buyType) + '</span>');
+    } else {
+      if (it.purchaseType) tags.push('<span class="badge blue">' + esc(it.purchaseType) + '</span>');
+      if (isNonLease(it)) tags.push('<span class="badge amber">구청 이전등록 서류 확인</span>');
+    }
+    return tags.join('');
+  }
+
+  function calcDetailsHtml(it) {
+    var prefill = it.carPrice !== '' && it.carPrice !== null && isFinite(Number(it.carPrice)) ? String(Number(it.carPrice)) : '';
+    return '<details class="calc"><summary>재구매 1% 할인 계산기</summary>' +
+      '<div class="calc-box">' +
+      '<div class="calc-in"><span>구매차량가</span><input type="text" inputmode="decimal" class="calc-input" value="' + esc(prefill) + '" placeholder="예: 5450" aria-label="구매차량가 (만원)"><span>만원</span></div>' +
+      '<div class="calc-out">' + calcResultHtml(prefill) + '</div>' +
+      '</div></details>';
+  }
+
+  function cardHtml(it) {
+    var stages = STAGES[it.pipeline];
+    var last = stages.length - 1;
+    var m = milestonesOf(it);
+    var isLast = it.stage === last;
+    var marginVal = it.margin !== '' && it.margin !== null && isFinite(Number(it.margin)) ? fmtManNum(it.margin) + '만' : '—';
+    var marginLabel = (it.pipeline === 'delivery' && isLast) ? '확정 마진' : '예상 마진';
+
+    var h = [];
+    h.push('<article class="pcard" data-id="' + esc(it.id) + '">');
+    h.push('<div class="pc-top"><div class="pc-tags">' + tagsHtml(it) + '</div>' +
+      '<div class="pc-margin"><b>' + marginVal + '</b><small>' + marginLabel + '</small></div></div>');
+
+    // 이름 + 연락처
+    var nameLine = it.name ? esc(it.name) + ' 고객' : '이름 미입력';
+    h.push('<h4 class="pc-name">' + nameLine + (it.phone ? '<span class="pc-phone">' + esc(it.phone) + '</span>' : '') + '</h4>');
+
+    // 차량정보
+    var car = carLine(it);
+    if (car.length) {
+      h.push('<p class="pc-car">' + '<b>' + esc(car[0]) + '</b>' + (car.length > 1 ? ' <span class="dim">· ' + esc(car.slice(1).join(' · ')) + '</span>' : '') + '</p>');
+    }
+
+    // 메타 칩
+    var meta = [];
+    if (it.partner) meta.push('<span class="chip">신차파트너 ' + esc(it.partner) + '</span>');
+    if (it.pipeline === 'purchase') {
+      meta.push('<span class="chip">등록 ' + esc(it.createdAt) + '</span>');
+    } else {
+      if (it.deliveryDate) meta.push('<span class="chip green">출고일 ' + esc(it.deliveryDate) + '</span>');
+      if (isLast && m) {
+        var st = mileStatus(m.d300);
+        meta.push('<span class="badge ' + st.cls + '">10개월 D-60 · ' + esc(st.txt) + '</span>');
+        meta.push('<span class="chip">보증 만료(+1년) ' + esc(m.expiry) + '</span>');
+        meta.push('<span class="chip">10개월 알림 ' + esc(m.m300) + '</span>');
+      }
+      meta.push('<button type="button" class="chip ew ' + (it.ewPurchased ? 'green' : 'amber') + '" data-act="toggleEw" data-id="' + esc(it.id) + '" title="눌러서 보증연장(EW) 가입 여부 바꾸기">' +
+        (it.ewPurchased ? 'EW 가입완료' : '기본보증 · EW 미가입') + '</button>');
+    }
+    if (meta.length) h.push('<div class="pc-meta">' + meta.join('') + '</div>');
+
+    // 광고 완료 리마인더 (매입)
+    if (it.pipeline === 'purchase' && isLast) {
+      var adTxt = it.buyType === '데모카'
+        ? '데모카 중복 광고 · <b>SK엔카 1곳</b>'
+        : '내 개인매물 광고 · <b>4곳</b> (엔카·BMW·바바리안·K Car)';
+      h.push('<div class="stage-hint">' + adTxt + '</div>');
+    }
+
+    // 메모
+    if (it.memo) h.push('<p class="pc-memo">' + esc(it.memo) + '</p>');
+
+    // 출고 카드: 1% 할인 계산기 + 트레이드인 안내 칩
+    if (it.pipeline === 'delivery') {
+      h.push(calcDetailsHtml(it));
+      h.push('<div class="tradein"><span class="chip">중고 트레이드인 안내 · 고객 혜택 없음</span></div>');
+    }
+
+    // 핵심: 출고 완료 & 감사 문자 (출고 준비 / 출고 완료)
+    if (it.pipeline === 'delivery' && it.stage >= last - 1) {
+      h.push('<button type="button" class="btn primary completebtn" data-act="complete" data-id="' + esc(it.id) + '">' +
+        (isLast ? '출고 완료 &amp; 감사 문자 다시 보기' : '출고 완료 &amp; 감사 문자') + '</button>');
+    }
+
+    // 단계 이동 + 수정/삭제
+    var armed = armDel === it.id;
+    h.push('<div class="pc-actions">' +
+      '<button type="button" class="btn sm line step" data-act="prev" data-id="' + esc(it.id) + '"' + (it.stage === 0 ? ' disabled' : '') + '>← 이전 단계</button>' +
+      '<button type="button" class="btn sm line step" data-act="next" data-id="' + esc(it.id) + '"' + (isLast ? ' disabled' : '') + '>다음 단계 →</button>' +
+      '<button type="button" class="linkbtn" data-act="edit" data-id="' + esc(it.id) + '">수정</button>' +
+      '<button type="button" class="linkbtn danger' + (armed ? ' armed' : '') + '" data-act="del" data-id="' + esc(it.id) + '">' + (armed ? '정말 삭제' : '삭제') + '</button>' +
+      '</div>');
+
+    h.push('</article>');
+    return h.join('');
+  }
+
+  function byUpdatedDesc(a, b) {
+    var x = a.updatedAt || '', y = b.updatedAt || '';
+    return x < y ? 1 : x > y ? -1 : 0;
+  }
+
+  function renderPipeline(pipeline) {
+    var stages = STAGES[pipeline];
+    var box = pipeline === 'purchase' ? $('#viewPurchase') : $('#viewDelivery');
+    var items = state.items.filter(function (x) { return x.pipeline === pipeline; });
+    if (!items.length) {
+      box.innerHTML = '<div class="empty"><b>아직 등록된 ' + (pipeline === 'purchase' ? '매입' : '출고') + ' 건이 없어요.</b><br>' +
+        '‘+ 신규 등록’으로 첫 차량을 추가해 보세요.' +
+        '<div><button type="button" class="btn primary sm" data-act="new">+ 신규 등록</button></div></div>';
+      return;
+    }
+    var html = '';
+    stages.forEach(function (name, idx) {
+      var group = items.filter(function (x) { return x.stage === idx; }).sort(byUpdatedDesc);
+      if (!group.length) return;
+      html += '<section class="stageblk" data-stage="' + idx + '">';
+      html += '<div class="stage-head"><span class="stage-no">' + (idx + 1) + '</span><h3>' + esc(name) + '</h3><span class="stage-cnt">' + group.length + '건</span></div>';
+      if (pipeline === 'purchase' && idx === stages.length - 1) {
+        html += '<p class="stage-hint">광고 완료 체크 · 내 개인매물 <b>4곳</b>(엔카·BMW·바바리안·K Car) / 데모카 중복 <b>SK엔카 1곳</b></p>';
+      }
+      html += '<div class="cards">' + group.map(cardHtml).join('') + '</div>';
+      html += '</section>';
+    });
+    box.innerHTML = html;
+  }
+
+  function smsHref(it, text) {
+    var to = String(it.phone || '').replace(/[^0-9+]/g, '');
+    return 'sms:' + to + '?body=' + encodeURIComponent(text);
+  }
+
+  function renderCare() {
+    var box = $('#viewD60');
+    var f = state.careFilter || 'all';
+    var rows = state.items
+      .filter(function (x) { return x.pipeline === 'delivery' && isDone(x) && x.deliveryDate; })
+      .map(function (x) { return { it: x, m: milestonesOf(x) }; })
+      .filter(function (r) { return !!r.m; });
+
+    // 필터: 전체 / 10개월 / 2~3년 기변 / EW 가입완료 / 기본보증
+    var allCount = rows.length;
+    var ewCount = rows.filter(function (r) { return r.it.ewPurchased; }).length;
+    var baseCount = allCount - ewCount;
+    if (f === 'ew') rows = rows.filter(function (r) { return r.it.ewPurchased; });
+    if (f === 'base') rows = rows.filter(function (r) { return !r.it.ewPurchased; });
+    rows.sort(function (a, b) { return nextCare(a.m).d - nextCare(b.m).d; });
+
+    var due300 = 0, due730 = 0;
+    rows.forEach(function (r) { if (isDueWithin(r.m.d300)) due300++; if (isDueWithin(r.m.d730)) due730++; });
+
+    var filters = [
+      { k: 'all', label: '전체', n: allCount },
+      { k: 'm300', label: '10개월' },
+      { k: 'm730', label: '2~3년 기변' },
+      { k: 'ew', label: 'EW 가입완료', n: ewCount },
+      { k: 'base', label: '기본보증', n: baseCount }
+    ];
+    var pills = '<div class="pills" role="group" aria-label="고객 케어 필터">' + filters.map(function (x) {
+      return '<button type="button" class="pill' + (f === x.k ? ' on' : '') + '" data-carefilter="' + x.k + '" aria-pressed="' + (f === x.k ? 'true' : 'false') + '">' +
+        x.label + (x.n !== undefined ? ' <span class="n">' + x.n + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+
+    var head = '<div class="care-head">' +
+      '<p class="d60-lead"><b>고객 케어 3단계</b> — 출고 완료 고객을 <b>D+0 출고 감사 → 10개월 보증 만료 D-60 → 2~3년 기변</b> 일정으로 정리했어요. 지금 케어 대상: 10개월 D-60 <b>' + due300 + '건</b> · 2~3년 기변 <b>' + due730 + '건</b>.</p>' +
+      pills + '</div>';
+
+    if (!rows.length) {
+      var emptyHtml = (allCount === 0)
+        ? '<div class="empty"><b>고객 케어 대상이 없어요.</b><br>출고 현황에서 <b>출고 완료 &amp; 감사 문자</b>를 누르면 출고일 기준 D+0 · 10개월(+300일) · 2~3년 기변(+730일) 일정이 자동 계산되어 여기에 표시돼요.</div>'
+        : '<div class="empty"><b>이 필터에 해당하는 고객이 없어요.</b><br>다른 필터를 눌러 보세요.</div>';
+      box.innerHTML = head + emptyHtml;
+      return;
+    }
+
+    var cards = rows.map(function (r) {
+      var it = r.it, m = r.m;
+      var nx = nextCare(m);
+      var nxBig = nx.past ? '지남' : (nx.d >= 0 ? 'D-' + nx.d : 'D+' + Math.abs(nx.d));
+      var nxSub = nx.past ? '기변 시기 지남' : (nx.d < 0 ? (nx.name + ' 도래') : (nx.name + '까지'));
+      var tags = [];
+      if (it.sample) tags.push('<span class="badge sample">[예시]</span>');
+      tags.push(it.ewPurchased ? '<span class="badge green">EW 가입완료</span>' : '<span class="badge amber">기본보증</span>');
+      if (it.purchaseType) tags.push('<span class="badge blue">' + esc(it.purchaseType) + '</span>');
+
+      var kinds = (f === 'm300') ? ['m300'] : (f === 'm730' ? ['m730'] : ['m0', 'm300', 'm730']);
+      var miles = kinds.map(function (k) { return mileBlockHtml(it, m, k); }).join('');
+
+      var ewToggle = '<div class="pc-actions"><button type="button" class="chip ew ' + (it.ewPurchased ? 'green' : 'amber') + '" data-act="toggleEw" data-id="' + esc(it.id) + '" title="눌러서 보증연장(EW) 가입 여부 바꾸기">' +
+        (it.ewPurchased ? 'EW 가입완료 (눌러서 변경)' : '기본보증 · EW 미가입 (눌러서 변경)') + '</button></div>';
+
+      return '<article class="pcard care-card" data-id="' + esc(it.id) + '">' +
+        '<div class="pc-top"><div class="pc-tags">' + tags.join('') + '</div>' +
+        '<div class="pc-margin' + (nx.urgent ? ' urgent' : '') + '"><b>' + nxBig + '</b><small>' + esc(nxSub) + '</small></div></div>' +
+        '<h4 class="pc-name">' + (it.name ? esc(it.name) + ' 고객' : '이름 미입력') + (it.phone ? '<span class="pc-phone">' + esc(it.phone) + '</span>' : '') + '</h4>' +
+        '<p class="pc-car"><b>' + esc(it.carModel || '차종 미입력') + '</b>' + (it.carYear ? ' <span class="dim">· ' + esc(it.carYear) + '년</span>' : '') + ' <span class="dim">· 출고 ' + esc(m.delivery) + '</span></p>' +
+        '<div class="miles">' + miles + '</div>' +
+        ewToggle +
+        '</article>';
+    }).join('');
+
+    box.innerHTML = head + '<div class="cards">' + cards + '</div>';
+  }
+
+  function mileBlockHtml(it, m, kind) {
+    // kind: 'm0' (D+0) | 'm300' (10개월 · 보증 만료 D-60) | 'm730' (2~3년 기변)
+    var tag, title, sub, note, badgeCls, badgeTxt, msg;
+    if (kind === 'm0') {
+      tag = 'D+0';
+      title = '출고 당일 · 감사 인사';
+      sub = '출고일 ' + m.delivery;
+      note = '감사 인사 + <b>사고차 입고 안내</b> (보험 접수·공업사 이동 전 먼저 연락)';
+      if (m.d0 > 0) { badgeCls = 'blue'; badgeTxt = '출고 예정 · D-' + m.d0; }
+      else if (m.d0 === 0) { badgeCls = 'amber'; badgeTxt = '오늘 · 지금 발송'; }
+      else { badgeCls = 'green'; badgeTxt = '완료'; }
+      msg = thanksMessage(it, DEFAULT_WARRANTY);
+    } else if (kind === 'm300') {
+      tag = '10개월';
+      title = '보증 만료 D-60 · ' + (it.ewPurchased ? '안부·점검 안내' : '점검 + 2년 보증연장(EW)');
+      sub = '알림 예정일 ' + m.m300 + ' (+300일)';
+      note = it.ewPurchased
+        ? '<b>EW 가입완료</b> → 보증연장 멘트 없이 순수 안부 인사 + 점검·서비스센터 예약 도움 안내'
+        : '<b>기본보증</b> → 보증 만료 전 점검 안내 + 2년 보증연장(EW) 구매 안내';
+      var s3 = mileStatus(m.d300);
+      badgeCls = s3.cls; badgeTxt = s3.txt;
+      msg = m300Message(it, m);
+    } else {
+      tag = '2~3년 기변';
+      title = '기변 안내 · 재구매 1% 할인';
+      sub = '기변 예정일 ' + m.m730 + ' (+730일)';
+      note = '“월 납입료 큰 차이 없이 차량 교체(기변)가 가능할 수도” + <b>재구매 1% 할인(10만 원 단위 절삭)</b>';
+      var s4 = mileStatus(m.d730);
+      badgeCls = s4.cls; badgeTxt = s4.txt;
+      msg = m730Message(it, m);
+    }
+    var cls = (badgeCls === 'amber' ? ' due' : '') + (kind === 'm0' && m.d0 < 0 ? ' done' : '');
+    var btns = '';
+    if (kind === 'm0') {
+      btns += '<button type="button" class="btn sm primary" data-act="thanks" data-id="' + esc(it.id) + '">감사 문자 보기</button>';
+      btns += '<button type="button" class="btn sm line" data-act="carecopy" data-kind="m0" data-id="' + esc(it.id) + '">문구 복사</button>';
+    } else {
+      btns += '<button type="button" class="btn sm primary" data-act="carecopy" data-kind="' + kind + '" data-id="' + esc(it.id) + '">문구 복사</button>';
+    }
+    btns += '<a class="btn sm line" href="' + esc(smsHref(it, msg)) + '" aria-label="문자 앱 열기 (sms:)">문자 앱</a>';
+
+    return '<div class="mile' + cls + '" data-kind="' + kind + '">' +
+      '<div class="mile-head">' +
+      '<span class="mile-tag ' + kind + '">' + tag + '</span>' +
+      '<span class="mile-title"><b>' + title + '</b><small>' + esc(sub) + '</small></span>' +
+      '<span class="badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+      '</div>' +
+      '<p class="mile-note">' + note + '</p>' +
+      '<div class="mile-btns">' + btns + '</div>' +
+      '</div>';
+  }
+
+  function render() {
+    renderSummary();
+    renderPipeline('purchase');
+    renderPipeline('delivery');
+    renderCare();
+    $('#viewPurchase').hidden = state.tab !== 'purchase';
+    $('#viewDelivery').hidden = state.tab !== 'delivery';
+    $('#viewD60').hidden = state.tab !== 'd60';
+    $$('.tabs [data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === state.tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  /* ═════════════ 메시지 문구 ═════════════ */
+  function thanksMessage(it, warrantyText) {
+    var nm = it.name ? it.name + ' 고객님' : '고객님';
+    var car = carShort(it);
+    var m = milestonesOf(it);
+    var L = [];
+    L.push('안녕하세요, ' + nm + '!');
+    L.push('BMW · MINI BPS ' + SIGNER + '입니다.');
+    L.push('');
+    L.push(car ? ('[' + car + '] 출고를 무사히 마쳐 진심으로 감사드립니다.') : '차량 출고를 무사히 마쳐 진심으로 감사드립니다.');
+    L.push('');
+    L.push('[BPS 기본 보증 안내]');
+    L.push('BPS 기본 보증: ' + str(warrantyText) + ' 보증이 적용됩니다.');
+    if (m) {
+      L.push('보증 만료일: ' + m.expiry);
+      L.push('출고 10개월(' + m.m300 + ')에 보증 만료 D-60 안내 문자를 드릴 예정입니다.');
+    }
+    L.push('');
+    L.push('[사고차 입고 안내]');
+    L.push('운행 중 접촉·사고가 나면 보험 접수나 공업사 이동 전에 편하게 저한테 먼저 연락 주세요. 공식 센터 사고차 입고부터 대차·수리까지 제가 바로 챙겨 드리겠습니다!');
+    L.push('');
+    L.push('앞으로도 차량 관리나 궁금한 점이 있으시면 언제든 편하게 연락 주세요.');
+    L.push('감사합니다.');
+    L.push('');
+    L.push(SIGNER);
+    L.push(PHONE);
+    return L.join('\n');
+  }
+
+  /* 10개월 (+300일) · 보증 만료 D-60
+   *  · ewPurchased === false (기본보증) → 보증 만료 전 점검 안내 + 2년 보증연장(EW) 구매 안내
+   *  · ewPurchased === true  (EW 가입완료) → 보증연장 멘트 없이 순수 안부 인사 + 점검/서비스센터 예약 도움 안내 */
+  function m300Message(it, m) {
+    var nm = it.name ? it.name + ' 고객님' : '고객님';
+    var car = carShort(it);
+    var L = [];
+    L.push('안녕하세요, ' + nm + '!');
+    L.push('BMW · MINI BPS ' + SIGNER + '입니다.');
+    L.push('');
+    if (it.ewPurchased) {
+      L.push('잘 지내고 계신가요? 구입하신 차량은 만족스럽게 타고 계실지 궁금해서 안부 인사 드립니다.');
+      L.push('');
+      L.push('출고하신 지 10개월 정도 되어, 편하게 점검 한 번 받아 보시면 좋을 시기예요.');
+      if (car) L.push('- 차종: ' + car);
+      L.push('- 출고일: ' + m.delivery);
+      L.push('');
+      L.push('공식 서비스센터 점검 예약이 필요하시면 말씀만 주세요. 편한 날짜와 시간에 맞춰 제가 바로 예약을 도와드리겠습니다.');
+      L.push('운행 중 궁금한 점이 있으실 때도 언제든 편하게 연락 주세요.');
+    } else {
+      L.push('구입하신 차량의 BPS 기본 보증 만료가 다가와 안내드립니다.');
+      if (car) L.push('- 차종: ' + car);
+      L.push('- 출고일: ' + m.delivery);
+      L.push('- 기본 보증 만료 예정일: ' + m.expiry);
+      L.push('');
+      L.push('[보증 만료 전 점검 안내]');
+      L.push('보증 만료 전에 공식 서비스센터에서 점검을 받아 보시길 권해드립니다. 차량 상태를 미리 확인해 두시면 보증 기간 안에 필요한 조치를 받으실 수 있어요.');
+      L.push('');
+      L.push('[2년 보증연장(EW) 구매 안내]');
+      L.push('보증 만료 후에도 안심하고 운행하실 수 있도록 2년 보증연장(EW) 상품을 안내드립니다. 관심 있으시면 편하게 회신 주세요. 조건과 비용을 자세히 안내해 드리겠습니다.');
+    }
+    L.push('');
+    L.push('편하신 시간에 연락 주시면 바로 도와드리겠습니다.');
+    L.push('');
+    L.push(SIGNER);
+    L.push(PHONE);
+    return L.join('\n');
+  }
+
+  /* 2~3년 기변 (+730일 · 24개월): 월 납입료 큰 차이 없는 기변 가능성 + 재구매 1% 할인(10만 원 단위 절삭) */
+  function m730Message(it, m) {
+    var nm = it.name ? it.name + ' 고객님' : '고객님';
+    var car = carShort(it);
+    var L = [];
+    L.push('안녕하세요, ' + nm + '!');
+    L.push('BMW · MINI BPS ' + SIGNER + '입니다.');
+    L.push('');
+    L.push('구입하신 차량이 출고 2년에 가까워져 인사드립니다.');
+    if (car) L.push('- 차종: ' + car);
+    L.push('- 출고일: ' + m.delivery);
+    L.push('');
+    L.push('[월 납입료 큰 차이 없이 차량 교체(기변)가 가능할 수도 있어요]');
+    L.push('지금 타고 계신 차량의 시세와 다음 차량 조건에 따라, 월 납입료 큰 차이 없이 차량을 교체(기변)하실 수도 있습니다. 조건에 따라 달라지니 편하게 상담해 보세요.');
+    L.push('');
+    L.push('[재구매 1% 할인]');
+    var r = calcDiscount(it.carPrice);
+    if (r) {
+      L.push('재구매·기변 시 구매차량가의 1%를 할인해 드립니다(10만 원 단위 절삭). 구매차량가 ' + fmtManWon(r.price) + ' 기준 1% = ' + fmtManWon(r.one) + ' → 10만 원 단위 절삭 ' + fmtManWon(r.cut) + ' 할인!');
+    } else {
+      L.push('재구매·기변 시 구매차량가의 1%를 할인해 드립니다(10만 원 단위 절삭).');
+    }
+    L.push('');
+    L.push('기변 조건이 궁금하시면 편하신 시간에 연락 주세요. 현재 차량 시세와 함께 바로 계산해 드리겠습니다.');
+    L.push('');
+    L.push(SIGNER);
+    L.push(PHONE);
+    return L.join('\n');
+  }
+  function careMessage(it, kind, m) {
+    if (kind === 'm0') return thanksMessage(it, DEFAULT_WARRANTY);
+    if (kind === 'm300') return m300Message(it, m);
+    return m730Message(it, m);
+  }
+
+  /* ═════════════ 모달 열기/닫기 ═════════════ */
+  function syncModalBody() {
+    var anyOpen = !$('#editOverlay').hidden || !$('#msgOverlay').hidden;
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+  function openOverlay(sel) {
+    $(sel).hidden = false;
+    syncModalBody();
+  }
+  function closeOverlay(sel) {
+    $(sel).hidden = true;
+    syncModalBody();
+  }
+  function closeAllOverlays() {
+    $('#editOverlay').hidden = true;
+    $('#msgOverlay').hidden = true;
+    msgCtx = null;
+    syncModalBody();
+  }
+
+  /* ═════════════ 감사 문자 모달 ═════════════ */
+  function msgRow(k, v, strong) {
+    return '<div class="msg-row' + (strong ? ' strong' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+  }
+  function refreshMsgSms() {
+    if (!msgCtx) return;
+    var text = $('#msgText').value;
+    $('#msgSms').setAttribute('href', smsHref(msgCtx.it, text));
+  }
+  function openThanksModal(it) {
+    if (!it) return;
+    var m = milestonesOf(it);
+    msgCtx = { it: it, m: m };
+    var info = [];
+    info.push(msgRow('고객명', it.name || '—'));
+    info.push(msgRow('차종', carShort(it) || '—'));
+    info.push(msgRow('출고일 (D+0)', it.deliveryDate || '—'));
+    info.push(msgRow('보증 만료일 (+1년)', m ? m.expiry : '—', true));
+    if (m) {
+      var dTxt = m.d300 >= 0 ? ('D-' + m.d300) : ('D+' + Math.abs(m.d300));
+      info.push(msgRow('10개월 보증 만료 D-60 (+300일)', m.m300 + ' (' + dTxt + ')', true));
+    }
+    $('#msgInfo').innerHTML = info.join('');
+    $('#msgWarranty').value = DEFAULT_WARRANTY;
+    $('#msgText').value = thanksMessage(it, DEFAULT_WARRANTY);
+    refreshMsgSms();
+    openOverlay('#msgOverlay');
+  }
+  $('#msgWarranty').addEventListener('input', function () {
+    if (!msgCtx) return;
+    $('#msgText').value = thanksMessage(msgCtx.it, $('#msgWarranty').value);
+    refreshMsgSms();
+  });
+  $('#msgText').addEventListener('input', refreshMsgSms);
+  $('#msgCopy').addEventListener('click', function () {
+    var text = $('#msgText').value;
+    copyText(text).then(function (ok) {
+      toast(ok ? '감사 문자 문구 복사됨! 문자·카톡에 붙여넣으세요' : '복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요.', 2800);
+    });
+  });
+
+  /* ═════════════ 단계 이동 / 완료 / 삭제 ═════════════ */
+  function moveStage(id, dir) {
+    var it = findItem(id); if (!it) return;
+    var stages = STAGES[it.pipeline];
+    var ns = it.stage + dir;
+    if (ns < 0 || ns >= stages.length) return;
+    it.stage = ns;
+    it.updatedAt = new Date().toISOString();
+    if (it.pipeline === 'delivery' && ns === stages.length - 1 && !it.deliveryDate) it.deliveryDate = todayYmd();
+    save();
+    render();
+    if (it.pipeline === 'delivery' && ns === stages.length - 1) {
+      var m = milestonesOf(it);
+      toast('출고 완료 · 보증 만료 ' + m.expiry + ' · 10개월 D-60 ' + m.m300 + ' · 기변 ' + m.m730 + ' 자동 계산됨', 3200);
+    } else {
+      toast('단계 이동 · ' + stages[ns], 1800);
+    }
+  }
+  function completeDelivery(id) {
+    var it = findItem(id); if (!it || it.pipeline !== 'delivery') return;
+    var last = STAGES.delivery.length - 1;
+    it.stage = last;
+    if (!it.deliveryDate) it.deliveryDate = todayYmd();
+    it.updatedAt = new Date().toISOString();
+    save();
+    render();
+    openThanksModal(it);
+  }
+  function deleteItem(id) {
+    if (armDel !== id) {
+      armDel = id;
+      if (armTimer) clearTimeout(armTimer);
+      armTimer = setTimeout(function () { armDel = null; render(); }, 3500);
+      render();
+      toast('한 번 더 누르면 삭제됩니다', 2000);
+      return;
+    }
+    armDel = null;
+    state.items = state.items.filter(function (x) { return x.id !== id; });
+    save();
+    render();
+    toast('삭제했어요', 1800);
+  }
+  function copyCare(id, kind) {
+    var it = findItem(id); if (!it) return;
+    var m = milestonesOf(it); if (!m) return;
+    var text = careMessage(it, kind, m);
+    var label = kind === 'm0' ? '출고 감사' : (kind === 'm300' ? (it.ewPurchased ? '10개월 안부·점검' : '10개월 D-60 점검·EW') : '2~3년 기변 + 1% 할인');
+    copyText(text).then(function (ok) {
+      toast(ok ? (label + ' 문자 문구 복사됨! 문자 앱에 붙여넣으세요') : '복사가 막혀 있어요. 문자 앱을 눌러 직접 보내 주세요.', 2800);
+    });
+  }
+  function toggleEw(id) {
+    var it = findItem(id); if (!it || it.pipeline !== 'delivery') return;
+    it.ewPurchased = !it.ewPurchased;
+    it.updatedAt = new Date().toISOString();
+    save(); render();
+    toast(it.ewPurchased ? 'EW 가입완료로 변경 · 10개월 문자는 안부·점검 예약 안내만 나가요' : '기본보증으로 변경 · 10개월 문자에 2년 보증연장(EW) 안내가 들어가요', 2800);
+  }
+
+  /* ═════════════ 신규/수정 모달 ═════════════ */
+  function setPipelineSeg(pipeline) {
+    $$('#fPipelineSeg .seg-btn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-pipe') === pipeline);
+    });
+  }
+  function fillStageSelect(pipeline, sel) {
+    var opts = STAGES[pipeline].map(function (name, i) {
+      return '<option value="' + i + '">' + (i + 1) + '. ' + esc(name) + '</option>';
+    }).join('');
+    $('#fStage').innerHTML = opts;
+    $('#fStage').value = String(Math.max(0, Math.min(STAGES[pipeline].length - 1, sel || 0)));
+  }
+  function updatePurchaseHint() {
+    var pt = $('#fPurchaseType').value;
+    $('#fPurchaseHint').hidden = !(pt === '현금' || pt === '할부');
+  }
+  function updateDeliveryWrap() {
+    var isDel = editState.pipeline === 'delivery';
+    $('#fDeliveryWrap').hidden = !isDel;
+    $('#fEwWrap').hidden = !isDel;
+  }
+  function updateFormCalc() {
+    var r = calcDiscount($('#fCarPrice').value);
+    if (!r) {
+      $('#fCalcOut').innerHTML = '재구매 1% 할인: 구매차량가를 입력하면 10만 원 단위 절삭 결과를 자동 계산해 드려요.';
+      return;
+    }
+    $('#fCalcOut').innerHTML = '재구매 1% 할인: ' + fmtManWon(r.price) + ' → 1% ' + fmtManWon(r.one) + ' → 10만 원 단위 절삭 <b>' + fmtManWon(r.cut) + '</b>';
+  }
+  function resetFDelete() {
+    fDeleteArmed = false;
+    var b = $('#fDelete');
+    b.classList.remove('armed');
+    b.textContent = '삭제';
+  }
+  function openEdit(id) {
+    var it = id ? findItem(id) : null;
+    editState.id = it ? it.id : null;
+    editState.pipeline = it ? it.pipeline : (state.tab === 'd60' ? 'delivery' : state.tab);
+    $('#editTitle').textContent = it ? '기록 수정' : '신규 등록';
+    $('#fDelete').hidden = !it;
+    resetFDelete();
+    setPipelineSeg(editState.pipeline);
+    fillStageSelect(editState.pipeline, it ? it.stage : 0);
+    $('#fName').value = it ? it.name : '';
+    $('#fPhone').value = it ? it.phone : '';
+    $('#fModel').value = it ? it.carModel : '';
+    $('#fYear').value = it ? it.carYear : '';
+    $('#fKm').value = it ? it.carKm : '';
+    $('#fColor').value = it ? it.carColor : '';
+    $('#fBuyType').value = it && BUY_TYPES.indexOf(it.buyType) >= 0 ? it.buyType : '';
+    $('#fPurchaseType').value = it && PURCHASE_TYPES.indexOf(it.purchaseType) >= 0 ? it.purchaseType : '';
+    $('#fPartner').value = it ? it.partner : '';
+    $('#fMargin').value = it && it.margin !== '' ? it.margin : '';
+    $('#fCarPrice').value = it && it.carPrice !== '' ? it.carPrice : '';
+    $('#fDeliveryDate').value = it ? it.deliveryDate : '';
+    $('#fEw').checked = !!(it && it.ewPurchased);
+    $('#fMemo').value = it ? it.memo : '';
+    updatePurchaseHint();
+    updateDeliveryWrap();
+    updateFormCalc();
+    openOverlay('#editOverlay');
+  }
+  $('#fPipelineSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pipe]'); if (!b) return;
+    var p = b.getAttribute('data-pipe');
+    if (editState.pipeline === p) return;
+    editState.pipeline = p;
+    setPipelineSeg(p);
+    fillStageSelect(p, 0);
+    updateDeliveryWrap();
+  });
+  $('#fStage').addEventListener('change', function () {
+    if (editState.pipeline === 'delivery' && Number($('#fStage').value) === STAGES.delivery.length - 1 && !$('#fDeliveryDate').value) {
+      $('#fDeliveryDate').value = todayYmd();
+    }
+  });
+  $('#fPurchaseType').addEventListener('change', updatePurchaseHint);
+  $('#fCarPrice').addEventListener('input', updateFormCalc);
+  $('#fDelete').addEventListener('click', function () {
+    if (!editState.id) return;
+    var b = $('#fDelete');
+    if (!fDeleteArmed) {
+      fDeleteArmed = true;
+      b.classList.add('armed');
+      b.textContent = '정말 삭제';
+      return;
+    }
+    var id = editState.id;
+    state.items = state.items.filter(function (x) { return x.id !== id; });
+    save(); render();
+    closeOverlay('#editOverlay');
+    toast('삭제했어요', 1800);
+  });
+  $('#editForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pipeline = editState.pipeline;
+    var stage = Number($('#fStage').value) || 0;
+    var name = str($('#fName').value);
+    var model = str($('#fModel').value);
+    if (!name && !model) {
+      toast('고객명 또는 차종을 입력해 주세요', 2200);
+      $('#fName').focus();
+      return;
+    }
+    var data = {
+      pipeline: pipeline,
+      stage: stage,
+      name: name,
+      phone: str($('#fPhone').value),
+      carModel: model,
+      carYear: str($('#fYear').value),
+      carKm: str($('#fKm').value),
+      carColor: str($('#fColor').value),
+      buyType: $('#fBuyType').value,
+      purchaseType: $('#fPurchaseType').value,
+      ewPurchased: $('#fEw').checked,
+      partner: str($('#fPartner').value),
+      margin: numOrBlank($('#fMargin').value),
+      memo: str($('#fMemo').value),
+      deliveryDate: $('#fDeliveryDate').value || '',
+      carPrice: numOrBlank($('#fCarPrice').value)
+    };
+    if (pipeline === 'delivery' && stage === STAGES.delivery.length - 1 && !data.deliveryDate) data.deliveryDate = todayYmd();
+    if (editState.id) {
+      var it = findItem(editState.id);
+      if (it) {
+        Object.keys(data).forEach(function (k) { it[k] = data[k]; });
+        it.updatedAt = new Date().toISOString();
+      }
+      save(); render(); closeOverlay('#editOverlay');
+      toast('수정 완료 · ' + STAGES[pipeline][stage], 2000);
+    } else {
+      var rec = normItem(data);
+      rec.id = genId();
+      rec.sample = false;
+      rec.createdAt = todayYmd();
+      rec.updatedAt = new Date().toISOString();
+      state.items.push(rec);
+      state.tab = pipeline;
+      save(); render(); closeOverlay('#editOverlay');
+      var extra = (pipeline === 'delivery' && stage === STAGES.delivery.length - 1) ? (' · 보증 만료 ' + milestonesOf(rec).expiry) : '';
+      toast('등록 완료 · ' + STAGES[pipeline][stage] + extra, 2400);
+    }
+  });
+
+  /* ═════════════ 이벤트 위임 ═════════════ */
+  document.querySelector('main').addEventListener('click', function (e) {
+    var pbtn = e.target.closest('#periodSeg [data-period]');
+    if (pbtn) { state.period = pbtn.getAttribute('data-period'); renderSummary(); return; }
+    var tbtn = e.target.closest('.tabs [data-tab]');
+    if (tbtn) { state.tab = tbtn.getAttribute('data-tab'); render(); return; }
+    if (e.target.closest('#d60Btn')) { state.tab = 'd60'; render(); return; }
+    var cf = e.target.closest('[data-carefilter]');
+    if (cf) { state.careFilter = cf.getAttribute('data-carefilter'); renderCare(); return; }
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var id = el.getAttribute('data-id');
+    if (act === 'new') openEdit(null);
+    else if (act === 'prev') moveStage(id, -1);
+    else if (act === 'next') moveStage(id, 1);
+    else if (act === 'edit') openEdit(id);
+    else if (act === 'del') deleteItem(id);
+    else if (act === 'complete') completeDelivery(id);
+    else if (act === 'thanks') openThanksModal(findItem(id));
+    else if (act === 'carecopy') copyCare(id, el.getAttribute('data-kind'));
+    else if (act === 'toggleEw') toggleEw(id);
+  });
+  document.querySelector('main').addEventListener('input', function (e) {
+    if (e.target.classList && e.target.classList.contains('calc-input')) {
+      var box = e.target.closest('.calc-box');
+      if (box) box.querySelector('.calc-out').innerHTML = calcResultHtml(e.target.value);
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-close]');
+    if (c) { closeOverlay('#' + c.closest('.overlay').id); return; }
+    if (e.target.classList && e.target.classList.contains('overlay')) closeOverlay('#' + e.target.id);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAllOverlays();
+  });
+
+  /* ═════════════ 데이터 관리 (CSV / JSON) ═════════════ */
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCsvRows() {
+    var head = ['구분', '단계', '고객명', '연락처', '차종', '연식', '주행(km)', '색상·옵션', '매입유형', '구매유형', 'EW 가입', '신차파트너', '마진(만원)', '출고일', '보증만료일(+1년)', '10개월 알림일(+300일)', '기변 예정일(+730일)', '특이사항', '예시'];
+    var rows = [head];
+    var order = { purchase: 0, delivery: 1 };
+    var list = state.items.slice().sort(function (a, b) {
+      if (order[a.pipeline] !== order[b.pipeline]) return order[a.pipeline] - order[b.pipeline];
+      if (a.stage !== b.stage) return a.stage - b.stage;
+      return (a.createdAt || '') < (b.createdAt || '') ? -1 : 1;
+    });
+    list.forEach(function (it) {
+      var m = milestonesOf(it);
+      rows.push([
+        it.pipeline === 'purchase' ? '매입' : '출고',
+        STAGES[it.pipeline][it.stage],
+        it.name, it.phone, it.carModel, it.carYear, it.carKm, it.carColor,
+        it.buyType, it.purchaseType,
+        it.pipeline === 'delivery' ? (it.ewPurchased ? 'EW 가입완료' : '기본보증') : '',
+        it.partner, it.margin === '' ? '' : it.margin, it.deliveryDate,
+        m ? m.expiry : '', m ? m.m300 : '', m ? m.m730 : '', it.memo, it.sample ? '예시' : ''
+      ]);
+    });
+    return rows;
+  }
+  function downloadBlob(content, type, filename) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 2000);
+  }
+  function stampYmd() { return todayYmd().replace(/-/g, ''); }
+  $('#csvBtn').addEventListener('click', function () {
+    if (!state.items.length) { toast('내보낼 기록이 없어요', 1800); return; }
+    var rows = buildCsvRows();
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    downloadBlob(csv, 'text/csv;charset=utf-8;', 'FDP_매입출고_현황판_' + stampYmd() + '.csv');
+    toast('CSV 다운로드 · ' + state.items.length + '건 (UTF-8 BOM)', 2400);
+  });
+  $('#jsonBtn').addEventListener('click', function () {
+    var payload = { app: 'fdp-pipeline', version: 1, exportedAt: new Date().toISOString(), items: state.items };
+    downloadBlob(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;', 'FDP_매입출고_현황판_' + stampYmd() + '.json');
+    toast('JSON 백업 다운로드 · ' + state.items.length + '건', 2400);
+  });
+  $('#importBtn').addEventListener('click', function () { $('#importFile').click(); });
+  $('#importFile').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var input = this;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result || ''));
+        var arr = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+        if (!arr) throw new Error('items 없음');
+        var existing = {};
+        state.items.forEach(function (x) { existing[x.id] = true; });
+        var added = 0, skipped = 0;
+        arr.forEach(function (raw) {
+          if (!raw || (raw.pipeline !== 'purchase' && raw.pipeline !== 'delivery')) { skipped++; return; }
+          var it = normItem(raw);
+          if (existing[it.id]) { skipped++; return; }
+          it.sample = false;
+          state.items.push(it); existing[it.id] = true; added++;
+        });
+        save(); render();
+        toast('JSON 가져오기 완료 · ' + added + '건 추가' + (skipped ? ' · ' + skipped + '건 건너뜀' : ''), 2800);
+      } catch (err) {
+        toast('가져오기 실패 · 현황판에서 내보낸 JSON 파일을 골라 주세요', 3000);
+      }
+      input.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+  $('#clearSampleBtn').addEventListener('click', function () {
+    var before = state.items.length;
+    state.items = state.items.filter(function (x) { return !x.sample; });
+    var removed = before - state.items.length;
+    if (!removed) { toast('지울 예시가 없어요', 1800); return; }
+    save(); render();
+    toast('예시 ' + removed + '건을 지웠어요', 2200);
+  });
+
+  /* ═════════════ 시작 ═════════════ */
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
