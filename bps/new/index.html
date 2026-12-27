@@ -973,7 +973,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           <div class="nc-ava"><img src="daniel-avatar.jpg" alt="전영진 프로필 사진"></div>
           <div class="nc-id">
             <div class="nc-name">전영진</div>
-            <div class="nc-role">BMW · MINI BPS · 매니저</div>
+            <div class="nc-role">BMW · MINI BPS · 과장</div>
           </div>
           <span class="nc-chip">모바일 명함</span>
         </div>
@@ -1167,11 +1167,11 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   var DOCS_KEY = 'fdp:sales:docs';
 
   /* ───────── 명함 공유 · 고객 안내 문구 ───────── */
-  var CARD_TITLE = '전영진 · BMW · MINI BPS 매니저';
-  var CARD_SHARE_TEXT = '안녕하세요, BMW · MINI BPS 전영진 매니저입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n010-4083-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
-  var CARD_SMS_TEXT = '안녕하세요, BMW · MINI BPS 전영진 매니저입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205';
-  var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 매니저]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205';
-  var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW · MINI BPS 전영진 매니저 · 010-4083-3205)가 확인 후 안내드리겠습니다.';
+  var CARD_TITLE = '전영진 · BMW · MINI BPS 과장';
+  var CARD_SHARE_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n010-4083-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
+  var CARD_SMS_TEXT = '안녕하세요, BMW · MINI BPS 전영진 과장입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205';
+  var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 과장]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205';
+  var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW · MINI BPS 전영진 과장 · 010-4083-3205)가 확인 후 안내드리겠습니다.';
 
   if (!FDP.isLive()) $('#modeBar').hidden = false;
 
@@ -2215,7 +2215,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var c = state.combo || {};
     var f = FIN_COMBO[c.finance || '현금(완납)'] || FIN_COMBO['현금(완납)'];
     var lines = [
-      '안녕하세요, BMW · MINI BPS 전영진 매니저입니다.',
+      '안녕하세요, BMW · MINI BPS 전영진 과장입니다.',
       '차량 처분(매각·트레이드인) 준비 서류를 정리해 드립니다.',
       '',
       '[' + comboLabel() + ']',
@@ -2223,7 +2223,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       ''
     ];
     for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].t);
-    lines.push('', '문의: BMW · MINI BPS 전영진 매니저 (010-4083-3205)');
+    lines.push('', '문의: BMW · MINI BPS 전영진 과장 (010-4083-3205)');
     return lines.join('\n');
   }
   function fuelComboFromStep2() { return ($('#fFuel') && $('#fFuel').value === '전기') ? '전기차' : '일반'; }
@@ -2522,7 +2522,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     });
   }
   function saveVCard() {
-    var vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:전;영진;;;', 'FN:전영진', 'ORG:BMW · MINI BPS', 'TITLE:매니저', 'TEL;TYPE=CELL:010-4083-3205',
+    var vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:전;영진;;;', 'FN:전영진', 'ORG:BMW · MINI BPS', 'TITLE:과장', 'TEL;TYPE=CELL:010-4083-3205',
       'NOTE:트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 정리해 드립니다.', 'END:VCARD'].join('\r\n');
     try {
       var blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
