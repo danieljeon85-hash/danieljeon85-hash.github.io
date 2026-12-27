@@ -433,15 +433,15 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     <div class="ct-l">
       <span class="ct-ava"><img src="../new/daniel-avatar.jpg" alt="전영진 프로필 사진"></span>
       <div class="ct-t">
-        <b>전영진 매니저</b>
+        <b>전영진 과장</b>
         <span>010-4083-3205</span>
       </div>
     </div>
     <div class="ct-actions">
-      <a class="ct-btn primary" href="tel:+821040833205" aria-label="전영진 매니저에게 전화">
+      <a class="ct-btn primary" href="tel:+821040833205" aria-label="전영진 과장에게 전화">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화
       </a>
-      <a class="ct-btn" href="sms:01040833205" aria-label="전영진 매니저에게 문자">
+      <a class="ct-btn" href="sms:01040833205" aria-label="전영진 과장에게 문자">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>문자
       </a>
     </div>
@@ -734,7 +734,7 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
           '<small class="t">' + FDP.esc(shortTime(b.created_at)) + ' 수정</small></div>' +
           '<b class="v">' + FDP.esc(FDP.fmtMan(b.bid_price)) + '</b></div>' +
         (b.memo ? '<p class="lc-memo"><b>메모</b> · ' + FDP.esc(b.memo) + '</p>' : '') +
-        (withNote ? '<p class="closednote">낙찰 여부는 전영진 매니저가 전화·문자로 안내드려요.</p>' : '') +
+        (withNote ? '<p class="closednote">낙찰 여부는 전영진 과장이 전화·문자로 안내드려요.</p>' : '') +
       '</article>';
   }
 
@@ -815,7 +815,7 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
         '<div class="empty">' +
           '<div class="empty-ico">' + ICON.trophy + '</div>' +
           '<b>아직 낙찰 결과가 없어요</b>' +
-          '<p>낙찰·마감된 매물의 결과는 전영진 매니저가<br>전화·문자로 가장 먼저 안내드립니다.</p>' +
+          '<p>낙찰·마감된 매물의 결과는 전영진 과장이<br>전화·문자로 가장 먼저 안내드립니다.</p>' +
           '<div class="empty-cta">' +
             '<a class="ct-btn primary" href="' + TEL_HREF + '">전화</a>' +
             '<a class="ct-btn" href="' + SMS_HREF + '">문자</a>' +
