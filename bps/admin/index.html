@@ -176,6 +176,9 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .bidrow.top .bidrank{ background:var(--blue); color:#fff; }
 .bidmain{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .bidname{ font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bidnameline{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; min-width:0; }
+.bidnameline .bidname{ flex:0 1 auto; min-width:0; max-width:100%; }
+.bidnameline .pmtag{ flex:0 1 auto; min-width:0; max-width:100%; }
 .bidmemo{ font-size:11.5px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bidprice{ font-size:14px; font-weight:800; white-space:nowrap; flex:none; }
 .bidpick{ flex:none; width:100%; min-height:36px; padding:0 10px; border-radius:10px; background:var(--green); color:#fff; font-size:12px; font-weight:800; white-space:nowrap; }
@@ -190,11 +193,19 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 
 /* ── 파트너 ── */
 .plist{ display:flex; flex-direction:column; gap:8px; }
-.prow{ display:flex; align-items:center; gap:10px; background:var(--fill); border-radius:var(--r-sm); padding:10px 12px; min-width:0; }
+.prow{ display:flex; flex-direction:column; gap:8px; background:var(--fill); border-radius:var(--r-sm); padding:10px 12px; min-width:0; }
+.prow-top{ display:flex; align-items:center; gap:10px; min-width:0; }
 .pcode{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:15px; font-weight:800; letter-spacing:.08em; background:var(--card); border-radius:8px; padding:4px 8px; flex:none; }
 .pmain{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .pname{ font-size:13.5px; font-weight:800; overflow-wrap:anywhere; }
 .pmemo{ font-size:11.5px; color:var(--muted); font-weight:600; overflow-wrap:anywhere; }
+.prow-memo{ display:flex; align-items:center; gap:7px; min-width:0; }
+.pmlab{ font-size:10.5px; font-weight:800; color:var(--muted); white-space:nowrap; flex:none; }
+.prow-memo .pm-input{ flex:1; min-width:0; min-height:38px; padding:7px 10px; font-size:12.5px; font-weight:600; border-radius:9px; background:var(--card); }
+.prow-memo .pm-input.saved{ border-color:var(--green); box-shadow:0 0 0 3px rgba(14,122,85,.12); }
+.pmtag{ display:inline-block; max-width:210px; font-size:10.5px; font-weight:800; line-height:1.5; color:var(--amber-ink); background:var(--amber-weak); border-radius:6px; padding:1px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
+.pmnote{ font-size:12px; color:var(--muted); line-height:1.55; }
+.pmnote b{ color:var(--text); font-weight:800; }
 .pstate{ font-size:11px; font-weight:800; padding:3px 8px; border-radius:99px; flex:none; }
 .pstate.on{ background:var(--green-weak); color:var(--green-ink); }
 .pstate.off{ background:var(--line); color:var(--muted); }
@@ -278,6 +289,8 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
 .rcvchip{ font-size:11px; font-weight:700; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:2px 8px; white-space:nowrap; }
 .rcvchip small{ font-weight:600; color:var(--muted); }
 .rcvchip.bid{ border-color:rgba(28,105,212,.3); color:var(--blue-ink); }
+.rcvchip .pmtag{ max-width:132px; background:transparent; padding:0; color:var(--amber-ink); }
+.rcvchip .pmtag::before{ content:'· '; color:var(--faint); font-weight:600; }
 .rcv-empty{ font-weight:700; color:var(--amber-ink); }
 .draft-preview{ font-size:12px; color:var(--muted); }
 .draft-preview summary{ cursor:pointer; font-weight:700; padding:2px 0; }
@@ -561,7 +574,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         </div>
       </div>
       <div class="field">
-        <label for="pMemo">메모 <span class="opt">선택</span></label>
+        <label for="pMemo">담당자·연락처 메모 <span class="opt">선택</span></label>
         <input id="pMemo" type="text" placeholder="예: 담당자 이름 · 연락처 · 거래 조건" maxlength="200">
       </div>
       <label class="checkline"><input type="checkbox" id="pActive" checked> 입찰 가능(활성)</label>
@@ -569,6 +582,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
       <button type="submit" class="btn primary" id="partnerSaveBtn" style="min-height:48px;font-size:14.5px">파트너 코드 저장</button>
     </form>
 
+    <p class="pmnote">상사별 <b>특징·기억 메모</b>는 이 기기(브라우저)에만 저장되는 관리자 전용 메모예요. 상사 화면에는 보이지 않고, 입찰 순위·2차 매칭 수신 상사 옆에 함께 표시돼요.</p>
     <div class="plist" id="partnerList"></div>
   </section>
 
@@ -666,6 +680,27 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   function writeDeal(id, d) {
     try { localStorage.setItem(DEAL_PREFIX + id, JSON.stringify(d)); } catch (e) { }
   }
+  /* ───────── 상사별 특징·기억 메모 (이 기기 localStorage 전용 · 관리자 전용) ───────── */
+  var PARTNER_MEMO_PREFIX = 'fdp:admin:partnerMemo:';
+  function readPartnerMemo(code) {
+    try { return String(localStorage.getItem(PARTNER_MEMO_PREFIX + FDP.normCode(code)) || ''); } catch (e) { return ''; }
+  }
+  function writePartnerMemo(code, memo) {
+    var k = PARTNER_MEMO_PREFIX + FDP.normCode(code);
+    var v = String(memo === null || memo === undefined ? '' : memo).slice(0, 120);
+    try { if (v.trim()) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { }
+  }
+  function partnerMemoTagHtml(code) {
+    var c = FDP.normCode(code);
+    var m = readPartnerMemo(c);
+    return '<span class="pmtag" data-pmtag="' + FDP.esc(c) + '"' + (m.trim() ? '' : ' hidden') + '>' + FDP.esc(m) + '</span>';
+  }
+  function refreshPartnerMemoTags(code) {
+    var c = FDP.normCode(code);
+    var m = readPartnerMemo(c);
+    var els = $$('[data-pmtag="' + c + '"]');
+    for (var i = 0; i < els.length; i++) { els[i].textContent = m; els[i].hidden = !m.trim(); }
+  }
   function digitsOnly(v) { return String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); }
   function numOrNull(v) { var s = digitsOnly(v); if (!s) return null; var n = Number(s); return isFinite(n) ? n : null; }
   function wonToMan(won) { var n = Number(digitsOnly(won)); return n > 0 ? Math.round(n / 10000) : null; }
@@ -751,7 +786,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
   function buildMatchDraft(l, d) {
     var t = effectiveTarget(d);
     var priceTxt = (t !== null) ? t.toLocaleString('ko-KR') + '만원' : '미정';
-    return '안녕하세요, BMW · MINI BPS 전영진 매니저입니다. ' + vehicleLine(l) + ' 건 외부 최고가 ' + priceTxt + '이 확인됐습니다. 동일·이상 조건 매입 가능하시면 편하게 회신 부탁드립니다. (가능 상사 우선 검수 연결 · ' + CHECKUP_PHONE + ')';
+    return '안녕하세요, BMW · MINI BPS 전영진 과장입니다. ' + vehicleLine(l) + ' 건 외부 최고가 ' + priceTxt + '이 확인됐습니다. 동일·이상 조건 매입 가능하시면 편하게 회신 부탁드립니다. (가능 상사 우선 검수 연결 · ' + CHECKUP_PHONE + ')';
   }
   function buildInspectDraft(l, d) {
     var lines = [];
@@ -772,7 +807,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     var cust = customerPhoneFromMemo(l);
     if (cust) lines.push('· 고객 연락처: ' + cust);
     lines.push('검수 일정과 장소를 편하게 회신해 주세요. 확인되는 대로 검수 연결 도와드리겠습니다.');
-    lines.push('— BMW · MINI BPS 전영진 매니저 · ' + CHECKUP_PHONE);
+    lines.push('— BMW · MINI BPS 전영진 과장 · ' + CHECKUP_PHONE);
     return lines.join('\n');
   }
   function recipientChipsHtml(l) {
@@ -785,7 +820,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
       for (var j = 0; j < state.bids.length; j++) {
         if (state.bids[j].listing_id === l.id && FDP.normCode(state.bids[j].dealer_code) === code) { didBid = true; break; }
       }
-      html += '<span class="rcvchip' + (didBid ? ' bid' : '') + '">' + FDP.esc(act[i].dealer_name) + ' <small>' + FDP.esc(code) + (didBid ? ' · 입찰' : '') + '</small></span>';
+      html += '<span class="rcvchip' + (didBid ? ' bid' : '') + '">' + FDP.esc(act[i].dealer_name) + ' <small>' + FDP.esc(code) + (didBid ? ' · 입찰' : '') + '</small>' + partnerMemoTagHtml(code) + '</span>';
     }
     return html;
   }
@@ -1158,7 +1193,7 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
         bidsHtml += '<div class="bidrow' + (i === 0 ? ' top' : '') + '">' +
           '<span class="bidrank">' + (i + 1) + '</span>' +
           '<span class="bidmain">' +
-            '<span class="bidname">' + FDP.esc(b.dealer_name) + ' <small style="font-weight:700;color:var(--muted)">(' + FDP.esc(b.dealer_code) + ')</small></span>' +
+            '<span class="bidnameline"><span class="bidname">' + FDP.esc(b.dealer_name) + ' <small style="font-weight:700;color:var(--muted)">(' + FDP.esc(b.dealer_code) + ')</small></span>' + partnerMemoTagHtml(b.dealer_code) + '</span>' +
             '<span class="bidmemo">' + (i === 0 ? '<b class="bidtop-tag">협력사 1등</b> ' : '') + FDP.esc((b.memo || '메모 없음') + ' · ' + FDP.fmtTime(b.created_at)) + '</span>' +
           '</span>' +
           '<span class="bidprice">' + FDP.esc(FDP.fmtMan(b.bid_price)) + '</span>' +
@@ -1491,11 +1526,18 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
     var sorted = state.partners.slice().sort(function (a, b) { return String(a.dealer_code).localeCompare(String(b.dealer_code)); });
     for (var i = 0; i < sorted.length; i++) {
       var p = sorted[i];
-      html += '<div class="prow">' +
-        '<span class="pcode">' + FDP.esc(FDP.normCode(p.dealer_code)) + '</span>' +
-        '<span class="pmain"><span class="pname">' + FDP.esc(p.dealer_name) + '</span>' + (p.memo ? '<span class="pmemo">' + FDP.esc(p.memo) + '</span>' : '') + '</span>' +
-        '<span class="pstate ' + (p.active ? 'on' : 'off') + '">' + (p.active ? '활성' : '중지') + '</span>' +
-        '<button type="button" class="btn ghost" data-edit="' + FDP.esc(FDP.normCode(p.dealer_code)) + '" style="min-height:36px;padding:0 10px;font-size:12px">수정</button>' +
+      var pcode = FDP.normCode(p.dealer_code);
+      html += '<div class="prow" data-code="' + FDP.esc(pcode) + '">' +
+        '<div class="prow-top">' +
+          '<span class="pcode">' + FDP.esc(pcode) + '</span>' +
+          '<span class="pmain"><span class="pname">' + FDP.esc(p.dealer_name) + '</span>' + (p.memo ? '<span class="pmemo">' + FDP.esc(p.memo) + '</span>' : '') + '</span>' +
+          '<span class="pstate ' + (p.active ? 'on' : 'off') + '">' + (p.active ? '활성' : '중지') + '</span>' +
+          '<button type="button" class="btn ghost" data-edit="' + FDP.esc(pcode) + '" style="min-height:36px;padding:0 10px;font-size:12px">수정</button>' +
+        '</div>' +
+        '<div class="prow-memo">' +
+          '<label class="pmlab" for="pm-' + FDP.esc(pcode) + '">특징·기억</label>' +
+          '<input type="text" class="pm-input" id="pm-' + FDP.esc(pcode) + '" data-pmemo="' + FDP.esc(pcode) + '" maxlength="120" autocomplete="off" placeholder="특징·기억할 점 · 예: 수입 디젤 강점 / 감가 적음 / 당일 송금" aria-label="' + FDP.esc(p.dealer_name) + ' 특징·기억 메모 (관리자 전용)" value="' + FDP.esc(readPartnerMemo(pcode)) + '">' +
+        '</div>' +
       '</div>';
     }
     box.innerHTML = html;
@@ -1514,6 +1556,18 @@ input:focus, select:focus, textarea:focus{ border-color:var(--blue); box-shadow:
       });
     });
   }
+
+  $('#partnerList').addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var code = t.getAttribute('data-pmemo');
+    if (!code) return;
+    writePartnerMemo(code, t.value);
+    refreshPartnerMemoTags(code);
+    t.classList.add('saved');
+    clearTimeout(t._pmTimer);
+    t._pmTimer = setTimeout(function () { t.classList.remove('saved'); }, 1100);
+  });
 
   $('#pCode').addEventListener('input', function () {
     var v = $('#pCode').value.replace(/[^0-9]/g, '').slice(0, 4);
