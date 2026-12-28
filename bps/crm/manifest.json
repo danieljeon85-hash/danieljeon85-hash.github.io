@@ -1,0 +1,25 @@
+{
+  "name": "인천 BPS CRM",
+  "short_name": "BPS CRM",
+  "description": "인천 BPS CRM — 매입·판매 고객, 다음 액션, 자동 추격 로그, 점검용 A4 1장 리포트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#F4F6F9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

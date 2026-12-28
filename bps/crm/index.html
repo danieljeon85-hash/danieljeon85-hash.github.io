@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="ko" data-build="20261228-2230">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F6F9">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="인천 BPS CRM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>인천 BPS CRM — For Daniel's Partners</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="For Daniel's Partners">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인천 BPS CRM — Incheon BPS">
+<meta property="og:description" content="인천 BPS CRM — 매입·판매 고객, 다음 액션, 자동 추격 로그, 점검용 A4 1장 리포트. For Daniel's Partners.">
+<meta property="og:url" content="https://danieljeon85-hash.github.io/bps/crm/">
+<meta property="og:image" content="https://danieljeon85-hash.github.io/bps/og-partners.png?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="For Daniel's Partners — Daniel's BMW · MINI BPS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인천 BPS CRM">
+<meta name="twitter:description" content="인천 BPS CRM — 매입·판매 고객, 다음 액션, 자동 추격 로그, 점검용 A4 1장 리포트.">
+<meta name="twitter:image" content="https://danieljeon85-hash.github.io/bps/og-partners.png?v=20261228">
+<style>
+@font-face{font-family:'Pretendard';src:url('../fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/intertight-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/intertight-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* ============================================================
+   인천 BPS CRM · For Daniel's Partners — 03 현황 · 케어
+   A · Attio/Linear Split-View (PC·iPad ≥1000px)
+   C · HubSpot/Apple Card Ledger (mobile <1000px)
+   B · Pipedrive 5-Column Kanban (리스트 | 보드 전환)
+   ============================================================ */
+:root{
+  --navy:#0B1F3A; --navy-2:#13305A; --navy-3:#1B3F70;
+  --white:#FFFFFF; --gray:#F4F6F9; --gray-2:#EBEFF5; --gray-3:#E2E8F0;
+  --blue:#1C69D4; --blue-ink:#1450A8; --blue-weak:#E8F1FC; --blue-line:#BFD8F5;
+  --ink:#0B1F3A; --text:#22324A; --sub:#5B6B82; --muted:#8391A5; --faint:#A3B0C2;
+  --line:#E2E8F0; --line-soft:#EDF1F6;
+  --green:#0B7A55; --green-weak:#E6F4EE; --green-line:#B7DFCD;
+  --amber:#946000; --amber-weak:#FFF3DC; --amber-line:#F0D9A6;
+  --red:#C2271B; --red-weak:#FDECEB;
+  --sh-1:0 1px 2px rgba(11,31,58,.04);
+  --sh-2:0 1px 2px rgba(11,31,58,.05), 0 10px 26px -14px rgba(11,31,58,.18);
+  --sh-3:0 2px 4px rgba(11,31,58,.06), 0 24px 60px -24px rgba(11,31,58,.32);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --step-inset: 30px;
+}
+*{box-sizing:border-box}
+html{overscroll-behavior-y:contain; -webkit-text-size-adjust:100%}
+html,body{margin:0; padding:0; height:100%}
+body{background:var(--gray); color:var(--navy);
+  font-family:'Inter Tight','Pretendard',system-ui,-apple-system,sans-serif; font-size:13px; line-height:1.42;
+  letter-spacing:-.012em; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:break-word}
+body.locked{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+input,select,textarea{font:inherit; color:inherit}
+a{color:inherit; text-decoration:none}
+svg.ic{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; display:block}
+svg.ic.sm{width:14px; height:14px}
+svg.ic.xs{width:12px; height:12px; stroke-width:1.9}
+svg.ic.lg{width:18px; height:18px}
+:focus-visible{outline:2px solid var(--blue); outline-offset:1px; border-radius:6px}
+[hidden]{display:none !important}
+
+.pill{display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:7px;
+  font-size:11px; font-weight:600; line-height:1; white-space:nowrap; letter-spacing:-.01em}
+.pill.blue{background:var(--blue-weak); color:var(--blue-ink)}
+.pill.green{background:var(--green-weak); color:var(--green)}
+.pill.gray{background:var(--gray); color:var(--sub)}
+.pill.navy{background:var(--navy); color:#fff}
+.pill.line{background:#fff; border:1px solid var(--line); color:var(--sub)}
+.pill.amber{background:var(--amber-weak); color:var(--amber)}
+.pill.red{background:var(--red-weak); color:var(--red)}
+.pill.sm{height:19px; padding:0 6px; font-size:10px; border-radius:6px}
+.av{display:grid; place-items:center; border-radius:50%; font-weight:700; flex:none; font-family:'Pretendard',sans-serif;
+  width:30px; height:30px; font-size:12px; background:var(--gray-2); color:var(--sub)}
+.av.blue{background:var(--blue-weak); color:var(--blue-ink)}
+.av.navy{background:var(--navy); color:#fff}
+.av.green{background:var(--green-weak); color:var(--green)}
+.av.amber{background:var(--amber-weak); color:var(--amber)}
+.av.gray{background:var(--gray-2); color:var(--sub)}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; height:38px; padding:0 13px;
+  border-radius:10px; font-size:12.5px; font-weight:600; white-space:nowrap; border:1px solid transparent; letter-spacing:-.015em}
+.btn.primary{background:var(--blue); color:#fff; box-shadow:0 1px 2px rgba(11,31,58,.12)}
+.btn.primary:hover{background:#1860c4}
+.btn.navy{background:var(--navy); color:#fff}
+.btn.navy:hover{background:#122c50}
+.btn.line{background:#fff; border-color:var(--line); color:var(--ink); box-shadow:var(--sh-1)}
+.btn.line:hover{border-color:#CBD6E4}
+.btn.ghost{background:var(--gray); color:var(--sub)}
+.btn.danger{background:#fff; border-color:#F0C6C2; color:var(--red)}
+.btn.sm{height:32px; padding:0 10px; font-size:12px; border-radius:9px}
+.btn.xs{height:28px; padding:0 9px; font-size:11.5px; border-radius:8px; gap:5px}
+.btn.grow{flex:1}
+.btn[disabled]{opacity:.5; cursor:default}
+.kbd{display:inline-flex; align-items:center; gap:2px; height:22px; padding:0 6px; border-radius:6px; border:1px solid var(--line);
+  background:#fff; color:var(--muted); font-size:11px; font-weight:600; font-family:'Inter Tight',sans-serif}
+
+/* ---------- pull to refresh ---------- */
+.ptr{position:fixed; left:50%; top:8px; z-index:200; transform:translate(-50%,-120%); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:99px;
+  background:var(--navy); color:#fff; font-size:12.5px; font-weight:600; letter-spacing:-.01em; box-shadow:var(--sh-3);
+  transition:transform .18s ease, opacity .18s ease, background .15s}
+.ptr.on{opacity:1; transform:translate(-50%,0)}
+.ptr.armed{background:var(--blue)}
+.ptr .ptr-ic{display:inline-block; font-size:15px; line-height:1; transition:transform .15s}
+.ptr.armed .ptr-ic{transform:rotate(180deg)}
+.ptr.loading .ptr-ic{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+
+/* ---------- app shell (desktop) ---------- */
+.app{display:flex; height:100vh; height:100dvh; overflow:hidden; width:100%}
+.side{width:228px; flex:none; position:relative; overflow:hidden; display:flex; flex-direction:column;
+  padding:18px 14px 16px; color:#fff; background:#0B1F3A}
+.side::before{content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(70% 26% at 50% -4%, rgba(28,105,212,.42) 0%, rgba(28,105,212,0) 72%),
+             radial-gradient(60% 20% at 10% 104%, rgba(28,105,212,.18) 0%, rgba(28,105,212,0) 70%)}
+.side>*{position:relative}
+.brand{display:flex; align-items:center; gap:10px; padding:2px 6px 0}
+.mark{width:32px; height:32px; border-radius:9px; background:var(--blue); display:grid; place-items:center;
+  font-size:9.5px; font-weight:700; letter-spacing:.07em; color:#fff; box-shadow:0 4px 12px -4px rgba(28,105,212,.7); flex:none}
+.brand-t{font-size:12.5px; font-weight:600; color:#F5F9FF; letter-spacing:-.01em; line-height:1.25}
+.brand-s{font-size:10.5px; color:#8FA6C6; margin-top:2px; font-weight:500}
+.nav-lab{margin:22px 10px 7px; font-size:9.5px; font-weight:600; letter-spacing:.13em; color:#6C86A9}
+.nav-item{height:34px; border-radius:9px; display:flex; align-items:center; gap:9px; padding:0 10px; width:100%; text-align:left;
+  font-size:12.5px; font-weight:500; color:#BACADF; margin-bottom:2px}
+.nav-item .ic{color:#7E97B9}
+.nav-item .cnt{margin-left:auto; font-size:10.5px; font-weight:600; color:#9DB2CE}
+.nav-item:hover{background:rgba(255,255,255,.06); color:#fff}
+.nav-item.active{background:var(--blue); color:#fff; font-weight:600; box-shadow:0 6px 16px -8px rgba(28,105,212,.9)}
+.nav-item.active .ic{color:#fff}
+.nav-item.active .cnt{color:#DCE9FB}
+.nav-item .dot{width:6px; height:6px; border-radius:50%; background:#5C769B; margin:0 5px 0 5px; flex:none}
+.nav-item.active .dot, .nav-item.on .dot{background:#fff}
+.nav-item.on{color:#fff; background:rgba(255,255,255,.08)}
+.side-foot{margin-top:auto; border-top:1px solid rgba(255,255,255,.1); padding:12px 4px 0}
+.reset-btn{margin-top:9px; font-size:10.5px; font-weight:500; color:#6C86A9; padding:0 2px; text-decoration:underline; text-decoration-color:rgba(255,255,255,.2); text-underline-offset:2px}
+.reset-btn:hover{color:#BACADF}
+.who{display:flex; align-items:center; gap:9px}
+.who .av{width:30px; height:30px; font-size:12px; background:#1C69D4; color:#fff}
+.who-n{font-size:12px; font-weight:600; color:#F2F7FF}
+.who-s{font-size:10.5px; color:#8FA6C6; margin-top:1px}
+.sync{display:flex; align-items:center; gap:6px; margin-top:11px; font-size:10.5px; color:#93A9C7}
+.sync i{width:6px; height:6px; border-radius:50%; background:#3BC48D; box-shadow:0 0 0 3px rgba(59,196,141,.18); flex:none}
+
+.main{flex:1; min-width:0; min-height:0; display:flex; flex-direction:column}
+.topbar{height:60px; flex:none; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; padding:0 20px; min-width:0}
+.crumb{display:flex; align-items:center; gap:6px; font-size:12.5px; white-space:nowrap; flex:none}
+.crumb .c1{color:var(--muted); font-weight:500}
+.crumb .c2{color:var(--navy); font-weight:700}
+.crumb .cnt{height:20px; padding:0 7px; border-radius:6px; background:var(--gray); color:var(--sub); font-size:11px; font-weight:600; display:inline-flex; align-items:center}
+.search{margin-left:12px; flex:1 1 300px; max-width:520px; min-width:180px; height:40px; border-radius:11px; background:var(--gray); display:flex; align-items:center; gap:8px; padding:0 8px 0 12px; color:var(--muted); font-size:12.5px; border:1px solid transparent}
+.search:focus-within{background:#fff; border-color:var(--blue-line); box-shadow:0 0 0 3px rgba(28,105,212,.1)}
+.search input{flex:1; min-width:0; border:0; outline:0; background:transparent; font-weight:500; color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{display:none}
+.qclear{width:22px; height:22px; border-radius:6px; display:grid; place-items:center; color:var(--sub); background:var(--gray-2); flex:none}
+.tb-right{margin-left:auto; display:flex; align-items:center; gap:8px; flex:none}
+.tb-right .av{width:34px; height:34px; font-size:12.5px; margin-left:4px}
+
+.mhead{display:none}
+.bottombar{display:none}
+
+.content{flex:1; min-height:0; display:flex; flex-direction:column; gap:12px; padding:14px 20px 16px; overflow:hidden}
+
+/* ---------- KPI (desktop) ---------- */
+.kpis{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; flex:none}
+.kpi{height:84px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh-1);
+  padding:11px 16px; display:flex; flex-direction:column; position:relative; overflow:hidden; min-width:0}
+.kpi .lab{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--sub); white-space:nowrap}
+.kpi .lab .ic{color:var(--muted)}
+.kpi .mid{display:flex; align-items:baseline; gap:6px; margin-top:4px; min-width:0}
+.kpi .val{font-size:25px; font-weight:700; letter-spacing:-.035em; line-height:1}
+.kpi .u{font-size:12px; font-weight:600; color:var(--muted)}
+.kpi .hint{margin-left:auto; font-size:11px; color:var(--muted); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi .bar{position:absolute; left:0; bottom:0; height:2.5px; background:var(--blue); border-radius:0 2px 2px 0}
+.kpi.zero .val{color:var(--blue)}
+.kpi.zero .lab .ic{color:var(--green)}
+.kpi.zero .bar{background:var(--green-weak)}
+.kpi.warn .val{color:var(--red)}
+.kpi.warn .bar{background:var(--red)}
+
+/* ---------- toolbar ---------- */
+.toolbar{height:34px; flex:none; display:flex; align-items:center; gap:10px; min-width:0}
+.tb-title{font-size:14px; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
+.tb-title .n{font-size:11.5px; font-weight:600; color:var(--muted); margin-left:6px}
+.seg{display:inline-flex; background:#E9EDF4; border-radius:9px; padding:2px; gap:2px; flex:none}
+.seg-b{height:28px; padding:0 10px; border-radius:7px; display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--sub); white-space:nowrap}
+.seg-b.on{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(11,31,58,.12)}
+.chips{display:flex; align-items:center; gap:6px; min-width:0; overflow-x:auto; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:28px; padding:0 10px; border-radius:8px; display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--sub); background:#E9EDF4; white-space:nowrap; flex:none}
+.chip .n{font-size:10.5px; color:var(--muted); font-weight:600}
+.chip.on{background:var(--navy); color:#fff}
+.chip.on .n{color:#A9C0E0}
+.tool-r{margin-left:auto; display:flex; align-items:center; gap:8px; flex:none}
+.toolnote{font-size:11.5px; font-weight:600; color:var(--blue-ink); display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.sortsel{height:30px; padding:0 6px 0 9px; border-radius:8px; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--sub)}
+.sortsel select{border:0; background:transparent; outline:0; font-size:11.5px; font-weight:600; color:var(--sub); padding:0 2px; max-width:120px}
+
+/* ---------- workspace ---------- */
+.workspace{flex:1; min-height:0; display:flex; gap:12px}
+.listcard{flex:1 1 56%; min-width:0; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--sh-1);
+  display:flex; flex-direction:column; overflow:hidden}
+.lhead{display:flex; align-items:center; gap:8px; padding:13px 16px 0; flex:none; min-width:0}
+.l-title{font-size:15px; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
+.l-count{font-size:11.5px; color:var(--muted); font-weight:600}
+.l-sync{margin-left:auto; font-size:10.5px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.l-sync i{width:5px; height:5px; border-radius:50%; background:#2EAF7E; flex:none}
+.l-sync b{color:var(--blue-ink); font-weight:600}
+.thead,.row{display:grid; grid-template-columns:minmax(128px,1.5fr) 76px minmax(84px,1fr) minmax(112px,1.25fr) 74px 52px; column-gap:10px; align-items:center; padding:0 16px}
+.thead{height:34px; font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:.02em; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); margin-top:10px; flex:none}
+.row{height:66px; flex:none; border-bottom:1px solid var(--line-soft); position:relative; cursor:pointer; width:100%; text-align:left}
+.row:hover{background:#FAFCFE}
+.row.sel{background:#F0F7FF}
+.row.sel::before{content:''; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:0 3px 3px 0; background:var(--blue)}
+.tbody{flex:1; min-height:0; overflow-y:auto}
+.cust{display:flex; align-items:center; gap:9px; min-width:0}
+.cust .av{width:30px; height:30px; font-size:12px}
+.cust .cwrap{min-width:0}
+.cust .nm{font-size:13px; font-weight:700; letter-spacing:-.015em; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cust .car{font-size:11px; color:var(--sub); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rgn{font-size:11.5px; color:var(--text); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kind{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0}
+.kind .k2{font-size:9.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.na{display:inline-flex; align-items:center; gap:5px; height:25px; padding:0 8px; border-radius:7px; font-size:11px; font-weight:600; white-space:nowrap; max-width:100%}
+.na i{width:6px; height:6px; border-radius:50%; flex:none}
+.na.today{background:var(--blue-weak); color:var(--blue-ink)} .na.today i{background:var(--blue)}
+.na.up{background:var(--gray); color:var(--sub)} .na.up i{background:#94A3B8}
+.na.ok{background:var(--green-weak); color:var(--green)} .na.ok i{background:#17996A}
+.na.late{background:var(--red-weak); color:var(--red)} .na.late i{background:var(--red)}
+.na span{overflow:hidden; text-overflow:ellipsis}
+.owner{display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--text); white-space:nowrap; min-width:0}
+.owner .av{width:21px; height:21px; font-size:9px}
+.owner span{overflow:hidden; text-overflow:ellipsis}
+.con .cond{font-size:11.5px; font-weight:600; color:var(--text); line-height:1.2}
+.con .cont{font-size:10px; color:var(--muted); margin-top:1px}
+.lfoot{min-height:40px; flex:none; display:flex; align-items:center; gap:8px; padding:0 16px; font-size:10.5px; color:var(--muted); background:#FCFDFE; border-top:1px solid var(--line-soft)}
+.lfoot .r{margin-left:auto; display:flex; align-items:center; gap:4px; color:var(--green); font-weight:600; white-space:nowrap}
+.empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:30px 16px; color:var(--muted); font-size:12px; text-align:center}
+.empty b{font-size:13.5px; color:var(--sub)}
+.empty .btn{margin-top:6px}
+
+.cards{display:none}
+.boardwrap{flex:1; min-width:0; min-height:0; display:none}
+.workspace[data-view="board"] .listcard{display:none}
+.workspace[data-view="board"] .boardwrap{display:flex; flex-direction:column; min-height:0}
+
+/* ---------- B · Kanban ---------- */
+.board{flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; overflow-y:auto; padding-bottom:2px}
+.kcol{background:#EBF0F6; border:1px solid #DFE7F1; border-radius:14px; display:flex; flex-direction:column; min-width:0; overflow:hidden; min-height:120px}
+.kcol-h{padding:9px 12px 8px; background:#F1F5FA; border-bottom:1px solid #E1E8F1; position:relative; flex:none}
+.kcol-h::before{content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--sc)}
+.kt{display:flex; align-items:center; gap:6px}
+.kt i{width:8px; height:8px; border-radius:50%; background:var(--sc); flex:none}
+.kname2{font-size:12.5px; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
+.kn{font-size:10px; font-weight:700; color:var(--sub); background:#fff; border:1px solid var(--line); height:18px; padding:0 5px; border-radius:6px; display:inline-flex; align-items:center}
+.ksum{margin-top:3px; font-size:10.5px; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; white-space:nowrap; overflow:hidden}
+.kcol-c{flex:1; padding:8px 8px 0; display:flex; flex-direction:column; gap:8px; overflow-y:auto; min-height:0}
+.kcol.drop{outline:2px dashed var(--blue); outline-offset:-2px; background:#E4EEFB}
+.kcard{background:#fff; border:1px solid var(--line); border-radius:11px; padding:9px 10px 8px; box-shadow:var(--sh-1); position:relative; cursor:pointer; flex:none}
+.kcard:hover{border-color:#C9D6E8}
+.kcard.sel{border-color:var(--blue); box-shadow:0 0 0 2.5px rgba(28,105,212,.18), 0 10px 22px -12px rgba(11,31,58,.28)}
+.kcard.sel::after{content:''; position:absolute; left:10px; right:10px; top:-1px; height:2px; background:var(--blue); border-radius:2px}
+.kcard.drag{opacity:.45}
+.kcar{display:flex; align-items:center; gap:5px; min-width:0}
+.kcar b{font-size:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.kcar .pill{margin-left:auto; flex:none}
+.kname{font-size:11.5px; font-weight:600; color:var(--ink); margin-top:4px; display:flex; align-items:center; gap:5px; white-space:nowrap; overflow:hidden}
+.kname span{font-weight:500; color:var(--sub); font-size:10.5px; overflow:hidden; text-overflow:ellipsis}
+.kmeta{display:flex; align-items:center; gap:5px; margin-top:5px; min-width:0}
+.kway{font-size:10px; font-weight:600; color:var(--sub); background:var(--gray); padding:2px 6px; border-radius:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:60%}
+.kcon{font-size:9.5px; color:var(--muted); font-weight:500; margin-left:auto; white-space:nowrap}
+.c-na{display:flex; align-items:center; gap:5px; margin-top:7px; padding:5px 7px; border-radius:7px; font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden}
+.c-na.today{background:var(--blue-weak); color:var(--blue-ink)}
+.c-na.up{background:var(--gray); color:var(--sub)}
+.c-na.ok{background:var(--green-weak); color:var(--green)}
+.c-na.late{background:var(--red-weak); color:var(--red)}
+.c-na i{width:6px; height:6px; border-radius:50%; flex:none; background:currentColor}
+.c-na.today i{background:var(--blue)} .c-na.up i{background:#94A3B8} .c-na.ok i{background:#17996A} .c-na.late i{background:var(--red)}
+.c-na span{overflow:hidden; text-overflow:ellipsis}
+.kmemo{display:flex; align-items:center; gap:4px; margin-top:7px; padding-top:6px; border-top:1px dashed #DDE5EF; font-size:10px; color:var(--sub); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kmemo .ic{color:var(--blue); flex:none}
+.kfoot{display:flex; align-items:center; gap:5px; margin-top:6px}
+.kfoot .av{width:18px; height:18px; font-size:8px}
+.kowner{font-size:10.5px; font-weight:600; color:var(--sub)}
+.klogs{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:9.5px; font-weight:600; color:var(--muted)}
+.klogs span{display:inline-flex; align-items:center; gap:2px}
+.stsel{margin-top:7px; width:100%; height:27px; border-radius:7px; border:1px solid var(--line); background:var(--gray); color:var(--sub); font-size:10.5px; font-weight:600; padding:0 5px; outline:0}
+.stsel:focus{border-color:var(--blue)}
+.kdrop{flex:1; margin:8px 0 8px; border-radius:10px; border:1.5px dashed #C9D4E3; display:flex; align-items:center; justify-content:center; min-height:34px; background:rgba(255,255,255,.4); font-size:10px; color:#A3B0C2; text-align:center; padding:4px}
+
+/* ---------- A · detail panel ---------- */
+.detail{flex:0 0 42%; min-width:380px; max-width:540px; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--sh-1);
+  display:flex; flex-direction:column; overflow:hidden; min-height:0}
+.workspace[data-view="board"] .detail{display:none}
+.workspace[data-view="board"] .detail.open{display:flex; position:fixed; right:18px; top:76px; bottom:18px; width:440px; max-width:none; min-width:0; z-index:80; box-shadow:var(--sh-3)}
+.mnav{display:none}
+.dhead{padding:14px 16px 12px; display:flex; align-items:flex-start; gap:11px; border-bottom:1px solid var(--line-soft); flex:none}
+.dhead .av{width:44px; height:44px; font-size:17px}
+.did{flex:1; min-width:0}
+.dname{display:flex; align-items:baseline; gap:7px; min-width:0}
+.dname b{font-size:18px; font-weight:700; letter-spacing:-.025em; line-height:1.2; white-space:nowrap}
+.dname .dphone{font-size:11.5px; color:var(--sub); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dsub{font-size:11.5px; color:var(--sub); margin-top:3px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dpills{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.dact{display:flex; gap:5px; flex:none}
+.sq{width:32px; height:32px; border-radius:9px; background:var(--gray); display:grid; place-items:center; color:var(--sub)}
+.sq:hover{background:var(--gray-2)}
+.sq.on{background:var(--blue); color:#fff}
+.sq.x{display:none}
+.workspace[data-view="board"] .detail .sq.dclose{display:grid}
+
+.steps{display:flex; align-items:flex-start; padding:10px 14px 8px 14px; border-bottom:1px solid var(--line-soft); position:relative; flex:none}
+.steps::before{content:''; position:absolute; left:calc(14px + var(--step-inset)); right:calc(14px + var(--step-inset)); top:19px; height:2px; background:var(--line)}
+.steps .sfill{position:absolute; left:calc(14px + var(--step-inset)); top:19px; height:2px; width:calc((100% - 28px - 2*var(--step-inset)) * var(--p,0)); background:var(--blue); transition:width .25s}
+.step{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; z-index:2; min-width:0}
+.step i{width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #C6D1E0; display:grid; place-items:center; color:#fff}
+.step.done i{background:var(--blue-weak); border-color:var(--blue); color:var(--blue)}
+.step.now i{background:var(--blue); border-color:var(--blue); box-shadow:0 0 0 4px rgba(28,105,212,.16)}
+.step span{font-size:9.5px; font-weight:600; color:var(--muted); white-space:nowrap; letter-spacing:-.02em}
+.step.done span{color:var(--blue-ink)}
+.step.now span{color:var(--blue-ink); font-weight:700}
+.step:hover i{border-color:var(--blue)}
+
+.props{display:grid; grid-template-columns:1fr 1fr; column-gap:14px; padding:2px 16px 4px; border-bottom:1px solid var(--line-soft); flex:none}
+.prop{padding:7px 0; border-bottom:1px solid var(--line-soft); min-width:0}
+.prop:nth-last-child(-n+2){border-bottom:0}
+.prop .k{font-size:10px; font-weight:600; color:var(--muted)}
+.prop .v{font-size:12px; font-weight:600; color:var(--ink); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.015em}
+.prop .v.blue{color:var(--blue-ink)}
+.prop .v.late{color:var(--red)}
+.prop .v.ok{color:var(--green)}
+.prop .v .thin{font-weight:500; color:var(--sub)}
+
+.dtabs{display:flex; gap:2px; padding:0 12px; border-bottom:1px solid var(--line-soft); flex:none}
+.tab{height:38px; padding:0 9px; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:var(--muted); position:relative; white-space:nowrap}
+.tab .n{font-size:10px; color:var(--faint); font-weight:600}
+.tab.on{color:var(--navy)}
+.tab.on::after{content:''; position:absolute; left:6px; right:6px; bottom:-1px; height:2px; border-radius:2px; background:var(--blue)}
+.tab.on .n{color:var(--blue)}
+
+.dbody{flex:1; min-height:0; overflow-y:auto; padding:12px 16px 12px; display:flex; flex-direction:column; gap:11px}
+.memo{border:1.5px solid var(--blue); border-radius:11px; background:#FBFDFF; padding:8px 11px 7px; box-shadow:0 0 0 3.5px rgba(28,105,212,.085)}
+.memo-top{display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; color:var(--blue-ink)}
+.memo-top .tag{margin-left:auto; display:inline-flex; align-items:center; gap:3px; font-size:10px; font-weight:600; color:var(--blue); white-space:nowrap}
+.memo-top .tag.saving{color:var(--amber)}
+.memo-ta{display:block; width:100%; margin-top:5px; border:0; outline:0; background:transparent; resize:none; overflow:hidden;
+  font-size:12px; line-height:1.62; color:var(--text); letter-spacing:-.015em; padding:0; min-height:52px; font-family:inherit}
+.memo-ta::placeholder{color:var(--faint)}
+.mmeta{display:flex; align-items:center; gap:5px; margin-top:5px; padding-top:5px; border-top:1px solid #DCE8F7; font-size:9.5px; color:var(--muted); font-weight:500}
+.logh{display:flex; align-items:center; gap:5px}
+.logh b{font-size:11.5px; font-weight:700}
+.logh .auto{display:inline-flex; align-items:center; gap:3px; height:18px; padding:0 5px; border-radius:5px; background:var(--blue-weak); color:var(--blue-ink); font-size:9.5px; font-weight:700}
+.logh .cnt{margin-left:auto; font-size:10px; color:var(--muted)}
+.logadd{display:flex; gap:5px; align-items:center}
+.logadd select{height:30px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:11px; font-weight:600; color:var(--sub); padding:0 4px; outline:0; flex:none}
+.logadd input{flex:1; min-width:0; height:30px; border-radius:8px; border:1px solid var(--line); background:#fff; padding:0 8px; font-size:11.5px; outline:0}
+.logadd input:focus{border-color:var(--blue)}
+.quickadd{display:flex; gap:5px; align-items:center}
+.quickadd input{flex:1; min-width:0; height:30px; border-radius:8px; border:1px solid var(--line); background:#fff; padding:0 8px; font-size:11.5px; outline:0}
+.quickadd input:focus{border-color:var(--blue)}
+.log{display:flex; flex-direction:column}
+.log-i{display:flex; gap:8px; padding:7px 0; position:relative}
+.log-i:not(:last-child)::after{content:''; position:absolute; left:12px; top:32px; bottom:-7px; width:1px; background:var(--line)}
+.log-ic{width:25px; height:25px; border-radius:7px; display:grid; place-items:center; flex:none}
+.log-ic.blue{background:var(--blue-weak); color:var(--blue)}
+.log-ic.navy{background:#E9EEF6; color:var(--navy)}
+.log-ic.green{background:var(--green-weak); color:var(--green)}
+.log-ic.amber{background:var(--amber-weak); color:var(--amber)}
+.log-c{flex:1; min-width:0}
+.log-t{display:flex; align-items:baseline; gap:5px}
+.log-t b{font-size:11.5px; font-weight:700}
+.log-t time{margin-left:auto; font-size:10px; color:var(--muted); font-weight:500; white-space:nowrap; flex:none}
+.log-d{font-size:10.5px; color:var(--sub); margin-top:0; line-height:1.35; overflow-wrap:anywhere}
+.log-empty{padding:14px 4px; font-size:11.5px; color:var(--muted); text-align:center}
+
+.dfoot{flex:none; display:flex; gap:7px; padding:10px 16px 12px; border-top:1px solid var(--line-soft)}
+.dfoot .btn{height:36px; padding:0 11px; font-size:12px}
+.dfoot .grow{flex:1}
+
+/* ---------- modal ---------- */
+.mask{position:fixed; inset:0; background:rgba(11,31,58,.42); z-index:120; opacity:0; pointer-events:none; transition:opacity .18s}
+.mask.on{opacity:1; pointer-events:auto}
+.modal{position:fixed; inset:0; z-index:130; display:none; align-items:center; justify-content:center; padding:20px}
+.modal.on{display:flex}
+.mbox{width:min(660px,100%); max-height:calc(100dvh - 40px); background:#fff; border-radius:18px; box-shadow:var(--sh-3); display:flex; flex-direction:column; overflow:hidden}
+.mh{display:flex; align-items:center; gap:8px; padding:15px 18px 12px; border-bottom:1px solid var(--line-soft); flex:none}
+.mh b{font-size:15.5px; font-weight:700; letter-spacing:-.02em}
+.mh .mx{margin-left:auto; width:30px; height:30px; border-radius:8px; background:var(--gray); display:grid; place-items:center; color:var(--sub)}
+.mform{display:flex; flex-direction:column; min-height:0; flex:1}
+.fgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; padding:14px 18px 4px; overflow-y:auto; min-height:0}
+.fld{display:flex; flex-direction:column; gap:4px; min-width:0}
+.fld.full{grid-column:1 / -1}
+.fld>span{font-size:10.5px; font-weight:600; color:var(--muted)}
+.fld>span em{font-style:normal; color:var(--red)}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line); border-radius:9px; background:#fff; padding:0 10px; height:36px; font-size:12.5px; font-weight:500; outline:0; width:100%; min-width:0}
+.fld textarea{height:auto; padding:8px 10px; line-height:1.5; resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(28,105,212,.1)}
+.fld input.bad{border-color:#E7A29B; background:#FFF8F7}
+.fduphint{font-size:10.5px; font-weight:600; color:var(--red); line-height:1.3}
+.pillpick{display:flex; gap:5px}
+.pp{flex:1; height:36px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:11.5px; font-weight:600; color:var(--sub); padding:0 6px; white-space:nowrap}
+.pp.on{background:var(--navy); border-color:var(--navy); color:#fff}
+.pp.on[data-kind="매입"]{background:var(--green); border-color:var(--green)}
+.mwarn{margin:10px 18px 0; padding:9px 11px; border-radius:10px; background:var(--red-weak); border:1px solid #F3C4BF; color:#8C1D13; font-size:11.5px; font-weight:600; line-height:1.45}
+.mwarn b{display:block; font-size:12px}
+.mfoot{display:flex; align-items:center; gap:8px; padding:12px 18px 14px; flex:none}
+.mfoot .grow{flex:1}
+
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); z-index:300; opacity:0; pointer-events:none;
+  max-width:min(92vw,460px); padding:10px 15px; border-radius:12px; background:var(--navy); color:#fff; font-size:12.5px; font-weight:600;
+  box-shadow:var(--sh-3); transition:opacity .18s, transform .18s; text-align:center; line-height:1.4}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.toast.ok{background:#0B5E43}
+.toast.warn{background:#7A2A20}
+
+/* ============================================================
+   Mobile  (< 1000px)  —  C · HubSpot / Apple Card Ledger
+   ============================================================ */
+@media (max-width: 999.98px){
+  html,body{height:auto}
+  body{background:var(--gray)}
+  .app{display:block; height:auto; overflow:visible}
+  .side{display:none}
+  .main{display:block}
+  .topbar{display:none}
+  .content{display:block; padding:0 14px calc(104px + var(--safe-b)); overflow:visible}
+  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:90; display:flex; gap:6px; align-items:center;
+    padding:10px 12px calc(10px + var(--safe-b)); background:rgba(255,255,255,.95); border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .bb{height:44px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:700;
+    background:#fff; border:1px solid var(--line); color:var(--ink); padding:0 9px; white-space:nowrap; letter-spacing:-.02em; flex:none}
+  .bb.primary{flex:1; background:var(--blue); border-color:var(--blue); color:#fff; font-size:12.5px; box-shadow:0 6px 16px -8px rgba(28,105,212,.8)}
+
+  .mhead{display:block; flex:none; position:relative; padding-bottom:14px; color:#fff;
+    background:radial-gradient(70% 60% at 88% 0%, rgba(28,105,212,.55) 0%, rgba(28,105,212,0) 62%), linear-gradient(170deg,#0E2749 0%,#0B1F3A 58%,#0A1B32 100%)}
+  .mbar{height:52px; display:flex; align-items:center; gap:9px; padding:0 14px 0 16px}
+  .mhead .mark{width:28px; height:28px; border-radius:8px; font-size:8.5px; letter-spacing:.06em; box-shadow:none}
+  .tt{flex:1; min-width:0}
+  .tt b{display:block; font-size:15px; font-weight:700; letter-spacing:-.025em; line-height:1.2}
+  .tt span{display:block; font-size:10px; color:#9FB6D6; font-weight:500; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hico{width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.1); display:grid; place-items:center; color:#DBE7F8; flex:none}
+  .mhead .av{width:30px; height:30px; font-size:11.5px; background:#1C69D4; color:#fff}
+  .msearch{margin:3px 14px 0; height:40px; border-radius:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); display:flex; align-items:center; gap:8px; padding:0 8px 0 12px; color:#A9BDD9}
+  .msearch:focus-within{background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.3)}
+  .msearch input{flex:1; min-width:0; border:0; outline:0; background:transparent; font-size:12px; font-weight:500; color:#fff}
+  .msearch input::placeholder{color:#A9BDD9}
+  .msearch input::-webkit-search-cancel-button{display:none}
+  .msearch .qclear{background:rgba(255,255,255,.14); color:#DBE7F8}
+
+  .kpis{margin:-14px 14px 0; height:58px; background:#fff; border-radius:16px; border:0; box-shadow:0 8px 22px -12px rgba(11,31,58,.22), var(--sh-1);
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:relative; z-index:3; gap:0; overflow:hidden}
+  .kpi{height:58px; border:0; border-radius:0; box-shadow:none; padding:0 2px; align-items:center; justify-content:center; overflow:hidden}
+  .kpi+.kpi{border-left:1px solid var(--line-soft)}
+  .kpi .lab{order:2; font-size:9px; gap:0; justify-content:center; color:var(--muted); letter-spacing:-.01em; max-width:100%; overflow:hidden}
+  .kpi .lab .ic{display:none}
+  .kpi .mid{order:1; margin-top:0; gap:0; justify-content:center}
+  .kpi .val{font-size:16px; letter-spacing:-.03em}
+  .kpi .u,.kpi .hint{display:none}
+  .kpi .bar{display:none}
+
+  .toolbar{height:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 0 0}
+  .tb-title{display:none}
+  .tool-r{margin-left:0; order:2}
+  .seg{order:1}
+  .chips{order:3; flex:1 0 100%; margin:1px -14px 0; padding:0 14px 2px}
+  .sortsel{height:28px}
+  .sortsel select{max-width:98px}
+  .toolnote{display:none}
+
+  .content > .toolbar + .workspace{margin-top:8px}
+  .workspace{display:block}
+  .listcard{display:block; background:transparent; border:0; box-shadow:none; border-radius:0; overflow:visible}
+  .thead,.tbody,.lfoot{display:none}
+  .lhead{display:none}
+  .cards{display:flex; flex-direction:column; gap:7px}
+  .mcard{display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:16px; padding:9px 12px 9px; box-shadow:0 1px 2px rgba(11,31,58,.04); flex:none}
+  .mcard:active{background:#FAFCFF}
+  .mcard.sel{border-color:var(--blue); box-shadow:0 0 0 3px rgba(28,105,212,.12)}
+  .crow{display:flex; align-items:center; gap:9px}
+  .crow .av{width:28px; height:28px; font-size:11px}
+  .cid{flex:1; min-width:0}
+  .cid .nm{font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cid .nm span{font-size:11px; font-weight:500; color:var(--sub); margin-left:3px}
+  .cmeta{font-size:10.5px; color:var(--sub); font-weight:500; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cmeta i{font-style:normal; color:#B4C0D0; margin:0 3px}
+  .cact{display:flex; align-items:center; gap:6px; height:28px; padding:0 8px; border-radius:9px; margin-top:6px; font-size:11px; white-space:nowrap; overflow:hidden}
+  .cact.today{background:var(--blue-weak); color:var(--blue-ink)}
+  .cact.up{background:var(--gray); color:var(--sub)}
+  .cact.ok{background:var(--green-weak); color:var(--green)}
+  .cact.late{background:var(--red-weak); color:var(--red)}
+  .cact>i{width:6px; height:6px; border-radius:50%; flex:none; background:currentColor}
+  .cact.today>i{background:var(--blue)} .cact.up>i{background:#94A3B8} .cact.ok>i{background:#17996A} .cact.late>i{background:var(--red)}
+  .cact b{font-weight:700; overflow:hidden; text-overflow:ellipsis}
+  .cact .sp{margin-left:auto; flex:none}
+  .cact .own{display:inline-flex; align-items:center; gap:4px; font-weight:600; font-size:10.5px; opacity:.9}
+  .cact .own em{font-style:normal; width:17px; height:17px; border-radius:50%; background:#fff; color:var(--sub); display:grid; place-items:center; font-size:8.5px; font-weight:700}
+  .cmemo{margin-top:6px; padding-top:6px; border-top:1px dashed #D6E0EC; font-size:11px; line-height:1.45; color:var(--sub);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .cmemo b{color:var(--blue-ink); font-weight:700; margin-right:3px; font-size:10px}
+  .clogs{display:flex; align-items:center; gap:9px; margin-top:6px; font-size:9.5px; font-weight:600; color:var(--muted)}
+  .clogs span{display:inline-flex; align-items:center; gap:3px}
+  .clogs .auto{margin-left:auto; color:var(--blue-ink); background:var(--blue-weak); height:20px; padding:0 6px; border-radius:6px; font-weight:700}
+  .shead{display:flex; align-items:center; gap:6px; padding:2px 2px 0; font-size:11px; font-weight:700; color:var(--sub)}
+  .shead .n{font-weight:600; color:var(--muted)}
+  .mdemo{font-size:10px; font-weight:500; color:var(--muted); padding:2px 2px 1px}
+  .reset-btn{display:none}
+
+  /* board on mobile — horizontal snap columns */
+  .workspace[data-view="board"]{display:block}
+  .workspace[data-view="board"] .boardwrap{display:block}
+  .board{display:flex; overflow-x:auto; overflow-y:visible; gap:8px; padding:2px 14px 8px; margin:0 -14px; scroll-snap-type:x mandatory; scroll-padding:0 14px; height:auto; min-height:0}
+  .board::-webkit-scrollbar{display:none}
+  .kcol{flex:0 0 78%; scroll-snap-align:start; max-height:calc(100dvh - 300px); min-height:200px}
+  .kcol-c{overflow-y:auto}
+  .kname2{font-size:13px}
+
+  /* detail = full-screen sheet */
+  .detail{position:fixed; inset:0; z-index:110; display:flex; flex-direction:column; background:var(--gray); border:0; border-radius:0; box-shadow:none;
+    min-width:0; max-width:none; flex:none; transform:translateX(100%); transition:transform .24s cubic-bezier(.2,.8,.2,1); visibility:hidden}
+  .detail.open{transform:none; visibility:visible}
+  .workspace[data-view="board"] .detail{display:flex}
+  .workspace[data-view="board"] .detail.open{position:fixed; inset:0; right:0; top:0; bottom:0; width:auto; border-radius:0; box-shadow:none}
+  .mnav{display:flex; align-items:center; gap:6px; height:48px; flex:none; background:#fff; border-bottom:1px solid var(--line); padding:0 12px 0 14px}
+  .mnav .back{display:inline-flex; align-items:center; gap:1px; font-size:12.5px; font-weight:600; color:var(--blue); width:64px}
+  .mnav b{flex:1; text-align:center; font-size:14.5px; font-weight:700; letter-spacing:-.02em}
+  .mnav-r{display:flex; gap:5px; width:64px; justify-content:flex-end}
+  .mnav .ni{width:30px; height:30px; border-radius:9px; background:var(--gray); display:grid; place-items:center; color:var(--sub)}
+  .dhead{order:1; padding:10px 13px 11px; background:#fff; border-bottom:0; border-radius:0 0 0 0}
+  .dhead .av{width:42px; height:42px; font-size:16px}
+  .dname b{font-size:18px}
+  .dact{display:none}
+  .steps{order:2; background:#fff; border-bottom:1px solid var(--line-soft); padding:9px 8px 8px; --step-inset:30px}
+  .steps::before{left:calc(8px + var(--step-inset)); right:calc(8px + var(--step-inset)); top:18px}
+  .steps .sfill{left:calc(8px + var(--step-inset)); top:18px; width:calc((100% - 16px - 2*var(--step-inset)) * var(--p,0))}
+  .step span{font-size:9px}
+  .props{order:3; margin:8px 10px 0; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--sh-1); padding:2px 12px; flex:none}
+  .prop{padding:5px 0}
+  .prop .k{font-size:9px}
+  .prop .v{font-size:11.5px}
+  .dtabs{order:4; margin:8px 10px 0; background:#fff; border:1px solid var(--line); border-bottom:0; border-radius:16px 16px 0 0; padding:0 6px}
+  .tab{height:40px; padding:0 10px; font-size:12.5px}
+  .dbody{order:5; margin:0 10px; background:#fff; border:1px solid var(--line); border-top:0; border-bottom:0; padding:11px 12px; flex:1; min-height:0; overflow-y:auto; border-radius:0}
+  .memo{border-radius:14px; box-shadow:0 0 0 4px rgba(28,105,212,.1); padding:8px 12px 7px}
+  .memo-ta{font-size:16px; line-height:1.52}
+  /* 16px 이상 입력창 = iOS 포커스 자동 확대 방지 */
+  .msearch input, .fld input, .fld select, .fld textarea, .logadd select, .logadd input, .quickadd input, .stsel{font-size:16px}
+  .logadd select, .logadd input, .quickadd input{height:36px}
+  .stsel{height:36px; margin-top:8px}
+  .dfoot{order:6; margin:0 10px; background:#fff; border:1px solid var(--line); border-top:1px solid var(--line-soft); border-radius:0 0 16px 16px; padding:10px 10px calc(10px + var(--safe-b))}
+  .dfoot .btn{height:42px; font-size:12.5px}
+
+  /* modal = bottom sheet */
+  .modal{align-items:flex-end; padding:0}
+  .mbox{width:100%; max-height:94dvh; border-radius:20px 20px 0 0}
+  .fgrid{grid-template-columns:1fr 1fr; gap:9px 10px; padding:12px 14px 4px}
+  .mh{padding:14px 16px 11px}
+  .mwarn{margin:10px 14px 0}
+  .mfoot{padding:10px 14px calc(12px + var(--safe-b))}
+  .toast{bottom:calc(88px + var(--safe-b))}
+}
+
+@media (max-width: 430px){
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fld.full{grid-column:1 / -1}
+  .pp{font-size:10.5px; padding:0 3px}
+}
+
+/* narrow desktop / iPad portrait-ish mid range */
+@media (min-width: 1000px) and (max-width: 1179.98px){
+  .side{display:none}
+  .thead,.row{grid-template-columns:minmax(120px,1.5fr) 74px minmax(104px,1.3fr) 72px 50px}
+  .thead div:nth-child(3),.row .rgn{display:none}
+  .detail{min-width:340px}
+  .toolnote{display:none}
+}
+
+@media (min-width: 1000px){
+  .mcard{display:none}
+}
+
+/* ============================================================
+   Print — 점검용 A4 1장 리포트
+   ============================================================ */
+.print{display:none}
+@page{size:A4 portrait; margin:9mm 9mm 8mm}
+@media print{
+  html,body{height:auto !important; background:#fff !important; overflow:visible !important}
+  body{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .app,.bottombar,.modal,.mask,.toast,.ptr{display:none !important}
+  .print{display:block; width:190mm; color:#0B1F3A; font-family:'Pretendard','Inter Tight',sans-serif; letter-spacing:-.01em; font-size:9pt}
+  .pr-head{display:flex; align-items:flex-end; justify-content:space-between; border-bottom:0.6mm solid #0B1F3A; padding-bottom:2.4mm}
+  .pr-brand{display:flex; align-items:center; gap:2.6mm}
+  .pr-mark{width:10.4mm; height:10.4mm; border-radius:2.6mm; background:#1C69D4; color:#fff; display:grid; place-items:center; font-size:6.4pt; font-weight:700; letter-spacing:.06em}
+  .pr-brand b{display:block; font-size:16pt; font-weight:700; letter-spacing:-.03em; line-height:1.15}
+  .pr-brand span{display:block; font-size:8pt; color:#5B6B82; font-weight:500; margin-top:.5mm}
+  .pr-meta{text-align:right}
+  .pr-meta b{display:block; font-size:10pt; font-weight:700}
+  .pr-meta span{display:block; font-size:8pt; color:#5B6B82; margin-top:.3mm}
+  .pr-kpis{display:grid; grid-template-columns:repeat(5,1fr); gap:1.8mm; margin-top:3mm}
+  .pr-k{background:#F4F6F9; border:0.25mm solid #E2E8F0; border-radius:2.4mm; padding:2mm 2.4mm}
+  .pr-k .lab{font-size:8pt; font-weight:600; color:#5B6B82}
+  .pr-k .v{font-size:15pt; font-weight:700; letter-spacing:-.03em; line-height:1.15; margin-top:.6mm}
+  .pr-k .v small{font-size:7.8pt; font-weight:600; color:#5B6B82; margin-left:.6mm}
+  .pr-k .h{font-size:7.4pt; color:#8391A5; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:.3mm}
+  .pr-k.zero .v{color:#1C69D4}
+  .pr-k.warn .v{color:#C2271B}
+  .pr-note{display:flex; justify-content:space-between; gap:2mm; margin-top:2.8mm; font-size:7.9pt; color:#5B6B82; font-weight:500}
+  .pr-note b{color:#0B1F3A; font-weight:700}
+  .pr-table{width:100%; border-collapse:collapse; margin-top:2.4mm; table-layout:fixed}
+  .pr-table th{font-size:7.4pt; font-weight:700; color:#5B6B82; text-align:left; padding:1.5mm 1mm; border-bottom:0.35mm solid #0B1F3A; white-space:nowrap; letter-spacing:.02em}
+  .pr-table td{padding:1.8mm 1mm; border-bottom:0.22mm solid #E2E8F0; font-size:8.6pt; vertical-align:middle; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .pr-table td .nm{font-weight:700; font-size:9.4pt}
+  .pr-table td .sub{font-size:6.9pt; color:#8391A5; font-weight:500; margin-left:.4mm}
+  .pr-table td .pill{display:inline-block; padding:0.6mm 1.7mm; border-radius:1.4mm; font-size:7.3pt; font-weight:700; line-height:1.25}
+  .pr-table .p-sell{background:#E8F1FC; color:#1450A8}
+  .pr-table .p-buy{background:#E6F4EE; color:#0B7A55}
+  .pr-table td.pna{font-weight:700}
+  .pr-table .t-today{color:#1450A8} .pr-table .t-up{color:#5B6B82} .pr-table .t-ok{color:#0B7A55} .pr-table .t-late{color:#C2271B}
+  .pr-table tr.trunc td{text-align:center; color:#8391A5; font-weight:600}
+  .pr-foot{display:flex; justify-content:space-between; gap:2mm; margin-top:2.8mm; padding-top:1.8mm; border-top:0.25mm solid #E2E8F0; font-size:7.3pt; color:#8391A5; font-weight:500}
+  /* density levels to guarantee 1 page */
+  .print.pd1 .pr-table td{padding:1.15mm 1mm; font-size:7.7pt}
+  .print.pd1 .pr-table td .nm{font-size:8.2pt}
+  .print.pd1 .pr-table td .sub{font-size:6.6pt}
+  .print.pd1 .pr-table td .pill{font-size:6.7pt; padding:0.45mm 1.5mm}
+  .print.pd1 .pr-table th{padding:1.1mm 1mm; font-size:6.9pt}
+  .print.pd1 .pr-k .v{font-size:13pt}
+  .print.pd1 .pr-k{padding:1.6mm 2.2mm}
+  .print.pd1 .pr-k .lab{font-size:7.4pt}
+  .print.pd1 .pr-k .h{font-size:6.8pt}
+  .print.pd1 .pr-brand b{font-size:14.5pt}
+  .print.pd2 .pr-table td{padding:.42mm 1mm; font-size:6.6pt}
+  .print.pd2 .pr-table td .nm{font-size:7pt}
+  .print.pd2 .pr-table td .sub{font-size:6pt}
+  .print.pd2 .pr-table td .pill{font-size:6pt; padding:0.3mm 1.3mm}
+  .print.pd2 .pr-table th{padding:.7mm 1mm; font-size:6.3pt}
+  .print.pd2 .pr-k .v{font-size:11pt}
+  .print.pd2 .pr-k .h{display:none}
+  .print.pd2 .pr-k{padding:1.3mm 2.2mm}
+  .print.pd2 .pr-note{margin-top:1.8mm}
+  .print.pd2 .pr-table{margin-top:1.4mm}
+  .print.pd2 .pr-brand b{font-size:13.5pt}
+  .print.pd2 .pr-foot{margin-top:1.8mm; padding-top:1.2mm}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.3 19.3 0 0 1-8.4-3 19 19 0 0 1-5.9-5.9 19.3 19.3 0 0 1-3-8.5 2 2 0 0 1 2-2.2h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.7 9.7a15.6 15.6 0 0 0 5.9 5.9l1.2-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.2z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 17h10v4H7z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 17v-5l2.5-5h13L21 12v5"/><path d="M5.5 12h13"/><circle cx="7" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-4.9"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.2"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="8" rx="1.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></symbol>
+</defs></svg>
+
+<!-- ===== Pull-to-Refresh ===== -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
+
+<div class="app" id="app">
+  <!-- ===== Desktop sidebar ===== -->
+  <aside class="side" aria-label="워크스페이스">
+    <div class="brand">
+      <div class="mark">BPS</div>
+      <div>
+        <div class="brand-t">For Daniel's Partners</div>
+        <div class="brand-s">03 현황 · 케어</div>
+      </div>
+    </div>
+    <div class="nav-lab">WORKSPACE</div>
+    <a class="nav-item" href="../"><svg class="ic"><use href="#i-grid"/></svg>대시보드</a>
+    <div class="nav-item active"><svg class="ic"><use href="#i-car"/></svg>인천 BPS CRM<span class="cnt" id="navCnt">9</span></div>
+    <a class="nav-item" href="../pipeline/"><svg class="ic"><use href="#i-board"/></svg>현황판</a>
+    <a class="nav-item" href="../sales/"><svg class="ic"><use href="#i-doc"/></svg>판매 · 재고</a>
+    <a class="nav-item" href="../purchase/"><svg class="ic"><use href="#i-doc"/></svg>매입 · 마진</a>
+    <div class="nav-lab">저장된 뷰</div>
+    <button class="nav-item" data-filter="all" id="nvAll"><span class="dot"></span>전체 고객<span class="cnt" id="cntAll">9</span></button>
+    <button class="nav-item" data-filter="buy" id="nvBuy"><span class="dot"></span>매입 (고객 매각)<span class="cnt" id="cntBuy">4</span></button>
+    <button class="nav-item" data-filter="sell" id="nvSell"><span class="dot"></span>판매 (고객 매수)<span class="cnt" id="cntSell">5</span></button>
+    <button class="nav-item" data-filter="today" id="nvToday"><span class="dot"></span>오늘 연락<span class="cnt" id="cntToday">3</span></button>
+    <button class="nav-item" data-filter="late" id="nvLate"><span class="dot"></span>미처리<span class="cnt" id="cntLate">0</span></button>
+    <div class="side-foot">
+      <div class="who">
+        <div class="av">전</div>
+        <div>
+          <div class="who-n">전영진 과장</div>
+          <div class="who-s">Daniel's BMW · MINI BPS</div>
+        </div>
+      </div>
+      <div class="sync"><i></i><span id="sideSync">자동 추격 · 방금</span></div>
+      <button type="button" class="reset-btn" data-act="reset">예시 데이터 초기화</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== Desktop topbar ===== -->
+    <header class="topbar">
+      <div class="crumb">
+        <span class="c1">03 현황 · 케어</span>
+        <svg class="ic xs" style="color:#B4C0D0"><use href="#i-chev"/></svg>
+        <span class="c2">인천 BPS CRM</span>
+        <span class="cnt" id="crumbCnt">9</span>
+      </div>
+      <div class="search">
+        <svg class="ic sm"><use href="#i-search"/></svg>
+        <input id="qD" type="search" placeholder="차량번호 · 고객 · 전화 · 신차직원 검색" autocomplete="off" spellcheck="false" aria-label="통합 검색">
+        <button class="qclear" id="qClearD" hidden aria-label="검색 지우기"><svg class="ic xs"><use href="#i-close"/></svg></button>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-right">
+        <button class="btn line sm" data-act="print"><svg class="ic sm"><use href="#i-print"/></svg>점검용 A4 1장 리포트</button>
+        <button class="btn line sm" data-act="csv"><svg class="ic sm"><use href="#i-dl"/></svg>CSV</button>
+        <button class="btn navy sm" data-act="report"><svg class="ic sm"><use href="#i-copy"/></svg>보고 복사</button>
+        <button class="btn primary sm" data-act="new"><svg class="ic sm"><use href="#i-plus"/></svg>새 고객</button>
+        <div class="av gray" title="전영진 과장">전</div>
+      </div>
+    </header>
+
+    <!-- ===== Mobile header (C) ===== -->
+    <header class="mhead">
+      <div class="mbar">
+        <div class="mark">BPS</div>
+        <div class="tt"><b>인천 BPS CRM</b><span>03 현황 · 케어 · For Daniel's Partners</span></div>
+        <button class="hico" data-act="new" aria-label="새 고객"><svg class="ic sm"><use href="#i-plus"/></svg></button>
+        <div class="av">전</div>
+      </div>
+      <div class="msearch">
+        <svg class="ic sm"><use href="#i-search"/></svg>
+        <input id="qM" type="search" placeholder="차량번호 · 고객 · 전화 · 신차직원" autocomplete="off" spellcheck="false" aria-label="통합 검색">
+        <button class="qclear" id="qClearM" hidden aria-label="검색 지우기"><svg class="ic xs"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+
+      <div class="toolbar">
+        <div class="tb-title">고객 현황<span class="n" id="tbCount">9명</span></div>
+        <div class="seg" role="tablist" aria-label="보기 방식">
+          <button class="seg-b on" data-view="list" role="tab" aria-selected="true"><svg class="ic sm"><use href="#i-list"/></svg>리스트</button>
+          <button class="seg-b" data-view="board" role="tab" aria-selected="false"><svg class="ic sm"><use href="#i-board"/></svg>보드</button>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="구분 필터"></div>
+        <div class="tool-r">
+          <span class="toolnote"><svg class="ic sm"><use href="#i-spark"/></svg><span id="syncNote">자동 추격</span></span>
+          <label class="sortsel"><svg class="ic sm"><use href="#i-filter"/></svg>
+            <select id="sort" aria-label="정렬">
+              <option value="action">다음 액션 순</option>
+              <option value="recent">최근 컨택 순</option>
+              <option value="name">이름 순</option>
+              <option value="stage">단계 순</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="workspace" id="workspace" data-view="list">
+        <section class="listcard" id="listcard" aria-label="고객 목록">
+          <div class="lhead">
+            <div class="l-title" id="listTitle">전체 고객</div><span class="l-count" id="listCount">9명</span>
+            <span class="l-sync" id="listSync"><i></i>자동 추격 로그 동기화</span>
+          </div>
+          <div class="thead">
+            <div>고객 · 차량</div><div>구분</div><div class="c-reg">거주지역</div><div>다음 액션</div><div>담당 신차직원</div><div class="c-con">최근 컨택</div>
+          </div>
+          <div class="tbody" id="tbody"></div>
+          <div class="cards" id="cards"></div>
+          <div class="lfoot" id="lfoot"></div>
+        </section>
+
+        <section class="boardwrap" id="boardwrap" aria-label="진행 보드">
+          <div class="board" id="board"></div>
+        </section>
+
+        <aside class="detail" id="detail" aria-label="고객 상세"></aside>
+      </div>
+    </main>
+
+    <!-- ===== Mobile thumb bar (C) ===== -->
+    <nav class="bottombar" aria-label="빠른 실행">
+      <button class="bb primary" data-act="new"><svg class="ic sm"><use href="#i-plus"/></svg>새 고객</button>
+      <button class="bb" data-act="print"><svg class="ic sm"><use href="#i-print"/></svg>A4 리포트</button>
+      <button class="bb" data-act="csv"><svg class="ic sm"><use href="#i-dl"/></svg>CSV</button>
+      <button class="bb" data-act="report"><svg class="ic sm"><use href="#i-copy"/></svg>보고 복사</button>
+    </nav>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+
+<!-- ===== 새 고객 / 편집 modal ===== -->
+<div class="modal" id="custModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox" role="document">
+    <div class="mh">
+      <b id="mTitle">새 고객</b>
+      <button type="button" class="mx" data-act="mclose" aria-label="닫기"><svg class="ic sm"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="mform" id="custForm" novalidate autocomplete="off">
+      <div class="fgrid">
+        <label class="fld"><span>고객명 <em>*</em></span>
+          <input id="fName" maxlength="30" placeholder="예: 이세훈" autocomplete="off"></label>
+        <label class="fld"><span>연락처 <em>*</em></span>
+          <input id="fPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="off">
+          <span class="fduphint" id="dupPhone" hidden></span></label>
+        <div class="fld"><span>구분</span>
+          <div class="pillpick" id="fKind" role="radiogroup" aria-label="구분">
+            <button type="button" class="pp on" data-kind="판매" role="radio" aria-checked="true">판매 · 고객 매수</button>
+            <button type="button" class="pp" data-kind="매입" role="radio" aria-checked="false">매입 · 고객 매각</button>
+          </div>
+        </div>
+        <label class="fld"><span>구매 / 판매 방식</span>
+          <input id="fWay" maxlength="40" list="wayList" placeholder="예: 할부 60개월 · 선수금 20%">
+          <datalist id="wayList">
+            <option value="할부 60개월"></option><option value="할부 48개월"></option><option value="할부 36개월"></option>
+            <option value="리스 48개월"></option><option value="리스 36개월"></option><option value="일시불"></option>
+            <option value="리스승계"></option><option value="대차 매각"></option><option value="내차팔기 · 온라인"></option><option value="상사 입찰"></option>
+          </datalist></label>
+        <label class="fld"><span>차량번호</span>
+          <input id="fPlate" maxlength="20" placeholder="예: 12가 3456" autocomplete="off">
+          <span class="fduphint" id="dupPlate" hidden></span></label>
+        <label class="fld"><span>모델</span>
+          <input id="fModel" maxlength="50" placeholder="예: BMW 520i · G60"></label>
+        <label class="fld"><span>거주지역</span>
+          <input id="fRegion" maxlength="40" placeholder="예: 인천 연수구 송도동"></label>
+        <label class="fld"><span>진행 단계</span>
+          <select id="fStage"></select></label>
+        <label class="fld"><span>다음 액션</span>
+          <input id="fNextText" maxlength="44" placeholder="예: 시승 · 전화 · 실차 점검"></label>
+        <label class="fld"><span>다음 액션 일시</span>
+          <input id="fNextAt" type="datetime-local"></label>
+        <label class="fld"><span>담당 신차직원 소속</span>
+          <input id="fOwnerBranch" maxlength="30" list="branchList" placeholder="예: 인천 BPS">
+          <datalist id="branchList"><option value="인천 BPS"></option></datalist></label>
+        <label class="fld"><span>담당 신차직원 이름</span>
+          <input id="fOwner" maxlength="20" placeholder="예: 김도윤"></label>
+        <label class="fld full"><span>상담 메모</span>
+          <textarea id="fMemo" rows="3" maxlength="2000" placeholder="상담 내용 · 조건 · 다음 단계 메모"></textarea></label>
+      </div>
+      <div class="mwarn" id="mWarn" hidden></div>
+      <div class="mfoot">
+        <button type="button" class="btn ghost" data-act="mclose">취소</button>
+        <span class="grow"></span>
+        <button type="button" class="btn danger" id="mDelete" hidden>삭제</button>
+        <button type="submit" class="btn primary" id="mSubmit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="print" id="print" aria-hidden="true"></div>
+<script>
+/* ============================================================
+   인천 BPS CRM — app.js
+   localStorage key: fdp:crm:v1
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var KEY = 'fdp:crm:v1';
+  var BUILD = '20261228-2230';
+  var STAGES = ['신규', '상담', '시승·견적', '계약·정산', '출고·케어'];
+  var STAGE_COLOR = ['#7C93B3', '#1C69D4', '#1450A8', '#0B7A55', '#0B1F3A'];
+  var AVCOL = ['blue', 'navy', 'green', 'amber', 'gray'];
+  var OWNER = '전영진';
+  var WD = '일월화수목금토';
+  var LOGTYPES = {
+    note: { title: '메모', ic: 'i-edit', color: 'amber', def: '메모 추가' },
+    sms: { title: '문자 발송', ic: 'i-msg', color: 'navy', def: '문자 발송' },
+    call: { title: '통화 기록', ic: 'i-phone', color: 'blue', def: '통화 기록' },
+    booking: { title: '예약 확정', ic: 'i-cal', color: 'blue', def: '예약 확정' },
+    doc: { title: '서류 수신', ic: 'i-doc', color: 'green', def: '서류 수신' }
+  };
+  var FILTERS = [
+    { k: 'all', label: '전체' }, { k: 'buy', label: '매입' }, { k: 'sell', label: '판매' },
+    { k: 'today', label: '오늘' }, { k: 'late', label: '미처리' }
+  ];
+
+  var db, ui;
+  var detailOpen = false, modalOpen = false, editingId = null, modalKind = '판매';
+  var dupOverride = false, delArmed = false, resetArmed = 0, dragId = null;
+  var memoDirty = false, memoTimer = null, toastTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function D(iso) { return iso ? new Date(iso) : new Date(); }
+  function fmtMD(iso) { var d = D(iso); return (d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function fmtHM(iso) { var d = D(iso); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtDT(iso) { return iso ? fmtMD(iso) + ' ' + fmtHM(iso) : '—'; }
+  function fmtDTW(iso) { var d = D(iso); return fmtMD(iso) + ' (' + WD[d.getDay()] + ') ' + fmtHM(iso); }
+  function fmtYMD(d) { d = d || new Date(); return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function dayNum(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+  function dayDiff(iso) { return Math.round((dayNum(D(iso)) - dayNum(new Date())) / 86400000); }
+  function relLabel(iso) { var n = dayDiff(iso); if (n === 0) return '오늘'; if (n === 1) return '내일'; if (n === -1) return '어제'; return fmtMD(iso); }
+  function toLocalInput(iso) { var d = D(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function uid() { return 'x' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+  function digits(s) { return String(s || '').replace(/\D/g, ''); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s\-·.,()\/]/g, ''); }
+  function avColor(name) { var s = 0, n = String(name || '?'); for (var i = 0; i < n.length; i++) s += n.charCodeAt(i); return AVCOL[s % AVCOL.length]; }
+  function isMobile() { return window.matchMedia('(max-width: 999.98px)').matches; }
+  function shortModel(c) { var m = (c.model || '모델 미입력').split('·')[0].trim(); return m || '모델 미입력'; }
+  function oneLine(s) { return String(s || '').split('\n').join(' ').trim(); }
+  function maskPhone(p) { var d = digits(p); if (d.length < 4) return p || ''; return '****-' + d.slice(-4); }
+  function telHref(c) { return 'tel:' + digits(c.phone); }
+  function smsHref(c) { return 'sms:' + digits(c.phone); }
+
+  /* ---------------- seed ---------------- */
+  function seedDb() {
+    var now = new Date();
+    function T(dayOff, h, m) { var d = new Date(now); d.setDate(d.getDate() + dayOff); d.setHours(h, m, 0, 0); return d; }
+    function P(dayOff, h, m) { var d = T(dayOff, h, m); if (d.getTime() > now.getTime()) d.setDate(d.getDate() - 1); return d.toISOString(); }
+    function S(d) { return d.toISOString(); }
+    function md(d) { return (d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+
+    var t1 = T(0, 19, 30), t2 = T(0, 17, 0), t3 = T(0, 16, 0), t4 = T(1, 10, 0), t5 = T(1, 9, 30),
+        t6 = T(1, 12, 0), t7 = T(1, 11, 0), t8 = T(2, 14, 0), t9 = T(5, 10, 0);
+
+    var customers = [
+      {
+        id: 'c1', name: '이세훈', phone: '010-2468-1357', kind: '판매', way: '할부 60개월 · 선수금 20%',
+        plate: '12가 3456', model: 'BMW 520i · G60 · 2027년형', region: '인천 연수구 송도동',
+        ownerBranch: '인천 BPS', owner: '김도윤', stage: 2,
+        nextAction: { text: '시승', at: S(t1) }, lastContact: P(0, 14, 20),
+        memo: '520i M 스포츠 · 프로즌 포트리토 블루 재고 1대 확인(인천 BPS). 기존 320i 3년 보유, 리스 만기 3월 → 만기 전 반납 조건과 위약금 함께 안내 필요.\n· EW 2년 보증연장 포함 견적 요청 — 월 납입 +3.8만 원\n· ' + md(t1) + ' 19:30 시승 확정. 신분증·운전면허 지참, 어린이 카시트 1개 준비\n· 동행: 배우자 — 결제 조건 최종 확인 예정',
+        logs: [
+          { id: 'l1a', type: 'doc', title: '서류 수신', detail: '운전면허증 사본 수신 · 자동 분류', at: P(0, 9, 10) },
+          { id: 'l1b', type: 'booking', title: '예약 확정', detail: '시승 ' + md(t1) + ' 19:30 · 인천 BPS 전시장', at: P(-1, 10, 22) },
+          { id: 'l1c', type: 'sms', title: '문자 발송', detail: '시승 안내 · 준비물 안내 (자동 1/3)', at: P(-1, 10, 5) },
+          { id: 'l1d', type: 'sms', title: '문자 발송', detail: '상담 감사 문자 · 견적서 링크 (자동 0/3)', at: P(-2, 18, 40) }
+        ],
+        createdAt: P(-2, 17, 0), updatedAt: P(0, 14, 22), seed: true
+      },
+      {
+        id: 'c2', name: '정하늘', phone: '010-9034-7741', kind: '매입', way: '내차팔기 · 온라인',
+        plate: '34나 8821', model: 'MINI JCW', region: '경기 시흥시 배곧동',
+        ownerBranch: '인천 BPS', owner: '이하늘', stage: 0,
+        nextAction: { text: '첫 통화', at: S(t2) }, lastContact: P(0, 8, 50),
+        memo: '2023년식 JCW · 주행 2.1만 km · 온라인 견적 신청. 보증 만료 전 점검 이력 확인 필요.',
+        logs: [
+          { id: 'l2a', type: 'sms', title: '문자 발송', detail: '온라인 매각 접수 알림 · 사진 6장 수신', at: P(0, 8, 50) },
+          { id: 'l2b', type: 'note', title: '메모', detail: '주행 2.1만 km · 사고 이력 없음(본인 진술)', at: P(0, 8, 55) }
+        ],
+        createdAt: P(0, 8, 40), updatedAt: P(0, 8, 55), seed: true
+      },
+      {
+        id: 'c3', name: '박성호', phone: '010-5518-2206', kind: '매입', way: '리스승계',
+        plate: '78다 4510', model: 'BMW i4 eDrive40', region: '경기 부천시 중동',
+        ownerBranch: '인천 BPS', owner: '이하늘', stage: 1,
+        nextAction: { text: '전화', at: S(t3) }, lastContact: P(0, 10, 5),
+        memo: '리스 잔여 14개월 · 잔여 부채 정산 방식 확인 필요. 승계 조건은 캡티브 금융사 확인 후 회신.',
+        logs: [
+          { id: 'l3a', type: 'sms', title: '문자 발송', detail: '리스승계 조건 안내 문자 발송', at: P(0, 10, 5) },
+          { id: 'l3b', type: 'note', title: '메모', detail: '승계 잔여 부채·위약금 확인 요청', at: P(0, 9, 52) }
+        ],
+        createdAt: P(-1, 16, 10), updatedAt: P(0, 10, 5), seed: true
+      },
+      {
+        id: 'c4', name: '김지민', phone: '010-3912-5580', kind: '매입', way: '대차 매각',
+        plate: '21가 7302', model: 'BMW X3 xDrive30i', region: '인천 남동구 구월동',
+        ownerBranch: '인천 BPS', owner: '박준영', stage: 2,
+        nextAction: { text: '실차 점검', at: S(t4) }, lastContact: P(0, 11, 40),
+        memo: '무사고 · 4.2만 km · 입찰 2곳 ' + md(t4) + ' 마감. 대차 구매 조건(신차 견적)과 함께 비교 안내.',
+        logs: [
+          { id: 'l4a', type: 'booking', title: '예약 확정', detail: '실차 점검 ' + md(t4) + ' 10:00 · 인천 BPS', at: P(0, 11, 40) },
+          { id: 'l4b', type: 'doc', title: '서류 수신', detail: '자동차등록증 사본 수신', at: P(0, 11, 20) },
+          { id: 'l4c', type: 'sms', title: '문자 발송', detail: '방문 안내 · 준비물 안내', at: P(0, 11, 30) }
+        ],
+        createdAt: P(-1, 14, 0), updatedAt: P(0, 11, 40), seed: true
+      },
+      {
+        id: 'c5', name: '오세진', phone: '010-7716-3390', kind: '판매', way: '일시불',
+        plate: '55무 1809', model: 'BMW X5 xDrive40i', region: '경기 안양시 동안구',
+        ownerBranch: '인천 BPS', owner: '박준영', stage: 3,
+        nextAction: { text: '계약금 확인', at: S(t5) }, lastContact: P(0, 13, 10),
+        memo: '계약서 서명 완료 · 계좌이체 입금 예정. 출고 지점·번호판 옵션 최종 확인 필요.',
+        logs: [
+          { id: 'l5a', type: 'doc', title: '서류 수신', detail: '계약서 서명본 수신', at: P(0, 13, 5) },
+          { id: 'l5b', type: 'sms', title: '문자 발송', detail: '계약 감사 문자 · 입금 안내', at: P(0, 13, 10) },
+          { id: 'l5c', type: 'doc', title: '서류 수신', detail: '할인·옵션 최종 견적서 발송', at: P(-1, 16, 20) }
+        ],
+        createdAt: P(-3, 10, 0), updatedAt: P(0, 13, 10), seed: true
+      },
+      {
+        id: 'c6', name: '한지우', phone: '010-2245-6618', kind: '매입', way: '상사 입찰',
+        plate: '19사 2204', model: 'BMW 630i GT', region: '인천 부평구 산곡동',
+        ownerBranch: '인천 BPS', owner: '이하늘', stage: 3,
+        nextAction: { text: '입찰 마감', at: S(t6) }, lastContact: P(0, 9, 20),
+        memo: '키바나 상한 5,300 · 상사 3곳 입찰 진행 중. 낙찰 후 정산 일정 안내.',
+        logs: [
+          { id: 'l6a', type: 'note', title: '메모', detail: '상사 입찰 3곳 등록', at: P(0, 9, 20) },
+          { id: 'l6b', type: 'sms', title: '문자 발송', detail: '입찰 진행 안내', at: P(0, 9, 5) },
+          { id: 'l6c', type: 'call', title: '통화 기록', detail: '통화 4분 · 희망가 상한 확인', at: P(-1, 15, 10) }
+        ],
+        createdAt: P(-4, 11, 0), updatedAt: P(0, 9, 20), seed: true
+      },
+      {
+        id: 'c7', name: '강민경', phone: '010-6620-4412', kind: '판매', way: '리스 48개월',
+        plate: '63바 1194', model: 'BMW 320i', region: '인천 미추홀구 주안',
+        ownerBranch: '인천 BPS', owner: '김도윤', stage: 0,
+        nextAction: { text: '내방 상담', at: S(t7) }, lastContact: P(-1, 20, 10),
+        memo: '320i M 스포츠 · 첫 차 · 보증연장 관심. 보험 견적은 내방 시 함께 확인.',
+        logs: [
+          { id: 'l7a', type: 'booking', title: '예약 확정', detail: '시승 ' + md(T(-1, 15, 0)) + ' 15:00 · 완료', at: P(-1, 15, 30), done: true },
+          { id: 'l7b', type: 'sms', title: '문자 발송', detail: '시승 완료 감사 문자', at: P(-1, 18, 40) },
+          { id: 'l7c', type: 'call', title: '통화 기록', detail: '통화 6분 · 리스 조건 안내', at: P(-1, 20, 10) }
+        ],
+        createdAt: P(-3, 19, 0), updatedAt: P(-1, 20, 10), seed: true
+      },
+      {
+        id: 'c8', name: '윤도현', phone: '010-8727-5503', kind: '판매', way: '할부 36개월',
+        plate: '87어 6035', model: 'BMW 530e', region: '인천 서구 청라동',
+        ownerBranch: '인천 BPS', owner: '박준영', stage: 1,
+        nextAction: { text: '견적 회신', at: S(t8) }, lastContact: P(-1, 9, 40),
+        memo: '사업자 지출증빙 확인 · A6 매각 병행 희망. 530e 플러그인 세제 혜택 재확인.',
+        logs: [
+          { id: 'l8a', type: 'note', title: '메모', detail: '사업자 지출증빙·매각 병행 문의', at: P(-1, 9, 40) },
+          { id: 'l8b', type: 'sms', title: '문자 발송', detail: '견적서 초안 링크 발송', at: P(-1, 9, 44) }
+        ],
+        createdAt: P(-2, 13, 0), updatedAt: P(-1, 9, 44), seed: true
+      },
+      {
+        id: 'c9', name: '최민수', phone: '010-4451-9077', kind: '판매', way: '할부 60개월',
+        plate: '11소 4458', model: 'MINI 컨트리맨 S', region: '인천 연수구 송도동',
+        ownerBranch: '인천 BPS', owner: '김도윤', stage: 4,
+        nextAction: { text: '출고완료 · 1.2(토) 인도 후기 · EW 안내', at: S(t9) }, lastContact: P(-1, 11, 0),
+        memo: '브리티시 레이싱 그린 · 12.27 출고식 완료. 1.2(토) 인도 후기 전화 · EW 2년 보증연장 안내 예약.',
+        logs: [
+          { id: 'l9a', type: 'booking', title: '예약 확정', detail: '인도 후기 1.2(토) 10:00 예약', at: P(-1, 11, 5) },
+          { id: 'l9b', type: 'doc', title: '서류 수신', detail: '출고·등록 서류 완료', at: P(-1, 10, 30) },
+          { id: 'l9c', type: 'sms', title: '문자 발송', detail: '출고 축하 문자', at: P(-1, 11, 0) }
+        ],
+        createdAt: P(-10, 10, 0), updatedAt: P(-1, 11, 5), seed: true
+      }
+    ];
+
+    return {
+      v: 1, updatedAt: new Date().toISOString(), customers: customers,
+      ui: { view: 'list', filter: 'all', sort: 'action', q: '', selId: 'c1', tab: 'memo' }
+    };
+  }
+
+  /* ---------------- persistence ---------------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.v === 1 && Array.isArray(o.customers)) {
+          o.ui = o.ui || {};
+          var d = { view: 'list', filter: 'all', sort: 'action', q: '', selId: (o.customers[0] || {}).id || null, tab: 'memo' };
+          for (var k in d) if (o.ui[k] === undefined) o.ui[k] = d[k];
+          o.customers.forEach(function (c) {
+            c.logs = c.logs || []; c.stage = Math.max(0, Math.min(4, +c.stage || 0));
+          });
+          return o;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return seedDb();
+  }
+  function save() { db.updatedAt = new Date().toISOString(); saveUi(); }
+  function saveUi() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* quota / private */ } }
+  function find(id) { for (var i = 0; i < db.customers.length; i++) if (db.customers[i].id === id) return db.customers[i]; return null; }
+  function current() { return ui.selId ? find(ui.selId) : null; }
+
+  /* ---------------- derived ---------------- */
+  function actionOf(c) {
+    var na = c.nextAction || {};
+    if (c.stage >= 4) return { label: na.text || '출고 · 케어', tone: 'ok', at: na.at || null };
+    var at = na.at ? new Date(na.at).getTime() : null;
+    var now = Date.now();
+    var tone = 'up';
+    if (at !== null) {
+      if (at < now - 86400000) tone = 'late';
+      else if (dayDiff(na.at) <= 0) tone = 'today';
+      else tone = 'up';
+    }
+    var text = (na.text || '').trim();
+    var label;
+    if (at !== null) label = relLabel(na.at) + ' ' + fmtHM(na.at) + (text ? ' ' + text : '');
+    else label = text || '다음 액션 미정';
+    return { label: label, tone: tone, at: at };
+  }
+  function isLate(c) { if (c.stage >= 4) return false; var at = c.nextAction && c.nextAction.at; return !!at && new Date(at).getTime() < Date.now() - 86400000; }
+  function isToday(c) { if (c.stage >= 4) return false; var at = c.nextAction && c.nextAction.at; if (!at) return false; return !isLate(c) && dayDiff(at) <= 0; }
+
+  function computeKpis() {
+    var cs = db.customers, total = cs.length, contacted = 0, buy = 0, sell = 0, today = 0, late = 0,
+        bookings = 0, bookingsDone = 0, stage2 = 0, contract = 0, deliver = 0, deals = 0, quoted = 0;
+    cs.forEach(function (c) {
+      if (c.kind === '매입') buy++; else if (c.kind === '판매') sell++;
+      if (c.lastContact || (c.logs && c.logs.length)) contacted++;
+      if (isToday(c)) today++;
+      if (isLate(c)) late++;
+      (c.logs || []).forEach(function (l) { if (l.type === 'booking') { bookings++; if (l.done) bookingsDone++; } });
+      if (c.stage === 2) stage2++;
+      if (c.stage === 3) contract++;
+      if (c.stage === 4) deliver++;
+      if (c.stage >= 2) quoted++;
+      if (c.stage >= 3) deals++;
+    });
+    var rate = total ? Math.round(contacted / total * 100) : 0;
+    return {
+      total: total, contacted: contacted, rate: rate, buy: buy, sell: sell, today: today, late: late,
+      bookings: bookings, bookingsDone: bookingsDone, stage2: stage2, contract: contract, deliver: deliver,
+      deals: deals, quoted: quoted,
+      pBook: total ? Math.min(100, Math.round(bookings / total * 100)) : 0,
+      pQuote: total ? Math.round(quoted / total * 100) : 0,
+      pDeal: total ? Math.round(deals / total * 100) : 0,
+      pLate: total ? Math.round(late / total * 100) : 0
+    };
+  }
+  function logCounts(logs) {
+    var o = { sms: 0, call: 0, booking: 0, doc: 0, note: 0, total: logs.length };
+    logs.forEach(function (l) { if (o[l.type] !== undefined) o[l.type]++; });
+    return o;
+  }
+
+  /* ---------------- search / filter / sort ---------------- */
+  function matches(c, q) {
+    if (!q) return true;
+    var hay = [c.name, c.phone, c.plate, c.model, c.region, c.way, c.owner, c.ownerBranch, c.memo, STAGES[c.stage], c.kind];
+    (c.logs || []).forEach(function (l) { hay.push(l.title, l.detail); });
+    return norm(hay.join(' ')).indexOf(q) >= 0;
+  }
+  function timeAt(c) { var at = c.nextAction && c.nextAction.at; return at ? new Date(at).getTime() : Infinity; }
+  function sortFn(mode) {
+    if (mode === 'recent') return function (a, b) { return (new Date(b.lastContact || 0)) - (new Date(a.lastContact || 0)); };
+    if (mode === 'name') return function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); };
+    if (mode === 'stage') return function (a, b) { return (a.stage - b.stage) || (timeAt(a) - timeAt(b)); };
+    return function (a, b) { return (timeAt(a) - timeAt(b)) || String(a.name).localeCompare(String(b.name), 'ko'); };
+  }
+  function visibleList() {
+    var q = norm(ui.q || '');
+    var arr = db.customers.filter(function (c) {
+      if (ui.filter === 'buy' && c.kind !== '매입') return false;
+      if (ui.filter === 'sell' && c.kind !== '판매') return false;
+      if (ui.filter === 'today' && !isToday(c)) return false;
+      if (ui.filter === 'late' && !isLate(c)) return false;
+      if (q && !matches(c, q)) return false;
+      return true;
+    });
+    arr.sort(sortFn(ui.sort));
+    return arr;
+  }
+  function filterTitle() {
+    var m = { all: '전체 고객', buy: '매입 (고객 매각)', sell: '판매 (고객 매수)', today: '오늘 연락', late: '미처리' };
+    return m[ui.filter] || '전체 고객';
+  }
+
+  /* ---------------- render ---------------- */
+  function toast(msg, cls, ms) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.className = 'toast on' + (cls ? ' ' + cls : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, ms || 2200);
+  }
+
+  function ensureSel() {
+    var arr = visibleList();
+    if (!arr.length) return;
+    var ok = arr.some(function (c) { return c.id === ui.selId; });
+    if (!ok) ui.selId = arr[0].id;
+  }
+
+  function renderKpis() {
+    var k = computeKpis();
+    var cells = [
+      { lab: '첫 연락률', ic: 'i-phone', val: k.rate + '%', u: '', hint: k.contacted + ' / ' + k.total + ' · 24시간 내', bar: k.rate, cls: '' },
+      { lab: '시승', ic: 'i-car', val: k.bookings, u: '건', hint: '완료 ' + k.bookingsDone + ' · 예정 ' + (k.bookings - k.bookingsDone), bar: k.pBook, cls: '' },
+      { lab: '견적', ic: 'i-doc', val: k.quoted, u: '건', hint: '회신 대기 ' + k.stage2, bar: k.pQuote, cls: '' },
+      { lab: '계약 / 출고', ic: 'i-check', val: k.deals, u: '건', hint: '계약 ' + k.contract + ' · 출고 ' + k.deliver, bar: k.pDeal, cls: '' },
+      { lab: '미처리', ic: 'i-checkc', val: k.late, u: '건', hint: k.late ? '24시간 넘게 지연' : '오늘 할 일 없음', bar: k.late ? k.pLate : 100, cls: k.late ? 'warn' : 'zero' }
+    ];
+    var h = '';
+    cells.forEach(function (c) {
+      h += '<div class="kpi ' + (c.cls || '') + '">'
+        + '<div class="lab"><svg class="ic sm"><use href="#' + c.ic + '"/></svg>' + esc(c.lab) + '</div>'
+        + '<div class="mid"><span class="val">' + c.val + '</span>' + (c.u ? '<span class="u">' + c.u + '</span>' : '')
+        + '<span class="hint">' + esc(c.hint) + '</span></div>'
+        + '<div class="bar" style="width:' + (c.bar || 0) + '%"></div></div>';
+    });
+    $('#kpis').innerHTML = h;
+  }
+
+  function renderChips() {
+    var k = computeKpis();
+    var cnt = { all: k.total, buy: k.buy, sell: k.sell, today: k.today, late: k.late };
+    var h = '';
+    FILTERS.forEach(function (f) {
+      var on = ui.filter === f.k;
+      h += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-filter="' + f.k + '" role="tab" aria-selected="' + on + '">' + f.label + ' <span class="n">' + cnt[f.k] + '</span></button>';
+    });
+    $('#chips').innerHTML = h;
+    $('#cntAll').textContent = k.total; $('#cntBuy').textContent = k.buy; $('#cntSell').textContent = k.sell;
+    $('#cntToday').textContent = k.today; $('#cntLate').textContent = k.late;
+    var map = { all: '#nvAll', buy: '#nvBuy', sell: '#nvSell', today: '#nvToday', late: '#nvLate' };
+    Object.keys(map).forEach(function (kk) { $(map[kk]).classList.toggle('on', ui.filter === kk); });
+    $('#navCnt').textContent = k.total;
+  }
+
+  function renderToolbar() {
+    $$('.seg-b').forEach(function (b) {
+      var on = b.getAttribute('data-view') === ui.view;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#workspace').setAttribute('data-view', ui.view);
+    $('#sort').value = ui.sort;
+    $('#syncNote').textContent = '자동 추격 ' + fmtDT(db.updatedAt);
+    $('#sideSync').textContent = '자동 추격 가동 · ' + fmtDT(db.updatedAt);
+  }
+
+  function emptyHtml() {
+    return '<div class="empty"><b>조건에 맞는 고객이 없어요</b><span>검색어나 필터를 바꿔 보세요.</span>'
+      + '<button type="button" class="btn line sm" data-act="clearall">전체 고객 보기</button></div>';
+  }
+
+  function rowHtml(c) {
+    var a = actionOf(c), sel = c.id === ui.selId, av = avColor(c.name);
+    return '<div class="row' + (sel ? ' sel' : '') + '" data-id="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(c.name) + ' 상세">'
+      + '<div class="cust"><div class="av ' + av + '">' + esc((c.name || '?').slice(0, 1)) + '</div><div class="cwrap"><div class="nm">' + esc(c.name) + '</div><div class="car">' + esc(c.model || '모델 미입력') + '</div></div></div>'
+      + '<div class="kind"><span class="pill ' + (c.kind === '판매' ? 'blue' : 'green') + '">' + esc(c.kind) + '</span><span class="k2">' + esc(STAGES[c.stage]) + '</span></div>'
+      + '<div class="rgn">' + esc(c.region || '—') + '</div>'
+      + '<div class="na-cell"><span class="na ' + a.tone + '"><i></i><span>' + esc(a.label) + '</span></span></div>'
+      + '<div class="owner"><div class="av gray">' + esc((c.owner || '-').slice(0, 1)) + '</div><span>' + esc(c.owner || '-') + '</span></div>'
+      + '<div class="con"><div class="cond">' + (c.lastContact ? fmtMD(c.lastContact) : '—') + '</div><div class="cont">' + (c.lastContact ? fmtHM(c.lastContact) : '') + '</div></div>'
+      + '</div>';
+  }
+
+  function mcardHtml(c) {
+    var a = actionOf(c), av = avColor(c.name), logs = c.logs || [], cnt = logCounts(logs);
+    var memo = oneLine(c.memo);
+    return '<button type="button" class="mcard' + (c.id === ui.selId && detailOpen ? ' sel' : '') + '" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 고객 카드 열기">'
+      + '<div class="crow"><div class="av ' + av + '">' + esc((c.name || '?').slice(0, 1)) + '</div><div class="cid"><div class="nm">' + esc(c.name) + ' <span>' + esc(c.model || '') + '</span></div></div>'
+      + '<span class="pill ' + (c.kind === '판매' ? 'blue' : 'green') + '">' + esc(c.kind) + '</span></div>'
+      + '<div class="cmeta">' + esc(c.region || '지역 미입력') + '<i>·</i>' + esc(c.way || '방식 미입력') + '<i>·</i>최근 컨택 ' + (c.lastContact ? fmtDT(c.lastContact) : '—') + '</div>'
+      + '<div class="cact ' + a.tone + '"><i></i><b>' + esc(a.label) + '</b>'
+      + (c.owner ? '<span class="sp own"><em>' + esc(c.owner.slice(0, 1)) + '</em>' + esc(c.owner) + '</span>' : '') + '</div>'
+      + (memo ? '<div class="cmemo"><b>메모</b>' + esc(memo) + '</div>' : '')
+      + '<div class="clogs">'
+      + (cnt.sms ? '<span><svg class="ic xs"><use href="#i-msg"/></svg>문자 ' + cnt.sms + '</span>' : '')
+      + (cnt.booking ? '<span><svg class="ic xs"><use href="#i-cal"/></svg>예약 ' + cnt.booking + '</span>' : '')
+      + (cnt.doc ? '<span><svg class="ic xs"><use href="#i-doc"/></svg>서류 ' + cnt.doc + '</span>' : '')
+      + '<span class="auto"><svg class="ic xs"><use href="#i-spark"/></svg>자동 추격 ' + logs.length + '건</span></div>'
+      + '</button>';
+  }
+
+  function renderList() {
+    var arr = visibleList(), q = (ui.q || '').trim(), k = computeKpis();
+    $('#listTitle').textContent = filterTitle();
+    $('#listCount').textContent = arr.length + '명';
+    $('#tbCount').textContent = arr.length + '명';
+    $('#crumbCnt').textContent = arr.length;
+    if (q) $('#listSync').innerHTML = '<b>통합 검색</b> “' + esc(q) + '” · ' + arr.length + '명';
+    else $('#listSync').innerHTML = '<i></i>자동 추격 로그 동기화 · ' + fmtDT(db.updatedAt);
+
+    $('#tbody').innerHTML = arr.length ? arr.map(rowHtml).join('') : emptyHtml();
+
+    var ch = '<div class="shead"><span>' + esc(filterTitle()) + ' <span class="n">' + arr.length + '명</span></span></div>'
+      + '<div class="mdemo">예시 데이터 · 1월 실데이터/시트 자동 연동 예정</div>';
+    ch += arr.length ? arr.map(mcardHtml).join('') : emptyHtml();
+    $('#cards').innerHTML = ch;
+
+    $('#lfoot').innerHTML = '<span>예시 데이터 · 1월 실데이터/시트 자동 연동 예정</span>'
+      + '<span class="r"><svg class="ic xs"><use href="#i-check"/></svg>' + k.total + '명 중 ' + k.contacted + '명 첫 연락 완료</span>';
+  }
+
+  function kcardHtml(c) {
+    var a = actionOf(c), logs = c.logs || [], cnt = logCounts(logs), memo = oneLine(c.memo);
+    var sel = c.id === ui.selId && detailOpen;
+    var opts = STAGES.map(function (s, i) { return '<option value="' + i + '"' + (i === c.stage ? ' selected' : '') + '>' + (i + 1) + '. ' + s + '</option>'; }).join('');
+    return '<div class="kcard' + (sel ? ' sel' : '') + '" data-id="' + c.id + '" draggable="true" tabindex="0" role="button" aria-label="' + esc(c.name) + ' 카드">'
+      + '<div class="kcar"><b>' + esc(shortModel(c)) + '</b><span class="pill sm ' + (c.kind === '판매' ? 'blue' : 'green') + '">' + esc(c.kind) + '</span></div>'
+      + '<div class="kname">' + esc(c.name) + ' <span>' + esc(c.region || '') + '</span></div>'
+      + '<div class="kmeta"><span class="kway">' + esc(c.way || '방식 미입력') + '</span><span class="kcon">컨택 ' + (c.lastContact ? fmtDT(c.lastContact) : '—') + '</span></div>'
+      + '<div class="c-na ' + a.tone + '"><i></i><span>' + esc(a.label) + '</span></div>'
+      + (memo ? '<div class="kmemo"><svg class="ic xs"><use href="#i-edit"/></svg>' + esc(memo) + '</div>' : '')
+      + '<div class="kfoot"><div class="av gray">' + esc((c.owner || '-').slice(0, 1)) + '</div><div class="kowner">' + esc(c.owner || '-') + '</div><div class="klogs">'
+      + (cnt.sms ? '<span><svg class="ic xs"><use href="#i-msg"/></svg>' + cnt.sms + '</span>' : '')
+      + (cnt.booking ? '<span><svg class="ic xs"><use href="#i-cal"/></svg>' + cnt.booking + '</span>' : '')
+      + (cnt.doc ? '<span><svg class="ic xs"><use href="#i-doc"/></svg>' + cnt.doc + '</span>' : '')
+      + '</div></div>'
+      + '<select class="stsel" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 단계 변경">' + opts + '</select>'
+      + '</div>';
+  }
+
+  function renderBoard() {
+    var arr = visibleList(), h = '';
+    STAGES.forEach(function (st, i) {
+      var list = arr.filter(function (c) { return c.stage === i; });
+      var todayN = list.filter(function (c) { return isToday(c); }).length;
+      h += '<div class="kcol" data-stage="' + i + '" style="--sc:' + STAGE_COLOR[i] + '">'
+        + '<div class="kcol-h"><div class="kt"><i></i><span class="kname2">' + st + '</span><span class="kn">' + list.length + '</span></div>'
+        + '<div class="ksum"><span>' + (i === 4 ? '인도 후기 · 케어' : '오늘 ' + todayN + ' · 전체 ' + list.length) + '</span></div></div>'
+        + '<div class="kcol-c">' + (list.length ? list.map(kcardHtml).join('') : '<div class="kdrop">아직 카드가 없어요</div>')
+        + '<div class="kdrop">＋ 여기로 드래그해 단계 변경</div></div></div>';
+    });
+    $('#board').innerHTML = h;
+  }
+
+  function logItemHtml(l) {
+    var t = LOGTYPES[l.type] || LOGTYPES.note;
+    return '<div class="log-i"><div class="log-ic ' + (l.color || t.color) + '"><svg class="ic sm"><use href="#' + t.ic + '"/></svg></div>'
+      + '<div class="log-c"><div class="log-t"><b>' + esc(l.title || t.title) + '</b><time>' + fmtDT(l.at) + '</time></div>'
+      + '<div class="log-d">' + esc(l.detail || '') + '</div></div></div>';
+  }
+  function logListHtml(logs) {
+    if (!logs.length) return '<div class="log-empty">아직 기록이 없어요 — 위에서 첫 기록을 추가해 보세요.</div>';
+    return '<div class="log">' + logs.map(logItemHtml).join('') + '</div>';
+  }
+
+  function tabBodyHtml(c, tab, logs) {
+    var h = '';
+    if (tab === 'memo') {
+      h += '<div class="memo"><div class="memo-top"><svg class="ic xs"><use href="#i-edit"/></svg>상담 메모'
+        + '<span class="tag" id="memoTag"><svg class="ic xs"><use href="#i-check"/></svg><span id="memoTagTxt">직접 수정 · 자동 저장</span></span></div>'
+        + '<textarea id="memoInput" class="memo-ta" rows="3" maxlength="4000" placeholder="상담 메모를 입력하세요 — 입력하면 바로 자동 저장됩니다" aria-label="상담 메모">' + esc(c.memo || '') + '</textarea>'
+        + '<div class="mmeta"><svg class="ic xs"><use href="#i-clock"/></svg><span id="memoSaved">' + (c.updatedAt ? fmtDTW(c.updatedAt) + ' 마지막 수정 · ' + OWNER : '아직 수정 기록 없음') + '</span></div></div>';
+      h += '<div class="logh"><b>자동 추격 로그</b><span class="auto"><svg class="ic xs"><use href="#i-spark"/></svg>자동</span><span class="cnt">최근 ' + logs.length + '건</span></div>';
+      h += '<div class="logadd"><select id="logType" aria-label="기록 종류">'
+        + '<option value="note">메모</option><option value="sms">문자</option><option value="call">통화</option><option value="booking">예약</option><option value="doc">서류</option>'
+        + '</select><input id="logText" type="text" maxlength="90" placeholder="내용 (예: 시승 12.29 14:00 · 인천 BPS)" autocomplete="off">'
+        + '<button type="button" class="btn primary xs" data-act="logadd"><svg class="ic sm"><use href="#i-plus"/></svg>기록</button></div>';
+      h += logListHtml(logs);
+    } else if (tab === 'contact') {
+      var sub = logs.filter(function (l) { return l.type === 'call' || l.type === 'sms'; });
+      h += '<div class="quickadd"><input class="qtext" type="text" maxlength="90" placeholder="통화·문자 내용 (선택)" autocomplete="off" aria-label="연락 기록 내용">'
+        + '<button type="button" class="btn line xs" data-act="quicklog" data-type="call"><svg class="ic sm"><use href="#i-phone"/></svg>통화</button>'
+        + '<button type="button" class="btn line xs" data-act="quicklog" data-type="sms"><svg class="ic sm"><use href="#i-msg"/></svg>문자</button></div>';
+      h += logListHtml(sub);
+    } else if (tab === 'booking') {
+      var sub2 = logs.filter(function (l) { return l.type === 'booking'; });
+      h += '<div class="quickadd"><input class="qtext" type="text" maxlength="90" placeholder="예: 시승 12.29 14:00 · 인천 BPS" autocomplete="off" aria-label="예약 내용">'
+        + '<button type="button" class="btn primary xs" data-act="quicklog" data-type="booking"><svg class="ic sm"><use href="#i-cal"/></svg>예약 추가</button></div>';
+      h += logListHtml(sub2);
+    } else {
+      var sub3 = logs.filter(function (l) { return l.type === 'doc'; });
+      h += '<div class="quickadd"><input class="qtext" type="text" maxlength="90" placeholder="예: 운전면허증 사본 수신" autocomplete="off" aria-label="서류 내용">'
+        + '<button type="button" class="btn primary xs" data-act="quicklog" data-type="doc"><svg class="ic sm"><use href="#i-doc"/></svg>서류 추가</button></div>';
+      h += logListHtml(sub3);
+    }
+    return h;
+  }
+
+  function renderDetail() {
+    var el = $('#detail'), c = current();
+    el.classList.toggle('open', !!detailOpen);
+    if (!c) {
+      el.innerHTML = '<div class="empty"><b>고객을 선택해 주세요</b><span>목록에서 고객을 누르면 상세가 표시됩니다.</span></div>';
+      return;
+    }
+    var a = actionOf(c), av = avColor(c.name), logs = (c.logs || []).slice().sort(function (x, y) { return new Date(y.at) - new Date(x.at); });
+    var cnt = logCounts(logs), tab = ui.tab || 'memo';
+    var tabs = [
+      { k: 'contact', label: '연락', n: cnt.call + cnt.sms },
+      { k: 'memo', label: '메모', n: cnt.note + (String(c.memo || '').trim() ? 1 : 0) },
+      { k: 'booking', label: '예약', n: cnt.booking },
+      { k: 'doc', label: '서류', n: cnt.doc }
+    ];
+    var tabsHtml = tabs.map(function (t) {
+      return '<button type="button" class="tab' + (t.k === tab ? ' on' : '') + '" data-tab="' + t.k + '" role="tab" aria-selected="' + (t.k === tab) + '">'
+        + (t.k === 'memo' ? '<svg class="ic xs"><use href="#i-edit"/></svg>' : '') + t.label + ' <span class="n">' + t.n + '</span></button>';
+    }).join('');
+
+    var toneCls = a.tone === 'today' ? 'blue' : (a.tone === 'ok' ? 'ok' : (a.tone === 'late' ? 'late' : ''));
+    var pillTone = a.tone === 'ok' ? 'green' : (a.tone === 'late' ? 'red' : (a.tone === 'today' ? 'navy' : 'gray'));
+    var kindTxt = c.kind === '판매' ? '판매 · 고객 매수' : '매입 · 고객 매각';
+
+    var propsHtml = ''
+      + '<div class="prop"><div class="k">거주지역</div><div class="v">' + esc(c.region || '미입력') + '</div></div>'
+      + '<div class="prop"><div class="k">구매 / 판매 방식</div><div class="v">' + esc(c.way || '미입력') + '</div></div>'
+      + '<div class="prop"><div class="k">담당 신차직원</div><div class="v">' + esc(c.owner || '-') + ' <span class="thin">· ' + esc(c.ownerBranch || '인천 BPS') + '</span></div></div>'
+      + '<div class="prop"><div class="k">최근 컨택일</div><div class="v">' + (c.lastContact ? fmtDTW(c.lastContact) : '미입력') + '</div></div>'
+      + '<div class="prop"><div class="k">다음 액션</div><div class="v ' + toneCls + '">' + esc(a.label) + '</div></div>'
+      + '<div class="prop"><div class="k">차량번호</div><div class="v">' + esc(c.plate || '미입력') + '</div></div>';
+
+    var stepsHtml = '<div class="steps" role="group" aria-label="진행 단계 (누르면 단계 변경)"><span class="sfill" style="--p:' + (c.stage / 4) + '"></span>';
+    STAGES.forEach(function (s, i) {
+      var cls = i < c.stage ? 'done' : (i === c.stage ? 'now' : '');
+      stepsHtml += '<button type="button" class="step ' + cls + '" data-act="stage" data-stage="' + i + '" aria-label="' + s + ' 단계로 변경"' + (i === c.stage ? ' aria-current="step"' : '') + '>'
+        + '<i>' + (i < c.stage ? '<svg class="ic xs"><use href="#i-check"/></svg>' : '') + '</i><span>' + s + '</span></button>';
+    });
+    stepsHtml += '</div>';
+
+    var footHtml = c.stage < 4
+      ? '<button type="button" class="btn primary grow" data-act="next"><svg class="ic sm"><use href="#i-check"/></svg>다음 단계 → ' + STAGES[c.stage + 1] + '</button>'
+      : '<button type="button" class="btn primary grow" data-act="care"><svg class="ic sm"><use href="#i-check"/></svg>인도 후기 완료 처리</button>';
+
+    var html = ''
+      + '<div class="mnav"><button type="button" class="back" data-act="dclose"><svg class="ic sm"><use href="#i-chevl"/></svg>목록</button><b>고객 카드</b>'
+      + '<div class="mnav-r"><a class="ni" href="' + telHref(c) + '" aria-label="전화"><svg class="ic sm"><use href="#i-phone"/></svg></a>'
+      + '<button type="button" class="ni" data-act="edit" aria-label="고객 정보 편집"><svg class="ic sm"><use href="#i-edit"/></svg></button></div></div>'
+      + '<div class="dhead"><div class="av ' + av + '">' + esc((c.name || '?').slice(0, 1)) + '</div>'
+      + '<div class="did"><div class="dname"><b>' + esc(c.name) + '</b><span class="dphone">' + esc(c.phone || '') + '</span></div>'
+      + '<div class="dsub">' + esc(c.model || '모델 미입력') + '</div>'
+      + '<div class="dpills"><span class="pill ' + (c.kind === '판매' ? 'blue' : 'green') + '">' + kindTxt + '</span>'
+      + '<span class="pill gray">' + esc(STAGES[c.stage]) + '</span><span class="pill ' + pillTone + '">' + esc(a.label) + '</span></div></div>'
+      + '<div class="dact"><a class="sq on" href="' + telHref(c) + '" aria-label="전화"><svg class="ic sm"><use href="#i-phone"/></svg></a>'
+      + '<a class="sq" href="' + smsHref(c) + '" aria-label="문자"><svg class="ic sm"><use href="#i-msg"/></svg></a>'
+      + '<button type="button" class="sq" data-act="edit" aria-label="고객 정보 편집"><svg class="ic sm"><use href="#i-edit"/></svg></button>'
+      + '<button type="button" class="sq x dclose" data-act="dclose" aria-label="상세 닫기"><svg class="ic sm"><use href="#i-close"/></svg></button></div></div>'
+      + stepsHtml
+      + '<div class="props">' + propsHtml + '</div>'
+      + '<div class="dtabs" role="tablist" aria-label="상세 탭">' + tabsHtml + '</div>'
+      + '<div class="dbody" id="dbody">' + tabBodyHtml(c, tab, logs) + '</div>'
+      + '<div class="dfoot"><a class="btn line" href="' + telHref(c) + '"><svg class="ic sm"><use href="#i-phone"/></svg>전화</a>'
+      + '<a class="btn line" href="' + smsHref(c) + '"><svg class="ic sm"><use href="#i-msg"/></svg>문자</a>' + footHtml + '</div>';
+
+    el.innerHTML = html;
+    bindMemo();
+  }
+
+  function bindMemo() {
+    var ta = $('#memoInput'); if (!ta) return;
+    autoGrow(ta);
+    ta.addEventListener('input', function () {
+      memoDirty = true;
+      autoGrow(ta);
+      var t = $('#memoTagTxt'); if (t) t.textContent = '저장 중…';
+      clearTimeout(memoTimer);
+      memoTimer = setTimeout(function () { saveMemo(); }, 420);
+    });
+    ta.addEventListener('blur', function () { if (memoDirty) { clearTimeout(memoTimer); saveMemo(); } });
+  }
+  function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = Math.max(52, ta.scrollHeight) + 'px'; }
+  function flushMemo() { if (memoDirty) { clearTimeout(memoTimer); saveMemo(); } }
+  function saveMemo() {
+    var ta = $('#memoInput'), c = current();
+    if (!ta || !c) { memoDirty = false; return; }
+    var v = ta.value;
+    memoDirty = false;
+    if ((c.memo || '') === v) return;
+    c.memo = v; c.updatedAt = new Date().toISOString();
+    save();
+    var t = $('#memoTagTxt'); if (t) t.textContent = '자동 저장됨 · ' + fmtHM(c.updatedAt);
+    var m = $('#memoSaved'); if (m) m.textContent = fmtDTW(c.updatedAt) + ' 마지막 수정 · ' + OWNER;
+    renderList(); renderBoard(); // refresh memo previews in list/board
+  }
+
+  function renderAll() {
+    ensureSel();
+    renderKpis(); renderChips(); renderToolbar(); renderList(); renderBoard(); renderDetail();
+  }
+
+  /* ---------------- actions ---------------- */
+  function syncLock() {
+    document.body.classList.toggle('locked', modalOpen || (isMobile() && detailOpen));
+  }
+  function selectCustomer(id) {
+    if (!find(id)) return;
+    ui.selId = id;
+    if (isMobile() || ui.view === 'board') detailOpen = true;
+    saveUi();
+    renderList(); renderBoard(); renderDetail(); syncLock();
+    var d = $('#detail'); if (d && isMobile()) { var b = $('#dbody'); if (b) b.scrollTop = 0; }
+  }
+  function closeDetail() { detailOpen = false; renderDetail(); renderBoard(); syncLock(); }
+
+  function setStage(id, stage) {
+    var c = find(id); if (!c) return;
+    stage = Math.max(0, Math.min(4, stage | 0));
+    if (c.stage === stage) return;
+    var prev = c.stage, nowIso = new Date().toISOString();
+    c.stage = stage; c.updatedAt = nowIso;
+    c.logs = c.logs || [];
+    c.logs.push({ id: uid(), type: 'note', title: '단계 변경', detail: STAGES[prev] + ' → ' + STAGES[stage], at: nowIso, color: 'navy' });
+    save();
+    renderAll();
+    toast(c.name + '님 단계 · ' + STAGES[stage], 'ok');
+  }
+  function careDone() {
+    var c = current(); if (!c) return;
+    var nowIso = new Date().toISOString();
+    c.logs = c.logs || [];
+    c.logs.push({ id: uid(), type: 'note', title: '인도 후기 완료', detail: '인도 후기 · EW 안내 완료', at: nowIso });
+    c.updatedAt = nowIso; save(); renderAll();
+    toast(c.name + '님 인도 후기 완료 처리했어요', 'ok');
+  }
+  function addLog(type, text) {
+    var c = current(); if (!c) return;
+    flushMemo();
+    var t = LOGTYPES[type] || LOGTYPES.note;
+    var nowIso = new Date().toISOString();
+    c.logs = c.logs || [];
+    c.logs.push({ id: uid(), type: type, title: t.title, detail: String(text || '').trim() || t.def, at: nowIso });
+    c.lastContact = nowIso; c.updatedAt = nowIso;
+    save(); renderAll();
+    toast(t.title + ' 기록을 추가했어요', 'ok', 1600);
+  }
+  function doLogAdd() {
+    var sel = $('#logType'), inp = $('#logText');
+    if (!sel) return;
+    addLog(sel.value, inp ? inp.value : '');
+  }
+  function doQuickLog(btn) {
+    var box = btn.closest('.quickadd');
+    var inp = box ? box.querySelector('.qtext') : null;
+    addLog(btn.getAttribute('data-type'), inp ? inp.value : '');
+  }
+  function setFilter(f) {
+    if (!FILTERS.some(function (x) { return x.k === f; })) f = 'all';
+    flushMemo();
+    ui.filter = f; saveUi(); renderAll();
+  }
+  function setView(v) {
+    v = v === 'board' ? 'board' : 'list';
+    if (ui.view === v) return;
+    flushMemo();
+    ui.view = v; saveUi();
+    if (v === 'list') { /* desktop list keeps detail visible */ }
+    renderToolbar(); renderList(); renderBoard(); renderDetail(); syncLock();
+  }
+  function onSearch(v, from) {
+    flushMemo();
+    ui.q = v;
+    var other = from === 'qD' ? $('#qM') : $('#qD');
+    if (other && other.value !== v) other.value = v;
+    var cD = $('#qClearD'), cM = $('#qClearM');
+    if (cD) cD.hidden = !v; if (cM) cM.hidden = !v;
+    saveUi(); renderAll();
+  }
+
+  /* ---------------- modal (새 고객 / 편집) ---------------- */
+  function setKind(k) {
+    modalKind = k === '매입' ? '매입' : '판매';
+    $$('#fKind .pp').forEach(function (b) {
+      var on = b.getAttribute('data-kind') === modalKind;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function clearDupHints() {
+    ['#fPhone', '#fPlate'].forEach(function (s) { $(s).classList.remove('bad'); });
+    ['#dupPhone', '#dupPlate'].forEach(function (s) { var e = $(s); e.hidden = true; e.textContent = ''; });
+    $('#mWarn').hidden = true;
+  }
+  function openModal(id) {
+    editingId = id || null;
+    var c = id ? find(id) : null;
+    $('#fStage').innerHTML = STAGES.map(function (s, i) { return '<option value="' + i + '">' + s + '</option>'; }).join('');
+    $('#fName').value = c ? c.name : '';
+    $('#fPhone').value = c ? (c.phone || '') : '';
+    setKind(c ? c.kind : '판매');
+    $('#fWay').value = c ? (c.way || '') : '';
+    $('#fPlate').value = c ? (c.plate || '') : '';
+    $('#fModel').value = c ? (c.model || '') : '';
+    $('#fRegion').value = c ? (c.region || '') : '';
+    $('#fStage').value = c ? String(c.stage) : '0';
+    $('#fNextText').value = c && c.nextAction ? (c.nextAction.text || '') : '';
+    $('#fNextAt').value = c && c.nextAction && c.nextAction.at ? toLocalInput(c.nextAction.at) : '';
+    $('#fOwnerBranch').value = c ? (c.ownerBranch || '인천 BPS') : '인천 BPS';
+    $('#fOwner').value = c ? (c.owner || '') : '';
+    $('#fMemo').value = c ? (c.memo || '') : '';
+    $('#mTitle').textContent = c ? '고객 정보 편집' : '새 고객';
+    $('#mSubmit').textContent = c ? '저장' : '고객 추가';
+    $('#mDelete').hidden = !c; $('#mDelete').textContent = '삭제';
+    delArmed = false; dupOverride = false;
+    clearDupHints();
+    modalOpen = true;
+    $('#custModal').classList.add('on'); $('#mask').classList.add('on');
+    syncLock();
+    setTimeout(function () { try { $('#fName').focus(); } catch (e) {} }, 60);
+  }
+  function closeModal() {
+    modalOpen = false; editingId = null; delArmed = false; dupOverride = false;
+    $('#custModal').classList.remove('on'); $('#mask').classList.remove('on');
+    syncLock();
+  }
+  function findDups(phone, plate, excludeId) {
+    var dp = digits(phone), dl = norm(plate), out = [];
+    if (!dp && !dl) return out;
+    db.customers.forEach(function (c) {
+      if (excludeId && c.id === excludeId) return;
+      var why = [];
+      if (dp && digits(c.phone) && digits(c.phone) === dp) why.push('같은 연락처');
+      if (dl && norm(c.plate) && norm(c.plate) === dl) why.push('같은 차량번호');
+      if (why.length) out.push({ c: c, why: why.join(' · ') });
+    });
+    return out;
+  }
+  function liveDup() {
+    var dups = findDups($('#fPhone').value, $('#fPlate').value, editingId);
+    var dP = dups.filter(function (d) { return d.why.indexOf('연락처') >= 0; });
+    var dL = dups.filter(function (d) { return d.why.indexOf('차량번호') >= 0; });
+    var hp = $('#dupPhone'), lp = $('#dupPlate');
+    hp.hidden = !dP.length; hp.textContent = dP.length ? '이미 등록된 연락처 · ' + dP[0].c.name : '';
+    lp.hidden = !dL.length; lp.textContent = dL.length ? '이미 등록된 차량번호 · ' + dL[0].c.name : '';
+    $('#fPhone').classList.toggle('bad', dP.length > 0);
+    $('#fPlate').classList.toggle('bad', dL.length > 0);
+    dupOverride = false; $('#mWarn').hidden = true;
+    $('#mSubmit').textContent = editingId ? '저장' : '고객 추가';
+  }
+  function submitModal(e) {
+    e.preventDefault();
+    var name = $('#fName').value.trim(), phone = $('#fPhone').value.trim(), plate = $('#fPlate').value.trim();
+    if (!name) { $('#fName').classList.add('bad'); $('#fName').focus(); toast('고객명을 입력해 주세요', 'warn'); return; }
+    if (!phone) { $('#fPhone').classList.add('bad'); $('#fPhone').focus(); toast('연락처를 입력해 주세요', 'warn'); return; }
+    $('#fName').classList.remove('bad');
+    var dups = findDups(phone, plate, editingId);
+    if (dups.length && !dupOverride) {
+      dupOverride = true;
+      var w = $('#mWarn');
+      w.innerHTML = '<b>⚠ 이미 등록된 고객이 있어요 — 중복 등록 주의</b>'
+        + dups.map(function (d) {
+          return '· ' + esc(d.c.name) + ' (' + esc(d.c.kind) + ' · ' + esc(d.c.model || '-') + ') · ' + esc(d.why) + ' · 최근 컨택 ' + (d.c.lastContact ? fmtDT(d.c.lastContact) : '—');
+        }).join('<br>')
+        + '<br>같은 번호로 계속 등록하려면 <b style="display:inline">‘그래도 추가’</b> 버튼을 한 번 더 눌러 주세요.';
+      w.hidden = false;
+      $('#mSubmit').textContent = '그래도 추가';
+      return;
+    }
+    var nextAt = $('#fNextAt').value ? new Date($('#fNextAt').value).toISOString() : null;
+    var nextText = $('#fNextText').value.trim();
+    var nowIso = new Date().toISOString();
+    var fields = {
+      name: name, phone: phone, kind: modalKind, way: $('#fWay').value.trim(), plate: plate,
+      model: $('#fModel').value.trim(), region: $('#fRegion').value.trim(), stage: +$('#fStage').value || 0,
+      nextAction: { text: nextText, at: nextAt }, ownerBranch: $('#fOwnerBranch').value.trim() || '인천 BPS',
+      owner: $('#fOwner').value.trim(), memo: $('#fMemo').value, updatedAt: nowIso
+    };
+    if (editingId) {
+      var c = find(editingId); if (!c) { closeModal(); return; }
+      Object.keys(fields).forEach(function (k) { c[k] = fields[k]; });
+      save(); closeModal(); renderAll();
+      toast(c.name + ' 고객 정보를 저장했어요', 'ok');
+    } else {
+      var nc = {
+        id: uid(), name: fields.name, phone: fields.phone, kind: fields.kind, way: fields.way, plate: fields.plate,
+        model: fields.model, region: fields.region, stage: fields.stage, nextAction: fields.nextAction,
+        ownerBranch: fields.ownerBranch, owner: fields.owner, memo: fields.memo,
+        lastContact: null, logs: [], createdAt: nowIso, updatedAt: nowIso
+      };
+      db.customers.push(nc);
+      ui.selId = nc.id;
+      if (isMobile() || ui.view === 'board') detailOpen = true;
+      save(); closeModal(); renderAll();
+      toast(nc.name + ' 고객을 추가했어요 · ' + STAGES[nc.stage], 'ok');
+    }
+  }
+  function deleteCustomer() {
+    var c = find(editingId); if (!c) return;
+    db.customers = db.customers.filter(function (x) { return x.id !== editingId; });
+    if (ui.selId === editingId) {
+      ui.selId = (db.customers[0] || {}).id || null;
+      detailOpen = false;
+    }
+    save(); closeModal(); renderAll();
+    toast(c.name + ' 고객을 삭제했어요', 'ok');
+  }
+  function doReset() {
+    var now = Date.now();
+    if (now - resetArmed < 4000) {
+      resetArmed = 0;
+      db = seedDb(); ui = db.ui; detailOpen = false;
+      save(); syncLock(); renderAll();
+      toast('예시 데이터로 되돌렸어요', 'ok');
+    } else {
+      resetArmed = now;
+      toast('한 번 더 누르면 예시 데이터로 되돌립니다', 'warn', 3200);
+    }
+  }
+
+  /* ---------------- outputs: report / csv / print ---------------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function buildReport() {
+    var now = new Date(), k = computeKpis(), arr = visibleList();
+    var L = [];
+    L.push('[인천 BPS CRM 점검 · ' + fmtMD(now) + ' ' + fmtHM(now) + ']');
+    L.push('전체 ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%');
+    L.push('오늘 ' + k.today + ' · 미처리 ' + k.late + ' · 시승 ' + k.bookings + ' · 견적 ' + k.quoted + ' · 계약/출고 ' + k.deals);
+    if ((ui.q || '').trim() || ui.filter !== 'all') L.push('표시: ' + filterTitle() + (ui.q ? ' · 검색 “' + ui.q.trim() + '”' : '') + ' → ' + arr.length + '명');
+    var up = arr.filter(function (c) { return c.stage < 4; }).sort(function (x, y) { return timeAt(x) - timeAt(y); });
+    L.push('');
+    L.push('■ 다음 액션 (' + up.length + ')');
+    if (!up.length) L.push('· 없음');
+    up.forEach(function (c) { L.push('· ' + c.name + ' (' + c.kind + ' · ' + shortModel(c) + ') — ' + actionOf(c).label + ' · 담당 ' + (c.owner || '-') + (c.ownerBranch ? ' (' + c.ownerBranch + ')' : '')); });
+    var late = arr.filter(isLate);
+    L.push('');
+    L.push('■ 미처리 · 24시간 지연 (' + late.length + ')');
+    if (!late.length) L.push('· 없음');
+    else late.forEach(function (c) { L.push('· ' + c.name + ' (' + c.kind + ' · ' + shortModel(c) + ') — ' + actionOf(c).label + ' · 담당 ' + (c.owner || '-')); });
+    var done = arr.filter(function (c) { return c.stage >= 4; });
+    if (done.length) {
+      L.push('');
+      L.push('■ 출고 · 케어 (' + done.length + ')');
+      done.forEach(function (c) { L.push('· ' + c.name + ' (' + shortModel(c) + ') — ' + actionOf(c).label); });
+    }
+    return L.join('\n');
+  }
+  function doReport() {
+    var text = buildReport();
+    copyText(text).then(function (ok) {
+      if (ok) toast('보고 복사 완료 · 카카오톡/메일에 붙여넣으세요', 'ok', 2400);
+      else toast('클립보드 복사가 막혀 있어요 — 길게 눌러 복사해 주세요', 'warn', 3000);
+    });
+  }
+  function csvCell(v) {
+    v = v == null ? '' : String(v);
+    if (/[",\n\r]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function buildCSV() {
+    var head = ['ID', '고객명', '연락처', '구분', '구매/판매 방식', '차량번호', '모델', '거주지역', '단계', '다음 액션', '다음 액션 일시', '최근 컨택일', '담당 신차직원 소속', '담당 신차직원', '상담 메모', '로그 수', '생성일', '수정일'];
+    var lines = [head.map(csvCell).join(',')];
+    visibleList().forEach(function (c) {
+      var a = actionOf(c);
+      var row = [
+        c.id, c.name, c.phone, c.kind, c.way, c.plate, c.model, c.region, STAGES[c.stage], a.label,
+        c.nextAction && c.nextAction.at ? fmtDT(c.nextAction.at) : '', c.lastContact ? fmtDT(c.lastContact) : '',
+        c.ownerBranch || '', c.owner || '', c.memo || '', (c.logs || []).length,
+        c.createdAt ? fmtDT(c.createdAt) : '', c.updatedAt ? fmtDT(c.updatedAt) : ''
+      ];
+      lines.push(row.map(csvCell).join(','));
+    });
+    return lines.join('\r\n');
+  }
+  function downloadCSV() {
+    var csv = '\uFEFF' + buildCSV();
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '인천BPS-CRM-' + fmtYMD(new Date()) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('CSV 다운로드 · ' + visibleList().length + '명 (UTF-8 BOM · Excel 한글 정상)', 'ok', 2400);
+  }
+
+  function printViewNote(arr) {
+    var q = (ui.q || '').trim();
+    if (q) return '통합 검색 “' + q + '” · ' + arr.length + '명 표시';
+    if (ui.filter !== 'all') return '필터 · ' + filterTitle() + ' · ' + arr.length + '명 표시';
+    return '전체 ' + arr.length + '명 표시';
+  }
+  function buildPrint() {
+    var el = $('#print'); if (!el) return;
+    var arr = visibleList(), k = computeKpis(), now = new Date();
+    var MAXR = 30, total = arr.length, rows = arr.slice(0, MAXR);
+    var dense = total <= 16 ? '' : (total <= 24 ? 'pd1' : 'pd2');
+    var h = '';
+    h += '<div class="pr-head"><div class="pr-brand"><span class="pr-mark">BPS</span><div><b>인천 BPS CRM · 점검용 1장 리포트</b>'
+      + '<span>For Daniel\'s Partners · Daniel\'s BMW · MINI BPS</span></div></div>'
+      + '<div class="pr-meta"><b>' + fmtMD(now) + ' (' + WD[now.getDay()] + ') ' + fmtHM(now) + '</b>'
+      + '<span>전체 ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%</span></div></div>';
+    var kc = [
+      { lab: '첫 연락률', v: k.rate + '%', u: '', h: k.contacted + ' / ' + k.total + ' · 24시간 내', cls: '' },
+      { lab: '시승', v: k.bookings, u: '건', h: '완료 ' + k.bookingsDone + ' · 예정 ' + (k.bookings - k.bookingsDone), cls: '' },
+      { lab: '견적', v: k.quoted, u: '건', h: '회신 대기 ' + k.stage2, cls: '' },
+      { lab: '계약 / 출고', v: k.deals, u: '건', h: '계약 ' + k.contract + ' · 출고 ' + k.deliver, cls: '' },
+      { lab: '미처리', v: k.late, u: '건', h: k.late ? '24시간 넘게 지연' : '오늘 할 일 없음', cls: k.late ? 'warn' : 'zero' }
+    ];
+    h += '<div class="pr-kpis">';
+    kc.forEach(function (c) {
+      h += '<div class="pr-k ' + c.cls + '"><div class="lab">' + c.lab + '</div><div class="v">' + c.v + (c.u ? '<small>' + c.u + '</small>' : '') + '</div><div class="h">' + esc(c.h) + '</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="pr-note"><span><b>오늘 액션 ' + k.today + '건</b> · 미처리 ' + k.late + '건 · 시승 ' + k.bookings + '건(완료 ' + k.bookingsDone + ') · 견적 ' + k.quoted + '건 · 계약/출고 ' + k.deals + '건</span>'
+      + '<span>' + esc(printViewNote(arr)) + '</span></div>';
+    h += '<table class="pr-table"><colgroup><col style="width:14.5%"><col style="width:6.5%"><col style="width:19%"><col style="width:15%"><col style="width:19%"><col style="width:14%"><col style="width:12%"></colgroup>'
+      + '<thead><tr><th>고객 · 연락처</th><th>구분</th><th>차량번호 · 모델</th><th>거주지역</th><th>다음 액션</th><th>담당 신차직원</th><th>최근 컨택</th></tr></thead><tbody>';
+    rows.forEach(function (c) {
+      var a = actionOf(c);
+      h += '<tr>'
+        + '<td><span class="nm">' + esc(c.name) + '</span> <span class="sub">· ' + esc(maskPhone(c.phone)) + '</span></td>'
+        + '<td><span class="pill ' + (c.kind === '판매' ? 'p-sell' : 'p-buy') + '">' + esc(c.kind) + '</span></td>'
+        + '<td><span class="nm">' + esc(c.plate || '번호 미입력') + '</span> <span class="sub">· ' + esc(shortModel(c)) + '</span></td>'
+        + '<td>' + esc(c.region || '—') + '</td>'
+        + '<td class="pna t-' + a.tone + '">' + esc(a.label) + '</td>'
+        + '<td>' + esc(c.owner || '-') + ' <span class="sub">· ' + esc(c.ownerBranch || '인천 BPS') + '</span></td>'
+        + '<td>' + (c.lastContact ? fmtDT(c.lastContact) : '—') + '</td>'
+        + '</tr>';
+    });
+    if (!rows.length) h += '<tr class="trunc"><td colspan="7">표시할 고객이 없습니다 — 필터·검색을 확인해 주세요.</td></tr>';
+    if (total > MAXR) h += '<tr class="trunc"><td colspan="7">외 ' + (total - MAXR) + '명 — 화면에서 확인 · 전체 ' + total + '명 중 상위 ' + MAXR + '명</td></tr>';
+    h += '</tbody></table>';
+    h += '<div class="pr-foot"><span>인천 BPS · Daniel\'s BMW · MINI BPS · For Daniel\'s Partners</span>'
+      + '<span>' + (db.customers.some(function (c) { return c.seed; }) ? '예시 데이터 포함 · 1월 실데이터/시트 자동 연동 예정' : '실데이터') + '</span>'
+      + '<span>1 / 1</span></div>';
+    el.className = 'print ' + dense;
+    el.innerHTML = h;
+  }
+  function doPrint() {
+    flushMemo();
+    buildPrint();
+    try { window.print(); } catch (e) { /* noop */ }
+    toast('점검용 A4 1장 리포트 · 인쇄 대화상자', 'ok', 1600);
+  }
+
+  /* ---------------- pull to refresh ---------------- */
+  (function ptrInit() {
+    var ptr = $('#ptr'), tx = $('#ptrTx'), ic = $('#ptrIc');
+    var TH = 65, pulling = false, startY = 0, armed = false, loading = false;
+    function setState(on, armedNow, text) {
+      if (!on) { ptr.classList.remove('on', 'armed'); return; }
+      ptr.classList.add('on');
+      ptr.classList.toggle('armed', !!armedNow);
+      if (text && tx.textContent !== text) tx.textContent = text;
+    }
+    function reset() { pulling = false; armed = false; setState(false); ptr.style.transform = ''; }
+    function doReload() {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('r', String(Date.now()));
+        location.replace(u.toString());
+      } catch (e) { location.reload(); }
+    }
+    document.addEventListener('touchstart', function (e) {
+      if (loading || e.touches.length !== 1) return;
+      if (window.scrollY > 0) return;
+      if (document.body.classList.contains('locked')) return;
+      if (e.target && e.target.closest && e.target.closest('.modal,.detail,.mbox,.toast')) return;
+      pulling = true; startY = e.touches[0].clientY; armed = false;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!pulling || loading) return;
+      if (window.scrollY > 0) { reset(); return; }
+      var dy = e.touches[0].clientY - startY;
+      if (dy <= 4) { setState(false); armed = false; return; }
+      var over = dy >= TH;
+      if (over !== armed) { armed = over; }
+      if (over) setState(true, true, '놓으면 새로고침');
+      else setState(true, false, '당겨서 새로고침');
+    }, { passive: true });
+    document.addEventListener('touchend', function () {
+      if (!pulling || loading) return;
+      pulling = false;
+      if (!armed) { reset(); return; }
+      loading = true; armed = false;
+      ptr.classList.remove('armed');
+      ptr.classList.add('on', 'loading');
+      if (ic) ic.style.display = 'none';
+      tx.textContent = '↻ 최신 버전 불러오는 중…';
+      setTimeout(doReload, 320);
+    }, { passive: true });
+    document.addEventListener('touchcancel', function () { if (!loading) reset(); }, { passive: true });
+  })();
+
+  /* silent build check on open */
+  function checkBuild() {
+    if (!window.fetch) return;
+    try {
+      fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = /data-build="([^"]+)"/.exec(t);
+          if (m && m[1] !== BUILD) {
+            var key = 'fdp:crm:ver:' + m[1];
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            toast('새 버전이 있어요 — 화면을 아래로 당겨 새로고침하세요', '', 4600);
+          }
+        })
+        .catch(function () {});
+    } catch (e) { /* noop */ }
+  }
+
+  /* ---------------- events ---------------- */
+  function handleAct(el) {
+    var act = el.getAttribute('data-act');
+    var id = el.getAttribute('data-id');
+    if (act === 'new') { openModal(null); return; }
+    if (act === 'print') { doPrint(); return; }
+    if (act === 'csv') { flushMemo(); downloadCSV(); return; }
+    if (act === 'report') { flushMemo(); doReport(); return; }
+    if (act === 'edit') { flushMemo(); openModal(ui.selId); return; }
+    if (act === 'dclose') { closeDetail(); return; }
+    if (act === 'mclose') { closeModal(); return; }
+    if (act === 'stage') { flushMemo(); setStage(ui.selId, +el.getAttribute('data-stage')); return; }
+    if (act === 'next') { flushMemo(); var c = current(); if (c) setStage(c.id, Math.min(4, c.stage + 1)); return; }
+    if (act === 'care') { careDone(); return; }
+    if (act === 'logadd') { doLogAdd(); return; }
+    if (act === 'quicklog') { doQuickLog(el); return; }
+    if (act === 'clearall') { setFilter('all'); ui.q = ''; $('#qD').value = ''; $('#qM').value = ''; $('#qClearD').hidden = true; $('#qClearM').hidden = true; saveUi(); renderAll(); return; }
+    if (act === 'reset') { doReset(); return; }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.id === 'mask') { closeModal(); return; }
+    if (t.closest('.stsel')) return; // <select> handles change
+    var actEl = t.closest('[data-act]');
+    if (actEl) { handleAct(actEl); return; }
+    var seg = t.closest('.seg-b[data-view]');
+    if (seg) { setView(seg.getAttribute('data-view')); return; }
+    var flt = t.closest('[data-filter]');
+    if (flt) { setFilter(flt.getAttribute('data-filter')); return; }
+    var tab = t.closest('.tab[data-tab]');
+    if (tab) { flushMemo(); ui.tab = tab.getAttribute('data-tab'); saveUi(); renderDetail(); return; }
+    var pp = t.closest('.pp[data-kind]');
+    if (pp) { setKind(pp.getAttribute('data-kind')); return; }
+    var idEl = t.closest('.row[data-id], .mcard[data-id], .kcard[data-id]');
+    if (idEl) { selectCustomer(idEl.getAttribute('data-id')); return; }
+  });
+
+  document.addEventListener('change', function (e) {
+    var s = e.target.closest ? e.target.closest('.stsel') : null;
+    if (s) { flushMemo(); setStage(s.getAttribute('data-id'), +s.value); return; }
+    if (e.target && e.target.id === 'sort') { flushMemo(); ui.sort = e.target.value; saveUi(); renderList(); renderBoard(); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (modalOpen) closeModal();
+      else if (detailOpen && (isMobile() || ui.view === 'board')) closeDetail();
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      var q = isMobile() ? $('#qM') : $('#qD');
+      if (q) { q.focus(); q.select(); }
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches) {
+      if (e.target.matches('.row[data-id], .kcard[data-id]')) {
+        e.preventDefault(); selectCustomer(e.target.getAttribute('data-id'));
+      }
+    }
+    if (e.key === 'Enter' && e.target && e.target.id === 'logText') {
+      e.preventDefault(); doLogAdd();
+    }
+  });
+
+  /* board drag & drop */
+  (function dndInit() {
+    var board = $('#board'); if (!board) return;
+    board.addEventListener('dragstart', function (e) {
+      var c = e.target.closest ? e.target.closest('.kcard') : null;
+      if (!c) return;
+      dragId = c.getAttribute('data-id');
+      try { e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move'; } catch (err) {}
+      c.classList.add('drag');
+    });
+    board.addEventListener('dragend', function (e) {
+      var c = e.target.closest ? e.target.closest('.kcard') : null;
+      if (c) c.classList.remove('drag');
+      $$('.kcol.drop').forEach(function (x) { x.classList.remove('drop'); });
+      dragId = null;
+    });
+    board.addEventListener('dragover', function (e) {
+      var col = e.target.closest ? e.target.closest('.kcol') : null;
+      if (!col || !dragId) return;
+      e.preventDefault();
+      try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+      if (!col.classList.contains('drop')) {
+        $$('.kcol.drop').forEach(function (x) { x.classList.remove('drop'); });
+        col.classList.add('drop');
+      }
+    });
+    board.addEventListener('drop', function (e) {
+      var col = e.target.closest ? e.target.closest('.kcol') : null;
+      if (!col || !dragId) return;
+      e.preventDefault();
+      var st = +col.getAttribute('data-stage'), id = dragId;
+      dragId = null;
+      col.classList.remove('drop');
+      flushMemo(); setStage(id, st);
+    });
+  })();
+
+  function init() {
+    db = load(); ui = db.ui || {};
+    if (!ui.tab) ui.tab = 'memo';
+    var had = false;
+    try { had = !!localStorage.getItem(KEY); } catch (e) {}
+    if (!had) saveUi(); // persist the seed on first open so fdp:crm:v1 always exists
+
+    var qD = $('#qD'), qM = $('#qM');
+    qD.value = ui.q || ''; qM.value = ui.q || '';
+    $('#qClearD').hidden = !ui.q; $('#qClearM').hidden = !ui.q;
+    qD.addEventListener('input', function () { onSearch(qD.value, 'qD'); });
+    qM.addEventListener('input', function () { onSearch(qM.value, 'qM'); });
+    $('#qClearD').addEventListener('click', function () { qD.value = ''; onSearch('', 'qD'); qD.focus(); });
+    $('#qClearM').addEventListener('click', function () { qM.value = ''; onSearch('', 'qM'); });
+
+    $('#custForm').addEventListener('submit', submitModal);
+    $('#fPhone').addEventListener('input', liveDup);
+    $('#fPlate').addEventListener('input', liveDup);
+    $('#mDelete').addEventListener('click', function () {
+      if (!delArmed) { delArmed = true; this.textContent = '한 번 더 누르면 삭제'; return; }
+      deleteCustomer();
+    });
+
+    window.addEventListener('beforeprint', buildPrint);
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 999.98px)');
+      var onMq = function () { renderDetail(); syncLock(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+    }
+
+    renderAll();
+    setTimeout(checkBuild, 800);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
