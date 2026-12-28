@@ -63,7 +63,7 @@
   --green:#0E7A55; --green-weak:#E7F5EE;
   --amber:#B86A00; --amber-weak:#FFF4DC;
   --red:#C2271B; --red-ink:#B42318; --red-weak:#FDECEB;
-  --r:18px; --r-sm:12px;
+  --r:20px; --r-sm:12px;
   --shadow:0 1px 2px rgba(11,31,58,.04), 0 14px 30px -22px rgba(11,31,58,.25);
   color-scheme:light;
 }
@@ -84,58 +84,43 @@ h1,h2,h3,p{ margin:0; }
 a{ color:inherit; text-decoration:none; }
 button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 
-/* ───────── compact sticky appbar ───────── */
-.appbar{ position:sticky; top:0; z-index:30; background:rgba(11,31,58,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 10px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
-.appbar-in{ max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:9px; }
-.bpsmark{ height:30px; padding:0 9px; border-radius:9px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); color:#F7FAFF; display:grid; place-items:center; font-size:11px; font-weight:800; letter-spacing:.07em; flex:none; }
+/* ───────── compact sticky appbar (50px) ───────── */
+.appbar{ position:sticky; top:0; z-index:30; background:rgba(11,31,58,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:env(safe-area-inset-top) 16px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+.appbar-in{ max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:9px; height:50px; }
+.bpsmark{ height:26px; padding:0 8px; border-radius:8px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); color:#F7FAFF; display:grid; place-items:center; font-size:11px; font-weight:800; letter-spacing:.07em; flex:none; }
 .appbar h1{ font-size:15.5px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
 .who-badge{ font-size:11px; font-weight:700; letter-spacing:.01em; color:rgba(214,227,243,.84); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); padding:4px 9px; border-radius:99px; white-space:nowrap; flex:none; line-height:1.3; }
 
-.wrap{ max-width:1120px; margin:0 auto; padding:12px 16px 24px; display:flex; flex-direction:column; gap:12px; }
+.wrap{ max-width:1120px; margin:0 auto; padding:14px 16px 24px; display:flex; flex-direction:column; gap:12px; }
 
-/* ───────── tiles (priority + secondary) ───────── */
-.pri{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.sec{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.tile{ position:relative; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 13px 12px; min-width:0; color:var(--ink); transition:transform .12s ease-out; }
-.tile:active{ transform:scale(.98); }
-.tile:focus-visible, .stile:focus-visible, .cbtn:focus-visible, .fold summary:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
-.tile-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-.tile-ico{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; flex:none; }
-.tile-ico svg{ width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-.tile-ico.navy{ background:var(--navy); color:#fff; }
-.tile-ico.blue{ background:var(--cobalt); color:#fff; }
-.tile-ico.soft{ background:#E9EEF6; color:var(--navy); }
-.tile-arrow{ font-size:15px; line-height:1; color:var(--faint); font-weight:600; flex:none; }
-.tile-title{ font-size:17px; font-weight:750; letter-spacing:-.025em; line-height:1.25; color:var(--ink); }
-.tile-sub{ margin-top:3px; font-size:12.5px; font-weight:550; color:var(--sub); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* ───────── 3 pillars ───────── */
+.pillars{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.pillar{ position:relative; display:flex; flex-direction:column; min-width:0; border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; }
+.pillar.p-navy{ background:linear-gradient(155deg,#17325A 0%, #122B4F 42%, #0B1F3A 100%); border:1px solid #0B1F3A; color:#fff; }
+.pillar.p-blue{ background:linear-gradient(155deg,#2D7AE6 0%, #1C69D4 55%, #1559BC 100%); border:1px solid #1C69D4; color:#fff; }
+.pillar.p-white{ background:var(--white); border:1px solid #C7D2E1; color:var(--ink); }
+.p-main{ display:flex; align-items:center; gap:12px; padding:14px 14px 10px; min-height:78px; flex:1; color:inherit; transition:transform .12s ease-out; }
+.p-main:active{ transform:scale(.99); }
+.p-num{ flex:none; min-width:38px; height:30px; padding:0 8px; border-radius:99px; display:grid; place-items:center; font-size:12px; font-weight:800; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
+.p-navy .p-num, .p-blue .p-num{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); color:#fff; }
+.p-white .p-num{ background:var(--navy); border:1px solid var(--navy); color:#fff; }
+.p-text{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+.p-title{ font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.2; }
+.p-sub{ font-size:12.5px; font-weight:600; letter-spacing:-.01em; line-height:1.35; color:rgba(255,255,255,.78); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.p-white .p-sub{ color:var(--sub); }
+.p-go{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1; }
+.p-navy .p-go, .p-blue .p-go{ background:rgba(255,255,255,.14); color:#fff; }
+.p-white .p-go{ background:var(--fill); color:var(--ink); }
+.p-chips{ display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 12px; }
+.chip{ display:inline-flex; align-items:center; height:34px; padding:0 12px; border-radius:99px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; transition:transform .12s ease-out, background .12s ease-out; }
+.p-navy .chip, .p-blue .chip{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.p-navy .chip:active, .p-blue .chip:active{ background:rgba(255,255,255,.24); transform:scale(.97); }
+.p-white .chip{ background:var(--fill); border:1px solid var(--line); color:var(--ink); }
+.p-white .chip:active{ background:#E2E9F2; transform:scale(.97); }
+.p-main:focus-visible, .chip:focus-visible, .cbtn:focus-visible, .fold summary:focus-visible, .copy-links a:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
+.p-navy .p-main:focus-visible, .p-blue .p-main:focus-visible, .p-navy .chip:focus-visible, .p-blue .chip:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
 
-/* priority fills — navy accent (매입) · cool blue accent (판매 링크) */
-.tile.fill-navy{ background:var(--navy); border-color:var(--navy); color:#fff; }
-.tile.fill-blue{ background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
-.tile.fill-navy .tile-ico, .tile.fill-blue .tile-ico{ background:rgba(255,255,255,.16); color:#fff; }
-.tile.fill-navy .tile-title, .tile.fill-blue .tile-title{ color:#fff; }
-.tile.fill-navy .tile-sub, .tile.fill-blue .tile-sub{ color:rgba(255,255,255,.8); }
-.tile.fill-navy .tile-arrow, .tile.fill-blue .tile-arrow{ color:rgba(255,255,255,.55); }
-
-/* secondary tiles — quieter than priority */
-.stile{ display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:16px; padding:12px 12px 11px; min-width:0; color:var(--ink); transition:transform .12s ease-out; box-shadow:0 1px 2px rgba(11,31,58,.03); }
-.stile:active{ transform:scale(.98); }
-.stile .tile-top{ margin-bottom:8px; }
-.stile .tile-ico{ width:34px; height:34px; border-radius:10px; }
-.stile .tile-ico svg{ width:18px; height:18px; }
-.stile .tile-title{ font-size:14.5px; font-weight:750; }
-.stile .tile-sub{ font-size:11.8px; margin-top:2px; }
-.stile .tile-arrow{ font-size:14px; }
-
-/* 5th secondary tile — slim full-width row on mobile/tablet, normal card on desktop */
-.stile.wide{ grid-column:1 / -1; display:grid; grid-template-columns:34px minmax(0,1fr) auto; grid-template-areas:"ico title arrow" "ico sub arrow"; column-gap:10px; row-gap:0; align-items:center; padding:9px 12px; }
-.stile.wide .tile-top{ display:contents; }
-.stile.wide .tile-ico{ grid-area:ico; align-self:center; }
-.stile.wide .tile-arrow{ grid-area:arrow; align-self:center; }
-.stile.wide .tile-title{ grid-area:title; align-self:end; line-height:1.25; }
-.stile.wide .tile-sub{ grid-area:sub; align-self:start; margin-top:0; line-height:1.3; }
-
-/* ───────── ultra-slim 1-row 원탭 복사 bar (≤68px) ───────── */
+/* ───────── ultra-slim 1-row 원탭 복사 bar (≤58px) ───────── */
 .copywrap{ display:flex; flex-direction:column; gap:5px; }
 .copybar{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:6px; box-shadow:var(--shadow); }
 .copy-btns{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
@@ -186,30 +171,26 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 
 /* ───────── 반응형: 태블릿(≥720) · PC(≥1024) ───────── */
 @media (min-width:720px){
-  .appbar{ padding:calc(env(safe-area-inset-top) + 11px) 20px 11px; }
-  .wrap{ padding:14px 20px 30px; gap:14px; }
-  .pri{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .tile{ padding:15px 15px 14px; }
-  .tile-ico{ width:42px; height:42px; }
-  .tile-title{ font-size:18px; }
-  .tile-sub{ font-size:13px; }
-  .copybar{ padding:6px 10px; }
-  .copy-btns{ grid-template-columns:repeat(3,minmax(0,240px)); justify-content:center; }
-  .sec{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .stile .tile-title{ font-size:15px; }
-  .stile .tile-sub{ font-size:12px; }
+  .appbar{ padding:env(safe-area-inset-top) 20px 0; }
+  .wrap{ padding:16px 20px 30px; gap:14px; }
+  .pillars{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .pillar{ border-radius:22px; }
+  .p-main{ padding:18px 18px 12px; min-height:104px; gap:14px; }
+  .p-title{ font-size:23px; }
+  .p-sub{ font-size:13px; }
+  .p-chips{ padding:0 18px 16px; gap:7px; }
+  .cbtn{ font-size:13.5px; }
+  .fold summary{ font-size:13.5px; }
 }
 @media (min-width:1024px){
-  .wrap{ padding:18px 24px 36px; gap:16px; }
-  .pri{ gap:14px; }
-  .sec{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
-  .stile{ padding:14px 14px 13px; }
-  .stile.wide{ grid-column:auto; display:flex; flex-direction:column; align-items:stretch; }
-  .stile.wide .tile-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .stile.wide .tile-title{ font-size:16px; align-self:auto; }
-  .stile.wide .tile-sub{ font-size:12.5px; margin-top:2px; align-self:auto; }
-  .stile.wide .tile-arrow{ align-self:auto; }
-  .fold summary{ font-size:13.5px; }
+  .wrap{ padding:20px 24px 36px; gap:16px; }
+  .pillars{ gap:18px; }
+  .p-main{ padding:22px 22px 14px; min-height:124px; }
+  .p-title{ font-size:26px; }
+  .p-sub{ font-size:13.5px; }
+  .p-num{ min-width:42px; height:32px; font-size:12.5px; }
+  .p-go{ width:34px; height:34px; font-size:17px; }
+  .p-chips{ padding:0 22px 20px; }
 }
 </style>
 </head>
@@ -225,56 +206,58 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 
 <main class="wrap">
 
-  <!-- ① 오늘 가장 자주 쓰는 4개 — 우선순위 2×2 (PC 4열) -->
-  <section class="pri" aria-label="자주 쓰는 도구">
+  <!-- ① 오늘의 3개 기둥 — 매입 · 판매 · 현황·케어 -->
+  <section class="pillars" aria-label="오늘의 3개 기둥">
 
-    <a class="tile fill-navy" href="./purchase/">
-      <div class="tile-top">
-        <span class="tile-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M20.6 13.4 11.4 4.2H4v7.4l9.2 9.2a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.8" cy="7.8" r="1.2"/></svg>
+    <article class="pillar p-navy">
+      <a class="p-main" href="./purchase/">
+        <span class="p-num">01</span>
+        <span class="p-text">
+          <span class="p-title">매입</span>
+          <span class="p-sub">시세 · 마진 · 매입 산출서(A4)</span>
         </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
+        <span class="p-go" aria-hidden="true">→</span>
+      </a>
+      <div class="p-chips">
+        <a class="chip" href="./bid/">입찰</a>
+        <a class="chip" href="./admin/">관리자</a>
+        <a class="chip" href="./new/">신차접수</a>
       </div>
-      <span class="tile-title">매입</span>
-      <span class="tile-sub">시세·마진·A4</span>
-    </a>
+    </article>
 
-    <a class="tile fill-blue" href="./sales/">
-      <div class="tile-top">
-        <span class="tile-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+    <article class="pillar p-blue">
+      <a class="p-main" href="./sales/">
+        <span class="p-num">02</span>
+        <span class="p-text">
+          <span class="p-title">판매</span>
+          <span class="p-sub">재고 · 판매 견적서(A4) · 검수</span>
         </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
+        <span class="p-go" aria-hidden="true">→</span>
+      </a>
+      <div class="p-chips">
+        <a class="chip" href="./car/">1페이지 링크</a>
+        <a class="chip" href="./ask/">고객 문의</a>
       </div>
-      <span class="tile-title">판매 견적서</span>
-      <span class="tile-sub">재고·취득세·PDF</span>
-    </a>
+    </article>
 
-    <a class="tile" href="./car/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4.5 15.5v-3.8l1.8-4.4A2 2 0 0 1 8.1 6h7.8a2 2 0 0 1 1.8 1.3l1.8 4.4v3.8"/><path d="M3.5 15.5h17"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg>
+    <article class="pillar p-white">
+      <a class="p-main" href="./pipeline/">
+        <span class="p-num">03</span>
+        <span class="p-text">
+          <span class="p-title">현황 · 케어</span>
+          <span class="p-sub">오늘 진행 · 출고 · 사고 4단계</span>
         </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
+        <span class="p-go" aria-hidden="true">→</span>
+      </a>
+      <div class="p-chips">
+        <a class="chip" href="./concierge/">My Concierge</a>
+        <a class="chip" href="./care/">사고 케어</a>
       </div>
-      <span class="tile-title">판매 링크</span>
-      <span class="tile-sub">매물 1페이지·심사</span>
-    </a>
-
-    <a class="tile" href="./admin/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h10"/><path d="M18 18h2"/><circle cx="16" cy="18" r="2"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">관리자</span>
-      <span class="tile-sub">신차문의·상사입찰</span>
-    </a>
+    </article>
 
   </section>
 
-  <!-- ② 슬림 1줄 원탭 복사 바 (≤68px) -->
+  <!-- ② 슬림 1줄 원탭 복사 바 (≤58px) -->
   <section class="copywrap" aria-label="파트너 포털 원탭 링크 복사">
     <div class="copybar" id="copybar">
       <div class="copy-btns">
@@ -290,67 +273,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     </nav>
   </section>
 
-  <!-- ③ 컴팩트 보조 도구 — 2×2 + 슬림 1줄 (PC 5열) -->
-  <section class="sec" aria-label="보조 도구">
-
-    <a class="stile" href="./pipeline/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">현황판</span>
-      <span class="tile-sub">매입·출고 진행</span>
-    </a>
-
-    <a class="stile" href="./bid/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" stroke="none" opacity=".35"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">입찰 데스크</span>
-      <span class="tile-sub">입찰가·히트맵</span>
-    </a>
-
-    <a class="stile" href="./concierge/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">My Concierge</span>
-      <span class="tile-sub">출고 고객 케어</span>
-    </a>
-
-    <a class="stile" href="./ask/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">고객 문의 접수</span>
-      <span class="tile-sub">1분 공개 접수</span>
-    </a>
-
-    <a class="stile wide" href="./care/">
-      <div class="tile-top">
-        <span class="tile-ico soft" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
-        <span class="tile-arrow" aria-hidden="true">→</span>
-      </div>
-      <span class="tile-title">사고·보증 케어</span>
-      <span class="tile-sub">사고 4단계·카드</span>
-    </a>
-
-  </section>
-
-  <!-- ④ 접힌 안내 · 저장 기록 -->
+  <!-- ③ 접힌 안내 · 저장 기록 -->
   <div class="folds">
     <details class="fold">
       <summary>홈 화면에 추가 안내</summary>
