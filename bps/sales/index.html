@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-build="20261228-ab01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,6 +31,9 @@
 <meta name="twitter:image" content="https://danieljeon85-hash.github.io/bps/og-partners.png?v=20261228">
 <meta name="twitter:image:alt" content="For Daniel's Partners — Daniel's BMW · MINI BPS">
 <style>
+@font-face{font-family:'Pretendard';src:url('../fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('../crm/fonts/intertight-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('../crm/fonts/intertight-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --bg:#F5F6F8; --card:#FFFFFF; --line:#E5E8EB; --line-soft:#EEF1F4; --fill:#F2F4F6;
   --text:#191F28; --sub:#6B7684; --muted:#5A6675; --faint:#98A2AE;
@@ -47,10 +50,10 @@
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 [hidden]{ display:none !important; }
 html,body{ margin:0; padding:0; }
-html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+html{ background:var(--bg); -webkit-text-size-adjust:100%; overscroll-behavior-y:contain; }
 body{
   background:var(--bg); color:var(--text);
-  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family:'Inter Tight', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-size:15px; line-height:1.45; letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;
   word-break:keep-all; overflow-wrap:break-word;
@@ -517,6 +520,89 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 .req-note{ font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.5; margin-top:9px; }
 @media print{ .tabbar,.appbar,.viewbar,.mgr-only,.mgr-strip{ display:none !important; } body{ padding:0; background:#fff; } }
 
+
+/* ==========================================================================
+   A+B 리디자인 (2026-12-28) — 딥 네이비 차량 히어로(B) + 4색 솔리드 핵심 수치(A)
+   시세 블루 #2563EB/#1D4ED8 · 마진 에메랄드 #059669/#047857 (적자 레드 #DC2626)
+   환수·주의 앰버 #F59E0B(진한 텍스트) · 리스·프로모션 바이올렛 #6D28D9/#7C3AED
+   ========================================================================== */
+:root{
+  --sd-blue:#2563EB; --sd-blue-2:#1D4ED8;
+  --sd-emerald:#059669; --sd-emerald-2:#047857;
+  --sd-amber:#F59E0B; --sd-amber-ink:#3B2600;
+  --sd-violet:#6D28D9; --sd-violet-2:#7C3AED;
+  --sd-red:#DC2626; --sd-red-2:#B91C1C;
+}
+/* 차량 상세 시트 — 딥 네이비 히어로 */
+.vd-hero{ position:relative; overflow:hidden; border-radius:20px; padding:14px 14px 15px; color:#fff;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.32) 0%, rgba(37,99,235,0) 55%), linear-gradient(155deg,#17325A 0%,#122B4F 45%,#0B1F3A 100%);
+  box-shadow:0 20px 40px -26px rgba(11,31,58,.75), inset 0 1px 0 rgba(255,255,255,.08); border:1px solid #0B1F3A;
+  display:flex; flex-direction:column; gap:8px; }
+.vh-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.vh-chip{ display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:800;
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); color:#E8F0FC; white-space:nowrap; }
+.vh-chip.vh-cert{ background:#2563EB; border-color:#2563EB; color:#fff; }
+.vh-chip.vh-mgr{ background:#059669; border-color:#059669; color:#fff; margin-left:auto; }
+.vh-top .badge{ border:0; }
+.vh-chip.vh-mgr.vh-mgr-neg{ background:#DC2626; border-color:#DC2626; }
+.vh-stage{ position:relative; display:flex; align-items:center; justify-content:center; min-height:112px; border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%); border:1px solid rgba(255,255,255,.12); overflow:hidden; }
+.vh-plate{ position:absolute; left:10px; top:10px; font-size:11px; font-weight:800; letter-spacing:.04em; color:#DCE9FB; background:rgba(11,31,58,.55);
+  border:1px solid rgba(255,255,255,.18); padding:3px 9px; border-radius:8px; font-family:'Inter Tight','Pretendard',sans-serif; }
+.vh-car{ display:block; width:190px; max-width:58%; filter:drop-shadow(0 0 0.7px rgba(255,255,255,.95)) drop-shadow(0 10px 14px rgba(0,0,0,.4)); }
+.vh-car svg{ display:block; width:100%; height:auto; }
+.vh-stage-note{ position:absolute; right:10px; bottom:8px; font-size:10.5px; font-weight:700; color:rgba(219,234,254,.75); }
+.vh-name{ margin:0; font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.2; }
+.vh-sub{ margin:0; font-size:12px; font-weight:600; color:rgba(219,234,254,.82); line-height:1.4; }
+.vh-sub .csw{ color:rgba(219,234,254,.88); }
+.vh-sub .csw i{ border-color:rgba(255,255,255,.5); }
+.vh-price-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:2px; }
+.vh-price span{ display:block; font-size:11px; font-weight:700; color:rgba(219,234,254,.78); }
+.vh-price b{ display:block; font-family:'Inter Tight','Pretendard',sans-serif; font-size:31px; font-weight:800; letter-spacing:-.04em; line-height:1.05; white-space:nowrap; }
+.vh-price b small{ font-size:13px; font-weight:700; margin-left:3px; letter-spacing:0; color:rgba(219,234,254,.85); }
+.vh-side{ display:flex; flex-direction:column; align-items:flex-end; gap:3px; text-align:right; min-width:0; }
+.vh-grade{ display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:8px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); color:#E8F0FC; font-size:11px; font-weight:800; white-space:nowrap; max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+.vh-note{ font-size:10.5px; font-weight:700; color:rgba(219,234,254,.72); white-space:nowrap; }
+.sheet-body .factgrid{ margin-top:10px; }
+.vd-solids{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px; }
+@media (min-width:560px){ .vd-solids{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+.sd{ position:relative; overflow:hidden; border-radius:14px; padding:11px 11px 10px; color:#fff; display:flex; flex-direction:column; gap:5px; min-width:0;
+  box-shadow:0 10px 22px -16px rgba(11,31,58,.55); }
+.sd::after{ content:""; position:absolute; right:-30px; top:-40px; width:96px; height:96px; border-radius:50%; background:rgba(255,255,255,.09); pointer-events:none; }
+.sd-k{ position:relative; z-index:1; display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; letter-spacing:.01em; min-height:20px; }
+.sd-k i{ width:6px; height:6px; border-radius:50%; background:currentColor; flex:none; }
+.sd-v{ position:relative; z-index:1; font-family:'Inter Tight','Pretendard',sans-serif; font-size:clamp(21px, 6.2vw, 28px); font-weight:800; letter-spacing:-.035em; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sd-v small{ font-size:11px; font-weight:700; margin-left:2px; letter-spacing:0; opacity:.88; }
+.sd-v.sd-txt{ font-family:'Inter Tight','Pretendard',sans-serif; font-size:15px; line-height:1.3; letter-spacing:-.02em; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.sd-lab{ position:relative; z-index:1; font-size:10.5px; font-weight:700; opacity:.9; line-height:1.35; }
+.sd-foot{ position:relative; z-index:1; font-size:10.5px; font-weight:600; line-height:1.4; opacity:.95; }
+.sd-pill{ display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:999px; background:rgba(255,255,255,.93); color:#0B1F3A; font-size:10px; font-weight:800; white-space:nowrap; }
+.sd-blue{ background:linear-gradient(160deg,#2563EB 0%,#1D4ED8 100%); }
+.sd-emerald{ background:linear-gradient(160deg,#059669 0%,#047857 100%); }
+.sd-red{ background:linear-gradient(160deg,#DC2626 0%,#B91C1C 100%); }
+.sd-amber{ background:#F59E0B; color:var(--sd-amber-ink); }
+.sd-amber .sd-pill{ background:#3B2600; color:#FFE9B8; }
+.sd-violet{ background:linear-gradient(160deg,#7C3AED 0%,#6D28D9 100%); }
+.sheet-body .vd-hero{ margin-top:0; }
+.sheet-body .vd-solids{ margin-top:10px; }
+@media print{ .vd-hero,.vd-solids,.sd{ display:none !important; } }
+
+/* ---------- Pull-to-Refresh (공통 · CRM과 동일 엔진) ---------- */
+.ptr{position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 8px); z-index:400; transform:translate(-50%,-140%); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:99px;
+  background:#0B1F3A; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:-.01em;
+  box-shadow:0 12px 30px -12px rgba(11,31,58,.55); transition:transform .18s ease, opacity .18s ease, background .15s}
+.ptr.on{opacity:1; transform:translate(-50%,0)}
+.ptr.armed{background:#2563EB}
+.ptr .ptr-ic{display:inline-block; font-size:15px; line-height:1; transition:transform .15s}
+.ptr.armed .ptr-ic{transform:rotate(180deg)}
+.ptr.loading .ptr-ic{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+.ptr-toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
+  background:#0B1F3A; color:#fff; padding:10px 16px; border-radius:12px; font-size:12.5px; font-weight:600; z-index:99998;
+  max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
+  transition:opacity .18s, transform .18s}
+.ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -2039,6 +2125,76 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<p class="hint">개별 저장은 사진 오른쪽 <b>저장</b>, 전체는 <b>전체 저장</b>을 누르면 파일로 내려받아요. 아이폰 사진 앱에는 길게 눌러 저장할 수 있어요. 첨부 사진은 이 화면 미리보기용이라 새로고침 후 다시 첨부해요.</p>';
   }
 
+  /* ---------- A+B 리디자인: 딥 네이비 차량 히어로 + 4색 솔리드 핵심 수치 ---------- */
+  function solidCardsHtml(v) {
+    var incm = v.kind === 'incoming';
+    var mgrM = Number(v.estMargin) || 0;
+    var long = isLongStock(v);
+    var out = '';
+
+    /* 1) 시세 · 판매가 — 솔리드 블루 */
+    out += '<div class="sd sd-blue" id="sdPrice">' +
+      '<div class="sd-k"><i></i>시세 · 판매가</div>' +
+      '<div class="sd-v">' + (incm ? (manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000)) : fmt(v.price)) + '<small>만</small></div>' +
+      '<div class="sd-foot">' + (incm ? '예상 판매가 범위 · 상품화 후 확정' : 'BPS 보증 12개월 포함 · 취득세·공채 별도') + '</div>' +
+      '</div>';
+
+    /* 2) 예상 마진 — 솔리드 에메랄드 (적자는 레드 · 매니저 전용) */
+    out += '<div class="sd ' + (mgrM < 0 ? 'sd-red' : 'sd-emerald') + ' mgr-only" id="sdMargin">' +
+      '<div class="sd-k"><i></i>예상 마진</div>' +
+      '<div class="sd-v">' + (mgrM > 0 ? '+' : '') + fmt(mgrM) + '<small>만</small></div>' +
+      '<div class="sd-foot">매입원가 ' + (v.cost != null ? fmt(v.cost) + '만' : '—') + ' · 마진율 ' + (v.price > 0 ? (mgrM / v.price * 100).toFixed(1) : '0.0') + '% · 매니저 전용</div>' +
+      '</div>';
+
+    /* 3) 환수 · 주의 — 솔리드 앰버 */
+    var warnLbl = [['flood', '침수'], ['total', '전손'], ['damage', '내차피해'], ['replace', '교환']];
+    var warns = [], checking = 0;
+    warnLbl.forEach(function (x) {
+      var val = v.perf ? v.perf[x[0]] : '';
+      if (val && val !== '없음' && val !== '확인 중') warns.push(x[1] + ' ' + val);
+      if (val === '확인 중') checking++;
+    });
+    if (long) warns.push('장기재고 ' + fmt(v.daysInStock) + '일');
+    var isEv = v.fuel === '전기';
+    var aMain = '', aCls = '', aPill = '', aFoot = '';
+    if (warns.length) {
+      aMain = warns.length + '<small>건</small>'; aPill = '주의'; aFoot = warns.join(' · ');
+    } else if (checking) {
+      aMain = '확인 중'; aCls = ' sd-txt'; aPill = '검수'; aFoot = '성능·이력 확인 중 (' + checking + '개 항목)';
+    } else {
+      aMain = '이상 없음'; aCls = ' sd-txt'; aPill = isEv ? '전기' : '정상';
+      aFoot = isEv ? '전기차 · 보조금 의무운행 승계 확인' : '침수·전손·내차피해·교환 없음';
+    }
+    out += '<div class="sd sd-amber" id="sdCaution">' +
+      '<div class="sd-k"><i></i>환수 · 주의' + (aPill ? '<span class="sd-pill" style="margin-left:auto">' + aPill + '</span>' : '') + '</div>' +
+      '<div class="sd-v' + aCls + '">' + aMain + '</div>' +
+      '<div class="sd-foot">' + esc(aFoot) + '</div>' +
+      '</div>';
+
+    /* 4) 리스 · 프로모션 — 솔리드 바이올렛 */
+    var fin = v.financeState || '현금';
+    var isLease = fin.indexOf('리스') >= 0;
+    var promo = v.promoTag ? String(v.promoTag) : '';
+    var vHtml = '', vCls = '', vPill = '', vLab = '', vFoot = '';
+    if (isLease && v.takeoverPrice != null) {
+      vHtml = fmt(v.takeoverPrice) + '<small>만</small>'; vLab = '승계금액 · 잔존 ' + fmt(v.residualValue || 0) + '만';
+      vFoot = '운용리스 ' + (v.opLeaseAllowed ? '가능' : '불가') + ' · ' + fin + (promo ? ' · ' + promo : '');
+    } else if (promo) {
+      vHtml = esc(promo); vCls = ' sd-txt'; vPill = '프로모션';
+      vFoot = fin + ' · 운용리스 ' + (v.opLeaseAllowed ? '가능' : '불가');
+    } else {
+      vHtml = esc(fin); vCls = ' sd-txt'; vPill = '프로모션 없음';
+      vFoot = '운용리스 ' + (v.opLeaseAllowed ? '가능' : '불가') + ' · 재고 ' + fmt(v.daysInStock || 0) + '일';
+    }
+    out += '<div class="sd sd-violet" id="sdLease">' +
+      '<div class="sd-k"><i></i>리스 · 프로모션' + (vPill ? '<span class="sd-pill" style="margin-left:auto">' + vPill + '</span>' : '') + '</div>' +
+      '<div class="sd-v' + vCls + '">' + vHtml + '</div>' +
+      (vLab ? '<div class="sd-lab">' + esc(vLab) + '</div>' : '') +
+      '<div class="sd-foot">' + esc(vFoot) + '</div>' +
+      '</div>';
+    return out;
+  }
+
   function renderSheet() {
     var v = findVeh(sheetVid);
     if (!v) return;
@@ -2050,12 +2206,29 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 
     $('#sheetVehTitle').textContent = v.plate + ' · ' + v.brand + ' ' + v.name;
 
-    // head
-    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + locBadge(v) + '<span class="badge grp">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
-      '<h3>' + esc(v.brand) + ' ' + esc(v.name) + '</h3>' +
-      '<p class="vd-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.gen || '') + '</p>' +
-      '<p class="vd-sub">' + colorsHtml(v) + '</p></div>' +
-      '<div class="vd-price"><b>' + (incm ? manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small>' : fmt(v.price) + '<small>만원</small>') + '</b><span>' + (incm ? '예상 판매가 범위' : '판매가 · BPS 보증 12개월 포함') + '</span></div></div>');
+    // head — 딥 네이비 차량 히어로 (B)
+    var vMgr = Number(v.estMargin) || 0;
+    var heroPrice = incm ? (manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000)) : fmt(v.price);
+    h.push('<div class="vd-hero" id="vdHero">' +
+      '<div class="vh-top">' +
+        '<span class="vh-chip">' + esc(v.group || '차량') + '</span>' +
+        '<span class="vh-chip vh-cert">BPS 인증</span>' +
+        statusBadge(v) + locBadge(v) +
+        '<span class="vh-chip vh-mgr mgr-only' + (vMgr < 0 ? ' vh-mgr-neg' : '') + '">매니저 수익 ' + (vMgr > 0 ? '+' : '') + fmt(vMgr) + '만</span>' +
+      '</div>' +
+      '<div class="vh-stage">' +
+        '<span class="vh-plate">' + esc(v.plate) + '</span>' +
+        '<span class="vh-car" aria-hidden="true">' + seriesIcon(v.seriesKey) + '</span>' +
+        '<span class="vh-stage-note">실차 사진 ' + ((v.photos || []).length) + '장</span>' +
+      '</div>' +
+      '<h3 class="vh-name">' + esc(v.brand) + ' ' + esc(v.name) + '</h3>' +
+      '<p class="vh-sub">' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + (v.gen ? ' · ' + esc(v.gen) : '') + '</p>' +
+      '<p class="vh-sub">' + colorsHtml(v) + '</p>' +
+      '<div class="vh-price-row">' +
+        '<div class="vh-price"><span>' + (incm ? '예상 판매가 범위' : '판매가') + '</span><b>' + heroPrice + '<small>만원</small></b></div>' +
+        '<div class="vh-side"><span class="vh-grade">' + esc(v.grade || v.trim) + '</span>' + (incm ? '<span class="vh-note">상품화 후 확정</span>' : '<span class="vh-note">BPS 보증 12개월 포함</span>') + '</div>' +
+      '</div>' +
+      '</div>');
     h.push('<div class="factgrid">' +
       '<div class="fact"><span>외장색</span><b><i class="fsw" style="background:' + esc(v.extHex || '#ccc') + '"></i>' + esc(v.extColor || '—') + '</b></div>' +
       '<div class="fact"><span>실내색</span><b><i class="fsw" style="background:' + esc(v.intHex || '#ccc') + '"></i>' + esc(v.intColor || '—') + '</b></div>' +
@@ -2064,6 +2237,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<div class="fact"><span>전시장</span><b>' + esc(v.place) + '</b></div>' +
       '<div class="fact"><span>BPS 보증</span><b>12개월 포함</b></div>' +
       '</div>');
+
+    // 4색 솔리드 핵심 수치 (A) — 시세 블루 · 마진 에메랄드(.mgr-only) · 환수/주의 앰버 · 리스 바이올렛
+    h.push('<div class="vd-solids" aria-label="핵심 수치 요약">' + solidCardsHtml(v) + '</div>');
 
     // 상품화 진행 타임라인 (경과 N일 · 예상 완료 D-day)
     h.push('<div class="card"><div class="card-head"><h3>상품화 진행 타임라인</h3><span class="sec-note">입고 → 검수 → 판금/도색 → 광택/클리닝 → 사진/광고 → 완료</span></div>' + buildTimelineHtml(v) + '</div>');
@@ -2881,6 +3057,107 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     e.preventDefault();
     msg('이 버튼은 Pickle 앱에서만 동작해요.');
   }, true);
+})();
+</script>
+
+<!-- ===== Pull-to-Refresh ===== -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
+<div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
+<script>
+(function ptrRefresh(){
+  var BUILD = '20261228-ab01';
+  var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
+  if (!ptr || !tx) return;
+  function visOpen(sel){
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.getClientRects().length) continue;
+      var cs = window.getComputedStyle(el);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0') return true;
+    }
+    return false;
+  }
+  function isBlocked(e){
+    var b = document.body;
+    if (b && (b.classList.contains('no-scroll') || b.classList.contains('locked'))) return true;
+    if (b && b.style.overflow === 'hidden') return true;
+    if (document.documentElement.style.overflow === 'hidden') return true;
+    if (visOpen('.sheet-wrap, .sheet-back, .sheet, .scrim, .lb, dialog[open], .modal, .mask')) return true;
+    var t = e.target;
+    if (t && t.closest) {
+      if (t.closest('input, textarea, select, [contenteditable="true"], .ptr, .tabbar, .appbar, .toast, .ptr-toast')) return true;
+    }
+    return false;
+  }
+  var TH = 65, pulling = false, startY = 0, armed = false, loading = false;
+  function setState(on, armedNow, text){
+    if (!on) { ptr.classList.remove('on', 'armed'); return; }
+    ptr.classList.add('on');
+    ptr.classList.toggle('armed', !!armedNow);
+    if (text && tx.textContent !== text) tx.textContent = text;
+  }
+  function reset(){ pulling = false; armed = false; setState(false); ptr.style.transform = ''; }
+  function doReload(){
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('r', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (loading || e.touches.length !== 1) return;
+    if (window.scrollY > 0) return;
+    if (isBlocked(e)) return;
+    pulling = true; startY = e.touches[0].clientY; armed = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!pulling || loading) return;
+    if (window.scrollY > 0) { reset(); return; }
+    var dy = e.touches[0].clientY - startY;
+    if (dy <= 4) { setState(false); armed = false; return; }
+    var over = dy >= TH;
+    if (over !== armed) armed = over;
+    if (over) setState(true, true, '놓으면 새로고침');
+    else setState(true, false, '당겨서 새로고침');
+  }, { passive: true });
+  document.addEventListener('touchend', function () {
+    if (!pulling || loading) return;
+    pulling = false;
+    if (!armed) { reset(); return; }
+    loading = true; armed = false;
+    ptr.style.transform = '';
+    ptr.classList.remove('armed');
+    ptr.classList.add('on', 'loading');
+    if (ic) ic.style.display = 'none';
+    tx.textContent = '↻ 최신 버전 불러오는 중…';
+    setTimeout(doReload, 320);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { if (!loading) reset(); }, { passive: true });
+
+  /* silent build check on open */
+  function ptrToast(msg){
+    var el = document.getElementById('ptrToast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 4600);
+  }
+  function checkBuild(){
+    if (!window.fetch) return;
+    try {
+      fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = /data-build="([^"]+)"/.exec(t);
+          if (m && m[1] !== BUILD) {
+            var key = 'fdp:ptr:ver:' + location.pathname + ':' + m[1];
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            ptrToast('새 버전이 있어요 — 화면을 아래로 당겨 새로고침하세요');
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(checkBuild, 900);
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-build="20261228-ab01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,12 +13,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>올브랜드 중고차 매입·마진 데스크</title>
+<title>인천 BPS 매입·마진 데스크</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="For Daniel's Partners">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="올브랜드 중고차 매입·마진 데스크">
-<meta property="og:description" content="올브랜드 중고차 매입·마진 데스크 — For Daniel's Partners · Daniel's BMW · MINI BPS · Bavarian Motors.">
+<meta property="og:title" content="인천 BPS 매입·마진 데스크">
+<meta property="og:description" content="인천 BPS 매입·마진 데스크 — For Daniel's Partners · Daniel's BMW · MINI BPS · Bavarian Motors.">
 <meta property="og:url" content="https://danieljeon85-hash.github.io/bps/purchase/">
 <meta property="og:image" content="https://danieljeon85-hash.github.io/bps/og-partners.png?v=20261228">
 <meta property="og:image:width" content="1200">
@@ -26,11 +26,14 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="For Daniel's Partners — Daniel's BMW · MINI BPS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="올브랜드 중고차 매입·마진 데스크">
-<meta name="twitter:description" content="올브랜드 중고차 매입·마진 데스크 — For Daniel's Partners · Daniel's BMW · MINI BPS · Bavarian Motors.">
+<meta name="twitter:title" content="인천 BPS 매입·마진 데스크">
+<meta name="twitter:description" content="인천 BPS 매입·마진 데스크 — For Daniel's Partners · Daniel's BMW · MINI BPS · Bavarian Motors.">
 <meta name="twitter:image" content="https://danieljeon85-hash.github.io/bps/og-partners.png?v=20261228">
 <meta name="twitter:image:alt" content="For Daniel's Partners — Daniel's BMW · MINI BPS">
 <style>
+@font-face{font-family:'Pretendard';src:url('../fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('../crm/fonts/intertight-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url('../crm/fonts/intertight-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --bg:#F5F6F8; --card:#FFFFFF; --line:#E5E8EB; --line-soft:#EEF1F4; --fill:#F2F4F6;
   --text:#191F28; --sub:#6B7684; --muted:#5A6675; --faint:#98A2AE;
@@ -46,10 +49,10 @@
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 [hidden]{ display:none !important; }
 html,body{ margin:0; padding:0; }
-html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+html{ background:var(--bg); -webkit-text-size-adjust:100%; overscroll-behavior-y:contain; }
 body{
   background:var(--bg); color:var(--text);
-  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family:'Inter Tight', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-size:15px; line-height:1.45; letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;
   word-break:keep-all; overflow-wrap:break-word;
@@ -1393,6 +1396,149 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
 .cap-extra{ display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
 .cap-extra .btn{ min-height:36px; font-size:11.5px; }
 
+
+/* ==========================================================================
+   A+B 리디자인 (2026-12-28) — 딥 네이비 히어로(B) + 4색 솔리드 판정 카드(A)
+   딥네이비 #0B1F3A~#142D52 · 시세 블루 #2563EB/#1D4ED8 · 판정/마진 에메랄드 #059669/#047857
+   전기차 환수 앰버 #F59E0B(진한 텍스트) · 리스/프로모션 바이올렛 #6D28D9/#7C3AED · 적자·주의 레드 #DC2626
+   ========================================================================== */
+:root{
+  --ab-navy-1:#142D52; --ab-navy-2:#0B1F3A;
+  --ab-blue:#2563EB; --ab-blue-2:#1D4ED8;
+  --ab-emerald:#059669; --ab-emerald-2:#047857;
+  --ab-amber:#F59E0B; --ab-amber-ink:#3B2600;
+  --ab-violet:#6D28D9; --ab-violet-2:#7C3AED;
+  --ab-red:#DC2626; --ab-red-2:#B91C1C;
+}
+
+/* ① 딥 네이비 히어로 */
+.s1-navy{ position:relative; overflow:hidden; border-radius:22px; padding:20px 18px 16px; color:#fff;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.30) 0%, rgba(37,99,235,0) 55%), linear-gradient(155deg,#17325A 0%,#122B4F 45%,#0B1F3A 100%);
+  box-shadow:0 20px 40px -26px rgba(11,31,58,.7), inset 0 1px 0 rgba(255,255,255,.08); border:1px solid #0B1F3A;
+  display:flex; flex-direction:column; gap:11px; }
+.nv-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.nv-kicker{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; letter-spacing:.04em; color:rgba(219,234,254,.86); }
+.nv-kicker i{ width:6px; height:6px; border-radius:50%; background:#60A5FA; box-shadow:0 0 0 3px rgba(96,165,250,.22); }
+.nv-brand{ font-size:9.5px; font-weight:800; letter-spacing:.14em; color:rgba(191,219,254,.6); white-space:nowrap; }
+.nv-title{ margin:0; font-size:24px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:#fff; }
+.nv-sub{ margin:-6px 0 0; font-size:12.5px; font-weight:600; color:rgba(219,234,254,.74); }
+.nv-plate{ margin-top:3px; }
+.nv-plate .plate-ctl{ width:100%; min-height:62px; height:62px; padding:6px 14px; border-radius:16px; border:1.5px solid rgba(147,197,253,.36);
+  background:rgba(15,23,42,.45); color:#fff; text-align:center; font-family:'Inter Tight','Pretendard',sans-serif; font-size:30px; font-weight:800; letter-spacing:.05em; box-shadow:none; }
+.nv-plate .plate-ctl::placeholder{ color:rgba(191,219,254,.42); font-weight:700; font-size:22px; letter-spacing:.02em; }
+.nv-plate .plate-ctl:focus{ outline:none; border-color:#60A5FA; background:rgba(15,23,42,.62); box-shadow:0 0 0 4px rgba(37,99,235,.3); }
+.nv-cta{ width:100%; min-height:54px; height:54px; border-radius:14px; background:linear-gradient(180deg,#3B82F6 0%,#2563EB 100%); color:#fff;
+  font-size:16.5px; font-weight:800; letter-spacing:-.01em; box-shadow:0 12px 24px -14px rgba(37,99,235,.9); }
+.nv-cta:active{ transform:scale(.985); }
+.nv-cta .ic{ width:19px; height:19px; }
+.nv-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; font-weight:600; color:rgba(191,219,254,.66); line-height:1.4; }
+.nv-foot .nv-hint{ white-space:nowrap; color:rgba(147,197,253,.8); font-weight:700; }
+
+/* 차량 정보 카드 */
+.s1-vehcard{ display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px; }
+.s1-vehcard .s1-veh{ gap:11px; }
+
+/* 4색 솔리드 판정 카드 */
+.ab-cards{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+@media (min-width:760px){ .ab-cards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+#s1Price{ display:contents; }
+.ab-card{ position:relative; border-radius:18px; padding:15px 16px 14px; color:#fff; display:flex; flex-direction:column; gap:9px; min-width:0; overflow:hidden;
+  box-shadow:0 14px 28px -20px rgba(11,31,58,.55); }
+.ab-card::after{ content:""; position:absolute; right:-46px; top:-66px; width:170px; height:170px; border-radius:50%; background:rgba(255,255,255,.08); pointer-events:none; }
+.ab-blue{ background:linear-gradient(160deg,#2563EB 0%,#1D4ED8 100%); }
+.ab-emerald{ background:linear-gradient(160deg,#059669 0%,#047857 100%); }
+.ab-red{ background:linear-gradient(160deg,#DC2626 0%,#B91C1C 100%); }
+.ab-amber{ background:linear-gradient(160deg,#F59E0B 0%,#F59E0B 100%); color:var(--ab-amber-ink); }
+.ab-violet{ background:linear-gradient(160deg,#7C3AED 0%,#6D28D9 100%); }
+.ab-cards .evclaw-slot{ margin-top:0; }
+.ab-c-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:1; }
+.ab-k{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; letter-spacing:.01em; }
+.ab-k i{ width:7px; height:7px; border-radius:50%; background:currentColor; }
+.ab-note{ font-size:11px; font-weight:700; opacity:.84; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ab-pill{ display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.95); color:#0B1F3A; font-size:12px; font-weight:800; white-space:nowrap; }
+.ab-amber .ab-pill{ background:#3B2600; color:#FFE9B8; }
+.ab-c-main{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; position:relative; z-index:1; }
+.ab-c-main b{ font-family:'Inter Tight','Pretendard',sans-serif; font-size:clamp(32px, 9vw, 40px); font-weight:800; letter-spacing:-.04em; line-height:1.02; white-space:nowrap; }
+.ab-c-main b small{ font-size:15px; font-weight:700; margin-left:3px; letter-spacing:0; opacity:.9; }
+.ab-c-main .ab-lab{ font-size:12px; font-weight:700; opacity:.92; }
+.ab-c-foot{ margin:0; font-size:12px; font-weight:600; line-height:1.45; opacity:.95; position:relative; z-index:1; }
+.ab-c-foot b{ font-weight:800; }
+.ab-range{ position:relative; height:6px; border-radius:99px; background:rgba(255,255,255,.28); margin-top:2px; }
+.ab-range i{ position:absolute; inset:0; border-radius:99px; background:rgba(255,255,255,.28); }
+.ab-range b{ position:absolute; top:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fff; transform:translateY(-50%); box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.ab-range-lb{ display:flex; justify-content:space-between; font-size:11px; font-weight:700; opacity:.86; }
+.ab-rows{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; position:relative; z-index:1; }
+.ab-rows-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ab-rows > div{ background:rgba(255,255,255,.15); border-radius:10px; padding:7px 9px; min-width:0; }
+.ab-amber .ab-rows > div{ background:rgba(59,38,0,.10); }
+.ab-rows span{ display:block; font-size:10.5px; font-weight:700; opacity:.84; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ab-rows b{ display:block; font-size:14px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ab-more{ position:relative; z-index:1; background:rgba(11,31,58,.24); border-radius:12px; padding:0 11px; margin-top:2px; }
+.ab-more > summary{ list-style:none; min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:800; cursor:pointer; color:#fff; }
+.ab-more > summary::-webkit-details-marker{ display:none; }
+.ab-more > summary::after{ content:""; width:6px; height:6px; border-right:1.6px solid #fff; border-bottom:1.6px solid #fff; transform:rotate(45deg); opacity:.8; transition:transform .15s; flex:none; margin-right:2px; }
+.ab-more[open] > summary::after{ transform:rotate(225deg); }
+.ab-more-b{ padding:0 0 11px; }
+.ab-more .s1-export{ border-top-color:rgba(255,255,255,.22); color:rgba(255,255,255,.9); }
+.ab-more .s1-export b{ color:#fff; }
+.ab-more .s1-export b.none{ color:rgba(255,255,255,.65); }
+.ab-more .s1-export-src{ color:rgba(255,255,255,.72); }
+.ab-more .s1-export-edit{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.28); color:#fff; }
+.ab-more .s1-xchip{ background:#FDE68A; color:#3B2600; }
+.ab-more .s1-grid{ margin-top:8px; }
+.ab-more .s1-kv{ background:rgba(255,255,255,.13); }
+.ab-more .s1-kv span{ color:rgba(255,255,255,.84); }
+.ab-more .s1-kv .dom-tag{ display:none; }
+.ab-more .s1-kv b{ color:#fff; }
+.ab-more .s1-kv b small{ color:rgba(255,255,255,.8); }
+.ab-more .s1-kv b.neg{ color:#FECACA; }
+.ab-more .hint{ color:rgba(255,255,255,.84); }
+.ab-more .hint b{ color:#fff; }
+
+/* 앰버 카드 내부 — 전기차 보조금 환수 계산기 */
+.ab-amber .evclaw{ background:#fff; color:var(--text); border:0; border-radius:14px; margin-top:4px; padding:14px; box-shadow:inset 0 0 0 1px rgba(59,38,0,.10); }
+.ab-amber .evclaw-mini{ background:rgba(255,255,255,.9); border:1px solid rgba(59,38,0,.2); color:#3B2600; min-height:44px; border-radius:12px; font-size:13px; font-weight:800; }
+.ab-amber .evclaw-mini .ic{ width:16px; height:16px; }
+
+/* 히스토리 칩 */
+.s1-hist{ padding:0 2px; }
+
+/* ② BPS KPI — 매입 판정/마진 솔리드 에메랄드 */
+.bps-kpi-card{ background:linear-gradient(160deg,#059669 0%,#047857 100%); border:0; color:#fff; box-shadow:0 14px 28px -20px rgba(4,120,87,.6); }
+.bps-kpi-card .bk-k{ color:rgba(255,255,255,.84); }
+.bps-kpi-card .bk-k .bk-pct{ color:rgba(255,255,255,.66); }
+.bps-kpi-card .bk-v{ color:#fff; }
+.bps-kpi-card .bk-v em{ color:rgba(255,255,255,.82); }
+.bps-kpi-card .bk-cell.neg .bk-v{ color:#FECACA; }
+.bps-kpi-card .bps-kpi-actions .btn{ background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.26); }
+.bps-kpi-card .bps-kpi-actions .btn:active{ background:rgba(255,255,255,.26); }
+.bps-kpi-card .bps-kpi{ gap:10px 14px; }
+
+/* ③ 접기(상세) 정돈 */
+.fold{ border-radius:18px; }
+.fold > summary em{ color:var(--muted); }
+.fold .fold-body{ padding:2px 10px 12px; }
+
+/* ④ 카드 여백 정돈 */
+.panel{ gap:12px; }
+.card{ border-radius:18px; }
+
+/* ---------- Pull-to-Refresh (공통 · CRM과 동일 엔진) ---------- */
+.ptr{position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 8px); z-index:400; transform:translate(-50%,-140%); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:99px;
+  background:#0B1F3A; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:-.01em;
+  box-shadow:0 12px 30px -12px rgba(11,31,58,.55); transition:transform .18s ease, opacity .18s ease, background .15s}
+.ptr.on{opacity:1; transform:translate(-50%,0)}
+.ptr.armed{background:#2563EB}
+.ptr .ptr-ic{display:inline-block; font-size:15px; line-height:1; transition:transform .15s}
+.ptr.armed .ptr-ic{transform:rotate(180deg)}
+.ptr.loading .ptr-ic{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+.ptr-toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
+  background:#0B1F3A; color:#fff; padding:10px 16px; border-radius:12px; font-size:12.5px; font-weight:600; z-index:99998;
+  max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
+  transition:opacity .18s, transform .18s}
+.ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -1430,124 +1576,137 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
   <!-- ===================== ① 조회·시세 ===================== -->
   <section id="panel-step1" class="panel" aria-label="① 조회·시세">
 
-    <section class="card s1-hero" id="s1Hero">
-      <div class="s1-kicker"><span class="n">1</span><span>차량번호만 넣으면 시세·이력이 바로 나옵니다</span></div>
-
-      <div class="lookup-row">
-        <div class="plate-wrap">
-          <input id="s1Plate" class="plate-ctl" type="text" maxlength="12" placeholder="예: 12가 3456" autocomplete="off" spellcheck="false" aria-label="조회할 차량번호">
-        </div>
-        <a class="btn primary lookup-btn" id="s1LookupBtn" href="prompt:올브랜드 중고차 매입·마진 데스크 ① ucd:plate ucd:lookupOpts 전체 조회: 내수 ucd:quote:*·ucd:vehicle·regCert·bizInfo, 수출참고 ucd:exportQuote"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에서 전체 조회하기</a>
+    <!-- ① 조회·시세 — 딥 네이비 히어로 (B) -->
+    <section class="s1-navy" id="s1Hero" aria-label="차량번호 조회">
+      <div class="nv-top">
+        <span class="nv-kicker"><i></i>차량번호 조회</span>
+        <span class="nv-brand">DANIEL'S BMW · MINI BPS</span>
       </div>
-
-      <div class="s1-veh" id="s1Veh">
-        <div class="s1-veh-row">
-          <div class="s1-veh-main">
-            <b id="s1VehName">차량 정보 없음</b>
-            <span id="s1VehMeta">차량번호를 조회하거나 차량 정보 수정에서 채워 주세요.</span>
-          </div>
-          <button type="button" class="btn ghost sm" id="s1EditVeh">차량 정보 수정</button>
-        </div>
-
-        <div class="s1-adjust" role="group" aria-label="연식·주행거리 조절">
-          <div class="s1-adj">
-            <div class="s1-adj-top"><span>연식</span><b id="s1Year">—</b></div>
-            <div class="s1-adj-btns">
-              <button type="button" data-ym="-1" aria-label="연식 1년 내리기">−1년</button>
-              <button type="button" data-ym="1" aria-label="연식 1년 올리기">+1년</button>
-            </div>
-          </div>
-          <div class="s1-adj">
-            <div class="s1-adj-top"><span>주행거리</span><b id="s1Km">—</b></div>
-            <div class="s1-adj-btns">
-              <button type="button" data-km="-10000" aria-label="주행거리 1만km 줄이기">−1만</button>
-              <button type="button" data-km="10000" aria-label="주행거리 1만km 늘리기">+1만</button>
-            </div>
-          </div>
-        </div>
+      <h2 class="nv-title">번호 하나로 매입 판정</h2>
+      <p class="nv-sub">시세 · 이력 · 원부 · 환수까지 3초</p>
+      <div class="nv-plate">
+        <input id="s1Plate" class="plate-ctl" type="text" maxlength="12" placeholder="예: 12가 3456" autocomplete="off" spellcheck="false" aria-label="조회할 차량번호">
       </div>
-
-      <div class="bps-elig-slot" id="s1BpsElig" aria-live="polite"></div>
-
-      <div class="evclaw-slot" id="evClawSlot">
-        <button type="button" class="evclaw-mini" id="btnEvClawOpen"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>전기차 보조금 환수 계산기</button>
-        <div class="evclaw" id="evClawBox" hidden>
-          <div class="evclaw-head">
-            <div class="evclaw-title"><span class="evclaw-ico"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg></span><span><b>전기차 보조금 환수 계산기</b><em>대기환경보전법 시행규칙 별표 21의2 · 2026 기준</em></span></div>
-            <span class="evclaw-badge" id="evClawBadge">—</span>
-          </div>
-
-          <div class="evclaw-inputs">
-            <div class="grid-2">
-              <label class="fld"><span class="fld-l">최초 등록일</span><input type="date" id="evClawFirst" class="ctl" data-evclaw-input="firstReg"></label>
-              <label class="fld"><span class="fld-l">처분 예정일 <em class="opt">기본 오늘</em></span><input type="date" id="evClawDispose" class="ctl" data-evclaw-input="disposeDate"></label>
-            </div>
-            <div class="grid-2">
-              <label class="fld"><span class="fld-l">보조금 수령 지자체</span>
-                <span class="sel-wrap"><select id="evClawRegion" class="ctl" data-evclaw-input="region" aria-label="보조금 수령 지자체"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
-              </label>
-              <div class="fld"><span class="fld-l">경과 기간 · D-day</span><div class="evclaw-age" id="evClawAge">최초 등록일 입력</div></div>
-            </div>
-            <div class="grid-2">
-              <label class="fld"><span class="fld-l">수령 국비 (만원)</span>
-                <div class="money sm"><input id="evClawNational" type="text" inputmode="decimal" data-evclaw-input="national" placeholder="예: 500" autocomplete="off" aria-label="수령 국비"><span class="unit">만원</span></div>
-              </label>
-              <label class="fld"><span class="fld-l">수령 지방비 (만원)</span>
-                <div class="money sm"><input id="evClawLocal" type="text" inputmode="decimal" data-evclaw-input="local" placeholder="예: 150" autocomplete="off" aria-label="수령 지방비"><span class="unit">만원</span></div>
-              </label>
-            </div>
-            <p class="hint tight">지급액은 <b>무공해차 통합누리집 → 보조금 신청현황 조회(차대번호)</b> 또는 지급통보서에서 확인해 입력하세요. 국비·지방비를 나눠 넣으면 환수액도 나눠 계산됩니다.</p>
-          </div>
-
-          <div class="evclaw-segwrap">
-            <div class="fld"><span class="fld-l">거래 유형</span>
-              <div class="seg sm" id="evClawType" role="group" aria-label="거래 유형">
-                <button type="button" data-evclaw-type="domestic" aria-pressed="true">국내 매매/이전</button>
-                <button type="button" data-evclaw-type="export" aria-pressed="false">수출 말소</button>
-                <button type="button" data-evclaw-type="scrap" aria-pressed="false">폐차 말소</button>
-              </div>
-            </div>
-            <div class="fld" id="evClawScopeWrap"><span class="fld-l">매매 지역 (지방비 환수 기준)</span>
-              <div class="seg sm" id="evClawScope" role="group" aria-label="매매 지역">
-                <button type="button" data-evclaw-scope="same" aria-pressed="true">같은 시·도 (승계)</button>
-                <button type="button" data-evclaw-scope="other" aria-pressed="false">타 시·도 (지방비 환수)</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="evclaw-result" id="evClawResult">
-            <div class="evclaw-amt-row">
-              <div class="evclaw-amt"><span>예상 총 환수액</span><b><span id="evClawTotal">0</span><small>만원</small></b></div>
-              <div class="evclaw-split"><span>국비 <b id="evClawNatBack">0</b>만원</span><span>지방비 <b id="evClawLocBack">0</b>만원</span></div>
-            </div>
-            <p class="evclaw-statusline" id="evClawDesc">최초 등록일과 보조금을 입력하면 환수액이 자동 계산됩니다.</p>
-            <label class="evclaw-deduct"><input type="checkbox" class="cb" id="evClawDeduct" data-evclaw-toggle="deduct"><span class="cb-box"></span><span>예상 마진·매입가에 환수액 반영</span></label>
-            <div class="evclaw-impact" id="evClawImpact" hidden></div>
-          </div>
-
-          <div class="evclaw-gov">
-            <div class="evclaw-gov-head"><span>관할 지자체 안내</span><span class="evclaw-gov-tag">출처: 무공해차 통합누리집 2026 전기승용 문의처</span></div>
-            <div class="evclaw-gov-name"><b id="evClawGovDept">—</b><span id="evClawGovName">—</span></div>
-            <a class="evclaw-tel" id="evClawGovTel" href="tel:16610970"><span aria-hidden="true">☎</span><span id="evClawGovTelTxt">1661-0970</span></a>
-            <p class="evclaw-gov-note" id="evClawGovNote"></p>
-            <ol class="evclaw-steps">
-              <li><b>1</b> 사전 양도/말소 신고</li>
-              <li><b>2</b> 환수금 고지서 발급</li>
-              <li><b>3</b> 가상계좌 · 위택스 납부</li>
-              <li><b>4</b> 이전등록</li>
-            </ol>
-            <a class="evclaw-link" href="https://ev.or.kr/nportal/buySupprt/initPsLocalInquiriesAction.do" target="_blank" rel="noopener">무공해차 통합누리집 → 지자체 문의처 · 보조금 지급여부 확인 ↗</a>
-          </div>
-
-          <p class="evclaw-foot">근거: 대기환경보전법 시행규칙 제79조의4·별표 21의2(2024.5.13 개정) · 수출 말소 의무운행 8년, 폐차 등 그 밖의 말소 2년, 매매는 2년 내 매수자에게 승계. 지방비 환수율·절차는 지자체 조례·공고에 따라 다를 수 있고, 교통사고·천재지변 말소는 보상금이 구매 자부담금을 초과하는 차액만 회수됩니다. 전기화물차는 2년·2만km 미만 판매 시 보조금 30% 회수.</p>
-        </div>
-      </div>
-
-      <div class="s1-price" id="s1Price"></div>
-      <div class="s1-hist" id="s1Hist"></div>
-
-      <button type="button" class="btn primary block s1-go" id="s1ToBps">→ BPS 매입 검토로 넘기기</button>
+      <a class="btn nv-cta" id="s1LookupBtn" href="prompt:인천 BPS 매입·마진 데스크 ① ucd:plate ucd:lookupOpts 전체 조회: 내수 ucd:quote:*·ucd:vehicle·regCert·bizInfo, 수출참고 ucd:exportQuote"><svg class="ic" aria-hidden="true"><use href="#ic-market"></use></svg>조회하기</a>
+      <div class="nv-foot"><span>내 피클에서 4대장 시세·이력·원부를 한 번에</span><span class="nv-hint">최근 조회 자동 반영</span></div>
     </section>
+
+    <!-- 차량 정보 -->
+    <section class="card s1-vehcard" id="s1VehCard">
+      <div class="s1-veh" id="s1Veh">
+              <div class="s1-veh-row">
+                <div class="s1-veh-main">
+                  <b id="s1VehName">차량 정보 없음</b>
+                  <span id="s1VehMeta">차량번호를 조회하거나 차량 정보 수정에서 채워 주세요.</span>
+                </div>
+                <button type="button" class="btn ghost sm" id="s1EditVeh">차량 정보 수정</button>
+              </div>
+
+              <div class="s1-adjust" role="group" aria-label="연식·주행거리 조절">
+                <div class="s1-adj">
+                  <div class="s1-adj-top"><span>연식</span><b id="s1Year">—</b></div>
+                  <div class="s1-adj-btns">
+                    <button type="button" data-ym="-1" aria-label="연식 1년 내리기">−1년</button>
+                    <button type="button" data-ym="1" aria-label="연식 1년 올리기">+1년</button>
+                  </div>
+                </div>
+                <div class="s1-adj">
+                  <div class="s1-adj-top"><span>주행거리</span><b id="s1Km">—</b></div>
+                  <div class="s1-adj-btns">
+                    <button type="button" data-km="-10000" aria-label="주행거리 1만km 줄이기">−1만</button>
+                    <button type="button" data-km="10000" aria-label="주행거리 1만km 늘리기">+1만</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+      <div class="bps-elig-slot" id="s1BpsElig" aria-live="polite"></div>
+    </section>
+
+    <!-- 4색 솔리드 판정 카드 (A) -->
+    <div class="ab-cards" id="s1Results" aria-label="조회 결과 요약">
+      <div class="ab-price" id="s1Price"></div>
+      <div class="evclaw-slot ab-card ab-amber" id="evClawSlot" data-ev="na">
+        <div class="ab-c-head"><span class="ab-k"><i></i>전기차 보조금 환수</span><span class="ab-note" id="evClawTopNote">비전기차 · 해당 없음</span></div>
+        <div class="ab-c-main"><b id="evClawTopVal">—</b><small id="evClawTopUnit" hidden>만원</small><span class="ab-pill" id="evClawTopPill">전기차 아님</span></div>
+        <p class="ab-c-foot" id="evClawTopFoot">전기차를 선택하면 최초 등록일·보조금으로 환수액을 자동 계산합니다.</p>
+        <button type="button" class="evclaw-mini" id="btnEvClawOpen"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>환수 계산기 열기</button>
+    <div class="evclaw" id="evClawBox" hidden>
+              <div class="evclaw-head">
+                <div class="evclaw-title"><span class="evclaw-ico"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg></span><span><b>전기차 보조금 환수 계산기</b><em>대기환경보전법 시행규칙 별표 21의2 · 2026 기준</em></span></div>
+                <span class="evclaw-badge" id="evClawBadge">—</span>
+              </div>
+
+              <div class="evclaw-inputs">
+                <div class="grid-2">
+                  <label class="fld"><span class="fld-l">최초 등록일</span><input type="date" id="evClawFirst" class="ctl" data-evclaw-input="firstReg"></label>
+                  <label class="fld"><span class="fld-l">처분 예정일 <em class="opt">기본 오늘</em></span><input type="date" id="evClawDispose" class="ctl" data-evclaw-input="disposeDate"></label>
+                </div>
+                <div class="grid-2">
+                  <label class="fld"><span class="fld-l">보조금 수령 지자체</span>
+                    <span class="sel-wrap"><select id="evClawRegion" class="ctl" data-evclaw-input="region" aria-label="보조금 수령 지자체"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+                  </label>
+                  <div class="fld"><span class="fld-l">경과 기간 · D-day</span><div class="evclaw-age" id="evClawAge">최초 등록일 입력</div></div>
+                </div>
+                <div class="grid-2">
+                  <label class="fld"><span class="fld-l">수령 국비 (만원)</span>
+                    <div class="money sm"><input id="evClawNational" type="text" inputmode="decimal" data-evclaw-input="national" placeholder="예: 500" autocomplete="off" aria-label="수령 국비"><span class="unit">만원</span></div>
+                  </label>
+                  <label class="fld"><span class="fld-l">수령 지방비 (만원)</span>
+                    <div class="money sm"><input id="evClawLocal" type="text" inputmode="decimal" data-evclaw-input="local" placeholder="예: 150" autocomplete="off" aria-label="수령 지방비"><span class="unit">만원</span></div>
+                  </label>
+                </div>
+                <p class="hint tight">지급액은 <b>무공해차 통합누리집 → 보조금 신청현황 조회(차대번호)</b> 또는 지급통보서에서 확인해 입력하세요. 국비·지방비를 나눠 넣으면 환수액도 나눠 계산됩니다.</p>
+              </div>
+
+              <div class="evclaw-segwrap">
+                <div class="fld"><span class="fld-l">거래 유형</span>
+                  <div class="seg sm" id="evClawType" role="group" aria-label="거래 유형">
+                    <button type="button" data-evclaw-type="domestic" aria-pressed="true">국내 매매/이전</button>
+                    <button type="button" data-evclaw-type="export" aria-pressed="false">수출 말소</button>
+                    <button type="button" data-evclaw-type="scrap" aria-pressed="false">폐차 말소</button>
+                  </div>
+                </div>
+                <div class="fld" id="evClawScopeWrap"><span class="fld-l">매매 지역 (지방비 환수 기준)</span>
+                  <div class="seg sm" id="evClawScope" role="group" aria-label="매매 지역">
+                    <button type="button" data-evclaw-scope="same" aria-pressed="true">같은 시·도 (승계)</button>
+                    <button type="button" data-evclaw-scope="other" aria-pressed="false">타 시·도 (지방비 환수)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evclaw-result" id="evClawResult">
+                <div class="evclaw-amt-row">
+                  <div class="evclaw-amt"><span>예상 총 환수액</span><b><span id="evClawTotal">0</span><small>만원</small></b></div>
+                  <div class="evclaw-split"><span>국비 <b id="evClawNatBack">0</b>만원</span><span>지방비 <b id="evClawLocBack">0</b>만원</span></div>
+                </div>
+                <p class="evclaw-statusline" id="evClawDesc">최초 등록일과 보조금을 입력하면 환수액이 자동 계산됩니다.</p>
+                <label class="evclaw-deduct"><input type="checkbox" class="cb" id="evClawDeduct" data-evclaw-toggle="deduct"><span class="cb-box"></span><span>예상 마진·매입가에 환수액 반영</span></label>
+                <div class="evclaw-impact" id="evClawImpact" hidden></div>
+              </div>
+
+              <div class="evclaw-gov">
+                <div class="evclaw-gov-head"><span>관할 지자체 안내</span><span class="evclaw-gov-tag">출처: 무공해차 통합누리집 2026 전기승용 문의처</span></div>
+                <div class="evclaw-gov-name"><b id="evClawGovDept">—</b><span id="evClawGovName">—</span></div>
+                <a class="evclaw-tel" id="evClawGovTel" href="tel:16610970"><span aria-hidden="true">☎</span><span id="evClawGovTelTxt">1661-0970</span></a>
+                <p class="evclaw-gov-note" id="evClawGovNote"></p>
+                <ol class="evclaw-steps">
+                  <li><b>1</b> 사전 양도/말소 신고</li>
+                  <li><b>2</b> 환수금 고지서 발급</li>
+                  <li><b>3</b> 가상계좌 · 위택스 납부</li>
+                  <li><b>4</b> 이전등록</li>
+                </ol>
+                <a class="evclaw-link" href="https://ev.or.kr/nportal/buySupprt/initPsLocalInquiriesAction.do" target="_blank" rel="noopener">무공해차 통합누리집 → 지자체 문의처 · 보조금 지급여부 확인 ↗</a>
+              </div>
+
+              <p class="evclaw-foot">근거: 대기환경보전법 시행규칙 제79조의4·별표 21의2(2024.5.13 개정) · 수출 말소 의무운행 8년, 폐차 등 그 밖의 말소 2년, 매매는 2년 내 매수자에게 승계. 지방비 환수율·절차는 지자체 조례·공고에 따라 다를 수 있고, 교통사고·천재지변 말소는 보상금이 구매 자부담금을 초과하는 차액만 회수됩니다. 전기화물차는 2년·2만km 미만 판매 시 보조금 30% 회수.</p>
+            </div>
+      </div>
+      <div class="ab-lease" id="s1Lease"></div>
+    </div>
+
+    <div class="s1-hist" id="s1Hist"></div>
+
+    <button type="button" class="btn primary block s1-go" id="s1ToBps">→ BPS 매입 검토로 넘기기</button>
 
     <details class="fold" id="s1MoreCalc">
       <summary><span><b>일반 매입 상세 계산</b><em>차량 정보 직접 입력 · 세금 · 상품화 · 이자 · 협상 멘트 · 산출서</em></span><svg class="ic chev" aria-hidden="true"><use href="#ic-chev"></use></svg></summary>
@@ -1907,7 +2066,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
         <div class="plate-wrap">
           <input id="lookupPlate" class="plate-ctl" type="text" maxlength="12" placeholder="예: 12가 3456" autocomplete="off" spellcheck="false" aria-label="조회할 차량번호">
         </div>
-        <a class="btn primary lookup-btn" id="btnLookupPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 ucd:plate·ucd:ownerName·ucd:bizNo를 ucd:lookupOpts 켠 항목 조회해 ucd:vehicle·ucd:quote:*·regCert·bizInfo 저장"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에서 조회하기</a>
+        <a class="btn primary lookup-btn" id="btnLookupPrompt" href="prompt:인천 BPS 매입·마진 데스크 ucd:plate·ucd:ownerName·ucd:bizNo를 ucd:lookupOpts 켠 항목 조회해 ucd:vehicle·ucd:quote:*·regCert·bizInfo 저장"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에서 조회하기</a>
       </div>
 
       <div class="lk-mini" role="group" aria-label="조회 설정">
@@ -1953,7 +2112,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
             </label>
             <div class="rrn-guide" id="rrnGuide" hidden>
               <p><b>홈택스 경로</b> · 전체메뉴 &gt; 상담·불복·제보 &gt; 사업자상태 &gt; <b>사업자상태 조회(주민등록번호)</b> (로그인 필요)</p>
-              <a class="btn primary block" id="btnOwnerRrnPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 명의자 주민번호로 홈택스 사업자 유무 확인해 ucd:sellerBiz 저장해줘">내 피클에 주민번호로 유무 확인 요청</a>
+              <a class="btn primary block" id="btnOwnerRrnPrompt" href="prompt:인천 BPS 매입·마진 데스크 명의자 주민번호로 홈택스 사업자 유무 확인해 ucd:sellerBiz 저장해줘">내 피클에 주민번호로 유무 확인 요청</a>
               <p class="rrn-guide-note">버튼을 누르면 내 피클이 1회성 보안 입력으로 주민번호를 받아 홈택스에서 확인한 뒤 즉시 폐기하고, 결과만 <b>ucd:sellerBiz</b>에 저장합니다.</p>
             </div>
           </div>
@@ -1973,7 +2132,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <button type="button" class="ph-del" id="btnRegDocDel" aria-label="등록증 사진 삭제">삭제</button>
             </div>
             <p class="hint tight">사진은 이 기기의 이번 세션에만 미리보기로 남고 저장·전송되지 않습니다.</p>
-            <a class="btn primary block dmg-prompt" id="btnRegDocPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 등록증 사진에서 차량번호·차종·연식·차대번호·배기량·최초등록일 읽어 ucd:vehicle 저장해줘">내 피클에 등록증 판독 요청</a>
+            <a class="btn primary block dmg-prompt" id="btnRegDocPrompt" href="prompt:인천 BPS 매입·마진 데스크 등록증 사진에서 차량번호·차종·연식·차대번호·배기량·최초등록일 읽어 ucd:vehicle 저장해줘">내 피클에 등록증 판독 요청</a>
             <p class="hint tight">버튼을 누르고 채팅에 같은 사진을 첨부하면 내 피클이 사진 속 <b>차량번호·차종·연식·차대번호·배기량·최초등록일</b>을 읽어 <b>ucd:vehicle</b>에 반영합니다.</p>
           </div>
         </div>
@@ -1988,7 +2147,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
             <div class="chips dmg-chips" id="damageChips" role="group" aria-label="손상 부위 빠른 선택"></div>
             <div class="dmg-sum"><span>사진 기반 추정 감가 합계</span><b id="damageSumAmt">0원</b></div>
             <p class="dmg-note">사진 기반 추정 감가 · 최종가는 실차 성능점검 기준 · 체크한 부위는 순마진과 최대 권장 매입가에 즉시 반영됩니다.</p>
-            <a class="btn ghost block dmg-prompt" id="btnDamagePrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 손상 사진 분석해 부위별 추정 감가를 ucd:photoDamage에 저장해줘">내 피클에 손상 사진 분석 요청</a>
+            <a class="btn ghost block dmg-prompt" id="btnDamagePrompt" href="prompt:인천 BPS 매입·마진 데스크 손상 사진 분석해 부위별 추정 감가를 ucd:photoDamage에 저장해줘">내 피클에 손상 사진 분석 요청</a>
             <p class="hint tight">버튼을 누르고 채팅에 사진을 첨부하면 내 피클이 손상 부위별 감가를 추정해 <b>ucd:photoDamage</b>에 저장하고 순마진에 반영합니다.</p>
           </div>
         </div>
@@ -2015,7 +2174,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           <div class="lookup-chips" aria-label="조회 항목">
             <span>차량번호</span><span>차종·트림</span><span>배기량·주행거리</span><span>사고·침수</span><span>소유자변경</span><span>용도이력</span><span>최저·중앙·최고 시세</span>
           </div>
-          <a class="btn primary block prompt-btn" id="btnPickle" href="prompt:올브랜드 중고차 매입·마진 데스크 ucd:plate·ucd:ownerName·ucd:bizNo를 ucd:lookupOpts 켠 항목 조회해 ucd:vehicle·ucd:quote:*·regCert·bizInfo 저장"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클 자동 조회</a>
+          <a class="btn primary block prompt-btn" id="btnPickle" href="prompt:인천 BPS 매입·마진 데스크 ucd:plate·ucd:ownerName·ucd:bizNo를 ucd:lookupOpts 켠 항목 조회해 ucd:vehicle·ucd:quote:*·regCert·bizInfo 저장"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클 자동 조회</a>
           <p class="hint">버튼을 누르면 차량번호(<b>ucd:plate</b>)·명의자 이름(<b>ucd:ownerName</b>)·사업자번호(<b>ucd:bizNo</b>)를 두고 <b>ucd:lookupOpts</b>에서 켠 항목만 조회해 차량 전체 정보(<b>ucd:vehicle</b>)·시세표(<b>ucd:quote:*</b>)·원부(<b>ucd:regCert</b>)·사업자(<b>ucd:bizInfo</b>)를 자동으로 채워 줍니다. 연동 전에도 아래 <b>복사·붙여넣기 파서</b>는 바로 쓸 수 있습니다.</p>
           <div class="pickle-box" id="pickleSummary"></div>
           <div class="doc-btns">
@@ -2047,7 +2206,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           </div>
           <div class="reg-status" id="regCertStatus"></div>
           <div class="reg-summary" id="regCertSummary"></div>
-          <a class="btn primary block prompt-btn" id="btnRegPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 ucd:plate 차량 자동차등록원부(ucd:regWant 갑부/을부) 발급해 압류·저당 확인 후 ucd:regCert 저장해줘"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에 원부 발급 요청</a>
+          <a class="btn primary block prompt-btn" id="btnRegPrompt" href="prompt:인천 BPS 매입·마진 데스크 ucd:plate 차량 자동차등록원부(ucd:regWant 갑부/을부) 발급해 압류·저당 확인 후 ucd:regCert 저장해줘"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에 원부 발급 요청</a>
           <div class="lookup-sites reg-links" aria-label="원부 발급 바로가기">
             <a class="site" href="https://www.gov.kr" target="_blank" rel="noopener"><b>정부24</b><span>자동차 등록원부 발급</span></a>
             <a class="site" href="https://www.ecar.go.kr" target="_blank" rel="noopener"><b>자동차민원 대국민포털</b><span>등록원부·이전·말소</span></a>
@@ -2362,7 +2521,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           </div>
           <div class="tiw-actions">
             <button type="button" class="btn ghost" id="tiwCopy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>등록용 데이터 복사</button>
-            <a class="btn primary" id="tiwPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 — 매입 데스크에 저장된 현재 건의 트레이드인 웍스 등록을 진행해 주세요."><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>트레이드인 웍스 등록 요청</a>
+            <a class="btn primary" id="tiwPrompt" href="prompt:인천 BPS 매입·마진 데스크 — 매입 데스크에 저장된 현재 건의 트레이드인 웍스 등록을 진행해 주세요."><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>트레이드인 웍스 등록 요청</a>
           </div>
         </div>
       </section>
@@ -2794,7 +2953,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       <p class="hint tight" id="s3AuctionHint"></p>
       <div class="ad-actions">
         <button type="button" class="btn primary" id="s3AuctionCopy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>입찰 문구 복사</button>
-        <a class="btn ghost" id="s3AuctionPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 ③ 상조회 입찰 준비 완료 — ucd:auction·ucd:channels·ucd:draft·bps:draft를 읽어 회사 상조회 입찰 사이트에 자동 입찰 등록 업로드를 연동해줘">준비 완료 → 내 피클에 업로드 요청</a>
+        <a class="btn ghost" id="s3AuctionPrompt" href="prompt:인천 BPS 매입·마진 데스크 ③ 상조회 입찰 준비 완료 — ucd:auction·ucd:channels·ucd:draft·bps:draft를 읽어 회사 상조회 입찰 사이트에 자동 입찰 등록 업로드를 연동해줘">준비 완료 → 내 피클에 업로드 요청</a>
       </div>
     </section>
 
@@ -2812,7 +2971,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           <div class="bl-head"><b>② 3초 회신 폼 링크</b><span class="badge warn" id="bidFormBadge">미설정 · 구글 폼 연결 예정</span></div>
           <input id="bidFormUrl" class="ctl" type="url" inputmode="url" autocomplete="off" maxlength="300" placeholder="예: https://forms.gle/..." aria-label="3초 회신 폼 링크">
           <p class="hint tight">상사가 상사명·금액·메모만 넣고 3초 만에 회신하는 구글 폼 주소입니다. (<b>ucd:channels.dealerFormUrl</b>)</p>
-          <a class="btn ghost block" id="bidFormPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 ③ 외부 상사 견적 요청 — 상사가 상사명·금액·메모만 넣는 3초 회신 구글 폼과 견적 취합 시트를 만들어줘. 링크는 ucd:channels의 dealerFormUrl에 저장해줘"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에 상사 견적 폼·시트 만들어 달라</a>
+          <a class="btn ghost block" id="bidFormPrompt" href="prompt:인천 BPS 매입·마진 데스크 ③ 외부 상사 견적 요청 — 상사가 상사명·금액·메모만 넣는 3초 회신 구글 폼과 견적 취합 시트를 만들어줘. 링크는 ucd:channels의 dealerFormUrl에 저장해줘"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>내 피클에 상사 견적 폼·시트 만들어 달라</a>
         </div>
         <div class="bid-link">
           <div class="bl-head"><b>③ 견적 취합 시트 · 서류 폴더</b><span class="badge warn" id="bidSheetBadge">미설정 · 시트 연결 예정</span></div>
@@ -2852,7 +3011,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       <label class="btn ghost file-btn block">사진 선택 · 첨부 (최대 20장)<input type="file" id="s3Photos" class="file-in" accept="image/*" multiple aria-label="광고 사진 선택 (최대 20장)"></label>
       <div class="ph-grid s3-photos" id="s3PhotoGrid"></div>
       <p class="hint tight" id="s3PhotoHint">사진은 이 기기의 이번 세션에만 미리보기로 남고 저장·전송되지 않습니다.</p>
-      <a class="btn primary block" id="s3AutoPrompt" href="prompt:올브랜드 중고차 매입·마진 데스크 ③ 사진첩 자동 업로드 연동 요청 — ucd:channels·ucd:adcopy 상태로 4개 광고 사이트와 상조회 자동 로그인·업로드를 연동해줘 (볼트 연결 후)">내 피클에 자동 업로드 연동 요청</a>
+      <a class="btn primary block" id="s3AutoPrompt" href="prompt:인천 BPS 매입·마진 데스크 ③ 사진첩 자동 업로드 연동 요청 — ucd:channels·ucd:adcopy 상태로 4개 광고 사이트와 상조회 자동 로그인·업로드를 연동해줘 (볼트 연결 후)">내 피클에 자동 업로드 연동 요청</a>
     </section>
 
     <section class="card" id="hdCard" aria-labelledby="h-hd">
@@ -4683,6 +4842,28 @@ function renderEvClaw(){
     if (ageEl) ageEl.textContent = r.months + '개월 · ' + r.dueYears + '년 의무 ' + (r.dday > 0 ? 'D-' + r.dday : (r.dday === 0 ? 'D-day' : 'D+' + Math.abs(r.dday)));
   }
 
+  // 상단 요약(앰버 카드)
+  var eSlot = $('#evClawSlot'), eVal = $('#evClawTopVal'), ePill = $('#evClawTopPill'), eFoot = $('#evClawTopFoot'), eNote = $('#evClawTopNote'), eUnit = $('#evClawTopUnit');
+  if (eUnit) eUnit.hidden = true;
+  if (eSlot) eSlot.setAttribute('data-ev', (!isEv && !c.force) ? 'na' : (!r.ok ? 'idle' : r.state));
+  if (!isEv && !c.force) {
+    if (eNote) eNote.textContent = '비전기차 · 해당 없음';
+    if (eVal) eVal.textContent = '—';
+    if (ePill) { ePill.textContent = '전기차 아님'; ePill.className = 'ab-pill'; }
+    if (eFoot) eFoot.textContent = '전기차를 선택하면 최초 등록일·보조금으로 환수액을 자동 계산합니다.';
+  } else if (!r.ok) {
+    if (eNote) eNote.textContent = '대기환경보전법 별표 21의2';
+    if (eVal) eVal.textContent = '—';
+    if (ePill) { ePill.textContent = (r.reason === 'before' ? '날짜 확인' : '날짜 입력'); ePill.className = 'ab-pill'; }
+    if (eFoot) eFoot.textContent = r.reason === 'before' ? '최초 등록일이 처분 예정일보다 늦습니다. 날짜를 다시 확인해 주세요.' : '아래에서 최초 등록일·보조금을 입력하면 환수액이 계산됩니다.';
+  } else {
+    if (eNote) eNote.textContent = r.typeLabel + ' · ' + r.months + '개월 경과';
+    if (eVal) eVal.textContent = fmt(r.total);
+    if (eUnit) eUnit.hidden = false;
+    if (ePill) { ePill.textContent = r.state === 'danger' ? '환수 대상' : (r.state === 'warn' ? '주의' : '환수 없음'); ePill.className = 'ab-pill'; }
+    if (eFoot) eFoot.textContent = r.desc;
+  }
+
   // 관할 지자체 카드
   var reg = evClawRegionById(c.region || '인천');
   evSetText('evClawGovDept', reg.dept); evSetText('evClawGovName', reg.name);
@@ -5300,7 +5481,7 @@ function bizStaticHtml(){
     + '<input class="ctl biz-no-input" type="text" inputmode="numeric" maxlength="12" placeholder="000-00-00000" autocomplete="off" spellcheck="false" aria-label="사업자등록번호" data-biz-input="1"></label>'
     + '<div class="biz-valid" data-biz-valid></div>'
     + '<div class="biz-actions">'
-    + '<a class="btn primary block prompt-btn" data-biz-prompt href="prompt:올브랜드 중고차 매입·마진 데스크 ucd:bizNo 사업자등록 상태·과세유형(일반/간이/면세·휴폐업) 조회해 ucd:bizInfo 저장해줘">' + ico('bolt') + '내 피클에서 사업자 조회</a>'
+    + '<a class="btn primary block prompt-btn" data-biz-prompt href="prompt:인천 BPS 매입·마진 데스크 ucd:bizNo 사업자등록 상태·과세유형(일반/간이/면세·휴폐업) 조회해 ucd:bizInfo 저장해줘">' + ico('bolt') + '내 피클에서 사업자 조회</a>'
     + '<a class="btn ghost block" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스에서 확인</a>'
     + '</div>'
     + '<div class="biz-result" data-biz-result></div>'
@@ -5978,7 +6159,7 @@ function negotiationText(){
   var st = quoteStats();
   var v = getVerdict(r, st, s);
   var L = [];
-  L.push('[올브랜드 중고차 매입 검토]');
+  L.push('[인천 BPS 매입 검토]');
   var head = [];
   if (d.plate) head.push(d.plate);
   var nm = ((d.brand || '') + ' ' + (d.model || '') + (d.trim ? ' ' + d.trim : '')).trim(); if (nm) head.push(nm);
@@ -6427,7 +6608,7 @@ function deleteRecord(id){
 function recordText(rc){
   if (rc.mode === 'bps') return bpsRecordText(rc);
   var L = [];
-  L.push('[올브랜드 중고차 조회 기록] ' + (rc.at || '') + ' · 담당 ' + (rc.by || '—') + ' · ' + (rc.source === 'lookup' ? '조회 자동' : (rc.source === 'save' ? '저장 시' : '수동 저장')));
+  L.push('[인천 BPS 조회 기록] ' + (rc.at || '') + ' · 담당 ' + (rc.by || '—') + ' · ' + (rc.source === 'lookup' ? '조회 자동' : (rc.source === 'save' ? '저장 시' : '수동 저장')));
   L.push('차량: ' + [(rc.plate || '번호 없음'), rc.brand, rc.model, rc.trim].filter(Boolean).join(' ') + ' · ' + rc.year + '년 · ' + fmtInt(rc.mileage) + 'km · ' + (rc.fuel || '') + ' · ' + (rc.region || ''));
   L.push('예상 판매가 ' + fmt(rc.sale) + '만원 · 예상 매입가 ' + fmt(rc.buy) + '만원 · 예상 순마진 ' + fmt(rc.margin) + '만원(' + pct1(rc.rate) + '%) · 최대 권장 매입가 ' + fmt(rc.maxBuy) + '만원' + (rc.verdict ? ' · ' + rc.verdict : ''));
   if (num(rc.quoteMedian)) L.push('4대장 중앙값 ' + fmt(rc.quoteMedian) + '만원' + (rc.quoteLatest ? ' · 업데이트 ' + rc.quoteLatest : ''));
@@ -6439,7 +6620,7 @@ function csvCell(v){ var t = String(v == null ? '' : v); return /[",\r\n]/.test(
 function listSummaryText(){
   if (state.listFilter === '최근 조회') {
     var recs = visibleRecords();
-    var L = ['[올브랜드 중고차 최근 조회 기록] ' + recs.length + '건' + (state.recBy && state.recBy !== '전체' ? ' · 담당 ' + state.recBy : '')];
+    var L = ['[인천 BPS 최근 조회 기록] ' + recs.length + '건' + (state.recBy && state.recBy !== '전체' ? ' · 담당 ' + state.recBy : '')];
     recs.forEach(function(rc){
       if (rc.mode === 'bps') {
         L.push('· ' + rc.at + ' [' + (rc.by || '담당') + '] [BPS] ' + (rc.plate || '번호 없음') + ' ' + [rc.brand, rc.model, rc.trim].filter(Boolean).join(' ') + ' · ' + rc.year + '년 ' + fmtInt(rc.mileage) + 'km · ' + (rc.type || '') + ' · 매입 ' + wfmt(rc.buy) + '원 / 판매 ' + wfmt(rc.sale) + '원 / 순마진 ' + wfmt(rc.margin) + '원(' + pct1(rc.rate) + '%) / 수당 ' + wfmt(rc.totalAllowance) + '원');
@@ -6450,7 +6631,7 @@ function listSummaryText(){
     return L.join('\n');
   }
   var items = visibleItems();
-  var out = ['[올브랜드 중고차 매입 검토 보관함] ' + items.length + '건'];
+  var out = ['[인천 BPS 매입 검토 보관함] ' + items.length + '건'];
   items.forEach(function(it){
     if (it.mode === 'bps') {
       out.push('· [BPS] ' + (it.plate || '번호 없음') + ' ' + [it.brand, it.model, it.trim].filter(Boolean).join(' ') + ' · ' + it.year + '년 ' + fmtInt(it.mileage) + 'km · ' + (it.type || '') + ' · ' + (it.status || '검토중') + ' · 매입 ' + wfmt(it.buy) + '원 / 판매 ' + wfmt(it.sale) + '원 / 순마진 ' + wfmt(it.margin) + '원(' + pct1(it.rate) + '%)');
@@ -6486,7 +6667,7 @@ function listCsvText(){
 function listReportBody(){
   var isRec = state.listFilter === '최근 조회';
   var LIST_MAX = 12; /* STRICT A4 1-PAGE RULE (2026-12-28): 보관함 기록 인쇄는 최신 12건까지 */
-  var h = '<h1>올브랜드 중고차 보관함 · ' + (isRec ? '최근 조회 기록' : '매입 검토 보관함') + '</h1>';
+  var h = '<h1>인천 BPS 보관함 · ' + (isRec ? '최근 조회 기록' : '매입 검토 보관함') + '</h1>';
   h += '<p class="sub">' + esc(nowStr()) + ' 기준 · 담당 ' + esc(getProfile()) + (isRec && state.recBy !== '전체' ? ' · 필터 ' + esc(state.recBy) : '') + '</p>';
   if (isRec) {
     var recsAll = visibleRecords();
@@ -6700,7 +6881,7 @@ function marketSummaryText(){
   var st = quoteStats();
   var ap = state.autoPrice;
   var L = [];
-  L.push('[올브랜드 중고차 시세·이력 요약]');
+  L.push('[인천 BPS 시세·이력 요약]');
   L.push('차량: ' + (vehicleCopyText() || '차량 정보 없음') + ' · 담당 ' + getProfile());
   if (ap) L.push('자동 시세: ' + autoBadgePlain(ap));
   L.push('판매 예상가 ' + fmt(r.sale) + '만원 · 예상 매입가 ' + fmt(r.buy) + '만원 · 예상 순마진 ' + fmt(r.margin) + '만원(' + pct1(r.marginRate) + '%) · 최대 권장 매입가 ' + fmt(r.maxBuy) + '만원');
@@ -8081,6 +8262,7 @@ function renderBps(){
   syncBpsControls();
   try { renderBpsElig(); } catch(e){}
   try { renderInquiry(r); } catch(e){}
+  try { renderStep1(); } catch(e){}
 }
 function bpsTouch(){
   bpsState.hasSaved = true;
@@ -8876,6 +9058,18 @@ function clearExportQuote(){
 /* ============================================================
    ① 조회·시세 — 심플 요약
    ============================================================ */
+/* 운용리스 참고 월액 — 판매 데스크 견적 기본 조건(보증금 20% · 잔존 45% · 48개월 · 연 6.5%) */
+function leaseRefMonthly(saleMan){
+  var sale = num(saleMan) * 10000;
+  if (!(sale > 0)) return 0;
+  var dep = Math.round(sale * 0.20 / 1000) * 1000;
+  var res = Math.round(sale * 0.45 / 1000) * 1000;
+  var lr = 6.5 / 1200, n = 48;
+  var base = Math.max(0, sale - dep - res / Math.pow(1 + lr, n));
+  if (!(base > 0)) return 0;
+  var m = base * lr / (1 - Math.pow(1 + lr, -n));
+  return Math.round(m / 10000 * 10) / 10;
+}
 function renderStep1(){
   var d = state.draft; if (!d) return;
   var pi = $('#s1Plate');
@@ -8910,17 +9104,41 @@ function renderStep1(){
 
   var priceBox = $('#s1Price');
   if (priceBox) {
+    var morePrev = priceBox.querySelector('#s1MorePrice');
+    var moreWasOpen = !!(morePrev && morePrev.open);
     var xq = readExportQuote();
     var xHas = xq.price > 0;
     var xUp = xHas && recoVal > 0 && xq.price > recoVal;
+    var vd = getVerdict(r, st, getSet());
     var html = '';
+
+    /* ---- 1) 시세 — 솔리드 블루 ---- */
+    html += '<div class="ab-card ab-blue" id="scMarket">';
+    html += '<div class="ab-c-head"><span class="ab-k"><i></i>시세</span><span class="ab-note">내수 기준 · 4대장 중앙값</span></div>';
     if (st) {
-      html += '<div class="s1-price-main"><span>4대장 중앙값 <em class="dom-pill">내수 기준</em></span><b>' + fmt(st.median) + '<small>만원</small></b></div>';
-      html += '<div class="s1-price-sub">최저 ' + fmt(st.min) + ' · 최고 ' + fmt(st.max) + '만원 · ' + st.rows.length + '개 플랫폼 · ' + fmtInt(st.count) + '건' + (st.latest ? ' · ' + esc(st.latest) : '') + '</div>';
+      var span = Math.max(0, st.max - st.min);
+      var markPct = span > 0 ? Math.round((st.median - st.min) / span * 100) : 50;
+      markPct = Math.max(3, Math.min(97, markPct));
+      html += '<div class="ab-c-main"><b>' + fmt(st.median) + '<small>만</small></b></div>';
+      html += '<div class="ab-range" aria-hidden="true"><i></i><b style="left:' + markPct + '%"></b></div>';
+      html += '<div class="ab-range-lb"><span>최저 ' + fmt(st.min) + '</span><span>최고 ' + fmt(st.max) + '</span></div>';
+      html += '<div class="ab-c-foot">' + st.rows.length + '개 플랫폼 · ' + fmtInt(st.count) + '건' + (st.latest ? ' · ' + esc(st.latest) : '') + '</div>';
     } else {
-      html += '<div class="s1-price-main"><span>4대장 중앙값 <em class="dom-pill">내수 기준</em></span><b>—</b></div>';
-      html += '<div class="s1-price-sub">아직 시세가 없습니다. 차량번호를 넣고 <b>내 피클에서 조회하기</b>를 눌러 주세요.</div>';
+      html += '<div class="ab-c-main"><b>—</b></div>';
+      html += '<div class="ab-c-foot">차량번호를 넣고 <b>조회하기</b>를 누르면 4대장 시세가 채워집니다.</div>';
     }
+    html += '<div class="ab-rows">';
+    html += '<div><span>적용 판매가' + ((ap && ap.active) ? ' · 자동' : '') + '</span><b>' + fmt(d.sale) + '만</b></div>';
+    html += '<div><span>추천 매입가</span><b>' + (recoVal ? fmt(recoVal) + '만' : '—') + '</b></div>';
+    if (entry && entry.car365 && num(entry.car365.avgBuy) > 0) {
+      html += '<div><span>자동차365 평균</span><b>' + fmt(entry.car365.avgBuy) + '만</b></div>';
+    } else {
+      html += '<div><span>자동차365 평균</span><b>—</b></div>';
+    }
+    html += '</div>';
+
+    /* 시세 상세 (접기) */
+    html += '<details class="ab-more" id="s1MorePrice"><summary>시세 상세 · 수출 참고 · 자동 보정</summary><div class="ab-more-b">';
     html += '<div class="s1-export" id="s1ExportRow">';
     html += '<span class="s1-export-l">수출 참고:</span>';
     if (xHas) {
@@ -8950,7 +9168,46 @@ function renderStep1(){
     else if (ap && ap.mode === 'est') nt = '기준 시세(' + ap.refYear + '년 · ' + fmtInt(ap.refKm) + 'km)에서 연식·주행거리 보정 ' + (ap.delta > 0 ? '+' : (ap.delta < 0 ? '−' : '')) + fmt(Math.abs(ap.delta)) + '만원';
     else if (ap && ap.mode === 'manual') nt = '판매가를 직접 수정해 자동 시세 반영이 멈춰 있습니다';
     if (nt) html += '<p class="hint tight">' + esc(nt) + ' · 연식·주행거리 ± 버튼을 누르면 즉시 다시 계산됩니다.</p>';
+    html += '</div></details>';
+    html += '</div>';
+
+    /* ---- 2) 매입 판정 · 마진 — 솔리드 에메랄드 (적자·패스는 레드) ---- */
+    var vRed = (vd.key === 'pass' || r.margin < 0);
+    html += '<div class="ab-card ' + (vRed ? 'ab-red' : 'ab-emerald') + '" id="scVerdict" data-v="' + vd.key + '">';
+    html += '<div class="ab-c-head"><span class="ab-k"><i></i>매입 판정</span><span class="ab-pill">' + esc(vd.label) + '</span></div>';
+    if (vd.key === 'idle') {
+      html += '<div class="ab-c-main"><b>—</b></div>';
+      html += '<div class="ab-c-foot">' + esc(vd.line) + '</div>';
+    } else {
+      html += '<div class="ab-c-main"><b>' + (r.margin > 0 ? '+' : '') + fmt(r.margin) + '<small>만</small></b><span class="ab-lab">예상 순마진 · ' + pct1(r.marginRate) + '%</span></div>';
+      html += '<div class="ab-rows ab-rows-2"><div><span>최대 권장 매입가</span><b>' + fmt(r.maxBuy) + '만</b></div><div><span>목표 ' + fmt(r.targetRate) + '% 대비</span><b>' + (r.gap > 0 ? '+' : '') + fmt(r.gap) + '만</b></div></div>';
+      html += '<div class="ab-c-foot">' + esc(vd.line) + '</div>';
+    }
+    html += '</div>';
+
     priceBox.innerHTML = html;
+    if (moreWasOpen) { var m2 = $('#s1MorePrice'); if (m2) m2.open = true; }
+  }
+
+  /* ---- 4) 리스 · 프로모션 — 솔리드 바이올렛 (운용리스 참고 · 판매 데스크 견적 기본 조건) ---- */
+  var leaseBox = $('#s1Lease');
+  if (leaseBox) {
+    var lh = '';
+    var lsM = leaseRefMonthly(d.sale);
+    var lsDep = Math.round(num(d.sale) * 0.20 * 10) / 10;
+    var lsRes = Math.round(num(d.sale) * 0.45 * 10) / 10;
+    lh += '<div class="ab-card ab-violet" id="scLease">';
+    lh += '<div class="ab-c-head"><span class="ab-k"><i></i>리스 · 프로모션</span><span class="ab-note">운용리스 참고</span></div>';
+    if (lsM) {
+      lh += '<div class="ab-c-main"><b>월 ' + fmt(lsM) + '<small>만</small></b></div>';
+      lh += '<div class="ab-rows ab-rows-2"><div><span>보증금 20%</span><b>' + fmt(lsDep) + '만</b></div><div><span>잔존 45%</span><b>' + fmt(lsRes) + '만</b></div></div>';
+      lh += '<div class="ab-c-foot">48개월 · 연 6.5% 참고 · BPS 유형 <b>' + esc((bpsState.draft && bpsState.draft.type) || '현금') + '</b></div>';
+    } else {
+      lh += '<div class="ab-c-main"><b>—</b></div>';
+      lh += '<div class="ab-c-foot">판매가를 입력하면 운용리스 참고 월액이 계산됩니다.</div>';
+    }
+    lh += '</div>';
+    leaseBox.innerHTML = lh;
   }
 
   var histEl = $('#s1Hist');
@@ -10288,6 +10545,107 @@ else boot();
     e.preventDefault();
     msg('이 버튼은 Pickle 앱에서만 동작해요.');
   }, true);
+})();
+</script>
+
+<!-- ===== Pull-to-Refresh ===== -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
+<div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
+<script>
+(function ptrRefresh(){
+  var BUILD = '20261228-ab01';
+  var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
+  if (!ptr || !tx) return;
+  function visOpen(sel){
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.getClientRects().length) continue;
+      var cs = window.getComputedStyle(el);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0') return true;
+    }
+    return false;
+  }
+  function isBlocked(e){
+    var b = document.body;
+    if (b && (b.classList.contains('no-scroll') || b.classList.contains('locked'))) return true;
+    if (b && b.style.overflow === 'hidden') return true;
+    if (document.documentElement.style.overflow === 'hidden') return true;
+    if (visOpen('.sheet-wrap, .sheet-back, .sheet, .scrim, .lb, dialog[open], .modal, .mask')) return true;
+    var t = e.target;
+    if (t && t.closest) {
+      if (t.closest('input, textarea, select, [contenteditable="true"], .ptr, .tabbar, .appbar, .toast, .ptr-toast')) return true;
+    }
+    return false;
+  }
+  var TH = 65, pulling = false, startY = 0, armed = false, loading = false;
+  function setState(on, armedNow, text){
+    if (!on) { ptr.classList.remove('on', 'armed'); return; }
+    ptr.classList.add('on');
+    ptr.classList.toggle('armed', !!armedNow);
+    if (text && tx.textContent !== text) tx.textContent = text;
+  }
+  function reset(){ pulling = false; armed = false; setState(false); ptr.style.transform = ''; }
+  function doReload(){
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('r', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (loading || e.touches.length !== 1) return;
+    if (window.scrollY > 0) return;
+    if (isBlocked(e)) return;
+    pulling = true; startY = e.touches[0].clientY; armed = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!pulling || loading) return;
+    if (window.scrollY > 0) { reset(); return; }
+    var dy = e.touches[0].clientY - startY;
+    if (dy <= 4) { setState(false); armed = false; return; }
+    var over = dy >= TH;
+    if (over !== armed) armed = over;
+    if (over) setState(true, true, '놓으면 새로고침');
+    else setState(true, false, '당겨서 새로고침');
+  }, { passive: true });
+  document.addEventListener('touchend', function () {
+    if (!pulling || loading) return;
+    pulling = false;
+    if (!armed) { reset(); return; }
+    loading = true; armed = false;
+    ptr.style.transform = '';
+    ptr.classList.remove('armed');
+    ptr.classList.add('on', 'loading');
+    if (ic) ic.style.display = 'none';
+    tx.textContent = '↻ 최신 버전 불러오는 중…';
+    setTimeout(doReload, 320);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { if (!loading) reset(); }, { passive: true });
+
+  /* silent build check on open */
+  function ptrToast(msg){
+    var el = document.getElementById('ptrToast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 4600);
+  }
+  function checkBuild(){
+    if (!window.fetch) return;
+    try {
+      fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = /data-build="([^"]+)"/.exec(t);
+          if (m && m[1] !== BUILD) {
+            var key = 'fdp:ptr:ver:' + location.pathname + ':' + m[1];
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            ptrToast('새 버전이 있어요 — 화면을 아래로 당겨 새로고침하세요');
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(checkBuild, 900);
 })();
 </script>
 </body>

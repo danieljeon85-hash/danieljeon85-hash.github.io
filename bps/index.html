@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-build="20261228-ab01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -70,7 +70,7 @@
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 [hidden]{ display:none !important; }
 html,body{ margin:0; padding:0; }
-html{ background:var(--gray); -webkit-text-size-adjust:100%; }
+html{ background:var(--gray); -webkit-text-size-adjust:100%; overscroll-behavior-y:contain; }
 body{
   background:var(--gray); color:var(--ink);
   font-family:'Inter Tight','Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -116,6 +116,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .p-navy .chip, .p-blue .chip{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
 .p-navy .chip:active, .p-blue .chip:active{ background:rgba(255,255,255,.24); transform:scale(.97); }
 .p-white .chip{ background:var(--fill); border:1px solid var(--line); color:var(--ink); }
+.p-white .chip.chip-crm{ background:var(--navy); border-color:var(--navy); color:#fff; font-weight:800; }
+.p-white .chip.chip-crm:active{ background:#142D52; }
 .p-white .chip:active{ background:#E2E9F2; transform:scale(.97); }
 .p-main:focus-visible, .chip:focus-visible, .cbtn:focus-visible, .fold summary:focus-visible, .copy-links a:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
 .p-navy .p-main:focus-visible, .p-blue .p-main:focus-visible, .p-navy .chip:focus-visible, .p-blue .chip:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
@@ -192,6 +194,23 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   .p-go{ width:34px; height:34px; font-size:17px; }
   .p-chips{ padding:0 22px 20px; }
 }
+
+/* ---------- Pull-to-Refresh (공통 · CRM과 동일 엔진) ---------- */
+.ptr{position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 8px); z-index:400; transform:translate(-50%,-140%); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:99px;
+  background:#0B1F3A; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:-.01em;
+  box-shadow:0 12px 30px -12px rgba(11,31,58,.55); transition:transform .18s ease, opacity .18s ease, background .15s}
+.ptr.on{opacity:1; transform:translate(-50%,0)}
+.ptr.armed{background:#2563EB}
+.ptr .ptr-ic{display:inline-block; font-size:15px; line-height:1; transition:transform .15s}
+.ptr.armed .ptr-ic{transform:rotate(180deg)}
+.ptr.loading .ptr-ic{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+.ptr-toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
+  background:#0B1F3A; color:#fff; padding:10px 16px; border-radius:12px; font-size:12.5px; font-weight:600; z-index:99998;
+  max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
+  transition:opacity .18s, transform .18s}
+.ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -250,6 +269,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
         <span class="p-go" aria-hidden="true">→</span>
       </a>
       <div class="p-chips">
+        <a class="chip chip-crm" href="./crm/">인천 BPS CRM</a>
         <a class="chip" href="./concierge/">My Concierge</a>
         <a class="chip" href="./care/">사고 케어</a>
       </div>
@@ -455,6 +475,107 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   // 다른 탭에서 데스크를 쓰고 돌아오면 개수 갱신
   window.addEventListener('pageshow', refreshCounts);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshCounts(); });
+})();
+</script>
+
+<!-- ===== Pull-to-Refresh ===== -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
+<div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
+<script>
+(function ptrRefresh(){
+  var BUILD = '20261228-ab01';
+  var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
+  if (!ptr || !tx) return;
+  function visOpen(sel){
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.getClientRects().length) continue;
+      var cs = window.getComputedStyle(el);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0') return true;
+    }
+    return false;
+  }
+  function isBlocked(e){
+    var b = document.body;
+    if (b && (b.classList.contains('no-scroll') || b.classList.contains('locked'))) return true;
+    if (b && b.style.overflow === 'hidden') return true;
+    if (document.documentElement.style.overflow === 'hidden') return true;
+    if (visOpen('.sheet-wrap, .sheet-back, .sheet, .scrim, .lb, dialog[open], .modal, .mask')) return true;
+    var t = e.target;
+    if (t && t.closest) {
+      if (t.closest('input, textarea, select, [contenteditable="true"], .ptr, .tabbar, .appbar, .toast, .ptr-toast')) return true;
+    }
+    return false;
+  }
+  var TH = 65, pulling = false, startY = 0, armed = false, loading = false;
+  function setState(on, armedNow, text){
+    if (!on) { ptr.classList.remove('on', 'armed'); return; }
+    ptr.classList.add('on');
+    ptr.classList.toggle('armed', !!armedNow);
+    if (text && tx.textContent !== text) tx.textContent = text;
+  }
+  function reset(){ pulling = false; armed = false; setState(false); ptr.style.transform = ''; }
+  function doReload(){
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('r', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (loading || e.touches.length !== 1) return;
+    if (window.scrollY > 0) return;
+    if (isBlocked(e)) return;
+    pulling = true; startY = e.touches[0].clientY; armed = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!pulling || loading) return;
+    if (window.scrollY > 0) { reset(); return; }
+    var dy = e.touches[0].clientY - startY;
+    if (dy <= 4) { setState(false); armed = false; return; }
+    var over = dy >= TH;
+    if (over !== armed) armed = over;
+    if (over) setState(true, true, '놓으면 새로고침');
+    else setState(true, false, '당겨서 새로고침');
+  }, { passive: true });
+  document.addEventListener('touchend', function () {
+    if (!pulling || loading) return;
+    pulling = false;
+    if (!armed) { reset(); return; }
+    loading = true; armed = false;
+    ptr.style.transform = '';
+    ptr.classList.remove('armed');
+    ptr.classList.add('on', 'loading');
+    if (ic) ic.style.display = 'none';
+    tx.textContent = '↻ 최신 버전 불러오는 중…';
+    setTimeout(doReload, 320);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { if (!loading) reset(); }, { passive: true });
+
+  /* silent build check on open */
+  function ptrToast(msg){
+    var el = document.getElementById('ptrToast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 4600);
+  }
+  function checkBuild(){
+    if (!window.fetch) return;
+    try {
+      fetch(location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = /data-build="([^"]+)"/.exec(t);
+          if (m && m[1] !== BUILD) {
+            var key = 'fdp:ptr:ver:' + location.pathname + ':' + m[1];
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            ptrToast('새 버전이 있어요 — 화면을 아래로 당겨 새로고침하세요');
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(checkBuild, 900);
 })();
 </script>
 </body>
