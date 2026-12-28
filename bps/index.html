@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F6F8">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -38,144 +38,178 @@
   font-style:normal;
   font-display:swap;
 }
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url('car/assets/intertight-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url('car/assets/intertight-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root{
-  --obsidian:#08111F; --cobalt:#1C69D4;
-  --bg:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
-  --text:#08111F; --sub:#5C6B80; --muted:#5A6675; --faint:#8E9CAF;
-  --blue:#1C69D4; --blue-ink:#1453AD; --blue-weak:#E9F1FC;
-  --green:#0E7A55; --green-ink:#0A6A49; --green-weak:#E8F5EF;
-  --amber:#B86A00; --amber-ink:#7A4700; --amber-weak:#FFF4DC;
+  /* Daniel's BMW · MINI BPS — Cool Navy · White · Cool Gray */
+  --navy:#0B1F3A; --navy-2:#122B4F;
+  --cobalt:#1C69D4; --cobalt-ink:#1552A8; --cobalt-weak:#EAF2FD;
+  --white:#FFFFFF; --gray:#F4F6F9; --line:#E2E7EF; --line-soft:#EDF0F5; --fill:#EEF2F7;
+  --ink:#0B1F3A; --sub:#4F5F78; --muted:#78879C; --faint:#A1ACBC;
+  --green:#0E7A55; --green-weak:#E7F5EE;
+  --amber:#B86A00; --amber-weak:#FFF4DC;
   --red:#C2271B; --red-ink:#B42318; --red-weak:#FDECEB;
-  --r:12px; --r-sm:10px; --r-xs:10px;
-  --shadow:0 1px 2px rgba(8,17,31,.04), 0 6px 18px -6px rgba(8,17,31,.10);
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(11,31,58,.04), 0 14px 30px -22px rgba(11,31,58,.25);
   color-scheme:light;
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 [hidden]{ display:none !important; }
 html,body{ margin:0; padding:0; }
-html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+html{ background:var(--gray); -webkit-text-size-adjust:100%; }
 body{
-  background:var(--bg); color:var(--text);
-  font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background:var(--gray); color:var(--ink);
+  font-family:'Inter Tight','Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   font-size:15px; line-height:1.45; letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;
   word-break:keep-all; overflow-wrap:break-word;
-  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom));
 }
 h1,h2,h3,p{ margin:0; }
 a{ color:inherit; text-decoration:none; }
 button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 
-/* appbar */
-.appbar{ position:sticky; top:0; z-index:30; background:rgba(8,17,31,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
-.appbar-in{ max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:10px; }
-.bpsmark{ width:30px; height:30px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#F7FAFF; display:grid; place-items:center; font-size:10.5px; font-weight:700; letter-spacing:.06em; flex:none; }
-.appbar h1{ font-size:16px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
-.appbar .who{ font-size:12px; color:#B4C6DD; font-weight:500; white-space:nowrap; flex:none; }
-@media (max-width:389px){ .appbar .who{ display:none; } }
+/* ───────── compact sticky appbar ───────── */
+.appbar{ position:sticky; top:0; z-index:30; background:rgba(11,31,58,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:calc(env(safe-area-inset-top) + 10px) 16px 10px; border-bottom:1px solid rgba(255,255,255,.08); }
+.appbar-in{ max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:9px; }
+.bpsmark{ height:30px; padding:0 9px; border-radius:9px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); color:#F7FAFF; display:grid; place-items:center; font-size:11px; font-weight:800; letter-spacing:.07em; flex:none; }
+.appbar h1{ font-size:15.5px; font-weight:700; letter-spacing:-.02em; color:#F7FAFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.who-badge{ font-size:11px; font-weight:700; letter-spacing:.01em; color:rgba(214,227,243,.84); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); padding:4px 9px; border-radius:99px; white-space:nowrap; flex:none; line-height:1.3; }
 
-.wrap{ max-width:1120px; margin:0 auto; padding:8px 16px 28px; display:flex; flex-direction:column; gap:14px; }
+.wrap{ max-width:1120px; margin:0 auto; padding:12px 16px 24px; display:flex; flex-direction:column; gap:12px; }
 
-/* hero */
-.hero{ padding:10px 4px 2px; }
-.hero h2{ font-size:23px; font-weight:700; letter-spacing:-.035em; line-height:1.3; color:var(--text); }
-.hero p{ margin-top:6px; font-size:13.5px; color:var(--sub); line-height:1.55; }
-.hero b{ color:var(--text); font-weight:700; }
+/* ───────── tiles (priority + secondary) ───────── */
+.pri{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.sec{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tile{ position:relative; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:13px 13px 12px; min-width:0; color:var(--ink); transition:transform .12s ease-out; }
+.tile:active{ transform:scale(.98); }
+.tile:focus-visible, .stile:focus-visible, .cbtn:focus-visible, .fold summary:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
+.tile-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.tile-ico{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; flex:none; }
+.tile-ico svg{ width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.tile-ico.navy{ background:var(--navy); color:#fff; }
+.tile-ico.blue{ background:var(--cobalt); color:#fff; }
+.tile-ico.soft{ background:#E9EEF6; color:var(--navy); }
+.tile-arrow{ font-size:15px; line-height:1; color:var(--faint); font-weight:600; flex:none; }
+.tile-title{ font-size:17px; font-weight:750; letter-spacing:-.025em; line-height:1.25; color:var(--ink); }
+.tile-sub{ margin-top:3px; font-size:12.5px; font-weight:550; color:var(--sub); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-/* app cards */
-.grid{ display:grid; grid-template-columns:1fr; gap:12px; }
-.app{
-  display:flex; flex-direction:column; gap:8px; min-height:100%;
-  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
-  box-shadow:var(--shadow); padding:16px 16px 14px; min-width:0;
-  transition:transform .12s ease-out, box-shadow .12s ease-out;
-  position:relative;
-}
-.app:active{ transform:scale(.985); }
-.app-top{ display:flex; align-items:center; gap:10px; }
-.app-ico{ width:44px; height:44px; border-radius:13px; object-fit:cover; flex:none; }
-.app-tag{ font-size:11.5px; font-weight:800; letter-spacing:.02em; padding:3px 9px; border-radius:99px; }
-.app-tag.blue{ background:var(--blue-weak); color:var(--blue-ink); }
-.app-tag.green{ background:var(--green-weak); color:var(--green-ink); }
-.app-tag.amber{ background:var(--amber-weak); color:var(--amber-ink); }
-.app h3{ font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; }
-.app p{ font-size:13px; color:var(--sub); line-height:1.55; flex:1; }
-.app .go{ display:inline-flex; align-items:center; gap:4px; font-size:13.5px; font-weight:800; min-height:44px; }
-.app.blue .go{ color:var(--blue-ink); }
-.app.green .go{ color:var(--green-ink); }
-.app.amber .go{ color:var(--amber-ink); }
-.app.cobalt .go{ color:var(--blue-ink); }
-.app-ico.pipe-ico, .app-ico.solid-ico{ display:grid; place-items:center; background:radial-gradient(120% 120% at 82% 0%, rgba(28,105,212,.55), rgba(28,105,212,0) 62%), #08111F; color:#F7FAFF; border:1px solid rgba(8,17,31,.14); }
-.pipe-ico svg, .solid-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-.app ul{ margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; }
-.app li{ font-size:12.5px; color:var(--muted); padding-left:12px; position:relative; }
-.app li::before{ content:""; position:absolute; left:2px; top:7px; width:4px; height:4px; border-radius:50%; background:var(--faint); }
+/* priority fills — navy accent (매입) · cool blue accent (판매 링크) */
+.tile.fill-navy{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.tile.fill-blue{ background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
+.tile.fill-navy .tile-ico, .tile.fill-blue .tile-ico{ background:rgba(255,255,255,.16); color:#fff; }
+.tile.fill-navy .tile-title, .tile.fill-blue .tile-title{ color:#fff; }
+.tile.fill-navy .tile-sub, .tile.fill-blue .tile-sub{ color:rgba(255,255,255,.8); }
+.tile.fill-navy .tile-arrow, .tile.fill-blue .tile-arrow{ color:rgba(255,255,255,.55); }
 
-/* info cards */
-.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px; min-width:0; }
-.card h3{ font-size:15px; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
-.card .sub{ margin-top:2px; font-size:12px; color:var(--muted); font-weight:600; }
-.guide{ margin-top:10px; display:grid; gap:8px; }
-.step{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--text); line-height:1.5; }
-.num{ width:22px; height:22px; border-radius:50%; background:var(--blue-weak); color:var(--blue-ink); font-size:12px; font-weight:800; display:grid; place-items:center; flex:none; margin-top:1px; }
+/* secondary tiles — quieter than priority */
+.stile{ display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:16px; padding:12px 12px 11px; min-width:0; color:var(--ink); transition:transform .12s ease-out; box-shadow:0 1px 2px rgba(11,31,58,.03); }
+.stile:active{ transform:scale(.98); }
+.stile .tile-top{ margin-bottom:8px; }
+.stile .tile-ico{ width:34px; height:34px; border-radius:10px; }
+.stile .tile-ico svg{ width:18px; height:18px; }
+.stile .tile-title{ font-size:14.5px; font-weight:750; }
+.stile .tile-sub{ font-size:11.8px; margin-top:2px; }
+.stile .tile-arrow{ font-size:14px; }
+
+/* 5th secondary tile — slim full-width row on mobile/tablet, normal card on desktop */
+.stile.wide{ grid-column:1 / -1; display:grid; grid-template-columns:34px minmax(0,1fr) auto; grid-template-areas:"ico title arrow" "ico sub arrow"; column-gap:10px; row-gap:0; align-items:center; padding:9px 12px; }
+.stile.wide .tile-top{ display:contents; }
+.stile.wide .tile-ico{ grid-area:ico; align-self:center; }
+.stile.wide .tile-arrow{ grid-area:arrow; align-self:center; }
+.stile.wide .tile-title{ grid-area:title; align-self:end; line-height:1.25; }
+.stile.wide .tile-sub{ grid-area:sub; align-self:start; margin-top:0; line-height:1.3; }
+
+/* ───────── ultra-slim 1-row 원탭 복사 bar (≤68px) ───────── */
+.copywrap{ display:flex; flex-direction:column; gap:5px; }
+.copybar{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:6px; box-shadow:var(--shadow); }
+.copy-btns{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.cbtn{ height:44px; min-height:44px; border-radius:99px; font-size:12.8px; font-weight:750; letter-spacing:-.02em; white-space:nowrap; display:flex; align-items:center; justify-content:center; transition:transform .12s ease-out, opacity .12s; }
+.cbtn:active{ transform:scale(.965); opacity:.92; }
+.cbtn.blue{ background:var(--cobalt); color:#fff; }
+.cbtn.navy{ background:var(--navy); color:#fff; }
+.cbtn.soft{ background:var(--fill); color:var(--navy); border:1px solid var(--line); }
+.copy-links{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.3; }
+.copy-links a{ color:var(--muted); padding:3px 2px; }
+.copy-links a:active{ color:var(--navy); }
+.copy-links .dotsep{ color:var(--faint); }
+
+/* ───────── collapsible footer rows ───────── */
+.folds{ display:flex; flex-direction:column; gap:8px; }
+.fold{ background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.fold summary{ display:flex; align-items:center; gap:8px; padding:12px 14px; font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; list-style:none; min-height:46px; color:var(--ink); }
+.fold summary::-webkit-details-marker{ display:none; }
+.fold summary::after{ content:""; width:7px; height:7px; border-right:1.7px solid var(--muted); border-bottom:1.7px solid var(--muted); transform:rotate(45deg) translateY(-2px); margin-left:auto; transition:transform .16s ease; flex:none; }
+.fold[open] summary::after{ transform:rotate(225deg) translateY(-2px); }
+.fold-body{ padding:12px 14px 14px; border-top:1px solid var(--line-soft); }
+
+.guide{ display:grid; gap:8px; }
+.step{ display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--ink); line-height:1.5; }
+.num{ width:22px; height:22px; border-radius:50%; background:var(--cobalt-weak); color:var(--cobalt-ink); font-size:12px; font-weight:800; display:grid; place-items:center; flex:none; margin-top:1px; }
 .step b{ font-weight:800; }
-.dim{ color:var(--sub); }
 
-.storage{ margin-top:10px; display:grid; gap:8px; }
-.st-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--fill); border-radius:var(--r-sm); padding:10px 12px; font-size:13px; }
+.storage{ display:grid; gap:6px; }
+.st-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--gray); border-radius:10px; padding:9px 11px; font-size:12.5px; }
 .st-row .k{ font-weight:700; display:flex; align-items:center; gap:8px; min-width:0; }
-.dot{ width:8px; height:8px; border-radius:50%; flex:none; }
-.dot.blue{ background:var(--blue); } .dot.green{ background:var(--green); } .dot.amber{ background:var(--amber); }
-.dot.navy{ background:var(--obsidian); }
+.dot{ width:7px; height:7px; border-radius:50%; flex:none; }
+.dot.blue{ background:var(--cobalt); } .dot.green{ background:var(--green); } .dot.amber{ background:var(--amber); }
+.dot.navy{ background:var(--navy); }
 .st-row .v{ color:var(--sub); font-weight:700; white-space:nowrap; }
-.hint{ margin-top:10px; font-size:12px; color:var(--muted); line-height:1.55; }
-.hint code{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; background:var(--fill); padding:1px 5px; border-radius:6px; }
+.hint{ margin-top:10px; font-size:11.8px; color:var(--muted); line-height:1.55; }
+.hint code{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; background:var(--gray); padding:1px 5px; border-radius:6px; }
 
-.btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 14px; border-radius:var(--r-sm); font-size:13.5px; font-weight:800; background:var(--fill); color:var(--text); width:100%; margin-top:10px; transition:transform .12s ease-out; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 14px; border-radius:10px; font-size:13px; font-weight:800; background:var(--fill); color:var(--ink); width:100%; margin-top:10px; transition:transform .12s ease-out; }
 .btn:active{ transform:scale(.98); }
 .btn.danger{ background:var(--red-weak); color:var(--red-ink); }
 .btn.armed{ background:var(--red); color:#fff; }
 
-/* partner portal quick copy */
-.portal{ display:flex; flex-direction:column; gap:10px; }
-.portal-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.portal-btns .btn{ margin-top:0; min-height:48px; font-size:13.5px; padding:0 10px; }
-.portal-btns .btn.blue{ background:var(--blue); color:#fff; }
-.portal-btns .btn.amber{ background:var(--amber); color:#fff; }
-.portal-btns .btn.line{ background:var(--card); border:1px solid var(--line); color:var(--text); }
-.portal-btns .span2{ grid-column:1 / -1; }
-.portal-links{ display:flex; gap:6px 14px; flex-wrap:wrap; font-size:12.5px; font-weight:700; }
-.portal-links a{ color:var(--blue-ink); }
-
-.foot{ text-align:center; font-size:12px; color:var(--faint); padding:6px 0 4px; line-height:1.6; }
+.foot{ text-align:center; font-size:11px; color:var(--faint); padding:2px 0 0; line-height:1.65; }
+.foot .foot-tag{ font-weight:700; color:var(--muted); letter-spacing:.01em; }
 
 .toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#191F28; color:#fff; padding:10px 16px; border-radius:12px; font-size:13px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s; }
 .toast.on{ opacity:1; }
 
-/* ───────── 반응형: 폴드(≥680) · 태블릿(≥1024) · PC ───────── */
-@media (min-width:680px){
-  .wrap{ padding:12px 20px 32px; }
-  .grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
-  .grid > .app:last-child:nth-child(odd){ grid-column:1 / -1; }
-  .portal-btns{ grid-template-columns:repeat(3, minmax(0,1fr)); }
-  .portal-btns .span2{ grid-column:auto; }
-  .hero{ padding:14px 4px 4px; }
-  .hero h2{ font-size:27px; }
-  .hero p{ max-width:780px; font-size:14px; }
-  .info-grid{ display:grid; grid-template-columns:1fr; gap:14px; align-items:start; }
+/* ───────── 반응형: 태블릿(≥720) · PC(≥1024) ───────── */
+@media (min-width:720px){
+  .appbar{ padding:calc(env(safe-area-inset-top) + 11px) 20px 11px; }
+  .wrap{ padding:14px 20px 30px; gap:14px; }
+  .pri{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .tile{ padding:15px 15px 14px; }
+  .tile-ico{ width:42px; height:42px; }
+  .tile-title{ font-size:18px; }
+  .tile-sub{ font-size:13px; }
+  .copybar{ padding:6px 10px; }
+  .copy-btns{ grid-template-columns:repeat(3,minmax(0,240px)); justify-content:center; }
+  .sec{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .stile .tile-title{ font-size:15px; }
+  .stile .tile-sub{ font-size:12px; }
 }
 @media (min-width:1024px){
-  .grid{ grid-template-columns:repeat(6, minmax(0,1fr)); }
-  .grid > .app{ grid-column:span 2; }
-  .grid > .app:last-child:nth-child(odd){ grid-column:span 2; }
-  .grid > .app:nth-last-child(2):nth-child(3n+1),
-  .grid > .app:last-child:nth-child(3n+2){ grid-column:span 3; }
-  .info-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-  .portal{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:24px; align-items:center; padding:18px 22px; }
-  .portal h3{ grid-column:1; }
-  .portal .sub{ grid-column:1; }
-  .portal .portal-btns{ grid-column:2; grid-row:1 / span 2; }
-  .portal .portal-links{ grid-column:1 / -1; margin-top:4px; }
+  .wrap{ padding:18px 24px 36px; gap:16px; }
+  .pri{ gap:14px; }
+  .sec{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+  .stile{ padding:14px 14px 13px; }
+  .stile.wide{ grid-column:auto; display:flex; flex-direction:column; align-items:stretch; }
+  .stile.wide .tile-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .stile.wide .tile-title{ font-size:16px; align-self:auto; }
+  .stile.wide .tile-sub{ font-size:12.5px; margin-top:2px; align-self:auto; }
+  .stile.wide .tile-arrow{ align-self:auto; }
+  .fold summary{ font-size:13.5px; }
 }
 </style>
 </head>
@@ -185,194 +219,168 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   <div class="appbar-in">
     <span class="bpsmark">BPS</span>
     <h1>For Daniel's Partners</h1>
-    <span class="who">매입 · 판매 · 입찰 · 현황판</span>
+    <span class="who-badge">인천 BPS</span>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section class="hero">
-    <h2>BMW · MINI BPS 3종 데스크 · 현황판 · 매물 링크 · 고객 케어</h2>
-    <p>매입·판매·입찰 업무와 매물 1페이지·출고 고객 케어까지 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
-  </section>
+  <!-- ① 오늘 가장 자주 쓰는 4개 — 우선순위 2×2 (PC 4열) -->
+  <section class="pri" aria-label="자주 쓰는 도구">
 
-  <section class="card portal" aria-label="파트너 포털 원탭 링크 복사">
-    <h3>파트너 포털 · 원탭 링크 복사</h3>
-    <span class="sub">버튼 한 번 → 카톡용 문구 복사 · 신차직원 / 중고차 상사 / 관리자</span>
-    <div class="portal-btns">
-      <button type="button" class="btn blue" data-copy="newCar">신차직원용 복사</button>
-      <button type="button" class="btn amber" data-copy="dealer">상사용 복사</button>
-      <a class="btn line span2" href="./admin/">관리자 열기 →</a>
-    </div>
-    <div class="portal-links">
-      <a href="./new/">신차직원 화면 열기 ↗</a>
-      <a href="./partner/">상사 입찰 화면 열기 ↗</a>
-    </div>
-  </section>
-
-  <section class="grid" aria-label="For Daniel's Partners 데스크 · 고객 문의·케어">
-
-    <a class="app blue" href="./purchase/">
-      <div class="app-top">
-        <img class="app-ico" src="purchase/icon-192.png" alt="" width="44" height="44">
-        <span class="app-tag blue">매입</span>
-      </div>
-      <h3>올브랜드 중고차<br>매입 데스크</h3>
-      <p>조회·시세부터 BPS 매입·리스, 광고·업로드, 보관함까지 4단계 올인원.</p>
-      <ul>
-        <li>내수·수출 시세 분리 · BPS 매입 기준 경고</li>
-        <li>트레이드인 지원금 % · 차액/수수료 분리</li>
-        <li>A4 산출서 · 시세 리포트 인쇄 / PDF 저장</li>
-      </ul>
-      <span class="go">매입 데스크 열기 →</span>
-    </a>
-
-    <a class="app green" href="./sales/">
-      <div class="app-top">
-        <img class="app-ico" src="sales/icon-192.png" alt="" width="44" height="44">
-        <span class="app-tag green">판매</span>
-      </div>
-      <h3>BPS 판매·재고<br>데스크</h3>
-      <p>재고와 매입예정 차량, 상품화팀 검수, 17개 시·도 취득세·할부·리스 견적까지.</p>
-      <ul>
-        <li>재고 5대 · 매입예정 · 검수 체크리스트</li>
-        <li>고객/매니저 화면 분리 견적</li>
-        <li>A4 견적서 · 검수 리포트 인쇄 / PDF 저장</li>
-      </ul>
-      <span class="go">판매 데스크 열기 →</span>
-    </a>
-
-    <a class="app amber" href="./bid/">
-      <div class="app-top">
-        <img class="app-ico" src="bid/icon-192.png" alt="" width="44" height="44">
-        <span class="app-tag amber">입찰</span>
-      </div>
-      <h3>BPS 입찰<br>데스크</h3>
-      <p>3단계 입찰가 계산, 골든타임 히트맵, 입찰 일지와 낙찰률 자동 분석.</p>
-      <ul>
-        <li>보수적 / 공격적 추천 / 절대 MAX 상한가</li>
-        <li>요일×시간대 입찰 전략 히트맵</li>
-        <li>입찰가 산출서 · 입찰 일지 인쇄 / PDF 저장</li>
-      </ul>
-      <span class="go">입찰 데스크 열기 →</span>
-    </a>
-
-    <a class="app cobalt" href="./pipeline/">
-      <div class="app-top">
-        <span class="app-ico pipe-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+    <a class="tile fill-navy" href="./purchase/">
+      <div class="tile-top">
+        <span class="tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.6 13.4 11.4 4.2H4v7.4l9.2 9.2a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.8" cy="7.8" r="1.2"/></svg>
         </span>
-        <span class="app-tag blue">현황판</span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
       </div>
-      <h3>매입·출고<br>현황판</h3>
-      <p>주·월간 실적 · 출고 감사 문자 · 보증 D-60까지 한 화면에서.</p>
-      <ul>
-        <li>매입 6단계 · 출고 5단계 원탭 이동</li>
-        <li>출고 완료 &amp; 감사 문자 · 1% 할인 계산</li>
-        <li>고객 케어 3단계 (D+0 · 10개월 D-60 · 2~3년 기변)</li>
-      </ul>
-      <span class="go">현황판 열기 →</span>
+      <span class="tile-title">매입</span>
+      <span class="tile-sub">시세·마진·A4</span>
     </a>
 
-    <a class="app cobalt" href="./ask/">
-      <div class="app-top">
-        <span class="app-ico solid-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <a class="tile fill-blue" href="./sales/">
+      <div class="tile-top">
+        <span class="tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
         </span>
-        <span class="app-tag blue">고객 문의</span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
       </div>
-      <h3>고객 공개 문의<br>접수</h3>
-      <p>전화 부담 없는 1분 접수. 원하는 방식으로만 답변드려요.</p>
-      <ul>
-        <li>내 차 팔기 · 구매 찾기 · 트레이드인 상담</li>
-        <li>문자 · 카카오톡 · 전화 중 원하는 방식</li>
-        <li>간단 입력 → 영업 전화 없이 답변</li>
-      </ul>
-      <span class="go">문의 페이지 열기 →</span>
+      <span class="tile-title">판매 견적서</span>
+      <span class="tile-sub">재고·취득세·PDF</span>
     </a>
 
-    <a class="app cobalt" href="./care/">
-      <div class="app-top">
-        <span class="app-ico solid-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
-        <span class="app-tag blue">사고 케어</span>
-      </div>
-      <h3>사고·보증<br>원스톱 케어</h3>
-      <p>출고 후 사고 접수·보증 안내 카드. 사고 직후 4단계 체크.</p>
-      <ul>
-        <li>사고·접촉 시 바로 전화 · 위치 문자 보내기</li>
-        <li>공식 BMW · MINI 서비스센터 입고·대차·수리 안내</li>
-        <li>현장 저장용 카드 이미지 (1080×1920)</li>
-      </ul>
-      <span class="go">사고 케어 열기 →</span>
-    </a>
-
-    <a class="app cobalt" href="./car/">
-      <div class="app-top">
-        <span class="app-ico solid-ico" aria-hidden="true">
+    <a class="tile" href="./car/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4.5 15.5v-3.8l1.8-4.4A2 2 0 0 1 8.1 6h7.8a2 2 0 0 1 1.8 1.3l1.8 4.4v3.8"/><path d="M3.5 15.5h17"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg>
         </span>
-        <span class="app-tag blue">판매 1페이지</span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
       </div>
-      <h3>매물 1페이지<br>스피드 링크</h3>
-      <p>차량 1대를 한 페이지로 — 상태·사진·구매방식별 견적·서류·예약·출고·심사 요청까지.</p>
-      <ul>
-        <li>차량번호·모델명 검색 · 신규 매물 직접 입력</li>
-        <li>운용·금융리스 / 할부·현금 즉시 견적 · PDF</li>
-        <li>실차 예약 문자 · BMW 파이낸셜 심사 요청</li>
-      </ul>
-      <span class="go">매물 링크 열기 →</span>
+      <span class="tile-title">판매 링크</span>
+      <span class="tile-sub">매물 1페이지·심사</span>
     </a>
 
-    <a class="app cobalt" href="./concierge/">
-      <div class="app-top">
-        <span class="app-ico solid-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.7 12 20 12 20z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+    <a class="tile" href="./admin/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h10"/><path d="M18 18h2"/><circle cx="16" cy="18" r="2"/></svg>
         </span>
-        <span class="app-tag green">출고 고객</span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
       </div>
-      <h3>My Concierge<br>출고 고객 케어</h3>
-      <p>출고 고객 전용 6타일 케어 — 정비·사고·경고등·매각·보험·FAQ를 한 화면에서.</p>
-      <ul>
-        <li>정비·사고차 예약 / 긴급 사고 대처 / 경고등 사진 문의</li>
-        <li>내 차 매각·기변 문의</li>
-        <li>8개사 보험 비교·갱신 연결 · 서류·옵션 FAQ</li>
-      </ul>
-      <span class="go">My Concierge 열기 →</span>
+      <span class="tile-title">관리자</span>
+      <span class="tile-sub">신차문의·상사입찰</span>
     </a>
 
   </section>
 
-  <div class="info-grid">
-  <section class="card">
-    <h3>홈 화면에 추가 (아이폰 · 안드로이드)</h3>
-    <span class="sub">앱 아이콘으로 전체 화면 실행</span>
-    <div class="guide">
-      <div class="step"><span class="num">1</span><span><b>아이폰 사파리</b>에서 이 페이지(또는 각 데스크)를 열어요.</span></div>
-      <div class="step"><span class="num">2</span><span>하단 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b> → <b>추가</b>.</span></div>
-      <div class="step"><span class="num">3</span><span><b>안드로이드 크롬</b>은 오른쪽 위 ⋮ → <b>홈 화면에 추가</b> → <b>설치</b>.</span></div>
+  <!-- ② 슬림 1줄 원탭 복사 바 (≤68px) -->
+  <section class="copywrap" aria-label="파트너 포털 원탭 링크 복사">
+    <div class="copybar" id="copybar">
+      <div class="copy-btns">
+        <button type="button" class="cbtn blue" data-copy="newCar">신차직원 복사</button>
+        <button type="button" class="cbtn navy" data-copy="dealer">상사용 복사</button>
+        <button type="button" class="cbtn soft" data-copy="ask">고객문의 복사</button>
+      </div>
     </div>
-    <p class="hint">각 데스크 안에서 추가하면 그 데스크 아이콘이 만들어져요. 이 허브에서 추가하면 <b>Partners</b> 아이콘이 만들어집니다.</p>
+    <nav class="copy-links" aria-label="화면 미리 열기">
+      <a href="./new/">신차화면 ↗</a><span class="dotsep" aria-hidden="true">·</span>
+      <a href="./partner/">상사화면 ↗</a><span class="dotsep" aria-hidden="true">·</span>
+      <a href="./ask/">문의화면 ↗</a>
+    </nav>
   </section>
 
-  <section class="card">
-    <h3>이 기기에 저장된 기록</h3>
-    <span class="sub">브라우저 localStorage · 동료와 링크를 공유해도 기록은 섞이지 않아요</span>
+  <!-- ③ 컴팩트 보조 도구 — 2×2 + 슬림 1줄 (PC 5열) -->
+  <section class="sec" aria-label="보조 도구">
 
-    <div class="storage">
-      <div class="st-row"><span class="k"><span class="dot blue"></span>매입 데스크 (보관함 · 기록)</span><span class="v" id="stPurchase">—</span></div>
-      <div class="st-row"><span class="k"><span class="dot green"></span>판매 데스크 (저장 견적)</span><span class="v" id="stSales">—</span></div>
-      <div class="st-row"><span class="k"><span class="dot amber"></span>입찰 데스크 (입찰 일지)</span><span class="v" id="stBid">—</span></div>
-      <div class="st-row"><span class="k"><span class="dot navy"></span>매입·출고 현황판 (파이프라인)</span><span class="v" id="stPipeline">—</span></div>
-    </div>
+    <a class="stile" href="./pipeline/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+      </div>
+      <span class="tile-title">현황판</span>
+      <span class="tile-sub">매입·출고 진행</span>
+    </a>
 
-    <p class="hint">네 목록은 <code>ucd:</code>·<code>bps:</code> / <code>bpss:</code> / <code>bpsb:</code> / <code>fdp:pipeline:v1</code> 처럼 서로 다른 저장소 이름을 써서 영향을 주지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 기록도 지워집니다. 현황판 기록은 하단 <b>전체 초기화</b>에 포함되지 않으니 현황판 안의 JSON 백업을 쓰세요.</p>
-    <button type="button" class="btn danger" id="resetAll">이 기기의 BPS 저장 기록 전체 초기화</button>
+    <a class="stile" href="./bid/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" stroke="none" opacity=".35"/></svg>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+      </div>
+      <span class="tile-title">입찰 데스크</span>
+      <span class="tile-sub">입찰가·히트맵</span>
+    </a>
+
+    <a class="stile" href="./concierge/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+      </div>
+      <span class="tile-title">My Concierge</span>
+      <span class="tile-sub">출고 고객 케어</span>
+    </a>
+
+    <a class="stile" href="./ask/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+      </div>
+      <span class="tile-title">고객 문의 접수</span>
+      <span class="tile-sub">1분 공개 접수</span>
+    </a>
+
+    <a class="stile wide" href="./care/">
+      <div class="tile-top">
+        <span class="tile-ico soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">→</span>
+      </div>
+      <span class="tile-title">사고·보증 케어</span>
+      <span class="tile-sub">사고 4단계·카드</span>
+    </a>
+
   </section>
+
+  <!-- ④ 접힌 안내 · 저장 기록 -->
+  <div class="folds">
+    <details class="fold">
+      <summary>홈 화면에 추가 안내</summary>
+      <div class="fold-body">
+        <div class="guide">
+          <div class="step"><span class="num">1</span><span><b>아이폰 사파리</b>에서 이 페이지(또는 각 데스크)를 열어요.</span></div>
+          <div class="step"><span class="num">2</span><span>하단 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b> → <b>추가</b>.</span></div>
+          <div class="step"><span class="num">3</span><span><b>안드로이드 크롬</b>은 오른쪽 위 ⋮ → <b>홈 화면에 추가</b> → <b>설치</b>.</span></div>
+        </div>
+        <p class="hint">각 데스크 안에서 추가하면 그 데스크 아이콘이 만들어져요. 이 허브에서 추가하면 <b>Partners</b> 아이콘이 만들어집니다.</p>
+      </div>
+    </details>
+
+    <details class="fold" id="foldStorage">
+      <summary>이 기기 저장 기록 · 초기화</summary>
+      <div class="fold-body">
+        <div class="storage">
+          <div class="st-row"><span class="k"><span class="dot blue"></span>매입 데스크 (보관함 · 기록)</span><span class="v" id="stPurchase">—</span></div>
+          <div class="st-row"><span class="k"><span class="dot green"></span>판매 데스크 (저장 견적)</span><span class="v" id="stSales">—</span></div>
+          <div class="st-row"><span class="k"><span class="dot amber"></span>입찰 데스크 (입찰 일지)</span><span class="v" id="stBid">—</span></div>
+          <div class="st-row"><span class="k"><span class="dot navy"></span>매입·출고 현황판 (파이프라인)</span><span class="v" id="stPipeline">—</span></div>
+        </div>
+
+        <p class="hint">네 목록은 <code>ucd:</code>·<code>bps:</code> / <code>bpss:</code> / <code>bpsb:</code> / <code>fdp:pipeline:v1</code> 처럼 서로 다른 저장소 이름을 써서 영향을 주지 않아요. 브라우저 데이터를 지우거나 기기를 바꾸면 기록도 지워집니다. 현황판 기록은 하단 <b>전체 초기화</b>에 포함되지 않으니 현황판 안의 JSON 백업을 쓰세요.</p>
+        <button type="button" class="btn danger" id="resetAll">이 기기의 BPS 저장 기록 전체 초기화</button>
+      </div>
+    </details>
   </div>
 
-  <p class="foot">For Daniel's Partners · GitHub Pages 웹버전 (비공개 업무용 · 검색 비노출)<br>수정 권한: 저장소 소유자만</p>
+  <p class="foot"><span class="foot-tag">BMW · MINI BPS · 내 기기 저장</span><br>For Daniel's Partners · GitHub Pages 웹버전 (비공개 업무용 · 검색 비노출)<br>수정 권한: 저장소 소유자만</p>
 
 </main>
 
@@ -383,15 +391,36 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <script>
 (function () {
   if (!window.FDP) return;
+  function askCopyText() {
+    var L = (window.PARTNERS_CONFIG && window.PARTNERS_CONFIG.LINKS) || {};
+    var hub = String(L.hub || 'https://danieljeon85-hash.github.io/bps/');
+    var url = hub.replace(/\/$/, '') + '/ask/';
+    return [
+      '[BMW · MINI BPS · 간편 문의]',
+      '안녕하세요, BMW 인천 BPS 전영진 과장입니다.',
+      '매각·구매·트레이드인 문의는 아래 링크에서 전화 부담 없이 30초면 남길 수 있어요.',
+      '',
+      '👉 ' + url,
+      '',
+      '· 내 차 매각 견적 · BMW · MINI 구매 찾기 · 트레이드인 상담',
+      '· 문자 · 카카오톡 · 전화 중 원하시는 방식으로만 답변드려요.',
+      '· 아이폰 사파리 / 안드로이드 크롬에서 [공유 → 홈 화면에 추가]하면 앱처럼 1초에 열려요.'
+    ].join('\n');
+  }
   var btns = document.querySelectorAll('[data-copy]');
   for (var i = 0; i < btns.length; i++) {
     (function (btn) {
       btn.addEventListener('click', function () {
         var kind = btn.getAttribute('data-copy');
-        var text = FDP.buildCopy(kind, { code: '' });
+        var text = kind === 'ask' ? askCopyText() : FDP.buildCopy(kind, { code: '' });
         FDP.copyText(text).then(function (ok) {
           if (ok) {
-            FDP.toast(kind === 'dealer' ? '복사됨! 카톡에 붙여넣으세요 · 상사용 (상사 코드는 관리자 페이지에서)' : '복사됨! 카톡에 붙여넣으세요 · 신차직원용', 2800);
+            var msg = kind === 'dealer'
+              ? '복사됨! 카톡에 붙여넣으세요 · 상사용 (상사 코드는 관리자 페이지에서)'
+              : kind === 'ask'
+                ? '복사됨! 카톡에 붙여넣으세요 · 고객문의'
+                : '복사됨! 카톡에 붙여넣으세요 · 신차직원용';
+            FDP.toast(msg, 2800);
           } else {
             FDP.toast('복사가 막혀 있어요. 관리자 페이지에서 원탭 복사를 써 주세요.', 3000);
           }
