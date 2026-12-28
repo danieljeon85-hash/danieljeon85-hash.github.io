@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261228-2230">
+<html lang="ko" data-build="20261228-2300">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -191,6 +191,36 @@ svg.ic.lg{width:18px; height:18px}
 .kpi.zero .bar{background:var(--green-weak)}
 .kpi.warn .val{color:var(--red)}
 .kpi.warn .bar{background:var(--red)}
+
+/* ---------- period bar (연도 · 월) ---------- */
+.period{flex:none; display:flex; align-items:center; gap:8px; min-width:0; height:42px; padding:0 10px 0 8px;
+  background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh-1)}
+.p-main{display:flex; align-items:center; gap:6px; flex:none; min-width:0}
+.ysel{position:relative; display:inline-flex; align-items:center; height:30px; padding:0 21px 0 9px; border-radius:9px; background:var(--gray); cursor:pointer}
+.ysel select{appearance:none; -webkit-appearance:none; border:0; outline:0; background:transparent; padding:0; margin:0; height:100%;
+  font-size:11.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; cursor:pointer}
+.ysel .ychev{position:absolute; right:7px; top:50%; margin-top:-6px; pointer-events:none; color:var(--muted)}
+.p-nav{display:inline-flex; align-items:center; gap:1px; background:var(--gray); border-radius:9px; padding:2px}
+.p-arrow{width:26px; height:26px; border-radius:7px; display:grid; place-items:center; color:var(--sub)}
+.p-arrow:hover{background:#fff; color:var(--ink); box-shadow:var(--sh-1)}
+.p-label{height:26px; padding:0 8px; border-radius:7px; font-size:12px; font-weight:700; letter-spacing:-.02em; color:var(--navy); white-space:nowrap; min-width:88px; text-align:center}
+.p-label:hover{background:#fff; box-shadow:var(--sh-1)}
+.p-label.cur{color:var(--blue-ink)}
+.p-all{height:30px; padding:0 10px; border-radius:9px; font-size:11.5px; font-weight:700; color:var(--sub); background:var(--gray); white-space:nowrap; flex:none}
+.p-all:hover{color:var(--ink)}
+.p-all.on{background:var(--navy); color:#fff}
+.p-months{position:relative; display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 0; overflow-x:auto; scrollbar-width:none}
+.p-months::-webkit-scrollbar{display:none}
+.mchip{height:28px; padding:0 7px 0 8px; border-radius:8px; display:inline-flex; align-items:center; gap:4px; flex:none;
+  background:#EEF2F7; color:var(--sub); font-size:11px; font-weight:600; white-space:nowrap; letter-spacing:-.01em}
+.mchip .n{min-width:15px; padding:1px 4px; border-radius:5px; background:#fff; color:var(--muted); font-size:9.5px; font-weight:700; line-height:1.25; text-align:center}
+.mchip:hover{background:var(--gray-3)}
+.mchip.zero{opacity:.45}
+.mchip.zero:hover{opacity:.8}
+.mchip.on{background:var(--blue); color:#fff}
+.mchip.on .n{background:rgba(255,255,255,.24); color:#fff}
+.p-basis{flex:none; padding-left:2px; font-size:10px; font-weight:600; color:var(--faint); white-space:nowrap; letter-spacing:-.01em}
+.l-period{font-size:10.5px; font-weight:700; color:var(--blue-ink); background:var(--blue-weak); height:20px; padding:0 7px; border-radius:6px; display:inline-flex; align-items:center; white-space:nowrap}
 
 /* ---------- toolbar ---------- */
 .toolbar{height:34px; flex:none; display:flex; align-items:center; gap:10px; min-width:0}
@@ -474,6 +504,17 @@ svg.ic.lg{width:18px; height:18px}
 
   .toolbar{height:auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 0 0}
   .tb-title{display:none}
+  .period{height:auto; flex-wrap:wrap; gap:6px; margin-top:10px; padding:7px 10px 8px}
+  .p-main{flex:1 1 100%; gap:5px}
+  .ysel{height:32px; padding:0 20px 0 9px}
+  .ysel select{font-size:12px}
+  .p-arrow{width:30px; height:30px}
+  .p-label{flex:1; min-width:0; height:30px; font-size:12.5px}
+  .p-all{height:32px}
+  .p-months{flex:1 1 0; min-width:0}
+  .mchip{height:30px; font-size:11.5px}
+  .p-basis{font-size:9.5px}
+  .l-period{display:none}
   .tool-r{margin-left:0; order:2}
   .seg{order:1}
   .chips{order:3; flex:1 0 100%; margin:1px -14px 0; padding:0 14px 2px}
@@ -770,6 +811,24 @@ svg.ic.lg{width:18px; height:18px}
     <main class="content">
       <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
 
+      <!-- ===== 연도 · 월 조회 기간 ===== -->
+      <section class="period" id="period" aria-label="연도 · 월 조회 기간">
+        <div class="p-main">
+          <label class="ysel" title="연도 선택">
+            <select id="ymYear" aria-label="연도 선택"></select>
+            <svg class="ic xs ychev"><use href="#i-chevd"/></svg>
+          </label>
+          <div class="p-nav" role="group" aria-label="월 이동">
+            <button type="button" class="p-arrow" id="ymPrev" aria-label="이전 달"><svg class="ic sm"><use href="#i-chevl"/></svg></button>
+            <button type="button" class="p-label" id="ymLabel" title="이번 달로 이동">2026년 12월</button>
+            <button type="button" class="p-arrow" id="ymNext" aria-label="다음 달"><svg class="ic sm"><use href="#i-chev"/></svg></button>
+          </div>
+          <button type="button" class="p-all" id="ymAll" aria-label="전체 월 보기" aria-pressed="false">전체</button>
+        </div>
+        <div class="p-months" id="ymMonths" role="tablist" aria-label="월 선택"></div>
+        <span class="p-basis" id="ymBasis" title="고객을 등록한 월(등록일) 기준으로 분류합니다">기준 · 등록월</span>
+      </section>
+
       <div class="toolbar">
         <div class="tb-title">고객 현황<span class="n" id="tbCount">9명</span></div>
         <div class="seg" role="tablist" aria-label="보기 방식">
@@ -793,7 +852,7 @@ svg.ic.lg{width:18px; height:18px}
       <div class="workspace" id="workspace" data-view="list">
         <section class="listcard" id="listcard" aria-label="고객 목록">
           <div class="lhead">
-            <div class="l-title" id="listTitle">전체 고객</div><span class="l-count" id="listCount">9명</span>
+            <div class="l-title" id="listTitle">전체 고객</div><span class="l-count" id="listCount">9명</span><span class="l-period" id="listPeriod"></span>
             <span class="l-sync" id="listSync"><i></i>자동 추격 로그 동기화</span>
           </div>
           <div class="thead">
@@ -894,7 +953,8 @@ svg.ic.lg{width:18px; height:18px}
   'use strict';
 
   var KEY = 'fdp:crm:v1';
-  var BUILD = '20261228-2230';
+  var BUILD = '20261228-2300';
+  var SEED_YM = '20261228';
   var STAGES = ['신규', '상담', '시승·견적', '계약·정산', '출고·케어'];
   var STAGE_COLOR = ['#7C93B3', '#1C69D4', '#1450A8', '#0B7A55', '#0B1F3A'];
   var AVCOL = ['blue', 'navy', 'green', 'amber', 'gray'];
@@ -927,6 +987,7 @@ svg.ic.lg{width:18px; height:18px}
   function fmtDT(iso) { return iso ? fmtMD(iso) + ' ' + fmtHM(iso) : '—'; }
   function fmtDTW(iso) { var d = D(iso); return fmtMD(iso) + ' (' + WD[d.getDay()] + ') ' + fmtHM(iso); }
   function fmtYMD(d) { d = d || new Date(); return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function fmtYMDot(iso) { var d = D(iso); return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
   function dayNum(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
   function dayDiff(iso) { return Math.round((dayNum(D(iso)) - dayNum(new Date())) / 86400000); }
   function relLabel(iso) { var n = dayDiff(iso); if (n === 0) return '오늘'; if (n === 1) return '내일'; if (n === -1) return '어제'; return fmtMD(iso); }
@@ -1072,13 +1133,84 @@ svg.ic.lg{width:18px; height:18px}
       }
     ];
 
+    customers = customers.concat(pastSeedCustomers());
+
     return {
-      v: 1, updatedAt: new Date().toISOString(), customers: customers,
-      ui: { view: 'list', filter: 'all', sort: 'action', q: '', selId: 'c1', tab: 'memo' }
+      v: 1, updatedAt: new Date().toISOString(), seedYm: SEED_YM, customers: customers,
+      ui: { view: 'list', filter: 'all', sort: 'action', q: '', selId: 'c1', tab: 'memo', py: String(now.getFullYear()), pm: now.getMonth() + 1 }
     };
   }
 
+  /* 과거 월 예시 데이터 — 연도·월 필터 시연용(비파괴 1회 보강). 날짜는 고정, 기존 데이터는 건드리지 않음 */
+  function pastSeedCustomers() {
+    function iso(y, mo, d, h, mi) { return new Date(y, mo - 1, d, h, mi, 0, 0).toISOString(); }
+    return [
+      {
+        id: 'c10', name: '서지훈', phone: '010-3384-6120', kind: '판매', way: '할부 60개월 · 선수금 25%',
+        plate: '46가 2087', model: 'BMW 520i · G60 · 2026년형', region: '인천 연수구 옥련동',
+        ownerBranch: '인천 BPS', owner: '김도윤', stage: 4,
+        nextAction: { text: '출고 완료 · 인도 후기 완료', at: iso(2026, 11, 27, 10, 0) }, lastContact: iso(2026, 11, 24, 16, 20),
+        memo: '11월 출고 완료 · 블랙 사파이어 520i M 스포츠. 인도 후기 전화 완료, EW 2년 보증연장은 관심 보류. 12월 안부 문자 예정.',
+        logs: [
+          { id: 'l10a', type: 'booking', title: '예약 확정', detail: '시승 11.12 15:00 · 인천 BPS', at: iso(2026, 11, 10, 11, 0) },
+          { id: 'l10b', type: 'doc', title: '서류 수신', detail: '계약서 서명본 수신', at: iso(2026, 11, 20, 14, 30) },
+          { id: 'l10c', type: 'sms', title: '문자 발송', detail: '출고 축하 문자', at: iso(2026, 11, 24, 16, 20) },
+          { id: 'l10d', type: 'note', title: '인도 후기 완료', detail: '인도 후기 · EW 안내 완료', at: iso(2026, 11, 26, 10, 40) }
+        ],
+        createdAt: iso(2026, 11, 8, 11, 5), updatedAt: iso(2026, 11, 26, 10, 40), seed: true
+      },
+      {
+        id: 'c11', name: '문채원', phone: '010-5042-7783', kind: '매입', way: '상사 입찰',
+        plate: '72나 4931', model: 'MINI Cooper S · 5도어', region: '경기 부천시 상동',
+        ownerBranch: '인천 BPS', owner: '이하늘', stage: 4,
+        nextAction: { text: '입찰 정산 완료', at: iso(2026, 11, 19, 15, 0) }, lastContact: iso(2026, 11, 18, 17, 40),
+        memo: '2022년식 쿠퍼 S 5도어 · 주행 3.4만 km · 키바나 상한 2,450. 상사 3곳 입찰 후 2,520 낙찰 · 정산 완료. 대차 X1 견적 안내 후 종료.',
+        logs: [
+          { id: 'l11a', type: 'note', title: '메모', detail: '상사 입찰 3곳 등록', at: iso(2026, 11, 6, 9, 30) },
+          { id: 'l11b', type: 'call', title: '통화 기록', detail: '통화 5분 · 희망가 상한 확인', at: iso(2026, 11, 9, 15, 10) },
+          { id: 'l11c', type: 'doc', title: '서류 수신', detail: '자동차등록증 사본 수신', at: iso(2026, 11, 12, 10, 20) },
+          { id: 'l11d', type: 'sms', title: '문자 발송', detail: '입찰 · 정산 완료 안내', at: iso(2026, 11, 18, 17, 40) }
+        ],
+        createdAt: iso(2026, 11, 3, 9, 30), updatedAt: iso(2026, 11, 18, 17, 40), seed: true
+      },
+      {
+        id: 'c12', name: '임재현', phone: '010-2790-3456', kind: '판매', way: '리스 48개월',
+        plate: '38다 7712', model: 'BMW X1 xDrive20i · U11', region: '인천 서구 검단동',
+        ownerBranch: '인천 BPS', owner: '박준영', stage: 4,
+        nextAction: { text: '출고 완료 · 인도 후기 완료', at: iso(2026, 10, 29, 11, 0) }, lastContact: iso(2026, 10, 27, 14, 10),
+        memo: '10월 출고 완료 · X1 xDrive20i M 스포츠. 리스 48개월 · 보증연장 미가입. 11월 안부 문자 후 특이사항 없음.',
+        logs: [
+          { id: 'l12a', type: 'booking', title: '예약 확정', detail: '시승 10.14 16:00 · 인천 BPS', at: iso(2026, 10, 12, 11, 30) },
+          { id: 'l12b', type: 'doc', title: '서류 수신', detail: '리스 계약서 서명본 수신', at: iso(2026, 10, 22, 14, 0) },
+          { id: 'l12c', type: 'sms', title: '문자 발송', detail: '출고 축하 문자', at: iso(2026, 10, 27, 14, 10) }
+        ],
+        createdAt: iso(2026, 10, 5, 13, 20), updatedAt: iso(2026, 10, 27, 14, 10), seed: true
+      },
+      {
+        id: 'c13', name: '조은우', phone: '010-6118-2904', kind: '판매', way: '할부 60개월',
+        plate: '15사 3308', model: 'BMW 320i · G20', region: '인천 남동구 논현동',
+        ownerBranch: '인천 BPS', owner: '김도윤', stage: 4,
+        nextAction: { text: '출고 완료 · 인도 후기 완료', at: iso(2025, 12, 23, 10, 30) }, lastContact: iso(2025, 12, 22, 16, 0),
+        memo: '2025년 12월 출고 완료 · 320i M 스포츠 프로. 1년 차 정기 점검 안내 문자 발송 예정.',
+        logs: [
+          { id: 'l13a', type: 'booking', title: '예약 확정', detail: '시승 12.9 14:00 · 인천 BPS', at: iso(2025, 12, 5, 10, 30) },
+          { id: 'l13b', type: 'doc', title: '서류 수신', detail: '계약서 서명본 · 등록 서류 수신', at: iso(2025, 12, 16, 11, 0) },
+          { id: 'l13c', type: 'sms', title: '문자 발송', detail: '출고 축하 문자', at: iso(2025, 12, 22, 16, 0) }
+        ],
+        createdAt: iso(2025, 12, 2, 10, 15), updatedAt: iso(2025, 12, 22, 16, 0), seed: true
+      }
+    ];
+  }
+
   /* ---------------- persistence ---------------- */
+  function initPeriod(u) {
+    var n = new Date(), cy = String(n.getFullYear()), cm = n.getMonth() + 1;
+    if (u.py === undefined || u.py === null) u.py = cy;
+    if (u.pm === undefined || u.pm === null) u.pm = cm;
+    if (u.py !== 'all') { u.py = String(u.py); if (!/^\d{4}$/.test(u.py)) u.py = cy; }
+    if (u.pm !== 'all') { var m = +u.pm; u.pm = (m >= 1 && m <= 12) ? m : cm; }
+    return u;
+  }
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -1088,9 +1220,20 @@ svg.ic.lg{width:18px; height:18px}
           o.ui = o.ui || {};
           var d = { view: 'list', filter: 'all', sort: 'action', q: '', selId: (o.customers[0] || {}).id || null, tab: 'memo' };
           for (var k in d) if (o.ui[k] === undefined) o.ui[k] = d[k];
+          initPeriod(o.ui);
+          /* 과거 월 예시 데이터 1회 비파괴 보강 — 기존 고객·수정 내용은 그대로 두고 없는 id만 추가 */
+          var migrated = false;
+          if (o.seedYm !== SEED_YM) {
+            pastSeedCustomers().forEach(function (x) {
+              if (!o.customers.some(function (c) { return c.id === x.id; })) o.customers.push(x);
+            });
+            o.seedYm = SEED_YM;
+            migrated = true;
+          }
           o.customers.forEach(function (c) {
             c.logs = c.logs || []; c.stage = Math.max(0, Math.min(4, +c.stage || 0));
           });
+          if (migrated) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* quota */ } }
           return o;
         }
       }
@@ -1101,6 +1244,44 @@ svg.ic.lg{width:18px; height:18px}
   function saveUi() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* quota / private */ } }
   function find(id) { for (var i = 0; i < db.customers.length; i++) if (db.customers[i].id === id) return db.customers[i]; return null; }
   function current() { return ui.selId ? find(ui.selId) : null; }
+
+  /* ---------------- period (연도 · 월) ---------------- */
+  function basisDate(c) {
+    var iso = c.createdAt || c.lastContact || c.updatedAt;
+    var d = iso ? new Date(iso) : null;
+    return d && isFinite(d.getTime()) ? d : null;
+  }
+  function periodMatch(c, py, pm) {
+    if (py === 'all' && pm === 'all') return true;
+    var d = basisDate(c);
+    if (!d) return false;
+    if (py !== 'all' && String(d.getFullYear()) !== String(py)) return false;
+    if (pm !== 'all' && (d.getMonth() + 1) !== (+pm)) return false;
+    return true;
+  }
+  function inPeriod(c) { return periodMatch(c, ui.py, ui.pm); }
+  function periodList() { return db.customers.filter(inPeriod); }
+  function periodTitle(py, pm) {
+    py = py === undefined ? ui.py : py; pm = pm === undefined ? ui.pm : pm;
+    if (py === 'all' && pm === 'all') return '전체 기간';
+    if (py === 'all') return '매년 ' + pm + '월';
+    if (pm === 'all') return py + '년';
+    return py + '년 ' + pm + '월';
+  }
+  function periodKey() {
+    if (ui.py === 'all' && ui.pm === 'all') return '전체';
+    if (ui.py === 'all') return '매년' + pad2(ui.pm) + '월';
+    if (ui.pm === 'all') return ui.py;
+    return ui.py + pad2(ui.pm);
+  }
+  function ymOf(c) { var d = basisDate(c); return d ? d.getFullYear() + '-' + pad2(d.getMonth() + 1) : ''; }
+  function periodYears() {
+    var set = {}, cy = new Date().getFullYear();
+    set[cy] = 1; set[cy - 1] = 1; set[cy + 1] = 1;
+    if (ui.py !== 'all') set[+ui.py] = 1;
+    db.customers.forEach(function (c) { var d = basisDate(c); if (d) set[d.getFullYear()] = 1; });
+    return Object.keys(set).map(Number).sort(function (a, b) { return b - a; });
+  }
 
   /* ---------------- derived ---------------- */
   function actionOf(c) {
@@ -1124,7 +1305,7 @@ svg.ic.lg{width:18px; height:18px}
   function isToday(c) { if (c.stage >= 4) return false; var at = c.nextAction && c.nextAction.at; if (!at) return false; return !isLate(c) && dayDiff(at) <= 0; }
 
   function computeKpis() {
-    var cs = db.customers, total = cs.length, contacted = 0, buy = 0, sell = 0, today = 0, late = 0,
+    var cs = periodList(), total = cs.length, contacted = 0, buy = 0, sell = 0, today = 0, late = 0,
         bookings = 0, bookingsDone = 0, stage2 = 0, contract = 0, deliver = 0, deals = 0, quoted = 0;
     cs.forEach(function (c) {
       if (c.kind === '매입') buy++; else if (c.kind === '판매') sell++;
@@ -1172,6 +1353,7 @@ svg.ic.lg{width:18px; height:18px}
   function visibleList() {
     var q = norm(ui.q || '');
     var arr = db.customers.filter(function (c) {
+      if (!inPeriod(c)) return false;
       if (ui.filter === 'buy' && c.kind !== '매입') return false;
       if (ui.filter === 'sell' && c.kind !== '판매') return false;
       if (ui.filter === 'today' && !isToday(c)) return false;
@@ -1250,8 +1432,11 @@ svg.ic.lg{width:18px; height:18px}
   }
 
   function emptyHtml() {
-    return '<div class="empty"><b>조건에 맞는 고객이 없어요</b><span>검색어나 필터를 바꿔 보세요.</span>'
-      + '<button type="button" class="btn line sm" data-act="clearall">전체 고객 보기</button></div>';
+    var all = ui.py === 'all' && ui.pm === 'all';
+    var title = all ? '조건에 맞는 고객이 없어요' : periodTitle() + ' 고객이 없어요';
+    var sub = all ? '검색어나 필터를 바꿔 보세요.' : '다른 달을 선택하거나 전체 기간으로 확인해 보세요.';
+    return '<div class="empty"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span>'
+      + '<button type="button" class="btn line sm" data-act="clearall">전체 기간 · 전체 고객 보기</button></div>';
   }
 
   function rowHtml(c) {
@@ -1288,6 +1473,7 @@ svg.ic.lg{width:18px; height:18px}
     var arr = visibleList(), q = (ui.q || '').trim(), k = computeKpis();
     $('#listTitle').textContent = filterTitle();
     $('#listCount').textContent = arr.length + '명';
+    if ($('#listPeriod')) $('#listPeriod').textContent = periodTitle();
     $('#tbCount').textContent = arr.length + '명';
     $('#crumbCnt').textContent = arr.length;
     if (q) $('#listSync').innerHTML = '<b>통합 검색</b> “' + esc(q) + '” · ' + arr.length + '명';
@@ -1295,7 +1481,7 @@ svg.ic.lg{width:18px; height:18px}
 
     $('#tbody').innerHTML = arr.length ? arr.map(rowHtml).join('') : emptyHtml();
 
-    var ch = '<div class="shead"><span>' + esc(filterTitle()) + ' <span class="n">' + arr.length + '명</span></span></div>'
+    var ch = '<div class="shead"><span>' + esc(periodTitle()) + ' · ' + esc(filterTitle()) + ' <span class="n">' + arr.length + '명</span></span></div>'
       + '<div class="mdemo">예시 데이터 · 1월 실데이터/시트 자동 연동 예정</div>';
     ch += arr.length ? arr.map(mcardHtml).join('') : emptyHtml();
     $('#cards').innerHTML = ch;
@@ -1433,7 +1619,8 @@ svg.ic.lg{width:18px; height:18px}
       + '<div class="did"><div class="dname"><b>' + esc(c.name) + '</b><span class="dphone">' + esc(c.phone || '') + '</span></div>'
       + '<div class="dsub">' + esc(c.model || '모델 미입력') + '</div>'
       + '<div class="dpills"><span class="pill ' + (c.kind === '판매' ? 'blue' : 'green') + '">' + kindTxt + '</span>'
-      + '<span class="pill gray">' + esc(STAGES[c.stage]) + '</span><span class="pill ' + pillTone + '">' + esc(a.label) + '</span></div></div>'
+      + '<span class="pill gray">' + esc(STAGES[c.stage]) + '</span><span class="pill ' + pillTone + '">' + esc(a.label) + '</span>'
+      + '<span class="pill line">등록 ' + (c.createdAt ? fmtYMDot(c.createdAt) : '—') + '</span></div></div>'
       + '<div class="dact"><a class="sq on" href="' + telHref(c) + '" aria-label="전화"><svg class="ic sm"><use href="#i-phone"/></svg></a>'
       + '<a class="sq" href="' + smsHref(c) + '" aria-label="문자"><svg class="ic sm"><use href="#i-msg"/></svg></a>'
       + '<button type="button" class="sq" data-act="edit" aria-label="고객 정보 편집"><svg class="ic sm"><use href="#i-edit"/></svg></button>'
@@ -1476,9 +1663,60 @@ svg.ic.lg{width:18px; height:18px}
     renderList(); renderBoard(); // refresh memo previews in list/board
   }
 
+  function renderPeriod() {
+    var sel = $('#ymYear'); if (!sel) return;
+    var n = new Date(), cy = n.getFullYear(), cm = n.getMonth() + 1;
+    var years = periodYears();
+    var allCnt = db.customers.filter(function (c) { return periodMatch(c, 'all', ui.pm); }).length;
+    var opts = '<option value="all">전체 연도 · ' + allCnt + '</option>';
+    years.forEach(function (y) {
+      var cnt = db.customers.filter(function (c) { return periodMatch(c, String(y), ui.pm); }).length;
+      opts += '<option value="' + y + '">' + y + '년 · ' + cnt + '</option>';
+    });
+    sel.innerHTML = opts;
+    sel.value = ui.py === 'all' ? 'all' : String(ui.py);
+    var lab = $('#ymLabel');
+    lab.textContent = periodTitle();
+    lab.classList.toggle('cur', ui.py === String(cy) && ui.pm === cm);
+    var allB = $('#ymAll');
+    allB.classList.toggle('on', ui.pm === 'all');
+    allB.setAttribute('aria-pressed', ui.pm === 'all' ? 'true' : 'false');
+    allB.title = ui.py === 'all' ? '전체 월 보기' : ui.py + '년 전체 월 보기';
+    var h = '';
+    for (var m = 1; m <= 12; m++) {
+      var cnt = db.customers.filter(function (c) { return periodMatch(c, ui.py, m); }).length;
+      var on = ui.pm === m;
+      h += '<button type="button" class="mchip' + (on ? ' on' : '') + (cnt ? '' : ' zero') + '" role="tab" aria-selected="' + on + '" data-month="' + m + '" title="' + esc(periodTitle(ui.py, m)) + ' · ' + cnt + '명">' + m + '월<span class="n">' + cnt + '</span></button>';
+    }
+    var box = $('#ymMonths');
+    box.innerHTML = h;
+    var onEl = box.querySelector('.mchip.on');
+    if (onEl) {
+      var l = onEl.offsetLeft, r = l + onEl.offsetWidth;
+      if (l < box.scrollLeft + 2) box.scrollLeft = Math.max(0, l - 6);
+      else if (r > box.scrollLeft + box.clientWidth - 2) box.scrollLeft = r - box.clientWidth + 6;
+    }
+  }
+
+  function setPeriod(py, pm) {
+    flushMemo();
+    ui.py = (py === 'all' || py === undefined) ? 'all' : String(+py);
+    ui.pm = (pm === 'all' || pm === undefined) ? 'all' : (+pm);
+    initPeriod(ui);
+    saveUi();
+    renderAll();
+  }
+  function stepMonth(dir) {
+    var n = new Date();
+    var y = ui.py === 'all' ? n.getFullYear() : +ui.py;
+    var m = ui.pm === 'all' ? (n.getMonth() + 1) : +ui.pm;
+    var t = y * 12 + (m - 1) + dir;
+    setPeriod(String(Math.floor(t / 12)), (t % 12) + 1);
+  }
+
   function renderAll() {
     ensureSel();
-    renderKpis(); renderChips(); renderToolbar(); renderList(); renderBoard(); renderDetail();
+    renderKpis(); renderChips(); renderPeriod(); renderToolbar(); renderList(); renderBoard(); renderDetail();
   }
 
   /* ---------------- actions ---------------- */
@@ -1670,6 +1908,7 @@ svg.ic.lg{width:18px; height:18px}
       };
       db.customers.push(nc);
       ui.selId = nc.id;
+      if (!inPeriod(nc)) { var nNow = new Date(); ui.py = String(nNow.getFullYear()); ui.pm = nNow.getMonth() + 1; }
       if (isMobile() || ui.view === 'board') detailOpen = true;
       save(); closeModal(); renderAll();
       toast(nc.name + ' 고객을 추가했어요 · ' + STAGES[nc.stage], 'ok');
@@ -1715,8 +1954,8 @@ svg.ic.lg{width:18px; height:18px}
   function buildReport() {
     var now = new Date(), k = computeKpis(), arr = visibleList();
     var L = [];
-    L.push('[인천 BPS CRM 점검 · ' + fmtMD(now) + ' ' + fmtHM(now) + ']');
-    L.push('전체 ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%');
+    L.push('[인천 BPS CRM 점검 · ' + periodTitle() + ' · ' + fmtMD(now) + ' ' + fmtHM(now) + ']');
+    L.push('대상 기간: ' + periodTitle() + ' (등록월 기준) · ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%');
     L.push('오늘 ' + k.today + ' · 미처리 ' + k.late + ' · 시승 ' + k.bookings + ' · 견적 ' + k.quoted + ' · 계약/출고 ' + k.deals);
     if ((ui.q || '').trim() || ui.filter !== 'all') L.push('표시: ' + filterTitle() + (ui.q ? ' · 검색 “' + ui.q.trim() + '”' : '') + ' → ' + arr.length + '명');
     var up = arr.filter(function (c) { return c.stage < 4; }).sort(function (x, y) { return timeAt(x) - timeAt(y); });
@@ -1750,13 +1989,13 @@ svg.ic.lg{width:18px; height:18px}
     return v;
   }
   function buildCSV() {
-    var head = ['ID', '고객명', '연락처', '구분', '구매/판매 방식', '차량번호', '모델', '거주지역', '단계', '다음 액션', '다음 액션 일시', '최근 컨택일', '담당 신차직원 소속', '담당 신차직원', '상담 메모', '로그 수', '생성일', '수정일'];
+    var head = ['ID', '고객명', '연락처', '구분', '구매/판매 방식', '차량번호', '모델', '거주지역', '단계', '다음 액션', '다음 액션 일시', '최근 컨택일', '기준월', '담당 신차직원 소속', '담당 신차직원', '상담 메모', '로그 수', '생성일', '수정일'];
     var lines = [head.map(csvCell).join(',')];
     visibleList().forEach(function (c) {
       var a = actionOf(c);
       var row = [
         c.id, c.name, c.phone, c.kind, c.way, c.plate, c.model, c.region, STAGES[c.stage], a.label,
-        c.nextAction && c.nextAction.at ? fmtDT(c.nextAction.at) : '', c.lastContact ? fmtDT(c.lastContact) : '',
+        c.nextAction && c.nextAction.at ? fmtDT(c.nextAction.at) : '', c.lastContact ? fmtDT(c.lastContact) : '', ymOf(c),
         c.ownerBranch || '', c.owner || '', c.memo || '', (c.logs || []).length,
         c.createdAt ? fmtDT(c.createdAt) : '', c.updatedAt ? fmtDT(c.updatedAt) : ''
       ];
@@ -1769,17 +2008,19 @@ svg.ic.lg{width:18px; height:18px}
     var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = url; a.download = '인천BPS-CRM-' + fmtYMD(new Date()) + '.csv';
+    a.href = url; a.download = '인천BPS-CRM-' + periodKey() + '.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    toast('CSV 다운로드 · ' + visibleList().length + '명 (UTF-8 BOM · Excel 한글 정상)', 'ok', 2400);
+    toast('CSV 다운로드 · ' + periodTitle() + ' · ' + visibleList().length + '명 (UTF-8 BOM · Excel 한글 정상)', 'ok', 2600);
   }
 
   function printViewNote(arr) {
     var q = (ui.q || '').trim();
-    if (q) return '통합 검색 “' + q + '” · ' + arr.length + '명 표시';
-    if (ui.filter !== 'all') return '필터 · ' + filterTitle() + ' · ' + arr.length + '명 표시';
-    return '전체 ' + arr.length + '명 표시';
+    var parts = [];
+    if (ui.filter !== 'all') parts.push(filterTitle());
+    if (q) parts.push('검색 “' + q + '”');
+    if (parts.length) return '표시: ' + parts.join(' · ') + ' → ' + arr.length + '명';
+    return '기준 · 등록월 · ' + arr.length + '명 표시';
   }
   function buildPrint() {
     var el = $('#print'); if (!el) return;
@@ -1790,7 +2031,7 @@ svg.ic.lg{width:18px; height:18px}
     h += '<div class="pr-head"><div class="pr-brand"><span class="pr-mark">BPS</span><div><b>인천 BPS CRM · 점검용 1장 리포트</b>'
       + '<span>For Daniel\'s Partners · Daniel\'s BMW · MINI BPS</span></div></div>'
       + '<div class="pr-meta"><b>' + fmtMD(now) + ' (' + WD[now.getDay()] + ') ' + fmtHM(now) + '</b>'
-      + '<span>전체 ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%</span></div></div>';
+      + '<span>대상 기간: ' + esc(periodTitle()) + ' · ' + k.total + '명 · 매입 ' + k.buy + ' / 판매 ' + k.sell + ' · 첫 연락률 ' + k.rate + '%</span></div></div>';
     var kc = [
       { lab: '첫 연락률', v: k.rate + '%', u: '', h: k.contacted + ' / ' + k.total + ' · 24시간 내', cls: '' },
       { lab: '시승', v: k.bookings, u: '건', h: '완료 ' + k.bookingsDone + ' · 예정 ' + (k.bookings - k.bookingsDone), cls: '' },
@@ -1918,7 +2159,7 @@ svg.ic.lg{width:18px; height:18px}
     if (act === 'care') { careDone(); return; }
     if (act === 'logadd') { doLogAdd(); return; }
     if (act === 'quicklog') { doQuickLog(el); return; }
-    if (act === 'clearall') { setFilter('all'); ui.q = ''; $('#qD').value = ''; $('#qM').value = ''; $('#qClearD').hidden = true; $('#qClearM').hidden = true; saveUi(); renderAll(); return; }
+    if (act === 'clearall') { flushMemo(); ui.filter = 'all'; ui.py = 'all'; ui.pm = 'all'; ui.q = ''; $('#qD').value = ''; $('#qM').value = ''; $('#qClearD').hidden = true; $('#qClearM').hidden = true; saveUi(); renderAll(); return; }
     if (act === 'reset') { doReset(); return; }
   }
 
@@ -1927,6 +2168,12 @@ svg.ic.lg{width:18px; height:18px}
     if (!t || !t.closest) return;
     if (t.id === 'mask') { closeModal(); return; }
     if (t.closest('.stsel')) return; // <select> handles change
+    if (t.closest('#ymPrev')) { stepMonth(-1); return; }
+    if (t.closest('#ymNext')) { stepMonth(1); return; }
+    if (t.closest('#ymAll')) { setPeriod(ui.py, 'all'); return; }
+    if (t.closest('#ymLabel')) { var pn = new Date(); setPeriod(String(pn.getFullYear()), pn.getMonth() + 1); return; }
+    var mchipEl = t.closest('.mchip[data-month]');
+    if (mchipEl) { setPeriod(ui.py, +mchipEl.getAttribute('data-month')); return; }
     var actEl = t.closest('[data-act]');
     if (actEl) { handleAct(actEl); return; }
     var seg = t.closest('.seg-b[data-view]');
@@ -1944,6 +2191,11 @@ svg.ic.lg{width:18px; height:18px}
   document.addEventListener('change', function (e) {
     var s = e.target.closest ? e.target.closest('.stsel') : null;
     if (s) { flushMemo(); setStage(s.getAttribute('data-id'), +s.value); return; }
+    if (e.target && e.target.id === 'ymYear') {
+      var yv = e.target.value;
+      if (yv === 'all') setPeriod('all', 'all'); else setPeriod(yv, ui.pm);
+      return;
+    }
     if (e.target && e.target.id === 'sort') { flushMemo(); ui.sort = e.target.value; saveUi(); renderList(); renderBoard(); return; }
   });
 
@@ -2009,6 +2261,7 @@ svg.ic.lg{width:18px; height:18px}
   function init() {
     db = load(); ui = db.ui || {};
     if (!ui.tab) ui.tab = 'memo';
+    initPeriod(ui);
     var had = false;
     try { had = !!localStorage.getItem(KEY); } catch (e) {}
     if (!had) saveUi(); // persist the seed on first open so fdp:crm:v1 always exists
