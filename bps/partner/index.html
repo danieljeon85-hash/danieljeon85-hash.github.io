@@ -99,7 +99,7 @@ input:focus{ outline:none; }
 
 .codechip{
   display:inline-flex; align-items:center; gap:4px; flex:none;
-  min-height:32px; padding:0 12px; border-radius:999px;
+  min-height:40px; padding:0 13px; border-radius:999px;
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
   color:#DCE7F5; font-size:12px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
   transition:background .15s ease, transform .1s ease;
@@ -167,7 +167,7 @@ body[data-view="room"] .wrap{ margin-top:0; max-width:720px; padding:12px 16px 0
 .ds-t b{ font-size:14.5px; font-weight:700; letter-spacing:-.02em; color:var(--ink); overflow-wrap:anywhere; }
 .ds-t span{ font-size:11px; font-weight:600; color:var(--sub); }
 .ds-t span b{ font-size:11px; font-weight:700; color:#33455F; letter-spacing:.02em; }
-.ds-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:0 12px; border-radius:10px; background:#fff; border:1px solid var(--line); color:#33455F; font-size:12px; font-weight:700; white-space:nowrap; }
+.ds-btn{ flex:none; display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 13px; border-radius:10px; background:#fff; border:1px solid var(--line); color:#33455F; font-size:12px; font-weight:700; white-space:nowrap; }
 .ds-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .ds-btn:disabled{ opacity:.55; }
 .ds-btn:active{ transform:scale(.97); }
@@ -198,14 +198,17 @@ body[data-view="room"] .wrap{ margin-top:0; max-width:720px; padding:12px 16px 0
 .tag{ display:inline-flex; align-items:center; min-height:24px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--fill); color:#42536B; border:1px solid var(--line-soft); white-space:nowrap; line-height:1.2; }
 .tag.ok{ background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink); }
 .tag.warn{ background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink); }
-.tag.hope{ background:var(--cobalt-weak); border-color:#CFE0F7; color:var(--cobalt-ink); }
-.tag.due{ background:#fff; border-color:#C6D1DF; color:#26364D; }
+.tag.hope{ background:var(--cobalt-weak); border-color:#B9D2F5; color:var(--cobalt-ink); font-weight:700; font-size:12px; }
+.tag.due{ background:#fff; border-color:#8FA0B6; color:var(--ink); font-weight:700; font-size:12px; }
 
 .lc-more{ border-top:1px solid var(--line-soft); margin-top:1px; }
-.lc-more > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:32px; font-size:11.5px; font-weight:600; color:#67768B; }
+.lc-more > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:40px; font-size:11.5px; font-weight:600; color:#67768B; }
 .lc-more > summary::-webkit-details-marker{ display:none; }
-.lc-more > summary::after{ content:"▾"; font-size:10px; color:#8FA0B6; transition:transform .15s; }
+.lc-more > summary > span:first-child{ flex:none; white-space:nowrap; }
+.lc-more > summary::after{ content:"▾"; font-size:10px; color:#8FA0B6; transition:transform .15s; flex:none; }
 .lc-more[open] > summary::after{ transform:rotate(180deg); }
+.lc-morepv{ flex:1 1 auto; min-width:0; font-size:11px; font-weight:500; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; }
+.lc-more[open] .lc-morepv{ display:none; }
 .lc-morebody{ padding:0 0 8px; display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:500; line-height:1.55; color:#42536B; }
 .lc-morebody b{ font-weight:700; color:#26364D; margin-right:4px; }
 
@@ -274,7 +277,7 @@ body[data-view="room"] .wrap{ margin-top:0; max-width:720px; padding:12px 16px 0
 .demobar{ display:flex; align-items:center; gap:9px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:10px; padding:9px 10px 9px 12px; font-size:12px; font-weight:700; line-height:1.45; }
 .demobar > div{ flex:1; min-width:0; }
 .demobar small{ display:block; font-size:11px; font-weight:600; opacity:.9; }
-.demobar .x{ flex:none; min-height:34px; padding:0 11px; border-radius:8px; background:#fff; border:1px solid #E6CB8C; color:var(--amber-ink); font-size:11.5px; font-weight:700; white-space:nowrap; }
+.demobar .x{ flex:none; min-height:40px; padding:0 12px; border-radius:8px; background:#fff; border:1px solid #E6CB8C; color:var(--amber-ink); font-size:11.5px; font-weight:700; white-space:nowrap; }
 
 /* ───────── Contact strip + footer ───────── */
 .contact{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
@@ -286,7 +289,7 @@ body[data-view="room"] .wrap{ margin-top:0; max-width:720px; padding:12px 16px 0
 .ct-t span{ font-size:11.5px; font-weight:600; color:var(--sub); white-space:nowrap; }
 .ct-t .ct-fax{ color:var(--muted); font-variant-numeric:tabular-nums lining-nums; }
 .ct-actions{ display:flex; gap:6px; flex:none; }
-.ct-btn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:40px; padding:0 13px; border-radius:10px; font-size:12.5px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); white-space:nowrap; transition:transform .08s ease; }
+.ct-btn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:0 14px; border-radius:10px; font-size:12.5px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); white-space:nowrap; transition:transform .08s ease; }
 .ct-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .ct-btn.primary{ background:var(--obsidian); border-color:var(--obsidian); color:#fff; }
 .ct-btn:active{ transform:scale(.97); }
@@ -398,7 +401,6 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
       <p class="step-err" id="gateErr" hidden></p>
       <button type="button" class="btn primary big" id="gateBtn"><span>입장하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
       <p class="hero-note">한 번 입장한 기기에서는 다음부터 바로 열려요 · 번호를 모르시면 담당자에게 문의해 주세요.</p>
-      <div class="gate-blind">🔒 블라인드 입찰 · 내 입찰가만 표시</div>
     </div>
   </section>
 
@@ -420,7 +422,7 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     <section class="panel" id="panelOpen" data-panel="open" role="tabpanel" aria-label="입찰 중">
       <div class="panel-head">
         <h2>입찰 중 <span class="count" id="cntOpen">0</span></h2>
-        <span class="blindpill">🔒 블라인드 입찰 · 내 입찰가만 표시</span>
+        <span class="blindpill">🔒 블라인드 · 내 입찰가만 표시</span>
       </div>
       <div class="listings" id="listOpen"></div>
     </section>
@@ -657,15 +659,16 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     var o = parseOptions(l.options), n = parseNote(l.target_note);
     var t = '';
     var acc = String(l.accident_history || '').trim() || o.ins;
+    var dl = deadlineLabel(n.deadline);
+    /* 우선순위: 희망가 · 마감 → 사고 이력 → 결제 → 지역 */
+    if (n.hope) t += '<span class="tag hope">' + FDP.esc(n.hope) + '</span>';
+    if (dl) t += '<span class="tag due">' + FDP.esc(dl) + '</span>';
     if (acc) {
       var clean = /무사고|없음|0\s*회/.test(acc) && !/교환|판금|수리|사고/.test(acc.replace(/무사고/g, ''));
       t += '<span class="tag ' + (clean ? 'ok' : 'warn') + '">' + FDP.esc(acc) + '</span>';
     }
     if (o.fin) t += '<span class="tag">' + FDP.esc(o.fin) + '</span>';
     if (l.region) t += '<span class="tag">' + FDP.esc(l.region) + '</span>';
-    if (n.hope) t += '<span class="tag hope">' + FDP.esc(n.hope) + '</span>';
-    var dl = deadlineLabel(n.deadline);
-    if (dl) t += '<span class="tag due">' + FDP.esc(dl) + '</span>';
     return t;
   }
 
@@ -686,23 +689,22 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     if (n.prev) rows.push('<div><b>이전 주행</b>' + FDP.esc(n.prev) + '</div>');
     if (!l.demo && l.id) rows.push('<div><b>매물번호</b>' + FDP.esc(l.id) + '</div>');
     if (!rows.length) return '';
-    return '<details class="lc-more"><summary>옵션 · 상세 정보</summary><div class="lc-morebody">' + rows.join('') + '</div></details>';
+    var pv = o.opts ? String(o.opts).replace(/\s+/g, ' ') : '';
+    return '<details class="lc-more"><summary><span>옵션 · 상세 정보</span>' + (pv ? '<span class="lc-morepv">' + FDP.esc(pv) + '</span>' : '') + '</summary><div class="lc-morebody">' + rows.join('') + '</div></details>';
   }
 
   function bidBoxHtml(l, bid, demo) {
     var has = !!bid;
     var priceMan = has ? String(Math.round(Number(bid.bid_price) / 10000)) : '';
     var memoVal = has ? String(bid.memo || '') : '';
-    var mybid;
+    var mybid = '';
     if (has) {
       mybid = '<div class="mybid"><div class="mb-l"><span class="k">' + (demo ? '예시 입찰가' : '내 현재 입찰가') + '</span>' +
         '<small class="t">' + FDP.esc(shortTime(bid.created_at)) + (demo ? '' : ' 수정') + '</small></div>' +
         '<b class="v">' + FDP.esc(FDP.fmtMan(bid.bid_price)) + '</b></div>';
-    } else {
-      mybid = '<div class="mybid none">아직 입찰 전 · 아래에서 입찰가를 입력해 주세요</div>';
     }
     return '' +
-      '<div class="bidbox">' +
+      '<div class="bidbox"' + (has ? ' data-bid-man="' + FDP.esc(priceMan) + '"' : '') + '>' +
         mybid +
         '<div class="pricerow">' +
           '<div class="plabel"><span class="pl-k">입찰가 <em>(만원)</em></span><span class="pprev"></span></div>' +
@@ -736,8 +738,8 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
         '<h3 class="lc-model">' + FDP.esc(l.brand_model) + '</h3>' +
         '<p class="lc-line">' + summaryHtml(l) + '</p>' +
         '<div class="lc-tags">' + tagsHtml(l) + '</div>' +
-        moreHtml(l) +
         bidBoxHtml(l, bid, isDemo) +
+        moreHtml(l) +
       '</article>';
   }
 
@@ -908,6 +910,8 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
     var prevEl = $('.pprev', card);
     var errEl = $('.biderr', card);
     var btn = $('.bidbtn', card);
+    var bidBoxEl = $('.bidbox', card);
+    var bidMan = bidBoxEl ? Number(bidBoxEl.getAttribute('data-bid-man') || 0) : 0;
     var steps = $$('.step', card);
     if (!priceEl || !btn) return;
 
@@ -919,7 +923,7 @@ body[data-view="room"] .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); 
 
     function update() {
       var man = manOf();
-      prevEl.textContent = man > 0 ? ('= ' + man.toLocaleString('ko-KR') + '만 원') : '';
+      prevEl.textContent = (man > 0 && man !== bidMan) ? ('= ' + man.toLocaleString('ko-KR') + '만 원') : '';
       for (var i = 0; i < steps.length; i++) steps[i].disabled = !(man > 0);
     }
 
