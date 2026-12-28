@@ -6041,45 +6041,56 @@ function listCsvText(){
 }
 function listReportBody(){
   var isRec = state.listFilter === '최근 조회';
+  var LIST_MAX = 12; /* STRICT A4 1-PAGE RULE (2026-12-28): 보관함 기록 인쇄는 최신 12건까지 */
   var h = '<h1>올브랜드 중고차 보관함 · ' + (isRec ? '최근 조회 기록' : '매입 검토 보관함') + '</h1>';
   h += '<p class="sub">' + esc(nowStr()) + ' 기준 · 담당 ' + esc(getProfile()) + (isRec && state.recBy !== '전체' ? ' · 필터 ' + esc(state.recBy) : '') + '</p>';
   if (isRec) {
-    var recs = visibleRecords();
-    h += '<table class="kv"><tr><th>시각 · 담당</th><th>차량</th><th>연식 · 주행</th><th>매입 / 판매</th><th>순마진</th><th>최대 권장</th></tr>';
+    var recsAll = visibleRecords();
+    var recs = recsAll.slice(0, LIST_MAX);
+    h += '<table class="kv list rec"><tr><th>시각 · 담당</th><th>차량</th><th>연식 · 주행</th><th>매입 / 판매</th><th>순마진</th><th>최대 권장</th></tr>';
     recs.forEach(function(rc){
       if (rc.mode === 'bps') {
         h += '<tr><td>' + esc((rc.at || '') + ' · ' + (rc.by || '')) + '</td><td>[BPS] ' + esc([rc.plate, rc.brand, rc.model, rc.trim].filter(Boolean).join(' ')) + '</td><td>' + esc(rc.year + '년 · ' + fmtInt(rc.mileage) + 'km') + '</td><td>' + wfmt(rc.buy) + '원 / ' + wfmt(rc.sale) + '원</td><td>' + wfmt(rc.margin) + '원 (' + pct1(rc.rate) + '%)</td><td>수당 ' + wfmt(rc.totalAllowance) + '원</td></tr>';
         return;
       }
-      h += '<tr><td>' + esc((rc.at || '') + ' · ' + (rc.by || '')) + '</td><td>' + esc([rc.plate, rc.brand, rc.model, rc.trim].filter(Boolean).join(' ')) + '</td><td>' + esc(rc.year + '년 · ' + fmtInt(rc.mileage) + 'km') + '</td><td>' + fmt(rc.buy) + ' / ' + fmt(rc.sale) + '</td><td>' + fmt(rc.margin) + '만 (' + pct1(rc.rate) + '%)</td><td>' + fmt(rc.maxBuy) + '</td></tr>';
+      h += '<tr><td>' + esc((rc.at || '') + ' · ' + (rc.by || '')) + '</td><td>' + esc([rc.plate, rc.brand, rc.model, rc.trim].filter(Boolean).join(' ')) + '</td><td>' + esc(rc.year + '년 · ' + fmtInt(rc.mileage) + 'km') + '</td><td>' + fmt(rc.buy) + ' / ' + fmt(rc.sale) + '</td><td>' + fmt(rc.margin) + '만 (' + pct1(rc.rate) + '%)</td><td>' + esc(String(rc.maxBuy == null ? '' : String(rc.maxBuy).slice(0, 24))) + '</td></tr>';
     });
-    h += '</table><p class="note">최근 조회 기록은 조회·저장할 때 자동으로 쌓이며 최대 50건까지 보관합니다.</p>';
+    h += '</table><p class="note">최근 조회 기록은 조회·저장할 때 자동으로 쌓이며 최대 50건까지 보관합니다.' + (recsAll.length > LIST_MAX ? ' ※ 이 인쇄본은 최신 ' + LIST_MAX + '건만 표시합니다 (전체 ' + recsAll.length + '건 · 전체 목록은 화면·CSV에서 확인).' : '') + '</p>';
   } else {
-    var items = visibleItems();
-    h += '<table class="kv"><tr><th>상태</th><th>차량</th><th>연식 · 주행</th><th>매입 / 판매</th><th>순마진</th><th>메모</th></tr>';
+    var itemsAll = visibleItems();
+    var items = itemsAll.slice(0, LIST_MAX);
+    h += '<table class="kv list items"><tr><th>상태</th><th>차량</th><th>연식 · 주행</th><th>매입 / 판매</th><th>순마진</th><th>메모</th></tr>';
     items.forEach(function(it){
+      var memoShort = String(it.memo || '').slice(0, 48) + (String(it.memo || '').length > 48 ? '…' : '');
       if (it.mode === 'bps') {
-        h += '<tr><td>' + esc(it.status || '검토중') + '</td><td>[BPS] ' + esc([it.plate, it.brand, it.model, it.trim].filter(Boolean).join(' ')) + ' · ' + esc(it.type || '') + '</td><td>' + esc(it.year + '년 · ' + fmtInt(it.mileage) + 'km') + '</td><td>' + wfmt(it.buy) + '원 / ' + wfmt(it.sale) + '원</td><td>' + wfmt(it.margin) + '원 (' + pct1(it.rate) + '%)</td><td>' + esc(it.memo || '') + '</td></tr>';
+        h += '<tr><td>' + esc(it.status || '검토중') + '</td><td>[BPS] ' + esc([it.plate, it.brand, it.model, it.trim].filter(Boolean).join(' ')) + ' · ' + esc(it.type || '') + '</td><td>' + esc(it.year + '년 · ' + fmtInt(it.mileage) + 'km') + '</td><td>' + wfmt(it.buy) + '원 / ' + wfmt(it.sale) + '원</td><td>' + wfmt(it.margin) + '원 (' + pct1(it.rate) + '%)</td><td>' + esc(memoShort) + '</td></tr>';
         return;
       }
-      h += '<tr><td>' + esc(it.status || '검토중') + '</td><td>' + esc([it.plate, it.brand, it.model, it.trim].filter(Boolean).join(' ')) + '</td><td>' + esc(it.year + '년 · ' + fmtInt(it.mileage) + 'km') + '</td><td>' + fmt(it.buy) + ' / ' + fmt(it.sale) + '</td><td>' + fmt(it.margin) + '만 (' + pct1(it.rate) + '%)</td><td>' + esc(it.memo || '') + '</td></tr>';
+      h += '<tr><td>' + esc(it.status || '검토중') + '</td><td>' + esc([it.plate, it.brand, it.model, it.trim].filter(Boolean).join(' ')) + '</td><td>' + esc(it.year + '년 · ' + fmtInt(it.mileage) + 'km') + '</td><td>' + fmt(it.buy) + ' / ' + fmt(it.sale) + '</td><td>' + fmt(it.margin) + '만 (' + pct1(it.rate) + '%)</td><td>' + esc(memoShort) + '</td></tr>';
     });
-    h += '</table>';
+    h += '</table>' + (itemsAll.length > LIST_MAX ? '<p class="note">※ 이 인쇄본은 최신 ' + LIST_MAX + '건만 표시합니다 (전체 ' + itemsAll.length + '건 · 전체 목록은 화면·CSV에서 확인).</p>' : '');
   }
   return h;
 }
 function printDocHtml(title, bodyHtml){
-  var css = '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:12px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+  /* STRICT A4 1-PAGE RULE (2026-12-28): 매입 산출서·시세 리포트·보관함 기록·BPS 마진 산출서·사실확인서는 최장 상태에서도 A4 정확히 1장(page_count === 1)에만 출력한다. */
+  var css = '@page{size:A4;margin:8mm 10mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:10px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
     + '.prtbar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#F2F4F6;border-bottom:1px solid #DDE2E8;padding:10px 12px}'
     + '.prt{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;padding:11px 22px;min-height:44px;cursor:pointer;font-family:inherit}'
     + '.prt:active{transform:scale(.97)}.prttip{font-size:11px;color:#4E5A68}'
-    + '.sheet{max-width:760px;margin:0 auto;padding:24px}'
-    + 'h1{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#555;font-size:11.5px;margin:0 0 14px}'
-    + 'h2{font-size:14px;margin:18px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #111}'
-    + '.kv{width:100%;border-collapse:collapse;margin:4px 0 8px}.kv th,.kv td{border:1px solid #CBD2DA;padding:6px 8px;text-align:left;vertical-align:top;font-size:11.5px}.kv th{background:#F4F6F8;width:30%;font-weight:700;white-space:nowrap}'
-    + '.big{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.big div{flex:1 1 120px;border:1px solid #CBD2DA;border-radius:8px;padding:8px 10px}.big span{display:block;font-size:10.5px;color:#555}.big b{font-size:16px}'
-    + 'p{margin:4px 0 8px}.note{color:#555;font-size:10.5px;margin-top:12px}'
-    + '@media print{.prtbar{display:none !important}.sheet{padding:0;max-width:none}}';
+    + '.sheet{max-width:760px;margin:0 auto;padding:20px 22px}'
+    + 'h1{font-size:17px;margin:0 0 2px;letter-spacing:-.02em;line-height:1.25}.sub{color:#555;font-size:9.5px;margin:0 0 8px}'
+    + 'h2{font-size:11.5px;margin:9px 0 3px;padding-bottom:2px;border-bottom:1.4px solid #111}'
+    + '.kv{width:100%;border-collapse:collapse;margin:2px 0 5px}.kv th,.kv td{border:1px solid #CBD2DA;padding:2.6px 6px;text-align:left;vertical-align:top;font-size:9.6px;line-height:1.4}.kv th{background:#F4F6F8;width:28%;font-weight:700;white-space:nowrap}'
+    + '.kv.list{table-layout:fixed}.kv.list th,.kv.list td{padding:2.2px 4px;font-size:8.8px;line-height:1.34;word-break:keep-all;overflow-wrap:anywhere}.kv.list th{width:auto;white-space:normal;background:#F4F6F8}'
+    + '.kv.list.rec th:nth-child(1){width:13%}.kv.list.rec th:nth-child(2){width:29%}.kv.list.rec th:nth-child(3){width:14%}.kv.list.rec th:nth-child(4){width:16%}.kv.list.rec th:nth-child(5){width:14%}.kv.list.rec th:nth-child(6){width:14%}'
+    + '.kv.list.items th:nth-child(1){width:9%}.kv.list.items th:nth-child(2){width:30%}.kv.list.items th:nth-child(3){width:14%}.kv.list.items th:nth-child(4){width:15%}.kv.list.items th:nth-child(5){width:12%}.kv.list.items th:nth-child(6){width:20%}'
+    + '.kv.quote{table-layout:fixed}.kv.quote th,.kv.quote td{font-size:9.2px;padding:2.3px 5px}.kv.quote th:nth-child(1){width:15%}.kv.quote th:nth-child(2){width:11%}.kv.quote th:nth-child(3){width:11%}.kv.quote th:nth-child(4){width:11%}.kv.quote th:nth-child(5){width:11%}.kv.quote th:nth-child(6){width:41%}.kv.quote th{width:auto}'
+    + '.kv.byyear{table-layout:fixed}.kv.byyear th,.kv.byyear td{font-size:9.2px;padding:2.3px 5px}.kv.byyear th:nth-child(1){width:11%}.kv.byyear th:nth-child(2){width:17%}.kv.byyear th:nth-child(3){width:40%}.kv.byyear th:nth-child(4){width:32%}.kv.byyear th{width:auto}'
+    + '.big{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.big div{flex:1 1 110px;border:1px solid #CBD2DA;border-radius:7px;padding:4px 7px}.big span{display:block;font-size:8.5px;color:#555;line-height:1.3}.big b{font-size:13px;line-height:1.3}'
+    + 'p{margin:2px 0 4px;font-size:9.8px}.note{color:#555;font-size:8.6px;margin-top:5px;line-height:1.4}'
+    + '.doc-form{font-size:13px;line-height:2}.doc-form h1{font-size:19px;margin-bottom:10px}.doc-form h2{font-size:13px;margin:16px 0 6px}.doc-form p{margin:4px 0;font-size:13px;line-height:1.9}'
+    + '@media print{.prtbar{display:none !important}.sheet{padding:0;max-width:none}tr,.big div,table{break-inside:avoid}}';
   return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + css + '</style></head><body>'
     + '<div class="prtbar"><button type="button" class="prt" onclick="window.print()">인쇄 / PDF 저장</button><span class="prttip">PC는 인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</span></div>'
     + '<div class="sheet">' + bodyHtml + '</div></body></html>';
@@ -6169,7 +6180,7 @@ function marketReportBody(){
     + '</table>';
   h += '<h2>시세 4대장</h2>';
   if (st) {
-    h += '<table class="kv"><tr><th>플랫폼</th><th>최저</th><th>중앙</th><th>최고</th><th>매물</th><th>업데이트 · 비고</th></tr>';
+    h += '<table class="kv quote"><tr><th>플랫폼</th><th>최저</th><th>중앙</th><th>최고</th><th>매물</th><th>업데이트 · 비고</th></tr>';
     PLATFORMS.forEach(function(p){
       var q = readQuote(p.key);
       if (!q) { h += '<tr><td>' + esc(p.name) + '</td><td colspan="5">시세 없음</td></tr>'; return; }
@@ -6181,7 +6192,7 @@ function marketReportBody(){
   }
   var by = getByYear();
   if (by && byYearMatches(d, by) && by.years) {
-    h += '<h2>연식별 실측 시세</h2><table class="kv"><tr><th>연식</th><th>기준 판매가</th><th>엔카 소매 호가(전 트림)</th><th>자동차365 딜러 매입 평균</th></tr>';
+    h += '<h2>연식별 실측 시세</h2><table class="kv byyear"><tr><th>연식</th><th>기준 판매가</th><th>엔카 소매 호가(전 트림)</th><th>자동차365 딜러 매입 평균</th></tr>';
     Object.keys(by.years).sort().forEach(function(y){
       var q = by.years[y] || {};
       h += '<tr><td>' + esc(y) + '년식</td><td>' + fmt(q.sale) + '만원</td><td>' + (q.enka ? fmt(q.enka.min) + '~' + fmt(q.enka.max) + '만원' + (num(q.enka.count) > 0 ? ' (' + fmtInt(q.enka.count) + '대)' : '') + (num(q.enka.basisKm) > 0 ? ' · ' + fmtInt(q.enka.basisKm) + 'km 기준' : '') : '—') + '</td><td>' + (q.car365 ? fmt(q.car365.avgBuy) + '만원 (' + fmtInt(q.car365.count) + '건)' : '—') + '</td></tr>';
@@ -6307,7 +6318,7 @@ function nonbizPrintBody(){
     if (/^\[.+\]$/.test(line)) out += '<h2>' + esc(line.replace(/^\[|\]$/g, '')) + '</h2>';
     else out += '<p style="margin:3px 0">' + esc(line) + '</p>';
   });
-  return '<h1>비사업용 사실확인서</h1>' + out;
+  return '<div class="doc-form"><h1>비사업용 사실확인서</h1>' + out + '</div>';
 }
 
 /* ---------- 기준 설정 ---------- */

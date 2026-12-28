@@ -520,6 +520,16 @@ input[type="range"]::-moz-range-track{ height:6px; border-radius:999px; backgrou
 input[type="range"]::-moz-range-progress{ height:6px; border-radius:999px; background:var(--cobalt); }
 input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid var(--cobalt); box-shadow:0 2px 6px rgba(11,31,58,.18); }
 .slider-scale{ display:flex; justify-content:space-between; font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:650; color:var(--muted); padding:0 2px; }
+.slider-head.second{ margin-top:10px; padding-top:10px; border-top:1px solid var(--line-soft); }
+.quick-row{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:2px; }
+.quick-pill{ height:36px; border-radius:9px; border:1px solid var(--line); background:#fff; font-family:inherit; font-size:12px; font-weight:750; color:var(--sub); white-space:nowrap; transition:background .12s, border-color .12s, color .12s; }
+.quick-pill[aria-pressed="true"]{ background:var(--cobalt-weak); border-color:#BBD3F5; color:var(--cobalt-ink); }
+.quick-pill:active{ transform:scale(.97); }
+.quick-input{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px; }
+.quick-input-lab{ font-size:11.5px; font-weight:700; color:var(--sub); }
+.quick-box{ flex:none; width:132px; }
+.quick-box input{ width:100%; height:38px; border:1px solid var(--line); border-radius:10px; background:var(--gray); padding:0 42px 0 10px; text-align:right; font-family:'Inter Tight','Pretendard'; font-size:13.5px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; }
+.quick-box input:focus{ background:#fff; border-color:#9DB9DF; box-shadow:0 0 0 3px rgba(28,105,212,.10); }
 .cash-note{
   margin-top:14px; padding:11px 12px; border-radius:12px; background:var(--gray); border:1px solid var(--line-soft);
   font-size:12px; font-weight:600; line-height:1.55; color:var(--sub);
@@ -683,8 +693,9 @@ input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:50
 /* ───────── Print sheet ───────── */
 .print-sheet{ display:none; }
 
+/* STRICT A4 1-PAGE RULE (2026-12-28): 간이 견적서(운용리스·금융리스·할부·현금 · 24~60개월 어느 조합이든)는 A4 정확히 1장(page_count === 1)에만 출력한다. */
 @media print{
-  @page{ size:A4; margin:12mm; }
+  @page{ size:A4; margin:8mm 10mm; }
   html, body{ background:#fff !important; width:auto; }
   .app, .toast{ display:none !important; }
   .print-sheet{

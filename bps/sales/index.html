@@ -1134,23 +1134,30 @@ details.adv[open]{ padding-bottom:12px; }
   }
 
   function docCss() {
-    return '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;color:#191F28;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-      '.page{max-width:760px;margin:0 auto;padding:22px 24px 30px}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #191F28;padding-bottom:10px;margin-bottom:18px}' +
-      '.top .brand{font-size:14pt;font-weight:800;letter-spacing:.02em}.top .brand small{display:block;font-size:8.5pt;font-weight:600;color:#6B7684;letter-spacing:0}' +
-      '.top .meta{font-size:8.5pt;color:#6B7684;text-align:right;line-height:1.5}h1{font-size:17pt;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}' +
-      '.lead{font-size:9.5pt;color:#6B7684;margin:0 0 16px}.box{border:1px solid #DDE2E8;border-radius:10px;padding:12px 14px;margin-bottom:12px}' +
-      '.box h2{font-size:10.5pt;font-weight:800;margin:0 0 8px}.veh b{font-size:13pt;display:block}.veh span{font-size:9.5pt;color:#4B5563}' +
-      'table{width:100%;border-collapse:collapse;font-size:9.8pt}td{padding:5px 0;vertical-align:top}td.k{color:#6B7684;width:44%}td.v{text-align:right;font-weight:700;white-space:nowrap}' +
-      'tr.sep td{border-top:1px solid #E5E8EB}tr.total td{border-top:2px solid #191F28;padding-top:9px;font-size:12pt;font-weight:800}' +
-      '.big{font-size:15pt;font-weight:800;color:#1D64D8;margin:6px 0 2px}.badge{display:inline-block;font-size:8pt;font-weight:700;padding:2px 7px;border-radius:99px;background:#F2F4F6;color:#5A6675;margin-left:5px;vertical-align:2px}' +
-      '.note{font-size:8.5pt;color:#6B7684;line-height:1.55;margin-top:10px}.sign{margin-top:18px;border-top:1px solid #DDE2E8;padding-top:10px;font-size:9.5pt}.sign b{font-size:11pt}' +
+    /* STRICT A4 1-PAGE RULE (2026-12-28): BPS 견적서·검수 리포트·차량 요약 문서는 모든 섹션을 펼친 최장 상태에서도 A4 정확히 1장(page_count === 1)에만 출력한다. */
+    return '@page{size:A4;margin:8mm 10mm}*{box-sizing:border-box}' +
+      'body{margin:0;color:#191F28;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9.6pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '.page{max-width:760px;margin:0 auto;padding:20px 22px 26px}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #191F28;padding-bottom:7px;margin-bottom:10px}' +
+      '.top .brand{font-size:13pt;font-weight:800;letter-spacing:.02em}.top .brand small{display:block;font-size:8pt;font-weight:600;color:#6B7684;letter-spacing:0}' +
+      '.top .meta{font-size:8pt;color:#6B7684;text-align:right;line-height:1.45}h1{font-size:15pt;font-weight:800;margin:0 0 2px;letter-spacing:-.02em;line-height:1.25}' +
+      '.lead{font-size:9pt;color:#6B7684;margin:0 0 9px}.box{border:1px solid #DDE2E8;border-radius:9px;padding:8px 11px;margin-bottom:7px;break-inside:avoid}' +
+      '.box h2{font-size:9.6pt;font-weight:800;margin:0 0 4px}.veh b{font-size:12pt;display:block;line-height:1.3}.veh span{font-size:9pt;color:#4B5563}' +
+      'table{width:100%;border-collapse:collapse;font-size:8.9pt}td{padding:2.5px 0;vertical-align:top;line-height:1.38}td.k{color:#6B7684;width:44%}td.v{text-align:right;font-weight:700;white-space:nowrap}' +
+      'tr.sep td{border-top:1px solid #E5E8EB}tr.total td{border-top:2px solid #191F28;padding-top:5px;font-size:10.8pt;font-weight:800}' +
+      '.big{font-size:14pt;font-weight:800;color:#1D64D8;margin:4px 0 2px}.badge{display:inline-block;font-size:7.5pt;font-weight:700;padding:1px 6px;border-radius:99px;background:#F2F4F6;color:#5A6675;margin-left:5px;vertical-align:2px}' +
+      '.note{font-size:8pt;color:#6B7684;line-height:1.45;margin-top:6px}.sign{margin-top:10px;border-top:1px solid #DDE2E8;padding-top:7px;font-size:8.8pt;line-height:1.4}.sign b{font-size:10pt}' +
+      /* 차량 요약 문서(모든 섹션 펼침) 전용 밀도 규칙 — 1장 강제 */
+      '.doc-veh .top{padding-bottom:6px;margin-bottom:7px}.doc-veh h1{font-size:14pt}.doc-veh .lead{margin-bottom:6px}' +
+      '.doc-veh .box{padding:6px 10px;margin-bottom:5px}.doc-veh .box h2{font-size:9pt;margin:0 0 3px}' +
+      '.doc-veh table{font-size:8.4pt}.doc-veh td{padding:1.6px 0;line-height:1.32}.doc-veh td.k{width:36%}' +
+      '.doc-veh .veh b{font-size:11pt}.doc-veh .note{font-size:7.5pt;margin-top:2px;line-height:1.4}.doc-veh .sign{margin-top:7px;padding-top:5px;font-size:8.4pt}' +
       '.prtbar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#F2F4F6;border-bottom:1px solid #DDE2E8;padding:10px 12px}' +
       '.prt{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;padding:11px 22px;min-height:44px;cursor:pointer;font-family:inherit}' +
       '.prt:active{transform:scale(.97)}.prttip{font-size:11px;color:#4E5A68}' +
-      '@media print{.prtbar{display:none !important}.page{padding:0;max-width:none}}';
+      '@media print{.prtbar{display:none !important}.page{padding:0;max-width:none}.box,table,tr,.sign{break-inside:avoid}}';
   }
-  function docShell(title, body, printBtn) {
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + docCss() + '</style></head><body>' +
+  function docShell(title, body, printBtn, extraClass) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + docCss() + '</style></head><body' + (extraClass ? ' class="' + extraClass + '"' : '') + '>' +
       (printBtn ? '<div class="prtbar"><button type="button" class="prt" onclick="window.print()">인쇄 / PDF 저장</button><span class="prttip">PC는 인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</span></div>' : '') +
       '<div class="page">' + body + '</div></body></html>';
   }
@@ -1215,7 +1222,7 @@ details.adv[open]{ padding-bottom:12px; }
       '<div class="box"><h2>광고 링크</h2><table>' + adRows + '</table></div>' +
       (v.kind === 'incoming' ? '<div class="box"><h2>선점 · 상담 문의 메모</h2><p style="margin:0;font-size:9.8pt">' + esc(v.memo) + '</p></div>' : '') +
       '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
-    return docShell('BPS 차량 요약 · ' + v.plate, body, true);
+    return docShell('BPS 차량 요약 · ' + v.plate, body, true, 'doc-veh');
   }
 
   /* ============================== clipboard & download ============================== */

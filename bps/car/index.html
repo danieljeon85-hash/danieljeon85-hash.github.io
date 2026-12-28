@@ -288,6 +288,17 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
 .rng::-moz-range-progress{ height:5px; border-radius:999px; background:var(--cobalt); }
 .rng::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:#fff; border:2px solid var(--navy); }
 .sl-scale{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--faint); font-weight:600; margin-top:-2px; }
+.ql-quick{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; }
+.qpill{ min-height:36px; border-radius:10px; border:1px solid var(--line); background:#fff; font-family:inherit; font-size:12px; font-weight:700; color:var(--sub); white-space:nowrap; transition:background .12s, border-color .12s, color .12s; }
+.qpill.on{ background:var(--cobalt-weak); border-color:#BBD3F5; color:var(--cobalt-ink); }
+.qpill:active{ transform:scale(.97); }
+.qtype{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+.qtype-lab{ font-size:11.5px; font-weight:650; color:var(--muted); }
+.qtype-box{ display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:10px; background:#fff; padding:0 10px; height:38px; }
+.qtype-box input{ width:88px; border:0; outline:0; background:transparent; text-align:right; font-family:'Inter Tight','Pretendard'; font-size:14px; font-weight:750; color:var(--navy); font-variant-numeric:tabular-nums; }
+.qtype-box input::placeholder{ color:var(--faint); font-weight:600; }
+.qtype-box em{ font-style:normal; font-size:11px; font-weight:650; color:var(--muted); white-space:nowrap; }
+.qtype-box:focus-within{ border-color:#BBD3F5; box-shadow:0 0 0 3px rgba(49,130,246,.12); }
 .q-note{ margin-top:10px; font-size:11px; color:var(--muted); line-height:1.55; }
 .print-btn{ margin-top:12px; width:100%; min-height:46px; padding:0 10px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:13px; font-weight:750; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .12s ease-out, background .12s; }
 .print-btn:active{ transform:scale(.98); background:var(--gray); }
@@ -484,8 +495,9 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
 }
 
 /* ───────── Print · A4 single page ───────── */
+/* STRICT A4 1-PAGE RULE (2026-12-28): 매물 견적서(운용리스·금융리스·할부·현금 · 직접 입력 매물 · 24~60개월 어느 조합이든)는 A4 정확히 1장(page_count === 1)에만 출력한다. */
 @media print{
-  @page{ size:A4 portrait; margin:12mm; }
+  @page{ size:A4 portrait; margin:8mm 10mm; }
   html, body{ background:#fff !important; }
   body{ padding:0 !important; }
   body > *:not(#printSheet){ display:none !important; }
@@ -689,13 +701,33 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         <div class="q-rows" id="qRows"></div>
         <div class="sl" id="downWrap">
           <div class="sl-head"><span id="downLabel">보증금</span><b id="downVal">500만 원</b></div>
-          <input type="range" class="rng" id="downRange" min="0" max="14000000" step="500000" value="5000000" aria-label="보증금 조절">
+          <input type="range" class="rng" id="downRange" min="0" max="14000000" step="10000" value="5000000" aria-label="보증금 조절">
           <div class="sl-scale"><span>0</span><span id="downMax">최대 1,400만 원</span></div>
+          <div class="ql-quick" id="downPills" role="group" aria-label="보증금 비율 빠른 선택">
+            <button type="button" class="qpill" data-downpct="0">0%</button>
+            <button type="button" class="qpill" data-downpct="10">10%</button>
+            <button type="button" class="qpill" data-downpct="20">20%</button>
+            <button type="button" class="qpill" data-downpct="30">30%</button>
+          </div>
+          <label class="qtype" for="downInput">
+            <span class="qtype-lab" id="downInputLabel">보증금 직접 입력</span>
+            <span class="qtype-box"><input id="downInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="보증금 직접 입력 (만 원)"><em>만 원</em></span>
+          </label>
         </div>
         <div class="sl" id="monthsWrap">
           <div class="sl-head"><span>기간</span><b id="monthsVal">48개월</b></div>
-          <input type="range" class="rng" id="monthsRange" min="36" max="60" step="12" value="48" aria-label="기간 조절">
-          <div class="sl-scale"><span id="monthsMin">36개월</span><span id="monthsMax">60개월</span></div>
+          <input type="range" class="rng" id="monthsRange" min="24" max="60" step="1" value="48" aria-label="기간 조절">
+          <div class="sl-scale"><span id="monthsMin">24개월</span><span id="monthsMax">60개월</span></div>
+          <div class="ql-quick" id="monthPills" role="group" aria-label="기간 빠른 선택">
+            <button type="button" class="qpill" data-months="24">24개월</button>
+            <button type="button" class="qpill" data-months="36">36개월</button>
+            <button type="button" class="qpill" data-months="48">48개월</button>
+            <button type="button" class="qpill" data-months="60">60개월</button>
+          </div>
+          <label class="qtype" for="monthsInput">
+            <span class="qtype-lab">기간 직접 입력</span>
+            <span class="qtype-box"><input id="monthsInput" type="text" inputmode="numeric" autocomplete="off" placeholder="24~60" aria-label="기간 직접 입력 (개월)"><em>개월</em></span>
+          </label>
         </div>
         <div class="q-result">
           <div class="lab" id="qLab">월 예상 리스료</div>
@@ -1237,12 +1269,23 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
      구매 방식 정의
      ═════════════════════════════════════════════════════════ */
   var MODES = {
-    lease_op:    { label: '운용리스', rate: 0.064, months: [36, 48, 60], maxDownRate: 0.30, downLabel: '보증금' },
-    lease_fin:   { label: '금융리스', rate: 0.062, months: [36, 48, 60], maxDownRate: 0.30, downLabel: '보증금' },
+    lease_op:    { label: '운용리스', rate: 0.064, months: [24, 36, 48, 60], maxDownRate: 0.30, downLabel: '보증금' },
+    lease_fin:   { label: '금융리스', rate: 0.062, months: [24, 36, 48, 60], maxDownRate: 0.30, downLabel: '보증금' },
     installment: { label: '할부',     rate: 0.059, months: [24, 36, 48, 60], maxDownRate: 0.50, downLabel: '선수금' },
     cash:        { label: '현금',     rate: 0,     months: [], maxDownRate: 0, downLabel: '' }
   };
-  var RV_RATE = { 36: 0.50, 48: 0.45, 60: 0.38 };
+  var TERM_MIN = 24, TERM_MAX = 60;
+  /* 예상 잔존가치 기준점 — 24개월 58% → 36개월 50% → 48개월 45% → 60개월 38% (사이 개월은 구간별 선형 보간 · 간이 예시) */
+  var RV_ANCHORS = [[24, 0.58], [36, 0.50], [48, 0.45], [60, 0.38]];
+  function rvRateFor(n) {
+    var m = clamp(Math.round(Number(n) || 48), TERM_MIN, TERM_MAX);
+    for (var i = 0; i < RV_ANCHORS.length - 1; i++) {
+      var a = RV_ANCHORS[i], b = RV_ANCHORS[i + 1];
+      if (m <= b[0]) return Math.round((a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0])) * 1000) / 1000;
+    }
+    return RV_ANCHORS[RV_ANCHORS.length - 1][1];
+  }
+  function pctLabel(r) { var p = Math.round(r * 1000) / 10; return (p % 1 === 0 ? String(p) : p.toFixed(1)); }
   var REG_FEE = 50000;
   var BASE_NOTE = '취득세 7%는 승용차 기준 간이 안내이며 지자체·감면에 따라 달라질 수 있습니다. 실제 등록비·보험료·금리는 심사 후 확정됩니다.';
   var LEASE_NOTE = '취득세·등록 실비는 리스료에 포함 가정한 간이 계산입니다. ' + BASE_NOTE;
@@ -1314,12 +1357,23 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
   function maxDown(price, mode) {
     var m = MODES[mode];
     if (!m || !m.maxDownRate) return 0;
-    return Math.floor(price * m.maxDownRate / 500000) * 500000;
+    return Math.floor(price * m.maxDownRate / 10000) * 10000;
   }
   function defaultDown(price, mode) {
     var mx = maxDown(price, mode);
     if (!mx) return 0;
-    return clamp(snapDown(price * 0.10, 500000), 0, mx);
+    return clamp(Math.round(price * 0.10 / 10000) * 10000, 0, mx);
+  }
+  function setDown(v) {
+    if (state.mode === 'cash') return;
+    var mx = maxDown(car().price, state.mode);
+    state.down = clamp(Math.round((Number(v) || 0) / 10000) * 10000, 0, mx);
+    renderQuote();
+  }
+  function setMonths(v) {
+    if (state.mode === 'cash') return;
+    state.months = clamp(Math.round(Number(v) || 48), TERM_MIN, TERM_MAX);
+    renderQuote();
   }
 
   /* ═════════════════════════════════════════════════════════
@@ -1482,10 +1536,10 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         note: BASE_NOTE
       };
     }
-    var n = state.months;
+    var n = clamp(Math.round(state.months) || 48, TERM_MIN, TERM_MAX);
     var down = Math.min(state.down, maxDown(price, mode));
     if (mode === 'lease_op') {
-      var rvRate = RV_RATE[n] || 0.45;
+      var rvRate = rvRateFor(n);
       var rv = Math.round(price * rvRate / 10000) * 10000;
       var principal = price + tax + REG_FEE - down - rv;
       var m1 = roundK(pmt(principal, MODES.lease_op.rate, n));
@@ -1497,7 +1551,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
           ['취득세 (7% · 간이)', won(tax)],
           ['등록 실비 (약)', won(REG_FEE)],
           ['보증금', '− ' + won(down), 'minus'],
-          ['예상 잔존가치 (' + Math.round(rvRate * 100) + '%)', '− ' + won(rv), 'minus']
+          ['예상 잔존가치 (' + pctLabel(rvRate) + '%)', '− ' + won(rv), 'minus']
         ],
         lab: '월 예상 리스료',
         big: won(m1),
@@ -1563,26 +1617,40 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     $('monthsWrap').hidden = isCash;
     if (!isCash) {
       var mx = maxDown(price, mode);
-      var mn = m.months[0], mxs = m.months[m.months.length - 1];
       state.down = clamp(state.down, 0, mx);
-      if (state.months < mn || state.months > mxs) state.months = 48;
+      state.months = clamp(Math.round(state.months) || 48, TERM_MIN, TERM_MAX);
       var dr = $('downRange');
-      dr.min = '0'; dr.max = String(mx); dr.step = '500000'; dr.value = String(state.down);
+      dr.min = '0'; dr.max = String(mx); dr.step = '10000'; dr.value = String(state.down);
       dr.setAttribute('aria-valuetext', man(state.down));
       var dp = mx > 0 ? (state.down / mx * 100) : 0;
       dr.style.setProperty('--p', dp + '%');
       $('downLabel').textContent = m.downLabel;
       $('downVal').textContent = man(state.down);
-      $('downMax').textContent = '최대 ' + man(mx);
+      $('downMax').textContent = '최대 ' + man(mx) + ' (' + Math.round(m.maxDownRate * 100) + '%)';
+      $('downInputLabel').textContent = m.downLabel + ' 직접 입력';
+      var di = $('downInput');
+      if (document.activeElement !== di) di.value = Math.round(state.down / 10000).toLocaleString('ko-KR');
+      var dpills = document.querySelectorAll('#downPills .qpill');
+      for (var pi = 0; pi < dpills.length; pi++) {
+        var pct = Number(dpills[pi].getAttribute('data-downpct'));
+        var target = Math.round(price * pct / 100 / 10000) * 10000;
+        dpills[pi].classList.toggle('on', Math.abs(state.down - target) < 10000);
+      }
 
       var mr = $('monthsRange');
-      mr.min = String(mn); mr.max = String(mxs); mr.step = '12'; mr.value = String(state.months);
+      mr.min = String(TERM_MIN); mr.max = String(TERM_MAX); mr.step = '1'; mr.value = String(state.months);
       mr.setAttribute('aria-valuetext', state.months + '개월');
-      var mp = mxs > mn ? ((state.months - mn) / (mxs - mn) * 100) : 100;
+      var mp = (state.months - TERM_MIN) / (TERM_MAX - TERM_MIN) * 100;
       mr.style.setProperty('--p', mp + '%');
       $('monthsVal').textContent = state.months + '개월';
-      $('monthsMin').textContent = mn + '개월';
-      $('monthsMax').textContent = mxs + '개월';
+      $('monthsMin').textContent = TERM_MIN + '개월';
+      $('monthsMax').textContent = TERM_MAX + '개월';
+      var mi = $('monthsInput');
+      if (document.activeElement !== mi) mi.value = String(state.months);
+      var mpills = document.querySelectorAll('#monthPills .qpill');
+      for (var mq = 0; mq < mpills.length; mq++) {
+        mpills[mq].classList.toggle('on', Number(mpills[mq].getAttribute('data-months')) === state.months);
+      }
     }
     renderPrintSheet(q);
   }
@@ -2221,26 +2289,55 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
 
   // sliders
   $('downRange').addEventListener('input', function () {
-    var price = car().price;
-    var mx = maxDown(price, state.mode);
-    var v = clamp(Number(this.value) || 0, 0, mx);
-    state.down = v;
-    var dp = mx > 0 ? (v / mx * 100) : 0;
-    this.style.setProperty('--p', dp + '%');
-    this.setAttribute('aria-valuetext', man(v));
-    $('downVal').textContent = man(v);
-    renderQuote();
+    setDown(Number(this.value));
   });
   $('monthsRange').addEventListener('input', function () {
-    var m = MODES[state.mode];
-    var mn = m.months[0], mxs = m.months[m.months.length - 1];
-    var v = clamp(Number(this.value) || 48, mn, mxs);
-    state.months = v;
-    var mp = mxs > mn ? ((v - mn) / (mxs - mn) * 100) : 100;
-    this.style.setProperty('--p', mp + '%');
-    this.setAttribute('aria-valuetext', v + '개월');
-    $('monthsVal').textContent = v + '개월';
+    setMonths(Number(this.value));
+  });
+
+  // 보증금 · 선수금 빠른 선택(0/10/20/30%) · 직접 입력(만 원)
+  $('downPills').addEventListener('click', function (e) {
+    var b = e.target.closest('.qpill');
+    if (!b || state.mode === 'cash') return;
+    var pct = Number(b.getAttribute('data-downpct'));
+    var target = Math.round(car().price * pct / 100 / 10000) * 10000;
+    $('downInput').value = Math.round(target / 10000).toLocaleString('ko-KR');
+    setDown(target);
+  });
+  $('downInput').addEventListener('input', function () {
+    var digits = this.value.replace(/[^0-9]/g, '');
+    if (digits === '' || state.mode === 'cash') return;
+    var mxMan = Math.round(maxDown(car().price, state.mode) / 10000);
+    setDown(Math.min(Number(digits), mxMan) * 10000);
+  });
+  $('downInput').addEventListener('blur', function () {
+    this.value = Math.round(state.down / 10000).toLocaleString('ko-KR');
     renderQuote();
+  });
+  $('downInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
+  });
+
+  // 기간 빠른 선택(24/36/48/60개월) · 직접 입력(24~60개월)
+  $('monthPills').addEventListener('click', function (e) {
+    var b = e.target.closest('.qpill');
+    if (!b || state.mode === 'cash') return;
+    var v = Number(b.getAttribute('data-months'));
+    $('monthsInput').value = String(v);
+    setMonths(v);
+  });
+  $('monthsInput').addEventListener('input', function () {
+    var digits = this.value.replace(/[^0-9]/g, '');
+    if (digits === '' || state.mode === 'cash') return;
+    var v = Number(digits);
+    if (v >= TERM_MIN && v <= TERM_MAX) setMonths(v);
+  });
+  $('monthsInput').addEventListener('blur', function () {
+    this.value = String(state.months);
+    renderQuote();
+  });
+  $('monthsInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
   });
 
   // print + BMW Financial 심사 요청

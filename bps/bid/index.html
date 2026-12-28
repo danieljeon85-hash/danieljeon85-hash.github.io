@@ -1356,18 +1356,21 @@ function setTab(tab){
    - 팝업이 막히면 HTML 파일 다운로드로 대체
    ============================================================ */
 function bidPrintCss(){
-  return '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#191F28;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:12px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+  /* STRICT A4 1-PAGE RULE (2026-12-28): 입찰가 산출서·입찰 일지 PDF는 최장 상태에서도 A4 정확히 1장(page_count === 1)에만 출력한다. */
+  return '@page{size:A4;margin:8mm 10mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#191F28;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:10px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
     + '.prtbar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#F2F4F6;border-bottom:1px solid #DDE2E8;padding:10px 12px}'
     + '.prt{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;padding:11px 22px;min-height:44px;cursor:pointer;font-family:inherit}'
     + '.prt:active{transform:scale(.97)}.prttip{font-size:11px;color:#4E5A68}'
-    + '.sheet{max-width:760px;margin:0 auto;padding:24px}'
-    + 'h1{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:#555;font-size:11.5px;margin:0 0 14px}'
-    + 'h2{font-size:14px;margin:18px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #191F28}'
-    + '.kv{width:100%;border-collapse:collapse;margin:4px 0 8px}.kv th,.kv td{border:1px solid #CBD2DA;padding:6px 8px;text-align:left;vertical-align:top;font-size:11.5px}.kv th{background:#F4F6F8;width:30%;font-weight:700;white-space:nowrap}'
-    + '.big{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.big div{flex:1 1 120px;border:1px solid #CBD2DA;border-radius:8px;padding:8px 10px}.big span{display:block;font-size:10.5px;color:#555}.big b{font-size:16px}'
-    + '.tb2{width:100%;border-collapse:collapse;margin:4px 0 10px}.tb2 th,.tb2 td{border:1px solid #CBD2DA;padding:6px 8px;text-align:left;vertical-align:top;font-size:11px}.tb2 th{background:#F4F6F8;font-weight:700;white-space:nowrap}'
-    + 'p{margin:4px 0 8px}.note{color:#555;font-size:10.5px;margin-top:12px}'
-    + '@media print{.prtbar{display:none !important}.sheet{padding:0;max-width:none}}';
+    + '.sheet{max-width:760px;margin:0 auto;padding:20px 22px}'
+    + 'h1{font-size:17px;margin:0 0 2px;letter-spacing:-.02em;line-height:1.25}.sub{color:#555;font-size:9.5px;margin:0 0 8px}'
+    + 'h2{font-size:11.5px;margin:9px 0 3px;padding-bottom:2px;border-bottom:1.4px solid #191F28}'
+    + '.kv{width:100%;border-collapse:collapse;margin:2px 0 5px}.kv th,.kv td{border:1px solid #CBD2DA;padding:2.6px 6px;text-align:left;vertical-align:top;font-size:9.6px;line-height:1.4}.kv th{background:#F4F6F8;width:28%;font-weight:700;white-space:nowrap}'
+    + '.big{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.big div{flex:1 1 110px;border:1px solid #CBD2DA;border-radius:7px;padding:4px 7px}.big span{display:block;font-size:8.5px;color:#555;line-height:1.3}.big b{font-size:13px;line-height:1.3}'
+    + '.tb2{width:100%;border-collapse:collapse;margin:2px 0 5px}.tb2 th,.tb2 td{border:1px solid #CBD2DA;padding:2.2px 5px;text-align:left;vertical-align:top;font-size:9px;line-height:1.36;word-break:keep-all;overflow-wrap:anywhere}.tb2 th{background:#F4F6F8;font-weight:700;white-space:nowrap}'
+    + '.tb2.log{table-layout:fixed}.tb2.log th,.tb2.log td{padding:2.2px 4px;font-size:8.8px;line-height:1.34}'
+    + '.tb2.log th:nth-child(1){width:4%}.tb2.log th:nth-child(2){width:12%}.tb2.log th:nth-child(3){width:22%}.tb2.log th:nth-child(4){width:11%}.tb2.log th:nth-child(5){width:8%}.tb2.log th:nth-child(6){width:11%}.tb2.log th:nth-child(7){width:9%}.tb2.log th:nth-child(8){width:23%}'
+    + 'p{margin:2px 0 4px;font-size:9.8px}.note{color:#555;font-size:8.6px;margin-top:5px;line-height:1.4}'
+    + '@media print{.prtbar{display:none !important}.sheet{padding:0;max-width:none}tr,.big div,table{break-inside:avoid}}';
 }
 function bidPrintHtml(title, bodyHtml){
   return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + bidPrintCss() + '</style></head><body>'
@@ -1433,23 +1436,25 @@ function bidCalcReportBody(){
   return h;
 }
 function bidLogReportBody(){
-  var recs = state.recs || [];
-  var s = summarize(recs);
-  var h = '<h1>BPS 입찰 일지</h1><p class="sub">' + ymd(new Date()) + ' 생성 · 총 ' + recs.length + '건</p>';
+  var all = state.recs || [];
+  var LOG_MAX = 20; /* STRICT A4 1-PAGE RULE (2026-12-28): 입찰 일지 인쇄는 최신 20건까지 */
+  var recs = all.slice(0, LOG_MAX);
+  var s = summarize(all);
+  var h = '<h1>BPS 입찰 일지</h1><p class="sub">' + ymd(new Date()) + ' 생성 · 총 ' + all.length + '건</p>';
   h += '<div class="big">'
-    + '<div><span>총 입찰</span><b>' + recs.length + '건</b></div>'
+    + '<div><span>총 입찰</span><b>' + all.length + '건</b></div>'
     + '<div><span>낙찰률</span><b>' + (s.rate == null ? '—' : pct1(s.rate)) + '</b></div>'
     + '<div><span>평균 갭</span><b>' + (s.avgGap == null ? '—' : fmtGap(s.avgGap)) + '</b></div></div>';
-  if (!recs.length){ h += '<p>아직 입찰 기록이 없습니다.</p>'; return h; }
-  h += '<table class="tb2"><tr><th>#</th><th>입찰 시각</th><th>차량 / 모델</th><th>내 입찰가</th><th>결과</th><th>최종 낙찰가</th><th>갭</th><th>메모</th></tr>';
+  if (!all.length){ h += '<p>아직 입찰 기록이 없습니다.</p>'; return h; }
+  h += '<table class="tb2 log"><tr><th>#</th><th>입찰 시각</th><th>차량 / 모델</th><th>내 입찰가</th><th>결과</th><th>최종 낙찰가</th><th>갭</th><th>메모</th></tr>';
   recs.forEach(function(r, i){
     var dte = parseDate(recAt(r));
     var when = dte ? (ymd(dte) + ' ' + pad2(dte.getHours()) + ':' + pad2(dte.getMinutes())) : recAt(r);
     var hf = hasFinal(r);
-    h += '<tr><td>' + (i + 1) + '</td><td>' + esc(when) + '</td><td>' + esc(r.model || '—') + '</td><td>' + won(r.bid) + '</td><td>' + esc(r.result || '대기중') + '</td><td>' + (hf ? won(r.final) : '—') + '</td><td>' + (hf ? fmtGap(gapOf(r)) : '—') + '</td><td>' + esc(r.memo || '') + '</td></tr>';
+    h += '<tr><td>' + (i + 1) + '</td><td>' + esc(when) + '</td><td>' + esc(r.model || '—') + '</td><td>' + won(r.bid) + '</td><td>' + esc(r.result || '대기중') + '</td><td>' + (hf ? won(r.final) : '—') + '</td><td>' + (hf ? fmtGap(gapOf(r)) : '—') + '</td><td>' + esc(String(r.memo || '').slice(0, 60)) + '</td></tr>';
   });
   h += '</table>';
-  h += '<p class="note">낙찰률 = 낙찰 ÷ (낙찰 + 미낙찰) · 평균 갭 = 최종 낙찰가 − 내 입찰가(최종가를 아는 결정 건만).</p>';
+  h += '<p class="note">낙찰률 = 낙찰 ÷ (낙찰 + 미낙찰) · 평균 갭 = 최종 낙찰가 − 내 입찰가(최종가를 아는 결정 건만).' + (all.length > LOG_MAX ? ' ※ 이 인쇄본은 최신 ' + LOG_MAX + '건만 표시합니다 (전체 ' + all.length + '건 · 전체 목록은 앱에서 확인).' : '') + '</p>';
   return h;
 }
 

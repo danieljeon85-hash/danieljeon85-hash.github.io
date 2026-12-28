@@ -250,14 +250,40 @@
                 <label for="depositRange">선납금</label>
                 <output id="depositOutput" for="depositRange">20% · 1,196만 원</output>
               </div>
-              <input id="depositRange" type="range" min="0" max="40" step="5" value="20" aria-label="선납금 비율">
-              <div class="slider-scale" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
-              <div class="slider-head">
+              <input id="depositRange" type="range" min="0" max="1794" step="1" value="1196" aria-label="선납금 조절 (만 원)">
+              <div class="slider-scale" aria-hidden="true"><span>0만 원</span><span id="depositMaxScale">최대 1,794만 원 (30%)</span></div>
+              <div class="quick-row" id="depositPills" role="group" aria-label="선납금 비율 빠른 선택">
+                <button class="quick-pill" type="button" data-deposit-pct="0">0%</button>
+                <button class="quick-pill" type="button" data-deposit-pct="10">10%</button>
+                <button class="quick-pill" type="button" data-deposit-pct="20">20%</button>
+                <button class="quick-pill" type="button" data-deposit-pct="30">30%</button>
+              </div>
+              <label class="quick-input" for="depositInput">
+                <span class="quick-input-lab">선납금 직접 입력</span>
+                <span class="input-wrap quick-box">
+                  <input id="depositInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="선납금 직접 입력 (만 원)">
+                  <span class="unit">만 원</span>
+                </span>
+              </label>
+              <div class="slider-head second">
                 <label for="termRange">기간</label>
                 <output id="termOutput" for="termRange">48개월</output>
               </div>
-              <input id="termRange" type="range" min="24" max="60" step="12" value="48" aria-label="견적 기간">
-              <div class="slider-scale" aria-hidden="true"><span>24개월</span><span>36</span><span>48</span><span>60개월</span></div>
+              <input id="termRange" type="range" min="24" max="60" step="1" value="48" aria-label="견적 기간 (개월)">
+              <div class="slider-scale" aria-hidden="true"><span>24개월</span><span>60개월</span></div>
+              <div class="quick-row" id="termPills" role="group" aria-label="기간 빠른 선택">
+                <button class="quick-pill" type="button" data-term="24">24개월</button>
+                <button class="quick-pill" type="button" data-term="36">36개월</button>
+                <button class="quick-pill" type="button" data-term="48">48개월</button>
+                <button class="quick-pill" type="button" data-term="60">60개월</button>
+              </div>
+              <label class="quick-input" for="termInput">
+                <span class="quick-input-lab">기간 직접 입력</span>
+                <span class="input-wrap quick-box">
+                  <input id="termInput" type="text" inputmode="numeric" autocomplete="off" placeholder="24~60" aria-label="기간 직접 입력 (개월)">
+                  <span class="unit">개월</span>
+                </span>
+              </label>
             </div>
             <div class="cash-note" id="cashNote" hidden>현금 구매는 선납금·기간 없이 차량가에 취득세와 등록 실비를 더해 계산합니다.</div>
             <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정</p>

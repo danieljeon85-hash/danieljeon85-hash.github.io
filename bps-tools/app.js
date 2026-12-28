@@ -56,12 +56,39 @@
     { name: '제주', fee: 350000 }
   ];
 
+  const TERM_MIN = 24;
+  const TERM_MAX = 60;
+  /* 잔존가치 기준점(24·36·48·60개월) — 사이 개월은 구간별 선형 보간 · 간이 예시 */
   const MODES = [
-    { id: 'lease', label: '운용리스', rate: 0.065, residual: 0.45, fine: '운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정' },
-    { id: 'finance', label: '금융리스', rate: 0.062, residual: 0.30, fine: '금융리스 간이 예시 · 연 6.2% · 만기 잔가 30% 가정' },
-    { id: 'installment', label: '할부', rate: 0.058, residual: 0, fine: '할부 간이 예시 · 연 5.8% · 원리금 균등상환 가정' },
-    { id: 'cash', label: '현금', rate: 0, residual: 0, fine: '현금 구매 간이 예시 · 차량가 + 취득세 + 등록 실비' }
+    { id: 'lease', label: '운용리스', rate: 0.065, residual: 0.45, maxDepositRate: 0.30, anchors: [[24, 0.58], [36, 0.50], [48, 0.45], [60, 0.38]] },
+    { id: 'finance', label: '금융리스', rate: 0.062, residual: 0.30, maxDepositRate: 0.30, anchors: [[24, 0.42], [36, 0.36], [48, 0.30], [60, 0.24]] },
+    { id: 'installment', label: '할부', rate: 0.058, residual: 0, maxDepositRate: 0.50, anchors: null },
+    { id: 'cash', label: '현금', rate: 0, residual: 0, maxDepositRate: 0, anchors: null }
   ];
+
+  function residualRateFor(mode, months) {
+    if (!mode || !mode.anchors) return 0;
+    const m = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(months) || 48)));
+    const a = mode.anchors;
+    for (let i = 0; i < a.length - 1; i += 1) {
+      if (m <= a[i + 1][0]) {
+        return Math.round((a[i][1] + (a[i + 1][1] - a[i][1]) * (m - a[i][0]) / (a[i + 1][0] - a[i][0])) * 1000) / 1000;
+      }
+    }
+    return a[a.length - 1][1];
+  }
+
+  function pctText(p) {
+    const r = Math.round((Number(p) || 0) * 10) / 10;
+    return r % 1 === 0 ? String(r) : r.toFixed(1);
+  }
+
+  function modeFineText(mode, months) {
+    if (mode.id === 'cash') return '현금 구매 간이 예시 · 차량가 + 취득세 + 등록 실비';
+    if (mode.id === 'installment') return '할부 간이 예시 · 연 5.8% · 원리금 균등상환 가정';
+    const rr = residualRateFor(mode, months);
+    return `${mode.label} 간이 예시 · 연 ${(mode.rate * 100).toFixed(1)}% · 만기 잔가 ${pctText(rr * 100)}% 가정`;
+  }
 
   const MARGIN_KEY_MAP = {
     purchase: 'mPurchase',
@@ -81,7 +108,8 @@
     year: 2024,
     region: '서울',
     mode: 'lease',
-    deposit: 20,
+    deposit: null,
+    depositMan: null,
     term: 48,
     memo: '',
     margin: { purchase: '', sale: '', recondition: '', transport: '', ad: '', fee: '' }
@@ -124,8 +152,13 @@
     cashNote: $('cashNote'),
     depositRange: $('depositRange'),
     depositOutput: $('depositOutput'),
+    depositInput: $('depositInput'),
+    depositPills: Array.from(document.querySelectorAll('#depositPills .quick-pill')),
+    depositMaxScale: $('depositMaxScale'),
     termRange: $('termRange'),
     termOutput: $('termOutput'),
+    termInput: $('termInput'),
+    termPills: Array.from(document.querySelectorAll('#termPills .quick-pill')),
     summaryBigLabel: $('summaryBigLabel'),
     summaryAmount: $('summaryAmount'),
     summarySub: $('summarySub'),
@@ -207,7 +240,10 @@
     } catch (err) {
       raw = null;
     }
-    if (!raw || typeof raw !== 'object') return base;
+    if (!raw || typeof raw !== 'object') {
+      base.depositMan = Math.round(base.priceMan * 0.20);
+      return base;
+    }
 
     if (raw.vehicleId === 'manual' || VEHICLES.some((v) => v.id === raw.vehicleId)) base.vehicleId = raw.vehicleId;
     if (typeof raw.manualName === 'string') base.manualName = raw.manualName.slice(0, 80);
@@ -221,11 +257,20 @@
     if (REGIONS.some((r) => r.name === raw.region)) base.region = raw.region;
     if (MODES.some((m) => m.id === raw.mode)) base.mode = raw.mode;
 
-    const rawDeposit = Number(raw.deposit);
-    if (Number.isFinite(rawDeposit)) base.deposit = Math.min(40, Math.max(0, Math.round(rawDeposit / 5) * 5));
+    const rawDepositMan = Number(raw.depositMan);
+    if (Number.isFinite(rawDepositMan) && rawDepositMan >= 0) {
+      base.depositMan = rawDepositMan;
+    } else {
+      // 구버전(비율 %) 저장값 → 만 원 금액으로 변환
+      const rawDeposit = Number(raw.deposit);
+      if (Number.isFinite(rawDeposit)) base.depositMan = base.priceMan * Math.min(40, Math.max(0, rawDeposit)) / 100;
+    }
+    if (base.depositMan == null) base.depositMan = base.priceMan * 0.20;
+    base.depositMan = Math.max(0, Math.round(Number(base.depositMan) || 0));
+    if (!Number.isFinite(Number(raw.term)) || Number(raw.term) <= 0) base.term = 48;
 
     const rawTerm = Number(raw.term);
-    if ([24, 36, 48, 60].includes(rawTerm)) base.term = rawTerm;
+    if (Number.isFinite(rawTerm)) base.term = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(rawTerm)));
 
     if (typeof raw.memo === 'string') base.memo = raw.memo.slice(0, 500);
 
@@ -430,10 +475,12 @@
     const tax = Math.round(price * 0.07 / 1000) * 1000;
     const reg = region.fee;
     const totalCost = price + tax + reg;
-    const months = Number(state.term) || 48;
-    const depositPct = Math.max(0, Math.min(40, Number(state.deposit) || 0));
-    const deposit = Math.round(price * depositPct / 100 / 10000) * 10000;
-    const residualRate = mode.residual || 0;
+    const months = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(state.term) || 48)));
+    const maxDepositMan = Math.max(0, Math.round(priceMan * (mode.maxDepositRate || 0)));
+    const depositMan = Math.max(0, Math.min(maxDepositMan, Math.round(Number(state.depositMan) || 0)));
+    const depositPct = priceMan > 0 ? Math.round((depositMan / priceMan) * 1000) / 10 : 0;
+    const deposit = Math.round(depositMan * 10000);
+    const residualRate = residualRateFor(mode, months);
     const residual = residualRate ? Math.round(price * residualRate / 10000) * 10000 : 0;
 
     let monthly = 0;
@@ -455,7 +502,7 @@
 
     return {
       priceMan, price, region, mode, tax, reg, totalCost,
-      months, depositPct, deposit, residualRate, residual, monthly, totalPeriod
+      months, depositPct, deposit, depositMan, maxDepositMan, residualRate, residual, monthly, totalPeriod
     };
   }
 
@@ -470,11 +517,11 @@
       rows.push({ k: '결제 방식', v: '현금' });
       rows.push({ k: '총 납부 예상', s: '취득세·등록 실비 포함', v: formatWon(q.totalCost), total: true });
     } else {
-      rows.push({ k: '선납금', s: `${q.depositPct}%`, v: `−${formatWon(q.deposit)}` });
+      rows.push({ k: '선납금', s: `${pctText(q.depositPct)}%`, v: `−${formatWon(q.deposit)}` });
       rows.push({ k: '구매 방식', s: `연 ${(q.mode.rate * 100).toFixed(1)}%`, v: q.mode.label });
       rows.push({ k: '기간', v: `${q.months}개월` });
       if (q.residual > 0) {
-        rows.push({ k: '만기 잔가 예상', s: `차량가의 ${Math.round(q.residualRate * 100)}%`, v: formatWon(q.residual) });
+        rows.push({ k: '만기 잔가 예상', s: `차량가의 ${pctText(q.residualRate * 100)}%`, v: formatWon(q.residual) });
       }
       rows.push({
         k: '기간 총 납입 예상',
@@ -496,7 +543,7 @@
       btn.setAttribute('aria-pressed', btn.dataset.mode === mode.id ? 'true' : 'false');
     });
     els.modeNote.textContent = mode.label;
-    els.modeFine.textContent = mode.fine;
+    els.modeFine.textContent = modeFineText(mode, state.term);
     const isCash = mode.id === 'cash';
     els.financeSliders.hidden = isCash;
     els.cashNote.hidden = !isCash;
@@ -562,6 +609,23 @@
     renderPrintSheet(q, getQuoteRows(q), q.price > 0);
   }
 
+  function syncQuickControls(q) {
+    if (state.depositMan !== q.depositMan) state.depositMan = q.depositMan;
+    if (state.term !== q.months) state.term = q.months;
+    els.depositPills.forEach((btn) => {
+      const pct = Number(btn.dataset.depositPct);
+      const target = Math.round(q.priceMan * pct / 100);
+      btn.setAttribute('aria-pressed', Math.abs(q.depositMan - target) < 1 ? 'true' : 'false');
+    });
+    els.termPills.forEach((btn) => {
+      btn.setAttribute('aria-pressed', Number(btn.dataset.term) === q.months ? 'true' : 'false');
+    });
+    if (document.activeElement !== els.depositInput) els.depositInput.value = q.depositMan.toLocaleString('ko-KR');
+    if (document.activeElement !== els.termInput) els.termInput.value = String(q.months);
+    els.depositRange.value = String(q.depositMan);
+    els.termRange.value = String(q.months);
+  }
+
   function syncQuoteControls() {
     els.vehicleSelect.value = state.vehicleId;
     const isManual = state.vehicleId === 'manual';
@@ -571,8 +635,6 @@
     els.yearInput.value = state.year ?? '';
     els.regionSelect.value = state.region;
     els.quoteMemo.value = state.memo ?? '';
-    els.depositRange.value = state.deposit;
-    els.termRange.value = state.term;
     els.modeBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
     });
@@ -588,10 +650,12 @@
     els.regionLabel.textContent = q.region.name;
     els.regPreview.textContent = `약 ${formatWon(q.reg)}`;
 
-    els.depositOutput.textContent = `${q.depositPct}% · ${formatManValue(q.deposit / 10000)}`;
+    els.depositOutput.textContent = `${pctText(q.depositPct)}% · ${formatManValue(q.depositMan)}`;
+    els.depositMaxScale.textContent = `최대 ${formatManValue(q.maxDepositMan)} (${Math.round((mode.maxDepositRate || 0) * 100)}%)`;
     els.termOutput.textContent = `${q.months}개월`;
-    setRangeFill(els.depositRange, (q.depositPct / 40) * 100);
-    setRangeFill(els.termRange, ((q.months - 24) / 36) * 100);
+    setRangeFill(els.depositRange, q.maxDepositMan > 0 ? (q.depositMan / q.maxDepositMan) * 100 : 0);
+    setRangeFill(els.termRange, ((q.months - TERM_MIN) / (TERM_MAX - TERM_MIN)) * 100);
+    syncQuickControls(q);
 
     const rows = renderSummaryRows(q);
     const isCash = mode.id === 'cash';
@@ -782,17 +846,69 @@
     });
 
     els.depositRange.addEventListener('input', () => {
-      state.deposit = Number(els.depositRange.value);
+      state.depositMan = Math.round(Number(els.depositRange.value) || 0);
       updateQuoteOutputs();
       saveState();
       markSaved();
     });
 
-    els.termRange.addEventListener('input', () => {
-      state.term = Number(els.termRange.value);
+    els.depositInput.addEventListener('input', () => {
+      const digits = els.depositInput.value.replace(/[^0-9]/g, '');
+      if (digits === '') return;
+      const q0 = calcQuote();
+      state.depositMan = Math.min(Number(digits), q0.maxDepositMan);
       updateQuoteOutputs();
       saveState();
       markSaved();
+    });
+    els.depositInput.addEventListener('blur', () => {
+      els.depositInput.value = Math.round(Number(state.depositMan) || 0).toLocaleString('ko-KR');
+      updateQuoteOutputs();
+    });
+    els.depositInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); els.depositInput.blur(); }
+    });
+    els.depositPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q0 = calcQuote();
+        state.depositMan = Math.min(q0.maxDepositMan, Math.round(q0.priceMan * Number(btn.dataset.depositPct) / 100));
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      });
+    });
+
+    els.termRange.addEventListener('input', () => {
+      state.term = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(els.termRange.value) || 48)));
+      updateQuoteOutputs();
+      saveState();
+      markSaved();
+    });
+    els.termInput.addEventListener('input', () => {
+      const digits = els.termInput.value.replace(/[^0-9]/g, '');
+      if (digits === '') return;
+      const v = Number(digits);
+      if (v >= TERM_MIN && v <= TERM_MAX) {
+        state.term = v;
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      }
+    });
+    els.termInput.addEventListener('blur', () => {
+      els.termInput.value = String(state.term);
+      updateQuoteOutputs();
+    });
+    els.termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); els.termInput.blur(); }
+    });
+    els.termPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.term = Number(btn.dataset.term);
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      });
     });
 
     els.quoteMemo.addEventListener('input', () => {
