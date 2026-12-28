@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'shinheung-bps-tools-v1';
+  const STORAGE_KEY = 'incheon-bps-tools-v1';
 
   const VEHICLES = [
     {
