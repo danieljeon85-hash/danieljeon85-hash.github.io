@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="robots" content="noindex, nofollow">
+<title>My Concierge — BMW · MINI</title>
+<meta name="description" content="출고 고객 전용 My Concierge. 정비·사고차 예약, 긴급 사고 대처, 경고등 사진 문의, 매각·기변, 보험 비교·갱신 연결, 서류·옵션 질문을 한 화면에서. BMW · MINI BPS 전영진 과장 010-4083-3205.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="My Concierge · BMW · MINI">
+<meta property="og:title" content="My Concierge — BMW · MINI">
+<meta property="og:description" content="출고 고객 전용 — 정비·사고차 예약, 긴급 사고 대처, 경고등 사진 문의, 매각·기변, 보험 비교·갱신 연결, 서류·옵션 질문.">
+<meta property="og:url" content="https://danieljeon85-hash.github.io/bps/concierge/">
+<meta property="og:image" content="https://danieljeon85-hash.github.io/bps/og-customer.png?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="My Concierge — BMW · MINI 출고 고객 전용">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Concierge — BMW · MINI">
+<meta name="twitter:description" content="출고 고객 전용 — 정비·사고차 예약, 긴급 사고 대처, 경고등 사진 문의, 매각·기변, 보험 비교·갱신 연결, 서류·옵션 질문.">
+<meta name="twitter:image" content="https://danieljeon85-hash.github.io/bps/og-customer.png?v=20261228">
+<meta name="twitter:image:alt" content="My Concierge — BMW · MINI 출고 고객 전용">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Concierge">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="preload" href="./fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal; font-weight:400; font-display:swap;
+  src:url('./fonts/InterTight-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Inter Tight';
+  font-style:normal; font-weight:400; font-display:swap;
+  src:url('./fonts/InterTight-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Pretendard';
+  src:url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920; font-style:normal; font-display:swap;
+}
+
+:root{
+  --navy:#0B1F3A;
+  --navy-2:#12305A;
+  --blue:#1C69D4;
+  --blue-weak:#EAF1FB;
+  --gray:#F4F6F9;
+  --line:#E2E8F0;
+  --line-2:#D5DEE9;
+  --line-soft:#EDF1F6;
+  --ink:#0B1F3A;
+  --sub:#5B6B80;
+  --muted:#8494A8;
+  --red:#C2271B;
+  --red-bg:#FEF1F0;
+  --red-line:#F7CFCB;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; background:var(--gray); }
+body{
+  font-family:'Inter Tight','Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--gray);
+  background-image:radial-gradient(900px 400px at 50% -140px, #FFFFFF 0%, rgba(255,255,255,0) 72%);
+  background-repeat:no-repeat;
+  font-size:15px; line-height:1.45; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:break-word;
+  min-height:100vh;
+}
+body.lock{ overflow:hidden; }
+h1,h2,h3,p{ margin:0; }
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; text-decoration:none; }
+svg{ display:block; }
+
+/* ───────── Page shell ───────── */
+.page{ width:100%; max-width:1120px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 16px 0; }
+
+/* ───────── Header ───────── */
+.top-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.wordmark{ min-width:0; }
+h1{
+  font-family:'Inter Tight','Pretendard',sans-serif;
+  font-size:29px; font-weight:700; letter-spacing:-.045em; line-height:1; color:var(--navy);
+}
+.sub{
+  margin-top:7px; font-family:'Inter Tight',sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.17em; color:#6B7C91;
+}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; flex:none; margin-top:2px;
+  height:28px; padding:0 11px 0 10px; border-radius:999px;
+  background:#fff; border:1px solid #DEE6EF;
+  font-size:11px; font-weight:600; letter-spacing:-.01em; color:#3E4F66; white-space:nowrap;
+  box-shadow:0 1px 2px rgba(11,31,58,.04);
+}
+.badge i{ width:6px; height:6px; border-radius:50%; background:var(--blue); flex:none; }
+
+/* ───────── Bento grid (mobile) ───────── */
+.bento{ margin-top:18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tile{
+  position:relative; display:flex; flex-direction:column; align-items:stretch; text-align:left;
+  min-width:0; min-height:146px; padding:13px 14px 12px; border-radius:18px;
+  background:#fff; border:1px solid var(--line); color:var(--navy);
+  box-shadow:0 1px 2px rgba(11,31,58,.04);
+  overflow:hidden;
+  transition:transform .16s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.tile:hover{ border-color:#C7D3E2; box-shadow:0 14px 30px -18px rgba(11,31,58,.34); transform:translateY(-2px); }
+.tile:active{ transform:scale(.985); }
+.tile:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+.tile-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex:none; }
+.ico{
+  width:32px; height:32px; border-radius:10px; flex:none;
+  background:#EFF3F8; color:var(--navy); display:grid; place-items:center;
+}
+.ico svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.num{ font-family:'Inter Tight',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.08em; color:#9AA8BA; line-height:1; margin-top:3px; }
+.tile-main{ display:block; margin-top:10px; min-width:0; }
+.tt{
+  display:block; font-size:15px; font-weight:700; letter-spacing:-.025em; line-height:1.28;
+  color:inherit; word-break:keep-all;
+}
+.ts{ display:block; margin-top:4px; font-size:11.5px; font-weight:500; color:#64748B; line-height:1.4; letter-spacing:-.01em; }
+.tile-foot{ margin-top:auto; padding-top:7px; display:flex; justify-content:flex-end; align-items:center; }
+.go{
+  width:24px; height:24px; border-radius:50%; flex:none;
+  background:#F1F4F8; color:#3F5068; display:grid; place-items:center;
+  transition:background .16s, color .16s;
+}
+.go svg{ width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.tile:hover .go{ background:var(--navy); color:#fff; }
+.t-full{ grid-column:1 / -1; }
+.t2 .ico{ background:#FDECEB; color:var(--red); }
+
+/* Primary navy tile */
+.t1{
+  background:linear-gradient(158deg,#143763 0%,#0B1F3A 55%,#08172D 100%);
+  border-color:rgba(11,31,58,.85); color:#fff;
+  box-shadow:0 16px 34px -20px rgba(11,31,58,.65);
+}
+.t1::after{
+  content:""; position:absolute; right:-70px; top:-90px; width:220px; height:220px; border-radius:50%;
+  background:radial-gradient(circle, rgba(64,139,235,.42) 0%, rgba(28,105,212,0) 68%);
+  pointer-events:none;
+}
+.t1 .ico{ background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.08); }
+.t1 .num{ color:rgba(255,255,255,.5); }
+.t1 .tt{ font-size:19px; letter-spacing:-.03em; }
+.t1 .ts{ color:#B7C8DD; }
+.t1 .go{ background:rgba(255,255,255,.12); color:#fff; }
+.t1:hover .go{ background:#fff; color:var(--navy); }
+.t1-list{ display:none; }
+
+/* Wide tile (⑥) — horizontal */
+.tile.wide{ flex-direction:row; align-items:center; gap:12px; min-height:0; padding:12px 14px; }
+.tile.wide .tile-top{ flex:none; }
+.tile.wide .num{ display:none; }
+.tile.wide .tile-main{ flex:1; margin-top:0; }
+.tile.wide .tt{ font-size:15px; min-height:0; }
+.tile.wide .tile-foot{ margin-top:0; padding-top:0; flex:none; }
+.t6-keys{ display:none; }
+
+.br-m{ display:none; }
+@media (max-width:759px){
+  .tile:not(.t-full) .tt{ min-height:2.56em; }
+  .br-m{ display:inline; }
+}
+
+/* ───────── Quiet bottom row ───────── */
+.quiet{ margin-top:14px; }
+.chips{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+.chip{
+  display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:999px;
+  background:#fff; border:1px solid #DEE6EF;
+  font-size:12px; font-weight:600; letter-spacing:-.01em; color:#33465E;
+  box-shadow:0 1px 2px rgba(11,31,58,.03);
+  transition:border-color .15s, background .15s;
+}
+.chip svg{ width:14px; height:14px; fill:none; stroke:#5B7FA8; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.chip:hover{ border-color:#C4D0DF; background:#FBFCFE; }
+.chip.plain{ background:transparent; border-color:transparent; box-shadow:none; color:#64748B; text-decoration:underline; text-underline-offset:3px; padding:0 8px; }
+.chip:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+
+/* ───────── Footer ───────── */
+.foot{ padding:22px 0 calc(28px + env(safe-area-inset-bottom)); text-align:center; font-size:12px; color:#5B6B80; line-height:1.6; }
+.foot .who{ font-weight:600; color:#3E4F66; }
+.foot .who span{ color:var(--navy); font-weight:700; }
+.foot .contact{ margin-top:3px; }
+.foot .contact a{ color:var(--navy); font-weight:700; letter-spacing:0; }
+.foot .contact .dot{ color:#B4C0CE; margin:0 5px; }
+.foot .tiny{ margin-top:8px; font-size:10.5px; color:#97A5B6; letter-spacing:.01em; }
+
+/* ───────── Desktop ───────── */
+@media (min-width:760px){
+  .page{ padding:calc(30px + env(safe-area-inset-top)) 28px 0; }
+  h1{ font-size:34px; }
+  .sub{ font-size:12px; }
+  .badge{ height:30px; font-size:11.5px; }
+
+  .bento{ margin-top:24px; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:212px 212px auto; gap:14px; }
+  .tile{ border-radius:22px; padding:20px 20px 18px; min-height:0; }
+  .tile .ico{ width:38px; height:38px; border-radius:11px; }
+  .tile .ico svg{ width:18px; height:18px; }
+  .tile-main{ margin-top:auto; }
+  .tt{ font-size:19px; letter-spacing:-.03em; }
+  .ts{ font-size:13px; margin-top:5px; }
+  .tile-foot{ padding-top:12px; }
+  .go{ width:30px; height:30px; }
+  .go svg{ width:13px; height:13px; }
+
+  .t1{ grid-column:1; grid-row:1 / span 2; }
+  .t2{ grid-column:2; grid-row:1; }
+  .t3{ grid-column:3; grid-row:1; }
+  .t4{ grid-column:2; grid-row:2; }
+  .t5{ grid-column:3; grid-row:2; }
+  .t6{ grid-column:1 / -1; grid-row:3; }
+
+  .t1 .tile-main{ margin-top:26px; }
+  .t1 .tt{ font-size:30px; letter-spacing:-.035em; line-height:1.1; }
+  .t1 .ts{ font-size:13.5px; margin-top:8px; }
+  .t1-list{
+    display:block; margin:22px 0 0; padding:0;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .t1-li{
+    display:flex; align-items:center; gap:9px; padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.09);
+    font-size:12.5px; line-height:1.45; color:#BFD0E4; font-weight:500; letter-spacing:-.01em;
+  }
+  .t1-li i{ width:5px; height:5px; border-radius:50%; background:#4E93EC; flex:none; }
+  .t1-li b{ color:#fff; font-weight:700; }
+  .t1 .tile-foot{ margin-top:auto; padding-top:14px; }
+  .t1 .go{ width:38px; height:38px; }
+  .t1 .go svg{ width:15px; height:15px; }
+
+  .t6{ display:flex; flex-direction:row; align-items:center; gap:16px; min-height:86px; padding:18px 22px; }
+  .t6 .tile-top{ flex:none; }
+  .t6 .num{ display:none; }
+  .t6 .tile-main{ margin:0; flex:1; }
+  .t6 .tt{ font-size:18px; min-height:0; }
+  .t6 .tile-foot{ margin:0; padding:0; flex:none; }
+  .t6-keys{ display:inline-block; margin-left:auto; margin-right:8px; font-size:12.5px; font-weight:500; color:#7B8CA1; white-space:nowrap; }
+
+  .chips{ justify-content:flex-start; }
+  .foot{ display:flex; align-items:center; justify-content:space-between; text-align:left; padding:22px 0 30px; }
+  .foot .contact{ margin-top:0; }
+  .foot .tiny{ margin-top:0; }
+}
+
+/* ───────── Scrim + bottom sheet ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:1000;
+  background:rgba(8,22,42,.46);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  opacity:0; visibility:hidden;
+  transition:opacity .28s ease, visibility .28s;
+}
+.scrim.on{ opacity:1; visibility:visible; }
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; margin:0 auto; z-index:1001;
+  width:100%; max-width:560px; max-height:90vh; max-height:90dvh;
+  display:flex; flex-direction:column; overflow:hidden;
+  background:#fff; border-radius:26px 26px 0 0;
+  box-shadow:0 -18px 60px rgba(8,22,42,.28);
+  outline:none; visibility:hidden; transform:translateY(104%);
+  transition:transform .36s cubic-bezier(.32,.72,0,1), opacity .24s ease, visibility .36s;
+  will-change:transform;
+}
+.sheet.on{ visibility:visible; transform:translateY(0); }
+@media (min-width:720px){
+  .sheet{
+    left:50%; right:auto; top:50%; bottom:auto;
+    width:calc(100vw - 48px); max-width:580px; max-height:86vh; border-radius:24px;
+    transform:translate(-50%,-46%) scale(.985); opacity:0;
+    box-shadow:0 34px 90px rgba(8,22,42,.36);
+    transition:transform .28s cubic-bezier(.32,.72,0,1), opacity .22s ease, visibility .28s;
+  }
+  .sheet.on{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+}
+
+.sheet-head{ position:relative; flex:none; padding:22px 20px 12px; border-bottom:1px solid var(--line-soft); }
+.grip{ position:absolute; top:8px; left:50%; transform:translateX(-50%); width:38px; height:4px; border-radius:99px; background:#D7DEE7; }
+.x{
+  position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+  background:#F1F4F8; color:#4B5B70; display:grid; place-items:center;
+  transition:background .15s;
+}
+.x:hover{ background:#E6EBF2; }
+.x svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.sheet-head h2{ padding-right:42px; font-size:19px; font-weight:700; letter-spacing:-.03em; line-height:1.3; color:var(--navy); }
+.sh-sub{ margin-top:4px; padding-right:6px; font-size:12.5px; font-weight:500; color:var(--sub); line-height:1.5; letter-spacing:-.01em; }
+.sheet-scroll{
+  overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:6px 20px calc(26px + env(safe-area-inset-bottom));
+}
+@media (min-width:720px){
+  .sheet-head{ padding:22px 24px 14px; }
+  .grip{ display:none; }
+  .x{ top:18px; right:18px; }
+  .sheet-scroll{ padding:6px 24px 24px; }
+}
+
+/* ───────── Forms ───────── */
+.field{ margin-top:14px; }
+.field label, .flabel{ display:block; margin-bottom:6px; font-size:12px; font-weight:600; color:#475569; letter-spacing:.01em; }
+.field label span{ color:#94A3B8; font-weight:500; }
+.inp{
+  width:100%; height:50px; padding:0 14px;
+  border:1px solid var(--line-2); border-radius:12px; background:#fff;
+  font-family:inherit; font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-.01em;
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.inp::placeholder{ color:#A5B2C2; font-weight:400; }
+.inp:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(28,105,212,.14); }
+.inp.err{ border-color:var(--red); box-shadow:0 0 0 3px rgba(194,39,27,.10); }
+textarea.inp{ height:auto; min-height:82px; padding:12px 14px; line-height:1.5; resize:vertical; }
+select.inp{
+  padding-right:36px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; background-size:13px;
+}
+input[type=date].inp, input[type=month].inp{ min-width:0; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:359px){ .row2{ grid-template-columns:1fr; } }
+
+.seg{ display:flex; gap:2px; padding:3px; background:#EEF2F7; border-radius:12px; }
+.seg button{
+  flex:1; min-height:40px; padding:0 8px; border-radius:9px;
+  font-size:13.5px; font-weight:600; color:#5B6B80; letter-spacing:-.01em; white-space:nowrap;
+  transition:background .16s, color .16s, box-shadow .16s;
+}
+.seg button[aria-pressed="true"]{ background:#fff; color:var(--navy); font-weight:700; box-shadow:0 1px 5px rgba(11,31,58,.14); }
+.seg button:focus-visible{ outline:2px solid var(--blue); outline-offset:1px; }
+
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  min-height:52px; padding:0 16px; border-radius:14px;
+  font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.015em; text-align:center;
+  transition:background .15s, transform .1s, box-shadow .15s;
+}
+.btn:active{ transform:scale(.985); }
+.btn:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+.btn.primary{ background:var(--navy); color:#fff; box-shadow:0 10px 24px -12px rgba(11,31,58,.55); margin-top:18px; }
+.btn.primary:hover{ background:var(--navy-2); }
+.btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--line-2); margin-top:8px; }
+.btn.ghost:hover{ background:#F8FAFC; }
+.btn.danger{ background:var(--red); color:#fff; box-shadow:0 10px 24px -12px rgba(194,39,27,.5); margin-top:8px; }
+.btn.danger:hover{ background:#A91F15; }
+.btn.text{ min-height:44px; margin-top:4px; font-size:13.5px; font-weight:600; color:#4B5B70; text-decoration:underline; text-underline-offset:3px; }
+.btn.small{ display:inline-flex; width:auto; min-height:40px; padding:0 14px; margin:0; border-radius:11px; font-size:13px; }
+.btn.small.dark{ background:var(--navy); color:#fff; }
+.btn.small.ghost{ background:#fff; border:1px solid var(--line-2); color:var(--navy); }
+.fine{ margin-top:10px; font-size:11.5px; color:#8494A8; line-height:1.55; text-align:center; }
+
+/* ───────── Done panel ───────── */
+.done{ padding:10px 0 4px; }
+.done-ico{ width:46px; height:46px; margin:6px auto 12px; border-radius:50%; background:var(--blue-weak); color:var(--blue); display:grid; place-items:center; }
+.done-ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.done h3{ font-size:18px; font-weight:700; letter-spacing:-.03em; text-align:center; color:var(--navy); }
+.done-state{ margin-top:6px; font-size:12.5px; color:var(--sub); text-align:center; line-height:1.55; }
+.done-tip{ margin-top:8px; font-size:11.5px; color:#8494A8; text-align:center; line-height:1.5; }
+.msg{
+  margin:14px 0 0; padding:14px; border-radius:12px;
+  background:#F4F6F9; border:1px solid #E5EAF1;
+  font-family:inherit; font-size:13px; line-height:1.6; color:#1E2F47;
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+}
+.done .btn.primary{ margin-top:14px; }
+.back{ display:block; margin:14px auto 0; padding:8px 10px; font-size:12.5px; font-weight:600; color:#64748B; text-decoration:underline; text-underline-offset:3px; }
+
+/* ───────── Care sheet ───────── */
+.steps{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.steps li{ display:flex; gap:11px; padding:12px 13px; background:#F7F9FB; border:1px solid #E8EDF3; border-radius:13px; }
+.steps .n{ width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-family:'Inter Tight',sans-serif; font-size:11.5px; font-weight:700; display:grid; place-items:center; flex:none; margin-top:1px; }
+.steps b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; }
+.steps p{ margin-top:2px; font-size:12px; color:var(--sub); line-height:1.5; }
+.linkcard{ display:flex; align-items:center; gap:12px; margin-top:14px; padding:13px 14px; border-radius:14px; border:1px solid var(--line-2); background:#fff; transition:border-color .15s, background .15s; }
+.linkcard:hover{ border-color:#C4D0DF; background:#FBFCFE; }
+.linkcard .lc-i{ width:38px; height:38px; border-radius:11px; background:var(--navy); color:#fff; display:grid; place-items:center; flex:none; }
+.linkcard .lc-i svg{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.linkcard b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; }
+.linkcard small{ display:block; margin-top:2px; font-size:11.5px; color:var(--sub); line-height:1.45; }
+.linkcard .lc-go{ margin-left:auto; color:#64748B; font-size:16px; flex:none; }
+
+/* ───────── Photo sheet ───────── */
+.safety{ display:flex; gap:9px; margin-top:10px; padding:11px 12px; border-radius:12px; background:var(--red-bg); border:1px solid var(--red-line); font-size:12px; line-height:1.55; color:#8E2219; font-weight:500; }
+.safety svg{ width:16px; height:16px; flex:none; margin-top:1px; stroke:var(--red); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.safety b{ font-weight:700; }
+.upload{ margin-top:12px; padding:18px 14px; border:1.5px dashed #C8D3E0; border-radius:16px; background:#F8FAFC; text-align:center; transition:border-color .15s, background .15s; }
+.upload.hover{ border-color:var(--blue); background:#F0F6FE; }
+.up-idle{ display:flex; flex-direction:column; align-items:center; }
+.up-ico{ width:42px; height:42px; border-radius:50%; background:#fff; border:1px solid #DCE4EE; color:var(--navy); display:grid; place-items:center; }
+.up-ico svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.up-idle b{ margin-top:10px; font-size:15px; font-weight:700; letter-spacing:-.02em; }
+.up-hint{ margin-top:3px; font-size:11.5px; color:var(--sub); line-height:1.5; }
+.up-btns{ display:flex; gap:8px; margin-top:12px; }
+.up-has img{ width:100%; max-height:250px; object-fit:cover; display:block; border-radius:11px; background:#E9EEF4; }
+.up-meta{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; font-size:11.5px; color:var(--sub); text-align:left; }
+.up-x{ width:28px; height:28px; border-radius:50%; background:#fff; border:1px solid var(--line-2); font-size:15px; line-height:1; color:#5B6B80; flex:none; }
+
+.check{ position:relative; display:flex; align-items:center; gap:10px; margin-top:14px; cursor:pointer; user-select:none; }
+.check input, .witem input{ position:absolute; opacity:0; width:1px; height:1px; }
+.box{ width:22px; height:22px; border-radius:7px; border:1.5px solid #C3CFDD; background:#fff; display:grid; place-items:center; flex:none; transition:background .15s, border-color .15s; }
+.box svg{ width:13px; height:13px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; opacity:0; }
+.check input:checked + .box, .witem input:checked + .box{ background:var(--navy); border-color:var(--navy); }
+.check input:checked + .box svg, .witem input:checked + .box svg{ opacity:1; }
+.check input:focus-visible + .box, .witem input:focus-visible + .box{ outline:2px solid var(--blue); outline-offset:2px; }
+.ct{ font-size:14px; font-weight:600; letter-spacing:-.01em; }
+
+/* ───────── Winter checklist ───────── */
+.wlist{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.witem{ position:relative; display:flex; align-items:flex-start; gap:11px; padding:12px 13px; border-radius:13px; border:1px solid #E8EDF3; background:#F8FAFC; cursor:pointer; }
+.witem .box{ margin-top:1px; }
+.witem b{ display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; }
+.witem small{ display:block; margin-top:2px; font-size:12px; color:var(--sub); line-height:1.5; }
+
+/* ───────── FAQ ───────── */
+.search{ position:relative; margin-top:8px; }
+.search svg{ position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:none; stroke:#94A3B8; stroke-width:2; stroke-linecap:round; pointer-events:none; }
+.search .inp{ height:46px; padding-left:38px; background:#F7F9FB; border-color:#E5EBF2; }
+.faq{ margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+.qa{ border:1px solid #E6ECF3; border-radius:13px; background:#fff; overflow:hidden; }
+.qa summary{ list-style:none; display:flex; align-items:center; gap:10px; padding:13px; cursor:pointer; font-size:13.5px; font-weight:700; letter-spacing:-.015em; color:var(--navy); }
+.qa summary::-webkit-details-marker{ display:none; }
+.qa summary .qmark{ width:22px; height:22px; border-radius:7px; background:var(--blue-weak); color:var(--blue); font-family:'Inter Tight',sans-serif; font-size:11px; font-weight:700; display:grid; place-items:center; flex:none; }
+.qa summary .chev{ margin-left:auto; font-family:'Inter Tight',sans-serif; font-size:17px; font-weight:500; color:#94A3B8; flex:none; line-height:1; transition:transform .18s; }
+.qa[open] summary .chev{ transform:rotate(45deg); }
+.qa .a{ padding:0 13px 13px 45px; font-size:12.5px; line-height:1.65; color:#42536A; }
+.qa .a b{ color:var(--navy); font-weight:700; }
+.fq-empty{ margin-top:10px; padding:14px; border-radius:12px; background:#F7F9FB; font-size:12.5px; color:#64748B; text-align:center; }
+.askbox{ margin-top:16px; padding:14px; border-radius:14px; background:#F7F9FB; border:1px solid #E8EDF3; }
+.askbox .field{ margin-top:0; }
+.askbox .btn.primary{ margin-top:12px; min-height:48px; font-size:14.5px; }
+.direct{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12px; color:#64748B; }
+.direct a{ font-weight:700; color:var(--navy); text-decoration:underline; text-underline-offset:3px; }
+
+/* ───────── About / 안내 ───────── */
+.about p{ margin-top:12px; font-size:13.5px; line-height:1.75; color:#3B4C63; letter-spacing:-.01em; }
+.about p:first-child{ margin-top:8px; }
+.about .about-lead{ font-size:16.5px; font-weight:700; color:var(--navy); letter-spacing:-.025em; line-height:1.5; }
+.about .about-sign{ margin-top:18px; font-size:12.5px; color:#64748B; line-height:1.7; }
+.about .about-sign a{ color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.about .about-privacy{ margin-top:16px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:11.5px; color:#94A3B8; line-height:1.65; }
+
+/* ───────── Toast ───────── */
+.toast{
+  position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translate(-50%, 8px); z-index:2000;
+  max-width:calc(100vw - 32px); padding:10px 16px; border-radius:999px;
+  background:var(--navy); color:#fff; font-size:12.5px; font-weight:600; text-align:center;
+  box-shadow:0 14px 34px rgba(8,22,42,.35);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .2s, transform .2s, visibility .2s;
+}
+.toast.on{ opacity:1; visibility:visible; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- ══════════ Header ══════════ -->
+  <header class="top">
+    <div class="top-row">
+      <div class="wordmark">
+        <h1>My Concierge</h1>
+        <p class="sub">BMW · MINI</p>
+      </div>
+      <span class="badge"><i aria-hidden="true"></i>출고 고객 전용</span>
+    </div>
+  </header>
+
+  <!-- ══════════ Bento tiles ══════════ -->
+  <main>
+    <section class="bento" aria-label="My Concierge 메뉴">
+
+      <!-- ① 정비 · 사고차 예약 -->
+      <button type="button" class="tile t1 t-full" data-open="sheet-reserve" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/><path d="M12 13.5v4M10 15.5h4"/></svg></span>
+          <span class="num" aria-hidden="true">01</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">정비 · 사고차 예약</span>
+          <span class="ts">10초 접수 · 일반정비 / 사고수리</span>
+        </span>
+        <span class="t1-list" aria-hidden="true">
+          <span class="t1-li"><i></i><b>일반정비</b>&nbsp;정기 점검 · 소모품</span>
+          <span class="t1-li"><i></i><b>사고수리</b>&nbsp;보험 접수 · 공식센터 입고</span>
+          <span class="t1-li"><i></i><b>희망 지점 · 날짜</b>&nbsp;선택해서 접수</span>
+        </span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+      <!-- ② 긴급 사고 대처 -->
+      <button type="button" class="tile t2" data-open="sheet-care" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 3.4 18.6h17.2L12 4Z"/><path d="M12 10v4"/><path d="M12 16.6v.2"/></svg></span>
+          <span class="num" aria-hidden="true">02</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">긴급 사고 대처</span>
+          <span class="ts">안전 확보 → 접수 → 사진 4장</span>
+        </span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+      <!-- ③ 경고등 · 이상 사진 문의 -->
+      <button type="button" class="tile t3" data-open="sheet-photo" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1-1.6h5.6l1 1.6h1.2A2.5 2.5 0 0 1 19.5 8.5v8A2.5 2.5 0 0 1 17 19H6.5A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="11.75" cy="12.5" r="3.2"/></svg></span>
+          <span class="num" aria-hidden="true">03</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">경고등 · 이상 사진 문의</span>
+          <span class="ts">사진만 올려 주세요</span>
+        </span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+      <!-- ④ 내 차 매각 · 기변 문의 -->
+      <button type="button" class="tile t4" data-open="sheet-sell" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3.2-3.2"/><path d="M20 16H7l3.2 3.2"/></svg></span>
+          <span class="num" aria-hidden="true">04</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">내 차 매각 · 기변 문의</span>
+          <span class="ts">매각 · 기변 · 시세 조회</span>
+        </span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+      <!-- ⑤ 8개사 보험 비교 · 갱신 연결 -->
+      <button type="button" class="tile t5" data-open="sheet-insure" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v6c0 4.4-3 7.4-7 8.5-4-1.1-7-4.1-7-8.5V6l7-2.5Z"/><path d="m9 12 2.2 2.2L15.4 9.8"/></svg></span>
+          <span class="num" aria-hidden="true">05</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">8개사 보험 비교 · <br class="br-m">갱신 연결</span>
+          <span class="ts">만기월 · 연락처 · 차량번호</span>
+        </span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+      <!-- ⑥ 서류 · 옵션 · 질문 -->
+      <button type="button" class="tile t6 t-full wide" data-open="sheet-faq" aria-haspopup="dialog">
+        <span class="tile-top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H12l-4 3.2V15h-.5A2.5 2.5 0 0 1 5 12.5v-6Z"/><path d="M10 8.7a2 2 0 1 1 2.9 1.8c-.6.3-.9.7-.9 1.3"/><path d="M12 13.4h.01"/></svg></span>
+          <span class="num" aria-hidden="true">06</span>
+        </span>
+        <span class="tile-main">
+          <span class="tt">서류 · 옵션 · 질문</span>
+          <span class="ts">보증 연장 · CarPlay · 공기압 · 서류</span>
+        </span>
+        <span class="t6-keys" aria-hidden="true">보증 연장 · CarPlay · 공기압 · 엔진오일 · 서류 재발급</span>
+        <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+
+    </section>
+
+    <!-- ══════════ Quiet bottom row ══════════ -->
+    <section class="quiet" aria-label="바로가기">
+      <div class="chips">
+        <button type="button" class="chip" data-open="sheet-winter" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="m9.5 4.5 2.5 1.5 2.5-1.5M9.5 19.5l2.5-1.5 2.5 1.5M4.6 10.5l2.6-.4-.9-2.6M19.4 13.5l-2.6.4.9 2.6M19.4 10.5l-2.6-.4.9-2.6M4.6 13.5l2.6.4-.9 2.6"/></svg>
+          겨울철 체크
+        </button>
+        <button type="button" class="chip" data-open="sheet-warranty" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v6c0 4.4-3 7.4-7 8.5-4-1.1-7-4.1-7-8.5V6l7-2.5Z"/><path d="M12 8.5v4.5l2.6 1.4"/></svg>
+          보증 만료 확인
+        </button>
+        <button type="button" class="chip plain" data-open="sheet-about" aria-haspopup="dialog">소개</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ Footer ══════════ -->
+  <footer class="foot">
+    <p class="who">BMW · MINI BPS <span>전영진 과장</span></p>
+    <p class="contact"><a href="tel:01040833205">010-4083-3205</a><span class="dot" aria-hidden="true">·</span><a id="footSms" href="sms:01040833205">문자</a></p>
+    <p class="tiny">출고 고객 전용 · 비공개 페이지</p>
+  </footer>
+</div>
+
+<!-- ══════════ Scrim ══════════ -->
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ══════════ ① 정비 · 사고차 예약 ══════════ -->
+<section class="sheet" id="sheet-reserve" role="dialog" aria-modal="true" aria-labelledby="reserveTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="reserveTitle">정비 · 사고차 예약</h2>
+    <p class="sh-sub">성함 · 연락처 · 차량번호면 10초 만에 접수돼요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <form class="sheet-form" id="reserveForm" novalidate>
+      <div class="field">
+        <label for="rsName">성함</label>
+        <input id="rsName" class="inp" data-f="name" type="text" autocomplete="name" placeholder="홍길동">
+      </div>
+      <div class="field">
+        <label for="rsPhone">연락처</label>
+        <input id="rsPhone" class="inp" data-f="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label for="rsCar">차량번호</label>
+        <input id="rsCar" class="inp" data-f="car" type="text" placeholder="예: 123가 4567" autocapitalize="characters">
+      </div>
+      <div class="field">
+        <span class="flabel" id="rsTypeLabel">예약 구분</span>
+        <div class="seg" id="rsType" role="group" aria-labelledby="rsTypeLabel">
+          <button type="button" data-val="일반정비" aria-pressed="true">일반정비</button>
+          <button type="button" data-val="사고수리" aria-pressed="false">사고수리</button>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="rsPlace">희망 지점 <span>(선택)</span></label>
+          <input id="rsPlace" class="inp" type="text" placeholder="예: 인천">
+        </div>
+        <div class="field">
+          <label for="rsDate">희망 날짜 <span>(선택)</span></label>
+          <input id="rsDate" class="inp" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="rsMemo">요청 메모 <span>(선택)</span></label>
+        <textarea id="rsMemo" class="inp" rows="2" placeholder="예: 앞 브레이크 소음 점검 / 오전 입고 희망"></textarea>
+      </div>
+      <button class="btn primary" type="submit">접수 내용 확인</button>
+      <p class="fine">확인 후 문자나 전화로 바로 이어 드려요.</p>
+    </form>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>접수 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <button type="button" class="btn primary" data-copy>문자 접수 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 다시 수정</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ② 긴급 사고 대처 ══════════ -->
+<section class="sheet" id="sheet-care" role="dialog" aria-modal="true" aria-labelledby="careTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="careTitle">긴급 사고 대처</h2>
+    <p class="sh-sub">보험사 · 공업사로 이동하기 전에 먼저 연락 주세요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <a class="btn danger" href="tel:01040833205">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.9l1.5 3.7-1.9 1.4a12 12 0 0 0 5.3 5.3l1.4-1.9 3.7 1.5v2.9a2 2 0 0 1-2.2 2 17 17 0 0 1-14.7-14.7 2 2 0 0 1 2-2.2Z"/></svg>
+      긴급 전화 · 010-4083-3205
+    </a>
+    <ol class="steps">
+      <li>
+        <span class="n" aria-hidden="true">1</span>
+        <div><b>안전 확보</b><p>비상등을 켜고 차량과 사람을 안전한 곳으로 옮겨 주세요. 다친 사람이 있으면 119에 먼저 연락해 주세요.</p></div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">2</span>
+        <div><b>보험 · 경찰 접수</b><p>보험사와 경찰(112)에 사고 접수 후, 상대 차량 번호판과 연락처를 메모해 주세요.</p></div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">3</span>
+        <div><b>사진 4장</b><p>차량 전체(앞·뒤), 상대 번호판, 파손 부위를 가까이 · 멀리에서 남겨 주세요.</p></div>
+      </li>
+    </ol>
+    <a class="linkcard" href="../care/">
+      <span class="lc-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="2.5"/><path d="M10.5 17.5h3"/></svg></span>
+      <span><b>사고 케어 카드 · 4단계 안내 열기</b><small>1080×1920 카드 저장 · 공식 서비스센터 안내</small></span>
+      <span class="lc-go" aria-hidden="true">→</span>
+    </a>
+    <a class="btn ghost" id="careSms" href="#">사고 접수 문자 보내기</a>
+    <p class="fine">보험 접수부터 공식 BMW · MINI 서비스센터 입고까지 함께 안내드려요.</p>
+  </div>
+</section>
+
+<!-- ══════════ ③ 경고등 · 이상 사진 문의 ══════════ -->
+<section class="sheet" id="sheet-photo" role="dialog" aria-modal="true" aria-labelledby="photoTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="photoTitle">경고등 · 이상 사진 문의</h2>
+    <p class="sh-sub">설명 대신 사진 한 장이면 충분해요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <form class="sheet-form" id="photoForm" novalidate>
+      <div class="safety">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3.4 18.6h17.2L12 4Z"/><path d="M12 10v4"/><path d="M12 16.6v.2"/></svg>
+        <span><b>빨간 경고등 · 제동 · 조향 이상은 즉시 안전한 곳에 정차 후 공식 긴급출동 이용.</b> 이 페이지는 사진 문의 접수용이에요.</span>
+      </div>
+      <div class="upload" id="upload">
+        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="photoAlbum" accept="image/*" hidden>
+        <div class="up-idle" id="upIdle">
+          <span class="up-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1-1.6h5.6l1 1.6h1.2A2.5 2.5 0 0 1 19.5 8.5v8A2.5 2.5 0 0 1 17 19H6.5A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="11.75" cy="12.5" r="3.2"/></svg></span>
+          <b>사진만 올려 주세요</b>
+          <span class="up-hint">경고등이 켜진 계기판이나 이상 부위를 찍어 주세요.</span>
+          <span class="up-btns">
+            <label for="photoInput" class="btn small dark">사진 촬영</label>
+            <label for="photoAlbum" class="btn small ghost">앨범에서 선택</label>
+          </span>
+        </div>
+        <div class="up-has" id="upHas" hidden>
+          <img id="phPrev" alt="선택한 사진 미리보기">
+          <span class="up-meta"><span id="phName"></span><button type="button" class="up-x" id="phClear" aria-label="사진 삭제">×</button></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="phCar">차량번호 <span>(선택)</span></label>
+        <input id="phCar" class="inp" data-f="car" type="text" placeholder="예: 123가 4567" autocapitalize="characters">
+      </div>
+      <label class="check">
+        <input type="checkbox" id="phCall">
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span class="ct">전화 안내 원함</span>
+      </label>
+      <div class="field">
+        <label for="phNote">간단한 메모 <span>(선택)</span></label>
+        <textarea id="phNote" class="inp" rows="2" placeholder="예: 시동 직후 노란 엔진등이 켜졌어요"></textarea>
+      </div>
+      <button class="btn primary" type="submit">문의 내용 정리</button>
+      <p class="fine">사진은 이 기기 밖으로 자동 전송되지 않아요. 문자에 사진을 첨부해 보내 주세요.</p>
+    </form>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>문의 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <p class="done-tip">문자로 보내실 때 방금 고른 사진을 함께 첨부해 주세요.</p>
+      <button type="button" class="btn primary" data-copy>문의 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기 (사진 첨부)</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 다시 수정</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ④ 내 차 매각 · 기변 문의 ══════════ -->
+<section class="sheet" id="sheet-sell" role="dialog" aria-modal="true" aria-labelledby="sellTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="sellTitle">내 차 매각 · 기변 문의</h2>
+    <p class="sh-sub">차량번호와 주행거리만 알려 주시면 시세부터 정리해 드려요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <form class="sheet-form" id="sellForm" novalidate>
+      <div class="field">
+        <span class="flabel" id="slTypeLabel">무엇이 궁금하세요?</span>
+        <div class="seg" id="slType" role="group" aria-labelledby="slTypeLabel">
+          <button type="button" data-val="매각" aria-pressed="false">매각</button>
+          <button type="button" data-val="기변" aria-pressed="false">기변</button>
+          <button type="button" data-val="시세 조회" aria-pressed="true">시세 조회</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="slCar">차량번호</label>
+        <input id="slCar" class="inp" data-f="car" type="text" placeholder="예: 123가 4567" autocapitalize="characters">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="slKm">현재 주행거리</label>
+          <input id="slKm" class="inp" type="text" inputmode="numeric" placeholder="예: 42,000 km">
+        </div>
+        <div class="field">
+          <label for="slWhen">희망 시기</label>
+          <select id="slWhen" class="inp">
+            <option>1개월 내</option>
+            <option selected>3개월 내</option>
+            <option>6개월 내</option>
+            <option>미정 (시세만)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">문의 내용 확인</button>
+      <p class="fine">확인 후 문자나 전화로 바로 이어 드려요.</p>
+    </form>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>문의 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <button type="button" class="btn primary" data-copy>문의 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 다시 수정</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ⑤ 8개사 보험 비교 · 갱신 연결 ══════════ -->
+<section class="sheet" id="sheet-insure" role="dialog" aria-modal="true" aria-labelledby="insureTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="insureTitle">8개사 보험 비교 · 갱신 연결</h2>
+    <p class="sh-sub">만기월과 연락처만 남기면 비교 연결을 도와드려요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <form class="sheet-form" id="insureForm" novalidate>
+      <div class="field">
+        <label for="inMonth">만기월 <span>(연 · 월)</span></label>
+        <input id="inMonth" class="inp" type="month" min="2026-12" max="2035-12">
+      </div>
+      <div class="field">
+        <label for="inPhone">연락처</label>
+        <input id="inPhone" class="inp" data-f="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label for="inCar">차량번호</label>
+        <input id="inCar" class="inp" data-f="car" type="text" placeholder="예: 123가 4567" autocapitalize="characters">
+      </div>
+      <button class="btn primary" type="submit">비교 연결 신청</button>
+      <p class="fine">신청 내용을 정리해 드릴게요 — 접수는 문자나 전화로 바로 이어집니다.</p>
+    </form>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>신청 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <button type="button" class="btn primary" data-copy>문의 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 다시 수정</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ⑥ 서류 · 옵션 · 질문 ══════════ -->
+<section class="sheet" id="sheet-faq" role="dialog" aria-modal="true" aria-labelledby="faqTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="faqTitle">서류 · 옵션 · 질문</h2>
+    <p class="sh-sub">자주 묻는 질문을 찾아보거나, 아래에 바로 질문을 남겨 주세요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <div class="sheet-form" id="faqView">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="fqSearch" class="inp" type="search" autocomplete="off" placeholder="검색 — 보증, CarPlay, 공기압, 오일, 서류" aria-label="자주 묻는 질문 검색">
+      </div>
+      <div class="faq" id="fqList">
+        <details class="qa" data-kw="보증 연장 보증기간 warranty ew 만료">
+          <summary><span class="qmark" aria-hidden="true">Q</span><span>보증 연장</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="a">BMW · MINI 보증 기간과 연장(EW) 가능 여부는 <b>차량 · 연식 · 주행거리</b>에 따라 달라요. 출고 때 안내받은 보증 만료일을 기준으로, 만료 전에 연장 가능 기간과 항목을 확인해 두는 것이 좋습니다. 아래 <b>보증 만료 확인</b>에서 바로 요청할 수 있어요.</div>
+        </details>
+        <details class="qa" data-kw="블루투스 carplay 카플레이 애플 아이폰 연결 wifi 와이파이 페어링 bluetooth">
+          <summary><span class="qmark" aria-hidden="true">Q</span><span>블루투스 · CarPlay</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="a">연결이 안 될 때는 ① 아이폰 설정에서 Bluetooth · Wi-Fi를 껐다 켜고 ② iDrive 홈 → <b>모바일 장치 → 새 기기 연결</b> → Apple CarPlay 선택 ③ 아이폰 화면의 페어링 확인 순서로 다시 등록해 주세요. 이미 등록된 기기는 목록에서 삭제한 뒤 새로 연결하면 대부분 해결됩니다.</div>
+        </details>
+        <details class="qa" data-kw="타이어 공기압 초기화 계기판 경고등 tpms tire pressure">
+          <summary><span class="qmark" aria-hidden="true">Q</span><span>타이어 공기압 초기화</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="a">적정 공기압을 채운 뒤 실내 메뉴에서 <b>차량 상태 → 타이어</b>(또는 차량 → 상태 → 타이어) → <b>공기압 초기화</b>를 눌러 주세요. 초기화 후 일정 시간 주행하면 값이 저장돼요. 적정 공기압은 <b>운전석 도어 안쪽 스티커</b>를 확인해 주세요.</div>
+        </details>
+        <details class="qa" data-kw="엔진오일 소모품 주기 정비 브레이크 오일 필터 cbs service">
+          <summary><span class="qmark" aria-hidden="true">Q</span><span>엔진오일 · 소모품 주기</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="a">엔진오일 · 필터 등 소모품 주기는 iDrive의 <b>서비스</b> 메뉴에 표시되는 조건 기반(CBS) 잔여 항목으로 확인해 주세요. 보통 1년 또는 1만~1.5만 km 전후지만 주행 환경에 따라 달라요. 오일 경고등이 <b>빨간색</b>이면 운행을 멈추고 바로 연락 주세요.</div>
+        </details>
+        <details class="qa" data-kw="서류 재발급 등록증 취득세 보험 증빙 보증서 출고 document">
+          <summary><span class="qmark" aria-hidden="true">Q</span><span>서류 재발급</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="a">등록증 사본, 취득세 · 보험 증빙, 보증서 등 출고 관련 서류가 다시 필요하시면 <b>차량번호와 필요한 서류</b>를 알려 주세요. 가능 여부와 받는 방법을 확인해 안내드립니다.</div>
+        </details>
+      </div>
+      <p class="fq-empty" id="fqEmpty" hidden>검색 결과가 없어요 — 아래에 질문을 남겨 주세요.</p>
+
+      <form class="askbox" id="faqForm" novalidate>
+        <div class="field">
+          <label for="fqInput">직접 질문하기</label>
+          <textarea id="fqInput" class="inp" rows="3" placeholder="예: 출고 서류 재발급 가능할까요? / 트렁크 전동 개폐 설정이 궁금해요"></textarea>
+        </div>
+        <button class="btn primary" type="submit">질문 내용 정리</button>
+      </form>
+
+      <div class="direct">
+        <span>바로 연결</span>
+        <a href="tel:01040833205">전화 010-4083-3205</a>
+        <a id="faqSms" href="#">문자 보내기</a>
+      </div>
+    </div>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>질문 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <button type="button" class="btn primary" data-copy>질문 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 질문 목록으로</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 겨울철 체크 ══════════ -->
+<section class="sheet" id="sheet-winter" role="dialog" aria-modal="true" aria-labelledby="winterTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="winterTitle">겨울철 체크</h2>
+    <p class="sh-sub">한파 전 30초 — 아래 항목만 확인해 두세요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <div class="wlist">
+      <label class="witem">
+        <input type="checkbox" data-w="battery"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span><b>배터리</b><small>한파에는 시동 성능이 크게 떨어져요. 출고 3년 차 이상이면 미리 점검받아 두세요.</small></span>
+      </label>
+      <label class="witem">
+        <input type="checkbox" data-w="tire"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span><b>타이어 공기압</b><small>기온이 10°C 내려가면 약 0.1 bar씩 빠져요. 월 1회 적정 공기압을 확인해 주세요.</small></span>
+      </label>
+      <label class="witem">
+        <input type="checkbox" data-w="washer"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span><b>워셔액</b><small>-25°C 이하 동결 방지 워셔액으로 채워 주세요.</small></span>
+      </label>
+      <label class="witem">
+        <input type="checkbox" data-w="fog"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span><b>앞유리 김서림</b><small>에어컨 ON + 제상 모드로 빠르게 없앨 수 있어요.</small></span>
+      </label>
+      <label class="witem">
+        <input type="checkbox" data-w="key"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span><b>스마트키 배터리</b><small>잠금 반응이 둔해지면 배터리 교체 시기예요.</small></span>
+      </label>
+    </div>
+    <button type="button" class="btn primary" id="winterToReserve">겨울철 점검 예약하기</button>
+    <p class="fine">체크 항목은 이 기기에만 저장돼요. 예약을 누르면 정비 예약으로 이어지고, 메모에 자동으로 적혀요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 보증 만료 확인 ══════════ -->
+<section class="sheet" id="sheet-warranty" role="dialog" aria-modal="true" aria-labelledby="warrantyTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="warrantyTitle">보증 만료 확인</h2>
+    <p class="sh-sub">차량번호만 알려 주시면 보증 만료일과 연장 가능 여부를 확인해 드려요.</p>
+  </div>
+  <div class="sheet-scroll">
+    <form class="sheet-form" id="warrantyForm" novalidate>
+      <div class="field">
+        <label for="wrCar">차량번호</label>
+        <input id="wrCar" class="inp" data-f="car" type="text" placeholder="예: 123가 4567" autocapitalize="characters">
+      </div>
+      <button class="btn primary" type="submit">보증 만료 확인 요청</button>
+      <p class="fine">확인 후 연락드려요 — 접수는 문자나 전화로 바로 이어집니다.</p>
+    </form>
+    <div class="done" hidden>
+      <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>요청 내용을 정리했어요</h3>
+      <p class="done-state">온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.</p>
+      <pre class="msg"></pre>
+      <button type="button" class="btn primary" data-copy>요청 내용 복사</button>
+      <a class="btn ghost" data-sms href="#">문자로 보내기</a>
+      <a class="btn text" href="tel:01040833205">전화 연결 · 010-4083-3205</a>
+      <button type="button" class="back" data-back>← 다시 수정</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 소개 (안내) ══════════ -->
+<section class="sheet" id="sheet-about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <span class="grip" aria-hidden="true"></span>
+    <button type="button" class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="aboutTitle">안내</h2>
+    <p class="sh-sub">My Concierge · BMW · MINI</p>
+  </div>
+  <div class="sheet-scroll">
+    <div class="about">
+      <p class="about-lead">차는 어디서 사셨든, 관리는 여기서 이어 드리고 싶었습니다.</p>
+      <p>BMW · MINI를 타시는 동안 정비, 사고, 매각, 보험, 서류처럼 누군가에게 물어야 할 일이 생깁니다. 그때마다 어디에 연락할지 고민하시지 않도록, 자주 쓰는 여섯 가지만 한 화면에 조용히 모았습니다.</p>
+      <p>화려한 혜택이나 말보다, 필요할 때 바로 연결되는 것이 더 오래 남는다고 믿습니다. 급한 일도, 작은 질문도 편하게 남겨 주세요.</p>
+      <p class="about-sign">BMW · MINI BPS 전영진 과장<br><a href="tel:01040833205">010-4083-3205</a></p>
+      <p class="about-privacy">이 페이지는 출고 고객님께만 공유되는 비공개 페이지입니다. 입력하신 성함 · 연락처 · 차량번호는 이 기기에만 저장되고, 접수는 문자나 전화로 직접 전달되는 방식입니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Config ─────────────────────────────────────────────
+     endpoint: Apps Script Web App URL (선택).
+     비워 두면 온라인 접수 대신 "문자 복사 · 문자 · 전화"로 연결됩니다.
+     Apps Script 예: doPost(e){ ... return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON); }
+  ───────────────────────────────────────────────────────── */
+  var CONFIG = {
+    phone: '01040833205',
+    phoneDisplay: '010-4083-3205',
+    endpoint: ''
+  };
+
+  var LS_PROFILE = 'mc_profile_v1';
+  var LS_WINTER = 'mc_winter_v1';
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function v(el) { return el ? String(el.value || '').trim() : ''; }
+
+  /* ── Toast ── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  /* ── Sheets (bottom-sheet / modal) ── */
+  var scrim = $('#scrim');
+  var activeSheet = null;
+  var lastTrigger = null;
+
+  function openSheet(id, trigger) {
+    var s = document.getElementById(id);
+    if (!s) return;
+    if (activeSheet) closeSheet(true);
+    lastTrigger = trigger || document.activeElement;
+    var form = $('.sheet-form', s);
+    var done = $('.done', s);
+    if (form && done) { form.hidden = false; done.hidden = true; }
+    s.classList.add('on');
+    s.setAttribute('aria-hidden', 'false');
+    scrim.hidden = false;
+    /* force reflow so the transition runs reliably */
+    void scrim.offsetWidth;
+    scrim.classList.add('on');
+    document.body.classList.add('lock');
+    activeSheet = s;
+    setTimeout(function () {
+      if (activeSheet === s) {
+        try { s.focus({ preventScroll: true }); } catch (e) { s.focus(); }
+      }
+    }, 60);
+  }
+
+  function closeSheet(instant) {
+    if (!activeSheet) return;
+    var s = activeSheet;
+    activeSheet = null;
+    s.classList.remove('on');
+    s.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('on');
+    document.body.classList.remove('lock');
+    var trig = lastTrigger;
+    if (instant) lastTrigger = null;
+    setTimeout(function () {
+      if (!activeSheet) scrim.hidden = true;
+    }, 380);
+    if (trig && trig.focus && !instant) {
+      try { trig.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  $all('[data-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openSheet(btn.getAttribute('data-open'), btn);
+    });
+  });
+  $all('[data-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { closeSheet(); });
+  });
+  scrim.addEventListener('click', function () { closeSheet(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!activeSheet) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab') {
+      var f = $all('button, a[href], input, textarea, select, [tabindex="0"]', activeSheet).filter(function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === activeSheet)) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  /* ── Device-only profile (prefill) ── */
+  function loadProfile() {
+    try { return JSON.parse(localStorage.getItem(LS_PROFILE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveProfile(p) {
+    try {
+      var cur = loadProfile();
+      Object.keys(p).forEach(function (k) { if (p[k]) cur[k] = p[k]; });
+      localStorage.setItem(LS_PROFILE, JSON.stringify(cur));
+    } catch (e) {}
+  }
+  function prefill() {
+    var p = loadProfile();
+    $all('[data-f]').forEach(function (el) {
+      var k = el.getAttribute('data-f');
+      if (p[k] && !el.value) el.value = p[k];
+    });
+  }
+
+  /* ── Segmented controls ── */
+  $all('.seg').forEach(function (seg) {
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-val]');
+      if (!b) return;
+      $all('button[data-val]', seg).forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+    });
+  });
+  function segVal(id) {
+    var seg = document.getElementById(id);
+    if (!seg) return '';
+    var b = $('button[aria-pressed="true"]', seg);
+    return b ? b.getAttribute('data-val') : '';
+  }
+  function segSet(id, val) {
+    var seg = document.getElementById(id);
+    if (!seg) return;
+    $all('button[data-val]', seg).forEach(function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+  }
+
+  /* ── SMS / copy helpers ── */
+  function smsHref(body) {
+    return 'sms:' + CONFIG.phone + (isIOS ? '&body=' : '?body=') + encodeURIComponent(body);
+  }
+  function copyText(text, okMsg) {
+    function done(ok) {
+      toast(ok ? (okMsg || '복사했어요 — 문자에 붙여넣어 주세요.') : '복사가 안 되면 내용을 길게 눌러 복사해 주세요.');
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ── Validation helpers ── */
+  function errOn(el) {
+    el.classList.add('err');
+    var clear = function () { el.classList.remove('err'); el.removeEventListener('input', clear); };
+    el.addEventListener('input', clear);
+  }
+  function need(el, msg) {
+    if (!v(el)) {
+      errOn(el);
+      toast(msg);
+      try { el.focus(); } catch (e) {}
+      return false;
+    }
+    return true;
+  }
+
+  /* ── Summary / done panel ── */
+  function finishSubmit(sheet, msg, payload) {
+    var form = $('.sheet-form', sheet);
+    var done = $('.done', sheet);
+    var stateEl = $('.done-state', sheet);
+    var msgEl = $('.msg', sheet);
+    var copyBtn = $('[data-copy]', sheet);
+    var smsBtn = $('[data-sms]', sheet);
+    msgEl.textContent = msg;
+    if (copyBtn) copyBtn.onclick = function () { copyText(msg); };
+    if (smsBtn) smsBtn.setAttribute('href', smsHref(msg));
+    if (!CONFIG.endpoint) {
+      stateEl.textContent = '온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.';
+    } else {
+      stateEl.textContent = '접수 요청을 보내는 중이에요…';
+    }
+    form.hidden = true;
+    done.hidden = false;
+    var scroll = $('.sheet-scroll', sheet);
+    if (scroll) scroll.scrollTop = 0;
+    if (CONFIG.endpoint) {
+      fetch(CONFIG.endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ ts: new Date().toISOString(), page: 'concierge' }, payload || {}))
+      }).then(function () {
+        stateEl.textContent = '접수 요청을 보냈어요. 확인 후 연락드릴게요. 아래 문자 · 전화로도 바로 연결하실 수 있어요.';
+      }).catch(function () {
+        stateEl.textContent = '온라인 접수는 준비 중이에요 — 문자나 전화로 바로 연결해 주세요.';
+      });
+    }
+    try { if (copyBtn) copyBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  $all('[data-back]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sheet = btn.closest('.sheet');
+      var form = $('.sheet-form', sheet);
+      var done = $('.done', sheet);
+      if (form && done) { done.hidden = true; form.hidden = false; }
+      var scroll = $('.sheet-scroll', sheet);
+      if (scroll) scroll.scrollTop = 0;
+    });
+  });
+
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? (+m[1]) + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일' : s;
+  }
+  function fmtMonth(s) {
+    var m = /^(\d{4})-(\d{2})$/.exec(s || '');
+    return m ? m[1] + '년 ' + (+m[2]) + '월' : s;
+  }
+
+  /* ── ① 정비 · 사고차 예약 ── */
+  $('#reserveForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nameEl = $('#rsName'), phoneEl = $('#rsPhone'), carEl = $('#rsCar');
+    var placeEl = $('#rsPlace'), dateEl = $('#rsDate'), memoEl = $('#rsMemo');
+    if (!need(nameEl, '성함을 적어 주세요.')) return;
+    if (!need(phoneEl, '연락처를 적어 주세요.')) return;
+    if (!need(carEl, '차량번호를 적어 주세요.')) return;
+    var type = segVal('rsType');
+    var lines = ['[My Concierge · 정비·사고차 예약]', '성함: ' + v(nameEl), '연락처: ' + v(phoneEl), '차량번호: ' + v(carEl), '구분: ' + type];
+    if (v(placeEl)) lines.push('희망 지점: ' + v(placeEl));
+    if (v(dateEl)) lines.push('희망 날짜: ' + fmtDate(v(dateEl)));
+    if (v(memoEl)) lines.push('요청 메모: ' + v(memoEl));
+    saveProfile({ name: v(nameEl), phone: v(phoneEl), car: v(carEl) });
+    finishSubmit($('#sheet-reserve'), lines.join('\n'), {
+      type: 'reserve', name: v(nameEl), phone: v(phoneEl), car: v(carEl),
+      reserveType: type, place: v(placeEl), date: v(dateEl), memo: v(memoEl)
+    });
+  });
+
+  /* ── ② 긴급 사고 대처 ── */
+  $('#careSms').setAttribute('href', smsHref('전영진 과장님, 사고·접촉이 발생했습니다.\n현재 위치: '));
+
+  /* ── ③ 경고등 · 이상 사진 문의 ── */
+  var photoFile = null, photoURL = null;
+  function setPhoto(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) { toast('사진 파일만 올려 주세요.'); return; }
+    if (file.size > 25 * 1024 * 1024) { toast('25MB 이하 사진을 올려 주세요.'); return; }
+    if (photoURL) { try { URL.revokeObjectURL(photoURL); } catch (e) {} }
+    photoFile = file;
+    photoURL = URL.createObjectURL(file);
+    $('#phPrev').src = photoURL;
+    $('#phName').textContent = (file.name || '사진') + ' · ' + Math.max(1, Math.round(file.size / 1024)) + ' KB';
+    $('#upIdle').hidden = true;
+    $('#upHas').hidden = false;
+  }
+  function clearPhoto() {
+    photoFile = null;
+    if (photoURL) { try { URL.revokeObjectURL(photoURL); } catch (e) {} photoURL = null; }
+    $('#phPrev').removeAttribute('src');
+    $('#upHas').hidden = true;
+    $('#upIdle').hidden = false;
+    $('#photoInput').value = '';
+    $('#photoAlbum').value = '';
+  }
+  $('#photoInput').addEventListener('change', function () { if (this.files && this.files[0]) setPhoto(this.files[0]); });
+  $('#photoAlbum').addEventListener('change', function () { if (this.files && this.files[0]) setPhoto(this.files[0]); });
+  $('#phClear').addEventListener('click', clearPhoto);
+  (function () {
+    var up = $('#upload');
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      up.addEventListener(ev, function (e) { e.preventDefault(); up.classList.add('hover'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      up.addEventListener(ev, function (e) { e.preventDefault(); up.classList.remove('hover'); });
+    });
+    up.addEventListener('drop', function (e) {
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) setPhoto(f);
+    });
+  })();
+
+  $('#photoForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var noteEl = $('#phNote'), carEl = $('#phCar'), callEl = $('#phCall');
+    if (!photoFile && !v(noteEl)) {
+      toast('사진을 올리거나 간단한 메모를 적어 주세요.');
+      try { noteEl.focus(); } catch (err) {}
+      return;
+    }
+    var lines = ['[My Concierge · 경고등·이상 사진 문의]'];
+    if (v(carEl)) lines.push('차량번호: ' + v(carEl));
+    lines.push('사진: ' + (photoFile ? '1장 선택됨 (문자에 사진 첨부)' : '문자에 사진 첨부 예정'));
+    lines.push('전화 안내: ' + (callEl.checked ? '원함' : '문자로 충분'));
+    if (v(noteEl)) lines.push('메모: ' + v(noteEl));
+    lines.push('문의: 차량 상태를 사진으로 확인 부탁드립니다.');
+    if (v(carEl)) saveProfile({ car: v(carEl) });
+    finishSubmit($('#sheet-photo'), lines.join('\n'), {
+      type: 'photo', car: v(carEl), note: v(noteEl), call: callEl.checked, hasPhoto: !!photoFile
+    });
+  });
+
+  /* ── ④ 내 차 매각 · 기변 문의 ── */
+  $('#sellForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var carEl = $('#slCar'), kmEl = $('#slKm'), whenEl = $('#slWhen');
+    if (!need(carEl, '차량번호를 적어 주세요.')) return;
+    if (!need(kmEl, '현재 주행거리를 적어 주세요.')) return;
+    if (!/[0-9]/.test(v(kmEl))) { errOn(kmEl); toast('주행거리를 숫자로 적어 주세요.'); kmEl.focus(); return; }
+    var type = segVal('slType');
+    var km = v(kmEl).replace(/[^0-9.,]/g, '');
+    var lines = [
+      '[My Concierge · 매각·기변 문의]',
+      '구분: ' + type,
+      '차량번호: ' + v(carEl),
+      '주행거리: ' + km + ' km',
+      '희망 시기: ' + whenEl.value
+    ];
+    saveProfile({ car: v(carEl) });
+    finishSubmit($('#sheet-sell'), lines.join('\n'), {
+      type: 'sell', kind: type, car: v(carEl), km: km, when: whenEl.value
+    });
+  });
+
+  /* ── ⑤ 8개사 보험 비교 · 갱신 연결 ── */
+  $('#insureForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var monthEl = $('#inMonth'), phoneEl = $('#inPhone'), carEl = $('#inCar');
+    if (!need(monthEl, '만기월을 선택해 주세요.')) return;
+    if (!need(phoneEl, '연락처를 적어 주세요.')) return;
+    if (!need(carEl, '차량번호를 적어 주세요.')) return;
+    var lines = [
+      '[My Concierge · 8개사 보험 비교·갱신 연결]',
+      '만기월: ' + fmtMonth(v(monthEl)),
+      '연락처: ' + v(phoneEl),
+      '차량번호: ' + v(carEl)
+    ];
+    saveProfile({ phone: v(phoneEl), car: v(carEl) });
+    finishSubmit($('#sheet-insure'), lines.join('\n'), {
+      type: 'insure', month: v(monthEl), phone: v(phoneEl), car: v(carEl)
+    });
+  });
+
+  /* ── ⑥ 서류 · 옵션 · 질문 ── */
+  $('#fqSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    var list = $('#fqList');
+    var shown = 0;
+    $all('.qa', list).forEach(function (d) {
+      var hay = ((d.getAttribute('data-kw') || '') + ' ' + d.textContent).toLowerCase();
+      var hit = !q || hay.indexOf(q) !== -1;
+      d.hidden = !hit;
+      if (hit) shown++;
+    });
+    $('#fqEmpty').hidden = shown !== 0;
+  });
+  $('#faqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var qEl = $('#fqInput');
+    if (!need(qEl, '질문을 적어 주세요.')) return;
+    var lines = ['[My Concierge · 질문]', '질문: ' + v(qEl)];
+    finishSubmit($('#sheet-faq'), lines.join('\n'), { type: 'question', question: v(qEl) });
+  });
+  $('#faqSms').setAttribute('href', smsHref('[My Concierge] 문의드립니다.'));
+
+  /* ── 보증 만료 확인 ── */
+  $('#warrantyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var carEl = $('#wrCar');
+    if (!need(carEl, '차량번호를 적어 주세요.')) return;
+    var lines = [
+      '[My Concierge · 보증 만료 확인]',
+      '차량번호: ' + v(carEl),
+      '요청: 보증 만료일과 연장 가능 여부를 확인하고 싶습니다.'
+    ];
+    saveProfile({ car: v(carEl) });
+    finishSubmit($('#sheet-warranty'), lines.join('\n'), { type: 'warranty', car: v(carEl) });
+  });
+
+  /* ── 겨울철 체크 (device-local checklist) ── */
+  (function () {
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(LS_WINTER) || '{}') || {}; } catch (e) {}
+    $all('.witem input[data-w]').forEach(function (cb) {
+      var k = cb.getAttribute('data-w');
+      cb.checked = !!state[k];
+      cb.addEventListener('change', function () {
+        state[k] = cb.checked;
+        try { localStorage.setItem(LS_WINTER, JSON.stringify(state)); } catch (e) {}
+      });
+    });
+  })();
+  $('#winterToReserve').addEventListener('click', function () {
+    segSet('rsType', '일반정비');
+    $('#rsMemo').value = '겨울철 점검 (배터리 · 타이어 공기압)';
+    var chip = $('[data-open="sheet-winter"]');
+    openSheet('sheet-reserve', chip);
+  });
+
+  /* ── Footer SMS ── */
+  $('#footSms').setAttribute('href', smsHref('[My Concierge] 문의드립니다.'));
+
+  /* ── Init ── */
+  prefill();
+  (function () {
+    var d = $('#rsDate');
+    if (d) {
+      var now = new Date();
+      var y = now.getFullYear(), m = ('0' + (now.getMonth() + 1)).slice(-2), dd = ('0' + now.getDate()).slice(-2);
+      d.min = y + '-' + m + '-' + dd;
+    }
+  })();
+})();
+</script>
+</body>
+</html>
