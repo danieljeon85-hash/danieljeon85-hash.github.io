@@ -451,6 +451,70 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 .fqa p{ font-size:13px; color:var(--muted); line-height:1.65; font-weight:500; }
 .fqa .btn{ margin-top:8px; }
 
+/* ---------- series mini icons (distinct body styles) ---------- */
+.serieschip .sico{ width:36px; height:24px; border-radius:7px; background:#EEF2F7; display:inline-grid; place-items:center; flex:none; overflow:hidden; }
+.serieschip .sico svg{ width:34px; height:22px; display:block; }
+.serieschip.on .sico{ background:#fff; }
+/* ---------- location badge ---------- */
+.badge.loc{ background:#EEF4FB; color:#1D4E89; }
+.badge.loc.loc-show{ background:var(--blue-weak); color:var(--blue-ink); }
+.badge.loc.loc-hold{ background:#EEF0F3; color:#3E4A5A; }
+.badge.loc.loc-prep{ background:var(--amber-weak); color:var(--amber-ink); }
+.badge.loc.loc-out{ background:#F1EAFE; color:#5B21B6; }
+.badge.loc.loc-move{ background:var(--orange-weak); color:var(--orange-ink); }
+.veh-thumb .badges .badge.loc.loc-show{ color:var(--blue-ink); }
+.veh-thumb .badges .badge.loc.loc-hold{ color:#3E4A5A; }
+.veh-thumb .badges .badge.loc.loc-prep{ color:var(--amber-ink); }
+.veh-thumb .badges .badge.loc.loc-out{ color:#5B21B6; }
+.veh-thumb .badges .badge.loc.loc-move{ color:var(--orange-ink); }
+/* ---------- build timeline ---------- */
+.tl-box{ background:#fff; border-radius:12px; padding:12px 10px 10px; }
+.tl-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--sub); font-weight:700; margin-bottom:11px; }
+.tl-meta b{ color:var(--text); font-weight:800; }
+.tl-dday{ display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; background:var(--blue-weak); color:var(--blue-ink); font-size:11.5px; font-weight:800; white-space:nowrap; }
+.tl-dday.done{ background:var(--green-weak); color:var(--green-ink); }
+.tl-dday.over{ background:var(--red-weak); color:var(--red-ink); }
+.tl-steps{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.tl-step{ position:relative; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; min-width:0; }
+.tl-step::before{ content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--line); z-index:0; }
+.tl-step:first-child::before{ display:none; }
+.tl-step.done::before,.tl-step.cur::before{ background:var(--blue); }
+.tl-dot{ position:relative; z-index:1; width:20px; height:20px; border-radius:50%; background:#fff; border:2px solid var(--line); color:var(--faint); display:grid; place-items:center; font-size:10px; font-weight:800; }
+.tl-step.done .tl-dot{ background:var(--blue); border-color:var(--blue); color:#fff; }
+.tl-step.cur .tl-dot{ background:#fff; border-color:var(--blue); color:var(--blue-ink); box-shadow:0 0 0 4px var(--blue-weak); }
+.tl-lb{ font-size:10px; font-weight:700; color:var(--sub); line-height:1.22; letter-spacing:-.04em; white-space:nowrap; }
+.tl-step.cur .tl-lb{ color:var(--blue-ink); font-weight:800; }
+.tl-step.todo .tl-lb{ color:var(--faint); }
+.tl-note{ font-size:11px; color:var(--sub); font-weight:600; margin-top:9px; line-height:1.45; }
+/* ---------- document 3-button bar ---------- */
+.docact{ display:flex; flex-direction:column; gap:7px; margin-top:9px; }
+.docact-row{ background:#fff; border-radius:12px; padding:10px 11px; }
+.docact-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.docact-head b{ font-size:13px; font-weight:800; }
+.docact-head span{ font-size:10.5px; color:var(--sub); font-weight:600; }
+.docact-btns{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.docact-btns .btn{ min-height:38px; padding:0 3px; font-size:11.5px; border-radius:9px; }
+.docact-btns .btn .ic{ width:15px; height:15px; }
+.doc-prev{ background:#fff; border-radius:12px; padding:14px; }
+.doc-prev h3{ font-size:15px; font-weight:800; margin-bottom:3px; }
+.doc-prev .dp-sub{ font-size:11.5px; color:var(--sub); font-weight:600; margin-bottom:10px; }
+.doc-prev table{ width:100%; border-collapse:collapse; font-size:12px; }
+.doc-prev td{ padding:6px 0; border-top:1px solid var(--line-soft); vertical-align:top; line-height:1.4; }
+.doc-prev td.k{ width:38%; color:var(--sub); font-weight:600; }
+.doc-prev td.v{ text-align:right; font-weight:700; white-space:normal; }
+.doc-prev tr:first-child td{ border-top:0; }
+.doc-prev .dp-note{ font-size:11px; color:var(--sub); font-weight:600; line-height:1.5; margin-top:10px; }
+/* ---------- required docs matrix (quote tab) ---------- */
+.req-block + .req-block{ margin-top:10px; }
+.req-lbl{ font-size:11.5px; font-weight:800; color:var(--sub); margin:0 0 5px; }
+.req-pills{ display:flex; flex-wrap:wrap; gap:6px; }
+.req-pills .chip{ min-height:34px; padding:0 12px; font-size:12px; }
+.req-out{ margin-top:12px; background:var(--fill); border-radius:var(--r-sm); padding:12px; }
+.req-out h4{ margin:0 0 7px; font-size:12.5px; font-weight:800; color:var(--text); }
+.req-list{ display:flex; flex-direction:column; gap:6px; }
+.req-item{ display:flex; align-items:flex-start; gap:7px; font-size:12.5px; font-weight:600; color:var(--text); line-height:1.45; }
+.req-item i{ width:17px; height:17px; border-radius:5px; background:var(--blue-weak); color:var(--blue-ink); font-style:normal; font-size:10px; font-weight:800; display:grid; place-items:center; flex:none; margin-top:1px; }
+.req-note{ font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.5; margin-top:9px; }
 @media print{ .tabbar,.appbar,.viewbar,.mgr-only,.mgr-strip{ display:none !important; } body{ padding:0; background:#fff; } }
 
 </style>
@@ -505,7 +569,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       <div class="fbar-top">
         <div class="searchbar">
           <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
-          <input type="search" id="stockSearch" placeholder="번호 · 모델 · 옵션" autocomplete="off" aria-label="재고 검색">
+          <input type="search" id="stockSearch" placeholder="번호·모델·고객·담당자" autocomplete="off" aria-label="재고 통합 검색 — 차량번호·모델명·등급·색상·옵션·위치·고객명·전화번호·담당 신차직원">
           <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
         </div>
         <div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div>
@@ -610,6 +674,28 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
             <button type="button" class="fin-tab" data-fin="lease" role="tab" aria-selected="false"><b>운용리스</b><span id="ftLs">—</span></button>
           </div>
           <div class="fin-detail" id="qFinDetail"></div>
+        </section>
+
+        <!-- 필요서류 원탭 전송 매트릭스 -->
+        <section class="card req-card" id="reqCard" aria-label="필요서류 안내">
+          <div class="card-head">
+            <h2>필요서류 원탭 전송</h2>
+            <span class="sec-note">고객 유형 × 결제 방식</span>
+          </div>
+          <div class="req-block">
+            <p class="req-lbl">고객 유형</p>
+            <div class="req-pills" id="reqWho" role="group" aria-label="고객 유형"></div>
+          </div>
+          <div class="req-block">
+            <p class="req-lbl">결제 방식</p>
+            <div class="req-pills" id="reqFin" role="group" aria-label="결제 방식"></div>
+          </div>
+          <div class="req-out">
+            <h4 id="reqTitle">—</h4>
+            <div class="req-list" id="reqList"></div>
+            <p class="req-note" id="reqNote"></p>
+          </div>
+          <button type="button" class="btn primary" data-act="req-copy" style="width:100%;margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>카톡/문자 원탭 복사</button>
         </section>
 
         <!-- 매니저 전용 -->
@@ -813,6 +899,19 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   </div>
 </div>
 
+<!-- ================= 성능지 · 보험이력지 미리보기 시트 ================= -->
+<div class="sheet-wrap" id="sheetDocPrev" hidden>
+  <div class="sheet-back" data-act="close-docprev"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetDocPrevTitle">
+    <div class="sheet-top">
+      <h2 id="sheetDocPrevTitle">문서 미리보기</h2>
+      <button type="button" class="iconbtn" data-act="close-docprev" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body" id="docPrevBody"></div>
+    <div class="sheet-foot" id="docPrevFoot"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 
@@ -942,7 +1041,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '184마력 · 29.6kg·m', eff: '복합 12.4km/L', disp: '1,998cc · 2.0 터보', drive: '후륜(RWD)', size: '4,965 × 1,870 × 1,480mm', trunk: '530L', opts: ['M 스포츠 패키지 · 19인치 M 휠', '드라이빙 어시스턴트 프로 · 서라운드뷰', '하만카돈 · 파노라마 루프 · 통풍시트'] },
       options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '하만카돈 사운드', '스카이 라운지 파노라마 루프', '컴포트 액세스', '서라운드뷰', '통풍 시트'],
       stockSource: '일반매입', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 420, daysInStock: 18, promoTag: '12월 프로모션 · 금리 1%↓',
-      price: 5980, cost: 5380, plate: '예시 5201', place: 'BPS 송도', arrived: '2026-12-18',
+      price: 5980, cost: 5380, plate: '예시 5201', place: 'BPS 송도', location: '전시장 전시중', customerName: '김도현', customerPhone: '010-2841-7316', referringSales: '배성민', buildStep: 5, arrived: '2026-12-18',
       perf: { flood: '없음', total: '없음', damage: '1건 · 82만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '1면 · 우측 앞 휀더', '도색': '2면 · 우측 앞 휀더, 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 82만원', '경고등': '없음', '타이어': '앞 70% · 뒤 65%', '브레이크': '패드 60% · 디스크 양호', '기타': '정비 이력 3건 · 실내 냄새 없음' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '진행중', '시트 스팀 1일'], ['도색', '필요', '리어 범퍼 · 2일'], ['덴트', '필요', '우측 도어 1건'], ['타이어', '완료', '앞 2본 신품'], ['키 복제', '완료', '스페어 키 1개'], ['경정비', '완료', '엔진오일·와이퍼'], ['휠 복원', '필요', '좌측 앞 경미']]),
@@ -955,7 +1054,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '184마력 · 30.0kg·m', eff: '복합 9.8km/L', disp: '1,998cc · 2.0 터보', drive: '사륜(xDrive)', size: '4,710 × 1,890 × 1,675mm', trunk: '550L', opts: ['M 스포츠 패키지 · 어댑티브 서스펜션', '드라이빙 어시스턴트 프로 · 서라운드뷰', '컴포트 액세스 2.0 · 전동 트렁크 · 하만카돈'] },
       options: ['M 스포츠 패키지', '어댑티브 서스펜션', '드라이빙 어시스턴트 프로', '컴포트 액세스 2.0', '전동 트렁크', '하만카돈 사운드', '서라운드뷰'],
       stockSource: '데모', financeState: '운용리스 승계', takeoverPrice: 2850, residualValue: 2280, opLeaseAllowed: true, estMargin: 260, daysInStock: 96, promoTag: null,
-      price: 5250, cost: 4720, plate: '예시 3002', place: 'BPS 송도', arrived: '2026-12-10',
+      price: 5250, cost: 4720, plate: '예시 3002', place: 'BPS 송도', location: '인천 BPS 보관', customerName: '박서연', customerPhone: '010-3957-2048', referringSales: '노현아', buildStep: 5, arrived: '2026-12-10',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 55% · 뒤 60%', '브레이크': '패드 50%', '기타': '정비 이력 5건 · 루프랙 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '진행중', '리어 범퍼 · 1일'], ['덴트', '완료', '해당 없음'], ['타이어', '필요', '앞 2본 교체 권장'], ['키 복제', '완료', '키 2개'], ['경정비', '진행중', '브레이크 오일'], ['휠 복원', '완료', '손상 없음']]),
@@ -968,7 +1067,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '184마력 · 30.6kg·m', eff: '복합 11.2km/L', disp: '1,998cc · 2.0 터보', drive: '후륜(RWD)', size: '4,715 × 1,825 × 1,440mm', trunk: '480L', opts: ['M 스포츠 패키지 · 어댑티브 LED', '드라이빙 어시스턴트 프로 · 컴포트 액세스', '전동 트렁크 · 하만카돈 · 헤드업 디스플레이'] },
       options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '컴포트 액세스', '전동 트렁크', '하만카돈 사운드', '헤드업 디스플레이'],
       stockSource: '랜딩', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 180, daysInStock: 9, promoTag: '12월 프로모션 · 취등록 대행비 지원',
-      price: 4780, cost: 4300, plate: '예시 3203', place: 'BPS 송도', arrived: '2026-12-20',
+      price: 4780, cost: 4300, plate: '예시 3203', place: 'BPS 송도', location: '상품화 센터 작업중', customerName: '최민준', customerPhone: '010-4726-8813', referringSales: '문재현', buildStep: 3, buildEta: '2026-12-31', arrived: '2026-12-20',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 80% · 뒤 80%', '브레이크': '패드 70%', '기타': '정비 이력 2건 · 무사고 추정' },
       insp: insp([['광택', '진행중', '예약 12/23'], ['실내클리닝', '필요', '실내 클리닝'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일'], ['휠 복원', '완료', '손상 없음']]),
@@ -981,7 +1080,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '192마력 · 28.6kg·m', eff: '복합 11.7km/L', disp: '1,998cc · 2.0 터보', drive: '전륜(FF)', size: '4,036 × 1,727 × 1,425mm', trunk: '278L', opts: ['파노라마 선루프 · 하만카돈', '컴포트 액세스 · LED 헤드라이트', '유니언잭 리어램프 · 17인치 휠'] },
       options: ['하만카돈 사운드', '파노라마 선루프', '컴포트 액세스', 'LED 헤드라이트', '유니언잭 리어램프', '17인치 휠'],
       stockSource: '일반매입', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 150, daysInStock: 41, promoTag: null,
-      price: 3150, cost: 2820, plate: '예시 4104', place: 'BPS 송도', arrived: '2026-12-12',
+      price: 3150, cost: 2820, plate: '예시 4104', place: 'BPS 송도', location: '전시장 전시중', customerName: '윤가은', customerPhone: '010-5103-6642', referringSales: '서지민', buildStep: 5, arrived: '2026-12-12',
       perf: { flood: '없음', total: '없음', damage: '1건 · 45만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 앞 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 45만원', '경고등': '없음', '타이어': '앞 65% · 뒤 70%', '브레이크': '패드 65%', '기타': '정비 이력 4건 · 선루프' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '앞 범퍼 완료'], ['덴트', '진행중', '좌측 도어 1건'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일·필터'], ['휠 복원', '완료', '손상 없음']]),
@@ -994,7 +1093,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '340마력 · 43.9kg·m', eff: '복합 4.6km/kWh · 429km', disp: '배터리 84kWh', drive: '후륜(RWD)', size: '4,785 × 1,850 × 1,450mm', trunk: '470L', opts: ['M 스포츠 패키지 · 19인치 M 휠', '커브드 디스플레이 · 드라이빙 어시스턴트 프로', '하만카돈 · 파노라마 루프 · 어댑티브 LED'] },
       options: ['M 스포츠 패키지', '커브드 디스플레이', '드라이빙 어시스턴트 프로', '하만카돈 사운드', '파노라마 유리 루프', '어댑티브 LED 헤드라이트', '열선 스티어링 휠'],
       stockSource: '비딩', financeState: '운용리스 승계', takeoverPrice: 3980, residualValue: 2740, opLeaseAllowed: false, estMargin: -60, daysInStock: 104, promoTag: null,
-      price: 5480, cost: 4950, plate: '예시 4405', place: 'BPS 송도', arrived: '2026-12-15',
+      price: 5480, cost: 4950, plate: '예시 4405', place: 'BPS 송도', location: '외부 공업사', customerName: '조현우', customerPhone: '010-6382-1590', referringSales: '한승우', buildStep: 5, arrived: '2026-12-15',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 75% · 뒤 70%', '브레이크': '패드 75%', '기타': '배터리 상태 우수 · 충전 케이블 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '배터리 점검'], ['휠 복원', '완료', '손상 없음']]),
@@ -1007,7 +1106,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '합산 299마력 · 45.9kg·m', eff: '복합 10.7km/L · 전기 66km', disp: '1,998cc + 18.7kWh', drive: '사륜(xDrive)', size: '5,060 × 1,900 × 1,515mm', trunk: '520L', opts: ['M 스포츠 패키지 · 어댑티브 서스펜션', '드라이빙 어시스턴트 프로 · 컴포트 액세스', '파노라마 루프 · 하만카돈 · 어댑티브 LED'] },
       options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '파노라마 유리 루프', '하만카돈 사운드', '컴포트 액세스', '어댑티브 LED 헤드라이트', '후석 공조'],
       stockSource: '랜딩', financeState: '금융리스 승계', takeoverPrice: 4320, residualValue: 3010, opLeaseAllowed: false, estMargin: 240, daysInStock: 5, promoTag: '4분기 프로모션 · EW 12개월 무상',
-      price: 6200, priceMin: 6200, priceMax: 6450, cost: 5650, plate: '예시 5306', place: 'BPS 송도', arrived: '2026-12-21', eta: '2027-01-03',
+      price: 6200, priceMin: 6200, priceMax: 6450, cost: 5650, plate: '예시 5306', place: 'BPS 송도', location: '시승/이동중', customerName: '임수빈', customerPhone: '010-7745-3021', referringSales: '오유진', buildStep: 1, buildEta: '2027-01-03', arrived: '2026-12-21', eta: '2027-01-03',
       memo: '고객 문의 다수 · 선점 상담 접수 가능(계약금 예약은 상품화 완료 후)',
       perf: { flood: '없음', total: '없음', damage: '확인 중', replace: '확인 중' },
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '없음 / 없음', '내차피해': '확인 중', '경고등': '없음', '타이어': '확인 중', '브레이크': '확인 중', '기타': '검수 진행 중 · 성능지 발급 예정' },
@@ -1021,7 +1120,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       spec: { power: '192마력 · 28.6kg·m', eff: '복합 10.7km/L', disp: '1,998cc · 2.0 터보', drive: '사륜(ALL4)', size: '4,295 × 1,820 × 1,555mm', trunk: '450L', opts: ['ALL4 사륜구동 · 19인치 휠', '파노라마 글라스 선루프 · 하만카돈', 'LED 헤드라이트 · 컴포트 액세스'] },
       options: ['ALL4 사륜구동', '파노라마 글라스 선루프', '하만카돈 사운드', 'LED 헤드라이트', '컴포트 액세스', '19인치 휠'],
       stockSource: '데모', financeState: '금융리스 승계', takeoverPrice: 2050, residualValue: 1460, opLeaseAllowed: true, estMargin: 80, daysInStock: 88, promoTag: null,
-      price: 2950, priceMin: 2950, priceMax: 3150, cost: 2700, plate: '예시 3107', place: 'BPS 송도', arrived: '2026-12-22', eta: '2027-01-09',
+      price: 2950, priceMin: 2950, priceMax: 3150, cost: 2700, plate: '예시 3107', place: 'BPS 송도', location: '인천 BPS 보관', customerName: '강지훈', customerPhone: '010-8620-4417', referringSales: '정다은', buildStep: 0, buildEta: '2027-01-09', arrived: '2026-12-22', eta: '2027-01-09',
       memo: '매입 품의 진행 중 · 정식 등록 전 · 선점 상담만 가능',
       perf: { flood: '확인 중', total: '확인 중', damage: '확인 중', replace: '확인 중' },
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '확인 중 / 확인 중', '내차피해': '확인 중', '경고등': '확인 중', '타이어': '확인 중', '브레이크': '확인 중', '기타': '매입 품의 중 · 입고 후 검수' },
@@ -1031,6 +1130,179 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     }
   ];
   function findVeh(id) { for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) return VEHICLES[i]; return VEHICLES[0]; }
+
+  /* ---------- 차량 위치 · 상품화 타임라인 · 성능지/보험이력지 문서 ---------- */
+  var BUILD_STEPS = ['입고', '검수', '판금/도색', '광택/클리닝', '사진/광고', '완료'];
+  var LOC_CLASS = { '인천 BPS 보관': 'loc-hold', '전시장 전시중': 'loc-show', '상품화 센터 작업중': 'loc-prep', '외부 공업사': 'loc-out', '시승/이동중': 'loc-move' };
+  function locBadge(v) {
+    var loc = v && v.location;
+    if (!loc) return '';
+    return '<span class="badge loc ' + (LOC_CLASS[loc] || 'loc-hold') + '"><i></i>' + esc(loc) + '</span>';
+  }
+  function buildStepOf(v) {
+    if (typeof v.buildStep === 'number') return Math.max(0, Math.min(5, v.buildStep));
+    if (v.kind === 'incoming') return v.status === '검수중' ? 1 : 0;
+    return 5;
+  }
+  function dayDiff(fromYmd, toDate) {
+    if (!fromYmd) return null;
+    var p = String(fromYmd).slice(0, 10).split('-');
+    if (p.length < 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return null;
+    var t = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
+    return Math.round((t - d) / 86400000);
+  }
+  function buildTimelineHtml(v) {
+    var step = buildStepOf(v);
+    var today = new Date();
+    var elapsed = dayDiff(v.arrived, today);
+    if (elapsed === null || elapsed < 0) elapsed = 0;
+    var etaStr = v.buildEta || (step < 5 ? (v.eta || '') : '');
+    var ddayHtml, etaNote = '';
+    if (step >= 5) {
+      ddayHtml = '<span class="tl-dday done">✓ 상품화 완료</span>';
+    } else if (etaStr) {
+      var diff = dayDiff(etaStr, today);
+      if (diff === null) diff = 0; else diff = -diff;
+      var lab = diff > 0 ? ('D-' + diff) : (diff === 0 ? 'D-DAY' : ('D+' + Math.abs(diff)));
+      ddayHtml = '<span class="tl-dday' + (diff < 0 ? ' over' : '') + '">' + lab + ' · 예상 완료 ' + dateLabel(etaStr) + '</span>';
+      etaNote = '예상 완료 ' + dateLabel(etaStr) + ' (' + lab + ') · ';
+    } else {
+      ddayHtml = '<span class="tl-dday">진행 중</span>';
+    }
+    var dots = BUILD_STEPS.map(function (lb, i) {
+      var cls = (step >= 5) ? 'done' : (i < step ? 'done' : (i === step ? 'cur' : 'todo'));
+      return '<div class="tl-step ' + cls + '"><span class="tl-dot">' + (cls === 'done' ? '✓' : (i + 1)) + '</span><span class="tl-lb">' + esc(lb) + '</span></div>';
+    }).join('');
+    return '<div class="tl-box"><div class="tl-meta"><span>입고 후 <b>경과 ' + elapsed + '일</b>' + (step < 5 ? ' · 현재 <b>' + esc(BUILD_STEPS[step]) + '</b>' : '') + '</span>' + ddayHtml + '</div>' +
+      '<div class="tl-steps" role="img" aria-label="상품화 진행 ' + (step + 1) + '/6 단계 — ' + esc(BUILD_STEPS[step]) + '">' + dots + '</div>' +
+      (step < 5 ? '<p class="tl-note">' + etaNote + '검수·공업사 일정에 따라 달라질 수 있어요.</p>' : '') + '</div>';
+  }
+  var DOC_META = {
+    perf: { key: 'perf', name: '성능점검기록부', sub: '자동차 성능·상태 점검기록부' },
+    ins: { key: 'ins', name: '보험이력지', sub: '자동차 보험 사고이력 조회' }
+  };
+  function docRows(v, key) {
+    var sp = v.special || {};
+    if (key === 'perf') return [
+      ['침수', v.perf.flood], ['전손', v.perf.total], ['내차피해', v.perf.damage], ['교환부위', v.perf.replace],
+      ['판금', sp['판금']], ['도색', sp['도색']], ['경고등', sp['경고등']], ['타이어', sp['타이어']], ['브레이크', sp['브레이크']]
+    ];
+    return [
+      ['내차피해', v.perf.damage], ['전손', v.perf.total], ['침수', v.perf.flood], ['교환부위', v.perf.replace],
+      ['보험 사고이력', v.perf.damage === '없음' ? '사고 이력 없음' : '사고 이력 있음 (' + v.perf.damage + ')'],
+      ['정비 · 기타', sp['기타']]
+    ];
+  }
+  function docActionBar(v, key) {
+    var m = DOC_META[key];
+    return '<div class="docact-row"><div class="docact-head"><b>' + esc(m.name) + '</b><span>' + esc(m.sub) + '</span></div>' +
+      '<div class="docact-btns">' +
+      '<button type="button" class="btn subtle" data-act="doc-prev" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-image"></use></svg>미리보기</button>' +
+      '<button type="button" class="btn subtle" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 전송</button>' +
+      '<button type="button" class="btn primary" data-act="doc-a4" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 1장 인쇄</button>' +
+      '</div></div>';
+  }
+  function docText(v, key) {
+    var m = DOC_META[key];
+    var rows = docRows(v, key);
+    var L = ['[BPS 인증중고 · ' + m.name + ' 요약] ' + v.brand + ' ' + v.name + (v.grade ? ' ' + v.grade : ''),
+      '· ' + v.plate + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v)];
+    rows.forEach(function (r) { if (r[1]) L.push('· ' + r[0] + ': ' + r[1]); });
+    L.push('· ' + m.name + ' 원본은 상담 시 함께 확인해 드려요.');
+    L.push('· 문의: ' + signLine());
+    L.push('※ [연동 예시] 실제 ' + m.name + '는 발급 원본 기준으로 확인해 드려요.');
+    return L.join('\n');
+  }
+  function buildDocA4(v, key) {
+    var m = DOC_META[key];
+    var rows = docRows(v, key).filter(function (r) { return r[1]; }).map(function (r) {
+      return '<tr><td class="k">' + esc(r[0]) + '</td><td class="v" style="white-space:normal">' + esc(r[1]) + '</td></tr>';
+    }).join('');
+    var sp = '';
+    if (key === 'perf') {
+      sp = Object.keys(v.special || {}).map(function (k) { return '<tr><td class="k">' + esc(k) + '</td><td class="v" style="white-space:normal">' + esc(v.special[k]) + '</td></tr>'; }).join('');
+      sp = '<div class="box"><h2>상품화팀 검수 — 특이사항</h2><table>' + sp + '</table></div>';
+    }
+    var body = docTop('BPS ' + m.name, ymd()) +
+      '<h1>' + esc(m.name) + ' <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + '</p>' +
+      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span></div>' +
+      '<div class="box"><h2>' + esc(m.name) + ' 요약</h2><table>' + rows + '</table></div>' +
+      sp +
+      '<p class="note">※ 본 문서는 [연동 예시] 데이터 기준 참고 문서이며, 실제 ' + esc(m.name) + '는 자동차관리법에 따른 발급 원본 · 보험사 조회 결과로 최종 확인됩니다.</p>' +
+      '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
+    return docShell('BPS ' + m.name + ' · ' + v.plate, body, true, 'doc-veh doc-doc1');
+  }
+  function openDocPreview(vid, key) {
+    var v = findVeh(vid), m = DOC_META[key];
+    if (!v || !m) return;
+    var rows = docRows(v, key).filter(function (r) { return r[1]; }).map(function (r) {
+      return '<tr><td class="k">' + esc(r[0]) + '</td><td class="v">' + esc(r[1]) + '</td></tr>';
+    }).join('');
+    $('#sheetDocPrevTitle').textContent = m.name + ' 미리보기';
+    $('#docPrevBody').innerHTML = '<div class="doc-prev"><h3>' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(m.name) + '</h3>' +
+      '<div class="dp-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + '</div>' +
+      '<table>' + rows + '</table>' +
+      '<p class="dp-note">※ [연동 예시] 데이터 기준 미리보기입니다. 실제 ' + esc(m.name) + ' 원본은 발급·조회 결과 또는 첨부 파일로 확인해 드려요.</p></div>';
+    var foot = $('#docPrevFoot');
+    foot.style.gridTemplateColumns = '1fr 1fr';
+    foot.innerHTML = '<button type="button" class="btn primary wide" data-act="doc-a4" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 1장 인쇄</button>' +
+      '<button type="button" class="btn" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 전송 복사</button>' +
+      '<button type="button" class="btn subtle" data-act="close-docprev">닫기</button>';
+    openSheet('sheetDocPrev');
+  }
+
+  /* ---------- 필요서류 원탭 전송 매트릭스 (개인 · 개인사업자 · 법인 × 운용리스 · 금융리스 · 할부 · 현금) ---------- */
+  var REQ_WHO = ['개인', '개인사업자', '법인'];
+  var REQ_FIN = ['운용리스', '금융리스', '할부', '현금'];
+  var REQ_NOTES = {
+    '현금': '현금 결제는 신분증·도장·잔금이 기본이에요. 등록 대행 시 위임장을 함께 준비해 주세요.',
+    '할부': '할부는 금융사 심사서류(소득·재직 증빙)가 추가돼요. 심사 결과에 따라 추가 서류를 요청할 수 있어요.',
+    '운용리스': '운용리스는 리스사 명의로 등록되고, 보증금·취득세·등록 부대비는 별도예요.',
+    '금융리스': '금융리스는 리스사에서 계약 후 소유권을 인수하는 구조예요. 리스사 양식·심사서류가 추가됩니다.'
+  };
+  var REQ_DOCS = {
+    '개인|현금': ['매수인 신분증 (본인 확인)', '도장 — 개인 인감 또는 자필 서명', '잔금 (계좌이체 영수증)', '자동차보험 책임보험 가입 확인', '취득세 감면 대상이면 증빙서류 (다자녀 · 장애인 · 국가유공자 등)', '등록 대행 위임장 (대행 시)'],
+    '개인|할부': ['매수인 신분증', '도장 — 개인 인감 또는 자필 서명', '금융사 심사서류 — 재직·소득 증빙 (건강보험 자격득실확인서 · 원천징수영수증 등)', '선수금 입금 내역', '자동차보험 가입 확인', '취득세 감면 대상이면 증빙서류', '금융사가 요청하는 추가 서류 (심사 시 안내)'],
+    '개인|운용리스': ['매수인(계약자) 신분증', '도장 — 개인 인감 또는 자필 서명', '금융사 심사서류 — 소득·재직 증빙', '주민등록등본 또는 초본 (금융사 요청 시)', '자동차보험 가입 확인 (리스사·금융사 조건)', '리스료 납부 계좌 · 인출 동의'],
+    '개인|금융리스': ['매수인(계약자) 신분증', '도장 — 개인 인감 또는 자필 서명', '금융사 심사서류 — 소득·재직 증빙', '주민등록등본 또는 초본 (금융사 요청 시)', '자동차보험 가입 확인', '인수(소유권 이전) 조건 확인서 · 계약서'],
+    '개인사업자|현금': ['사업자등록증 사본', '대표자 신분증', '대표자 도장 (개인 인감)', '사업자 계좌 입금 내역 · 잔금', '매입세액공제용 세금계산서 발행 정보', '자동차보험 가입 확인', '등록 대행 위임장 (대행 시)'],
+    '개인사업자|할부': ['사업자등록증 사본', '대표자 신분증 · 도장', '금융사 심사서류 — 사업소득 증빙 (부가가치세 과세표준증명 · 소득금액증명 등)', '선수금 입금 내역', '매입세액공제용 세금계산서 발행 정보', '자동차보험 가입 확인'],
+    '개인사업자|운용리스': ['사업자등록증 사본', '대표자 신분증 · 도장', '금융사 심사서류 — 사업소득·재무 증빙', '사업자 계좌 정보', '자동차보험 가입 확인', '리스 계약서 · 인출 동의'],
+    '개인사업자|금융리스': ['사업자등록증 사본', '대표자 신분증 · 도장', '금융사 심사서류 — 사업소득·재무 증빙', '부가세 신고서 · 재무제표 (금융사 요청 시)', '자동차보험 가입 확인', '인수 조건 확인서 · 계약서'],
+    '법인|현금': ['사업자등록증 사본', '법인등기부등본 (최근 발급분)', '법인인감증명서 · 법인 인감도장', '대표자 신분증', '법인 결재 서류 (품의·계약 승인)', '매입세액공제용 세금계산서 발행 정보', '법인 계좌 입금 내역 · 잔금', '자동차보험 가입 확인'],
+    '법인|할부': ['사업자등록증 사본', '법인등기부등본 · 법인인감증명서 · 법인 인감도장', '대표자 신분증', '금융사 심사서류 — 법인 재무제표 · 재무비율 확인', '법인 결재 서류', '매입세액공제용 세금계산서 발행 정보', '자동차보험 가입 확인'],
+    '법인|운용리스': ['사업자등록증 사본', '법인등기부등본 · 법인인감증명서 · 법인 인감도장', '대표자 신분증', '금융사 심사서류 — 법인 재무제표 · 신용조사', '법인 결재 서류', '자동차보험 가입 확인', '리스 계약서 · 인출 동의'],
+    '법인|금융리스': ['사업자등록증 사본', '법인등기부등본 · 법인인감증명서 · 법인 인감도장', '대표자 신분증', '금융사 심사서류 — 법인 재무제표 · 신용조사', '법인 결재 서류', '자동차보험 가입 확인', '인수 조건 확인서 · 계약서']
+  };
+  var reqSel = { who: '개인', fin: '현금' };
+  var FIN_TO_REQ = { cash: '현금', install: '할부', lease: '운용리스' };
+  function reqDocs() { return REQ_DOCS[reqSel.who + '|' + reqSel.fin] || REQ_DOCS['개인|현금']; }
+  function renderReq() {
+    var whoBox = $('#reqWho'), finBox = $('#reqFin');
+    if (!whoBox || !finBox) return;
+    whoBox.innerHTML = REQ_WHO.map(function (w) {
+      return '<button type="button" class="chip' + (reqSel.who === w ? ' on' : '') + '" data-req-who="' + esc(w) + '" aria-pressed="' + (reqSel.who === w) + '">' + esc(w) + '</button>';
+    }).join('');
+    finBox.innerHTML = REQ_FIN.map(function (f) {
+      return '<button type="button" class="chip' + (reqSel.fin === f ? ' on' : '') + '" data-req-fin="' + esc(f) + '" aria-pressed="' + (reqSel.fin === f) + '">' + esc(f) + '</button>';
+    }).join('');
+    var docs = reqDocs();
+    var t = $('#reqTitle'); if (t) t.textContent = reqSel.who + ' · ' + reqSel.fin + ' 필요서류 ' + docs.length + '가지';
+    var l = $('#reqList'); if (l) l.innerHTML = docs.map(function (d, i) { return '<div class="req-item"><i>' + (i + 1) + '</i><span>' + esc(d) + '</span></div>'; }).join('');
+    var n = $('#reqNote'); if (n) n.innerHTML = esc(REQ_NOTES[reqSel.fin] || '') + '<br>※ 금융사·캐피탈 심사 조건과 등록 지자체에 따라 서류가 달라질 수 있어요. 최종 서류는 담당자 확인 후 안내드려요.';
+  }
+  function reqCopyText() {
+    var v = calcQuote().v;
+    var docs = reqDocs();
+    var L = ['[BPS 인증중고 · 필요서류 안내]', v.brand + ' ' + v.name + (v.grade ? ' ' + v.grade : '') + ' · ' + v.plate, '· 고객 유형: ' + reqSel.who, '· 결제 방식: ' + reqSel.fin, '', '■ 준비 서류']; 
+    docs.forEach(function (d, i) { L.push((i + 1) + '. ' + d); });
+    L.push('', '· ' + (REQ_NOTES[reqSel.fin] || ''));
+    L.push('※ 금융사·캐피탈 심사 조건과 등록 지자체에 따라 추가 서류가 있을 수 있어요.');
+    L.push('담당: ' + signLine());
+    return L.join('\n');
+  }
 
   var DEFAULT_SETTINGS = {
     coUrl: '', coMemo: '', boardUrl: '',
@@ -1185,6 +1457,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     h += '<span class="mgb margin ' + (m >= 0 ? 'pos' : 'neg') + '">예상 마진 ' + (m > 0 ? '+' : '') + fmt(m) + '만</span>';
     h += '<span class="mgb days' + (long ? ' long' : '') + '">' + fmt(v.daysInStock || 0) + '일' + (long ? ' · 장기재고' : '') + '</span>';
     if (v.promoTag) h += '<span class="mgb promo">' + esc(v.promoTag) + '</span>';
+    if (v.customerName || v.referringSales) h += '<span class="mgb">고객 ' + esc(v.customerName || '—') + (v.referringSales ? ' · 신차 ' + esc(v.referringSales) : '') + '</span>';
     return '<div class="mgr-strip mgr-only" aria-label="매니저 전용 수익 정보">' + h + '</div>';
   }
 
@@ -1568,14 +1841,28 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     return true;
   }
   function matchSearch(v, text) {
+    /* 통합 검색: 차량번호(뒤4자리) · 모델명 · 등급/트림 · 외장/실내색 · 옵션 · 차량 위치 · 고객명 · 고객 전화번호(뒤4자리) · 담당 신차직원 이름 */
     if (!text) return true;
     var raw = String(text).trim().toLowerCase();
     if (!raw) return true;
-    var pn = String(v.plate || '').replace(/\s+/g, '').toLowerCase();
     var qn = raw.replace(/\s+/g, '');
+    var pn = String(v.plate || '').replace(/\s+/g, '').toLowerCase();
     if (qn && pn.indexOf(qn) >= 0) return true;
-    var hay = [v.plate, v.brand, v.name, v.grade, v.trim, v.gen, v.seriesKey, v.extColor, v.intColor, v.color, (v.options || []).join(' '), String(v.year), v.status, v.group, v.fuel, v.stockSource, v.financeState, v.promoTag || '', v.kind === 'incoming' ? '매입예정 검수중' : ''].join(' ').toLowerCase();
-    return raw.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+    var qd = raw.replace(/[^0-9]/g, '');
+    if (qd.length >= 2) {
+      var pd = String(v.plate || '').replace(/[^0-9]/g, '');
+      var cd = String(v.customerPhone || '').replace(/[^0-9]/g, '');
+      if (pd && (pd.slice(-4).indexOf(qd) >= 0 || pd.indexOf(qd) >= 0)) return true;
+      if (cd && (cd.slice(-4).indexOf(qd) >= 0 || cd.indexOf(qd) >= 0)) return true;
+    }
+    var hay = [v.plate, v.brand, v.name, v.grade, v.trim, v.gen, v.seriesKey, v.extColor, v.intColor, v.color, (v.options || []).join(' '), String(v.year), v.status, v.group, v.fuel, v.stockSource, v.financeState, v.promoTag || '', v.location || '', v.customerName || '', v.customerPhone || '', v.referringSales || '', v.kind === 'incoming' ? '매입예정 검수중' : ''].join(' ').toLowerCase();
+    var hayN = hay.replace(/[^0-9a-z가-힣]/g, '');
+    return raw.split(/\s+/).every(function (w) {
+      if (!w) return true;
+      if (hay.indexOf(w) >= 0) return true;
+      var wn = w.replace(/[^0-9a-z가-힣]/g, '');
+      return !!(wn && hayN.indexOf(wn) >= 0);
+    });
   }
   function statusBadge(v) {
     if (v.kind === 'incoming') return '<span class="badge st-incoming"><i></i>검수중 · 매입예정</span>';
@@ -1591,9 +1878,43 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].extColor === name) return VEHICLES[i].extHex || '#ccc';
     return '#ccc';
   }
-  function seriesThumb(sr) {
-    for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].seriesKey === sr) return phThumb(VEHICLES[i].photos[0], VEHICLES[i].brand + ' ' + VEHICLES[i].name);
-    return '';
+  /* 시리즈 칩 전용 차체 실루엣 아이콘 — 3시리즈(콤팩트 세단)·5시리즈(롱 세단)·X3(박시 SUV)·i4(패스트백+번개)·쿠퍼(숏 해치백)·컨트리맨(크로스오버)을 색·실루엣으로 구분 */
+  function seriesIcon(sr) {
+    var win = 'rgba(255,255,255,.62)';
+    var svgOpen = '<svg viewBox="0 0 68 44" aria-hidden="true" focusable="false">';
+    var wheel = function (cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#141A22"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.42).toFixed(1) + '" fill="#CBD5E1"/>'; };
+    if (sr === '3시리즈') {
+      return svgOpen + '<path d="M5 30c0-5 3-7 9-8l7-7.5c2-2 5-3 9-3h11c4 0 7 1 10 4l7 6.5c4 1 5 4 5 8z" fill="#1C69D4"/>' +
+        '<path d="M22 21l5-6c1-1 2-1.5 4-1.5h9c3 0 5 1 7 3l5 4.5z" fill="' + win + '"/>' +
+        wheel(19, 31, 5.4) + wheel(50, 31, 5.4) + '<path d="M8 29h4M57 29h4" stroke="#9CC4F5" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    }
+    if (sr === '5시리즈') {
+      return svgOpen + '<path d="M3 30c0-5 3-7 8-8l6-7.5c2-2 5-3 9-3h19c4 0 7 1 10 4l7 6.5c3 1 4 4 4 8z" fill="#0B1F3A"/>' +
+        '<path d="M19 21l5-6c1-1 2-1.5 4-1.5h7V21z" fill="' + win + '"/><path d="M38 13.5h6c3 0 5 1 7 3l4.5 4.5H38z" fill="' + win + '"/>' +
+        wheel(17, 31, 5.4) + wheel(53, 31, 5.4) + '<path d="M6 29h5M59 29h4" stroke="#7E93AB" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    }
+    if (sr === 'X3') {
+      return svgOpen + '<path d="M6 31c0-5 2-7 6-8l2-11c1-2.5 3-3.5 6-3.5h26c3 0 5 1 6 3.5l3 3 6 7c3 1.5 3 4 3 9z" fill="#475569"/>' +
+        '<path d="M18 21l1.5-8.5c.5-1.5 1.5-2 3.5-2H32V21z" fill="' + win + '"/><path d="M35 10.5h10c2 0 3.5 1 4.5 2.5L53 21H35z" fill="' + win + '"/>' +
+        '<path d="M20 7.5h24" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>' + wheel(19, 32, 6.4) + wheel(51, 32, 6.4) + '</svg>';
+    }
+    if (sr === 'i4') {
+      return svgOpen + '<path d="M4 30c0-5 3-7 9-8l9-8.5c4-3.5 9-4.5 17-4.5 7 0 12 2 16 6l6 7c4 1 4 4 4 8z" fill="#0EA5E9"/>' +
+        '<path d="M25 21l5-7.5c2-1.7 5-2.5 9-2.5h3c4 .5 8 2.5 10.5 5.5L56 21z" fill="' + win + '"/>' +
+        '<path d="M31 24l-5 7h3.6l-1.2 5 5.8-7h-3.6z" fill="#FDE047" stroke="#0EA5E9" stroke-width=".6" stroke-linejoin="round"/>' +
+        wheel(19, 31, 5.4) + wheel(52, 31, 5.4) + '</svg>';
+    }
+    if (sr === '쿠퍼') {
+      return svgOpen + '<path d="M11 31c-1-5 0-9 4-11l5-8c2-2.5 5-3.5 9-3.5h13c3.5 0 6 1.5 8 4.5l4 7c4 1 4 5 4 11z" fill="#B91C1C"/>' +
+        '<path d="M19 20l3.5-7c1-1.5 2.5-2 5-2h8V20z" fill="' + win + '"/><path d="M38.5 11h3c2 0 3.5 1 5 3.5L49 20h-10.5z" fill="' + win + '"/>' +
+        wheel(22, 31, 5.4) + wheel(46, 31, 5.4) + '<path d="M13 29h4M54 29h3" stroke="#FCA5A5" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    }
+    if (sr === '컨트리맨') {
+      return svgOpen + '<path d="M7 31c0-5 2-7 6-8l3-10c1-3 3-4 6-4h21c3 0 5 1 6.5 3.5l2.5 3.5 6 6c4 1.5 4 4 4 9z" fill="#0F766E"/>' +
+        '<path d="M17 21l2-7.5c.5-2 1.5-2.5 3.5-2.5H31V21z" fill="' + win + '"/><path d="M34 11h9c2.5 0 4 1 5 3l3 7H34z" fill="' + win + '"/>' +
+        '<path d="M19 8h23" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/>' + wheel(20, 32, 6) + wheel(50, 32, 6) + '</svg>';
+    }
+    return svgOpen + '<circle cx="34" cy="22" r="12" fill="#CBD5E1"/></svg>';
   }
   function pass(v, skip) {
     if (skip !== 'st' && !matchStatus(v, S.st)) return false;
@@ -1617,7 +1938,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     $('#chipSeries').innerHTML = '<button type="button" class="serieschip' + (S.series === '전체' ? ' on' : '') + '" data-series="전체" aria-pressed="' + (S.series === '전체') + '"><span>전체</span><em>' + totalSeries + '</em></button>' +
       SERIES_LIST.map(function (sr) {
         var n = VEHICLES.filter(function (v) { return pass(v, 'series') && v.seriesKey === sr; }).length;
-        return '<button type="button" class="serieschip' + (S.series === sr ? ' on' : '') + '" data-series="' + esc(sr) + '" aria-pressed="' + (S.series === sr) + '"><img src="' + seriesThumb(sr) + '" alt=""><span>' + esc(sr) + '</span><em>' + n + '</em></button>';
+        return '<button type="button" class="serieschip' + (S.series === sr ? ' on' : '') + '" data-series="' + esc(sr) + '" aria-pressed="' + (S.series === sr) + '"><span class="sico" aria-hidden="true">' + seriesIcon(sr) + '</span><span>' + esc(sr) + '</span><em>' + n + '</em></button>';
       }).join('');
 
     $('#chipExt').innerHTML = '<button type="button" class="chip' + (S.ext === '전체' ? ' on' : '') + '" data-ext="전체" aria-pressed="' + (S.ext === '전체') + '">전체</button>' +
@@ -1668,7 +1989,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       var optHtml = opts.slice(0, 3).map(function (o) { return '<span class="optchip">' + esc(o) + '</span>'; }).join('') + (opts.length > 3 ? '<span class="optchip more">+' + (opts.length - 3) + '</span>' : '');
       return '<article class="veh-card" role="button" tabindex="0" data-act="open-veh" data-vid="' + v.id + '" aria-label="' + esc(v.brand + ' ' + v.name + ' 상세 보기') + '">' +
         '<div class="veh-thumb"><img src="' + img + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지" loading="lazy">' +
-        '<div class="badges"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '</div></div>' +
+        '<div class="badges"><span class="badge ex">연동 예시</span>' + statusBadge(v) + locBadge(v) + '</div></div>' +
         '<div class="veh-body">' +
         '<div class="veh-top"><span class="veh-brand">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
         '<div class="veh-name-row"><h3 class="veh-name">' + esc(v.name) + '</h3><span class="veh-year">' + v.year + '년 · ' + fmt(v.mileage) + 'km</span></div>' +
@@ -1686,7 +2007,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   var sheetVid = null;
   function openSheet(id) { var el = $('#' + id); if (el) { el.hidden = false; document.body.style.overflow = 'hidden'; } }
   function closeSheets() {
-    ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
+    ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy', 'sheetDocPrev'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
     document.body.style.overflow = '';
   }
   function openVeh(vid) {
@@ -1730,7 +2051,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     $('#sheetVehTitle').textContent = v.plate + ' · ' + v.brand + ' ' + v.name;
 
     // head
-    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '<span class="badge grp">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
+    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + locBadge(v) + '<span class="badge grp">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
       '<h3>' + esc(v.brand) + ' ' + esc(v.name) + '</h3>' +
       '<p class="vd-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.gen || '') + '</p>' +
       '<p class="vd-sub">' + colorsHtml(v) + '</p></div>' +
@@ -1744,6 +2065,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<div class="fact"><span>BPS 보증</span><b>12개월 포함</b></div>' +
       '</div>');
 
+    // 상품화 진행 타임라인 (경과 N일 · 예상 완료 D-day)
+    h.push('<div class="card"><div class="card-head"><h3>상품화 진행 타임라인</h3><span class="sec-note">입고 → 검수 → 판금/도색 → 광택/클리닝 → 사진/광고 → 완료</span></div>' + buildTimelineHtml(v) + '</div>');
+
     // 매니저 전용 수익 패널 (고객 A4·문구·고객 화면에서 숨김)
     var mgrM = Number(v.estMargin) || 0;
     var mgrLong = isLongStock(v);
@@ -1756,6 +2080,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<div class="row"><span class="k">예상 마진</span><span class="v" style="color:' + (mgrM >= 0 ? 'var(--green-ink)' : 'var(--red-ink)') + '">' + (mgrM > 0 ? '+' : '') + fmt(mgrM) + '만원</span></div>' +
       '<div class="row"><span class="k">재고 보유</span><span class="v"' + (mgrLong ? ' style="color:var(--red-ink)"' : '') + '>' + fmt(v.daysInStock || 0) + '일' + (mgrLong ? ' · 장기재고' : '') + '</span></div>' +
       '<div class="row"><span class="k">프로모션</span><span class="v" style="white-space:normal">' + (v.promoTag ? esc(v.promoTag) : '해당 없음') + '</span></div>' +
+      '<div class="row"><span class="k">고객명 · 연락처</span><span class="v">' + (v.customerName ? esc(v.customerName) : '—') + (v.customerPhone ? ' · ' + esc(v.customerPhone) : '') + '</span></div>' +
+      '<div class="row"><span class="k">담당 신차직원</span><span class="v">' + (v.referringSales ? esc(v.referringSales) : '—') + '</span></div>' +
       '</div>' +
       '<p class="hint"><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · 고객 견적 인쇄(A4)·문구·고객 화면에서 자동 숨김됩니다.</p></div>');
 
@@ -1801,8 +2127,10 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<button type="button" class="btn" data-act="copy-inspect" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>전체 요약 복사</button>' +
       '</div></div>');
 
-    // 성능지 · 사고/보험이력
-    h.push('<div class="card"><div class="card-head"><h3>성능지 · 사고/보험이력</h3>' + (docs.length ? '<span class="badge blue">첨부 ' + docs.length + '건</span>' : '<span class="badge mis"><i></i>미연동 · 첨부 대기</span>') + '</div>' +
+    // 성능지 · 보험이력지 3버튼 액션 바 (미리보기 · 고객 전송 · A4 1장 인쇄)
+    h.push('<div class="card"><div class="card-head"><h3>성능지 · 보험이력지</h3>' + (docs.length ? '<span class="badge blue">첨부 ' + docs.length + '건</span>' : '<span class="badge mis"><i></i>미연동 · 첨부 대기</span>') + '</div>' +
+      '<div class="docact">' + docActionBar(v, 'perf') + docActionBar(v, 'ins') + '</div>' +
+      '<div class="sub-head" style="margin-top:12px"><span>요약</span><span class="sec-note">침수·전손·내차피해·교환부위</span></div>' +
       '<div class="kv">' +
       '<div class="row"><span class="k">침수</span><span class="v">' + esc(v.perf.flood) + '</span></div>' +
       '<div class="row"><span class="k">전손</span><span class="v">' + esc(v.perf.total) + '</span></div>' +
@@ -2253,6 +2581,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     switch (actName) {
       case 'open-veh': openVeh(vid); break;
       case 'close-sheet': closeSheets(); break;
+      case 'close-docprev': { var elp = $('#sheetDocPrev'); if (elp) elp.hidden = true; break; }
       case 'close-veh': closeSheets(); break;
       case 'to-quote': {
         var v = findVeh(vid);
@@ -2265,6 +2594,18 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       case 'copy-veh': copyText(buildVehicleMsg(findVeh(vid)), '차량 안내 문구를 복사했어요'); break;
       case 'copy-incoming': copyText(buildVehicleMsg(findVeh(vid)), '곧 입고 예정 안내 문구를 복사했어요'); break;
       case 'copy-inspect': copyText(inspectSummary(findVeh(vid)), '상품화팀 검수 요약을 복사했어요'); break;
+      case 'doc-prev': openDocPreview(vid, el.getAttribute('data-doc')); break;
+      case 'doc-copy': {
+        var vdc = findVeh(vid), dck = el.getAttribute('data-doc');
+        copyText(docText(vdc, dck), DOC_META[dck].name + ' 요약을 복사했어요', DOC_META[dck].name + ' 고객 전송 문구');
+        break;
+      }
+      case 'doc-a4': {
+        var vda = findVeh(vid), dak = el.getAttribute('data-doc');
+        docToast(openDocPrint('BPS-' + DOC_META[dak].name + '-' + safeName(vda.plate) + '-' + ymdCompact() + '.html', buildDocA4(vda, dak)), DOC_META[dak].name + ' A4');
+        break;
+      }
+      case 'req-copy': copyText(reqCopyText(), '필요서류 안내를 복사했어요', '고객용 필요서류 안내'); break;
       case 'dl-veh-doc': {
         var vv = findVeh(vid);
         docToast(openDocPrint('BPS-차량요약-' + safeName(vv.plate) + '-' + ymdCompact() + '.html', buildVehicleDoc(vv)), '차량 요약 문서');
@@ -2419,6 +2760,10 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       if (mSrc) { var sv = mSrc.getAttribute('data-msrc'); S.src = (S.src === sv && sv !== '전체') ? '전체' : sv; renderStock(); return; }
       var rl = e.target.closest ? e.target.closest('#qRelief [data-relief]') : null;
       if (rl) { q.reliefType = rl.getAttribute('data-relief'); updateQuoteOutputs(); saveDraft(); return; }
+      var rqw = e.target.closest ? e.target.closest('#reqWho [data-req-who]') : null;
+      if (rqw) { reqSel.who = rqw.getAttribute('data-req-who'); renderReq(); return; }
+      var rqf = e.target.closest ? e.target.closest('#reqFin [data-req-fin]') : null;
+      if (rqf) { reqSel.fin = rqf.getAttribute('data-req-fin'); renderReq(); return; }
       var svf = e.target.closest ? e.target.closest('#savedFilters .chip') : null;
       if (svf) { S.svf = svf.getAttribute('data-svf'); renderSaved(); return; }
       var tb = e.target.closest ? e.target.closest('.tb') : null;
@@ -2439,6 +2784,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
           b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         renderFinDetail(); updateQuoteOutputs(); saveDraft();
+        if (FIN_TO_REQ[q.finance] && FIN_TO_REQ[q.finance] !== reqSel.fin) { reqSel.fin = FIN_TO_REQ[q.finance]; renderReq(); }
         return;
       }
     });
@@ -2502,6 +2848,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     fillSettingsInputs();
     applySettingsStatus();
     buildReliefPills();
+    renderReq();
     renderFaq();
     applyViewMode();
     bind();

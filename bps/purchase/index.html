@@ -1343,6 +1343,56 @@ label.exp-incl[hidden]{ display:none; }
 .evclaw-foot{ font-size:10.5px; color:var(--faint); font-weight:600; line-height:1.55; }
 @media (max-width:359px){ .evclaw-steps{ grid-template-columns:1fr; } }
 
+/* ---------- 매입 필요서류 원탭 전송 ---------- */
+.sell-pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.sell-pills .chip{ min-height:38px; padding:0 12px; font-size:12.5px; }
+.sell-lbl{ margin:10px 0 0; font-size:11.5px; font-weight:800; color:var(--sub); }
+.sell-out{ margin-top:12px; background:var(--fill); border-radius:var(--r-sm); padding:12px; }
+.sell-out h3{ font-size:13px; font-weight:800; margin:0 0 8px; }
+.sell-list{ display:flex; flex-direction:column; gap:6px; }
+.sell-item{ display:flex; align-items:flex-start; gap:7px; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--text); }
+.sell-item i{ width:17px; height:17px; border-radius:5px; background:var(--blue-weak); color:var(--blue-ink); font-style:normal; font-size:10px; font-weight:800; display:grid; place-items:center; flex:none; margin-top:1px; }
+.sell-note{ font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.5; margin-top:9px; }
+.docrecv{ margin-top:12px; border:1px solid #C9DDFB; background:#F5F9FF; border-radius:var(--r-sm); padding:11px 12px; }
+.docrecv-t{ font-size:12.5px; font-weight:800; color:var(--blue-ink); margin-bottom:7px; }
+.docrecv-row{ display:flex; align-items:center; gap:7px; margin-top:5px; font-size:12.5px; font-weight:600; color:var(--text); flex-wrap:wrap; }
+.docrecv-n{ display:inline-flex; align-items:center; min-height:22px; padding:0 7px; border-radius:6px; background:var(--blue-ink); color:#fff; font-size:10.5px; font-weight:800; flex:none; }
+.docrecv-row b{ font-weight:800; }
+.docrecv-copy{ display:inline-flex; align-items:center; min-height:30px; padding:0 9px; border-radius:8px; background:#fff; border:1px solid var(--line); font-size:12px; font-weight:800; color:var(--blue-ink); }
+.docrecv-row a{ color:var(--blue-ink); font-weight:800; text-decoration:underline; }
+.sell-btns{ display:grid; grid-template-columns:1fr; gap:7px; margin-top:12px; }
+@media (min-width:520px){ .sell-btns{ grid-template-columns:1.15fr .85fr; } }
+/* ---------- 캐피탈 공식 DB ---------- */
+.cap-bmw{ border:2px solid var(--blue-ink); border-radius:var(--r-sm); padding:12px; background:#F5F9FF; }
+.cap-bmw-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.cap-bmw-name{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.cap-bmw-name b{ font-size:15px; font-weight:800; letter-spacing:-.02em; }
+.cap-tag{ display:inline-flex; align-items:center; min-height:21px; padding:0 7px; border-radius:6px; background:var(--blue-ink); color:#fff; font-size:10.5px; font-weight:800; }
+.cap-call{ display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:42px; padding:0 13px; border-radius:10px; background:var(--blue-ink); color:#fff; font-size:15px; font-weight:800; white-space:nowrap; }
+.cap-call:active{ transform:scale(.97); }
+.cap-call.tel{ background:var(--blue-weak); color:var(--blue-ink); }
+.cap-steps{ margin:10px 0 0; padding:0 0 0 17px; font-size:12px; font-weight:600; line-height:1.6; color:var(--text); }
+.cap-steps li{ margin:2px 0; }
+.cap-steps b{ font-weight:800; }
+.cap-kv{ display:flex; flex-direction:column; border-top:1px solid var(--line-soft); margin-top:8px; }
+.cap-kv > div{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--line-soft); font-size:12px; line-height:1.45; }
+.cap-kv span{ color:var(--sub); font-weight:700; flex:none; width:76px; }
+.cap-kv b{ font-weight:700; text-align:right; word-break:keep-all; }
+.cap-kv b em{ display:block; font-style:normal; font-size:10.5px; font-weight:600; color:var(--faint); margin-top:1px; }
+.cap-kv b a{ color:var(--blue-ink); text-decoration:underline; font-weight:800; }
+.cap-list{ display:flex; flex-direction:column; gap:7px; }
+details.cap-item{ border:1px solid var(--line); border-radius:var(--r-sm); background:var(--card); overflow:hidden; }
+details.cap-item > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; padding:0 12px; cursor:pointer; }
+details.cap-item > summary::-webkit-details-marker{ display:none; }
+.cap-it-name{ font-size:13px; font-weight:800; letter-spacing:-.01em; }
+.cap-it-tel{ display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:var(--blue-ink); white-space:nowrap; }
+details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); background:var(--fill); }
+.cap-body{ padding:10px 12px 12px; }
+.cap-body .cap-call{ width:100%; margin-bottom:4px; }
+.cap-mini{ font-size:10.5px; color:var(--faint); font-weight:600; line-height:1.5; margin-top:7px; }
+.cap-extra{ display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.cap-extra .btn{ min-height:36px; font-size:11.5px; }
+
 </style>
 </head>
 <body>
@@ -1370,7 +1420,7 @@ label.exp-incl[hidden]{ display:none; }
 <header class="appbar" id="top">
   <div class="appbar-in">
     <h1>중고차 매입 데스크</h1>
-    <span class="who" id="topWho">김매입 · 올브랜드 모터스</span>
+    <span class="who" id="topWho">전영진 · 인천 BPS</span>
     <button type="button" class="top-set" id="btnOpenSet" aria-label="기준 설정" title="기준 설정"><svg class="ic" aria-hidden="true"><use href="#ic-set"></use></svg></button>
   </div>
 </header>
@@ -2317,6 +2367,53 @@ label.exp-incl[hidden]{ display:none; }
         </div>
       </section>
 
+      <!-- ===== 매입 필요서류 원탭 전송 (명의 유형 × 금융 상태) ===== -->
+      <section class="card sell-card" id="sellDocCard" aria-labelledby="h-selldoc">
+        <div class="card-head">
+          <h2 id="h-selldoc">매입 필요서류 · 원탭 전송</h2>
+          <span class="sec-note">명의 유형 × 금융 상태</span>
+        </div>
+        <p class="hint tight">고객이 차를 넘길 때 필요한 서류를 <b>명의 유형</b>과 <b>금융 상태</b>에 맞춰 바로 뽑아 <b>고객 전송(카톡 복사)</b> · <b>신차직원 공유 복사</b>할 수 있어요.</p>
+        <p class="sell-lbl">명의 유형</p>
+        <div class="sell-pills" id="sellWho" role="group" aria-label="매도인 명의 유형"></div>
+        <p class="sell-lbl">금융 상태</p>
+        <div class="sell-pills" id="sellFin" role="group" aria-label="금융 상태"></div>
+        <div class="sell-out">
+          <h3 id="sellDocTitle">—</h3>
+          <div class="sell-list" id="sellDocList"></div>
+          <p class="sell-note" id="sellDocNote"></p>
+        </div>
+
+        <div class="docrecv">
+          <div class="docrecv-t">📥 서류 단일 수신 — 한 곳으로만 보내면 두 번 전달 0번</div>
+          <div class="docrecv-row"><span class="docrecv-n">1순위</span><b>이메일</b>
+            <button type="button" class="docrecv-copy" id="sellCopyEmail">daniel.jeon85@gmail.com</button></div>
+          <div class="docrecv-row"><span class="docrecv-n">2순위</span><b>팩스</b>
+            <a href="tel:05043763205">0504-376-3205</a>
+            <button type="button" class="docrecv-copy" id="sellCopyFax">팩스 번호 복사</button>
+            <span style="font-size:11px;color:var(--sub);font-weight:600">(모바일팩스 i)</span></div>
+          <p class="hint tight">받은 서류는 영진님 메일함(1순위)과 모바일팩스 i(2순위)에서 확인해 <b>BPS_차량서류</b>에 보관하고, 이 건을 신청한 <b>신차직원 화면에도 함께</b> 반영해요. 고객에게는 <b>이메일 → 팩스</b> 순서로 안내해 주세요.</p>
+        </div>
+
+        <div class="sell-btns">
+          <button type="button" class="btn primary" id="sellCopyCust"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 전송 (카톡 복사)</button>
+          <button type="button" class="btn ghost" id="sellCopyStaff"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>신차직원 공유 복사</button>
+        </div>
+      </section>
+
+      <!-- ===== 정산서 · 캐피탈사 공식 DB ===== -->
+      <section class="card cap-card" id="capCard" aria-labelledby="h-cap">
+        <div class="card-head">
+          <h2 id="h-cap">정산서 · 캐피탈사 공식 DB</h2>
+          <span class="sec-note">공식 홈페이지 확인 · 2026-12-28</span>
+        </div>
+        <p class="hint tight"><b>BMW 파이낸셜</b>이 가장 많고 가장 간편해요. 타 캐피탈·리스는 소요기간·서류·양식이 회사마다 달라요. 고객에게 안내할 콜센터 번호를 눌러 바로 연결할 수 있어요.</p>
+        <div id="capBmw"></div>
+        <div class="sub-head"><span>타 캐피탈 · 리스사</span><span class="sec-note">누르면 상세 · 전화번호</span></div>
+        <div class="cap-list" id="capList"></div>
+        <p class="hint tight">※ 평균 소요기간은 일반 안내이며 <b>계약 유형·서류 상태·접수 시간</b>에 따라 달라집니다(<b>계약별 상이 · 콜센터 확인</b>). 정산 금액·필요 서류 최종 확인은 계약자 본인이 진행해요. 주민등록번호·계좌 비밀번호는 이 앱에 입력하지 않습니다.</p>
+      </section>
+
       <!-- BPS 화면 탭 -->
       <div class="seg bps-tabs" id="bpsTabs" role="group" aria-label="BPS 화면 전환">
         <button type="button" data-btab="calc" aria-pressed="true">마진계산기</button>
@@ -2805,7 +2902,7 @@ label.exp-incl[hidden]{ display:none; }
       </div>
     </div>
     <div class="list-search">
-      <input id="listSearch" class="ctl" type="search" placeholder="차량번호 · 차종 · 고객명 · 신차직원명 검색" autocomplete="off" aria-label="보관함 통합 검색">
+      <input id="listSearch" class="ctl" type="search" placeholder="차량번호 · 모델 · 고객명 · 전화번호 · 신차직원 검색" autocomplete="off" aria-label="보관함 통합 검색 — 차량번호·모델·고객명·전화번호·신차직원">
       <button type="button" class="btn ghost sm" id="btnListSearchClear">지우기</button>
     </div>
     <p class="hint tight" id="listSearchHint" hidden></p>
@@ -3451,7 +3548,7 @@ var AUTO_MANUAL = { cc:'cc', holdDays:'holdDays', rate:'rate', transfer:'transfe
 var MANUAL_KEYS = ['cc','fuel','year','holdDays','rate','transfer','inspection','warranty','adFee','goods','tax'];
 
 var SET_DEFAULTS = {
-  dealer:'김매입', company:'올브랜드 모터스',
+  dealer:'전영진', company:'인천 BPS',
   targetRate:'8', holdDays:'30', rate:'7.5',
   transfer:'30', inspection:'15', warranty:'20',
   goodsPaint:'30', goodsPolish:'14', goodsClean:'10', goodsTire:'40', goodsMisc:'10',
@@ -3467,6 +3564,9 @@ function getSet(){
     if (Object.prototype.hasOwnProperty.call(SET_DEFAULTS, k)) s[k] = LS.get('ucd:set:' + k, SET_DEFAULTS[k]);
   }
   SET_NUM.forEach(function(n){ s[n] = num(s[n]); });
+  /* 예전 샘플 기본값이 기기에 저장돼 있으면 실제 기본값으로 자동 정리 */
+  if (s.dealer === '김매입') s.dealer = '전영진';
+  if (s.company === '올브랜드 모터스') s.company = '인천 BPS';
   return s;
 }
 
@@ -6088,7 +6188,7 @@ function renderList(){
   var counts = { '전체': items.length, '최근 조회': recs.length };
   if (qtxt) { items = items.filter(listQueryMatch); recs = recs.filter(listQueryMatch); }
   var lsHint = $('#listSearchHint');
-  if (lsHint) { lsHint.hidden = !qtxt; lsHint.textContent = qtxt ? ('\'' + qtxt + '\' 검색 결과 — 차량번호 · 차종 · 고객명 · 신차직원명에서 찾았습니다') : ''; }
+  if (lsHint) { lsHint.hidden = !qtxt; lsHint.textContent = qtxt ? ('\'' + qtxt + '\' 검색 결과 — 차량번호 · 모델 · 고객명 · 전화번호 · 신차직원명에서 찾았습니다') : ''; }
   STATUSES.forEach(function(s){ counts[s] = 0; });
   items.forEach(function(it){ if (counts[it.status] != null) counts[it.status]++; });
   var FILTERS = ['전체', '최근 조회'].concat(STATUSES);
@@ -6921,6 +7021,15 @@ function onChange(e){
 function onClick(e){
   var t = e.target;
   if (!t || !t.closest) return;
+
+  var swq = t.closest('[data-sell-who]');
+  if (swq) { sellSel.who = swq.getAttribute('data-sell-who'); renderSellDocs(); return; }
+  var sfq = t.closest('[data-sell-fin]');
+  if (sfq) { sellSel.fin = sfq.getAttribute('data-sell-fin'); renderSellDocs(); return; }
+  if (t.closest('#sellCopyCust')) { copyAction(sellCustText(), '고객 전송용 필요서류를 복사했습니다.', '고객 전송용 필요서류'); return; }
+  if (t.closest('#sellCopyStaff')) { copyAction(sellStaffText(), '신차직원 공유용 필요서류를 복사했습니다.', '신차직원 공유용'); return; }
+  if (t.closest('#sellCopyEmail')) { copyAction(DOC_MAIL, '이메일 주소를 복사했습니다.', '이메일 주소'); return; }
+  if (t.closest('#sellCopyFax')) { copyAction(DOC_FAX, '팩스 번호를 복사했습니다.', '팩스 번호'); return; }
 
   if (t.closest('#btnEvClawOpen')) { state.evClaw.force = true; saveEvClaw(); renderEvClaw(); return; }
   var evType = t.closest('[data-evclaw-type]');
@@ -9791,14 +9900,20 @@ function listSearchBlob(rec){
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
 function listQueryMatch(rec){
+  /* 통합 검색: 차량번호 · 모델 · 고객명 · 전화번호(하이픈 유무 무관) · 신차직원 */
   var q = listQueryText().toLowerCase();
   if (!q) return true;
   var text = listSearchBlob(rec);
+  var digits = text.replace(/[^0-9]/g, '');
   var plateC = normPlate((rec && rec.plate) || '').toLowerCase();
   return q.split(/\s+/).every(function(term){
+    if (!term) return true;
     if (text.indexOf(term) >= 0) return true;
     var nt = normPlate(term).toLowerCase();
-    return !!(plateC && nt && plateC.indexOf(nt) >= 0);
+    if (plateC && nt && plateC.indexOf(nt) >= 0) return true;
+    var td = term.replace(/[^0-9]/g, '');
+    if (td.length >= 2 && digits.indexOf(td) >= 0) return true;
+    return false;
   });
 }
 function saveChanFormQuiet(){
@@ -9878,10 +9993,155 @@ function hdText(){
   return lines.join('\n');
 }
 
+/* ---------- 매입 필요서류 원탭 전송 (개인 · 공동명의 · 개인사업자 · 법인 × 일반 현금/무담보 · 캐피탈/리스 승계·상환) ---------- */
+var DOC_MAIL = 'daniel.jeon85@gmail.com';
+var DOC_FAX = '0504-376-3205';
+var DOC_SIGN = '전영진 과장 · BMW · MINI BPS · 010-4083-3205 · 팩스 0504-376-3205';
+var SELL_WHO = ['개인', '공동명의', '개인사업자', '법인'];
+var SELL_FIN = ['일반 현금/무담보', '캐피탈/리스 승계·상환'];
+var SELL_DOC_NOTES = {
+  '일반 현금/무담보': '무담보(현금) 매입은 등록증·신분증·도장이 기본이에요. 차량 상태·서류 이상 여부는 입고 전 점검에서 확인해요.',
+  '캐피탈/리스 승계·상환': '캐피탈·리스는 정산서(또는 상환스케줄표)가 있어야 정확한 금액을 잡을 수 있어요. 완납승계·상환 방식에 따라 금융사 서식·날인이 달라요.'
+};
+var SELL_DOCS = {
+  '개인|일반 현금/무담보': ['매도인 신분증 원본 (주민등록증·운전면허증)', '자동차등록증 원본', '자동차등록원부(갑부·을부) 최근 발급분', '매도인 도장 (개인 인감) 또는 자필 서명', '매입대금 입금 계좌 (본인 명의)', '자동차보험 가입증명서 (있으면)', '의무보험 해지 동의 (매각 후)'],
+  '개인|캐피탈/리스 승계·상환': ['매도인 신분증 원본', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '캐피탈 정산서 · 상환스케줄표 (최근 발급분)', '금융사 완납승계 신청서 · 고객 위임장', '계약자(명의자) 신분증 — 명의 일치 확인', '캐피탈 요청 시 인감증명서 · 인감도장', '잔여기간 · 월납입금 · 잔존가치 확인', '리스사 명의 등록증 확인 (리스인 경우)', '매입대금 입금 계좌 (본인 명의)'],
+  '공동명의|일반 현금/무담보': ['공동명의자 전원 신분증', '공동명의자 전원 도장 (개인 인감) 또는 자필 서명', '자동차등록증 원본 (공동명의 확인)', '자동차등록원부(갑부·을부) 최근 발급분', '공동명의자 전원 매도 동의서 · 위임장', '매입대금 입금 계좌 (대표 1인 명의 · 전원 동의)', '자동차보험 가입증명서 (있으면)'],
+  '공동명의|캐피탈/리스 승계·상환': ['공동명의자 전원 신분증', '공동명의자 전원 도장 (개인 인감) 또는 자필 서명', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '캐피탈 정산서 · 상환스케줄표', '공동명의자 전원 승계 동의서 · 위임장', '공동명의자 전원 인감증명서 (캐피탈 요청 시)', '잔여기간 · 월납입금 · 잔존가치 확인', '매입대금 입금 계좌 (대표 1인 명의 · 전원 동의)'],
+  '개인사업자|일반 현금/무담보': ['사업자등록증 사본', '대표자 신분증', '대표자 도장 (개인 인감)', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '매입 세금계산서 발행 정보 (사업자 정보)', '사업자 계좌 입금 내역 (매입대금)', '자동차보험 가입증명서 (있으면)'],
+  '개인사업자|캐피탈/리스 승계·상환': ['사업자등록증 사본', '대표자 신분증 · 대표자 도장', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '캐피탈 정산서 · 상환스케줄표', '완납승계 신청서 · 사업자(대표자) 위임장', '대표자 인감증명서 · 인감도장 (금융사 요청 시)', '잔여기간 · 월납입금 · 잔존가치 확인', '사업자 계좌 입금 내역 (매입대금)'],
+  '법인|일반 현금/무담보': ['사업자등록증 사본', '법인등기부등본 (최근 3개월 이내)', '법인인감증명서 (최근 3개월 이내) · 법인 인감도장', '대표자 신분증', '법인 결재 서류 (매각 품의·승인)', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '매입 세금계산서 발행 정보 (법인)', '법인 계좌 입금 내역 (매입대금)'],
+  '법인|캐피탈/리스 승계·상환': ['사업자등록증 사본', '법인등기부등본 · 법인인감증명서 · 법인 인감도장', '대표자 신분증 · 법인 결재 서류', '자동차등록증 원본 · 자동차등록원부(갑부·을부)', '캐피탈 정산서 · 상환스케줄표', '완납승계 신청서 · 법인 위임장 (법인인감 날인)', '잔여기간 · 월납입금 · 잔존가치 확인', '금융사 요청 시 이사회 결의서·재무제표']
+};
+var sellSel = { who: '개인', fin: SELL_FIN[0] };
+function sellDocs(){ return SELL_DOCS[sellSel.who + '|' + sellSel.fin] || SELL_DOCS['개인|일반 현금/무담보']; }
+function sellVehicleName(){
+  var d = state.draft || {}, v = (bpsState.draft && bpsState.draft.vehicle) || {};
+  var plate = d.plate || v.plate || '';
+  var name = [d.brand || v.brand, d.model || v.model, d.trim || v.trim].filter(Boolean).join(' ');
+  return { plate: plate ? fmtPlate(plate) : '', name: name || '' };
+}
+function renderSellDocs(){
+  var wb = $('#sellWho'), fb = $('#sellFin');
+  if (!wb || !fb) return;
+  wb.innerHTML = SELL_WHO.map(function(w){ return '<button type="button" class="chip" data-sell-who="' + esc(w) + '" aria-pressed="' + (sellSel.who === w ? 'true' : 'false') + '">' + esc(w) + '</button>'; }).join('');
+  fb.innerHTML = SELL_FIN.map(function(f){ return '<button type="button" class="chip" data-sell-fin="' + esc(f) + '" aria-pressed="' + (sellSel.fin === f ? 'true' : 'false') + '">' + esc(f) + '</button>'; }).join('');
+  var docs = sellDocs();
+  var t = $('#sellDocTitle'); if (t) t.textContent = sellSel.who + ' · ' + sellSel.fin + ' 필요서류 ' + docs.length + '가지';
+  var l = $('#sellDocList'); if (l) l.innerHTML = docs.map(function(d, i){ return '<div class="sell-item"><i>' + (i + 1) + '</i><span>' + esc(d) + '</span></div>'; }).join('');
+  var n = $('#sellDocNote'); if (n) n.textContent = (SELL_DOC_NOTES[sellSel.fin] || '') + ' ※ 캐피탈·리스는 계약별 조건이 달라 콜센터 확인이 필요할 수 있어요.';
+}
+function sellCustText(){
+  var v = sellVehicleName(), docs = sellDocs(), L = [];
+  L.push('[차량 매각 · 필요서류 안내]');
+  if (v.name || v.plate) L.push('· 차량: ' + [v.name, v.plate].filter(Boolean).join(' · '));
+  L.push('· 명의 유형: ' + sellSel.who + ' · ' + sellSel.fin);
+  L.push('');
+  L.push('■ 준비 서류 (' + docs.length + '가지)');
+  docs.forEach(function(d, i){ L.push((i + 1) + '. ' + d); });
+  L.push('');
+  L.push('■ 서류는 아래 한 곳으로만 보내 주세요');
+  L.push('1순위 이메일: ' + DOC_MAIL);
+  L.push('2순위 팩스: ' + DOC_FAX + ' (모바일팩스)');
+  L.push('');
+  L.push('※ 받은 서류는 담당자가 확인 후 차량 점검·매입 심사에 바로 반영해요.');
+  L.push('담당: ' + DOC_SIGN);
+  return L.join('\n');
+}
+function sellStaffText(){
+  var v = sellVehicleName(), docs = sellDocs(), L = [];
+  L.push('[신차직원 공유 · 매입 필요서류]');
+  if (v.name || v.plate) L.push('· 차량: ' + [v.name, v.plate].filter(Boolean).join(' · '));
+  L.push('· 명의 유형: ' + sellSel.who + ' · ' + sellSel.fin);
+  L.push('');
+  L.push('■ 고객에게 요청할 서류 (' + docs.length + '가지)');
+  docs.forEach(function(d, i){ L.push((i + 1) + '. ' + d); });
+  L.push('');
+  L.push('■ 고객 안내 문구');
+  L.push('서류는 ① 이메일 ' + DOC_MAIL + ' 또는 ② 팩스 ' + DOC_FAX + ' 중 한 곳으로만 보내 주시면 됩니다.');
+  L.push('※ 접수 후 담당자가 확인해 신차직원 화면에도 함께 공유합니다.');
+  L.push((SELL_DOC_NOTES[sellSel.fin] || ''));
+  L.push('담당: ' + DOC_SIGN);
+  return L.join('\n');
+}
+
+/* ---------- 캐피탈 공식 DB (2026-12-28 공식 홈페이지 확인) ---------- */
+var CAP_BMW = {
+  name: 'BMW 파이낸셜 서비스 코리아', tel: '1577-5822',
+  hours: '평일 09:00~18:00 (주말·공휴일 휴무)',
+  dur: '앱 즉시 발급 · 완납승계 심사 2~3영업일', durNote: '계약별 상이 · 콜센터 확인',
+  docs: '신분증 · 자동차등록증 · 정산서 · 상환스케줄표 · (완납승계) 승계신청서·위임장',
+  note: 'My BMW Financial 앱에서 정산서·상환스케줄표 즉시 발급 · 가장 많고 가장 간편',
+  site: 'https://www.bmwfs.co.kr/'
+};
+var CAPITALS = [
+  { name: '현대캐피탈', tels: [{ label: '', tel: '1588-2114' }], hours: '평일 09:00~18:00', dur: '2~3영업일',
+    docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서(요청 시)',
+    note: '완납승계 접수 후 담당자 확인·정산서 회신 · 인감증명서를 요구하는 경우 많음', site: 'https://www.hyundaicapital.com' },
+  { name: '하나캐피탈', tels: [{ label: '', tel: '1800-1110' }], hours: '평일 09:00~18:00', dur: '2~3영업일',
+    docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: '원큐캐피탈 앱에서 증명서 조회·발급 가능 · 리스/할부 창구가 다를 수 있음', site: 'https://www.hanacapital.co.kr' },
+  { name: 'KB캐피탈', tels: [{ label: '', tel: '1544-1200' }], hours: '평일 09:00~18:00', dur: '2~4영업일',
+    docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: 'ARS 2번 리스/렌터카 만기·승계 메뉴 · 자동차대출 상담 1522-1112', site: 'https://www.kbcapital.co.kr' },
+  { name: '우리금융캐피탈', tels: [{ label: '', tel: '1544-8600' }], hours: '평일 09:00~18:00', dur: '2~3영업일',
+    docs: '정산서(상환내역) · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: '서식 다운로드 후 작성·날인 · 승계 심사 후 기준일 결제', site: 'https://www.woorifcapital.com' },
+  { name: '신한카드 · 신한캐피탈', tels: [{ label: '신한카드 자동차금융', tel: '1544-7100' }, { label: '신한캐피탈', tel: '1544-6800' }], hours: '평일 09:00~18:00', dur: '2~4영업일',
+    docs: '정산서·할부잔액 확인서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: '신한카드 할부금융 1544-7100 / 신한캐피탈 1544-6800 — 상품별 창구가 다르니 계약서 확인', site: 'https://www.shinhancard.com' },
+  { name: '메르세데스-벤츠 파이낸셜', tels: [{ label: '', tel: '1577-2320' }], hours: '평일 09:00~18:00', dur: '2~4영업일',
+    docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: 'myMBFS 고객 포털·홈페이지 · 고객센터 메일 mbfsk-cs@mercedes-benz.com', site: 'https://mercedes-benz-financial.co.kr' },
+  { name: '폭스바겐 · 아우디 파이낸셜', tels: [{ label: '폭스바겐 파이낸셜', tel: '1588-8420' }, { label: '아우디 파이낸셜', tel: '1588-8310' }], hours: '평일 09:00~18:00', dur: '2~4영업일',
+    docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
+    note: '폭스바겐 1588-8420 / 아우디 1588-8310 · V-Click 앱 서류발급 · FAX 02-513-3199', site: 'https://www.vwfs.co.kr' }
+];
+function telHref(t){ return 'tel:' + String(t).replace(/[^0-9]/g, ''); }
+function renderCapDb(){
+  var bmw = $('#capBmw');
+  if (bmw) {
+    bmw.innerHTML = '<div class="cap-bmw"><div class="cap-bmw-top"><div class="cap-bmw-name"><b>' + esc(CAP_BMW.name) + '</b><span class="cap-tag">최우선 · 가장 간편</span></div>' +
+      '<a class="cap-call" href="' + telHref(CAP_BMW.tel) + '">☎ ' + esc(CAP_BMW.tel) + '</a></div>' +
+      '<div class="cap-kv">' +
+      '<div><span>운영시간</span><b>' + esc(CAP_BMW.hours) + '</b></div>' +
+      '<div><span>발급·회신</span><b>' + esc(CAP_BMW.dur) + '<em>' + esc(CAP_BMW.durNote) + '</em></b></div>' +
+      '<div><span>핵심 서류</span><b>' + esc(CAP_BMW.docs) + '</b></div>' +
+      '<div><span>특이사항</span><b>' + esc(CAP_BMW.note) + '</b></div>' +
+      '<div><span>공식 홈페이지</span><b><a href="' + CAP_BMW.site + '" target="_blank" rel="noopener">bmwfs.co.kr</a></b></div>' +
+      '</div>' +
+      '<p class="hint tight"><b>My BMW Financial 앱 정산서 · 상환스케줄표 발급/회신 방법</b></p>' +
+      '<ol class="cap-steps">' +
+      '<li>앱스토어·구글플레이에서 <b>My BMW Financial</b> 앱 설치 → 계약자 본인 인증으로 로그인</li>' +
+      '<li>내 계약 → <b>정산서(상환내역)</b> · <b>상환스케줄표</b> 발급 → PDF 저장 또는 공유</li>' +
+      '<li>완납승계는 앱 또는 <b>1577-5822</b>로 신청 → 정산서·승계신청서 회신 → 고객 날인</li>' +
+      '<li>고객이 보낸 서류는 <b>1순위 이메일 ' + esc(DOC_MAIL) + ' / 2순위 팩스 ' + esc(DOC_FAX) + '</b>로 받아 BPS_차량서류에 보관</li>' +
+      '</ol>' +
+      '<p class="cap-mini">※ 앱 메뉴명은 앱 버전에 따라 다를 수 있어요 · 계약별 상이 · 콜센터 확인</p></div>';
+  }
+  var list = $('#capList');
+  if (list) {
+    list.innerHTML = CAPITALS.map(function(c){
+      var tels = c.tels || [{ label: '', tel: c.tel }];
+      var btns = tels.map(function(t){ return '<a class="cap-call tel" href="' + telHref(t.tel) + '">☎ ' + esc(t.label ? (t.label + ' ') : '') + esc(t.tel) + '</a>'; }).join('');
+      return '<details class="cap-item"><summary><span class="cap-it-name">' + esc(c.name) + '</span><span class="cap-it-tel">☎ ' + esc(tels[0].tel) + ' ▾</span></summary>' +
+        '<div class="cap-body">' + btns +
+        '<div class="cap-kv">' +
+        '<div><span>운영시간</span><b>' + esc(c.hours) + '</b></div>' +
+        '<div><span>평균 소요기간</span><b>' + esc(c.dur) + '<em>계약별 상이 · 콜센터 확인</em></b></div>' +
+        '<div><span>핵심 필요서류</span><b>' + esc(c.docs) + '</b></div>' +
+        '<div><span>특이사항</span><b>' + esc(c.note) + '</b></div>' +
+        '<div><span>공식 홈페이지</span><b><a href="' + c.site + '" target="_blank" rel="noopener">' + esc(c.site.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a></b></div>' +
+        '</div></div></details>';
+    }).join('');
+  }
+}
+
 /* ---------- 초기화 ---------- */
 function initStepExtras(){
   buildInquiryChips();
   buildChanForm();
+  try { renderSellDocs(); renderCapDb(); } catch(e){ if (window.console) console.error(e); }
   var sp = $('#s1Plate');
   if (sp) {
     var d = state.draft || {};
