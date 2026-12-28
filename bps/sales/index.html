@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261228-ab01">
+<html lang="ko" data-wide data-build="20261229-fixbar01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -340,7 +340,9 @@ details.adv[open]{ padding-bottom:12px; }
 .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
 
 /* ---------- tab bar ---------- */
-.tabbar{ position:fixed; left:0; right:0; bottom:0; z-index:40; background:rgba(255,255,255,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line-soft); padding-bottom:env(safe-area-inset-bottom); }
+/* tab bar — iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-fixbar01): 고체 배경(blur 제거) · transform 없음 · safe-area는 내부 패딩 */
+.tabbar{ position:fixed; left:0; right:0; bottom:0; z-index:40; margin:0; background:#FFFFFF; border-top:1px solid var(--line-soft); padding:0 0 env(safe-area-inset-bottom, 0px); -webkit-transform:none; transform:none; -webkit-backdrop-filter:none; backdrop-filter:none; will-change:auto; filter:none; }
+html.kb-open .tabbar{ visibility:hidden; pointer-events:none; }
 .tabbar-in{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); }
 .tb{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:62px; font-size:11px; font-weight:700; color:var(--faint); }
 .tb .ic{ width:22px; height:22px; }
@@ -3065,7 +3067,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261228-ab01';
+  var BUILD = '20261229-fixbar01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -3158,6 +3160,74 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     } catch (e) {}
   }
   setTimeout(checkBuild, 900);
+})();
+</script>
+<script>
+/* ===== iOS 홈 화면 웹앱: 하단 탭바 고정 가드 (20261229-fixbar01) =====
+   iOS 26 standalone는 키보드·시트·viewport 변화 뒤 position:fixed 레이어를 예전 위치(화면 가운데)에
+   남겨 두는 경우가 있다. 키보드가 올라온 동안에는 html.kb-open으로 탭바를 숨기고,
+   닫힌 뒤 레이어를 다시 만들어 bottom:0에 재고정한다. */
+(function fixedBarGuard(){
+  var root = document.documentElement;
+  var bar = document.querySelector('.tabbar');
+  if (!bar) return;
+  var vv = window.visualViewport || null;
+  var showTimer = null, resyncTimer = null;
+  function vvH(){ return vv ? vv.height : window.innerHeight; }
+  var baseH = Math.max(window.innerHeight, vvH());
+  function kbOpen(){
+    if (vv && vv.scale > 1.05) return false;
+    var h = vvH(), ih = window.innerHeight;
+    if (ih > baseH) baseH = ih;
+    if (h > baseH) baseH = h;
+    return (Math.max(ih, baseH) - h) > 140;
+  }
+  function resync(){
+    var prev = bar.style.display;
+    bar.style.display = 'none';
+    void bar.offsetHeight;
+    bar.style.display = prev || '';
+  }
+  function showBar(){
+    root.classList.remove('kb-open');
+    resync();
+    if (vv && vv.offsetTop > 1 && Math.abs(vv.height - window.innerHeight) <= 2) {
+      try { window.scrollTo(0, window.scrollY); } catch (e) {}
+    }
+  }
+  function sync(){
+    clearTimeout(showTimer);
+    if (kbOpen()) {
+      if (!root.classList.contains('kb-open')) root.classList.add('kb-open');
+      return;
+    }
+    showTimer = setTimeout(function(){ if (!kbOpen()) showBar(); }, 240);
+  }
+  function queueResync(){
+    clearTimeout(resyncTimer);
+    resyncTimer = setTimeout(resync, 80);
+  }
+  if (vv) {
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+  } else {
+    window.addEventListener('resize', sync);
+  }
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) setTimeout(sync, 60);
+  }, true);
+  document.addEventListener('focusout', function(){ setTimeout(sync, 320); }, true);
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ root.classList.remove('kb-open'); resync(); }, 360); });
+  window.addEventListener('pageshow', function(){ setTimeout(function(){ root.classList.remove('kb-open'); resync(); }, 60); });
+  /* 시트 열림/닫힘(body.no-scroll)처럼 본문 스크롤 상태가 바뀐 직후에도 재고정 */
+  if (window.MutationObserver) {
+    new MutationObserver(function(){
+      var b = document.body;
+      if (b.classList.contains('no-scroll') || b.style.overflow === 'hidden') return;
+      queueResync();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
 })();
 </script>
 </body>

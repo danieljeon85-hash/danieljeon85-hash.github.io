@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261228-ab01">
+<html lang="ko" data-wide data-build="20261229-fixbar01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -461,14 +461,22 @@ label.chk{ position:relative; display:flex; align-items:center; gap:10px; min-he
   .sheet-body{ padding-bottom:20px; }
 }
 
-/* tab bar */
+/* tab bar — iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-fixbar01)
+   · body 직계 자식 + bottom:0, safe-area는 안쪽 padding으로만 처리
+   · backdrop-filter / transform / will-change / filter 제거: iOS 26은 fixed 레이어에 blur·transform이 있으면
+     스크롤 중 레이어를 재샘플링하며 제자리를 벗어나고(WebKit bug 312149·315992), transform은 드리프트를 상시화함
+   · 키보드가 올라온 동안 html.kb-open으로 숨겨 탭바가 화면 가운데에 남지 않게 함(고정 가드 스크립트가 제어) */
 .tabbar{
   position:fixed; left:0; right:0; bottom:0; z-index:40;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  margin:0;
+  background:#FFFFFF;
   border-top:1px solid var(--line);
-  padding:4px 8px calc(4px + env(safe-area-inset-bottom));
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+  -webkit-transform:none; transform:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  will-change:auto; filter:none;
 }
+html.kb-open .tabbar{ visibility:hidden; pointer-events:none; }
 .tabbar-in{ max-width:760px; margin:0 auto; display:flex; }
 .tb{
   flex:1; min-width:44px; min-height:56px; padding:4px 2px; border-radius:var(--r-sm);
@@ -1061,6 +1069,8 @@ label.chk{ position:relative; display:flex; align-items:center; gap:10px; min-he
 .s1-adj-btns{ display:flex; gap:6px; }
 .s1-adj-btns button{ flex:1; min-height:44px; border-radius:10px; background:var(--card); border:1px solid var(--line); font-size:13.5px; font-weight:800; color:var(--text); }
 .s1-adj-btns button:active{ transform:scale(.97); background:var(--blue-weak); border-color:var(--blue-weak); }
+.s1-adj-u{ font-size:12px; font-weight:700; color:var(--sub); }
+.s1-adj-in{ min-height:44px; padding:8px 10px; font-size:17px; font-weight:800; letter-spacing:-.02em; background:var(--card); }
 .s1-price{ border:1px solid #CFE0FB; background:linear-gradient(180deg,#F3F8FF 0%, #EAF2FE 100%); border-radius:var(--r-sm); padding:13px 14px; }
 .s1-price-main{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
 .s1-price-main span{ font-size:12.5px; font-weight:800; color:var(--blue-ink); }
@@ -1138,7 +1148,30 @@ label.chk{ position:relative; display:flex; align-items:center; gap:10px; min-he
 .tiw-actions{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
 @media (min-width:520px){ .tiw-actions{ grid-template-columns:1fr 1fr; } }
 .tiw-actions .btn{ min-height:44px; font-size:12.5px; padding:0 10px; }
-.inq-checks{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0; }
+/* ④ 매입 전 자동 판정 카드 (2026-12-29: 수동 체크박스 → 자동 산출) */
+.inq-who{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 9px; }
+.inq-who-l{ font-size:12px; font-weight:800; color:var(--sub); flex:none; }
+.inq-who .chips{ flex:1; min-width:0; }
+.inq-who .chip{ min-height:38px; padding:0 11px; font-size:12.5px; }
+.inq-checks{ display:flex; flex-direction:column; gap:0; }
+.inq-auto-h{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:11.5px; color:var(--sub); font-weight:700; margin-bottom:8px; line-height:1.4; }
+.inq-auto-h b{ display:inline-flex; align-items:center; min-height:21px; padding:0 7px; border-radius:6px; background:var(--blue-weak); color:var(--blue-ink); font-weight:800; }
+.inq-auto-h > span:last-child{ color:var(--muted); }
+.inq-auto-list{ display:flex; flex-direction:column; gap:7px; }
+.inq-auto-card{ border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:var(--r-sm); padding:9px 11px 10px; background:#F7FAFF; }
+.inq-auto-card.warn{ border-color:#F3D08A; border-left-color:var(--amber); background:var(--amber-weak); }
+.inq-auto-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.inq-badge{ display:inline-flex; align-items:center; min-height:21px; padding:0 7px; border-radius:6px; font-size:10.5px; font-weight:800; flex:none; }
+.inq-badge.must{ background:var(--blue); color:#fff; }
+.inq-badge.warn{ background:var(--amber); color:#3B2600; }
+.inq-auto-t{ font-size:13px; font-weight:800; letter-spacing:-.01em; }
+.inq-auto-d{ margin-top:4px; font-size:12.5px; font-weight:600; line-height:1.55; color:var(--text); }
+.inq-auto-d b{ font-weight:800; }
+.inq-na{ margin-top:8px; padding:8px 11px; border-radius:var(--r-sm); background:var(--fill); color:var(--sub); font-size:11.5px; font-weight:700; line-height:1.5; }
+.inq-na b{ color:var(--text); font-weight:800; }
+.inq-docs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+.inq-docs li{ display:flex; gap:6px; font-size:12px; font-weight:600; line-height:1.45; }
+.inq-docs li i{ font-style:normal; font-weight:800; color:var(--blue-ink); flex:none; min-width:14px; text-align:right; }
 .inq-chk{ border-bottom:1px solid var(--line-soft); }
 .inq-chk:last-child{ border-bottom:0; }
 .inq-chk .step{ cursor:pointer; }
@@ -1395,6 +1428,22 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
 .cap-mini{ font-size:10.5px; color:var(--faint); font-weight:600; line-height:1.5; margin-top:7px; }
 .cap-extra{ display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
 .cap-extra .btn{ min-height:36px; font-size:11.5px; }
+/* 캐피탈 선택(네이티브 select) + 선택 상세 1장 (2026-12-29) */
+.cap-select{ min-height:50px; font-weight:800; font-size:16px; }
+.cap-detail{ margin-top:10px; }
+.cap-empty{ margin:0; padding:14px 12px; border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--fill); color:var(--sub); font-size:12.5px; font-weight:600; text-align:center; line-height:1.55; }
+.cap-empty b{ color:var(--text); font-weight:800; }
+.cap-calls{ display:flex; flex-wrap:wrap; gap:6px; }
+.cap-calls .cap-call{ flex:1 1 auto; min-width:0; min-height:44px; padding:0 11px; font-size:14px; }
+.cap-all{ margin-top:10px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--card); }
+.cap-all > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:46px; padding:0 12px; cursor:pointer; font-size:13px; font-weight:800; color:var(--text); }
+.cap-all > summary::-webkit-details-marker{ display:none; }
+.cap-all > summary::after{ content:"▾"; color:var(--faint); font-size:12px; margin-left:auto; }
+.cap-all[open] > summary::after{ transform:rotate(180deg); }
+.cap-all[open] > summary{ border-bottom:1px solid var(--line-soft); }
+.cap-all-n{ font-size:11.5px; font-weight:700; color:var(--sub); }
+.cap-all .cap-list{ padding:8px; }
+.pct-sel{ font-weight:800; }
 
 
 /* ==========================================================================
@@ -1602,21 +1651,15 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
                 <button type="button" class="btn ghost sm" id="s1EditVeh">차량 정보 수정</button>
               </div>
 
-              <div class="s1-adjust" role="group" aria-label="연식·주행거리 조절">
-                <div class="s1-adj">
-                  <div class="s1-adj-top"><span>연식</span><b id="s1Year">—</b></div>
-                  <div class="s1-adj-btns">
-                    <button type="button" data-ym="-1" aria-label="연식 1년 내리기">−1년</button>
-                    <button type="button" data-ym="1" aria-label="연식 1년 올리기">+1년</button>
-                  </div>
-                </div>
-                <div class="s1-adj">
-                  <div class="s1-adj-top"><span>주행거리</span><b id="s1Km">—</b></div>
-                  <div class="s1-adj-btns">
-                    <button type="button" data-km="-10000" aria-label="주행거리 1만km 줄이기">−1만</button>
-                    <button type="button" data-km="10000" aria-label="주행거리 1만km 늘리기">+1만</button>
-                  </div>
-                </div>
+              <div class="s1-adjust" role="group" aria-label="연식·주행거리 직접 입력">
+                <label class="s1-adj">
+                  <span class="s1-adj-top"><span>연식</span><span class="s1-adj-u">년</span></span>
+                  <input id="s1YearIn" class="ctl num s1-adj-in" type="text" inputmode="numeric" maxlength="4" data-bind="year" autocomplete="off" placeholder="예: 2022" aria-label="연식 (년)">
+                </label>
+                <label class="s1-adj">
+                  <span class="s1-adj-top"><span>주행거리</span><span class="s1-adj-u">km</span></span>
+                  <input id="s1KmIn" class="ctl num s1-adj-in" type="text" inputmode="numeric" maxlength="8" data-bind="mileage" autocomplete="off" placeholder="예: 45000" aria-label="주행거리 (km)">
+                </label>
               </div>
             </div>
       <div class="bps-elig-slot" id="s1BpsElig" aria-live="polite"></div>
@@ -1732,12 +1775,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <input id="inMileage" class="ctl num" type="text" inputmode="numeric" data-bind="mileage" placeholder="0" autocomplete="off">
             </label>
           </div>
-          <div class="ym-quick" role="group" aria-label="연식·주행거리 빠른 조정">
-            <button type="button" class="chip soft" data-ym="-1" aria-label="연식 1년 내리기">연식 −1</button>
-            <button type="button" class="chip soft" data-ym="1" aria-label="연식 1년 올리기">연식 +1</button>
-            <button type="button" class="chip soft" data-km="-10000" aria-label="주행거리 1만km 줄이기">−1만km</button>
-            <button type="button" class="chip soft" data-km="10000" aria-label="주행거리 1만km 늘리기">+1만km</button>
-          </div>
           <div class="ap-line" id="autoPriceLineVeh" data-mode="idle"><b>연식·키로수 자동 시세 반영</b> · 연식이나 주행거리를 바꾸면 판매 예상가·순마진·최대 권장 매입가가 즉시 다시 계산됩니다.</div>
           <div class="chips" id="presetChips" role="group" aria-label="차종 프리셋" style="margin-top:10px"></div>
           <p class="hint tight" id="presetHint">차종 프리셋을 누르거나 차종을 입력하면 배기량·연료·대표 연식·상품화비·보유일수가 자동 입력됩니다. 직접 고치면 <b>직접 수정</b> 배지가 붙고 <b>자동값 복원</b>으로 되돌립니다.</p>
@@ -1819,25 +1856,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
             <label class="fld"><span class="fld-l">예상 매입가</span>
               <div class="money"><input id="inBuy" type="text" inputmode="decimal" data-bind="buy" placeholder="0" autocomplete="off" aria-label="예상 매입가"><span class="unit">만원</span></div>
             </label>
-          </div>
-          <div class="adj-row">
-            <div class="seg sm" id="adjTarget" role="group" aria-label="금액 조정 대상">
-              <button type="button" data-adj="buy" aria-pressed="true">매입가 조정</button>
-              <button type="button" data-adj="sale" aria-pressed="false">판매가 조정</button>
-            </div>
-            <div class="adj-chips" id="adjChips" role="group" aria-label="금액 조정 칩">
-              <button type="button" class="chip" data-adj-amt="-100">−100</button>
-              <button type="button" class="chip" data-adj-amt="-50">−50</button>
-              <button type="button" class="chip" data-adj-amt="-10">−10</button>
-              <button type="button" class="chip" data-adj-amt="10">+10</button>
-              <button type="button" class="chip" data-adj-amt="50">+50</button>
-              <button type="button" class="chip" data-adj-amt="100">+100</button>
-            </div>
-          </div>
-          <div class="quick">
-            <button type="button" class="qbtn" id="btnUseMedian">4대장 중앙값 → 판매가</button>
-            <button type="button" class="qbtn" id="btnUseMaxBuy">최대 권장가 → 매입가</button>
-            <button type="button" class="qbtn" id="btnOpenMarket">시세·이력 조회</button>
           </div>
           <p class="hint" id="priceHint"></p>
         </section>
@@ -2339,13 +2357,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           <label class="fld"><span class="fld-l">신차 차량가</span>
             <div class="money"><input id="inqNewCarPrice" data-bbind="newCarPrice" data-bmoney inputmode="numeric" autocomplete="off" placeholder="예: 100,000,000" aria-label="신차 차량가"><span class="unit">원</span></div>
           </label>
-          <div class="quick">
-            <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="50000000">5,000만</button>
-            <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="80000000">8,000만</button>
-            <button type="button" class="qbtn" data-bsetpath="newCarPrice" data-bsetval="100000000">1억</button>
-            <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="10000000">+1,000만</button>
-            <button type="button" class="qbtn" data-bsetpath="newCarPrice" data-bsetval="0">초기화</button>
-          </div>
 
           <div class="ti-mode-row">
             <span class="ti-mode-l">지원금 입력 방식</span>
@@ -2364,28 +2375,30 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
             </div>
             <p class="ti-rule-note" id="tiPolicyRule"></p>
             <label class="fld mt"><span class="fld-l">지원금율 (%) <span class="ti-auto-badge" id="inqTiAutoBadge" hidden>공문 자동 적용</span></span>
-              <div class="money"><input id="inqTradeInPct" data-bbind="tradeInPct" data-bpct inputmode="decimal" autocomplete="off" placeholder="예: 3" aria-label="트레이드인 지원금율 %"><span class="unit">%</span></div>
+              <span class="sel-wrap"><select id="inqTradeInPctSel" class="ctl pct-sel" data-pctsel="inqTradeInPct" aria-label="트레이드인 지원금율 선택">
+                <option value="">선택 안 함 (0%)</option>
+                <option value="1">1%</option>
+                <option value="1.5">1.5%</option>
+                <option value="2">2%</option>
+                <option value="2.5">2.5%</option>
+                <option value="3">3%</option>
+                <option value="3.5">3.5%</option>
+                <option value="4">4%</option>
+                <option value="4.5">4.5%</option>
+                <option value="5">5%</option>
+                <option value="6">6%</option>
+                <option value="__custom">직접 입력</option>
+              </select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
             </label>
-            <div class="quick">
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="2">2%</button>
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="3">3%</button>
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="3.5">3.5%</button>
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="4">4%</button>
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="5">5%</button>
-              <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="0">초기화</button>
-            </div>
+            <label class="fld mt" id="inqTradeInPctCustomWrap" hidden><span class="fld-l">지원금율 직접 입력 (%)</span>
+              <div class="money"><input id="inqTradeInPct" data-bbind="tradeInPct" data-bpct inputmode="decimal" autocomplete="off" placeholder="예: 3.7" aria-label="트레이드인 지원금율 직접 입력 %"><span class="unit">%</span></div>
+            </label>
           </div>
 
           <label class="fld mt"><span class="fld-l">트레이드인 지원금 <em class="opt">(선택)</em> <span class="badge" id="inqTiModeBadge">% 자동계산</span></span>
             <div class="money"><input id="inqTradeIn" data-bbind="tradeIn" data-bmoney data-tradein-won inputmode="numeric" autocomplete="off" placeholder="0" aria-label="트레이드인 지원금"><span class="unit">원</span></div>
             <p class="hint tight" id="inqTiWonHint">% 모드에서는 신차 차량가 × 지원금율로 자동 계산됩니다.</p>
           </label>
-          <div class="quick" data-timode-panel="won">
-            <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="500000">+50만</button>
-            <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="1000000">+100만</button>
-            <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="2000000">+200만</button>
-            <button type="button" class="qbtn" data-bsetpath="tradeIn" data-bsetval="0">초기화</button>
-          </div>
           <div class="inq-sum" id="inqTradeSum"></div>
           <p class="hint tight">신차직원이 제시한 트레이드인 지원금은 예상 마진에 더해집니다(+). 매입가에 이미 포함해 계산한 경우에는 0으로 두세요.</p>
         </div>
@@ -2394,7 +2407,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           <div class="inq-t"><span class="inq-n">2</span>금융사 · 리스사 선택 비교 <span class="badge info" id="inqTypeBadge">현금</span></div>
           <div class="inq-group-h">BMW파이낸셜 (SF)</div>
           <div class="chips" id="inqBwfChips" role="group" aria-label="BMW파이낸셜 금융 선택"></div>
-          <div class="inq-group-h">타사 캐피탈 리스 <em>현대 · 하나 · KB · 신한 · 우리 · 메리츠 · 롯데 · NH 등 모든 캐피탈</em></div>
+          <div class="inq-group-h">타사 캐피탈 리스 <em>현대 · 하나 · KB · 우리금융 · 신한 · 메르세데스-벤츠 · 폭스바겐·아우디 · NH농협 · 산은</em></div>
           <div class="chips" id="inqOtherChips" role="group" aria-label="타사 캐피탈 리스 선택"></div>
           <div class="inq-group-h">현금 · 개인</div>
           <div class="chips" id="inqCashChips" role="group" aria-label="현금·개인 선택"></div>
@@ -2418,24 +2431,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <button type="button" class="btn ghost sm" id="feeLinkBps">BPS 매입가 불러오기</button>
               <button type="button" class="btn ghost sm" id="feeSame">동일하게 맞추기</button>
             </div>
-            <div class="fee-adj" role="group" aria-label="신차직원 전달 매입가 빠른 조정">
-              <span class="fee-adj-l">신차직원 전달가 빠른 조정 (만원)</span>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="-100">−100</button>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="-50">−50</button>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="-10">−10</button>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="10">+10</button>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="50">+50</button>
-              <button type="button" class="qbtn" data-fee-add="staffPrice" data-fee-val="100">+100</button>
-            </div>
-            <div class="fee-adj" role="group" aria-label="고객 전달 매입가 빠른 조정">
-              <span class="fee-adj-l">고객 전달가 빠른 조정 (만원)</span>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="-100">−100</button>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="-50">−50</button>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="-10">−10</button>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="10">+10</button>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="50">+50</button>
-              <button type="button" class="qbtn" data-fee-add="custPrice" data-fee-val="100">+100</button>
-            </div>
             <label class="fld mt"><span class="fld-l">별도 수수료 (추가 · 만원) <em class="opt">선택 입력</em></span>
               <div class="money"><input id="feeExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-fee="extraFee" aria-label="별도 수수료 추가 (만원)"><span class="unit">만원</span></div>
             </label>
@@ -2443,9 +2438,10 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           </div>
         </div>
 
-        <div class="inq-block">
-          <div class="inq-t"><span class="inq-n">4</span>매입 과정에서 반드시 확인할 것</div>
-          <ol class="inq-checks" id="inqChecks"></ol>
+        <div class="inq-block" id="inqCheckBlock">
+          <div class="inq-t"><span class="inq-n">4</span>매입 과정에서 반드시 확인할 것 <span class="opt">입력값 기준 자동 판정</span></div>
+          <div class="inq-who"><span class="inq-who-l">소유자 명의</span><div class="chips" id="inqWhoChips" role="group" aria-label="소유자 명의 유형"></div></div>
+          <div class="inq-checks" id="inqChecks"></div>
           <div class="inq-actions">
             <button type="button" class="btn primary" id="inqReplyCopy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>신차직원 회신 문구 복사</button>
             <button type="button" class="btn ghost" id="inqReplyView">회신 문구 미리보기</button>
@@ -2564,12 +2560,14 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       <section class="card cap-card" id="capCard" aria-labelledby="h-cap">
         <div class="card-head">
           <h2 id="h-cap">정산서 · 캐피탈사 공식 DB</h2>
-          <span class="sec-note">공식 홈페이지 확인 · 2026-12-28</span>
+          <span class="sec-note">공식 홈페이지 확인 · 2026-12-29</span>
         </div>
-        <p class="hint tight"><b>BMW 파이낸셜</b>이 가장 많고 가장 간편해요. 타 캐피탈·리스는 소요기간·서류·양식이 회사마다 달라요. 고객에게 안내할 콜센터 번호를 눌러 바로 연결할 수 있어요.</p>
-        <div id="capBmw"></div>
-        <div class="sub-head"><span>타 캐피탈 · 리스사</span><span class="sec-note">누르면 상세 · 전화번호</span></div>
-        <div class="cap-list" id="capList"></div>
+        <p class="hint tight"><b>BMW 파이낸셜</b>이 가장 많고 가장 간편해요. 캐피탈을 고르면 <b>콜센터 번호(바로 연결)</b>와 <b>정산서 발급 안내</b>가 바로 아래에 표시됩니다.</p>
+        <label class="fld mt"><span class="fld-l">캐피탈 선택</span>
+          <span class="sel-wrap"><select id="capSelect" class="ctl cap-select" aria-label="캐피탈사 선택"><option value="">캐피탈 선택…</option></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+        </label>
+        <div id="capDetail" class="cap-detail" aria-live="polite"></div>
+        <details class="cap-all" id="capAll"><summary><span>전체 캐피탈 DB 보기</span><span class="cap-all-n" id="capAllN"></span></summary><div class="cap-list" id="capList"></div></details>
         <p class="hint tight">※ 평균 소요기간은 일반 안내이며 <b>계약 유형·서류 상태·접수 시간</b>에 따라 달라집니다(<b>계약별 상이 · 콜센터 확인</b>). 정산 금액·필요 서류 최종 확인은 계약자 본인이 진행해요. 주민등록번호·계좌 비밀번호는 이 앱에 입력하지 않습니다.</p>
       </section>
 
@@ -2614,30 +2612,13 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <label class="fld"><span class="fld-l">예상 판매가</span>
                 <div class="money"><input id="bSale" data-bbind="sale" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 판매가"><span class="unit">원</span></div>
               </label>
-              <div class="quick">
-                <button type="button" class="qbtn" data-badd="sale" data-badd-val="1000000">+100만</button>
-                <button type="button" class="qbtn" data-badd="sale" data-badd-val="5000000">+500만</button>
-                <button type="button" class="qbtn" data-badd="sale" data-badd-val="10000000">+1,000만</button>
-              </div>
               <label class="fld mt"><span class="fld-l">예상 매입가</span>
                 <div class="money"><input id="bBuy" data-bbind="buy" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 매입가"><span class="unit">원</span></div>
               </label>
-              <div class="quick">
-                <button type="button" class="qbtn" data-badd="buy" data-badd-val="1000000">+100만</button>
-                <button type="button" class="qbtn" data-badd="buy" data-badd-val="5000000">+500만</button>
-                <button type="button" class="qbtn" data-badd="buy" data-badd-val="10000000">+1,000만</button>
-              </div>
               <div id="bTradeInBlock">
                 <label class="fld mt"><span class="fld-l">신차 차량가 <em class="opt">트레이드인 % 기준</em></span>
                   <div class="money"><input id="bNewCarPrice" data-bbind="newCarPrice" data-bmoney inputmode="numeric" autocomplete="off" placeholder="예: 100,000,000" aria-label="BPS 신차 차량가"><span class="unit">원</span></div>
                 </label>
-                <div class="quick">
-                  <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="50000000">5,000만</button>
-                  <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="80000000">8,000만</button>
-                  <button type="button" class="qbtn" data-bsetpath="newCarPrice" data-bsetval="100000000">1억</button>
-                  <button type="button" class="qbtn" data-badd="newCarPrice" data-badd-val="10000000">+1,000만</button>
-                  <button type="button" class="qbtn" data-bsetpath="newCarPrice" data-bsetval="0">초기화</button>
-                </div>
                 <div class="ti-mode-row">
                   <span class="ti-mode-l">지원금 입력 방식</span>
                   <div class="seg sm" role="group" aria-label="BPS 트레이드인 지원금 입력 방식">
@@ -2647,27 +2628,29 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
                 </div>
                 <div data-timode-panel="pct">
                   <label class="fld mt"><span class="fld-l">지원금율 (%) <span class="ti-auto-badge" id="bTiAutoBadge" hidden>공문 자동 적용</span></span>
-                    <div class="money"><input id="bTradeInPct" data-bbind="tradeInPct" data-bpct inputmode="decimal" autocomplete="off" placeholder="예: 3" aria-label="BPS 트레이드인 지원금율 %"><span class="unit">%</span></div>
+                    <span class="sel-wrap"><select id="bTradeInPctSel" class="ctl pct-sel" data-pctsel="bTradeInPct" aria-label="BPS 트레이드인 지원금율 선택">
+                      <option value="">선택 안 함 (0%)</option>
+                      <option value="1">1%</option>
+                      <option value="1.5">1.5%</option>
+                      <option value="2">2%</option>
+                      <option value="2.5">2.5%</option>
+                      <option value="3">3%</option>
+                      <option value="3.5">3.5%</option>
+                      <option value="4">4%</option>
+                      <option value="4.5">4.5%</option>
+                      <option value="5">5%</option>
+                      <option value="6">6%</option>
+                      <option value="__custom">직접 입력</option>
+                    </select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
                   </label>
-                  <div class="quick">
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="2">2%</button>
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="3">3%</button>
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="3.5">3.5%</button>
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="4">4%</button>
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="5">5%</button>
-                    <button type="button" class="qbtn" data-bsetpath="tradeInPct" data-bsetval="0">초기화</button>
-                  </div>
+                  <label class="fld mt" id="bTradeInPctCustomWrap" hidden><span class="fld-l">지원금율 직접 입력 (%)</span>
+                    <div class="money"><input id="bTradeInPct" data-bbind="tradeInPct" data-bpct inputmode="decimal" autocomplete="off" placeholder="예: 3.7" aria-label="BPS 트레이드인 지원금율 직접 입력 %"><span class="unit">%</span></div>
+                  </label>
                 </div>
                 <label class="fld mt"><span class="fld-l">트레이드인 지원금 <em class="opt">(선택)</em> <span class="badge" id="bTiModeBadge">% 자동계산</span></span>
                   <div class="money"><input id="bTradeIn" data-bbind="tradeIn" data-bmoney data-tradein-won inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 트레이드인 지원금"><span class="unit">원</span></div>
                   <p class="hint tight" id="bTradeInHint">매입가에 포함한 경우에만 입력하면 예상 마진에 더해집니다 (+).</p>
                 </label>
-                <div class="quick" data-timode-panel="won">
-                  <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="500000">+50만</button>
-                  <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="1000000">+100만</button>
-                  <button type="button" class="qbtn" data-badd="tradeIn" data-badd-val="2000000">+200만</button>
-                  <button type="button" class="qbtn" data-bsetpath="tradeIn" data-bsetval="0">초기화</button>
-                </div>
                 <div class="ti-policy sm" id="bTiPolicyBadge" role="status">📅 공문 기준: 미연동 (회사전산 메일 공문 확인 후 자동 반영)</div>
               </div>
             </section>
@@ -2754,10 +2737,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <label class="fld"><span class="fld-l">책임보험료</span>
                 <div class="money"><input id="bLiab" data-bbind="liability" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="책임보험료"><span class="unit">원</span></div>
               </label>
-              <div class="quick">
-                <button type="button" class="qbtn" data-bsetpath="liability" data-bsetval="20000">1주 20,000</button>
-                <button type="button" class="qbtn" data-bsetpath="liability" data-bsetval="60000">1개월 60,000</button>
-              </div>
               <div class="grid-2">
                 <label class="fld"><span class="fld-l">기타비용</span>
                   <div class="money"><input id="bOther" data-bbind="other" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="기타비용"><span class="unit">원</span></div>
@@ -2771,9 +2750,6 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <label class="fld mt"><span class="fld-l">세금 (취득세·공채 등)</span>
                 <div class="money"><input id="bTax" data-bbind="tax" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="세금 (취득세·공채 등)"><span class="unit">원</span></div>
               </label>
-              <div class="quick">
-                <button type="button" class="qbtn" id="bBtnLoadTax">현재 차량 세금 불러오기</button>
-              </div>
               <p class="hint tight" id="bTaxHint"></p>
             </section>
 
@@ -7095,6 +7071,7 @@ function handleBind(el){
   var parts = cleaned.split('.'); if (parts.length > 2) cleaned = parts[0] + '.' + parts.slice(1).join('');
   if (cleaned !== el.value) el.value = cleaned;
   setPath(path, num(cleaned));
+  if (path === 'year') { d.manual = d.manual || {}; d.manual.year = true; }
   if (path === 'sale' || path === 'buy') dropAutoPrice(path);
   if (path === 'sale') markManualSale(d);
   if (AUTO_MANUAL[path]) { d.manual = d.manual || {}; d.manual[AUTO_MANUAL[path]] = true; }
@@ -7204,7 +7181,9 @@ function onClick(e){
   if (!t || !t.closest) return;
 
   var swq = t.closest('[data-sell-who]');
-  if (swq) { sellSel.who = swq.getAttribute('data-sell-who'); renderSellDocs(); return; }
+  if (swq) { sellSel.who = swq.getAttribute('data-sell-who'); renderSellDocs(); try { renderInqChecklist(); } catch(e){} return; }
+  var iwq = t.closest('[data-inq-who]');
+  if (iwq) { sellSel.who = iwq.getAttribute('data-inq-who'); renderSellDocs(); try { renderInqChecklist(); } catch(e){} return; }
   var sfq = t.closest('[data-sell-fin]');
   if (sfq) { sellSel.fin = sfq.getAttribute('data-sell-fin'); renderSellDocs(); return; }
   if (t.closest('#sellCopyCust')) { copyAction(sellCustText(), '고객 전송용 필요서류를 복사했습니다.', '고객 전송용 필요서류'); return; }
@@ -8667,6 +8646,24 @@ function bpsOnChange(e){
   var el = e.target;
   if (!el || !el.getAttribute) return;
   if (el.hasAttribute('data-fee')) { renderFee(); return; }
+  if (el.hasAttribute('data-pctsel')) {
+    /* 트레이드인 지원금율 select: 프리셋(1~6%) 또는 직접 입력 */
+    var pctTarget = document.getElementById(el.getAttribute('data-pctsel'));
+    if (el.value === '__custom') {
+      tradeInPctCustomMode = true;
+      try { renderTradeInUI(); } catch (e) {}
+      if (pctTarget) { try { pctTarget.focus(); } catch (e) {} }
+      return;
+    }
+    tradeInPctCustomMode = false;
+    bpsState.draft.tradeInMode = 'pct';
+    bpsState.draft.tradeInPct = tradeInPctNum(el.value || 0);
+    recalcTradeIn(bpsState.draft);
+    bpsTouch();
+    bpsForceSyncPath('tradeInPct');
+    try { renderTradeInUI(); } catch (e) {}
+    return;
+  }
   if (el.hasAttribute('data-bgoods')) {
     var name = el.getAttribute('data-bgoods');
     if (bpsState.draft.goods[name]) bpsState.draft.goods[name].on = !!el.checked;
@@ -8678,6 +8675,7 @@ function bpsOnChange(e){
     bpsState.draft[tselPath] = el.value;
     var tRule = tradeInRuleFor(bpsState.draft);
     if (tRule) {
+      tradeInPctCustomMode = false;
       bpsState.draft.tradeInMode = 'pct';
       bpsState.draft.tradeInPct = tradeInPctNum(tRule.pct);
       recalcTradeIn(bpsState.draft);
@@ -9366,12 +9364,22 @@ function buildInquiryChips(){
     }).join('');
   });
 }
+function inqOwnerWho(){
+  return (typeof sellSel !== 'undefined' && sellSel && SELL_WHO.indexOf(sellSel.who) >= 0) ? sellSel.who : '개인';
+}
+function inqFinState(){
+  var d = bpsState.draft || {};
+  return (d.type === '현금' || d.type === 'SF할부/현금') ? '일반 현금/무담보' : '캐피탈/리스 승계·상환';
+}
+/* ④ 매입 전 자동 판정 — 입력값(금융유형·소유자 명의·계산 결과)에서 해당 항목만 산출.
+   반환: { items:[{key, level:'must'|'warn', title, html, plain}], na:[해당 없음 요약], who, fin } */
 function inqChecklist(r, buyWonOverride){
   var d = bpsState.draft, E = bpsEngine();
   var meta = E.TYPE_META[d.type] || E.TYPE_META['현금'];
   var g = inqGroup();
-  var out = [];
+  var items = [], na = [];
   var sale = num(d.sale), buy = (buyWonOverride != null ? num(buyWonOverride) : num(d.buy)), unrec = num(d.unrecovered), cancel = num(d.cancelValue), take = num(d.takeover), fee = num(d.transferFee);
+  var isCancel = (d.type === 'SF운용/현금' || d.type === '타운용/현금');
 
   var vatTxt = '';
   if (d.type === '현금' || d.type === 'SF할부/현금') vatTxt = '부가세 <b>(판매가−매입가)÷11 = ' + wfmt(r.vat) + '원</b> · 세금계산서 <b>BV→고객 (판매가 전체)</b> 발행';
@@ -9380,7 +9388,7 @@ function inqChecklist(r, buyWonOverride){
   else if (d.type === 'SF운용/현금') vatTxt = '부가세 <b>캐피탈사 발행 계산서 총금액÷11 = ' + wfmt(r.vat) + '원</b> · BV 세금계산서 발행 없음';
   else if (d.type === '타운용/현금') vatTxt = '부가세 <b>타캐피탈 발행 계산서 총금액÷11 = ' + wfmt(r.vat) + '원</b> · BV 세금계산서 발행 없음';
   else if (d.type === 'SF운용/SF금융(재금융)') vatTxt = '부가세 <b>잔존가치÷11 = ' + wfmt(r.vat) + '원</b> · 계산서 발행 없음 (SF 처리)';
-  out.push({ key:'vat', title:'① 부가세 · 세금계산서 발급 주체', html: vatTxt });
+  items.push({ key:'vat', level:'must', title:'① 부가세 · 세금계산서 발급 주체', html: vatTxt });
 
   var procTxt = '';
   if (d.type === '현금') procTxt = '현금 완납 매입 — 매도인 명의자 일치 · 저당·압류 없는 차량 확인 후 입금';
@@ -9391,23 +9399,40 @@ function inqChecklist(r, buyWonOverride){
   else if (d.type === 'SF운용/현금') procTxt = 'SF운용 <b>해지</b> — 해지계산서 <b>' + wfmt(cancel) + '원</b> 확인 후 현금 매입';
   else if (d.type === '타운용/현금') procTxt = '타캐피탈 완납승계 8단계 — ① 고객 위임장 ② 콜센터 완납승계 신청(정산서·승계신청서 회신) ③ 서류 작성·고객 날인(법인 인감 / 개인 인감) ④ 등기 발송(NH는 직접 방문) ⑤ 기준일 매입결제 ⑥ 이전서류 수령 ⑦ 이전등록 ⑧ 책임보험 1개월';
   else if (d.type === 'SF운용/SF금융(재금융)') procTxt = 'SF운용 → SF금융 <b>재금융</b> — 잔존가치 <b>' + wfmt(cancel) + '원</b> 확인';
-  out.push({ key:'proc', title:'② 완납승계 · 해지 · 재금융 절차 / 금액 확인', html: procTxt });
+  items.push({ key:'proc', level: isCancel ? 'warn' : 'must', title:'② 완납승계 · 해지 · 재금융 절차 / 금액 확인', html: procTxt });
 
   var acqBase = meta.acq === 'buy' ? buy : (meta.acq === 'cancel' ? cancel : 0);
-  var acqTxt;
-  if (meta.acq === 'none') acqTxt = '이 유형은 취득비 없음 (캐피탈 명의 승계) · 이전수수료 <b>' + wfmt(fee) + '원</b> · 2,800만 원 초과 1.05%는 현금·할부·해지 유형에만 적용';
-  else acqTxt = (acqBase > 28000000 ? '기준금액 <b>' + wfmt(acqBase) + '원</b> > 2,800만원 → <b>×1.05% + 이전수수료 ' + wfmt(fee) + '원</b>' : '기준금액 <b>' + wfmt(acqBase) + '원</b> ≤ 2,800만원 → 이전수수료 <b>' + wfmt(fee) + '원</b>만') + ' · 매입취등록비 합계 <b>' + wfmt(r.acquisitionFee) + '원</b>';
-  out.push({ key:'acq', title:'③ 취등록비 (2,800만 원 초과 1.05%) · 이전수수료', html: acqTxt });
+  var acqTotal = num(r.acquisitionFee);
+  if (!(acqTotal > 0.5)) {
+    na.push('이전수수료 0원' + (meta.acq === 'none' ? ' (캐피탈 명의 승계)' : (meta.acq === 'cancel' ? ' (해지계산서 ' + wfmt(acqBase) + '원 ≤ 2,800만원)' : ' (기준금액 ' + wfmt(acqBase) + '원 ≤ 2,800만원)')));
+  } else if (meta.acq === 'none') {
+    items.push({ key:'acq', level:'must', title:'③ 이전수수료', html:'캐피탈 명의 승계 — 이전수수료 <b>' + wfmt(fee) + '원</b> · 2,800만 원 초과 1.05% 해당 없음 · 매입취등록비 합계 <b>' + wfmt(acqTotal) + '원</b>' });
+  } else if (acqBase > 28000000) {
+    items.push({ key:'acq', level:'warn', title:'③ 취등록비 1.05% 발생 · 이전수수료', html:'기준금액 <b>' + wfmt(acqBase) + '원</b> &gt; 2,800만원 → <b>×1.05% + 이전수수료 ' + wfmt(fee) + '원</b> · 매입취등록비 합계 <b>' + wfmt(acqTotal) + '원</b>' });
+  } else {
+    items.push({ key:'acq', level:'must', title:'③ 이전수수료', html:'기준금액 <b>' + wfmt(acqBase) + '원</b> ≤ 2,800만원 → 이전수수료 <b>' + wfmt(fee) + '원</b>만 · 매입취등록비 합계 <b>' + wfmt(acqTotal) + '원</b>' });
+  }
 
   var penRate = Math.round(num(meta.penaltyRate) * 100);
-  var penTxt;
-  if (r.penalty > 0.5) penTxt = '<b>감액패널티 ' + wfmt(r.penalty) + '원</b> 발생 — (미회수원금−판매가)×잔여/계약×' + penRate + '% (승계신청금액 > 판매가)';
-  else if (meta.penaltyRate > 0) penTxt = '예상 감액패널티 <b>0원</b> — 승계신청금액(' + wfmt(take) + ') ≤ 판매가(' + wfmt(sale) + ') · 초과 시 (미회수원금−판매가)×잔여/계약×' + penRate + '%';
-  else penTxt = '감액패널티 없음 (이 유형은 해당 없음)' + ((d.type === 'SF운용/현금' || d.type === '타운용/현금') ? ' · 단, 해지 위약금·중도해지 수수료는 캐피탈사 확인' : '');
-  out.push({ key:'pen', title:'④ 감액패널티 · 위약금', html: penTxt });
+  if (num(r.penalty) > 0.5) {
+    items.push({ key:'pen', level:'warn', title:'④ 감액패널티 발생', html:'<b>감액패널티 ' + wfmt(r.penalty) + '원</b> — (미회수원금−판매가)×잔여/계약×' + penRate + '% (승계신청금액 &gt; 판매가)' });
+  } else if (isCancel) {
+    items.push({ key:'pen', level:'warn', title:'④ 해지 위약금 · 중도해지 수수료 확인', html:'감액패널티 없음(해지 유형) · <b>해지 위약금·중도해지 수수료는 캐피탈사 확인</b>' });
+  } else if (num(meta.penaltyRate) > 0) {
+    na.push('감액패널티 0원 (승계신청금액 ' + wfmt(take) + '원 ≤ 판매가 ' + wfmt(sale) + '원)');
+  } else {
+    na.push('감액패널티 (이 유형은 해당 없음)');
+  }
 
-  out.push({ key:'doc', title:'⑤ 서류 확인 (인감 · 원부 · 명의자)', html:'법인: 법인인감 + 인감증명서 / 개인: 개인인감 + 도장 · 자동차등록원부(갑부) 최신 · 명의자 신분증 · 위임장(대리 시) · 통장 사본' });
-  return out;
+  /* ⑤ 서류 확인 — 소유자 명의 × 금융 상태 8조합 매트릭스에서 해당 조합만 */
+  var who = inqOwnerWho(), fin = inqFinState();
+  var docs = SELL_DOCS[who + '|' + fin] || SELL_DOCS['개인|일반 현금/무담보'];
+  var docHtml = '<ul class="inq-docs">' + docs.map(function(s, i){ return '<li><i>' + (i + 1) + '</i><span>' + esc(s) + '</span></li>'; }).join('') + '</ul>';
+  items.push({ key:'doc', level:'must', title:'⑤ 서류 확인 — ' + who + ' · ' + fin + ' (' + docs.length + '가지)', html:docHtml, plain:docs.join(' / ') });
+  items.forEach(function(it){
+    if (it.plain == null) it.plain = String(it.html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  });
+  return { items: items, na: na, who: who, fin: fin };
 }
 function inqReplyText(r){
   if (!bpsState.draft) return '';
@@ -9437,9 +9462,12 @@ function inqReplyText(r){
   if (elig && !elig.ok) lines.push('※ BPS 인증 기준(5년·10만km 미만) 초과로 일반 매입/상사 매각 기준 안내드립니다.');
   lines.push('');
   lines.push('매입 전 확인사항');
-  inqChecklist(rR, staffWon).forEach(function(it){
-    lines.push('- ' + it.title + ': ' + String(it.html).replace(/<[^>]+>/g, ''));
+  var ckOut = inqChecklist(rR, staffWon);
+  lines.push('매입 전 확인사항 (자동 판정 · ' + ckOut.who + ' · ' + ckOut.fin + ')');
+  ckOut.items.forEach(function(it){
+    lines.push('- [' + (it.level === 'warn' ? '주의' : '필수') + '] ' + it.title + ': ' + it.plain);
   });
+  if (ckOut.na.length) lines.push('- 해당 없음: ' + ckOut.na.join(' · '));
   lines.push('');
   lines.push('※ 참고용 산출이며 최종 금액은 정산서·서류 확인 후 확정됩니다.');
   return lines.join('\n');
@@ -9461,6 +9489,7 @@ function custOfferText(){
   return L.join('\n');
 }
 /* ---------- 트레이드인 지원금 % UI 렌더 ---------- */
+var tradeInPctCustomMode = false;
 function renderTradeInUI(){
   var d = bpsState.draft; if (!d) return;
   var mode = (d.tradeInMode === 'won') ? 'won' : 'pct';
@@ -9469,6 +9498,18 @@ function renderTradeInUI(){
   $$('[data-timode]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-timode') === mode ? 'true' : 'false'); });
   $$('[data-timode-panel]').forEach(function(el){ el.hidden = el.getAttribute('data-timode-panel') !== mode; });
   $$('[data-tradein-won]').forEach(function(el){ el.readOnly = (mode === 'pct'); el.classList.toggle('ro', mode === 'pct'); });
+  /* 지원금율: 프리셋 select(1~6% 10종) + 직접 입력 — 두 UI가 같은 draft.tradeInPct를 공유 */
+  var pctPresets = ['1','1.5','2','2.5','3','3.5','4','4.5','5','6'];
+  var curPct = tradeInPctNum(d.tradeInPct), curPctStr = String(curPct);
+  var showCustom = !!tradeInPctCustomMode || (curPct > 0 && pctPresets.indexOf(curPctStr) < 0);
+  [['#inqTradeInPctSel', '#inqTradeInPctCustomWrap'], ['#bTradeInPctSel', '#bTradeInPctCustomWrap']].forEach(function(pair){
+    var sel = $(pair[0]), wrap = $(pair[1]);
+    if (sel && sel !== document.activeElement) {
+      sel.value = showCustom ? '__custom' : (curPct > 0 ? curPctStr : '');
+      if (sel.selectedIndex < 0) sel.value = showCustom ? '__custom' : '';
+    }
+    if (wrap) wrap.hidden = !showCustom;
+  });
   var sb = $('#inqTiBrand'), sc = $('#inqTiCondition');
   if (sb && sb !== document.activeElement) sb.value = d.tradeInBrand || '';
   if (sc && sc !== document.activeElement) sc.value = d.tradeInCondition || '';
@@ -9694,10 +9735,18 @@ function renderInqChecklist(r){
     var dCk = clone(bpsState.draft); dCk.buy = staffWonCk;
     rCk = bpsCalc(dCk); buyCk = staffWonCk;
   }
-  box.innerHTML = inqChecklist(rCk, buyCk).map(function(it){
-    var on = LS.get('ucd:inq:chk:' + it.key, '0') === '1';
-    return '<li class="inq-chk"><label class="step' + (on ? ' done' : '') + '" data-inqchk-row="' + it.key + '"><input type="checkbox" class="cb" data-inqchk="' + it.key + '"' + (on ? ' checked' : '') + '><span class="cb-box"></span><span class="step-body"><span class="step-t">' + esc(it.title) + '</span><span class="step-d">' + it.html + '</span></span></label></li>';
-  }).join('');
+  var ck = inqChecklist(rCk, buyCk);
+  var d = bpsState.draft, v = d.vehicle || {};
+  var vehName = [v.brand, v.model, v.trim].filter(Boolean).join(' ') || '차종 미입력';
+  var whoChips = $('#inqWhoChips');
+  if (whoChips) whoChips.innerHTML = SELL_WHO.map(function(w){ return '<button type="button" class="chip" data-inq-who="' + esc(w) + '" aria-pressed="' + (ck.who === w ? 'true' : 'false') + '">' + esc(w) + '</button>'; }).join('');
+  var h = '<div class="inq-auto-h"><span>자동 판정</span><b>' + esc(inqLabel()) + '</b><b>' + esc(ck.who) + '</b><span>' + esc(vehName) + '</span></div>';
+  h += '<div class="inq-auto-list">' + ck.items.map(function(it){
+    var badge = it.level === 'warn' ? '<span class="inq-badge warn">주의</span>' : '<span class="inq-badge must">필수</span>';
+    return '<div class="inq-auto-card ' + it.level + '" data-inq-chk="' + it.key + '"><div class="inq-auto-top">' + badge + '<span class="inq-auto-t">' + esc(it.title) + '</span></div><div class="inq-auto-d">' + it.html + '</div></div>';
+  }).join('') + '</div>';
+  if (ck.na.length) h += '<div class="inq-na"><b>해당 없음</b> · ' + ck.na.map(esc).join(' · ') + '</div>';
+  box.innerHTML = h;
 }
 function feeRefresh(){
   renderFee();
@@ -10322,14 +10371,20 @@ function sellStaffText(){
   return L.join('\n');
 }
 
-/* ---------- 캐피탈 공식 DB (2026-12-28 공식 홈페이지 확인) ---------- */
+/* ---------- 캐피탈 공식 DB (2026-12-29 공식 홈페이지·고객센터 확인 · 10곳 = BMW파이낸셜 + 타 캐피탈 9곳) ---------- */
 var CAP_BMW = {
-  name: 'BMW 파이낸셜 서비스 코리아', tel: '1577-5822',
+  name: 'BMW 파이낸셜 서비스 코리아', short: 'BMW파이낸셜 (SF)', tel: '1577-5822',
   hours: '평일 09:00~18:00 (주말·공휴일 휴무)',
   dur: '앱 즉시 발급 · 완납승계 심사 2~3영업일', durNote: '계약별 상이 · 콜센터 확인',
   docs: '신분증 · 자동차등록증 · 정산서 · 상환스케줄표 · (완납승계) 승계신청서·위임장',
   note: 'My BMW Financial 앱에서 정산서·상환스케줄표 즉시 발급 · 가장 많고 가장 간편',
-  site: 'https://www.bmwfs.co.kr/'
+  site: 'https://www.bmwfs.co.kr/',
+  steps: [
+    '앱스토어·구글플레이에서 <b>My BMW Financial</b> 앱 설치 → 계약자 본인 인증으로 로그인',
+    '내 계약 → <b>정산서(상환내역)</b> · <b>상환스케줄표</b> 발급 → PDF 저장 또는 공유',
+    '완납승계는 앱 또는 <b>1577-5822</b>로 신청 → 정산서·승계신청서 회신 → 고객 날인',
+    '고객이 보낸 서류는 <b>1순위 이메일 ' + DOC_MAIL + ' / 2순위 팩스 ' + DOC_FAX + '</b>로 받아 BPS_차량서류에 보관'
+  ]
 };
 var CAPITALS = [
   { name: '현대캐피탈', tels: [{ label: '', tel: '1588-2114' }], hours: '평일 09:00~18:00', dur: '2~3영업일',
@@ -10352,46 +10407,104 @@ var CAPITALS = [
     note: 'myMBFS 고객 포털·홈페이지 · 고객센터 메일 mbfsk-cs@mercedes-benz.com', site: 'https://mercedes-benz-financial.co.kr' },
   { name: '폭스바겐 · 아우디 파이낸셜', tels: [{ label: '폭스바겐 파이낸셜', tel: '1588-8420' }, { label: '아우디 파이낸셜', tel: '1588-8310' }], hours: '평일 09:00~18:00', dur: '2~4영업일',
     docs: '정산서 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서',
-    note: '폭스바겐 1588-8420 / 아우디 1588-8310 · V-Click 앱 서류발급 · FAX 02-513-3199', site: 'https://www.vwfs.co.kr' }
+    note: '폭스바겐 1588-8420 / 아우디 1588-8310 · V-Click 앱 서류발급 · FAX 02-513-3199', site: 'https://www.vwfs.co.kr' },
+  { name: 'NH농협캐피탈', tels: [{ label: '대표번호', tel: '1644-3700' }, { label: '장기렌터카', tel: '1588-6228' }], hours: '평일 09:00~18:00', dur: '계약별 상이',
+    docs: '정산서 · 상환스케줄표 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서(요청 시)',
+    note: 'ARS 1번(이용고객) → ③ 신청서·증명서 발급 / ④ 승계·만기·해지 · 홈페이지 "서류발급·상환스케줄 조회" · NH농협캐피탈 앱 · 완납승계 서류는 담당자 직접 방문 수령', site: 'https://www.nhcapital.co.kr',
+    steps: [
+      'NH농협캐피탈 앱 또는 홈페이지 → <b>서류발급 · 상환스케줄 조회</b> (또는 ARS 1644-3700 → 1번 이용고객 → ③ 신청서·증명서 발급)',
+      '완납승계·만기·반납·매입·해지는 <b>ARS 1번 → ④</b> 또는 고객센터 1644-3700 (장기렌터카 신규상담 1588-6228)',
+      '완납승계 서류는 <b>NH농협캐피탈 담당자 직접 방문 수령</b> · 리스 승계수수료는 최소 30만~최대 100만원',
+      '고객이 보낸 서류는 <b>1순위 이메일 ' + DOC_MAIL + ' / 2순위 팩스 ' + DOC_FAX + '</b>로 받아 BPS_차량서류에 보관'
+    ] },
+  { name: '산은캐피탈 (KDB)', tels: [{ label: '고객센터', tel: '1899-6114' }, { label: '대표전화', tel: '02-6330-0114' }], hours: '평일 09:00~18:00', dur: '계약별 상이',
+    docs: '정산서(해지정산서) · 상환스케줄표 · 자동차등록증 · 계약자 신분증 · 완납승계 신청서 · 위임장 · 인감증명서(요청 시)',
+    note: '정산서·상환스케줄표는 고객센터 1899-6114로 신청 · 양식은 홈페이지 "서식다운로드"(계약해지요구서 등) · 앱 정산서 발급 경로는 미확인 · 운용리스 승계수수료 1.5%(최소 40만~최대 120만원)', site: 'https://www.kdbc.co.kr',
+    steps: [
+      '고객센터 <b>1899-6114</b>(02-6330-0114)로 <b>정산서(해지정산서)·상환스케줄표</b> 발급 신청 — 홈페이지 자가발급은 확인되지 않아 콜센터 접수',
+      '완납승계·해지 양식은 kdbc.co.kr &gt; 고객센터 &gt; <b>서식다운로드</b>(계약해지요구서 등)에서 내려받아 작성·날인',
+      '운용리스 승계수수료 = 미회수원금 × 1.5% × (잔여기간 ÷ 전체기간), 최소 40만~최대 120만원',
+      '고객이 보낸 서류는 <b>1순위 이메일 ' + DOC_MAIL + ' / 2순위 팩스 ' + DOC_FAX + '</b>로 받아 BPS_차량서류에 보관'
+    ] }
 ];
 function telHref(t){ return 'tel:' + String(t).replace(/[^0-9]/g, ''); }
+function capTelsOf(c){ return (c.tels && c.tels.length) ? c.tels : (c.tel ? [{ label:'', tel:c.tel }] : []); }
+function capByKey(k){
+  if (k === 'bmw') return CAP_BMW;
+  var i = parseInt(k, 10);
+  return (String(i) === String(k) && CAPITALS[i]) ? CAPITALS[i] : null;
+}
+function capDefaultSteps(c){
+  var tels = capTelsOf(c), tel = tels.length ? tels[0].tel : '';
+  var out = ['계약자 본인이 고객센터 <b>' + esc(tel) + '</b> 또는 공식 홈페이지에서 <b>정산서 · 상환스케줄표</b> 발급 신청'];
+  if (c.note) out.push(esc(c.note));
+  out.push('완납승계·해지 시 <b>승계신청서 · 위임장 · 인감증명서(요청 시)</b>를 함께 요청');
+  out.push('고객이 보낸 서류는 <b>1순위 이메일 ' + esc(DOC_MAIL) + ' / 2순위 팩스 ' + esc(DOC_FAX) + '</b>로 받아 BPS_차량서류에 보관');
+  return out;
+}
+function capSiteText(site){ return String(site || '').replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+function capKvHtml(c, isBmw){
+  var durTxt = c.dur || '계약별 상이';
+  var durNote = c.durNote || (durTxt === '계약별 상이' ? '콜센터 확인' : '계약별 상이 · 콜센터 확인');
+  var h = '<div class="cap-kv">' +
+    '<div><span>운영시간</span><b>' + esc(c.hours || '평일 09:00~18:00') + '</b></div>' +
+    '<div><span>' + (isBmw ? '발급·회신' : '평균 소요기간') + '</span><b>' + esc(durTxt) + '<em>' + esc(durNote) + '</em></b></div>' +
+    '<div><span>핵심 서류</span><b>' + esc(c.docs || '') + '</b></div>' +
+    (c.note ? '<div><span>특이사항</span><b>' + esc(c.note) + '</b></div>' : '') +
+    (c.site ? '<div><span>공식 홈페이지</span><b><a href="' + c.site + '" target="_blank" rel="noopener">' + esc(capSiteText(c.site)) + '</a></b></div>' : '') +
+    '</div>';
+  return h;
+}
+var capSelVal = '';
+function renderCapDetail(){
+  var box = $('#capDetail'); if (!box) return;
+  var c = capByKey(capSelVal);
+  if (!c) { box.innerHTML = '<p class="cap-empty">캐피탈을 선택하면 <b>콜센터 번호(바로 연결)</b>와 <b>정산서 발급 안내</b>가 여기에 표시됩니다.</p>'; return; }
+  var isBmw = (capSelVal === 'bmw');
+  var tels = capTelsOf(c);
+  var btns = tels.map(function(t, i){
+    var lbl = ((t.label ? t.label + ' ' : '') + t.tel).trim();
+    return '<a class="cap-call' + (i ? ' tel' : '') + '" href="' + telHref(t.tel) + '">☎ ' + esc(lbl) + '</a>';
+  }).join('');
+  var steps = (c.steps && c.steps.length) ? c.steps : capDefaultSteps(c);
+  box.innerHTML = '<div class="cap-bmw"><div class="cap-bmw-top"><div class="cap-bmw-name"><b>' + esc(c.name) + '</b><span class="cap-tag">' + (isBmw ? '최우선 · 가장 간편' : '타 캐피탈 · 리스사') + '</span></div>' +
+    '<div class="cap-calls">' + btns + '</div></div>' +
+    capKvHtml(c, isBmw) +
+    '<p class="hint tight"><b>' + esc(c.short || c.name) + ' 정산서 · 상환스케줄표 발급 안내</b></p>' +
+    '<ol class="cap-steps">' + steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+    '<p class="cap-mini">※ 앱·홈페이지 메뉴명은 버전에 따라 다를 수 있어요 · 계약별 상이 · 콜센터 확인</p></div>';
+}
 function renderCapDb(){
-  var bmw = $('#capBmw');
-  if (bmw) {
-    bmw.innerHTML = '<div class="cap-bmw"><div class="cap-bmw-top"><div class="cap-bmw-name"><b>' + esc(CAP_BMW.name) + '</b><span class="cap-tag">최우선 · 가장 간편</span></div>' +
-      '<a class="cap-call" href="' + telHref(CAP_BMW.tel) + '">☎ ' + esc(CAP_BMW.tel) + '</a></div>' +
-      '<div class="cap-kv">' +
-      '<div><span>운영시간</span><b>' + esc(CAP_BMW.hours) + '</b></div>' +
-      '<div><span>발급·회신</span><b>' + esc(CAP_BMW.dur) + '<em>' + esc(CAP_BMW.durNote) + '</em></b></div>' +
-      '<div><span>핵심 서류</span><b>' + esc(CAP_BMW.docs) + '</b></div>' +
-      '<div><span>특이사항</span><b>' + esc(CAP_BMW.note) + '</b></div>' +
-      '<div><span>공식 홈페이지</span><b><a href="' + CAP_BMW.site + '" target="_blank" rel="noopener">bmwfs.co.kr</a></b></div>' +
-      '</div>' +
-      '<p class="hint tight"><b>My BMW Financial 앱 정산서 · 상환스케줄표 발급/회신 방법</b></p>' +
-      '<ol class="cap-steps">' +
-      '<li>앱스토어·구글플레이에서 <b>My BMW Financial</b> 앱 설치 → 계약자 본인 인증으로 로그인</li>' +
-      '<li>내 계약 → <b>정산서(상환내역)</b> · <b>상환스케줄표</b> 발급 → PDF 저장 또는 공유</li>' +
-      '<li>완납승계는 앱 또는 <b>1577-5822</b>로 신청 → 정산서·승계신청서 회신 → 고객 날인</li>' +
-      '<li>고객이 보낸 서류는 <b>1순위 이메일 ' + esc(DOC_MAIL) + ' / 2순위 팩스 ' + esc(DOC_FAX) + '</b>로 받아 BPS_차량서류에 보관</li>' +
-      '</ol>' +
-      '<p class="cap-mini">※ 앱 메뉴명은 앱 버전에 따라 다를 수 있어요 · 계약별 상이 · 콜센터 확인</p></div>';
+  if (!capSelVal) { try { capSelVal = LS.get('ucd:capSel', '') || ''; } catch (e) {} }
+  var sel = $('#capSelect');
+  if (sel) {
+    var cur = sel.value || capSelVal || '';
+    sel.innerHTML = '<option value="">캐피탈 선택…</option>' +
+      '<optgroup label="가장 간편 · 최우선"><option value="bmw">' + esc(CAP_BMW.short) + ' · ' + esc(CAP_BMW.tel) + '</option></optgroup>' +
+      '<optgroup label="타 캐피탈 · 리스사 ' + CAPITALS.length + '곳">' + CAPITALS.map(function(c, i){
+        var t = capTelsOf(c), tel = t.length ? t[0].tel : '';
+        return '<option value="' + i + '">' + esc(c.name) + (tel ? ' · ' + esc(tel) : ' · 미확인') + '</option>';
+      }).join('') + '</optgroup>';
+    sel.value = capByKey(cur) ? cur : '';
+    capSelVal = sel.value;
+    sel.onchange = function(){ capSelVal = sel.value || ''; try { LS.set('ucd:capSel', capSelVal); } catch (e) {} renderCapDetail(); };
   }
+  var allN = $('#capAllN'); if (allN) allN.textContent = (CAPITALS.length + 1) + '곳';
   var list = $('#capList');
   if (list) {
-    list.innerHTML = CAPITALS.map(function(c){
-      var tels = c.tels || [{ label: '', tel: c.tel }];
-      var btns = tels.map(function(t){ return '<a class="cap-call tel" href="' + telHref(t.tel) + '">☎ ' + esc(t.label ? (t.label + ' ') : '') + esc(t.tel) + '</a>'; }).join('');
-      return '<details class="cap-item"><summary><span class="cap-it-name">' + esc(c.name) + '</span><span class="cap-it-tel">☎ ' + esc(tels[0].tel) + ' ▾</span></summary>' +
-        '<div class="cap-body">' + btns +
-        '<div class="cap-kv">' +
-        '<div><span>운영시간</span><b>' + esc(c.hours) + '</b></div>' +
-        '<div><span>평균 소요기간</span><b>' + esc(c.dur) + '<em>계약별 상이 · 콜센터 확인</em></b></div>' +
-        '<div><span>핵심 필요서류</span><b>' + esc(c.docs) + '</b></div>' +
-        '<div><span>특이사항</span><b>' + esc(c.note) + '</b></div>' +
-        '<div><span>공식 홈페이지</span><b><a href="' + c.site + '" target="_blank" rel="noopener">' + esc(c.site.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a></b></div>' +
-        '</div></div></details>';
+    list.innerHTML = [CAP_BMW].concat(CAPITALS).map(function(c, idx){
+      var isBmw = (idx === 0);
+      var tels = capTelsOf(c);
+      var btns = tels.map(function(t){ return '<a class="cap-call tel" href="' + telHref(t.tel) + '">☎ ' + esc(((t.label ? t.label + ' ' : '') + t.tel).trim()) + '</a>'; }).join('');
+      var steps = (c.steps && c.steps.length) ? c.steps : capDefaultSteps(c);
+      return '<details class="cap-item"><summary><span class="cap-it-name">' + esc(c.name) + '</span><span class="cap-it-tel">☎ ' + esc(tels.length ? tels[0].tel : '미확인') + ' ▾</span></summary>' +
+        '<div class="cap-body"><div class="cap-calls">' + btns + '</div>' +
+        capKvHtml(c, isBmw) +
+        '<ol class="cap-steps">' + steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+        '</div></details>';
     }).join('');
   }
+  renderCapDetail();
 }
 
 /* ---------- 초기화 ---------- */
@@ -10553,7 +10666,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261228-ab01';
+  var BUILD = '20261229-fixbar01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -10646,6 +10759,74 @@ else boot();
     } catch (e) {}
   }
   setTimeout(checkBuild, 900);
+})();
+</script>
+<script>
+/* ===== iOS 홈 화면 웹앱: 하단 탭바 고정 가드 (20261229-fixbar01) =====
+   iOS 26 standalone는 키보드·시트·viewport 변화 뒤 position:fixed 레이어를 예전 위치(화면 가운데)에
+   남겨 두는 경우가 있다. 키보드가 올라온 동안에는 html.kb-open으로 탭바를 숨기고,
+   닫힌 뒤 레이어를 다시 만들어 bottom:0에 재고정한다. */
+(function fixedBarGuard(){
+  var root = document.documentElement;
+  var bar = document.querySelector('.tabbar');
+  if (!bar) return;
+  var vv = window.visualViewport || null;
+  var showTimer = null, resyncTimer = null;
+  function vvH(){ return vv ? vv.height : window.innerHeight; }
+  var baseH = Math.max(window.innerHeight, vvH());
+  function kbOpen(){
+    if (vv && vv.scale > 1.05) return false;
+    var h = vvH(), ih = window.innerHeight;
+    if (ih > baseH) baseH = ih;
+    if (h > baseH) baseH = h;
+    return (Math.max(ih, baseH) - h) > 140;
+  }
+  function resync(){
+    var prev = bar.style.display;
+    bar.style.display = 'none';
+    void bar.offsetHeight;
+    bar.style.display = prev || '';
+  }
+  function showBar(){
+    root.classList.remove('kb-open');
+    resync();
+    if (vv && vv.offsetTop > 1 && Math.abs(vv.height - window.innerHeight) <= 2) {
+      try { window.scrollTo(0, window.scrollY); } catch (e) {}
+    }
+  }
+  function sync(){
+    clearTimeout(showTimer);
+    if (kbOpen()) {
+      if (!root.classList.contains('kb-open')) root.classList.add('kb-open');
+      return;
+    }
+    showTimer = setTimeout(function(){ if (!kbOpen()) showBar(); }, 240);
+  }
+  function queueResync(){
+    clearTimeout(resyncTimer);
+    resyncTimer = setTimeout(resync, 80);
+  }
+  if (vv) {
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+  } else {
+    window.addEventListener('resize', sync);
+  }
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) setTimeout(sync, 60);
+  }, true);
+  document.addEventListener('focusout', function(){ setTimeout(sync, 320); }, true);
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ root.classList.remove('kb-open'); resync(); }, 360); });
+  window.addEventListener('pageshow', function(){ setTimeout(function(){ root.classList.remove('kb-open'); resync(); }, 60); });
+  /* 시트 열림/닫힘(body.no-scroll)처럼 본문 스크롤 상태가 바뀐 직후에도 재고정 */
+  if (window.MutationObserver) {
+    new MutationObserver(function(){
+      var b = document.body;
+      if (b.classList.contains('no-scroll') || b.style.overflow === 'hidden') return;
+      queueResync();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
 })();
 </script>
 </body>
