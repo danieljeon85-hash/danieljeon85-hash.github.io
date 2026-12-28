@@ -288,6 +288,7 @@ details.adv[open]{ padding-bottom:12px; }
 .fact{ background:var(--fill); border-radius:10px; padding:8px 9px; min-width:0; }
 .fact span{ display:block; font-size:10.5px; color:var(--sub); font-weight:600; }
 .fact b{ display:block; font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
+.fact .fsw{ width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:4px; vertical-align:-1px; border:1px solid rgba(17,24,39,.22); box-sizing:border-box; }
 
 /* gallery */
 .gal{ display:flex; gap:9px; overflow-x:auto; padding-bottom:6px; margin:0 -2px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
@@ -352,7 +353,105 @@ details.adv[open]{ padding-bottom:12px; }
 .savedflash{ font-size:11.5px; color:var(--green-ink); font-weight:700; opacity:0; transition:opacity .2s; }
 .savedflash.on{ opacity:1; }
 .warnbox{ background:var(--blue-weak); color:var(--blue-ink); border-radius:12px; padding:11px 12px; font-size:12.5px; font-weight:700; line-height:1.5; }
-@media print{ .tabbar,.appbar,.viewbar{ display:none !important; } body{ padding:0; background:#fff; } }
+/* ---------- hybrid stock filter bar ---------- */
+.fbar{ position:sticky; top:calc(env(safe-area-inset-top) + 48px); z-index:22; background:rgba(245,246,248,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); margin:0 -6px; padding:6px 6px 8px; display:flex; flex-direction:column; gap:6px; }
+.fbar-top{ display:flex; align-items:center; gap:7px; min-width:0; }
+.fbar-top .searchbar{ flex:1; min-width:0; padding:3px 5px 3px 12px; }
+.fbar-top .searchbar input{ min-height:38px; font-size:14px; }
+.fbar-top .searchbar .ic{ width:18px; height:18px; }
+.fbar-top .searchbar .clr{ width:30px; height:30px; }
+.brandpills{ flex:none; display:flex; gap:3px; }
+.brandpills .chip{ min-height:36px; padding:0 7px; font-size:11px; border-radius:10px; }
+.mt6{ margin-top:6px; }
+.frow{ display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:1px 0; min-width:0; }
+.frow::-webkit-scrollbar{ display:none; }
+.frow > .chips{ flex:none; flex-wrap:nowrap; }
+.frow .fl{ font-size:10.5px; font-weight:800; color:var(--faint); flex:none; letter-spacing:.02em; }
+.fdiv{ width:1px; height:18px; background:var(--line); flex:none; margin:0 2px; }
+.serieschip{ flex:none; display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 11px 0 5px; border-radius:12px; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:12px; font-weight:700; white-space:nowrap; }
+.serieschip img{ width:32px; height:22px; border-radius:6px; object-fit:cover; background:#DCE3EC; flex:none; }
+.serieschip em{ font-style:normal; font-size:10.5px; opacity:.72; font-weight:800; }
+.serieschip.on{ background:var(--text); border-color:var(--text); color:#fff; }
+.frow .chip{ min-height:32px; padding:0 10px; font-size:11.5px; }
+.frow .chip .sw{ width:10px; height:10px; border-radius:50%; border:1px solid rgba(17,24,39,.2); display:inline-block; flex:none; }
+.frow .chip .cnt{ font-size:10px; opacity:.62; font-weight:700; margin-left:1px; }
+
+/* ---------- vehicle card meta ---------- */
+.veh-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; }
+.gradepill{ display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:7px; background:var(--blue-weak); color:var(--blue-ink); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; }
+.veh-top .gradepill{ background:var(--text); color:#fff; }
+.veh-name-row{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; min-width:0; }
+.veh-name-row .veh-year{ font-size:12px; font-weight:600; color:var(--sub); white-space:nowrap; }
+.veh-colors{ display:flex; align-items:center; gap:3px 9px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); font-weight:600; margin-top:1px; }
+.csw{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.csw i{ width:11px; height:11px; border-radius:50%; border:1px solid rgba(17,24,39,.22); display:inline-block; flex:none; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3); }
+.veh-opts{ display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.optchip{ display:inline-flex; align-items:center; min-height:22px; padding:0 7px; border-radius:6px; background:var(--fill); color:var(--muted); font-size:10.5px; font-weight:700; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.optchip.more{ background:transparent; color:var(--blue-ink); padding:0 3px; }
+
+/* ---------- manager-only revenue strip ---------- */
+.mgr-strip{ margin-top:7px; padding-top:7px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.mgb{ display:inline-flex; align-items:center; gap:3px; min-height:21px; padding:0 6px; border-radius:6px; font-size:10.5px; font-weight:800; white-space:nowrap; background:var(--fill); color:var(--muted); }
+.mgb.src-demo{ background:var(--blue-weak); color:var(--blue-ink); }
+.mgb.src-bid{ background:#F1EAFE; color:#5B21B6; }
+.mgb.src-land{ background:var(--green-weak); color:var(--green-ink); }
+.mgb.src-buy{ background:#EEF0F3; color:#3E4A5A; }
+.mgb.fin{ background:#EEF4FB; color:#1D4E89; }
+.mgb.fin.cash{ background:var(--fill); color:var(--muted); }
+.mgb.op.ok{ background:var(--green-weak); color:var(--green-ink); }
+.mgb.op.no{ background:var(--orange-weak); color:var(--orange-ink); }
+.mgb.margin{ font-size:11.5px; }
+.mgb.margin.pos{ background:var(--green-weak); color:var(--green-ink); }
+.mgb.margin.neg{ background:var(--red-weak); color:var(--red-ink); }
+.mgb.days{ background:var(--fill); color:var(--sub); }
+.mgb.days.long{ background:var(--red-weak); color:var(--red-ink); }
+.mgb.promo{ background:var(--amber-weak); color:var(--amber-ink); white-space:normal; text-align:left; line-height:1.3; }
+.mgb.finamt{ background:#fff; border:1px solid var(--line); color:var(--muted); }
+.mgrf.on{ background:var(--text); color:#fff; }
+.mgr-cap{ font-size:10.5px; color:var(--faint); font-weight:600; margin-top:4px; line-height:1.4; }
+
+/* ---------- spec card / FAQ ---------- */
+.specgrid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
+@media (min-width:560px){ .specgrid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+.spec{ background:var(--fill); border-radius:10px; padding:8px 10px; min-width:0; }
+.spec span{ display:block; font-size:10.5px; color:var(--sub); font-weight:700; }
+.spec b{ display:block; font-size:12.5px; font-weight:800; margin-top:1px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
+.spec-list{ margin:8px 0 0; padding:0 0 0 16px; font-size:12.5px; color:var(--muted); font-weight:600; line-height:1.55; }
+.spec-list li{ margin:2px 0; }
+.opt-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.opt-chips .optchip{ min-height:26px; padding:0 9px; font-size:11.5px; border-radius:7px; }
+.qveh .qi b .gradepill{ vertical-align:2px; margin-left:3px; }
+.qveh .vc{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
+.qveh .vc .csw{ font-size:11px; color:var(--muted); }
+details.qspec{ margin-top:10px; }
+.relief-pills{ margin-top:4px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
+.relief-pills .chip{ width:100%; flex-direction:column; align-items:flex-start; text-align:left; min-height:46px; padding:7px 11px; border-radius:12px; white-space:normal; line-height:1.25; background:#fff; box-shadow:inset 0 0 0 1px var(--line); }
+.relief-pills .chip.on{ background:var(--text); color:#fff; box-shadow:none; }
+.relief-pills .chip small{ display:block; font-size:10px; font-weight:600; opacity:.72; margin-top:1px; }
+details.adv summary b{ color:var(--text); font-weight:800; }
+
+/* FAQ */
+.faq-card{ padding:0; overflow:hidden; }
+details.faq-wrap > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px 16px; cursor:pointer; }
+details.faq-wrap > summary::-webkit-details-marker{ display:none; }
+.faq-top b{ display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; }
+.faq-top em{ display:block; font-style:normal; font-size:11.5px; color:var(--sub); font-weight:600; margin-top:2px; line-height:1.4; }
+.faq-top .ic{ color:var(--sub); transition:transform .15s ease; }
+details.faq-wrap[open] .faq-top .ic{ transform:rotate(180deg); }
+.faq-list{ border-top:1px solid var(--line-soft); padding:2px 14px 12px; }
+details.faq-item{ border-bottom:1px solid var(--line-soft); }
+details.faq-item:last-child{ border-bottom:0; }
+details.faq-item > summary{ list-style:none; display:flex; align-items:flex-start; gap:8px; padding:12px 2px; cursor:pointer; }
+details.faq-item > summary::-webkit-details-marker{ display:none; }
+.fq{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; background:var(--blue-weak); color:var(--blue-ink); font-size:11px; font-weight:800; flex:none; margin-top:1px; }
+.faq-item summary .fqt{ flex:1; min-width:0; font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.45; }
+.faq-item summary .ic{ width:18px; height:18px; color:var(--faint); flex:none; margin-top:2px; transition:transform .15s ease; }
+details.faq-item[open] summary .ic{ transform:rotate(180deg); }
+.fqa{ padding:0 2px 12px 30px; }
+.fqa p{ font-size:13px; color:var(--muted); line-height:1.65; font-weight:500; }
+.fqa .btn{ margin-top:8px; }
+
+@media print{ .tabbar,.appbar,.viewbar,.mgr-only,.mgr-strip{ display:none !important; } body{ padding:0; background:#fff; } }
 
 </style>
 </head>
@@ -402,20 +501,34 @@ details.adv[open]{ padding-bottom:12px; }
       <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
     </div>
 
-    <div class="searchbar">
-      <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
-      <input type="search" id="stockSearch" placeholder="차량번호 · 모델 · 트림 · 색상 검색" autocomplete="off" aria-label="재고 검색">
-      <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    <div class="fbar" id="stockFbar">
+      <div class="fbar-top">
+        <div class="searchbar">
+          <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+          <input type="search" id="stockSearch" placeholder="번호 · 모델 · 옵션" autocomplete="off" aria-label="재고 검색">
+          <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+        </div>
+        <div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div>
+      </div>
+      <div class="frow" id="chipSeries" role="group" aria-label="시리즈 필터"></div>
+      <div class="frow" id="chipQuick" role="group" aria-label="외장색 · 가격대 필터">
+        <span class="fl">외장색</span>
+        <div class="chips" id="chipExt"></div>
+        <span class="fdiv"></span>
+        <span class="fl">가격</span>
+        <div class="chips" id="chipPrice"></div>
+      </div>
     </div>
 
-    <div class="card" style="padding:13px 14px">
-      <div class="chips" id="chipStatus" role="group" aria-label="재고 상태 필터"></div>
-      <div class="chips" id="chipGroup" role="group" aria-label="모델군 필터"></div>
+    <div class="card" style="padding:8px 14px">
+      <div class="frow"><span class="fl">상태</span><div class="chips" id="chipStatus"></div></div>
+      <div class="frow mt6"><span class="fl">수익</span><div class="chips" id="chipMgr"></div></div>
+      <div class="mgr-cap">예시 데이터 · 1월 실재고표 자동 연동 예정 · 고객 견적 인쇄 시 마진·입고구분 자동 숨김</div>
     </div>
 
     <div class="countline" id="stockCount"></div>
     <div class="veh-grid" id="vehGrid"></div>
-    <p class="hint" style="text-align:center">예시 차량·성능 요약은 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.</p>
+    <p class="hint" style="text-align:center">예시 차량·성능 요약·수익 배지는 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.<br><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · <b>고객 견적 인쇄 시 마진·입고구분 자동 숨김</b></p>
   </section>
 
   <!-- ================= ② 견적 ================= -->
@@ -436,6 +549,10 @@ details.adv[open]{ padding-bottom:12px; }
             <button type="button" class="linkbtn" data-act="open-picker">차량 변경</button>
           </div>
           <div class="qveh" id="qVehBox"></div>
+          <details class="adv qspec" id="qSpecBox">
+            <summary id="qSpecSummary">차량 주요 스펙 · 등급 · 옵션</summary>
+            <div id="qSpecBody"></div>
+          </details>
           <div class="grid2">
             <label class="fld"><span>차량가 (만원)</span><input type="number" id="qPrice" class="ctl" inputmode="numeric" step="10" min="0"></label>
             <label class="fld"><span>등록 지역 (사용본거지)</span>
@@ -453,6 +570,12 @@ details.adv[open]{ padding-bottom:12px; }
           </div>
           <div class="rows" id="qBreak"></div>
           <p class="hint" id="qTaxHint"></p>
+
+          <details class="adv relief-adv" id="reliefBox">
+            <summary>세금 감면 선택 · <b id="reliefSum">해당 없음</b></summary>
+            <div class="chips relief-pills" id="qRelief" role="group" aria-label="취득세 감면 선택"></div>
+            <p class="hint" id="qReliefHint"></p>
+          </details>
 
           <details class="adv">
             <summary>공채 매입률 · 할인율 직접 조정</summary>
@@ -526,6 +649,13 @@ details.adv[open]{ padding-bottom:12px; }
         </section>
       </div>
     </div>
+
+    <section class="card faq-card" id="faqCard" aria-label="자주 묻는 질문">
+      <details class="faq-wrap" id="faqWrap">
+        <summary class="faq-top"><span><b>자주 묻는 질문(FAQ) 한 줄 치트시트</b><em>보증 · 인증 기준 · 리스/할부 · 성능지 · 취득세 감면 · 부대비 · 출고 · 계약금</em></span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></summary>
+        <div class="faq-list" id="faqList"></div>
+      </details>
+    </section>
   </section>
 
   <!-- ================= ③ 저장 견적 ================= -->
@@ -741,8 +871,35 @@ details.adv[open]{ padding-bottom:12px; }
 
   /* ============================== constants & data ============================== */
   var STATUS_LIST = ['전체', '판매가능', '전시중', '상품화중', '계약중', '매입예정·검수중'];
-  var GROUP_LIST = ['전체', '세단', 'SUV', 'MINI', '전기'];
+  var BRAND_LIST = ['전체', 'BMW', 'MINI'];
+  var SERIES_LIST = ['3시리즈', '5시리즈', 'X3', 'i4', '쿠퍼', '컨트리맨'];
+  var PRICE_BANDS = [
+    { key: '전체', label: '전체' },
+    { key: '~3천', label: '3천 이하', max: 3000 },
+    { key: '3~5천', label: '3~5천', min: 3000, max: 5000 },
+    { key: '5~6천', label: '5~6천', min: 5000, max: 6000 },
+    { key: '6천~', label: '6천 이상', min: 6000 }
+  ];
   var SAVE_STATUS = ['상담중', '계약대기', '출고'];
+  var LONG_STOCK_DAYS = 90;
+  var RELIEF_LIST = [
+    { key: 'none', label: '해당 없음', sub: '감면 미적용' },
+    { key: 'multi3', label: '다자녀 3자녀+', sub: '취득세 100% · 6인 이하 140만 한도' },
+    { key: 'multi2', label: '다자녀 2자녀', sub: '50% · 최대 70만원' },
+    { key: 'disabled', label: '장애인', sub: '심한 장애(기존 1~3급) · 2,000cc 이하 1대 면제' },
+    { key: 'veteran', label: '국가유공자', sub: '상이 1~7급 · 2,000cc 이하 1대 면제' },
+    { key: 'eco', label: '전기차/친환경', sub: '전기·수소 140만원 감면' }
+  ];
+  var FAQ_DATA = [
+    { q: 'BPS 인증중고 보증은 얼마나 되나요?', a: 'BPS 인증중고는 BPS 기준으로 상품화된 차량에 12개월 책임보증 수리가 기본 포함됩니다(위탁 차량 제외). 견적에서 EW +6개월 또는 +12개월 연장을 선택할 수 있고, 보증 범위·제외 항목은 계약 시 보증서로 최종 확인해 드려요.' },
+    { q: 'BPS 인증 기준은 어떻게 되나요?', a: 'BPS 인증 기준은 차령 5년 미만·주행거리 10만km 미만입니다(등록월 기준 만 5년 미만 여부는 최종 확인). 기준을 넘는 차량은 일반 매입·상사 매각·수출 검토로 안내드려요.' },
+    { q: '운용리스·금융리스·할부는 어떻게 다른가요?', a: '할부는 고객 명의로 취득해 원리금을 나눠 내는 방식, 금융리스는 리스사 명의로 계약 후 소유권을 인수하는 방식, 운용리스는 리스사 명의로 빌려 쓰고 만기에 반납(또는 인수 협의)하는 방식이에요. 운용리스는 보증금·잔존가치·취득세·등록 부대비가 별도로 계산됩니다.' },
+    { q: '사고·교환·성능점검 기록은 어떻게 확인하나요?', a: '자동차등록원부(갑부·을부)로 소유자·압류·저당을, 자동차365로 정비·성능·소유자 변경을, 카히스토리로 보험 사고이력을 확인해요. 성능점검기록부에서는 침수·전손·교환부위·판금·도색을 꼭 봐 주세요. 차량 상세의 [성능지·사고/보험이력]과 첨부 성능점검기록부로 함께 확인해 드려요.' },
+    { q: '전기차·다자녀 취득세 감면은 얼마인가요?', a: '전기차는 취득세 140만원 감면(2026년 12월 31일까지 취득분), 수소차는 140만원(2027년 12월 31일까지), 다자녀는 3자녀 이상 100%(6인 이하 승용 140만원 한도)·2자녀 50%(최대 70만원)예요. 장애인·국가유공자는 2,000cc 이하 승용 1대 취득세 면제 대상이에요. 감면은 가장 유리한 1개만 적용되고, 지자체·조건에 따라 최종 세액이 달라질 수 있어요.' },
+    { q: '취득·등록 부대비용은 무엇이 있나요?', a: '취득세(7%, 경차 4%)·공채 매입비(지역별)·증지·인지 4,000원·번호판 교체 15,000원·관리비용·등록대행료가 있어요. 공채 매입률과 취득세 감면은 등록 지역·등록일 기준에 따라 달라지니 견적서의 지역을 꼭 확인해 주세요.' },
+    { q: '탁송·출고는 얼마나 걸리나요?', a: '상품화와 등록·보험 처리가 끝난 뒤 출고하며, 탁송은 보통 1~3일 정도 걸려요(지역·일정에 따라 달라질 수 있어요). 희망 출고일이 있으면 계약 시 말씀해 주세요 — 일정을 역산해서 맞춰 드릴게요.' },
+    { q: '계약금·환불·위약금 규정은 어떻게 되나요?', a: '계약금과 해제 시 환불·위약금 기준은 계약서와 특약에 따라 달라져요. 금융 심사 결과나 차량 인도 지연 등 계약 조건에 따라 처리되니, 계약 전에 계약금·환불·위약금 조항을 꼭 확인해 주세요. 궁금한 점은 계약 전에 편하게 물어보세요.' }
+  ];
   var EW_BASE = {
     '1, MINI': 210000, '2, 3, 4, i3, i4': 310000, '5, 6, i5': 420000, '8': 520000,
     '7, i7, i8': 830000, 'X1, X2, iX1': 310000, 'X3, X4, iX3': 360000,
@@ -780,9 +937,12 @@ details.adv[open]{ padding-bottom:12px; }
 
   var VEHICLES = [
     {
-      id: 'v1', kind: 'stock', status: '판매가능', group: '세단', brand: 'BMW', name: '520i M 스포츠', trim: 'G30 LCI · 2.0 가솔린 터보',
-      year: 2023, month: 4, mileage: 28400, color: '알파인 화이트 / 블랙', fuel: '가솔린', cc: 1998, series: '5, 6, i5',
-      price: 5980, cost: 5380, plate: '예시 001', place: 'BPS 송도', arrived: '2026-12-18',
+      id: 'v1', kind: 'stock', status: '판매가능', group: '세단', brand: 'BMW', name: '520i', grade: 'M Sport Package', seriesKey: '5시리즈', trim: 'M Sport Package', gen: 'G30 LCI · 2.0 가솔린 터보',
+      year: 2023, month: 4, mileage: 28400, color: '알파인 화이트 / 블랙', extColor: '알파인 화이트', extHex: '#E7E9EC', intColor: '블랙', intHex: '#1B1D21', fuel: '가솔린', cc: 1998, series: '5, 6, i5',
+      spec: { power: '184마력 · 29.6kg·m', eff: '복합 12.4km/L', disp: '1,998cc · 2.0 터보', drive: '후륜(RWD)', size: '4,965 × 1,870 × 1,480mm', trunk: '530L', opts: ['M 스포츠 패키지 · 19인치 M 휠', '드라이빙 어시스턴트 프로 · 서라운드뷰', '하만카돈 · 파노라마 루프 · 통풍시트'] },
+      options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '하만카돈 사운드', '스카이 라운지 파노라마 루프', '컴포트 액세스', '서라운드뷰', '통풍 시트'],
+      stockSource: '일반매입', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 420, daysInStock: 18, promoTag: '12월 프로모션 · 금리 1%↓',
+      price: 5980, cost: 5380, plate: '예시 5201', place: 'BPS 송도', arrived: '2026-12-18',
       perf: { flood: '없음', total: '없음', damage: '1건 · 82만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '1면 · 우측 앞 휀더', '도색': '2면 · 우측 앞 휀더, 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 82만원', '경고등': '없음', '타이어': '앞 70% · 뒤 65%', '브레이크': '패드 60% · 디스크 양호', '기타': '정비 이력 3건 · 실내 냄새 없음' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '진행중', '시트 스팀 1일'], ['도색', '필요', '리어 범퍼 · 2일'], ['덴트', '필요', '우측 도어 1건'], ['타이어', '완료', '앞 2본 신품'], ['키 복제', '완료', '스페어 키 1개'], ['경정비', '완료', '엔진오일·와이퍼'], ['휠 복원', '필요', '좌측 앞 경미']]),
@@ -790,9 +950,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v2', kind: 'stock', status: '전시중', group: 'SUV', brand: 'BMW', name: 'X3 xDrive20i M 스포츠', trim: 'G01 LCI · 2.0 가솔린 xDrive',
-      year: 2022, month: 9, mileage: 41200, color: '카본 블랙 / 코냑', fuel: '가솔린', cc: 1998, series: 'X3, X4, iX3',
-      price: 5250, cost: 4720, plate: '예시 002', place: 'BPS 송도', arrived: '2026-12-10',
+      id: 'v2', kind: 'stock', status: '전시중', group: 'SUV', brand: 'BMW', name: 'X3 xDrive20i', grade: 'M Sport Package', seriesKey: 'X3', trim: 'M Sport Package', gen: 'G01 LCI · 2.0 가솔린 xDrive',
+      year: 2022, month: 9, mileage: 41200, color: '카본 블랙 / 코냑', extColor: '카본 블랙', extHex: '#15181C', intColor: '코냑', intHex: '#8B5A33', fuel: '가솔린', cc: 1998, series: 'X3, X4, iX3',
+      spec: { power: '184마력 · 30.0kg·m', eff: '복합 9.8km/L', disp: '1,998cc · 2.0 터보', drive: '사륜(xDrive)', size: '4,710 × 1,890 × 1,675mm', trunk: '550L', opts: ['M 스포츠 패키지 · 어댑티브 서스펜션', '드라이빙 어시스턴트 프로 · 서라운드뷰', '컴포트 액세스 2.0 · 전동 트렁크 · 하만카돈'] },
+      options: ['M 스포츠 패키지', '어댑티브 서스펜션', '드라이빙 어시스턴트 프로', '컴포트 액세스 2.0', '전동 트렁크', '하만카돈 사운드', '서라운드뷰'],
+      stockSource: '데모', financeState: '운용리스 승계', takeoverPrice: 2850, residualValue: 2280, opLeaseAllowed: true, estMargin: 260, daysInStock: 96, promoTag: null,
+      price: 5250, cost: 4720, plate: '예시 3002', place: 'BPS 송도', arrived: '2026-12-10',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 55% · 뒤 60%', '브레이크': '패드 50%', '기타': '정비 이력 5건 · 루프랙 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '진행중', '리어 범퍼 · 1일'], ['덴트', '완료', '해당 없음'], ['타이어', '필요', '앞 2본 교체 권장'], ['키 복제', '완료', '키 2개'], ['경정비', '진행중', '브레이크 오일'], ['휠 복원', '완료', '손상 없음']]),
@@ -800,9 +963,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v3', kind: 'stock', status: '상품화중', group: '세단', brand: 'BMW', name: '320i Sedan M 스포츠', trim: 'G20 LCI · 2.0 가솔린 터보',
-      year: 2023, month: 1, mileage: 19800, color: '포티마오 블루 / 블랙', fuel: '가솔린', cc: 1998, series: '2, 3, 4, i3, i4',
-      price: 4780, cost: 4300, plate: '예시 003', place: 'BPS 송도', arrived: '2026-12-20',
+      id: 'v3', kind: 'stock', status: '상품화중', group: '세단', brand: 'BMW', name: '320i Sedan', grade: 'M Sport Package', seriesKey: '3시리즈', trim: 'M Sport Package', gen: 'G20 LCI · 2.0 가솔린 터보',
+      year: 2023, month: 1, mileage: 19800, color: '포티마오 블루 / 블랙', extColor: '포티마오 블루', extHex: '#2E5C8A', intColor: '블랙', intHex: '#1B1D21', fuel: '가솔린', cc: 1998, series: '2, 3, 4, i3, i4',
+      spec: { power: '184마력 · 30.6kg·m', eff: '복합 11.2km/L', disp: '1,998cc · 2.0 터보', drive: '후륜(RWD)', size: '4,715 × 1,825 × 1,440mm', trunk: '480L', opts: ['M 스포츠 패키지 · 어댑티브 LED', '드라이빙 어시스턴트 프로 · 컴포트 액세스', '전동 트렁크 · 하만카돈 · 헤드업 디스플레이'] },
+      options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '컴포트 액세스', '전동 트렁크', '하만카돈 사운드', '헤드업 디스플레이'],
+      stockSource: '랜딩', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 180, daysInStock: 9, promoTag: '12월 프로모션 · 취등록 대행비 지원',
+      price: 4780, cost: 4300, plate: '예시 3203', place: 'BPS 송도', arrived: '2026-12-20',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 80% · 뒤 80%', '브레이크': '패드 70%', '기타': '정비 이력 2건 · 무사고 추정' },
       insp: insp([['광택', '진행중', '예약 12/23'], ['실내클리닝', '필요', '실내 클리닝'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일'], ['휠 복원', '완료', '손상 없음']]),
@@ -810,9 +976,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v4', kind: 'stock', status: '판매가능', group: 'MINI', brand: 'MINI', name: '쿠퍼 S 5도어', trim: 'F55 LCI · 2.0 가솔린 터보',
-      year: 2022, month: 11, mileage: 33500, color: '브리티시 레이싱 그린 / 블랙', fuel: '가솔린', cc: 1998, series: '1, MINI',
-      price: 3150, cost: 2820, plate: '예시 004', place: 'BPS 송도', arrived: '2026-12-12',
+      id: 'v4', kind: 'stock', status: '판매가능', group: 'MINI', brand: 'MINI', name: '쿠퍼 S 5도어', grade: 'Classic', seriesKey: '쿠퍼', trim: 'Classic', gen: 'F55 LCI · 2.0 가솔린 터보',
+      year: 2022, month: 11, mileage: 33500, color: '브리티시 레이싱 그린 / 블랙', extColor: '브리티시 레이싱 그린', extHex: '#1E3D32', intColor: '블랙', intHex: '#1B1D21', fuel: '가솔린', cc: 1998, series: '1, MINI',
+      spec: { power: '192마력 · 28.6kg·m', eff: '복합 11.7km/L', disp: '1,998cc · 2.0 터보', drive: '전륜(FF)', size: '4,036 × 1,727 × 1,425mm', trunk: '278L', opts: ['파노라마 선루프 · 하만카돈', '컴포트 액세스 · LED 헤드라이트', '유니언잭 리어램프 · 17인치 휠'] },
+      options: ['하만카돈 사운드', '파노라마 선루프', '컴포트 액세스', 'LED 헤드라이트', '유니언잭 리어램프', '17인치 휠'],
+      stockSource: '일반매입', financeState: '현금', takeoverPrice: null, residualValue: null, opLeaseAllowed: true, estMargin: 150, daysInStock: 41, promoTag: null,
+      price: 3150, cost: 2820, plate: '예시 4104', place: 'BPS 송도', arrived: '2026-12-12',
       perf: { flood: '없음', total: '없음', damage: '1건 · 45만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 앞 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 45만원', '경고등': '없음', '타이어': '앞 65% · 뒤 70%', '브레이크': '패드 65%', '기타': '정비 이력 4건 · 선루프' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '앞 범퍼 완료'], ['덴트', '진행중', '좌측 도어 1건'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일·필터'], ['휠 복원', '완료', '손상 없음']]),
@@ -820,9 +989,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v5', kind: 'stock', status: '계약중', group: '전기', brand: 'BMW', name: 'i4 eDrive40 M 스포츠', trim: 'G26 · 전기 · 250kW',
-      year: 2023, month: 6, mileage: 22600, color: '포티마오 블루 / 블랙', fuel: '전기', cc: 0, series: '2, 3, 4, i3, i4',
-      price: 5480, cost: 4950, plate: '예시 005', place: 'BPS 송도', arrived: '2026-12-15',
+      id: 'v5', kind: 'stock', status: '계약중', group: '전기', brand: 'BMW', name: 'i4 eDrive40', grade: 'M Sport Package', seriesKey: 'i4', trim: 'M Sport Package', gen: 'G26 · 전기 · 250kW',
+      year: 2023, month: 6, mileage: 22600, color: '포티마오 블루 / 블랙', extColor: '포티마오 블루', extHex: '#2E5C8A', intColor: '블랙', intHex: '#1B1D21', fuel: '전기', cc: 0, series: '2, 3, 4, i3, i4',
+      spec: { power: '340마력 · 43.9kg·m', eff: '복합 4.6km/kWh · 429km', disp: '배터리 84kWh', drive: '후륜(RWD)', size: '4,785 × 1,850 × 1,450mm', trunk: '470L', opts: ['M 스포츠 패키지 · 19인치 M 휠', '커브드 디스플레이 · 드라이빙 어시스턴트 프로', '하만카돈 · 파노라마 루프 · 어댑티브 LED'] },
+      options: ['M 스포츠 패키지', '커브드 디스플레이', '드라이빙 어시스턴트 프로', '하만카돈 사운드', '파노라마 유리 루프', '어댑티브 LED 헤드라이트', '열선 스티어링 휠'],
+      stockSource: '비딩', financeState: '운용리스 승계', takeoverPrice: 3980, residualValue: 2740, opLeaseAllowed: false, estMargin: -60, daysInStock: 104, promoTag: null,
+      price: 5480, cost: 4950, plate: '예시 4405', place: 'BPS 송도', arrived: '2026-12-15',
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 75% · 뒤 70%', '브레이크': '패드 75%', '기타': '배터리 상태 우수 · 충전 케이블 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '배터리 점검'], ['휠 복원', '완료', '손상 없음']]),
@@ -830,9 +1002,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v6', kind: 'incoming', status: '검수중', group: '세단', brand: 'BMW', name: '530e xDrive M 스포츠', trim: 'G60 · 플러그인 하이브리드',
-      year: 2023, month: 8, mileage: 24500, color: '소피스토 그레이 / 블랙', fuel: '하이브리드', cc: 1998, series: '5, 6, i5',
-      price: 6200, priceMin: 6200, priceMax: 6450, cost: 5650, plate: '예시 006', place: 'BPS 송도', arrived: '2026-12-21', eta: '2027-01-03',
+      id: 'v6', kind: 'incoming', status: '검수중', group: '세단', brand: 'BMW', name: '530e xDrive', grade: 'M Sport Package', seriesKey: '5시리즈', trim: 'M Sport Package', gen: 'G60 · 플러그인 하이브리드',
+      year: 2023, month: 8, mileage: 24500, color: '소피스토 그레이 / 블랙', extColor: '소피스토 그레이', extHex: '#6E7075', intColor: '블랙', intHex: '#1B1D21', fuel: '하이브리드', cc: 1998, series: '5, 6, i5',
+      spec: { power: '합산 299마력 · 45.9kg·m', eff: '복합 10.7km/L · 전기 66km', disp: '1,998cc + 18.7kWh', drive: '사륜(xDrive)', size: '5,060 × 1,900 × 1,515mm', trunk: '520L', opts: ['M 스포츠 패키지 · 어댑티브 서스펜션', '드라이빙 어시스턴트 프로 · 컴포트 액세스', '파노라마 루프 · 하만카돈 · 어댑티브 LED'] },
+      options: ['M 스포츠 패키지', '드라이빙 어시스턴트 프로', '파노라마 유리 루프', '하만카돈 사운드', '컴포트 액세스', '어댑티브 LED 헤드라이트', '후석 공조'],
+      stockSource: '랜딩', financeState: '금융리스 승계', takeoverPrice: 4320, residualValue: 3010, opLeaseAllowed: false, estMargin: 240, daysInStock: 5, promoTag: '4분기 프로모션 · EW 12개월 무상',
+      price: 6200, priceMin: 6200, priceMax: 6450, cost: 5650, plate: '예시 5306', place: 'BPS 송도', arrived: '2026-12-21', eta: '2027-01-03',
       memo: '고객 문의 다수 · 선점 상담 접수 가능(계약금 예약은 상품화 완료 후)',
       perf: { flood: '없음', total: '없음', damage: '확인 중', replace: '확인 중' },
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '없음 / 없음', '내차피해': '확인 중', '경고등': '없음', '타이어': '확인 중', '브레이크': '확인 중', '기타': '검수 진행 중 · 성능지 발급 예정' },
@@ -841,9 +1016,12 @@ details.adv[open]{ padding-bottom:12px; }
       photos: ['검수 전 · 외관', '검수 전 · 측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
-      id: 'v7', kind: 'incoming', status: '매입예정', group: 'MINI', brand: 'MINI', name: '컨트리맨 쿠퍼 S', trim: 'F60 · 2.0 가솔린 터보',
-      year: 2022, month: 5, mileage: 47800, color: '멜팅 실버 / 블랙', fuel: '가솔린', cc: 1998, series: 'X1, X2, iX1',
-      price: 2950, priceMin: 2950, priceMax: 3150, cost: 2700, plate: '예시 007', place: 'BPS 송도', arrived: '2026-12-22', eta: '2027-01-09',
+      id: 'v7', kind: 'incoming', status: '매입예정', group: 'MINI', brand: 'MINI', name: '컨트리맨 쿠퍼 S', grade: 'ALL4 Classic', seriesKey: '컨트리맨', trim: 'ALL4 Classic', gen: 'F60 · 2.0 가솔린 터보',
+      year: 2022, month: 5, mileage: 47800, color: '멜팅 실버 / 블랙', extColor: '멜팅 실버', extHex: '#9EA3A8', intColor: '블랙', intHex: '#1B1D21', fuel: '가솔린', cc: 1998, series: 'X1, X2, iX1',
+      spec: { power: '192마력 · 28.6kg·m', eff: '복합 10.7km/L', disp: '1,998cc · 2.0 터보', drive: '사륜(ALL4)', size: '4,295 × 1,820 × 1,555mm', trunk: '450L', opts: ['ALL4 사륜구동 · 19인치 휠', '파노라마 글라스 선루프 · 하만카돈', 'LED 헤드라이트 · 컴포트 액세스'] },
+      options: ['ALL4 사륜구동', '파노라마 글라스 선루프', '하만카돈 사운드', 'LED 헤드라이트', '컴포트 액세스', '19인치 휠'],
+      stockSource: '데모', financeState: '금융리스 승계', takeoverPrice: 2050, residualValue: 1460, opLeaseAllowed: true, estMargin: 80, daysInStock: 88, promoTag: null,
+      price: 2950, priceMin: 2950, priceMax: 3150, cost: 2700, plate: '예시 3107', place: 'BPS 송도', arrived: '2026-12-22', eta: '2027-01-09',
       memo: '매입 품의 진행 중 · 정식 등록 전 · 선점 상담만 가능',
       perf: { flood: '확인 중', total: '확인 중', damage: '확인 중', replace: '확인 중' },
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '확인 중 / 확인 중', '내차피해': '확인 중', '경고등': '확인 중', '타이어': '확인 중', '브레이크': '확인 중', '기타': '매입 품의 중 · 입고 후 검수' },
@@ -864,13 +1042,13 @@ details.adv[open]{ padding-bottom:12px; }
   };
   var DEFAULT_QUOTE = {
     vid: 'v1', price: 5980, region: '인천', plate: false, bondRate: null, bondDisc: 5, adminFee: 30000,
-    ew: 'included', trade: 0, tradeMemo: '', finance: 'cash',
+    ew: 'included', trade: 0, tradeMemo: '', finance: 'cash', reliefType: 'none',
     hp: { downPct: 20, months: 60, rate: 5.9 },
     ls: { depositPct: 20, residPct: 45, months: 48, rate: 6.5 },
     cost: 5380, mgrMemo: '', customer: '', memo: '', status: '상담중'
   };
 
-  var S = { tab: 'stock', viewMode: 'customer', st: '전체', gr: '전체', sq: '', svq: '', svf: '전체', pendingDel: null };
+  var S = { tab: 'stock', viewMode: 'customer', st: '전체', brand: '전체', series: '전체', ext: '전체', price: '전체', sort: 'default', promo: false, longOnly: false, lease: false, src: '전체', sq: '', svq: '', svf: '전체', pendingDel: null };
   var booting = true;
   var settings = Object.assign({}, DEFAULT_SETTINGS, get('bpss:settings', {}) || {});
   var q = null;
@@ -902,6 +1080,7 @@ details.adv[open]{ padding-bottom:12px; }
     if (!REGIONS.some(function (r) { return r.id === out.region; })) out.region = '인천';
     if (['included', 'ew6', 'ew12'].indexOf(out.ew) < 0) out.ew = 'included';
     if (['cash', 'install', 'lease'].indexOf(out.finance) < 0) out.finance = 'cash';
+    if (!RELIEF_LIST.some(function (r) { return r.key === out.reliefType; })) out.reliefType = 'none';
     if (SAVE_STATUS.indexOf(out.status) < 0) out.status = '상담중';
     out.hp.downPct = clampNum(out.hp.downPct, 20, 0, 90); out.hp.months = clampNum(out.hp.months, 60, 12, 84); out.hp.rate = clampNum(out.hp.rate, 5.9, 0, 30);
     out.ls.depositPct = clampNum(out.ls.depositPct, 20, 0, 90); out.ls.residPct = clampNum(out.ls.residPct, 45, 10, 80); out.ls.months = clampNum(out.ls.months, 48, 12, 72); out.ls.rate = clampNum(out.ls.rate, 6.5, 0, 30);
@@ -947,15 +1126,66 @@ details.adv[open]{ padding-bottom:12px; }
   /* ============================== 계산 ============================== */
   function regionById(id) { for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].id === id) return REGIONS[i]; return REGIONS[0]; }
 
-  function calcTax(v, priceWon) {
-    var rate = 0.07, relLabel = '';
+  function calcTax(v, priceWon, sel) {
+    var rate = (v.fuel === '경차') ? 0.04 : 0.07;
     var gross = Math.floor(priceWon * rate / 10) * 10;
-    var relief = 0;
-    if (v.fuel === '전기') { relief = Math.min(gross, 1400000); relLabel = '전기차 감면 140만원(2026-12-31 취득분)'; }
-    else if (v.fuel === '수소') { relief = Math.min(gross, 1400000); relLabel = '수소차 감면 140만원'; }
-    else if (v.fuel === '경차') { rate = 0.04; gross = Math.floor(priceWon * rate / 10) * 10; relief = Math.min(gross, 750000); relLabel = '경차 감면 75만원'; }
-    var due = Math.max(0, gross - relief);
-    return { rate: rate, gross: gross, relief: relief, due: due, relLabel: relLabel };
+    var cands = [];
+    function add(key, label, amt) {
+      amt = Math.min(gross, Math.max(0, Math.round(amt)));
+      if (amt > 0) cands.push({ key: key, label: label, amt: amt });
+    }
+    if (v.fuel === '전기') add('eco', '전기차 취득세 감면 140만원(2026-12-31 취득분)', 1400000);
+    else if (v.fuel === '수소') add('eco', '수소차 취득세 감면 140만원(2027-12-31 취득분)', 1400000);
+    else if (v.fuel === '경차') add('compact', '경차 4% 세율 + 75만원 공제', 750000);
+    var selBlocked = '';
+    if (sel === 'multi3') add('multi3', '다자녀 3자녀+ 취득세 100%(6인 이하 승용 140만원 한도)', 1400000);
+    else if (sel === 'multi2') add('multi2', '다자녀 2자녀 취득세 50%(6인 이하 승용 최대 70만원)', gross <= 1400000 ? gross * 0.5 : 700000);
+    else if (sel === 'disabled') {
+      if (v.cc <= 2000) add('disabled', '장애인 취득세 면제(2,000cc 이하 승용 1대)', gross);
+      else selBlocked = '장애인 감면은 배기량 2,000cc 이하 승용차만 해당합니다(현재 ' + fmt(v.cc) + 'cc).';
+    } else if (sel === 'veteran') {
+      if (v.cc <= 2000) add('veteran', '국가유공자 취득세 면제(2,000cc 이하 승용 1대)', gross);
+      else selBlocked = '국가유공자 감면은 배기량 2,000cc 이하 승용차만 해당합니다(현재 ' + fmt(v.cc) + 'cc).';
+    } else if (sel === 'eco') {
+      if (v.fuel !== '전기' && v.fuel !== '수소') selBlocked = '전기·수소차만 해당하는 감면입니다(현재 ' + v.fuel + ').';
+    }
+    cands.sort(function (a, b) { return b.amt - a.amt; });
+    var best = cands[0] || null;
+    var relief = best ? best.amt : 0;
+    return { rate: rate, gross: gross, relief: relief, due: Math.max(0, gross - relief), relLabel: best ? best.label : '', relKey: best ? best.key : 'none', selected: sel || 'none', selBlocked: selBlocked };
+  }
+
+  function vehPriceMan(v) { return v.kind === 'incoming' ? v.priceMin : v.price; }
+  function colorText(v) { return '외장 ' + (v.extColor || '—') + ' · 실내 ' + (v.intColor || '—'); }
+  function cswHtml(hex, text) { return '<span class="csw"><i style="background:' + esc(hex || '#ccc') + '"></i>' + esc(text) + '</span>'; }
+  function colorsHtml(v) { return cswHtml(v.extHex, '외장 ' + (v.extColor || '—')) + cswHtml(v.intHex, '실내 ' + (v.intColor || '—')); }
+  function specCardBody(v) {
+    var s = v.spec || {};
+    var cells = [
+      ['출력', s.power], ['연비 / 전비', s.eff], ['배기량 / 배터리', s.disp],
+      ['구동방식', s.drive], ['차체 (전장×전폭×전고)', s.size], ['트렁크', s.trunk]
+    ];
+    var grid = cells.map(function (x) { return '<div class="spec"><span>' + esc(x[0]) + '</span><b>' + esc(x[1] || '—') + '</b></div>'; }).join('');
+    var lines = (s.opts || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var all = (v.options || []).map(function (o) { return '<span class="optchip">' + esc(o) + '</span>'; }).join('');
+    return '<div class="specgrid">' + grid + '</div>' +
+      (lines ? '<ul class="spec-list">' + lines + '</ul>' : '') +
+      (all ? '<div class="sub-head"><span>전체 옵션</span><span class="sec-note">' + (v.options || []).length + '개</span></div><div class="opt-chips">' + all + '</div>' : '');
+  }
+  function mgrStripHtml(v) {
+    var srcCls = v.stockSource === '데모' ? 'src-demo' : v.stockSource === '비딩' ? 'src-bid' : v.stockSource === '랜딩' ? 'src-land' : 'src-buy';
+    var cash = v.financeState === '현금';
+    var m = Number(v.estMargin) || 0;
+    var long = (Number(v.daysInStock) || 0) >= LONG_STOCK_DAYS;
+    var h = '';
+    h += '<span class="mgb ' + srcCls + '">' + esc(v.stockSource || '일반매입') + '</span>';
+    h += '<span class="mgb fin' + (cash ? ' cash' : '') + '">' + esc(v.financeState || '현금') + '</span>';
+    if (!cash && v.takeoverPrice != null) h += '<span class="mgb finamt">승계 ' + fmt(v.takeoverPrice) + ' · 잔존 ' + fmt(v.residualValue || 0) + '</span>';
+    h += '<span class="mgb op ' + (v.opLeaseAllowed ? 'ok' : 'no') + '">' + (v.opLeaseAllowed ? '운용리스 가능' : '금융승계 전용') + '</span>';
+    h += '<span class="mgb margin ' + (m >= 0 ? 'pos' : 'neg') + '">예상 마진 ' + (m > 0 ? '+' : '') + fmt(m) + '만</span>';
+    h += '<span class="mgb days' + (long ? ' long' : '') + '">' + fmt(v.daysInStock || 0) + '일' + (long ? ' · 장기재고' : '') + '</span>';
+    if (v.promoTag) h += '<span class="mgb promo">' + esc(v.promoTag) + '</span>';
+    return '<div class="mgr-strip mgr-only" aria-label="매니저 전용 수익 정보">' + h + '</div>';
   }
 
   function calcBond(v, priceWon, region, overrideRate) {
@@ -995,7 +1225,7 @@ details.adv[open]{ padding-bottom:12px; }
     var v = findVeh(q.vid);
     var priceWon = Math.round(q.price * 10000);
     var tradeWon = Math.round(q.trade * 10000);
-    var tax = calcTax(v, priceWon);
+    var tax = calcTax(v, priceWon, q.reliefType);
     var region = regionById(q.region);
     var bond = calcBond(v, priceWon, region, q.bondRate);
     var bondCost = Math.round(bond.face * (q.bondDisc / 100));
@@ -1063,14 +1293,14 @@ details.adv[open]{ padding-bottom:12px; }
     var incoming = v.kind === 'incoming';
     var L = [];
     if (incoming) {
-      L.push('[BPS 인증중고 · 곧 입고 예정] ' + v.brand + ' ' + v.name);
-      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+      L.push('[BPS 인증중고 · 곧 입고 예정] ' + v.brand + ' ' + v.name + ' ' + (v.grade || ''));
+      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v));
       L.push('· 예상 판매가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원 (상품화 후 확정)');
       L.push('· 예상 입고일 ' + kDate(v.eta) + ' · ' + v.status);
       L.push('· ' + v.memo);
     } else {
-      L.push('[BPS 인증중고] ' + v.brand + ' ' + v.name);
-      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+      L.push('[BPS 인증중고] ' + v.brand + ' ' + v.name + ' ' + (v.grade || ''));
+      L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v));
       L.push('· 판매가 ' + manStr(v.price * 10000) + '만원 · BPS 12개월 책임보증 포함');
       L.push('· 성능·이력: ' + perfLine(v));
       var insp = getInsp(v).filter(function (it) { return it.st === '진행중' || it.st === '필요'; }).map(function (it) { return it.k + ' ' + it.st; });
@@ -1087,13 +1317,13 @@ details.adv[open]{ padding-bottom:12px; }
     var c = calcQuote(), v = c.v;
     var L = [];
     var incoming = v.kind === 'incoming';
-    L.push('[BPS 인증중고 견적] ' + v.brand + ' ' + v.name + (incoming ? ' (입고 예정)' : ''));
-    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color);
+    L.push('[BPS 인증중고 견적] ' + v.brand + ' ' + v.name + ' ' + (v.grade || '') + (incoming ? ' (입고 예정)' : ''));
+    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v));
     L.push('· 판매가 ' + manStr(c.priceWon) + '만원' + (incoming ? ' (예상가 기준)' : '') + ' · BPS 12개월 책임보증 포함');
     L.push('');
     L.push('[총 구입 비용 · 현금 기준 · ' + c.region.id + ' 등록]');
     L.push('· 차량가 ' + manStr(c.priceWon) + '만원');
-    L.push('· 취득세 ' + manStr(c.tax.due) + '만원' + (c.tax.relief ? ' (감면 ' + manStr(c.tax.relief) + '만원 반영)' : ''));
+    L.push('· 취득세 ' + manStr(c.tax.due) + '만원' + (c.tax.relief ? ' (감면 −' + manStr(c.tax.relief) + '만원 · ' + c.tax.relLabel + ' · 간이 계산, 지자체 확인 필요)' : ''));
     L.push('· 공채 실부담 ' + manStr(c.bondCost) + '만원 (' + c.region.id + ' ' + c.region.bond + ' ' + c.bond.ratePct + '% 기준)');
     L.push('· 등록 부대비 ' + manStr(c.stamp + c.plateFee + c.adminFee) + '만원 (증지·인지, 번호판, 관리비용)');
     L.push('· BPS 보증(EW) ' + (c.ewAmt ? manStr(c.ewAmt) + '만원 (' + ewLabel(q.ew) + ')' : ewLabel(q.ew) + ' 0원'));
@@ -1115,7 +1345,7 @@ details.adv[open]{ padding-bottom:12px; }
     var insp = getInsp(v);
     var L = [];
     L.push('[상품화팀 검수 요약] ' + v.brand + ' ' + v.name + ' · ' + v.plate);
-    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + v.color + ' · ' + v.fuel);
+    L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v) + ' · ' + v.fuel);
     L.push('· 상태: ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : v.status) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : ''));
     L.push('');
     L.push('[특이사항 & 사고내역]');
@@ -1185,11 +1415,11 @@ details.adv[open]{ padding-bottom:12px; }
     ].map(function (r) { return '<tr class="sep"><td class="k">' + r[0] + '</td><td class="v" style="white-space:normal">' + r[1] + '</td></tr>'; }).join('');
     var body = docTop('BPS 판매 견적서', ymd()) +
       '<h1>BPS 인증중고 판매 견적서</h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' <span class="badge">연동 예시</span></p>' +
-      '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span></div>' +
+      '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span></div>' +
       '<div class="box"><h2>총 구입 비용 (현금 기준 · ' + esc(c.region.id) + ' 등록)</h2><table>' + rows +
       '<tr class="total"><td class="k">총 결제금액</td><td class="v">' + won(c.cash) + '</td></tr></table></div>' +
       '<div class="box"><h2>결제 방법 비교</h2><table>' + fin + '</table><p class="note">할부·운용리스는 참고 계산이며 금융사 심사 조건(신용등급, 차량 연식·주행거리 등)에 따라 달라질 수 있어요. 운용리스는 보증금·취득세·등록 부대비가 별도입니다.</p></div>' +
-      '<p class="note">※ 본 견적서는 [연동 예시] 차량 기준 참고 견적입니다. 취득세 감면과 공채 매입률은 등록 지자체·등록일 고시에 따라 달라질 수 있으며, 최종 금액은 등록 시 확정됩니다.<br>※ BPS 인증중고는 BPS 기준에 따라 상품화된 차량으로 12개월 책임 보증 수리를 제공합니다. (위탁 차량 제외)</p>' +
+      '<p class="note">※ 본 견적서는 [연동 예시] 차량 기준 참고 견적입니다. 취득세 감면(간이 계산·지자체/조건별 최종 확인 필요)과 공채 매입률은 등록 지자체·등록일 고시에 따라 달라질 수 있으며, 최종 금액은 등록 시 확정됩니다.<br>※ BPS 인증중고는 BPS 기준에 따라 상품화된 차량으로 12개월 책임 보증 수리를 제공합니다. (위탁 차량 제외)</p>' +
       '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
     return docShell('BPS 판매 견적서 · ' + v.plate, body, true);
   }
@@ -1200,7 +1430,7 @@ details.adv[open]{ padding-bottom:12px; }
     var ck = insp.map(function (it) { return '<tr><td class="k">' + esc(it.k) + '</td><td class="v" style="white-space:normal">' + esc(it.st) + (it.m ? ' · ' + esc(it.m) : '') + '</td></tr>'; }).join('');
     var body = docTop('상품화팀 검수 리포트', ymd()) +
       '<h1>상품화팀 검수 리포트 <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + '</p>' +
-      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.trim) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : '') + '</span></div>' +
+      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.grade || v.trim) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : '') + '</span></div>' +
       '<div class="box"><h2>특이사항 &amp; 사고내역</h2><table>' + sp + '</table></div>' +
       '<div class="box"><h2>상품화 필요 항목 체크리스트</h2><table>' + ck + '</table></div>' +
       '<div class="box"><h2>첨부 검수사진</h2><p class="note" style="margin:0">검수사진 ' + ups(v.id, 'insp').length + '건 첨부' + (ups(v.id, 'insp').length ? ' (' + esc(ups(v.id, 'insp').map(function (u) { return u.name; }).join(', ')) + ')' : ' · 연동/첨부 대기') + '. 사진 파일은 차량 상세 화면의 갤러리에서 개별·전체 저장할 수 있어요.</p></div>' +
@@ -1215,7 +1445,7 @@ details.adv[open]{ padding-bottom:12px; }
     var ck = getInsp(v).map(function (it) { return '<tr><td class="k">' + esc(it.k) + '</td><td class="v" style="white-space:normal">' + esc(it.st) + (it.m ? ' · ' + esc(it.m) : '') + '</td></tr>'; }).join('');
     var body = docTop('차량 요약 문서', ymd()) +
       '<h1>' + esc(v.brand) + ' ' + esc(v.name) + ' <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + (v.kind === 'incoming' ? ' · 예상 판매가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원 · 예상 입고 ' + kDate(v.eta) : ' · 판매가 ' + manStr(v.price * 10000) + '만원') + '</p>' +
-      '<div class="box veh"><h2>차량 정보</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.trim) + '</span></div>' +
+      '<div class="box veh"><h2>차량 정보</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span></div>' +
       '<div class="box"><h2>성능지 · 사고/보험이력 요약</h2><table><tr><td class="k">침수</td><td class="v">' + esc(v.perf.flood) + '</td></tr><tr><td class="k">전손</td><td class="v">' + esc(v.perf.total) + '</td></tr><tr><td class="k">내차피해</td><td class="v">' + esc(v.perf.damage) + '</td></tr><tr><td class="k">교환부위</td><td class="v">' + esc(v.perf.replace) + '</td></tr></table><p class="note">성능점검기록부 첨부 ' + ups(v.id, 'doc').length + '건 · 실제 성능지·보험이력은 연동 또는 첨부 후 확정됩니다.</p></div>' +
       '<div class="box"><h2>상품화팀 검수 — 특이사항</h2><table>' + sp + '</table></div>' +
       '<div class="box"><h2>상품화 체크리스트</h2><table>' + ck + '</table></div>' +
@@ -1314,35 +1544,119 @@ details.adv[open]{ padding-bottom:12px; }
     if (st === '매입예정·검수중') return v.kind === 'incoming';
     return v.kind === 'stock' && v.status === st;
   }
-  function matchGroup(v, gr) { return gr === '전체' || v.group === gr; }
+  function matchBrand(v, br) { return br === '전체' || v.brand === br; }
+  function matchSeries(v, sr) { return sr === '전체' || (v.seriesKey || '') === sr; }
+  function matchExt(v, ex) { return ex === '전체' || v.extColor === ex; }
+  function matchPrice(v, pk) {
+    if (!pk || pk === '전체') return true;
+    var band = null;
+    for (var i = 0; i < PRICE_BANDS.length; i++) if (PRICE_BANDS[i].key === pk) band = PRICE_BANDS[i];
+    if (!band) return true;
+    var p = vehPriceMan(v);
+    if (band.max != null && p > band.max) return false;
+    if (band.min != null && p <= band.min) return false;
+    return true;
+  }
+  function isLongStock(v) { return (Number(v.daysInStock) || 0) >= LONG_STOCK_DAYS; }
+  function isPromo(v) { return !!v.promoTag; }
+  function isLease(v) { return !!v.financeState && v.financeState !== '현금'; }
+  function matchMgr(v) {
+    if (S.promo && !isPromo(v)) return false;
+    if (S.longOnly && !isLongStock(v)) return false;
+    if (S.lease && !isLease(v)) return false;
+    if (S.src !== '전체' && v.stockSource !== S.src) return false;
+    return true;
+  }
   function matchSearch(v, text) {
     if (!text) return true;
-    var hay = [v.plate, v.brand, v.name, v.trim, v.color, String(v.year), v.status, v.group, v.fuel, v.kind === 'incoming' ? '매입예정 검수중' : ''].join(' ').toLowerCase();
-    return text.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
+    var raw = String(text).trim().toLowerCase();
+    if (!raw) return true;
+    var pn = String(v.plate || '').replace(/\s+/g, '').toLowerCase();
+    var qn = raw.replace(/\s+/g, '');
+    if (qn && pn.indexOf(qn) >= 0) return true;
+    var hay = [v.plate, v.brand, v.name, v.grade, v.trim, v.gen, v.seriesKey, v.extColor, v.intColor, v.color, (v.options || []).join(' '), String(v.year), v.status, v.group, v.fuel, v.stockSource, v.financeState, v.promoTag || '', v.kind === 'incoming' ? '매입예정 검수중' : ''].join(' ').toLowerCase();
+    return raw.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
   }
   function statusBadge(v) {
     if (v.kind === 'incoming') return '<span class="badge st-incoming"><i></i>검수중 · 매입예정</span>';
     var cls = v.status === '판매가능' ? 'st-free' : v.status === '전시중' ? 'st-show' : v.status === '상품화중' ? 'st-prep' : 'st-cont';
     return '<span class="badge ' + cls + '"><i></i>' + esc(v.status) + '</span>';
   }
+  function extColorList() {
+    var out = [];
+    VEHICLES.forEach(function (v) { if (v.extColor && out.indexOf(v.extColor) < 0) out.push(v.extColor); });
+    return out;
+  }
+  function extHexOf(name) {
+    for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].extColor === name) return VEHICLES[i].extHex || '#ccc';
+    return '#ccc';
+  }
+  function seriesThumb(sr) {
+    for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].seriesKey === sr) return phThumb(VEHICLES[i].photos[0], VEHICLES[i].brand + ' ' + VEHICLES[i].name);
+    return '';
+  }
+  function pass(v, skip) {
+    if (skip !== 'st' && !matchStatus(v, S.st)) return false;
+    if (skip !== 'brand' && !matchBrand(v, S.brand)) return false;
+    if (skip !== 'series' && !matchSeries(v, S.series)) return false;
+    if (skip !== 'ext' && !matchExt(v, S.ext)) return false;
+    if (skip !== 'price' && !matchPrice(v, S.price)) return false;
+    if (!matchSearch(v, S.sq)) return false;
+    return true;
+  }
   function renderChips() {
-    var counts = {};
-    STATUS_LIST.forEach(function (st) { counts[st] = VEHICLES.filter(function (v) { return matchStatus(v, st); }).length; });
+    var brandCounts = {};
+    BRAND_LIST.forEach(function (b) {
+      brandCounts[b] = VEHICLES.filter(function (v) { return pass(v, 'brand') && (b === '전체' || v.brand === b); }).length;
+    });
+    $('#chipBrand').innerHTML = BRAND_LIST.map(function (b) {
+      return '<button type="button" class="chip' + (S.brand === b ? ' on' : '') + '" data-brand="' + esc(b) + '" aria-pressed="' + (S.brand === b) + '">' + esc(b) + ' <em>' + brandCounts[b] + '</em></button>';
+    }).join('');
+
+    var totalSeries = VEHICLES.filter(function (v) { return pass(v, 'series'); }).length;
+    $('#chipSeries').innerHTML = '<button type="button" class="serieschip' + (S.series === '전체' ? ' on' : '') + '" data-series="전체" aria-pressed="' + (S.series === '전체') + '"><span>전체</span><em>' + totalSeries + '</em></button>' +
+      SERIES_LIST.map(function (sr) {
+        var n = VEHICLES.filter(function (v) { return pass(v, 'series') && v.seriesKey === sr; }).length;
+        return '<button type="button" class="serieschip' + (S.series === sr ? ' on' : '') + '" data-series="' + esc(sr) + '" aria-pressed="' + (S.series === sr) + '"><img src="' + seriesThumb(sr) + '" alt=""><span>' + esc(sr) + '</span><em>' + n + '</em></button>';
+      }).join('');
+
+    $('#chipExt').innerHTML = '<button type="button" class="chip' + (S.ext === '전체' ? ' on' : '') + '" data-ext="전체" aria-pressed="' + (S.ext === '전체') + '">전체</button>' +
+      extColorList().map(function (c) {
+        var n = VEHICLES.filter(function (v) { return pass(v, 'ext') && v.extColor === c; }).length;
+        return '<button type="button" class="chip' + (S.ext === c ? ' on' : '') + '" data-ext="' + esc(c) + '" aria-pressed="' + (S.ext === c) + '"><span class="sw" style="background:' + esc(extHexOf(c)) + '"></span>' + esc(c) + ' <span class="cnt">' + n + '</span></button>';
+      }).join('');
+
+    $('#chipPrice').innerHTML = PRICE_BANDS.map(function (b) {
+      var n = VEHICLES.filter(function (v) { return pass(v, 'price') && matchPrice(v, b.key); }).length;
+      return '<button type="button" class="chip' + (S.price === b.key ? ' on' : '') + '" data-price="' + esc(b.key) + '" aria-pressed="' + (S.price === b.key) + '">' + esc(b.label) + (b.key !== '전체' ? ' <span class="cnt">' + n + '</span>' : '') + '</button>';
+    }).join('');
+
+    var statusCounts = {};
+    STATUS_LIST.forEach(function (st) { statusCounts[st] = VEHICLES.filter(function (v) { return pass(v, 'st') && matchStatus(v, st); }).length; });
     $('#chipStatus').innerHTML = STATUS_LIST.map(function (st) {
       var warm = st === '매입예정·검수중';
-      return '<button type="button" class="chip' + (warm ? ' warm' : '') + (S.st === st ? ' on' : '') + '" data-st="' + esc(st) + '" aria-pressed="' + (S.st === st) + '">' + esc(st) + ' <em>' + counts[st] + '</em></button>';
+      return '<button type="button" class="chip' + (warm ? ' warm' : '') + (S.st === st ? ' on' : '') + '" data-st="' + esc(st) + '" aria-pressed="' + (S.st === st) + '">' + esc(st) + ' <em>' + statusCounts[st] + '</em></button>';
     }).join('');
-    var gcounts = {};
-    GROUP_LIST.forEach(function (gr) { gcounts[gr] = VEHICLES.filter(function (v) { return matchGroup(v, gr); }).length; });
-    $('#chipGroup').innerHTML = GROUP_LIST.map(function (gr) {
-      return '<button type="button" class="chip' + (S.gr === gr ? ' on' : '') + '" data-gr="' + esc(gr) + '" aria-pressed="' + (S.gr === gr) + '">' + esc(gr) + ' <em>' + gcounts[gr] + '</em></button>';
-    }).join('');
+
+    var base = VEHICLES.filter(function (v) { return pass(v, null); });
+    var mp = base.filter(isPromo).length, ml = base.filter(isLongStock).length, ml2 = base.filter(isLease).length;
+    var srcs = ['전체', '데모', '랜딩', '비딩', '일반매입'];
+    var mh = '<button type="button" class="chip mgrf' + (S.sort === 'margin' ? ' on' : '') + '" data-msort="margin" aria-pressed="' + (S.sort === 'margin') + '">마진 높은 순</button>';
+    mh += '<button type="button" class="chip mgrf' + (S.promo ? ' on' : '') + '" data-mq="promo" aria-pressed="' + S.promo + '">프로모션 <em>' + mp + '</em></button>';
+    mh += '<button type="button" class="chip mgrf' + (S.longOnly ? ' on' : '') + '" data-mq="long" aria-pressed="' + S.longOnly + '">장기재고 <em>' + ml + '</em></button>';
+    mh += '<button type="button" class="chip mgrf' + (S.lease ? ' on' : '') + '" data-mq="lease" aria-pressed="' + S.lease + '">리스승계 <em>' + ml2 + '</em></button>';
+    srcs.forEach(function (s) {
+      var n = base.filter(function (v) { return s === '전체' || v.stockSource === s; }).length;
+      mh += '<button type="button" class="chip mgrf' + (S.src === s ? ' on' : '') + '" data-msrc="' + esc(s) + '" aria-pressed="' + (S.src === s) + '">' + esc(s) + ' <em>' + n + '</em></button>';
+    });
+    $('#chipMgr').innerHTML = mh;
   }
   function renderStock() {
     renderChips();
-    var list = VEHICLES.filter(function (v) { return matchStatus(v, S.st) && matchGroup(v, S.gr) && matchSearch(v, S.sq); });
+    var list = VEHICLES.filter(function (v) { return pass(v, null) && matchMgr(v); });
+    if (S.sort === 'margin') list = list.slice().sort(function (a, b) { return (Number(b.estMargin) || 0) - (Number(a.estMargin) || 0); });
     var inc = list.filter(function (v) { return v.kind === 'incoming'; }).length;
-    $('#stockCount').innerHTML = '총 <b>' + list.length + '대</b> · 정식 재고 <b>' + (list.length - inc) + '</b> · 매입예정·검수중 <b>' + inc + '</b> <span class="badge ex">연동 예시</span>';
+    $('#stockCount').innerHTML = '총 <b>' + list.length + '대</b> · 정식 재고 <b>' + (list.length - inc) + '</b> · 매입예정·검수중 <b>' + inc + '</b>' + (S.sort === 'margin' ? ' · <b>마진 높은 순</b>' : '') + ' <span class="badge ex">연동 예시</span>';
     if (!list.length) {
       $('#vehGrid').innerHTML = '<div class="card empty">조건에 맞는 예시 차량이 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
       return;
@@ -1350,16 +1664,20 @@ details.adv[open]{ padding-bottom:12px; }
     $('#vehGrid').innerHTML = list.map(function (v) {
       var img = phThumb(v.photos[0], v.brand + ' ' + v.name);
       var incm = v.kind === 'incoming';
+      var opts = v.options || [];
+      var optHtml = opts.slice(0, 3).map(function (o) { return '<span class="optchip">' + esc(o) + '</span>'; }).join('') + (opts.length > 3 ? '<span class="optchip more">+' + (opts.length - 3) + '</span>' : '');
       return '<article class="veh-card" role="button" tabindex="0" data-act="open-veh" data-vid="' + v.id + '" aria-label="' + esc(v.brand + ' ' + v.name + ' 상세 보기') + '">' +
         '<div class="veh-thumb"><img src="' + img + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지" loading="lazy">' +
         '<div class="badges"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '</div></div>' +
         '<div class="veh-body">' +
-        '<span class="veh-brand">' + esc(v.brand) + (v.group !== v.brand ? ' · ' + esc(v.group) : '') + '</span>' +
-        '<h3 class="veh-name">' + esc(v.name) + '</h3>' +
-        '<p class="veh-meta">' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + '</p>' +
+        '<div class="veh-top"><span class="veh-brand">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
+        '<div class="veh-name-row"><h3 class="veh-name">' + esc(v.name) + '</h3><span class="veh-year">' + v.year + '년 · ' + fmt(v.mileage) + 'km</span></div>' +
+        '<p class="veh-colors">' + colorsHtml(v) + '</p>' +
+        '<div class="veh-opts">' + optHtml + '</div>' +
         (incm
           ? '<div class="veh-foot"><span class="veh-price">' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small></span><span class="veh-eta">입고 ' + kDate(v.eta) + '</span></div>'
           : '<div class="veh-foot"><span class="veh-price">' + fmt(v.price) + '<small>만원</small></span><span class="veh-ew">BPS 보증 12개월</span></div>') +
+        mgrStripHtml(v) +
         '</div></article>';
     }).join('');
   }
@@ -1412,18 +1730,37 @@ details.adv[open]{ padding-bottom:12px; }
     $('#sheetVehTitle').textContent = v.plate + ' · ' + v.brand + ' ' + v.name;
 
     // head
-    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '<span class="badge grp">' + esc(v.group) + '</span></div>' +
+    h.push('<div class="vd-head"><div><div class="tags"><span class="badge ex">연동 예시</span>' + statusBadge(v) + '<span class="badge grp">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + '</span><span class="gradepill">' + esc(v.grade || v.trim) + '</span></div>' +
       '<h3>' + esc(v.brand) + ' ' + esc(v.name) + '</h3>' +
-      '<p class="vd-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + '</p></div>' +
+      '<p class="vd-sub">' + esc(v.plate) + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.gen || '') + '</p>' +
+      '<p class="vd-sub">' + colorsHtml(v) + '</p></div>' +
       '<div class="vd-price"><b>' + (incm ? manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small>' : fmt(v.price) + '<small>만원</small>') + '</b><span>' + (incm ? '예상 판매가 범위' : '판매가 · BPS 보증 12개월 포함') + '</span></div></div>');
     h.push('<div class="factgrid">' +
-      '<div class="fact"><span>색상</span><b>' + esc(v.color.split('/')[0].trim()) + '</b></div>' +
-      '<div class="fact"><span>트림</span><b>' + esc(v.trim.split('·')[0].trim()) + '</b></div>' +
+      '<div class="fact"><span>외장색</span><b><i class="fsw" style="background:' + esc(v.extHex || '#ccc') + '"></i>' + esc(v.extColor || '—') + '</b></div>' +
+      '<div class="fact"><span>실내색</span><b><i class="fsw" style="background:' + esc(v.intHex || '#ccc') + '"></i>' + esc(v.intColor || '—') + '</b></div>' +
+      '<div class="fact"><span>등급 · 트림</span><b>' + esc(v.grade || v.trim) + '</b></div>' +
       '<div class="fact"><span>' + (incm ? '예상 입고일' : '입고일') + '</span><b>' + (incm ? kDate(v.eta) : dateLabel(v.arrived)) + '</b></div>' +
       '<div class="fact"><span>전시장</span><b>' + esc(v.place) + '</b></div>' +
       '<div class="fact"><span>BPS 보증</span><b>12개월 포함</b></div>' +
-      '<div class="fact"><span>실시간 재고</span><b>이직 후 연동</b></div>' +
       '</div>');
+
+    // 매니저 전용 수익 패널 (고객 A4·문구·고객 화면에서 숨김)
+    var mgrM = Number(v.estMargin) || 0;
+    var mgrLong = isLongStock(v);
+    h.push('<div class="card mgr-card mgr-only" aria-label="매니저 전용 수익 패널"><div class="card-head"><h3>매니저 전용 수익 패널</h3><span class="badge mgr">고객 A4·문구 자동 숨김</span></div>' +
+      '<div class="kv">' +
+      '<div class="row"><span class="k">입고 구분</span><span class="v">' + esc(v.stockSource || '—') + '</span></div>' +
+      '<div class="row"><span class="k">금융 상태</span><span class="v">' + esc(v.financeState || '—') + '</span></div>' +
+      (v.financeState !== '현금' && v.takeoverPrice != null ? '<div class="row"><span class="k">승계금액 · 잔존가치</span><span class="v">승계 ' + fmt(v.takeoverPrice) + '만 · 잔존 ' + fmt(v.residualValue || 0) + '만</span></div>' : '') +
+      '<div class="row"><span class="k">운용리스 가능 여부</span><span class="v">' + (v.opLeaseAllowed ? '가능 · 인센티브 유리' : '불가 · 금융승계 전용') + '</span></div>' +
+      '<div class="row"><span class="k">예상 마진</span><span class="v" style="color:' + (mgrM >= 0 ? 'var(--green-ink)' : 'var(--red-ink)') + '">' + (mgrM > 0 ? '+' : '') + fmt(mgrM) + '만원</span></div>' +
+      '<div class="row"><span class="k">재고 보유</span><span class="v"' + (mgrLong ? ' style="color:var(--red-ink)"' : '') + '>' + fmt(v.daysInStock || 0) + '일' + (mgrLong ? ' · 장기재고' : '') + '</span></div>' +
+      '<div class="row"><span class="k">프로모션</span><span class="v" style="white-space:normal">' + (v.promoTag ? esc(v.promoTag) : '해당 없음') + '</span></div>' +
+      '</div>' +
+      '<p class="hint"><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · 고객 견적 인쇄(A4)·문구·고객 화면에서 자동 숨김됩니다.</p></div>');
+
+    // 차량 주요 스펙 카드
+    h.push('<div class="card"><div class="card-head"><h3>차량 주요 스펙</h3><span class="sec-note">' + esc(v.grade || v.trim) + ' · ' + esc(v.gen || '') + '</span></div>' + specCardBody(v) + '</div>');
 
     // incoming card
     if (incm) {
@@ -1614,8 +1951,11 @@ details.adv[open]{ padding-bottom:12px; }
 
     // vehicle box
     $('#qVehBox').innerHTML = '<img src="' + phThumb(v.photos[0], v.brand + ' ' + v.name) + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지">' +
-      '<div class="qi"><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + '</span>' +
+      '<div class="qi"><b>' + esc(v.brand) + ' ' + esc(v.name) + '<span class="gradepill">' + esc(v.grade || v.trim) + '</span></b><span>' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.fuel) + '</span>' +
+      '<div class="vc">' + colorsHtml(v) + '</div>' +
       '<small>' + (incm ? '검수중 · 매입예정 · 예상가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원' : esc(v.status) + ' · BPS 보증 12개월 포함') + '</small></div>';
+    var qsb = $('#qSpecBody'); if (qsb) qsb.innerHTML = specCardBody(v);
+    var qss = $('#qSpecSummary'); if (qss) qss.textContent = '차량 주요 스펙 · ' + [(v.spec || {}).power, (v.spec || {}).eff, (v.spec || {}).drive].filter(Boolean).join(' · ');
 
     // cost breakdown
     var taxNote = '과세표준 ' + manStr(c.priceWon) + '만 × ' + Math.round(c.tax.rate * 100) + '% = ' + manStr(c.tax.gross) + '만원' + (c.tax.relief ? ' − ' + c.tax.relLabel : '');
@@ -1638,7 +1978,28 @@ details.adv[open]{ padding-bottom:12px; }
       '<div class="row total"><span class="k">취득·등록 비용 합계</span><span class="v">' + won(c.extra) + '</span></div>';
 
     $('#qTaxHint').innerHTML = (incm ? '<b>예상 판매가 기준</b> 참고 견적이에요. 실제 판매가 확정 시 차량가만 바꾸면 자동 재계산됩니다.<br>' : '') +
-      '취득세 ' + Math.round(c.tax.rate * 100) + '%' + (c.tax.relief ? ' · ' + c.tax.relLabel : '') + ' · 지역: <b>' + esc(c.region.id) + '</b> — ' + esc(c.region.note) + '.<br>공채율·감면은 2026년 이전등록 참고 기준이라 등록일·지자체 고시에 따라 달라질 수 있어요(직접 조정 가능).';
+      '취득세 ' + Math.round(c.tax.rate * 100) + '%' + (c.tax.relief ? ' · ' + c.tax.relLabel : '') + ' · 지역: <b>' + esc(c.region.id) + '</b> — ' + esc(c.region.note) + '.<br><b>간이 계산 · 지자체/조건별 최종 확인 필요</b> — 공채율·감면은 2026년 참고 기준이며 등록일·지자체 고시에 따라 달라질 수 있어요(직접 조정 가능).';
+
+    // 세금 감면 UI
+    $$('#qRelief [data-relief]').forEach(function (b) {
+      var on = b.getAttribute('data-relief') === q.reliefType;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var relSum = $('#reliefSum');
+    if (relSum) relSum.textContent = c.tax.relief ? ('−' + manStr(c.tax.relief) + '만원') : '해당 없음';
+    var relHint = $('#qReliefHint');
+    if (relHint) {
+      var htxt = '';
+      if (q.reliefType !== 'none') {
+        if (c.tax.selBlocked) htxt = '<b>' + esc(reliefLabel(q.reliefType)) + '</b> — ' + esc(c.tax.selBlocked);
+        else if (c.tax.relKey !== q.reliefType) htxt = '<b>' + esc(reliefLabel(q.reliefType)) + '</b>보다 유리한 <b>' + esc(reliefLabel(c.tax.relKey)) + '</b>이(가) 자동 적용됐어요(감면은 1개만 적용).';
+        else htxt = '<b>' + esc(reliefLabel(q.reliefType)) + '</b> 적용 — ' + esc(c.tax.relLabel);
+      } else {
+        htxt = c.tax.relief ? '법정 감면 자동 적용 — ' + esc(c.tax.relLabel) : '선택한 감면 없음';
+      }
+      htxt += '<br><b>간이 계산 · 지자체/조건별 최종 확인 필요.</b> 감면은 가장 유리한 1개만 적용됩니다(중복 배제).';
+      relHint.innerHTML = htxt;
+    }
 
     // hero
     $('#qCashTotal').innerHTML = manStr(c.cash) + '<small>만원</small>';
@@ -1698,14 +2059,32 @@ details.adv[open]{ padding-bottom:12px; }
   }
 
   /* vehicle picker */
+  function reliefLabel(k) {
+    for (var i = 0; i < RELIEF_LIST.length; i++) if (RELIEF_LIST[i].key === k) return RELIEF_LIST[i].label;
+    return k || '';
+  }
+  function buildReliefPills() {
+    var box = $('#qRelief'); if (!box) return;
+    box.innerHTML = RELIEF_LIST.map(function (r) {
+      return '<button type="button" class="chip' + (r.key === 'none' ? ' on' : '') + '" data-relief="' + esc(r.key) + '" aria-pressed="' + (r.key === 'none') + '"><span>' + esc(r.label) + '</span><small>' + esc(r.sub) + '</small></button>';
+    }).join('');
+  }
+  function renderFaq() {
+    var box = $('#faqList'); if (!box) return;
+    box.innerHTML = FAQ_DATA.map(function (f, i) {
+      return '<details class="faq-item"><summary><span class="fq">Q</span><span class="fqt">' + esc(f.q) + '</span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></summary>' +
+        '<div class="fqa"><p>' + esc(f.a) + '</p><button type="button" class="btn sm" data-act="faq-copy" data-fi="' + i + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>답변 복사</button></div></details>';
+    }).join('');
+  }
   function openPicker() {
     $('#pickBody').innerHTML = VEHICLES.map(function (v) {
       var incm = v.kind === 'incoming';
       return '<article class="veh-card" role="button" tabindex="0" data-act="pick-veh" data-vid="' + v.id + '" style="margin-bottom:10px;box-shadow:none;background:var(--fill)">' +
         '<div class="veh-body" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
-        '<div style="min-width:0"><span class="veh-brand">' + esc(v.brand) + (v.group !== v.brand ? ' · ' + esc(v.group) : '') + '</span>' +
+        '<div style="min-width:0"><span class="veh-brand">' + esc(v.brand) + ' · ' + esc(v.seriesKey || v.group) + ' · ' + esc(v.grade || v.trim) + '</span>' +
         '<h3 class="veh-name">' + esc(v.name) + '</h3>' +
-        '<p class="veh-meta">' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km · ' + esc(v.color) + '</p></div>' +
+        '<p class="veh-meta">' + esc(v.plate) + ' · ' + v.year + '년 · ' + fmt(v.mileage) + 'km</p>' +
+        '<p class="veh-colors">' + colorsHtml(v) + '</p></div>' +
         '<div style="text-align:right;flex:none"><div class="veh-price">' + (incm ? manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) : fmt(v.price)) + '<small>만원</small></div>' + statusBadge(v) + '</div>' +
         '</div></div></article>';
     }).join('');
@@ -1777,7 +2156,7 @@ details.adv[open]{ padding-bottom:12px; }
     var id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var rec = {
       id: id, savedAt: new Date().toISOString(), status: status, customer: name, memo: memo,
-      snap: { vid: v.id, brand: v.brand, name: v.name, trim: v.trim, plate: v.plate, year: v.year, mileage: v.mileage, color: v.color, kind: v.kind },
+      snap: { vid: v.id, brand: v.brand, name: v.name, trim: v.grade || v.trim, plate: v.plate, year: v.year, mileage: v.mileage, color: v.extColor + ' / ' + v.intColor, kind: v.kind },
       state: JSON.parse(JSON.stringify(q)),
       calc: { cash: c.cash, hpMonthly: c.hp.monthly, lsMonthly: c.ls.monthly, tax: c.tax.due, bondCost: c.bondCost, ewAmt: c.ewAmt }
     };
@@ -2003,6 +2382,12 @@ details.adv[open]{ padding-bottom:12px; }
         updateQuoteOutputs(); toast('지역 참고율로 되돌렸어요');
         break;
       }
+      case 'faq-copy': {
+        var fi = Number(el.getAttribute('data-fi'));
+        var ff = FAQ_DATA[fi];
+        if (ff) copyText('Q. ' + ff.q + '\nA. ' + ff.a, 'FAQ 답변을 복사했어요', 'FAQ 답변');
+        break;
+      }
     }
   }
 
@@ -2012,8 +2397,28 @@ details.adv[open]{ padding-bottom:12px; }
       if (t) { act(t.getAttribute('data-act'), t); return; }
       var chip = e.target.closest ? e.target.closest('#chipStatus .chip') : null;
       if (chip) { S.st = chip.getAttribute('data-st'); renderStock(); return; }
-      var chipG = e.target.closest ? e.target.closest('#chipGroup .chip') : null;
-      if (chipG) { S.gr = chipG.getAttribute('data-gr'); renderStock(); return; }
+      var chipB = e.target.closest ? e.target.closest('#chipBrand .chip') : null;
+      if (chipB) { S.brand = chipB.getAttribute('data-brand'); renderStock(); return; }
+      var chipS = e.target.closest ? e.target.closest('#chipSeries .serieschip') : null;
+      if (chipS) { S.series = chipS.getAttribute('data-series'); renderStock(); return; }
+      var chipE = e.target.closest ? e.target.closest('#chipExt .chip') : null;
+      if (chipE) { S.ext = chipE.getAttribute('data-ext'); renderStock(); return; }
+      var chipP = e.target.closest ? e.target.closest('#chipPrice .chip') : null;
+      if (chipP) { S.price = chipP.getAttribute('data-price'); renderStock(); return; }
+      var mSort = e.target.closest ? e.target.closest('#chipMgr [data-msort]') : null;
+      if (mSort) { S.sort = S.sort === 'margin' ? 'default' : 'margin'; renderStock(); return; }
+      var mQ = e.target.closest ? e.target.closest('#chipMgr [data-mq]') : null;
+      if (mQ) {
+        var mk = mQ.getAttribute('data-mq');
+        if (mk === 'promo') S.promo = !S.promo;
+        else if (mk === 'long') S.longOnly = !S.longOnly;
+        else if (mk === 'lease') S.lease = !S.lease;
+        renderStock(); return;
+      }
+      var mSrc = e.target.closest ? e.target.closest('#chipMgr [data-msrc]') : null;
+      if (mSrc) { var sv = mSrc.getAttribute('data-msrc'); S.src = (S.src === sv && sv !== '전체') ? '전체' : sv; renderStock(); return; }
+      var rl = e.target.closest ? e.target.closest('#qRelief [data-relief]') : null;
+      if (rl) { q.reliefType = rl.getAttribute('data-relief'); updateQuoteOutputs(); saveDraft(); return; }
       var svf = e.target.closest ? e.target.closest('#savedFilters .chip') : null;
       if (svf) { S.svf = svf.getAttribute('data-svf'); renderSaved(); return; }
       var tb = e.target.closest ? e.target.closest('.tb') : null;
@@ -2096,6 +2501,8 @@ details.adv[open]{ padding-bottom:12px; }
     buildRegionOptions();
     fillSettingsInputs();
     applySettingsStatus();
+    buildReliefPills();
+    renderFaq();
     applyViewMode();
     bind();
     renderStock();

@@ -1285,6 +1285,63 @@ label.exp-incl{ display:flex; align-items:center; gap:8px; min-height:44px; marg
 label.exp-incl .chk-label{ font-size:12.5px; font-weight:700; line-height:1.4; }
 label.exp-incl em{ font-style:normal; color:var(--sub); font-weight:600; font-size:11.5px; }
 label.exp-incl[hidden]{ display:none; }
+/* ---------- 전기차 보조금 환수 계산기 ---------- */
+.evclaw-slot{ margin-top:10px; }
+.evclaw-mini{ width:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; border-radius:var(--r-sm); background:var(--fill); color:var(--muted); font-size:12.5px; font-weight:800; border:1px dashed var(--line); }
+.evclaw-mini:active{ transform:scale(.98); }
+.evclaw{ margin-top:10px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:14px; display:flex; flex-direction:column; gap:10px; }
+.evclaw-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.evclaw-title{ display:flex; align-items:flex-start; gap:8px; min-width:0; }
+.evclaw-ico{ width:28px; height:28px; border-radius:8px; background:var(--blue-weak); color:var(--blue-ink); display:grid; place-items:center; flex:none; }
+.evclaw-ico .ic{ width:17px; height:17px; }
+.evclaw-title b{ display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.3; }
+.evclaw-title em{ display:block; font-style:normal; font-size:11px; color:var(--sub); font-weight:600; margin-top:1px; line-height:1.4; }
+.evclaw-badge{ display:inline-flex; align-items:center; gap:4px; min-height:26px; padding:2px 9px; border-radius:8px; font-size:11.5px; font-weight:800; background:var(--fill); color:var(--muted); line-height:1.3; }
+.evclaw-badge.danger{ background:var(--red-weak); color:var(--red-ink); }
+.evclaw-badge.warn{ background:var(--amber-weak); color:var(--amber-ink); }
+.evclaw-badge.ok{ background:var(--green-weak); color:var(--green-ink); }
+.evclaw .grid-2{ margin-top:0; }
+.evclaw-inputs{ display:flex; flex-direction:column; gap:8px; }
+.evclaw-inputs .fld{ margin-top:0; }
+.evclaw .money.sm{ flex:1 1 auto; width:100%; min-height:44px; }
+.evclaw .money.sm input{ font-size:17px; font-weight:800; }
+.evclaw-age{ display:flex; align-items:center; min-height:44px; padding:0 12px; border-radius:var(--r-sm); background:var(--fill); font-size:12.5px; font-weight:800; color:var(--text); line-height:1.3; }
+.evclaw-segwrap{ display:flex; flex-direction:column; gap:8px; }
+.evclaw .seg button{ min-height:40px; font-size:12px; }
+.evclaw-result{ background:var(--fill); border-radius:var(--r-sm); padding:12px; display:flex; flex-direction:column; gap:7px; }
+.evclaw-result[data-state="danger"]{ background:var(--red-weak); }
+.evclaw-result[data-state="warn"]{ background:var(--amber-weak); }
+.evclaw-result[data-state="ok"]{ background:var(--green-weak); }
+.evclaw-amt-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.evclaw-amt > span{ display:block; font-size:11.5px; font-weight:700; color:var(--sub); }
+.evclaw-amt b{ font-size:28px; font-weight:800; letter-spacing:-.03em; line-height:1.05; white-space:nowrap; }
+.evclaw-amt b span{ display:inline; font-size:inherit; color:inherit; font-weight:inherit; }
+.evclaw-amt b small{ font-size:13px; font-weight:700; color:var(--sub); margin-left:2px; }
+.evclaw-result[data-state="danger"] .evclaw-amt b{ color:var(--red-ink); }
+.evclaw-result[data-state="warn"] .evclaw-amt b{ color:var(--amber-ink); }
+.evclaw-result[data-state="ok"] .evclaw-amt b{ color:var(--green-ink); }
+.evclaw-split{ display:flex; flex-direction:column; gap:1px; font-size:11.5px; color:var(--sub); font-weight:600; text-align:right; }
+.evclaw-split b{ color:var(--text); font-weight:800; }
+.evclaw-statusline{ font-size:12px; font-weight:700; color:var(--text); line-height:1.5; }
+.evclaw-deduct{ display:flex; align-items:center; gap:8px; min-height:38px; font-size:12.5px; font-weight:800; color:var(--text); cursor:pointer; }
+.evclaw-impact{ background:#fff; border-radius:10px; padding:9px 10px; font-size:12px; font-weight:700; line-height:1.55; color:var(--text); border:1px dashed var(--line); }
+.evclaw-impact b.neg{ color:var(--red-ink); }
+.evclaw-impact b.pos{ color:var(--green-ink); }
+.evclaw-gov{ border:1px solid var(--line); border-radius:var(--r-sm); padding:11px 12px; display:flex; flex-direction:column; gap:6px; }
+.evclaw-gov-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; font-weight:800; color:var(--sub); flex-wrap:wrap; }
+.evclaw-gov-tag{ font-weight:600; color:var(--faint); font-size:10.5px; white-space:normal; }
+.evclaw-gov-name{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.evclaw-gov-name b{ font-size:14px; font-weight:800; }
+.evclaw-gov-name span{ font-size:12px; font-weight:600; color:var(--sub); }
+.evclaw-tel{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; min-height:40px; padding:0 12px; border-radius:10px; background:var(--blue-weak); color:var(--blue-ink); font-size:15px; font-weight:800; }
+.evclaw-tel:active{ transform:scale(.97); }
+.evclaw-gov-note{ font-size:11.5px; color:var(--sub); font-weight:600; line-height:1.5; }
+.evclaw-steps{ list-style:none; margin:2px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px; }
+.evclaw-steps li{ display:flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--text); background:var(--fill); border-radius:7px; padding:5px 7px; line-height:1.3; }
+.evclaw-steps li b{ display:inline-grid; place-items:center; width:17px; height:17px; border-radius:50%; background:var(--blue-ink); color:#fff; font-size:10px; flex:none; }
+.evclaw-link{ font-size:12px; font-weight:800; color:var(--blue-ink); padding:4px 0; }
+.evclaw-foot{ font-size:10.5px; color:var(--faint); font-weight:600; line-height:1.55; }
+@media (max-width:359px){ .evclaw-steps{ grid-template-columns:1fr; } }
 
 </style>
 </head>
@@ -1361,6 +1418,80 @@ label.exp-incl[hidden]{ display:none; }
       </div>
 
       <div class="bps-elig-slot" id="s1BpsElig" aria-live="polite"></div>
+
+      <div class="evclaw-slot" id="evClawSlot">
+        <button type="button" class="evclaw-mini" id="btnEvClawOpen"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg>전기차 보조금 환수 계산기</button>
+        <div class="evclaw" id="evClawBox" hidden>
+          <div class="evclaw-head">
+            <div class="evclaw-title"><span class="evclaw-ico"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"></use></svg></span><span><b>전기차 보조금 환수 계산기</b><em>대기환경보전법 시행규칙 별표 21의2 · 2026 기준</em></span></div>
+            <span class="evclaw-badge" id="evClawBadge">—</span>
+          </div>
+
+          <div class="evclaw-inputs">
+            <div class="grid-2">
+              <label class="fld"><span class="fld-l">최초 등록일</span><input type="date" id="evClawFirst" class="ctl" data-evclaw-input="firstReg"></label>
+              <label class="fld"><span class="fld-l">처분 예정일 <em class="opt">기본 오늘</em></span><input type="date" id="evClawDispose" class="ctl" data-evclaw-input="disposeDate"></label>
+            </div>
+            <div class="grid-2">
+              <label class="fld"><span class="fld-l">보조금 수령 지자체</span>
+                <span class="sel-wrap"><select id="evClawRegion" class="ctl" data-evclaw-input="region" aria-label="보조금 수령 지자체"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+              </label>
+              <div class="fld"><span class="fld-l">경과 기간 · D-day</span><div class="evclaw-age" id="evClawAge">최초 등록일 입력</div></div>
+            </div>
+            <div class="grid-2">
+              <label class="fld"><span class="fld-l">수령 국비 (만원)</span>
+                <div class="money sm"><input id="evClawNational" type="text" inputmode="decimal" data-evclaw-input="national" placeholder="예: 500" autocomplete="off" aria-label="수령 국비"><span class="unit">만원</span></div>
+              </label>
+              <label class="fld"><span class="fld-l">수령 지방비 (만원)</span>
+                <div class="money sm"><input id="evClawLocal" type="text" inputmode="decimal" data-evclaw-input="local" placeholder="예: 150" autocomplete="off" aria-label="수령 지방비"><span class="unit">만원</span></div>
+              </label>
+            </div>
+            <p class="hint tight">지급액은 <b>무공해차 통합누리집 → 보조금 신청현황 조회(차대번호)</b> 또는 지급통보서에서 확인해 입력하세요. 국비·지방비를 나눠 넣으면 환수액도 나눠 계산됩니다.</p>
+          </div>
+
+          <div class="evclaw-segwrap">
+            <div class="fld"><span class="fld-l">거래 유형</span>
+              <div class="seg sm" id="evClawType" role="group" aria-label="거래 유형">
+                <button type="button" data-evclaw-type="domestic" aria-pressed="true">국내 매매/이전</button>
+                <button type="button" data-evclaw-type="export" aria-pressed="false">수출 말소</button>
+                <button type="button" data-evclaw-type="scrap" aria-pressed="false">폐차 말소</button>
+              </div>
+            </div>
+            <div class="fld" id="evClawScopeWrap"><span class="fld-l">매매 지역 (지방비 환수 기준)</span>
+              <div class="seg sm" id="evClawScope" role="group" aria-label="매매 지역">
+                <button type="button" data-evclaw-scope="same" aria-pressed="true">같은 시·도 (승계)</button>
+                <button type="button" data-evclaw-scope="other" aria-pressed="false">타 시·도 (지방비 환수)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="evclaw-result" id="evClawResult">
+            <div class="evclaw-amt-row">
+              <div class="evclaw-amt"><span>예상 총 환수액</span><b><span id="evClawTotal">0</span><small>만원</small></b></div>
+              <div class="evclaw-split"><span>국비 <b id="evClawNatBack">0</b>만원</span><span>지방비 <b id="evClawLocBack">0</b>만원</span></div>
+            </div>
+            <p class="evclaw-statusline" id="evClawDesc">최초 등록일과 보조금을 입력하면 환수액이 자동 계산됩니다.</p>
+            <label class="evclaw-deduct"><input type="checkbox" class="cb" id="evClawDeduct" data-evclaw-toggle="deduct"><span class="cb-box"></span><span>예상 마진·매입가에 환수액 반영</span></label>
+            <div class="evclaw-impact" id="evClawImpact" hidden></div>
+          </div>
+
+          <div class="evclaw-gov">
+            <div class="evclaw-gov-head"><span>관할 지자체 안내</span><span class="evclaw-gov-tag">출처: 무공해차 통합누리집 2026 전기승용 문의처</span></div>
+            <div class="evclaw-gov-name"><b id="evClawGovDept">—</b><span id="evClawGovName">—</span></div>
+            <a class="evclaw-tel" id="evClawGovTel" href="tel:16610970"><span aria-hidden="true">☎</span><span id="evClawGovTelTxt">1661-0970</span></a>
+            <p class="evclaw-gov-note" id="evClawGovNote"></p>
+            <ol class="evclaw-steps">
+              <li><b>1</b> 사전 양도/말소 신고</li>
+              <li><b>2</b> 환수금 고지서 발급</li>
+              <li><b>3</b> 가상계좌 · 위택스 납부</li>
+              <li><b>4</b> 이전등록</li>
+            </ol>
+            <a class="evclaw-link" href="https://ev.or.kr/nportal/buySupprt/initPsLocalInquiriesAction.do" target="_blank" rel="noopener">무공해차 통합누리집 → 지자체 문의처 · 보조금 지급여부 확인 ↗</a>
+          </div>
+
+          <p class="evclaw-foot">근거: 대기환경보전법 시행규칙 제79조의4·별표 21의2(2024.5.13 개정) · 수출 말소 의무운행 8년, 폐차 등 그 밖의 말소 2년, 매매는 2년 내 매수자에게 승계. 지방비 환수율·절차는 지자체 조례·공고에 따라 다를 수 있고, 교통사고·천재지변 말소는 보상금이 구매 자부담금을 초과하는 차액만 회수됩니다. 전기화물차는 2년·2만km 미만 판매 시 보조금 30% 회수.</p>
+        </div>
+      </div>
 
       <div class="s1-price" id="s1Price"></div>
       <div class="s1-hist" id="s1Hist"></div>
@@ -3861,7 +3992,8 @@ var state = {
   recEditing: null,
   recDelArmed: false,
   inqExport: false,
-  bidExport: false
+  bidExport: false,
+  evClaw: null
 };
 
 /* ============================================================
@@ -4277,6 +4409,217 @@ function renderTax(r){
   }
 }
 
+/* ============================================================
+   전기차 보조금 환수 계산기 (대기환경보전법 시행규칙 §79의4·별표 21의2)
+   - 저장 키: ucd:evclaw { firstReg, disposeDate, region, national, local, type, scope, deduct, force }
+   - 연료 = 전기차 선택 시 자동 표시, 버튼으로 수동 열기 가능
+   - 수출 말소 의무운행 8년(2024.5.13 개정), 폐차 등 그 밖의 말소 2년
+   - 환수율 표: 별표 21의2 (수출 / 그 밖의 말소) 그대로
+   ============================================================ */
+var EV_CLAW_KEY = 'ucd:evclaw';
+var EV_CLAW_OTHER = [
+  { min: 0, max: 3, rate: 70 }, { min: 3, max: 6, rate: 65 }, { min: 6, max: 9, rate: 60 },
+  { min: 9, max: 12, rate: 55 }, { min: 12, max: 15, rate: 50 }, { min: 15, max: 18, rate: 40 },
+  { min: 18, max: 21, rate: 30 }, { min: 21, max: 24, rate: 20 }, { min: 24, max: 96, rate: 0 }
+];
+var EV_CLAW_EXPORT = [
+  { min: 0, max: 6, rate: 70 }, { min: 6, max: 12, rate: 65 }, { min: 12, max: 18, rate: 60 },
+  { min: 18, max: 24, rate: 55 }, { min: 24, max: 30, rate: 50 }, { min: 30, max: 36, rate: 40 },
+  { min: 36, max: 48, rate: 30 }, { min: 48, max: 60, rate: 20 }, { min: 60, max: 96, rate: 20 }
+];
+var EV_CLAW_REGIONS = [
+  { id: '인천', name: '인천광역시', dept: '인천광역시 에너지정책과', tel: '032-440-4058', telTxt: '032-440-4058', note: '안내 032-440-4058, 4057 · 인천 관내 판매는 매수자가 의무운행기간 승계 · 타 지자체 판매 시 지방비(시비)만 환수' },
+  { id: '서울', name: '서울특별시', dept: '서울시 친환경차량과', tel: '02-120', telTxt: '02-120 (다산콜센터)', note: '전기차 보급 문의 다산콜재단 02-120 · 최초등록 2년 내 판매 시 사전 판매승인 필요 · 타 지자체 판매 시 시비 환수' },
+  { id: '부산', name: '부산광역시', dept: '탄소중립정책과', tel: '051-888-3558', telTxt: '051-888-3558', note: '전기자동차 문의 051-120, 051-888-3558' },
+  { id: '대구', name: '대구광역시', dept: '물에너지산업과', tel: '053-803-6371', telTxt: '053-803-6371', note: '타 지역 판매 시 시비 환수 · 폐차 시 국비+시비 환수 · 최초등록 8년 내 수출·말소 사전 승인 필요' },
+  { id: '광주', name: '광주광역시', dept: '기후대기정책과', tel: '062-613-4341', telTxt: '062-613-4341', note: '단순 민원은 광주광역시 콜센터 062-120' },
+  { id: '대전', name: '대전광역시', dept: '대기환경과', tel: '042-270-3182', telTxt: '042-270-3182', note: '대전시 콜센터 042-120' },
+  { id: '울산', name: '울산광역시', dept: '환경대기과', tel: '052-229-3185', telTxt: '052-229-3185', note: '해울이 콜센터 052-120 · 환경대기과 052-229-3183, 3185, 3198, 3207' },
+  { id: '세종', name: '세종특별자치시', dept: '환경정책과', tel: '044-300-4232', telTxt: '044-300-4232', note: '세종시 안내 044-120' },
+  { id: '수원', name: '수원시', dept: '수원시 기후에너지과', tel: '1899-3300', telTxt: '1899-3300', note: '휴먼콜센터 1899-3300 · 전기승용 031-5191-2455 · 전기화물 031-5191-2887' },
+  { id: '성남', name: '성남시', dept: '기후에너지과', tel: '031-729-3162', telTxt: '031-729-3162', note: '성남시 콜센터 1577-3100 · 기후에너지과 031-729-3162~3' },
+  { id: '용인', name: '용인시', dept: '기후대기과', tel: '031-6193-3155', telTxt: '031-6193-3155', note: '' },
+  { id: '고양', name: '고양시', dept: '고양시 기후에너지과', tel: '031-909-9000', telTxt: '031-909-9000', note: '고양시 민원콜센터' },
+  { id: '화성', name: '화성시', dept: '기후환경정책과', tel: '1577-4200', telTxt: '1577-4200', note: '화성시 통합콜센터 1577-4200' },
+  { id: '창원', name: '창원시', dept: '창원시 기후대기과', tel: '055-225-3476', telTxt: '055-225-3476', note: '대표 055-225-3471 · 승용 055-225-3476' },
+  { id: '청주', name: '청주시', dept: '기후에너지과', tel: '043-201-4982', telTxt: '043-201-4982', note: '' },
+  { id: '천안', name: '천안시', dept: '기후에너지과', tel: '041-521-3477', telTxt: '041-521-3477', note: '천안시 콜센터 1422-36' },
+  { id: '전주', name: '전주시', dept: '기후변화대응과', tel: '063-281-2324', telTxt: '063-281-2324', note: '' },
+  { id: '제주', name: '제주특별자치도', dept: '혁신산업국 우주모빌리티과', tel: '064-710-2612', telTxt: '064-710-2612', note: '전기차지원팀 064-710-2611, 2612, 2613, 2616' },
+  { id: '기타', name: '기타 지자체 · 공통', dept: '환경부 통합콜센터 · 한국환경공단', tel: '1661-0970', telTxt: '1661-0970', note: '거주지 지자체 담당부서는 ev.or.kr → 지자체 문의처에서 확인하세요.' }
+];
+function loadEvClaw(){
+  var o = readJSON(EV_CLAW_KEY) || {};
+  var out = { firstReg: '', disposeDate: '', region: '인천', national: '', local: '', type: 'domestic', scope: 'same', deduct: false, force: false };
+  if (typeof o.firstReg === 'string') out.firstReg = o.firstReg.slice(0, 10);
+  if (typeof o.disposeDate === 'string') out.disposeDate = o.disposeDate.slice(0, 10);
+  if (o.region && EV_CLAW_REGIONS.some(function(r){ return r.id === o.region; })) out.region = o.region;
+  if (typeof o.national === 'string' || typeof o.national === 'number') out.national = String(o.national == null ? '' : o.national).slice(0, 10);
+  if (typeof o.local === 'string' || typeof o.local === 'number') out.local = String(o.local == null ? '' : o.local).slice(0, 10);
+  out.type = (o.type === 'export' || o.type === 'scrap') ? o.type : 'domestic';
+  out.scope = o.scope === 'other' ? 'other' : 'same';
+  out.deduct = !!o.deduct;
+  out.force = !!o.force;
+  return out;
+}
+function saveEvClaw(){ try { LS.set(EV_CLAW_KEY, JSON.stringify(state.evClaw)); } catch(e){} }
+function buildEvClawRegions(){
+  var sel = $('#evClawRegion'); if (!sel) return;
+  sel.innerHTML = EV_CLAW_REGIONS.map(function(r){ return '<option value="' + esc(r.id) + '">' + esc(r.name) + ' · ' + esc(r.dept) + '</option>'; }).join('');
+}
+function evParseISO(s){
+  if (!s || typeof s !== 'string') return null;
+  var p = s.split('-'); if (p.length < 3) return null;
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return isNaN(d.getTime()) ? null : d;
+}
+function evAddYears(d, n){ return new Date(d.getFullYear() + n, d.getMonth(), d.getDate()); }
+function evClawAge(a, b){
+  var days = Math.floor((b.getTime() - a.getTime()) / 86400000);
+  if (days < 0) return null;
+  var months = Math.floor(days / 30);
+  if (days % 30 >= 15) months += 1;
+  return { days: days, months: months };
+}
+function evClawRate(table, m){
+  for (var i = 0; i < table.length; i++){ var t = table[i]; if (m >= t.min && m < t.max) return t.rate; }
+  return 0;
+}
+function evClawCalc(){
+  var c = state.evClaw || loadEvClaw();
+  var a = evParseISO(c.firstReg);
+  var b = evParseISO(c.disposeDate || todayStr()) || new Date();
+  if (!a) return { ok: false, reason: 'nodate', total: 0 };
+  if (b < a) return { ok: false, reason: 'before', total: 0 };
+  var age = evClawAge(a, b);
+  var months = age.months, days = age.days;
+  var nat = Math.max(0, num(c.national)), loc = Math.max(0, num(c.local));
+  var type = c.type || 'domestic', scope = c.scope || 'same';
+  var end2 = evAddYears(a, 2), end8 = evAddYears(a, 8);
+  var within2 = b < end2, within8 = b < end8;
+  var rate = 0, natBack = 0, locBack = 0, badge = '', st = 'ok', desc = '', dueYears = 2, dueDate = end2, typeLabel = '국내 매매/이전';
+  if (type === 'export'){
+    dueYears = 8; dueDate = end8; typeLabel = '수출 말소';
+    if (within8){
+      rate = evClawRate(EV_CLAW_EXPORT, months);
+      natBack = nat * rate / 100; locBack = loc * rate / 100;
+      badge = '⚠️ 수출·말소 환수 주의 (8년 미만)'; st = 'warn';
+      desc = '수출 말소 · 최초 등록 ' + months + '개월 경과 · 회수요율 ' + rate + '% → 국비 + 지방비에 적용';
+    } else { badge = '✅ 환수 면제 (의무운행 완료)'; desc = '수출 말소 의무운행기간(8년) 경과 — 환수 없음'; }
+  } else if (type === 'scrap'){
+    typeLabel = '폐차 말소';
+    if (within2){
+      rate = evClawRate(EV_CLAW_OTHER, months);
+      natBack = nat * rate / 100; locBack = loc * rate / 100;
+      badge = '🚨 환수 대상 (2년 미만)'; st = 'danger';
+      desc = '폐차 등 그 밖의 말소 · 최초 등록 ' + months + '개월 경과 · 회수요율 ' + rate + '% → 국비 + 지방비에 적용';
+    } else { badge = '✅ 환수 면제 (의무운행 완료)'; desc = '폐차 말소 의무운행기간(2년) 경과 — 환수 없음'; }
+  } else {
+    typeLabel = '국내 매매/이전';
+    if (within2){
+      rate = evClawRate(EV_CLAW_OTHER, months);
+      if (scope === 'other'){
+        natBack = 0; locBack = loc * rate / 100;
+        badge = '🚨 환수 대상 (2년 미만 · 지방비)'; st = 'danger';
+        desc = '국내 매매 · 타 시·도 판매 · 최초 등록 ' + months + '개월 경과 · 회수요율 ' + rate + '% → 지방비만 환수(국비 0)';
+      } else {
+        badge = '⚠️ 의무운행 승계 (2년 미만 · 환수 없음)'; st = 'warn';
+        desc = '국내 매매 · 같은 시·도 판매 → 매수자가 잔여 의무운행기간(최초등록 기준 2년) 승계 · 환수 없음(사전 판매승인 필요 여부 확인)';
+      }
+    } else { badge = '✅ 환수 면제 (의무운행 완료)'; desc = '국내 매매 의무운행기간(2년) 경과 — 환수 없음'; }
+  }
+  var total = round1(natBack + locBack);
+  var dday = Math.ceil((dueDate.getTime() - b.getTime()) / 86400000);
+  return { ok: true, months: months, days: days, rate: rate, natBack: round1(natBack), locBack: round1(locBack), total: total,
+    badge: badge, state: st, desc: desc, dday: dday, dueYears: dueYears, dueDate: dueDate, type: type, typeLabel: typeLabel, scope: scope,
+    within2: within2, within8: within8, nat: nat, loc: loc };
+}
+function evClawLineText(){
+  var r = evClawCalc();
+  if (!r.ok) return r.reason === 'before' ? '확인 불가 — 최초등록일이 처분일보다 늦습니다' : '미확인 — 최초등록일·보조금 입력 필요';
+  if (r.total > 0) return '환수 ' + fmt(r.total) + '만원 (국비 ' + fmt(r.natBack) + ' + 지방비 ' + fmt(r.locBack) + ' · ' + r.months + '개월 · ' + r.rate + '% · ' + r.typeLabel + ')';
+  if (r.type === 'domestic' && r.within2) return '환수 없음 — 의무운행 승계 (' + r.months + '개월 · 관내 매매)';
+  if (r.type === 'domestic' || r.type === 'scrap') return r.within2 ? '환수 없음 (회수요율 0%)' : '환수 면제 — ' + r.dueYears + '년 의무운행 완료';
+  return r.within8 ? '환수 없음 (회수요율 0%)' : '환수 면제 — ' + r.dueYears + '년 의무운행 완료';
+}
+function evClawRegionById(id){ for (var i = 0; i < EV_CLAW_REGIONS.length; i++) if (EV_CLAW_REGIONS[i].id === id) return EV_CLAW_REGIONS[i]; return EV_CLAW_REGIONS[0]; }
+function evSetText(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
+function renderEvClaw(){
+  if (!state.evClaw) state.evClaw = loadEvClaw();
+  var c = state.evClaw, d = state.draft || {};
+  var isEv = d.fuel === '전기차';
+  var show = isEv || c.force;
+  var box = $('#evClawBox'), mini = $('#btnEvClawOpen');
+  if (!box) return;
+  box.hidden = !show;
+  if (mini) mini.hidden = show;
+  if (!show) return;
+  var ae = document.activeElement;
+  var f = $('#evClawFirst'); if (f && f !== ae) f.value = c.firstReg || '';
+  var ds = $('#evClawDispose'); if (ds && ds !== ae) ds.value = c.disposeDate || todayStr();
+  var rg = $('#evClawRegion'); if (rg && rg !== ae) rg.value = c.region || '인천';
+  var nEl = $('#evClawNational'); if (nEl && nEl !== ae) nEl.value = c.national || '';
+  var lEl = $('#evClawLocal'); if (lEl && lEl !== ae) lEl.value = c.local || '';
+  $$('#evClawType [data-evclaw-type]').forEach(function(b){ var on = b.getAttribute('data-evclaw-type') === (c.type || 'domestic'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $$('#evClawScope [data-evclaw-scope]').forEach(function(b){ var on = b.getAttribute('data-evclaw-scope') === (c.scope || 'same'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  var sw = $('#evClawScopeWrap'); if (sw) sw.hidden = (c.type || 'domestic') !== 'domestic';
+  var dc = $('#evClawDeduct'); if (dc) dc.checked = !!c.deduct;
+
+  var r = evClawCalc();
+  var badge = $('#evClawBadge');
+  var resBox = $('#evClawResult');
+  var ageEl = $('#evClawAge');
+  if (!r.ok){
+    if (badge){ badge.textContent = r.reason === 'before' ? '날짜 확인' : '날짜 입력'; badge.className = 'evclaw-badge'; }
+    if (resBox) resBox.setAttribute('data-state', '');
+    evSetText('evClawTotal', '0'); evSetText('evClawNatBack', '0'); evSetText('evClawLocBack', '0');
+    evSetText('evClawDesc', r.reason === 'before' ? '최초 등록일이 처분 예정일보다 늦습니다. 날짜를 다시 확인해 주세요.' : '최초 등록일과 보조금을 입력하면 환수액이 자동 계산됩니다.');
+    if (ageEl) ageEl.textContent = r.reason === 'before' ? '날짜 확인' : '최초 등록일 입력';
+  } else {
+    if (badge){ badge.textContent = r.badge; badge.className = 'evclaw-badge ' + r.state; }
+    if (resBox) resBox.setAttribute('data-state', r.state);
+    evSetText('evClawTotal', fmt(r.total)); evSetText('evClawNatBack', fmt(r.natBack)); evSetText('evClawLocBack', fmt(r.locBack));
+    evSetText('evClawDesc', r.desc);
+    if (ageEl) ageEl.textContent = r.months + '개월 · ' + r.dueYears + '년 의무 ' + (r.dday > 0 ? 'D-' + r.dday : (r.dday === 0 ? 'D-day' : 'D+' + Math.abs(r.dday)));
+  }
+
+  // 관할 지자체 카드
+  var reg = evClawRegionById(c.region || '인천');
+  evSetText('evClawGovDept', reg.dept); evSetText('evClawGovName', reg.name);
+  evSetText('evClawGovTelTxt', reg.telTxt || reg.tel);
+  var tel = $('#evClawGovTel'); if (tel) tel.setAttribute('href', 'tel:' + String(reg.tel || '').replace(/[^0-9+]/g, ''));
+  evSetText('evClawGovNote', reg.note || ('출처: 무공해차 통합누리집 2026 전기승용 문의처 · ' + reg.name + ' 담당부서'));
+
+  // 매입가 반영 경고
+  var imp = $('#evClawImpact');
+  if (imp){
+    if (!r.ok || !c.deduct || !(r.total > 0)){ imp.hidden = true; }
+    else {
+      var res = state.result || computeResult(d, getSet());
+      var marginAdj = round1(res.margin - r.total);
+      var maxBuyAdj = Math.max(0, round1(res.maxBuy - r.total));
+      var buyAdj = Math.max(0, round1(num(d.buy) - r.total));
+      var rateAdj = res.sale > 0 ? pct1(marginAdj / res.sale * 100) : '0.0';
+      imp.hidden = false;
+      imp.innerHTML = '⚠️ 환수 <b class="neg">' + fmt(r.total) + '만원</b> 반영 시 — 예상 순마진 <b>' + fmt(res.margin) + '만원</b> → <b class="' + (marginAdj >= 0 ? 'pos' : 'neg') + '">' + fmt(marginAdj) + '만원</b> (마진율 ' + pct1(res.marginRate) + '% → ' + rateAdj + '%)<br>최대 권장 매입가 <b>' + fmt(res.maxBuy) + '만원</b> → <b>' + fmt(maxBuyAdj) + '만원</b> · 현재 매입가 ' + fmt(num(d.buy)) + '만원 반영 시 <b>' + fmt(buyAdj) + '만원</b>';
+    }
+  }
+}
+function evClawInput(el){
+  if (!state.evClaw) state.evClaw = loadEvClaw();
+  var k = el.getAttribute('data-evclaw-input');
+  var v = String(el.value || '');
+  if (k === 'national' || k === 'local'){
+    var raw = v.replace(/[^0-9.]/g, '');
+    var ps = raw.split('.'); if (ps.length > 2) raw = ps[0] + '.' + ps.slice(1).join('');
+    if (raw !== el.value) el.value = raw;
+    v = raw;
+  }
+  state.evClaw[k] = v;
+  saveEvClaw();
+  renderEvClaw();
+}
+
 function render(){
   applyAutoPrice();
   syncAuto();
@@ -4294,6 +4637,7 @@ function render(){
   renderDamage();
   syncTags();
   renderBizSummaries();
+  try { renderEvClaw(); } catch(e){}
   try { renderStep1(); } catch(e){}
   try { renderTradeInWorks(); } catch(e){}
 }
@@ -6142,6 +6486,7 @@ function calcReportBody(){
     + kvRow('차종', esc([d.brand, d.model, d.trim].filter(Boolean).join(' ') || '—'))
     + kvRow('연식 · 주행거리', esc(String(d.year) + '년식 · ' + fmtInt(d.mileage) + 'km'))
     + kvRow('유종 · 배기량 · 지역', esc([d.fuel || '—', num(d.cc) > 0 ? fmtInt(d.cc) + 'cc' : '', d.region || ''].filter(Boolean).join(' · ')))
+    + (d.fuel === '전기차' ? kvRow('전기차 보조금 환수 (참고)', esc(evClawLineText() + ((state.evClaw && state.evClaw.deduct) ? ' · 매입가 반영 권장' : ''))) : '')
     + '</table>';
   var by = getByYear();
   var e = (by && byYearMatches(d, by)) ? readByYearEntry(by, d.year) : null;
@@ -6478,6 +6823,7 @@ function handleBind(el){
 function onInput(e){
   var el = e.target;
   if (!el || !el.getAttribute) return;
+  if (el.hasAttribute('data-evclaw-input')) { evClawInput(el); return; }
   if (el.hasAttribute('data-biz-input')) { handleBizInput(el); return; }
   if (el.hasAttribute('data-bind')) { handleBind(el); return; }
   if (el.hasAttribute('data-goods-amt')) {
@@ -6517,6 +6863,7 @@ function onInput(e){
 function onChange(e){
   var el = e.target;
   if (!el || !el.getAttribute) return;
+  if (el.id === 'evClawDeduct') { state.evClaw.deduct = !!el.checked; saveEvClaw(); renderEvClaw(); return; }
   if (el.hasAttribute('data-opt')) { setLookupOpt(el.getAttribute('data-opt'), el.checked); renderLookupOptsMeta(); return; }
   if (el.hasAttribute('data-owner-opt')) { setOwnerOpt(el.getAttribute('data-owner-opt'), el.checked); return; }
   if (el.id === 'inRegDoc' || el.id === 'inRegDocCam') { var rdf = el.files && el.files[0] ? el.files[0] : null; el.value = ''; handleRegDocFile(rdf); return; }
@@ -6574,6 +6921,12 @@ function onChange(e){
 function onClick(e){
   var t = e.target;
   if (!t || !t.closest) return;
+
+  if (t.closest('#btnEvClawOpen')) { state.evClaw.force = true; saveEvClaw(); renderEvClaw(); return; }
+  var evType = t.closest('[data-evclaw-type]');
+  if (evType) { state.evClaw.type = evType.getAttribute('data-evclaw-type'); saveEvClaw(); renderEvClaw(); return; }
+  var evScope = t.closest('[data-evclaw-scope]');
+  if (evScope) { state.evClaw.scope = evScope.getAttribute('data-evclaw-scope'); saveEvClaw(); renderEvClaw(); return; }
 
   var cmBtn = t.closest('[data-calcmode]');
   if (cmBtn) { switchCalcMode(cmBtn.getAttribute('data-calcmode')); return; }
@@ -9551,6 +9904,8 @@ function boot(){
   buildGoods();
   buildHistory();
   buildEv();
+  state.evClaw = loadEvClaw();
+  buildEvClawRegions();
 
   var loaded = loadDraft();
   var isNew = !loaded;
@@ -9638,7 +9993,8 @@ function boot(){
     computeAutoPrice: computeAutoPrice, autoBadgePlain: autoBadgePlain, getByYear: getByYear, byYearMatches: byYearMatches,
     getProfiles: getProfiles, getProfile: getProfile, loadRecords: loadRecords, marketSummaryText: marketSummaryText,
     calcReportBody: calcReportBody, marketReportBody: marketReportBody, listSummaryText: listSummaryText, listCsvText: listCsvText,
-    regChecklistText: regChecklistText, autoRecoBuy: autoRecoBuy, printDocHtml: printDocHtml, autoClassOf: autoClassOf
+    regChecklistText: regChecklistText, autoRecoBuy: autoRecoBuy, printDocHtml: printDocHtml, autoClassOf: autoClassOf,
+    evClawCalc: evClawCalc, evClawLineText: evClawLineText
   };
   window.BPS_APP = {
     calc: bpsCalc, toInput: bpsToInput, normalizeDraft: normalizeBpsDraft,
