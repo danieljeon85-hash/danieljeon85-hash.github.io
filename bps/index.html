@@ -165,8 +165,11 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   .info-grid{ display:grid; grid-template-columns:1fr; gap:14px; align-items:start; }
 }
 @media (min-width:1024px){
-  .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
-  .grid > .app:last-child:nth-child(odd){ grid-column:auto; }
+  .grid{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+  .grid > .app{ grid-column:span 2; }
+  .grid > .app:last-child:nth-child(odd){ grid-column:span 2; }
+  .grid > .app:nth-last-child(2):nth-child(3n+1),
+  .grid > .app:last-child:nth-child(3n+2){ grid-column:span 3; }
   .info-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .portal{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:24px; align-items:center; padding:18px 22px; }
   .portal h3{ grid-column:1; }
@@ -189,8 +192,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <main class="wrap">
 
   <section class="hero">
-    <h2>BMW · MINI BPS 3종 데스크 · 현황판 · 고객 문의·케어</h2>
-    <p>매입·판매·입찰 업무를 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
+    <h2>BMW · MINI BPS 3종 데스크 · 현황판 · 매물 링크 · 고객 케어</h2>
+    <p>매입·판매·입찰 업무와 매물 1페이지·출고 고객 케어까지 한 곳에서. 아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b>하면 앱 아이콘으로 바로 열려요. 기록은 <b>이 기기(브라우저)에만</b> 저장됩니다.</p>
   </section>
 
   <section class="card portal" aria-label="파트너 포털 원탭 링크 복사">
@@ -303,6 +306,40 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
         <li>현장 저장용 카드 이미지 (1080×1920)</li>
       </ul>
       <span class="go">사고 케어 열기 →</span>
+    </a>
+
+    <a class="app cobalt" href="./car/">
+      <div class="app-top">
+        <span class="app-ico solid-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4.5 15.5v-3.8l1.8-4.4A2 2 0 0 1 8.1 6h7.8a2 2 0 0 1 1.8 1.3l1.8 4.4v3.8"/><path d="M3.5 15.5h17"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg>
+        </span>
+        <span class="app-tag blue">판매 1페이지</span>
+      </div>
+      <h3>매물 1페이지<br>스피드 링크</h3>
+      <p>차량 1대를 한 페이지로 — 상태·사진·구매방식별 견적·서류·예약·출고·심사 요청까지.</p>
+      <ul>
+        <li>차량번호·모델명 검색 · 신규 매물 직접 입력</li>
+        <li>운용·금융리스 / 할부·현금 즉시 견적 · PDF</li>
+        <li>실차 예약 문자 · BMW 파이낸셜 심사 요청</li>
+      </ul>
+      <span class="go">매물 링크 열기 →</span>
+    </a>
+
+    <a class="app cobalt" href="./concierge/">
+      <div class="app-top">
+        <span class="app-ico solid-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 3.5C19 15.7 12 20 12 20z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+        </span>
+        <span class="app-tag green">출고 고객</span>
+      </div>
+      <h3>My Concierge<br>출고 고객 케어</h3>
+      <p>출고 고객 전용 6타일 케어 — 정비·사고·경고등·매각·보험·FAQ를 한 화면에서.</p>
+      <ul>
+        <li>정비·사고차 예약 / 긴급 사고 대처 / 경고등 사진 문의</li>
+        <li>내 차 매각·기변 문의</li>
+        <li>8개사 보험 비교·갱신 연결 · 서류·옵션 FAQ</li>
+      </ul>
+      <span class="go">My Concierge 열기 →</span>
     </a>
 
   </section>

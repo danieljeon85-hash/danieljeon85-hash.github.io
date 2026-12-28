@@ -142,6 +142,43 @@ svg.ico{ fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round
 .hero-switch-label{ font-size:11px; color:#93A8C4; font-weight:650; margin-right:2px; white-space:nowrap; }
 .sw-pill{ font-size:11.5px; font-weight:700; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:#C9D8EB; white-space:nowrap; transition:background .15s, color .15s; }
 .sw-pill.on{ background:#fff; border-color:#fff; color:var(--navy); }
+.sw-pill{ max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+/* Seller controls: live search + 신규 매물 직접 입력 (매물 전환 바 안) */
+.hero-switch{ flex-direction:column; align-items:stretch; gap:8px; }
+.sw-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.sw-pills{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.search-wrap{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+.search-box{ display:flex; align-items:center; gap:7px; height:42px; padding:0 10px 0 12px; border-radius:12px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); min-width:0; transition:border-color .15s, background .15s, box-shadow .15s; }
+.search-box:focus-within{ border-color:#7FB0F2; background:rgba(255,255,255,.13); box-shadow:0 0 0 3px rgba(127,176,242,.18); }
+.search-box .ico{ width:16px; height:16px; color:#9FB6D4; flex:none; }
+.search-box input{ flex:1; min-width:0; height:100%; background:transparent; border:0; outline:none; color:#F7FAFF; font-size:16px; font-family:inherit; font-weight:600; letter-spacing:-.01em; padding:0; -webkit-appearance:none; appearance:none; }
+.search-box input::placeholder{ color:#93A8C4; font-weight:500; font-size:12.5px; opacity:1; }
+.search-box input::-webkit-search-cancel-button{ display:none; }
+.search-clear{ width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.12); color:#D5E1F0; display:grid; place-items:center; flex:none; font-size:12px; line-height:1; }
+.search-results{ display:flex; flex-direction:column; gap:5px; background:#fff; border-radius:12px; padding:6px; max-height:248px; overflow:auto; box-shadow:0 14px 30px -16px rgba(0,0,0,.45); }
+.sr-head{ padding:3px 8px 2px; font-size:10.5px; font-weight:750; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+.sr-item{ display:flex; align-items:center; gap:9px; width:100%; text-align:left; padding:8px 9px; border-radius:9px; background:var(--gray); min-width:0; }
+.sr-item:active{ background:var(--cobalt-weak); }
+.sr-item.on{ background:var(--cobalt-weak); }
+.sr-badge{ font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#fff; color:var(--cobalt-ink); border:1px solid #C4D9F7; flex:none; white-space:nowrap; }
+.sr-badge.custom{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.sr-t{ flex:1; min-width:0; }
+.sr-t b{ display:block; font-size:13px; font-weight:750; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sr-t span{ display:block; font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sr-p{ font-size:12px; font-weight:750; color:var(--cobalt-ink); white-space:nowrap; flex:none; }
+.sr-empty{ padding:10px; font-size:12px; color:var(--muted); font-weight:600; text-align:center; line-height:1.55; }
+.add-car-btn{ align-self:flex-start; display:inline-flex; align-items:center; height:36px; padding:0 12px; border-radius:10px; background:#fff; color:var(--navy); font-size:12px; font-weight:750; white-space:nowrap; transition:transform .12s ease-out, background .12s; }
+.add-car-btn:active{ transform:scale(.97); background:var(--gray); }
+.hero-switch-note{ font-size:10.5px; color:#8FA4C0; font-weight:550; line-height:1.4; }
+
+/* 직접 입력 sheet */
+.req{ font-size:10px; font-weight:750; color:var(--cobalt-ink); background:var(--cobalt-weak); padding:1px 6px; border-radius:999px; margin-left:4px; }
+.seg{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.seg-btn{ min-height:46px; padding:0 6px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:700; color:var(--sub); white-space:nowrap; }
+.seg-btn.on{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.add-hint{ margin-top:6px; font-size:11px; color:var(--muted); font-weight:600; }
+.add-note{ margin-top:10px; font-size:11px; color:var(--muted); line-height:1.55; }
+.link-pill.armed{ background:#FDECEB; border-color:#F3C1BC; color:#B42318; }
 
 /* ───────── Bento ───────── */
 .bento{ display:flex; flex-direction:column; gap:12px; }
@@ -519,7 +556,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     </div>
     <div class="hero-body">
       <div class="hero-eyebrow">
-        <span class="chip sample">샘플 매물 (실입고 시 교체)</span>
+        <span class="chip sample" id="heroKindChip">샘플 매물 (실입고 시 교체)</span>
         <span class="chip pillar">BPS 판매</span>
         <span class="chip avail-lease" id="heroAvail">리스 전용</span>
       </div>
@@ -543,10 +580,21 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         </a>
       </div>
     </div>
-    <div class="hero-switch" role="group" aria-label="샘플 매물 전환">
-      <span class="hero-switch-label">샘플 매물</span>
-      <button type="button" class="sw-pill on" data-car="g60-520i">01 · 520i M 스포츠</button>
-      <button type="button" class="sw-pill" data-car="mini-countryman">02 · 컨트리맨 S</button>
+    <div class="hero-switch" role="group" aria-label="매물 전환 · 검색">
+      <div class="sw-row">
+        <span class="hero-switch-label">매물</span>
+        <div class="sw-pills" id="swPills" role="group" aria-label="매물 전환"></div>
+      </div>
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="carSearch" type="search" placeholder="차량번호 · 모델명 검색 (예: 12가 3456, 520i, 컨트리맨)" aria-label="차량번호 · 모델명 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" class="search-clear" id="carSearchClear" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <button type="button" class="add-car-btn" id="addCarBtn">+ 신규 매물 직접 입력</button>
+      </div>
+      <p class="hero-switch-note" id="carCountNote">현재 샘플 2대 · 1월 입사 후 재고표 자동 연동</p>
     </div>
   </section>
 
@@ -601,7 +649,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         <span class="gal-zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>크게 보기</span>
       </button>
       <div class="gal-thumbs" id="galThumbs"></div>
-      <p class="gal-cap">샘플 이미지 (실입고 시 실제 차량 사진으로 교체)</p>
+      <p class="gal-cap" id="galCap">샘플 이미지 (실입고 시 실제 차량 사진으로 교체)</p>
       <div class="gal-links" id="galLinks" aria-label="외부 광고 링크"></div>
     </section>
 
@@ -751,6 +799,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         </div>
         <p class="seller-msg" id="sellerMsg"></p>
         <p class="schema-note"><b>데이터 연결 준비 완료</b> — 재고표 자동 연동 · 미반영 신입고 차량 URL/수동 불러오기 지원 (1월 실연동)</p>
+        <button type="button" class="link-pill" id="delCustomBtn" hidden>이 직접 입력 매물 삭제</button>
       </div>
       <button type="button" class="seller-btn" id="sellerCopy">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
@@ -825,6 +874,50 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         <a class="btn line span2" id="rvSms" href="sms:">문자로 바로 보내기</a>
       </div>
       <p class="privacy">고객명·연락처는 저장되지 않으며, 담당 매니저 번호와 심사 상태만 이 기기에 저장됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 신규 매물 직접 입력 sheet (localStorage) -->
+<div class="sheet-back" id="addSheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="sheet-head">
+      <div>
+        <span class="sheet-eyebrow">직접 입력 · 이 기기에 저장</span>
+        <h2 id="addTitle">신규 매물 직접 입력</h2>
+      </div>
+      <button type="button" class="sheet-close" id="addClose" aria-label="닫기">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field"><label for="acName">차명 <span class="req">필수</span></label><input id="acName" type="text" autocomplete="off" placeholder="예: BMW 530i M 스포츠" maxlength="60"></div>
+      <div class="fields2">
+        <div class="field"><label for="acPlate">차량번호</label><input id="acPlate" type="text" autocomplete="off" placeholder="12가 3456" maxlength="16"></div>
+        <div class="field"><label for="acYear">연식</label><input id="acYear" type="text" inputmode="numeric" autocomplete="off" placeholder="2024" maxlength="4"></div>
+      </div>
+      <div class="fields2">
+        <div class="field"><label for="acMile">주행거리 (km)</label><input id="acMile" type="text" inputmode="numeric" autocomplete="off" placeholder="21,400" maxlength="9"></div>
+        <div class="field"><label for="acPrice">가격 (만원) <span class="req">필수</span></label><input id="acPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="5980" maxlength="9"></div>
+      </div>
+      <p class="add-hint" id="acPriceHint">만원 단위로 입력 (예: 5980 → 5,980만 원)</p>
+      <div class="fields2">
+        <div class="field"><label for="acExt">외장</label><input id="acExt" type="text" autocomplete="off" placeholder="미드나잇 네이비" maxlength="30"></div>
+        <div class="field"><label for="acInt">내장</label><input id="acInt" type="text" autocomplete="off" placeholder="블랙 베가자 레더" maxlength="30"></div>
+      </div>
+      <div class="field">
+        <label>구매 조건</label>
+        <div class="seg" role="radiogroup" aria-label="구매 조건">
+          <button type="button" class="seg-btn on" data-lease="1" role="radio" aria-checked="true">리스 전용</button>
+          <button type="button" class="seg-btn" data-lease="0" role="radio" aria-checked="false">리스 · 현금 · 할부 가능</button>
+        </div>
+      </div>
+      <div class="field"><label for="acEncar">엔카 광고 URL <span class="opt">선택</span></label><input id="acEncar" type="url" inputmode="url" autocomplete="off" placeholder="https://www.encar.com/..." maxlength="500"></div>
+      <p class="add-note">저장하면 7개 섹션 매물 페이지가 바로 만들어지고 이 기기에 기억돼요. 복사한 링크에는 매물 정보가 함께 담겨 다른 휴대폰에서도 열립니다.</p>
+      <div class="resv-btns">
+        <button type="button" class="btn navy span2" id="addSave">저장하고 매물 페이지 열기</button>
+        <button type="button" class="btn line span2" id="addCancel">취소</button>
+      </div>
     </div>
   </div>
 </div>
@@ -940,6 +1033,132 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
       }
     }
   };
+
+  /* ═════════════════════════════════════════════════════════
+     직접 입력 매물 (localStorage · 공유 링크에 데이터 포함)
+     ═════════════════════════════════════════════════════════ */
+  var CUSTOM_KEY = 'fdp:car:custom:v1';
+  var PLACEHOLDER_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><radialGradient id="g" cx="100%" cy="0%" r="90%"><stop offset="0" stop-color="#1C69D4" stop-opacity=".42"/><stop offset=".62" stop-color="#1C69D4" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="900" fill="#122B4F"/><rect width="1200" height="900" fill="url(#g)"/><g fill="none" stroke="#7FB0F2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M250 560h700l-46-128-102-118H520L398 432z"/><circle cx="420" cy="598" r="56"/><circle cx="780" cy="598" r="56"/></g><text x="600" y="700" text-anchor="middle" font-family="Pretendard,Apple SD Gothic Neo,sans-serif" font-size="42" font-weight="700" fill="#B7C7DD">실사 사진 준비 중</text></svg>');
+
+  function norm(s) { return String(s || '').toLowerCase().replace(/[\s\-\(\)]/g, ''); }
+  function priceLabel(n) {
+    var man = Math.round(n / 10000);
+    if (man >= 10000) {
+      var eok = Math.floor(man / 10000), rest = man % 10000;
+      return eok.toLocaleString('ko-KR') + '억' + (rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
+    return man.toLocaleString('ko-KR') + '만 원';
+  }
+  function toB64Url(str) {
+    var b = btoa(unescape(encodeURIComponent(str)));
+    return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function fromB64Url(s) {
+    s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function loadCustomData() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter(function (d) { return d && d.id && d.name; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveCustomData(arr) {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(arr)); return true; } catch (e) { return false; }
+  }
+  function sanitizeCustomData(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var name = String(raw.name || '').trim();
+    var price = Math.round(Number(raw.price) || 0);
+    if (!name || !(price > 0)) return null;
+    var encar = String(raw.encarUrl || '').trim();
+    if (!/^https?:\/\//i.test(encar)) encar = '';
+    var id = String(raw.id || '');
+    if (!/^c-[a-z0-9]{4,12}$/i.test(id)) id = 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
+    return {
+      id: id,
+      name: name.slice(0, 60),
+      plate: String(raw.plate || '').trim().slice(0, 16),
+      year: String(raw.year || '').replace(/[^0-9]/g, '').slice(0, 4),
+      mileage: Math.max(0, Math.round(Number(raw.mileage) || 0)),
+      price: price,
+      ext: String(raw.ext || '').trim().slice(0, 30),
+      int: String(raw.int || '').trim().slice(0, 30),
+      leaseOnly: !!raw.leaseOnly,
+      encarUrl: encar.slice(0, 500)
+    };
+  }
+  function buildCustomCar(d) {
+    var y = String(d.year || '');
+    if (y.length === 2) y = '20' + y;
+    var yearStr = y ? y + '년식' : '연식 미입력';
+    var kmStr = d.mileage > 0 ? d.mileage.toLocaleString('ko-KR') + ' km' : '주행거리 미입력';
+    var ext = d.ext || '외장 미입력';
+    var int = d.int || '내장 미입력';
+    var subParts = [];
+    if (y) subParts.push(yearStr);
+    if (d.mileage > 0) subParts.push(kmStr);
+    if (d.ext || d.int) subParts.push([d.ext, d.int].filter(Boolean).join(' / '));
+    var avail = d.leaseOnly ? ['lease_op', 'lease_fin'] : ['lease_op', 'lease_fin', 'installment', 'cash'];
+    var availBadge = d.leaseOnly ? '리스 전용' : '리스·현금·할부 가능';
+    return {
+      id: d.id, custom: true, data: d,
+      name: d.name, short: d.name,
+      sub: subParts.join(' · ') || '직접 입력 매물',
+      year: yearStr, yearSub: '',
+      mileage: kmStr, mileageSub: d.plate ? '차량번호 ' + d.plate : '차량번호 미입력',
+      ext: ext, int: int,
+      warranty: '실차 확인', warrantySub: '+ BPS 보증 1년 · 2만 km',
+      checks: [
+        availBadge + ' · 조건 상담 환영',
+        d.plate ? '차량번호 ' + d.plate : '차량번호 미입력 · 실차 확인 시 안내',
+        '사고유무·성능기록부는 실차 확인 시 함께 안내'
+      ],
+      accHeadline: '실차 확인 후 안내',
+      accSub: '성능·상태 점검기록부 실차 확인 시 제공',
+      accRows: [
+        ['보험이력', '확인 후 기재'],
+        ['교환 · 판금', '확인 후 기재'],
+        ['성능 점검', '실차 확인 시 제공'],
+        ['보증', 'BPS 보증 1년 · 2만 km']
+      ],
+      images: [{ src: PLACEHOLDER_IMG, alt: d.name + ' 실사 사진 준비 중', kind: 'ext' }],
+      price: d.price,
+      priceLabel: priceLabel(d.price),
+      plate: d.plate || '미입력',
+      encarUrl: d.encarUrl || null,
+      officialUrl: null,
+      available: avail,
+      availBadge: availBadge,
+      leaseOnly: !!d.leaseOnly,
+      heroTags: [availBadge, '직접 입력 매물', '실사 사진 준비 중'],
+      delivery: {
+        badge: '출고 일정 협의', tone: 'blue',
+        sub: '실차 확인 후 출고 가능 시기를 안내드립니다.',
+        steps: [
+          ['실차 확인 · 시승', '약 30분'],
+          ['계약 · 서류 · 심사', '당일 ~ 1일'],
+          ['등록 · 보험 · 출고', '일정 협의']
+        ]
+      }
+    };
+  }
+  function registerCustoms(list) {
+    for (var i = 0; i < list.length; i++) {
+      var d = sanitizeCustomData(list[i]);
+      if (d) CARS[d.id] = buildCustomCar(d);
+    }
+  }
+  function carQuery(c) {
+    var q = '?id=' + encodeURIComponent(c.id);
+    if (c.custom && c.data) {
+      var d = c.data;
+      q += '&d=' + toB64Url(JSON.stringify({ id: d.id, name: d.name, plate: d.plate, year: d.year, mileage: d.mileage, price: d.price, ext: d.ext, int: d.int, leaseOnly: d.leaseOnly, encarUrl: d.encarUrl }));
+    }
+    return q;
+  }
+  function carUrl(c) { return BASE_URL + carQuery(c); }
 
   /* ═════════════════════════════════════════════════════════
      필요 서류 · 심사 서류 (BMW 파이낸셜 서비스 공식 구비서류 기준 + 현금)
@@ -1107,7 +1326,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
      Reply copy for Daniel
      ═════════════════════════════════════════════════════════ */
   function replyText(c) {
-    return '안녕하세요, 문의하신 ' + c.name + ' 상세·사진·견적·실차 예약 한곳에 정리해 드렸습니다! 👉 ' + BASE_URL + '?id=' + c.id;
+    return '안녕하세요, 문의하신 ' + c.name + ' 상세·사진·견적·실차 예약 한곳에 정리해 드렸습니다! 👉 ' + carUrl(c);
   }
 
   /* ═════════════════════════════════════════════════════════
@@ -1134,9 +1353,16 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
 
     document.title = c.name + ' — 매물 상세 | BMW · MINI BPS 전영진 과장';
 
+    // kind chip · gallery caption · custom delete button
+    var hk = $('heroKindChip');
+    if (hk) hk.textContent = c.custom ? '직접 입력 매물' : '샘플 매물 (실입고 시 교체)';
+    var gc = $('galCap');
+    if (gc) gc.textContent = c.custom ? '직접 입력 매물 · 실사 사진 준비 중 (실제 사진은 추후 교체)' : '샘플 이미지 (실입고 시 실제 차량 사진으로 교체)';
+    var delBtn = $('delCustomBtn');
+    if (delBtn) { delBtn.hidden = !c.custom; disarmDel(); }
+
     // switch pills
-    var sw = document.querySelectorAll('.sw-pill');
-    for (var i = 0; i < sw.length; i++) sw[i].classList.toggle('on', sw[i].getAttribute('data-car') === c.id);
+    renderSwitchPills();
 
     // 01
     $('fYear').textContent = c.year; $('fYearSub').textContent = c.yearSub;
@@ -1195,7 +1421,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
         b.classList.toggle('on', state.mode === 'installment' || state.mode === 'cash');
         b.disabled = !hasInst;
         b.setAttribute('aria-selected', (state.mode === 'installment' || state.mode === 'cash') ? 'true' : 'false');
-        if (!hasInst) b.title = '이 차량은 리스 전용 매물입니다';
+        if (!hasInst) b.title = '이 차량은 리스 전용 매물입니다'; else b.removeAttribute('title');
       } else {
         b.classList.toggle('on', state.mode === m);
         b.disabled = c.available.indexOf(m) === -1;
@@ -1416,7 +1642,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     renderQuote();
     renderDocs();
     if (updateUrl) {
-      try { history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id)); } catch (e) { }
+      try { history.replaceState(null, '', location.pathname + carQuery(car())); } catch (e) { }
     }
   }
 
@@ -1437,6 +1663,12 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     $('galCntAll').textContent = imgs.length;
     $('galCntExt').textContent = extN;
     $('galCntInt').textContent = intN;
+    var extTab = document.querySelector('.gal-tab[data-gal="ext"]');
+    var intTab = document.querySelector('.gal-tab[data-gal="int"]');
+    if (extTab) extTab.hidden = extN === 0;
+    if (intTab) intTab.hidden = intN === 0;
+    if (state.galTab === 'ext' && extN === 0) state.galTab = 'all';
+    if (state.galTab === 'int' && intN === 0) state.galTab = 'all';
     var tabs = document.querySelectorAll('.gal-tab');
     for (var t = 0; t < tabs.length; t++) {
       var on = tabs[t].getAttribute('data-gal') === state.galTab;
@@ -1444,6 +1676,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
       tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
     }
     var list = galList();
+    if (!list.length) list = imgs;
     if (state.galIndex >= list.length) state.galIndex = 0;
     if (state.galIndex < 0) state.galIndex = 0;
     var cur = list[state.galIndex] || imgs[0];
@@ -1464,6 +1697,13 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     var c = car();
     var arrow = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
     var html = '';
+    if (c.custom) {
+      if (c.encarUrl) html += '<a class="link-pill" href="' + esc(c.encarUrl) + '" target="_blank" rel="noopener">엔카 광고 보기 ' + arrow + '</a>';
+      $('galLinks').innerHTML = html;
+      $('galLinks').hidden = !html;
+      return;
+    }
+    $('galLinks').hidden = false;
     if (c.encarUrl) html += '<a class="link-pill" href="' + esc(c.encarUrl) + '" target="_blank" rel="noopener">SK엔카 광고 보기 ' + arrow + '</a>';
     else html += '<button type="button" class="link-pill off" data-adlink="encar">SK엔카 광고 보기 ' + arrow + '<span class="lp-off">입사 후 실광고 URL 연결</span></button>';
     if (c.officialUrl) html += '<a class="link-pill" href="' + esc(c.officialUrl) + '" target="_blank" rel="noopener">공식 광고 보기 ' + arrow + '</a>';
@@ -1542,7 +1782,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
       lines.push('성함: ' + nm);
       lines.push('연락처: ' + ph);
     }
-    lines.push('링크: ' + BASE_URL + '?id=' + c.id);
+    lines.push('링크: ' + carUrl(c));
     return lines.join('\n');
   }
   function renderResvSummary() {
@@ -1632,7 +1872,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
       '• ' + downTxt + ' / 기간 ' + (isCash ? '—' : state.months + '개월') + ' / ' + q.lab + ' ' + q.big,
       '• 고객: ' + (nm || '(성함 미입력)') + ' / ' + (ph || '(연락처 미입력)'),
       '• 필요서류: ' + d.label + ' · ' + OWNER_LABEL[state.owner] + ' ' + items.length + '종 (발급 3개월 이내)',
-      '• 견적 링크: ' + BASE_URL + '?id=' + c.id
+      '• 견적 링크: ' + carUrl(c)
     ].join('\n');
   }
   function updateRvSms() {
@@ -1673,15 +1913,15 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
       '<div class="ps-car">' +
         '<h1>' + esc(c.name) + '</h1>' +
         '<div class="sub">' + esc(c.sub) + '</div>' +
-        '<span class="ps-tag">샘플 매물 (실입고 시 교체) · ' + esc(c.availBadge) + '</span>' +
+        '<span class="ps-tag">' + (c.custom ? '직접 입력 매물' : '샘플 매물 (실입고 시 교체)') + ' · ' + esc(c.availBadge) + '</span>' +
       '</div>' +
       '<div class="ps-grid">' +
-        '<div class="ps-kv"><span class="k">연식</span><span class="v">' + esc(c.year + ' · ' + c.yearSub) + '</span></div>' +
-        '<div class="ps-kv"><span class="k">차량번호</span><span class="v">' + esc(c.plate) + ' (샘플)</span></div>' +
+        '<div class="ps-kv"><span class="k">연식</span><span class="v">' + esc(c.year + (c.yearSub ? ' · ' + c.yearSub : '')) + '</span></div>' +
+        '<div class="ps-kv"><span class="k">차량번호</span><span class="v">' + esc(c.plate + (c.custom ? '' : ' (샘플)')) + '</span></div>' +
         '<div class="ps-kv"><span class="k">주행거리</span><span class="v">' + esc(c.mileage) + '</span></div>' +
         '<div class="ps-kv"><span class="k">외장 / 내장</span><span class="v">' + esc(c.ext + ' / ' + c.int) + '</span></div>' +
-        '<div class="ps-kv"><span class="k">보증</span><span class="v">' + esc(c.warranty + ' · BPS 보증 1년 2만 km') + '</span></div>' +
-        '<div class="ps-kv"><span class="k">사고유무</span><span class="v">' + esc(c.accHeadline + ' · ' + c.accSub) + '</span></div>' +
+        '<div class="ps-kv"><span class="k">보증</span><span class="v">' + esc(c.warranty + (c.custom ? '' : ' · BPS 보증 1년 2만 km')) + '</span></div>' +
+        '<div class="ps-kv"><span class="k">사고유무</span><span class="v">' + esc(c.accHeadline + (c.accSub ? ' · ' + c.accSub : '')) + '</span></div>' +
         '<div class="ps-kv"><span class="k">출고</span><span class="v">' + esc(c.delivery.badge) + '</span></div>' +
       '</div>' +
       '<div class="ps-sec">' +
@@ -1692,11 +1932,182 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
           '<div class="ps-total"><div><div class="lab">' + esc(q.lab) + '</div><div class="sub">' + esc(q.sub) + '</div></div><div class="big">' + esc(q.big) + '</div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="ps-note"><b>유효기간 및 유의사항</b> · 본 견적서는 ' + todayLabel() + ' 기준 샘플 매물의 간이 예상 금액이며 발행일로부터 7일간 유효합니다. ' + esc(q.note) + ' 실제 조건은 실차 확인 및 심사 후 확정됩니다.</div>' +
+      '<div class="ps-note"><b>유효기간 및 유의사항</b> · 본 견적서는 ' + todayLabel() + ' 기준 ' + (c.custom ? '직접 입력 매물' : '샘플 매물') + '의 간이 예상 금액이며 발행일로부터 7일간 유효합니다. ' + esc(q.note) + ' 실제 조건은 실차 확인 및 심사 후 확정됩니다.</div>' +
       '<div class="ps-foot">' +
         '<div class="who"><b>BMW · MINI BPS 전영진 과장</b><span>For Daniel\'s Partners · 판매 · ' + tags + '</span></div>' +
         '<div class="tel">' + PHONE_DISPLAY + '</div>' +
       '</div>';
+  }
+
+  /* ═════════════════════════════════════════════════════════
+     매물 전환 pills · 검색 · 신규 매물 직접 입력
+     ═════════════════════════════════════════════════════════ */
+  function renderSwitchPills() {
+    var ids = Object.keys(CARS);
+    var html = '';
+    var sampleIdx = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var c = CARS[ids[i]];
+      var prefix = '';
+      if (!c.custom) { sampleIdx++; prefix = (sampleIdx < 10 ? '0' : '') + sampleIdx + ' · '; }
+      else prefix = '신규 · ';
+      html += '<button type="button" class="sw-pill' + (ids[i] === state.car ? ' on' : '') + '" data-car="' + esc(ids[i]) + '">' + esc(prefix + c.short) + '</button>';
+    }
+    $('swPills').innerHTML = html;
+  }
+  function updateCarCountNote() {
+    var el = $('carCountNote');
+    if (!el) return;
+    var ids = Object.keys(CARS);
+    var customN = 0, sampleN = 0;
+    for (var i = 0; i < ids.length; i++) { if (CARS[ids[i]].custom) customN++; else sampleN++; }
+    el.textContent = '현재 샘플 ' + sampleN + '대' + (customN ? ' · 직접 입력 ' + customN + '대' : '') + ' · 1월 입사 후 재고표 자동 연동';
+  }
+
+  function searchCars(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var out = [];
+    var ids = Object.keys(CARS);
+    for (var i = 0; i < ids.length; i++) {
+      var c = CARS[ids[i]];
+      var hay = norm([c.name, c.short, c.plate, c.year, c.ext, c.int, c.sub].join(' '));
+      if (hay.indexOf(nq) !== -1) out.push(c);
+    }
+    return out;
+  }
+  function renderSearchResults() {
+    var q = $('carSearch').value.trim();
+    var box = $('searchResults');
+    $('carSearchClear').hidden = !q;
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    var list = searchCars(q);
+    if (!list.length) {
+      box.innerHTML = '<div class="sr-head"><span>검색 결과 0대</span></div><div class="sr-empty">일치하는 매물이 없어요.<br>‘+ 신규 매물 직접 입력’으로 바로 등록할 수 있어요.</div>';
+      box.hidden = false;
+      return;
+    }
+    var html = '<div class="sr-head"><span>검색 결과 ' + list.length + '대</span><span>탭해서 전환</span></div>';
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      html += '<button type="button" class="sr-item' + (c.id === state.car ? ' on' : '') + '" role="option" data-sr="' + esc(c.id) + '">' +
+        '<span class="sr-badge' + (c.custom ? ' custom' : '') + '">' + (c.custom ? '신규' : '샘플') + '</span>' +
+        '<span class="sr-t"><b>' + esc(c.name) + '</b><span>' + esc(c.plate + ' · ' + c.year + ' · ' + c.mileage) + '</span></span>' +
+        '<span class="sr-p">' + esc(c.priceLabel) + '</span>' +
+      '</button>';
+    }
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  function pickSearchCar(id) {
+    if (!CARS[id]) return;
+    $('carSearch').value = '';
+    renderSearchResults();
+    if (id !== state.car) setCar(id, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('매물 전환 · ' + CARS[id].name);
+  }
+
+  var addLease = true;
+  function setAddLease(v) {
+    addLease = !!v;
+    var bs = document.querySelectorAll('#addSheet .seg-btn');
+    for (var i = 0; i < bs.length; i++) {
+      var on = (bs[i].getAttribute('data-lease') === '1') === addLease;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function updateAddPriceHint() {
+    var el = $('acPriceHint');
+    var n = Number($('acPrice').value.replace(/[^0-9]/g, '')) || 0;
+    if (!n) { el.textContent = '만원 단위로 입력 (예: 5980 → 5,980만 원)'; return; }
+    var won = n >= 1000000 ? n : n * 10000;
+    el.textContent = '→ ' + priceLabel(won) + '으로 저장됩니다';
+  }
+  function openAddSheet() {
+    ['acName', 'acPlate', 'acYear', 'acMile', 'acPrice', 'acExt', 'acInt', 'acEncar'].forEach(function (id) {
+      var el = $(id);
+      el.value = '';
+      el.classList.remove('err');
+    });
+    setAddLease(true);
+    updateAddPriceHint();
+    $('addSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('acName').focus(); } catch (e) { } }, 80);
+  }
+  function closeAddSheet() {
+    $('addSheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function saveAddSheet() {
+    var nameEl = $('acName'), priceEl = $('acPrice');
+    var name = nameEl.value.trim();
+    var priceNum = Number(priceEl.value.replace(/[^0-9]/g, '')) || 0;
+    var priceWon = priceNum >= 1000000 ? priceNum : priceNum * 10000;
+    if (!name) {
+      nameEl.classList.add('err'); nameEl.focus();
+      toast('차명을 입력해 주세요');
+      setTimeout(function () { nameEl.classList.remove('err'); }, 1600);
+      return;
+    }
+    if (!(priceWon > 0)) {
+      priceEl.classList.add('err'); priceEl.focus();
+      toast('가격을 만원 단위로 입력해 주세요');
+      setTimeout(function () { priceEl.classList.remove('err'); }, 1600);
+      return;
+    }
+    var data = sanitizeCustomData({
+      id: '',
+      name: name,
+      plate: $('acPlate').value,
+      year: $('acYear').value,
+      mileage: $('acMile').value.replace(/[^0-9]/g, ''),
+      price: priceWon,
+      ext: $('acExt').value,
+      int: $('acInt').value,
+      leaseOnly: addLease,
+      encarUrl: $('acEncar').value
+    });
+    if (!data) { toast('입력값을 다시 확인해 주세요'); return; }
+    var saved = loadCustomData();
+    var idx = -1;
+    for (var i = 0; i < saved.length; i++) {
+      if (norm(saved[i].name) === norm(data.name) && norm(saved[i].plate || '') === norm(data.plate || '')) { idx = i; break; }
+    }
+    if (idx >= 0) { data.id = sanitizeCustomData(saved[idx]).id; saved[idx] = data; }
+    else saved.push(data);
+    var okSave = saveCustomData(saved);
+    CARS[data.id] = buildCustomCar(data);
+    closeAddSheet();
+    $('carSearch').value = '';
+    renderSearchResults();
+    setCar(data.id, true);
+    updateCarCountNote();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast(okSave ? '저장 완료 · 매물 페이지를 만들었어요' : '이 기기에 저장이 막혀 링크로만 공유돼요', 2600);
+  }
+
+  var delArmTimer = null;
+  function disarmDel() {
+    var b = $('delCustomBtn');
+    if (!b) return;
+    b.classList.remove('armed');
+    b.textContent = '이 직접 입력 매물 삭제';
+    if (delArmTimer) { clearTimeout(delArmTimer); delArmTimer = null; }
+  }
+  function deleteCustomCurrent() {
+    var c = car();
+    if (!c.custom) return;
+    var saved = loadCustomData().filter(function (d) { return d.id !== c.id; });
+    saveCustomData(saved);
+    delete CARS[c.id];
+    disarmDel();
+    var next = Object.keys(CARS)[0] || 'g60-520i';
+    setCar(next, true);
+    updateCarCountNote();
+    toast('직접 입력 매물을 삭제했어요');
   }
 
   /* ═════════════════════════════════════════════════════════
@@ -1713,17 +2124,63 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
   $('barCopy').addEventListener('click', function () { doReplyCopy(this); });
   $('sellerCopy').addEventListener('click', function () { doReplyCopy(this); });
 
-  // car switch
-  var swPills = document.querySelectorAll('.sw-pill');
-  for (var s = 0; s < swPills.length; s++) {
-    (function (b) {
-      b.addEventListener('click', function () {
-        var id = b.getAttribute('data-car');
-        if (id !== state.car) setCar(id, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })(swPills[s]);
-  }
+  // car switch (동적 pills · 위임)
+  $('swPills').addEventListener('click', function (e) {
+    var b = e.target.closest('.sw-pill');
+    if (!b) return;
+    var id = b.getAttribute('data-car');
+    if (id && CARS[id] && id !== state.car) setCar(id, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // live search
+  $('carSearch').addEventListener('input', renderSearchResults);
+  $('carSearch').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var list = searchCars(this.value);
+      if (list.length) pickSearchCar(list[0].id);
+      this.blur();
+    } else if (e.key === 'Escape') {
+      this.value = '';
+      renderSearchResults();
+    }
+  });
+  $('carSearchClear').addEventListener('click', function () {
+    $('carSearch').value = '';
+    renderSearchResults();
+    $('carSearch').focus();
+  });
+  $('searchResults').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sr]');
+    if (!b) return;
+    pickSearchCar(b.getAttribute('data-sr'));
+  });
+
+  // 신규 매물 직접 입력 sheet
+  $('addCarBtn').addEventListener('click', openAddSheet);
+  $('addClose').addEventListener('click', closeAddSheet);
+  $('addCancel').addEventListener('click', closeAddSheet);
+  $('addSheet').addEventListener('click', function (e) { if (e.target === this) closeAddSheet(); });
+  $('acPrice').addEventListener('input', updateAddPriceHint);
+  document.querySelector('#addSheet .seg').addEventListener('click', function (e) {
+    var b = e.target.closest('.seg-btn');
+    if (b) setAddLease(b.getAttribute('data-lease') === '1');
+  });
+  $('addSave').addEventListener('click', saveAddSheet);
+  document.addEventListener('keydown', function (e) {
+    if (!$('addSheet').hidden && e.key === 'Escape') closeAddSheet();
+  });
+  $('delCustomBtn').addEventListener('click', function () {
+    if (!this.classList.contains('armed')) {
+      this.classList.add('armed');
+      this.textContent = '한 번 더 누르면 삭제됩니다';
+      if (delArmTimer) clearTimeout(delArmTimer);
+      delArmTimer = setTimeout(disarmDel, 3000);
+      return;
+    }
+    deleteCustomCurrent();
+  });
 
   // mode tabs & sub pills
   var modeBtns = document.querySelectorAll('.mode-tab, .sub-pill');
@@ -1915,13 +2372,30 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
   state.dates = buildDates();
   state.resvDate = state.dates[0].key;
 
-  var qid = '';
-  try { qid = new URLSearchParams(location.search).get('id') || ''; } catch (e) { qid = ''; }
+  // 저장된 직접 입력 매물 + 공유 링크(d=) 매물 복원
+  registerCustoms(loadCustomData());
+  var qid = '', qd = '';
+  try {
+    var qs = new URLSearchParams(location.search);
+    qid = qs.get('id') || '';
+    qd = qs.get('d') || '';
+  } catch (e) { qid = ''; qd = ''; }
+  if (qd) {
+    try {
+      var shared = sanitizeCustomData(JSON.parse(fromB64Url(qd)));
+      if (shared) {
+        if (!CARS[shared.id]) CARS[shared.id] = buildCustomCar(shared);
+        if (!CARS[qid]) qid = shared.id;
+      }
+    } catch (e) { }
+  }
   if (!CARS[qid]) qid = 'g60-520i';
   state.car = qid;
   state.down = defaultDown(car().price, 'lease_op');
   state.months = 48;
 
+  renderSwitchPills();
+  updateCarCountNote();
   renderCar();
   renderDateChips();
   renderTimeChips();
