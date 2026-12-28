@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBJIST — Issue 01 · The Quiet Desk | by DaniL.J</title>
+<meta name="description" content="OBJIST — 좋아서 모은 보물상자 같은 컬렉션 매거진. Issue 01 · The Quiet Desk. 지금 실제로 살 수 있는 열다섯 가지 오브제, 공식 직링크와 솔직한 Original vs Value.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FF4D00'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/PretendardVariable.woff2) format('woff2');}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/InterTight-Regular.ttf) format('truetype');}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/InterTight-Medium.ttf) format('truetype');}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/InterTight-SemiBold.ttf) format('truetype');}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(./fonts/InterTight-Bold.ttf) format('truetype');}
+
+:root{
+  --bg:#FFFFFF;
+  --slate:#F5F6F8;
+  --slate-2:#EEF0F3;
+  --hair:#E4E7EC;
+  --ink:#0E0F11;
+  --soft:#3B414A;
+  --muted:#68707C;
+  --faint:#98A0AB;
+  --accent:#FF4D00;
+  --dark-hair:#26292E;
+  --dark-muted:#9BA3AE;
+  --pad:56px;
+  --r:14px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+html.lock,html.lock body{overflow:hidden;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01";line-height:1.5;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+button{font:inherit;color:inherit;}
+h1,h2,h3,h4,p,figure,blockquote{margin:0;}
+[hidden]{display:none !important;}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+.en{font-family:'Inter Tight',sans-serif;}
+.dot{color:var(--accent);}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:200;border-radius:0 0 8px 0;font-size:13px;}
+.skip:focus{left:0;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ================= HEADER ================= */
+.site-head{height:62px;border-bottom:1px solid var(--hair);background:var(--bg);position:relative;z-index:50;}
+.head-row{height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.brand{display:inline-flex;align-items:center;gap:12px;min-width:0;}
+.brand-mark{width:11px;height:11px;background:var(--accent);border-radius:2px;flex:0 0 auto;}
+.brand-word{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:25px;letter-spacing:-.05em;line-height:1;}
+.brand-by{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:12px;letter-spacing:.01em;color:var(--muted);padding-left:12px;border-left:1px solid var(--hair);white-space:nowrap;}
+.head-nav{display:flex;align-items:center;gap:24px;}
+.head-nav a{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent;}
+.head-nav a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+.head-meta{display:flex;align-items:center;gap:8px;}
+.pill{display:inline-flex;align-items:center;gap:7px;height:29px;padding:0 12px;border-radius:999px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;line-height:1;}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;}
+.pill-stock{border:1px solid var(--hair);background:var(--bg);color:var(--ink);}
+.pill-dark{background:var(--ink);color:#fff;border:1px solid var(--ink);}
+
+/* ================= HERO ================= */
+.hero{padding:20px 0 28px;}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.kicker i{width:8px;height:8px;background:var(--accent);display:inline-block;border-radius:1px;flex:0 0 auto;}
+.masthead{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:min(11.6vw,168px);line-height:.86;letter-spacing:-.052em;text-transform:uppercase;margin:0 0 16px -5px;white-space:nowrap;}
+.dek{display:none;font-size:17px;font-weight:700;letter-spacing:-.035em;line-height:1.45;margin:-4px 0 12px;word-break:keep-all;}
+.dek span{color:var(--muted);font-weight:600;}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;}
+
+.statement{grid-column:span 4;background:var(--bg);border:1px solid var(--hair);padding:22px 24px 18px;display:flex;flex-direction:column;min-width:0;}
+.stmt-label{display:flex;align-items:center;gap:9px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.stmt-label::before{content:"";width:18px;height:2px;background:var(--accent);display:inline-block;}
+.stmt-ko{font-size:25px;font-weight:800;letter-spacing:-.048em;line-height:1.24;margin:0 0 12px;word-break:keep-all;}
+.stmt-quote{font-size:14px;font-weight:500;line-height:1.66;color:var(--soft);letter-spacing:-.014em;padding-left:14px;border-left:2px solid var(--ink);word-break:keep-all;}
+.stmt-toc{margin-top:auto;padding-top:16px;}
+.toc-label{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:2px;}
+.toc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--hair);font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
+.toc-row:last-child{border-bottom:0;}
+.toc-row:hover{color:var(--accent);}
+.toc-row .n{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+
+.hero-photo{grid-column:span 5;background:var(--slate);min-height:420px;height:100%;}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;}
+.hp-badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);border-radius:999px;padding:7px 12px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);line-height:1;}
+.hp-badge b{color:var(--accent);font-weight:700;}
+.hp-index{position:absolute;top:12px;right:14px;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--ink);background:rgba(255,255,255,.92);border-radius:6px;padding:5px 8px;line-height:1.2;}
+.hp-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(180deg,rgba(20,22,25,0) 0%,rgba(14,15,17,.66) 100%);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;color:#fff;}
+.hp-cap b{font-weight:700;letter-spacing:-.01em;font-size:13px;line-height:1.3;}
+.hp-cap span{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.92;white-space:nowrap;}
+
+.hero-stack{grid-column:span 3;display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0;}
+.accent{background:var(--accent);color:var(--ink);padding:16px 20px 14px;display:flex;flex-direction:column;justify-content:space-between;}
+.ac-top{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1;}
+.ac-title{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:36px;line-height:.94;letter-spacing:-.05em;margin:8px 0 6px;}
+.ac-foot{display:flex;align-items:center;justify-content:space-between;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1;}
+.ac-arrow{font-size:20px;line-height:1;font-weight:600;}
+.stats{background:var(--slate);display:grid;grid-template-columns:1fr 1fr;padding:4px 0;}
+.stat{padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0;}
+.stat:nth-child(even){border-left:1px solid var(--hair);}
+.stat:nth-child(n+3){border-top:1px solid var(--hair);}
+.stat .n{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:27px;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;}
+.stat .l{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4;margin-top:6px;}
+
+/* ================= TICKER ================= */
+.ticker{background:var(--ink);color:#fff;height:42px;display:flex;align-items:center;overflow:hidden;width:100%;}
+.ticker-wrap{overflow:hidden;display:flex;align-items:center;}
+.ticker-track{display:flex;align-items:center;white-space:nowrap;}
+.ticker-track span{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;}
+.ticker-track i{font-style:normal;color:var(--accent);font-size:11px;margin:0 20px;line-height:1;}
+.ticker-track i:last-child{display:none;}
+
+/* ================= FILTER BAR ================= */
+.filterbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-bottom:1px solid var(--hair);-webkit-backdrop-filter:saturate(1.3) blur(10px);backdrop-filter:saturate(1.3) blur(10px);}
+.fbar-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;}
+.tabs{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0;flex:0 1 auto;}
+.tabs::-webkit-scrollbar{display:none;}
+.fchip{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--bg);color:var(--soft);cursor:pointer;white-space:nowrap;line-height:1;transition:background-color .15s ease,color .15s ease,border-color .15s ease;}
+.fchip .cnt{font-weight:700;font-size:9.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+.fchip:hover{border-color:var(--ink);color:var(--ink);}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.fchip.on .cnt{color:rgba(255,255,255,.6);}
+.fchip[data-filter="value"].on{background:var(--accent);border-color:var(--accent);color:var(--ink);}
+.fchip[data-filter="value"].on .cnt{color:rgba(14,15,17,.62);}
+.fbar-count{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+
+/* ================= INDEX / GRID ================= */
+.index-body{padding-top:24px;padding-bottom:58px;}
+.index-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:16px;}
+.index-title{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(26px,3vw,42px);letter-spacing:-.045em;line-height:1;margin:0;}
+.index-sub{font-size:12px;color:var(--muted);letter-spacing:-.01em;line-height:1.5;margin:0;word-break:keep-all;}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.card{border:1px solid var(--hair);border-radius:var(--r);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;transition:border-color .18s ease,box-shadow .18s ease;position:relative;}
+.card:hover{border-color:var(--ink);}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.thumb{position:relative;aspect-ratio:1/1;background:var(--slate);overflow:hidden;}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1);}
+.card:hover .thumb img{transform:scale(1.04);}
+.thumb .tnum{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:24px;padding:0 7px;border-radius:6px;background:rgba(255,255,255,.95);color:var(--ink);font-family:'Inter Tight',sans-serif;font-weight:700;font-size:11px;letter-spacing:.03em;font-variant-numeric:tabular-nums;line-height:1;}
+.cbody{padding:15px 16px 13px;display:flex;flex-direction:column;flex:1;min-width:0;}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.cat{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);line-height:1.2;}
+.brandline{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.card h3{font-family:'Inter Tight','Pretendard',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:0 0 6px;color:var(--ink);word-break:keep-all;min-height:46px;}
+.cnote{font-size:12.5px;line-height:1.6;color:var(--soft);margin:0 0 12px;letter-spacing:-.012em;word-break:keep-all;min-height:60px;}
+.priceline{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:auto;}
+.priceline .p{font-family:'Inter Tight',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.1;}
+.priceline .p2{font-size:10.5px;color:var(--muted);letter-spacing:-.005em;line-height:1.45;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;border-top:1px solid var(--hair);padding-top:10px;}
+.stock{display:inline-flex;align-items:center;gap:6px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:.06em;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:999px;padding:5px 8px;white-space:nowrap;text-transform:uppercase;line-height:1;}
+.stock i{width:5px;height:5px;border-radius:50%;background:var(--ink);display:inline-block;flex:0 0 auto;}
+.cmore{display:inline-flex;align-items:center;gap:4px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.cmore .arw{font-size:11px;color:var(--accent);transition:transform .18s ease;}
+.card:hover .cmore{color:var(--ink);}
+.card:hover .cmore .arw{transform:translateX(3px);}
+.card[hidden]{display:none;}
+
+/* ================= VALUE GRID ================= */
+.grid-values{grid-template-columns:repeat(3,minmax(0,1fr));}
+.cmp{background:var(--bg);border:1px solid var(--hair);border-radius:var(--r);padding:20px 20px 15px;display:flex;flex-direction:column;min-width:0;}
+.cmp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.cmp-no{display:inline-flex;align-items:center;font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:5px;padding:5px 8px;line-height:1;}
+.cmp-cat{font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.cmp-h{font-size:19px;font-weight:700;line-height:1.32;letter-spacing:-.035em;margin:0 0 12px;word-break:keep-all;}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;align-items:start;}
+.pair figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
+.pimg{width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--slate);margin-bottom:9px;border:1px solid var(--hair);}
+.pimg img{width:100%;height:100%;object-fit:cover;}
+.role{display:inline-flex;align-items:center;gap:5px;font-family:'Inter Tight',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;line-height:1.2;}
+.role::before{content:"";width:5px;height:5px;background:currentColor;display:inline-block;border-radius:1px;flex:0 0 auto;}
+.role.o{color:var(--ink);}
+.role.v{color:var(--accent);}
+.pair b{display:block;font-size:13px;line-height:1.32;font-weight:700;letter-spacing:-.025em;word-break:keep-all;}
+.nation{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35;}
+.pp{display:block;font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;margin-top:5px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15;}
+.src{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35;}
+.plink{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:1px;margin-top:7px;letter-spacing:-.01em;line-height:1.3;}
+.plink:hover{color:var(--accent);border-color:var(--accent);}
+.plink.off{border-bottom-style:dashed;border-color:var(--faint);color:var(--muted);font-weight:500;}
+.vs{width:24px;height:24px;border:1px solid var(--hair);background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter Tight',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-top:74px;flex:0 0 auto;}
+.gap{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 11px;padding:8px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--hair);}
+.gap .gl{font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.gap .gv{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.035em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1;}
+.iflist{margin:0 0 10px;display:grid;gap:7px;}
+.ifrow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:start;}
+.ifk{font-family:'Inter Tight',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:2px;line-height:1.3;}
+.ifk.s{color:var(--ink);}
+.ifk.v{color:var(--accent);}
+.ifrow p{margin:0;font-size:11.5px;line-height:1.58;color:var(--soft);letter-spacing:-.01em;word-break:keep-all;}
+.fine{font-size:10.5px;line-height:1.56;color:var(--muted);margin:0 0 10px;letter-spacing:-.005em;word-break:keep-all;}
+.cmp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:1px solid var(--hair);padding-top:10px;}
+.cmp-foot .for{font-size:9.5px;color:var(--muted);letter-spacing:-.005em;white-space:nowrap;}
+.gridfoot{margin-top:12px;background:var(--slate);border-radius:12px;padding:13px 18px;font-size:12px;line-height:1.62;color:var(--muted);letter-spacing:-.01em;word-break:keep-all;}
+.gridfoot b{font-family:'Inter Tight',sans-serif;color:var(--ink);font-weight:700;letter-spacing:.12em;font-size:10px;text-transform:uppercase;margin-right:8px;}
+
+/* ================= TEASER ================= */
+.teaser{margin-top:14px;background:var(--ink);color:#fff;border-radius:var(--r);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.teaser-left{display:flex;align-items:center;gap:18px;min-width:0;}
+.teaser-imgs{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.teaser-imgs img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:var(--slate);}
+.teaser-imgs span{font-family:'Inter Tight',sans-serif;font-size:8px;font-weight:700;letter-spacing:.06em;color:var(--dark-muted);}
+.teaser-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dark-muted);line-height:1;}
+.teaser-eyebrow i{width:8px;height:8px;background:var(--accent);display:inline-block;border-radius:1px;}
+.teaser-title{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:27px;letter-spacing:-.045em;line-height:1.05;margin:7px 0 4px;}
+.teaser-sub{font-size:12px;line-height:1.5;color:var(--dark-muted);letter-spacing:-.01em;word-break:keep-all;}
+.teaser-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background-color .15s ease;}
+.teaser-btn:hover{background:#fff;}
+.teaser-btn .arw{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;}
+
+/* ================= EDITOR'S NOTE ================= */
+.note{background:var(--slate);padding:54px 0 56px;border-top:1px solid var(--hair);}
+.note-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;}
+.note-left{grid-column:span 4;min-width:0;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1;}
+.eyebrow .idx{display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 7px;background:var(--ink);color:#fff;border-radius:5px;font-weight:700;font-size:10.5px;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+.note-h{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(40px,4.2vw,58px);line-height:.96;letter-spacing:-.05em;margin:14px 0 8px;color:var(--ink);}
+.note-sub{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:-.01em;}
+.note-body{grid-column:span 8;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-content:start;min-width:0;}
+.note-quote{grid-column:1/-1;padding-left:18px;border-left:2px solid var(--accent);font-size:17px;font-weight:600;line-height:1.68;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;}
+.note-quote strong{font-weight:800;}
+.note-body p{font-size:14.5px;line-height:1.82;color:var(--soft);letter-spacing:-.012em;word-break:keep-all;}
+.note-body p.lead{font-size:15.5px;line-height:1.78;font-weight:500;color:var(--ink);letter-spacing:-.016em;}
+.note-body p strong{color:var(--ink);font-weight:700;}
+.ed-sig{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px;line-height:1;}
+.ed-sig::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block;}
+
+/* ================= CLOSING ================= */
+.closing{background:var(--ink);color:#fff;padding:52px 0 26px;}
+.cl-eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dark-muted);margin-bottom:24px;line-height:1;}
+.cl-eyebrow i{width:9px;height:9px;background:var(--accent);display:inline-block;border-radius:1px;}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.rule{border-top:1px solid var(--dark-hair);padding-top:15px;min-width:0;}
+.rule .rno{font-family:'Inter Tight',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1;}
+.rule h4{font-family:'Inter Tight',sans-serif;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:11px 0 8px;color:#fff;line-height:1.3;}
+.rule p{font-size:11.5px;line-height:1.72;color:var(--dark-muted);word-break:keep-all;letter-spacing:-.005em;}
+.bigline{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(40px,11.4vw,128px);line-height:.94;letter-spacing:-.054em;margin:46px 0 34px;color:#fff;}
+.bigline .outline{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.88);}
+.footrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;border-top:1px solid var(--dark-hair);padding-top:20px;flex-wrap:wrap;}
+.fm-wrap{display:flex;align-items:center;gap:12px;}
+.fm-mark{width:11px;height:11px;background:var(--accent);border-radius:2px;flex:0 0 auto;}
+.fm{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.05em;line-height:1;}
+.fm-sub{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dark-muted);margin-top:4px;line-height:1.3;}
+.fm-by{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;color:#fff;padding-left:12px;border-left:1px solid var(--dark-hair);letter-spacing:.01em;white-space:nowrap;}
+.fm-by b{color:var(--accent);font-weight:700;}
+.foot-meta{font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--dark-muted);text-align:right;line-height:2;text-transform:uppercase;}
+.foot-legal{margin-top:16px;padding-top:13px;border-top:1px solid var(--dark-hair);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:10px;line-height:1.7;color:#6F7783;letter-spacing:-.005em;}
+
+/* ================= DRAWER ================= */
+.drawer{position:fixed;inset:0;z-index:100;visibility:hidden;transition:visibility 0s linear .34s;}
+.drawer.open{visibility:visible;transition:visibility 0s linear 0s;}
+.scrim{position:absolute;inset:0;background:rgba(14,15,17,.5);opacity:0;transition:opacity .25s ease;}
+.drawer.open .scrim{opacity:1;}
+.sheet{position:absolute;top:0;right:0;height:100%;width:min(484px,100vw);background:var(--bg);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(14,15,17,.18);transform:translateX(104%);transition:transform .34s cubic-bezier(.22,.75,.22,1);outline:none;}
+.drawer.open .sheet{transform:translateX(0);}
+.sheet-grab{display:none;}
+.d-close{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:var(--ink);line-height:1;padding:0;transition:background-color .15s ease;}
+.d-close:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+.d-scroll{overflow-y:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+.d-media{position:relative;background:var(--slate);aspect-ratio:16/10;overflow:hidden;}
+.d-media img{width:100%;height:100%;object-fit:cover;}
+.d-body{padding:20px 24px 30px;display:flex;flex-direction:column;}
+.d-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:10.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1;}
+.d-brand{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.d-title{font-family:'Inter Tight','Pretendard',sans-serif;font-size:27px;font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:0 0 10px;word-break:keep-all;}
+.d-note{font-size:14px;line-height:1.66;color:var(--soft);margin:0 0 14px;letter-spacing:-.012em;word-break:keep-all;}
+.d-facts{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.d-facts li{font-size:11.5px;color:var(--soft);background:var(--slate);border-radius:8px;padding:8px 10px;line-height:1.4;letter-spacing:-.01em;}
+.d-facts li::before{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:1px;margin-right:6px;vertical-align:1.5px;}
+.d-price{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;}
+.d-price .p{font-family:'Inter Tight',sans-serif;font-size:29px;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.05;}
+.d-price .p2{font-size:11.5px;color:var(--muted);letter-spacing:-.005em;line-height:1.45;}
+.d-verify{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.d-ver{font-family:'Inter Tight',sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.d-evidence{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;letter-spacing:-.005em;word-break:keep-all;}
+.buy{display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;padding:0 16px;background:var(--ink);color:#fff;border-radius:10px;font-size:13.5px;font-weight:600;letter-spacing:-.015em;transition:opacity .15s ease;}
+.buy:hover{opacity:.86;}
+.buy .arw{font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:500;line-height:1;}
+.d-url{font-family:'Inter Tight',sans-serif;font-size:10px;color:var(--faint);margin:7px 0 16px;letter-spacing:.02em;word-break:break-all;}
+.dc{border-radius:12px;padding:15px 16px 14px;background:var(--slate);margin-bottom:14px;}
+.dc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;}
+.dc-label{display:inline-flex;align-items:center;gap:6px;font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);line-height:1;}
+.dc-label::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:1px;display:inline-block;}
+.dc-gap{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;}
+.dc-h{font-size:14.5px;font-weight:700;letter-spacing:-.03em;line-height:1.35;margin:0 0 10px;word-break:keep-all;}
+.dc-val{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:10px 12px;background:#fff;border:1px solid var(--hair);border-radius:8px;margin-bottom:10px;}
+.dc-val b{font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.3;}
+.dc-price{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.03em;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.dc-src{font-size:10px;color:var(--muted);width:100%;line-height:1.4;}
+.dc-lines{display:grid;gap:6px;margin-bottom:9px;}
+.dc-lines > div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:start;}
+.dc-lines .k{font-family:'Inter Tight',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:2px;line-height:1.3;color:var(--ink);}
+.dc-lines .k.v{color:var(--accent);}
+.dc-lines p{font-size:11.5px;line-height:1.56;color:var(--soft);letter-spacing:-.01em;word-break:keep-all;}
+.dc-fine{font-size:10.5px;line-height:1.55;color:var(--muted);margin:0 0 8px;word-break:keep-all;}
+.dc-none p{font-size:11.5px;line-height:1.6;color:var(--soft);margin:0;word-break:keep-all;}
+.d-fine{font-size:10px;line-height:1.6;color:var(--faint);margin:2px 0 0;word-break:keep-all;}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1199px){
+  :root{--pad:40px;}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .grid-values{grid-template-columns:1fr;}
+  .grid-values .pair{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);max-width:640px;}
+  .head-nav{display:none;}
+}
+@media (max-width:899px){
+  :root{--pad:24px;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .statement{display:none;}
+  .hero{padding:16px 0 22px;}
+  .hero-grid{display:flex;flex-direction:column;gap:10px;}
+  .hero-photo{order:1;min-height:0;height:300px;width:100%;}
+  .hero-stack{order:2;display:flex;flex-direction:column;gap:10px;}
+  .accent{flex-direction:row;align-items:center;gap:12px;padding:12px 16px;}
+  .ac-title{font-size:21px;margin:0;line-height:1;}
+  .ac-title br{display:none;}
+  .ac-foot{margin-left:auto;gap:8px;}
+  .ac-top{display:none;}
+  .stats{padding:2px 0;}
+  .stat{padding:11px 14px;}
+  .dek{display:block;}
+  .note-grid{display:flex;flex-direction:column;gap:16px;}
+  .note-body{display:flex;flex-direction:column;gap:12px;}
+  .note-h br{display:none;}
+  .note-h{font-size:44px;margin:12px 0 4px;}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;}
+  .teaser{flex-direction:column;align-items:flex-start;gap:14px;}
+  .foot-meta{text-align:left;}
+}
+@media (max-width:639px){
+  :root{--pad:20px;}
+  .site-head{height:56px;}
+  .head-row{height:56px;gap:10px;}
+  .brand-word{font-size:21px;}
+  .brand{gap:9px;}
+  .brand-by{font-size:11px;padding-left:9px;}
+  .pill{height:26px;padding:0 10px;font-size:9px;}
+  .pill-stock{display:none;}
+  .hero{padding:14px 0 18px;}
+  .hero-top{margin-bottom:8px;}
+  .kicker{font-size:9px;letter-spacing:.14em;gap:6px;}
+  .kicker i{width:6px;height:6px;}
+  .hero-date{display:none;}
+  .masthead{font-size:13.4vw;white-space:normal;line-height:.88;margin:0 0 10px -1px;letter-spacing:-.05em;}
+  .dek{font-size:15.5px;margin:0 0 12px;}
+  .hero-photo{height:250px;}
+  .hp-cap{padding:36px 14px 12px;}
+  .hp-cap b{font-size:12px;}
+  .hp-cap span{font-size:9px;}
+  .hp-badge{top:12px;left:12px;padding:6px 10px;font-size:8.5px;}
+  .hp-index{top:10px;right:12px;font-size:12px;}
+  .ticker{display:none;}
+  .fbar-row{padding-top:8px;padding-bottom:8px;gap:8px;}
+  .tabs{gap:4px;}
+  .fchip{padding:8px 9px;font-size:9.5px;letter-spacing:.07em;gap:0;}
+  .fchip .cnt{display:none;}
+  .fbar-count{display:none;}
+  .index-body{padding-top:16px;padding-bottom:40px;}
+  .index-head{margin-bottom:12px;flex-direction:column;gap:4px;align-items:flex-start;}
+  .index-title{font-size:24px;}
+  .index-sub{font-size:11.5px;}
+  .grid{grid-template-columns:1fr;gap:9px;}
+  /* horizontal list cards on phones */
+  .card{flex-direction:row;align-items:stretch;min-height:128px;}
+  .thumb{flex:0 0 108px;width:108px;aspect-ratio:auto;min-height:100%;}
+  .thumb .tnum{top:8px;left:8px;min-width:24px;height:21px;font-size:10px;}
+  .cbody{padding:10px 12px 10px 12px;justify-content:center;}
+  .crow{margin-bottom:4px;}
+  .cat{font-size:8.5px;letter-spacing:.1em;}
+  .brandline{font-size:9px;letter-spacing:.1em;margin-bottom:2px;}
+  .card h3{font-size:16px;min-height:0;margin-bottom:4px;line-height:1.22;letter-spacing:-.025em;}
+  .cnote{display:none;}
+  .priceline{margin-top:0;flex-direction:row;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .priceline .p{font-size:17px;}
+  .priceline .p2{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .cfoot{margin-top:6px;padding-top:6px;}
+  .stock{font-size:7.5px;padding:4px 7px;gap:4px;}
+  .cmore{font-size:8.5px;}
+  .cmp{padding:16px 14px 13px;}
+  .cmp-h{font-size:17px;}
+  .pair{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)!important;gap:5px!important;max-width:none!important;}
+  .pair b{font-size:12px;}
+  .pp{font-size:14.5px;}
+  .vs{width:22px;height:22px;font-size:7px;margin-top:64px;}
+  .gap .gv{font-size:18px;}
+  .ifrow{grid-template-columns:62px minmax(0,1fr);}
+  .teaser{padding:16px;margin-top:10px;}
+  .teaser-left{gap:12px;flex-direction:column;align-items:flex-start;}
+  .teaser-title{font-size:22px;}
+  .teaser-btn{height:40px;width:100%;justify-content:center;}
+  .gridfoot{padding:12px 14px;font-size:11.5px;}
+  .note{padding:36px 0 38px;}
+  .note-h{font-size:36px;}
+  .note-quote{font-size:15px;}
+  .note-body p{font-size:13.5px;}
+  .note-body p.lead{font-size:14.5px;}
+  .closing{padding:36px 0 22px;}
+  .cl-eyebrow{margin-bottom:18px;}
+  .rule p{font-size:11px;}
+  .bigline{margin:30px 0 24px;}
+  .fm{font-size:22px;}
+  .fm-by{font-size:12px;padding-left:10px;}
+  .foot-meta{font-size:9px;line-height:1.9;}
+  .foot-legal{font-size:9.5px;}
+  /* bottom sheet drawer */
+  .sheet{top:auto;bottom:0;left:0;right:0;width:100%;height:auto;max-height:92vh;border-radius:18px 18px 0 0;transform:translateY(104%);box-shadow:0 -20px 60px rgba(14,15,17,.2);}
+  .drawer.open .sheet{transform:translateY(0);}
+  .sheet-grab{display:block;width:40px;height:4px;border-radius:99px;background:#D5D9DF;margin:9px auto 2px;flex:0 0 auto;}
+  .d-close{top:12px;right:12px;width:34px;height:34px;}
+  .d-media{aspect-ratio:16/9;}
+  .d-body{padding:14px 18px 26px;}
+  .d-title{font-size:22px;}
+  .d-note{font-size:13px;}
+  .d-facts li{font-size:11px;padding:7px 8px;}
+  .d-price .p{font-size:25px;}
+  .dc-lines > div{grid-template-columns:60px minmax(0,1fr);}
+}
+@media (max-width:359px){
+  .brand-by{display:none;}
+  .masthead{font-size:12.6vw;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .thumb img,.sheet,.scrim,.drawer{transition:none;}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#objects">본문으로 건너뛰기</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="OBJIST by DaniL.J — 맨 위로">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-word">OBJIST</span>
+      <span class="brand-by">by DaniL.J</span>
+    </a>
+    <nav class="head-nav" aria-label="섹션 이동">
+      <a href="#objects">The Objects</a>
+      <a href="#objects" data-goto="value">Original vs Value</a>
+      <a href="#note">Editor's Note</a>
+      <a href="#how">How We Work</a>
+    </nav>
+    <div class="head-meta">
+      <span class="pill pill-stock"><i></i>15 / 15 In Stock</span>
+      <span class="pill pill-dark">Issue 01</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="kicker"><i></i>Issue 01 — A Collection Magazine · Vol. 01</span>
+      <span class="kicker hero-date">Verified 28 Dec 2026 · KST</span>
+    </div>
+    <h1 class="masthead">The Quiet Desk<span class="dot">.</span></h1>
+    <p class="dek">좋아서 모은 열다섯 가지. <span>지금 살 수 있는 것만.</span></p>
+
+    <div class="hero-grid">
+      <div class="tile statement">
+        <div class="stmt-label">The Manifesto</div>
+        <p class="stmt-ko">조용한 책상 위에 놓이는,<br>열다섯 가지 유니크.</p>
+        <p class="stmt-quote">판매를 위한 목적이 아닌 — 그냥 좋아서, 재미있고 멋있고 신기해서 모아 둔 보물상자 같은 컬렉션 매거진.</p>
+        <nav class="stmt-toc" aria-label="이번 호 목차">
+          <div class="toc-label">In this issue</div>
+          <a class="toc-row" href="#objects"><span>The Objects — 15</span><span class="n">01</span></a>
+          <a class="toc-row" href="#objects" data-goto="value"><span>Original vs Value — 3</span><span class="n">02</span></a>
+          <a class="toc-row" href="#note"><span>Editor's Note</span><span class="n">00</span></a>
+          <a class="toc-row" href="#how"><span>How We Work — 4</span><span class="n">03</span></a>
+        </nav>
+      </div>
+
+      <figure class="tile hero-photo">
+        <img src="assets/trmnl.jpg" alt="책상 위에 놓인 TRMNL 전자잉크 대시보드 여러 대" width="2800" height="2800" fetchpriority="high">
+        <span class="hp-badge"><b>●</b> Cover Object · 01</span>
+        <span class="hp-index">01 / 15</span>
+        <figcaption class="hp-cap">
+          <b>TRMNL (OG) — E-Ink Dashboard</b>
+          <span>US$139~ · In Stock</span>
+        </figcaption>
+      </figure>
+
+      <div class="hero-stack">
+        <div class="tile accent">
+          <div class="ac-top">Rule #1 — Ironclad</div>
+          <div class="ac-title">Zero<br> Vaporware.</div>
+          <div class="ac-foot"><span>100% Buyable Now</span><span class="ac-arrow" aria-hidden="true">↗</span></div>
+        </div>
+        <div class="tile stats">
+          <div class="stat"><span class="n">15</span><span class="l">Objects in Issue 01</span></div>
+          <div class="stat"><span class="n">15/15</span><span class="l">In stock &amp; direct-linked</span></div>
+          <div class="stat"><span class="n">0</span><span class="l">Sponsors · affiliate links</span></div>
+          <div class="stat"><span class="n">4</span><span class="l">Desk · Sound · Light · Pocket</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="wrap ticker-wrap">
+    <div class="ticker-track">
+      <span>Zero Vaporware — 100% Buyable Now</span><i>✦</i>
+      <span>Official Direct Links Only</span><i>✦</i>
+      <span>No Sponsors · No Affiliate</span><i>✦</i>
+      <span>Verified 28.12.2026</span><i>✦</i>
+      <span>Issue 01 — The Quiet Desk</span><i>✦</i>
+      <span>15 Objects · 4 Categories</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<!-- ================= INDEX / OBJECTS ================= -->
+<section class="index" id="objects" aria-label="이번 호 오브제">
+  <div class="filterbar" id="filterbar">
+    <div class="wrap fbar-row">
+      <div class="tabs" role="group" aria-label="카테고리 필터">
+        <button class="fchip on" type="button" data-filter="all" aria-pressed="true">All <span class="cnt">15</span></button>
+        <button class="fchip" type="button" data-filter="desk" aria-pressed="false">Desk <span class="cnt">5</span></button>
+        <button class="fchip" type="button" data-filter="sound" aria-pressed="false">Sound <span class="cnt">3</span></button>
+        <button class="fchip" type="button" data-filter="light" aria-pressed="false">Light <span class="cnt">4</span></button>
+        <button class="fchip" type="button" data-filter="pocket" aria-pressed="false">Pocket <span class="cnt">3</span></button>
+        <button class="fchip" type="button" data-filter="value" aria-pressed="false">Value <span class="cnt">3</span></button>
+      </div>
+      <div class="fbar-count" id="fbarCount" aria-live="polite">Showing 15 objects</div>
+    </div>
+  </div>
+
+  <div class="wrap index-body">
+    <div class="index-head">
+      <h2 class="index-title" id="viewTitle">The Objects</h2>
+      <p class="index-sub" id="viewSub">지금, 실제로 살 수 있는 열다섯 가지 — 2026.12.28 확인 · 1 USD ≈ ₩1,336</p>
+    </div>
+
+    <div class="grid" id="objectsGrid" aria-live="polite"></div>
+    <div class="grid grid-values" id="valuesGrid" hidden></div>
+    <p class="gridfoot" id="gridFoot" hidden><b>Link TBC</b>직링크를 아직 확인하지 못한 대안 2건 — LAMP: 도르리 머쉬룸 버섯조명(₩17,900, 쿠팡 로켓배송) · MAGSAFE: elago MS1(₩16,500, 쿠팡 로켓배송). 공식 직링크가 확인되면 다음 업데이트에 공개합니다.</p>
+
+    <div class="teaser" id="valueTeaser">
+      <div class="teaser-left">
+        <div class="teaser-imgs" aria-hidden="true">
+          <img src="assets/twemco.jpg" alt="" width="54" height="54" loading="lazy">
+          <span>VS</span>
+          <img src="assets/value_mooas_flip.jpg" alt="" width="54" height="54" loading="lazy">
+        </div>
+        <div>
+          <div class="teaser-eyebrow"><i></i>02 — Original vs Value</div>
+          <div class="teaser-title">Splurge, or save?</div>
+          <div class="teaser-sub">오리지널과 가성비 대안을 솔직하게 비교한 3쌍. 가품·로고 사칭은 다루지 않습니다.</div>
+        </div>
+      </div>
+      <button class="teaser-btn" type="button" id="teaserBtn">비교 3쌍 보기 <span class="arw" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDITOR'S NOTE ================= -->
+<section class="note" id="note" aria-label="Editor's Note">
+  <div class="wrap note-grid">
+    <div class="note-left">
+      <div class="eyebrow"><span class="idx">00</span> Editor's Note — Issue 01</div>
+      <h2 class="note-h">Why these<br>fifteen?</h2>
+      <div class="note-sub">왜 이 열다섯 가지인가</div>
+    </div>
+    <div class="note-body">
+      <blockquote class="note-quote">“판매를 위한 목적이 아닌 — 그냥 좋아서, 재미있고 멋있고 신기해서 모아 둔 <strong>보물상자 같은 컬렉션 매거진</strong>.”</blockquote>
+      <p class="lead">책상은 하루 중 가장 오래 머무는 자리인데, 그 위에 놓이는 물건들은 대부분 남이 고른 것입니다. 이번 호에서는 <strong>시중에 흔하지 않으면서, 지금 실제로 살 수 있고, 실제로 예쁜 것</strong> 열다섯 가지를 골랐습니다. 전자잉크와 플립 클록, 손으로 만지는 타이머와 세라믹 디퓨저 — 거창한 ‘셋업’이 아니라 하루에 몇 번씩 눈이 가는 작은 물건들입니다.</p>
+      <p>오후에 합류한 다섯 가지 — 투명 카세트 스피커, 앰비언텍 TURN, 루이스 폴센 팬텔라 160, 노씽 헤드폰(1), MoMA 스노우맨 램프 — 는 글로벌 디자인 아이콘과 스타트업의 오브제입니다. 모든 가격·재고·링크는 <strong>2026년 12월 28일</strong>에 직접 확인했습니다. 콘셉트 이미지, 크라우드펀딩 예정 제품, 품절된 제품은 이번 호에서 제외했습니다. 이번 호에는 협찬도, 제휴 링크도 없습니다. 모든 버튼은 공식 스토어 또는 공식 판매처로 바로 이어집니다.</p>
+      <div class="ed-sig">The Editor — OBJIST · by DaniL.J</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW WE WORK / FOOTER ================= -->
+<footer class="closing" id="how">
+  <div class="wrap">
+    <div class="cl-eyebrow"><i></i>03 — How We Work</div>
+    <div class="rules">
+      <div class="rule">
+        <div class="rno">01</div>
+        <h4>Zero Vaporware</h4>
+        <p>지금 살 수 있고, 지금 눌러서 구매되는 것만. 콘셉트 렌더·펀딩 예정·품절 제품은 싣지 않는다.</p>
+      </div>
+      <div class="rule">
+        <div class="rno">02</div>
+        <h4>Official &amp; Clean Links First</h4>
+        <p>모든 버튼은 공식 스토어 또는 공식 판매처 직링크. Issue 01에는 협찬·제휴 링크가 없다.</p>
+      </div>
+      <div class="rule">
+        <div class="rno">03</div>
+        <h4>Honest Compare</h4>
+        <p>오리지널과 가성비 대안을 나란히. 가품·로고 사칭은 다루지 않는다.</p>
+      </div>
+      <div class="rule">
+        <div class="rno">04</div>
+        <h4>Verified, Dated</h4>
+        <p>가격·재고·링크는 2026.12.28 직접 확인. 환율 1 USD ≈ ₩1,336 기준.</p>
+      </div>
+    </div>
+
+    <div class="bigline">Not a shop.<br><span class="outline">A treasure chest.</span></div>
+
+    <div class="footrow">
+      <div class="fm-wrap">
+        <span class="fm-mark" aria-hidden="true"></span>
+        <div>
+          <div class="fm">OBJIST</div>
+          <div class="fm-sub">A Collection Magazine · Issue 01</div>
+        </div>
+        <div class="fm-by">by <b>DaniL.J</b></div>
+      </div>
+      <div class="foot-meta">28 Dec 2026 · Seoul<br>Desk · Sound · Light · Pocket — Next: Issue 02</div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 OBJIST · by DaniL.J — 좋아서 모은 것을 기록합니다.</span>
+      <span>가격·재고는 확인 시점 기준이며 변동될 수 있습니다 · Live at danieljeon85-hash.github.io/objist</span>
+    </div>
+  </div>
+</footer>
+</main>
+
+<!-- ================= DRAWER ================= -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button class="d-close" type="button" id="dClose" aria-label="상세 닫기"><span aria-hidden="true">✕</span></button>
+    <div class="d-scroll" id="dScroll">
+      <div class="d-media"><img id="dImg" src="assets/trmnl.jpg" alt=""></div>
+      <div class="d-body">
+        <div class="d-top"><span class="num" id="dNum">01</span><span class="cat" id="dCat"></span></div>
+        <div class="d-brand" id="dBrand"></div>
+        <h3 class="d-title" id="dTitle"></h3>
+        <p class="d-note" id="dNote"></p>
+        <ul class="d-facts" id="dFacts"></ul>
+        <div class="d-price"><span class="p" id="dPrice"></span><span class="p2" id="dP2"></span></div>
+        <div class="d-verify"><span class="stock"><i></i><span id="dStock">In Stock · Direct Link</span></span><span class="d-ver">Verified 28 Dec 2026</span></div>
+        <p class="d-evidence" id="dEvidence"></p>
+        <a class="buy" id="dBuy" href="#" target="_blank" rel="noopener noreferrer"><span id="dBuyLabel">구매 링크 바로가기</span><span class="arw" aria-hidden="true">↗</span></a>
+        <div class="d-url" id="dUrl"></div>
+        <div id="dCompare"></div>
+        <p class="d-fine">가격·재고는 2026-12-28 확인 기준이며 변동될 수 있습니다. Issue 01에는 협찬·제휴 링크가 없습니다. 해외 가격은 1 USD ≈ ₩1,336 환산.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Original vs Value pairs ---------- */
+  var PAIR_FLIP = {
+    gap: '약 19×',
+    headline: '시간을 넘기는 소리, 얼마까지 낼 것인가',
+    name: '무아스 플립 탁상시계', nation: 'Korea · China OEM', price: '₩39,800', src: '10x10 / 쿠팡 ~₩36,700',
+    url: 'https://www.10x10.co.kr/shopping/category_prd.asp?itemid=2122288',
+    splurge: '10년 이상 책상의 주인공으로 둘 가구 같은 오브제 — 퍼페추얼 캘린더, 정품 보증·A/S.',
+    save: '‘플립’ 감성만 살짝 곁들이고 싶은 분.',
+    fine: '무아스는 국내 브랜드의 중국 OEM 정품 — 가품이 아닌 합법 대안.'
+  };
+  var PAIR_TIMER = {
+    gap: '약 4.2×',
+    headline: '스마트한 주사위 vs 예쁜 책상 타이머',
+    name: '무아스 SKY 무소음 타이머', nation: 'Korea · China OEM', price: '₩18,900', src: '29CM (정가 ₩24,900)',
+    url: 'https://www.29cm.co.kr/products/2718838',
+    splurge: '일한 시간을 기록·분석·청구해야 하는 프리랜서·학생 — 12개 업무, 40일 오프라인 저장, CSV 내보내기.',
+    save: '책상에 귀여운 타이머 하나면 충분한 분.',
+    fine: '기능이 다릅니다 — ‘기록’이 필요하면 오리지널, ‘분위기’만 필요하면 대안.'
+  };
+  var PAIR_DIFFUSER = {
+    gap: '약 4.3×',
+    headline: '향을 퍼뜨리는 기계 vs 향을 머금는 도자기',
+    name: 'D TOY 도자기 아로마 디퓨저', nation: 'Korea · made in KR', price: '₩32,000', src: '10x10',
+    url: 'https://www.10x10.co.kr/shopping/category_prd.asp?itemid=1652437',
+    splurge: '초음파 무화·4·8시간 타이머로 방 전체에 은은하게 퍼뜨리고 싶은 분.',
+    save: '도자기 오브제에 오일 한 방울, 그 정도의 향이면 충분한 분.',
+    fine: '방식이 다릅니다 — 무전원 도자기(흡수형) vs 초음파 무화.'
+  };
+  var PAIR_LAMP = {
+    gap: '약 3.5×',
+    headline: '프랑스 렉슨 버섯 램프 vs 국내 버섯조명',
+    name: '도르리 머쉬룸 버섯조명', nation: 'Korea · 쿠팡 로켓배송', price: '₩17,900', src: '가격추적 사이트 기준 2026-12',
+    url: null,
+    splurge: '브랜드·USB-C 무선·터치 디밍·KC 인증·선물 포장.',
+    save: '화이트 무드 한 줄기면 충분한 분.',
+    fine: '도르리는 쿠팡 가격추적 사이트 기준 가격입니다. 직링크는 쿠팡 앱에서 ‘도르리 머쉬룸 버섯조명’ 검색으로 확인이 필요해, 이번 호에는 링크를 싣지 않았습니다.'
+  };
+  var PAIR_MAGSAFE = {
+    gap: '약 2.8×',
+    headline: '보조배터리 vs 마그네틱 스탠드',
+    name: 'elago MS1 마그네틱 스탠드', nation: 'Korea · 쿠팡 로켓배송', price: '₩16,500', src: '다나와 최저가 16,500원 (2026-12-26)',
+    url: null,
+    splurge: '이동 중 무선 충전 + 책상 위 오브제(투명 사이버펑크).',
+    save: '책상 위 거치·충전만 필요.',
+    fine: '구성이 다릅니다 — ICEMAG은 10,000mAh 보조배터리, MS1은 MagSafe 충전기를 꽂아 쓰는 스탠드(충전기 미포함). 직링크를 확인하지 못해 링크는 싣지 않았습니다.'
+  };
+
+  /* ---------- Issue 01 objects ---------- */
+  var ITEMS = [
+    {
+      id: '01', cat: 'desk', tag: 'Object / E-Ink', brand: 'TRMNL', origin: 'US',
+      cardTitle: 'TRMNL (OG) E-Ink Dashboard', title: 'TRMNL (OG) E-Ink Dashboard',
+      note: '종이처럼 조용한 7.5인치 전자잉크. 날씨·일정·지표를 구독료 없이, 3~6개월 배터리로.',
+      price: 'US$139~', p2: '약 ₩18.6만 · 공식 스토어 · Coral 한정판 $199',
+      url: 'https://shop.trmnl.com/products/trmnl', domain: 'shop.trmnl.com/products/trmnl', store: '공식 스토어',
+      img: 'assets/trmnl.jpg', alt: '책상 위에 놓인 TRMNL 전자잉크 대시보드 여러 대',
+      evidence: '공식 페이지 “In stock, ready to ship” · 보통 1–2영업일 내 출고.',
+      facts: ['7.5″ E-Ink 대시보드', '구독료 0원 · 오픈소스 플러그인', '3~6개월 배터리', 'Coral 한정판 $199'],
+      pair: null
+    },
+    {
+      id: '02', cat: 'desk', tag: 'Object / Time', brand: 'TWEMCO', origin: 'Hong Kong · Since 1968',
+      cardTitle: 'TWEMCO BQ-170 Flip Clock', title: 'TWEMCO BQ-170 Perpetual Calendar Flip Clock',
+      note: '1968년부터 홍콩에서 만드는 플립 클록. 시간이 ‘넘어가는’ 소리가 책상의 리듬이 된다.',
+      price: '₩750,000', p2: '29CM · 오늘의집 / G마켓 ₩732,500',
+      url: 'https://www.29cm.co.kr/products/3946279', domain: '29cm.co.kr/products/3946279', store: '29CM',
+      img: 'assets/twemco.jpg', alt: 'TWEMCO BQ-170 퍼페추얼 캘린더 플립 클록',
+      evidence: '29CM 판매중 · 오늘의집 배송 예정(1/4) · G마켓 12/30 출발 예정(92%).',
+      facts: ['퍼페추얼 캘린더 플립 클록', '1968년부터 홍콩에서 제작', '29CM · 오늘의집 · G마켓 판매중', 'G마켓 ₩732,500'],
+      pair: PAIR_FLIP
+    },
+    {
+      id: '03', cat: 'sound', tag: 'Sound / Tactile', brand: 'Teenage Engineering', origin: 'Sweden',
+      cardTitle: 'EP-133 K.O. II', title: 'Teenage Engineering EP-133 K.O. II',
+      note: '손바닥만 한 샘플러. 압력 감지 키와 페이더, 12개의 펀치인 FX — 책상 위의 장난감 같은 악기.',
+      price: '₩499,000', p2: '컴퓨존 · 사운드캣 (국내 정품)',
+      url: 'https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1374731', domain: 'compuzone.co.kr', store: '컴퓨존',
+      img: 'assets/ep133.jpg', alt: 'Teenage Engineering EP-133 K.O. II 샘플러',
+      evidence: '컴퓨존·사운드캣 판매 페이지 · 컴퓨존 14시 전 주문 시 당일 출고 안내.',
+      facts: ['압력 감지 키 · 페이더', '12개 펀치인 FX', '스웨덴 Teenage Engineering', '컴퓨존 · 사운드캣 국내 정품'],
+      pair: null
+    },
+    {
+      id: '04', cat: 'pocket', tag: 'Desk / Magnetic', brand: 'Sharge', origin: 'Global',
+      cardTitle: 'ICEMAG 10,000mAh MagSafe', title: 'Sharge ICEMAG 10,000mAh MagSafe Power Bank',
+      note: '사이버펑크 각도의 투명 맥세이프 배터리. 10,000mAh, 20W 유선·7.5W 무선.',
+      price: '₩45,900', p2: '샤지코리아 공식 / 컴퓨존 ₩65,900',
+      url: 'https://www.shargekorea.com/goods/goods_view.php?goodsNo=1000000032', domain: 'shargekorea.com', store: '샤지코리아 공식몰',
+      img: 'assets/icemag.jpg', alt: 'Sharge ICEMAG 투명 맥세이프 보조배터리',
+      evidence: '샤지코리아 공식몰 판매중(정가 ₩81,500 → ₩45,900) · 컴퓨존 ₩65,900 판매 페이지.',
+      facts: ['10,000mAh · 20W 유선', '7.5W 무선 (MagSafe)', '투명 사이버펑크 케이스', '정가 ₩81,500 → ₩45,900'],
+      pair: PAIR_MAGSAFE
+    },
+    {
+      id: '05', cat: 'light', tag: 'Light', brand: 'Lexon', origin: 'France',
+      cardTitle: 'Lexon MINA M Portable Lamp', title: 'Lexon MINA M Portable Lamp',
+      note: '프랑스 렉슨의 버섯 램프. 9×9×11cm, USB-C 무선, 터치로 밝기와 색온도.',
+      price: '₩62,000', p2: '29CM (정가 ₩90,000)',
+      url: 'https://www.29cm.co.kr/products/771288', domain: '29cm.co.kr/products/771288', store: '29CM',
+      img: 'assets/lexon.jpg', alt: '책 위에 놓인 Lexon MINA M 버섯 램프',
+      evidence: '29CM 판매중 · 리뷰 5,047개 · 29CM 정가 ₩90,000 → ₩62,000.',
+      facts: ['9×9×11cm 버섯 램프', 'USB-C 무선 · 터치 디밍', '밝기·색온도 조절', '29CM 리뷰 5,047개'],
+      pair: PAIR_LAMP
+    },
+    {
+      id: '06', cat: 'desk', tag: 'Desk / Retro', brand: '8BitDo', origin: 'N Edition',
+      cardTitle: '8BitDo Retro Mechanical Keyboard', title: '8BitDo Retro Mechanical Keyboard — N Edition',
+      note: '패미컴을 닮은 87키. 카일 BOX V2 화이트, 핫스왑, 빨간 ‘슈퍼 버튼’ 두 개까지.',
+      price: 'US$99.99', p2: '약 ₩13.4만 · Amazon (Ships from Amazon)',
+      url: 'https://www.amazon.com/dp/B0CCP8KYGG', domain: 'amazon.com/dp/B0CCP8KYGG', store: 'Amazon',
+      img: 'assets/8bitdo.jpg', alt: '8BitDo Retro 기계식 키보드로 타이핑하는 손',
+      evidence: 'Amazon In Stock · Ships from Amazon · 4.8★(2,633) · 400+ bought/mo.',
+      facts: ['패미컴을 닮은 87키', '카일 BOX V2 화이트 스위치', '핫스왑 · 빨간 슈퍼 버튼 2개', 'Amazon 4.8★ (2,633)'],
+      pair: null
+    },
+    {
+      id: '07', cat: 'pocket', tag: 'Desk / Time', brand: 'TimeFlip', origin: 'Poland',
+      cardTitle: 'TIMEFLIP² — 12-Sided Time Cube', title: 'TIMEFLIP² — 12-Sided Time Cube',
+      note: '12면체 주사위를 뒤집으면 그 업무의 시간이 기록된다. 40일 오프라인 저장, 포모도로.',
+      price: 'US$59', p2: '약 ₩7.9만 · 무료배송 (US·EU 재고)',
+      url: 'https://timeflip.io/', domain: 'timeflip.io', store: 'timeflip.io',
+      img: 'assets/timeflip.png', alt: 'TIMEFLIP² 12면체 타임 큐브와 스마트폰 앱',
+      evidence: '공식 “US & EU inventory” · 무료배송 · 1년 보증 · 30일 환불.',
+      facts: ['12면체 타임 큐브', '12개 업무 · 40일 오프라인 저장', '포모도로 · CSV 내보내기', '무료배송 · 1년 보증 · 30일 환불'],
+      pair: PAIR_TIMER
+    },
+    {
+      id: '08', cat: 'desk', tag: 'Desk / Organizer', brand: 'Orbitkey', origin: 'Australia',
+      cardTitle: 'Orbitkey Nest v2 — Desk Organiser', title: 'Orbitkey Nest v2 — Desk Organiser',
+      note: '15W 무선충전 패드를 품은 휴대용 책상 정리함. 칸막이는 옮기고, 힌지는 펜 홀더로.',
+      price: '₩148,750~', p2: 'FRAME 세일 / 오늘의집 ₩175,000 · 공식 $124.90',
+      url: 'https://store.ohou.se/goods/3569378', domain: 'store.ohou.se/goods/3569378', store: '오늘의집',
+      img: 'assets/orbitkey.jpg', alt: 'Orbitkey Nest v2 책상 정리함과 무선충전 패드',
+      evidence: '오늘의집 “주문 시 내일 출발” · FRAME “오늘출발”(구매평 36).',
+      facts: ['15W 무선충전 패드 내장', '움직이는 칸막이 · 펜 홀더 힌지', '휴대용 책상 정리함', 'FRAME 타임세일 ₩148,750 (15%)'],
+      pair: null
+    },
+    {
+      id: '09', cat: 'desk', tag: 'Object / Scent', brand: 'Vitruvi', origin: 'Canada',
+      cardTitle: 'Vitruvi Stone Diffuser', title: 'Vitruvi Stone Diffuser',
+      note: '매트 세라믹 스톤. 초음파 방식, 4·8시간 타이머, 90ml 탱크 — 향을 담는 오브제.',
+      price: 'US$103.99', p2: '약 ₩13.9만 · Amazon (정가 $129.99)',
+      url: 'https://www.amazon.com/dp/B0BCP1RG4B', domain: 'amazon.com/dp/B0BCP1RG4B', store: 'Amazon',
+      img: 'assets/vitruvi.png', alt: 'Vitruvi Stone Diffuser 세라믹 디퓨저',
+      evidence: 'Amazon In Stock · Ships from Amazon · Sold by Vitruvi (White/Black).',
+      facts: ['매트 세라믹 스톤', '초음파 무화 · 90ml 탱크', '4·8시간 타이머', 'White · Black 판매중'],
+      pair: PAIR_DIFFUSER
+    },
+    {
+      id: '10', cat: 'pocket', tag: 'Object / Camera', brand: 'Kodak', origin: 'Charmera',
+      cardTitle: 'Kodak Charmera Keychain Camera', title: 'Kodak Charmera Keychain Digital Camera',
+      note: '30g 키링 디지털 카메라. 7가지 레트로 디자인 블라인드 박스, 1.6MP 로파이 감성.',
+      price: '₩59,000', p2: '세기몰 · 엘리카메라 / Amazon $34.99',
+      url: 'https://www.saeki.co.kr/item/itemDetail?itemId=PD00042204', domain: 'saeki.co.kr', store: '세기몰',
+      img: 'assets/charmera.jpg', alt: 'Kodak Charmera 키링 카메라 블라인드 박스',
+      evidence: '세기몰 판매중(색상랜덤, 당일발송) · 엘리카메라 [바로출고].',
+      facts: ['30g 키링 디지털 카메라', '7종 레트로 블라인드 박스', '1.6MP 로파이 감성', '세기몰 당일발송 · 엘리카메라 바로출고'],
+      pair: null
+    },
+    {
+      id: '11', cat: 'sound', tag: 'Sound / Cassette', brand: 'Side A', origin: 'Yanko Design · Japan/US',
+      cardTitle: 'Side A Cassette Speaker', title: 'Side A Cassette Speaker',
+      note: '카세트 모양 블루투스 5.3 스피커. 투명 케이스가 스탠드가 되고, microSD 단독 재생까지 된다.',
+      price: '₩67,000', p2: 'US$49 상당 · YD Select · Clear / Clear Black',
+      url: 'https://shop.yankodesign.com/products/side-a-cassette-speaker', domain: 'shop.yankodesign.com/products/side-a-cassette-speaker', store: 'YD Select',
+      img: 'assets/obj017_side_a_cassette_speaker.jpg', alt: '투명 카세트 모양의 Side A Cassette Speaker',
+      evidence: 'YD Select Add to Cart · Clear / Clear Black · 한국 접속 시 KRW 자동 표시 (2026-12-28 확인).',
+      facts: ['카세트 모양 블루투스 5.3 스피커', '투명 케이스 = 스탠드', 'microSD(MP3) 단독 재생', '400mAh · 최대 6시간 · 80g'],
+      pair: null
+    },
+    {
+      id: '12', cat: 'light', tag: 'Light / Studio Hero', brand: 'Ambientec', origin: 'Japan · Nao Tamura',
+      cardTitle: 'Ambientec TURN — Aluminium Black', title: 'Ambientec TURN (Aluminium Black) — 회전형 금속 무선 테이블 램프',
+      note: '통알루미늄을 돌려 깎아 만든 회전형 무선 램프. 갓을 돌리면 4단계 빛, IP66 방수.',
+      price: '₩648,000', p2: '오늘의집 · 쿠폰가 ₩583,200 · 1/4 도착 예정',
+      url: 'https://store.ohou.se/goods/3570722', domain: 'store.ohou.se/goods/3570722', store: '오늘의집',
+      img: 'assets/obj032_ambientec_turn.jpg', alt: 'Ambientec TURN 알루미늄 블랙 회전형 무선 테이블 램프',
+      evidence: '오늘의집 바로구매·장바구니 · 1/4(월) 이내 도착 예정 · 무료배송 · 수입사 원더그린 (2026-12-28 확인).',
+      facts: ['Ø13 × H27.5cm · 알루미늄', '갓 상단 터치 4단계 디밍', '1800~2500K · IP66 방수', '배터리 150h(LOW)~5h(EX-HIGH)'],
+      pair: null
+    },
+    {
+      id: '13', cat: 'light', tag: 'Light / Iconic', brand: 'Louis Poulsen', origin: 'Denmark · Verner Panton',
+      cardTitle: 'Louis Poulsen Panthella 160', title: 'Louis Poulsen Panthella 160 Portable — Opal White (V3)',
+      note: '베르너 판톤의 1971년 팬텔라를 16cm 포터블로. 오팔 화이트, USB-C 3단계 디밍.',
+      price: '₩335,000', p2: '29CM (정가 ₩370,000) · 2일 이내 배송',
+      url: 'https://www.29cm.co.kr/products/4103068', domain: '29cm.co.kr/products/4103068', store: '29CM',
+      img: 'assets/obj035_louis_poulsen_panthella_160.jpg', alt: 'Louis Poulsen Panthella 160 포터블 오팔 화이트 램프',
+      evidence: '29CM 장바구니·바로 구매하기 · 2일 이내 배송 시작 · 무료배송 · 리뷰 32 (2026-12-28 확인).',
+      facts: ['160 × 241 × 160mm', 'Verner Panton, 1971', 'USB-C · 3단계 디밍', '오팔 화이트 · 정가 ₩370,000'],
+      pair: null
+    },
+    {
+      id: '14', cat: 'sound', tag: 'Sound / Transparent Tech', brand: 'Nothing', origin: 'UK · KEF tuned',
+      cardTitle: 'Nothing Headphone (1) — Black', title: 'Nothing Headphone (1) — 오버이어 ANC 헤드폰',
+      note: '투명 케이스로 내부가 보이는 오버이어 ANC 헤드폰. KEF 공동 튜닝, IP52.',
+      price: '₩399,000', p2: 'KREAM · 브랜드배송 무료 · 크로켓 ₩340,550(해외)',
+      url: 'https://kream.co.kr/products/550915', domain: 'kream.co.kr/products/550915', store: 'KREAM',
+      img: 'assets/obj036_nothing_headphone_1.jpg', alt: 'Nothing Headphone (1) 블랙 오버이어 헤드폰',
+      evidence: 'KREAM 구매하기 활성 · 브랜드배송 무료 · 리뷰 5 (2026-12-28 확인).',
+      facts: ['투명 케이스 오버이어 헤드폰', 'KEF 공동 튜닝 · ANC', 'IP52 · 3.5mm', '2025-07 국내 출시'],
+      pair: null
+    },
+    {
+      id: '15', cat: 'light', tag: 'Light / MoMA Exclusive', brand: 'MoMA Design Store', origin: 'US · Sunman Kwon', stock: 'In Stock · 직구',
+      cardTitle: 'MoMA Exclusive Snowman 15 Lamp', title: 'MoMA Exclusive Snowman 15 Portable Lamp — Pink/Silver',
+      note: 'MoMA에서만 파는 스노우맨 포터블 램프. 한국 제조, 3단계 터치 디밍 — 직구 · 배송비/관세 별도.',
+      price: '₩208,400', p2: 'US$145 · 직구 · 배송비/관세 별도',
+      url: 'https://store.moma.org/en-kr/products/snowman-15-portable-lamp-pink-silver', domain: 'store.moma.org/en-kr/products/snowman-15-portable-lamp-pink-silver', store: 'MoMA KR 스토어',
+      img: 'assets/obj038_moma_snowman_15_lamp.jpg', alt: 'MoMA Exclusive Snowman 15 포터블 램프 핑크/실버',
+      evidence: 'MoMA KR 스토어 Add to Cart 활성 · Ship to South Korea · 직구(국제배송비·관세 별도, 국제주문 반품 불가) · 2026-12-28 확인.',
+      facts: ['H19.5 × Ø15.2cm · Made in KR', '3단계 터치 디밍 · 타이머 2개', 'USB-C 4시간 충전 · 최대 5시간', '직구 · 배송비/관세 별도'],
+      pair: null
+    }
+  ];
+
+  /* ---------- VALUE tab (both sides direct-linked) ---------- */
+  var VALUES = [
+    {
+      no: 'Compare 01', cat: 'Object / Time', headline: '시간을 넘기는 소리,<br>얼마까지 낼 것인가', gap: '약 19×',
+      splurge: PAIR_FLIP.splurge, save: PAIR_FLIP.save, fine: PAIR_FLIP.fine,
+      original: { name: 'TWEMCO BQ-170', nation: 'Hong Kong · since 1968', price: '₩750,000', src: '29CM · 오늘의집', img: 'assets/twemco.jpg', alt: 'TWEMCO BQ-170 플립 클록', url: 'https://www.29cm.co.kr/products/3946279' },
+      value: { name: '무아스 플립 탁상시계', nation: 'Korea · China OEM', price: '₩39,800', src: '10x10 / 쿠팡 ~₩36,700', img: 'assets/value_mooas_flip.jpg', alt: '무아스 플립 탁상시계', url: 'https://www.10x10.co.kr/shopping/category_prd.asp?itemid=2122288' }
+    },
+    {
+      no: 'Compare 02', cat: 'Desk / Time', headline: '스마트한 주사위 vs<br>예쁜 책상 타이머', gap: '약 4.2×',
+      splurge: PAIR_TIMER.splurge, save: PAIR_TIMER.save, fine: PAIR_TIMER.fine,
+      original: { name: 'TIMEFLIP²', nation: 'Poland · 12-sided cube', price: 'US$59', src: 'timeflip.io · 무료배송 · ≈ ₩7.9만', img: 'assets/timeflip.png', alt: 'TIMEFLIP² 타임 큐브', url: 'https://timeflip.io/' },
+      value: { name: '무아스 SKY 무소음 타이머', nation: 'Korea · China OEM', price: '₩18,900', src: '29CM (정가 ₩24,900)', img: 'assets/value_mooas_timer.jpg', alt: '무아스 SKY 무소음 타이머', url: 'https://www.29cm.co.kr/products/2718838' }
+    },
+    {
+      no: 'Compare 03', cat: 'Object / Scent', headline: '향을 퍼뜨리는 기계 vs<br>향을 머금는 도자기', gap: '약 4.3×',
+      splurge: PAIR_DIFFUSER.splurge, save: PAIR_DIFFUSER.save, fine: PAIR_DIFFUSER.fine,
+      original: { name: 'VITRUVI Stone Diffuser', nation: 'Canada · ceramic', price: 'US$103.99', src: 'Amazon (정가 $129.99) ≈ ₩13.9만', img: 'assets/vitruvi.png', alt: 'Vitruvi Stone Diffuser', url: 'https://www.amazon.com/dp/B0BCP1RG4B' },
+      value: { name: 'D TOY 도자기 아로마 디퓨저', nation: 'Korea · made in KR', price: '₩32,000', src: '10x10', img: 'assets/value_diy_diffuser.jpg', alt: 'D TOY 도자기 아로마 디퓨저', url: 'https://www.10x10.co.kr/shopping/category_prd.asp?itemid=1652437' }
+    }
+  ];
+
+  var VIEWS = {
+    all:    { title: 'The Objects', sub: '지금, 실제로 살 수 있는 열다섯 가지 — 2026.12.28 확인 · 1 USD ≈ ₩1,336', count: 'Showing 15 objects' },
+    desk:   { title: 'Desk', sub: '책상 위에 두는 오브제 — 데스크, 타임, 정리함, 향.', count: 'Showing 5 objects' },
+    sound:  { title: 'Sound', sub: '음악이 나오는 책상 오브제 — 샘플러, 카세트 스피커, 헤드폰.', count: 'Showing 3 objects' },
+    light:  { title: 'Light', sub: '책상을 데우는 빛 — 버섯 램프부터 스컬프처럴 램프까지.', count: 'Showing 4 objects' },
+    pocket: { title: 'Pocket', sub: '가방에 넣고 다니는 작은 오브제.', count: 'Showing 3 objects' },
+    value:  { title: 'Original vs Value', sub: '오리지널과 가성비 대안을 나란히 — 가품·로고 사칭은 다루지 않습니다.', count: 'Showing 3 compares' }
+  };
+
+  /* ---------- helpers ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  var grid = $('#objectsGrid');
+  var valuesGrid = $('#valuesGrid');
+  var teaser = $('#valueTeaser');
+  var gridFoot = $('#gridFoot');
+  var countEl = $('#fbarCount');
+  var titleEl = $('#viewTitle');
+  var subEl = $('#viewSub');
+  var chips = $$('.fchip');
+
+  function cardHtml(it) {
+    return '<article class="card card-' + it.cat + '" role="button" tabindex="0" data-id="' + it.id + '" data-cat="' + it.cat + '" aria-haspopup="dialog" aria-label="' + it.cardTitle + ' — 자세히 보기">' +
+      '<div class="thumb"><img src="' + it.img + '" alt="' + it.alt + '" width="600" height="600" loading="lazy"><span class="tnum" aria-hidden="true">' + it.id + '</span></div>' +
+      '<div class="cbody">' +
+        '<div class="crow"><span class="cat">' + it.tag + '</span></div>' +
+        '<div class="brandline">' + it.brand + ' · ' + it.origin + '</div>' +
+        '<h3>' + it.cardTitle + '</h3>' +
+        '<p class="cnote">' + it.note + '</p>' +
+        '<div class="priceline"><span class="p">' + it.price + '</span><span class="p2">' + it.p2 + '</span></div>' +
+        '<div class="cfoot"><span class="stock"><i></i>' + (it.stock || 'In Stock · Direct Link') + '</span><span class="cmore">자세히 보기 <span class="arw" aria-hidden="true">→</span></span></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function valueFig(o, role) {
+    var isOrig = role === 'o';
+    return '<figure>' +
+      '<div class="pimg"><img src="' + o.img + '" alt="' + o.alt + '" width="600" height="600" loading="lazy"></div>' +
+      '<span class="role ' + role + '">' + (isOrig ? 'Original' : 'Value') + '</span>' +
+      '<b>' + o.name + '</b>' +
+      '<span class="nation">' + o.nation + '</span>' +
+      '<span class="pp">' + o.price + '</span>' +
+      '<span class="src">' + o.src + '</span>' +
+      '<a class="plink" href="' + o.url + '" target="_blank" rel="noopener noreferrer">' + (isOrig ? '공식 링크' : '구매 링크') + ' <span aria-hidden="true">↗</span></a>' +
+    '</figure>';
+  }
+
+  function valueCardHtml(v) {
+    return '<article class="cmp">' +
+      '<div class="cmp-top"><span class="cmp-no">' + v.no + '</span><span class="cmp-cat">' + v.cat + '</span></div>' +
+      '<h3 class="cmp-h">' + v.headline + '</h3>' +
+      '<div class="pair">' + valueFig(v.original, 'o') + '<div class="vs" aria-hidden="true">VS</div>' + valueFig(v.value, 'v') + '</div>' +
+      '<div class="gap"><span class="gl">Price Gap</span><span class="gv">' + v.gap + '</span></div>' +
+      '<div class="iflist">' +
+        '<div class="ifrow"><span class="ifk s">Splurge if</span><p>' + v.splurge + '</p></div>' +
+        '<div class="ifrow"><span class="ifk v">Save if</span><p>' + v.save + '</p></div>' +
+      '</div>' +
+      '<p class="fine">' + v.fine + '</p>' +
+      '<div class="cmp-foot"><span class="stock"><i></i>In Stock · Direct Link</span><span class="for">둘 다 오늘 구매 가능</span></div>' +
+    '</article>';
+  }
+
+  grid.innerHTML = ITEMS.map(cardHtml).join('');
+  valuesGrid.innerHTML = VALUES.map(valueCardHtml).join('');
+
+  /* fill tab counts from data */
+  var counts = { all: ITEMS.length, value: VALUES.length, desk: 0, sound: 0, light: 0, pocket: 0 };
+  ITEMS.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  chips.forEach(function (c) {
+    var n = counts[c.dataset.filter];
+    var el = c.querySelector('.cnt');
+    if (el && typeof n === 'number') el.textContent = String(n);
+  });
+
+  /* ---------- filters ---------- */
+  var current = 'all';
+  var FILTERS = ['all', 'desk', 'sound', 'light', 'pocket', 'value'];
+
+  function setFilter(f, opts) {
+    if (FILTERS.indexOf(f) === -1) f = 'all';
+    current = f;
+    var isValue = f === 'value';
+
+    chips.forEach(function (c) {
+      var on = c.dataset.filter === f;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    valuesGrid.hidden = !isValue;
+    gridFoot.hidden = !isValue;
+    teaser.hidden = isValue;
+    grid.hidden = isValue;
+    if (!isValue) {
+      $$('.card', grid).forEach(function (card) {
+        card.hidden = !(f === 'all' || card.dataset.cat === f);
+      });
+    }
+
+    var v = VIEWS[f];
+    titleEl.textContent = v.title;
+    subEl.textContent = v.sub;
+    countEl.textContent = v.count;
+
+    if (!opts || !opts.silent) {
+      try {
+        if (f === 'all') history.replaceState(null, '', location.pathname + location.search);
+        else history.replaceState(null, '', '#' + f);
+      } catch (e) { /* file:// in some browsers */ }
+    }
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setFilter(c.dataset.filter); });
+  });
+
+  /* value teasers / nav links */
+  $$('[data-goto="value"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      setFilter('value');
+      var target = document.getElementById('objects');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var bar = document.getElementById('filterbar');
+      if (bar && bar.scrollIntoView) { /* keep scroll at section top */ }
+    });
+  });
+  $('#teaserBtn').addEventListener('click', function () {
+    setFilter('value');
+    var target = document.getElementById('objects');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* initial view from hash (#value, #desk ...) */
+  var hash = (location.hash || '').replace('#', '');
+  if (FILTERS.indexOf(hash) !== -1 && hash !== 'all') setFilter(hash, { silent: true });
+
+  /* ---------- drawer ---------- */
+  var drawer = $('#drawer');
+  var sheet = $('#sheet');
+  var dScroll = $('#dScroll');
+  var dClose = $('#dClose');
+  var lastFocus = null;
+
+  function compareHtml(it) {
+    if (!it.pair) {
+      return '<div class="dc dc-none">' +
+        '<div class="dc-head"><span class="dc-label">Original vs Value</span></div>' +
+        '<p>이 오브제는 비교 대안을 싣지 않았습니다. 공식 스토어 직링크로만 안내합니다 — 협찬·제휴 링크는 없습니다.</p>' +
+      '</div>';
+    }
+    var p = it.pair;
+    var link = p.url
+      ? '<a class="plink" href="' + p.url + '" target="_blank" rel="noopener noreferrer">대안 상품 보기 — ' + p.name + ' <span aria-hidden="true">↗</span></a>'
+      : '<span class="plink off">대안 직링크 확인 중 — 이번 호에는 링크를 싣지 않습니다</span>';
+    return '<div class="dc">' +
+      '<div class="dc-head"><span class="dc-label">Original vs Value</span><span class="dc-gap">' + p.gap + '</span></div>' +
+      '<div class="dc-h">' + p.headline + '</div>' +
+      '<div class="dc-val"><span class="role v">Value</span><b>' + p.name + '</b><span class="dc-price">' + p.price + '</span><span class="dc-src">' + p.nation + ' · ' + p.src + '</span></div>' +
+      '<div class="dc-lines">' +
+        '<div><span class="k">Splurge if</span><p>' + p.splurge + '</p></div>' +
+        '<div><span class="k v">Save if</span><p>' + p.save + '</p></div>' +
+      '</div>' +
+      '<p class="dc-fine">' + p.fine + '</p>' +
+      link +
+    '</div>';
+  }
+
+  function populate(it) {
+    $('#dImg').src = it.img;
+    $('#dImg').alt = it.alt;
+    $('#dNum').textContent = it.id;
+    $('#dCat').textContent = it.tag;
+    $('#dBrand').textContent = it.brand + ' · ' + it.origin;
+    $('#dTitle').textContent = it.title;
+    $('#dNote').textContent = it.note;
+    $('#dFacts').innerHTML = it.facts.map(function (f) { return '<li>' + f + '</li>'; }).join('');
+    $('#dPrice').textContent = it.price;
+    $('#dP2').textContent = it.p2;
+    $('#dEvidence').textContent = '재고 근거 — ' + it.evidence;
+    $('#dBuy').href = it.url;
+    $('#dBuyLabel').textContent = it.store + '에서 구매하기';
+    $('#dUrl').textContent = it.domain;
+    $('#dStock').textContent = it.stock || 'In Stock · Direct Link';
+    $('#dCompare').innerHTML = compareHtml(it);
+    dScroll.scrollTop = 0;
+  }
+
+  function openDrawer(id) {
+    var it = null;
+    for (var i = 0; i < ITEMS.length; i++) { if (ITEMS[i].id === id) { it = ITEMS[i]; break; } }
+    if (!it) return;
+    populate(it);
+    lastFocus = document.activeElement;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('lock');
+    dClose.focus({ preventScroll: true });
+  }
+
+  function closeDrawer() {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('lock');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card) openDrawer(card.dataset.id);
+  });
+  grid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (card) { e.preventDefault(); openDrawer(card.dataset.id); }
+  });
+
+  dClose.addEventListener('click', closeDrawer);
+  $$('[data-close]', drawer).forEach(function (el) { el.addEventListener('click', closeDrawer); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      var focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', sheet).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
