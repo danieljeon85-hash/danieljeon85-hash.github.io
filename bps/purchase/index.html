@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-fixbar01">
+<html lang="ko" data-wide data-build="20261229-adfold01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1228,6 +1228,30 @@ html.kb-open .tabbar{ visibility:hidden; pointer-events:none; }
 .ad-copy{ margin-top:8px; font-size:13px; font-weight:500; line-height:1.55; min-height:150px; white-space:pre-wrap; }
 .ad-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
 .ad-auto{ font-size:11.5px; color:var(--faint); font-weight:600; }
+/* ③ 광고 자동 업로드 칸 — 기본 접힘 · 문구 수정할 때만 펼침 (build 20261229-adfold01) */
+#s3Ads.s3-adcard{ padding:0; overflow:hidden; }
+.s3-adfold > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; min-height:56px; cursor:pointer; }
+.s3-adfold > summary::-webkit-details-marker{ display:none; }
+.s3-adfold > summary::marker{ content:""; }
+.s3-adfold > summary:focus-visible{ outline:2px solid var(--blue); outline-offset:-2px; }
+.s3-adfold .adf-tt{ min-width:0; display:flex; flex-direction:column; gap:2px; }
+.s3-adfold .adf-tt b{ font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.35; }
+.s3-adfold .adf-tt em{ font-style:normal; font-size:12px; color:var(--sub); font-weight:600; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.s3-adfold .adf-t-close{ display:none; }
+.s3-adfold[open] .adf-t-open{ display:none; }
+.s3-adfold[open] .adf-t-close{ display:inline; }
+.s3-adfold .adf-r{ display:flex; align-items:center; gap:6px; flex:none; }
+.s3-adfold .adf-r .chev{ color:var(--faint); transition:transform .15s ease; }
+.s3-adfold[open] .adf-r .chev{ transform:rotate(180deg); }
+.s3-adfold .s3-adfold-body{ padding:0 12px 12px; border-top:1px solid var(--line-soft); min-width:0; }
+.s3-adfold .s3-adfold-body .ad-card:first-child{ margin-top:10px; }
+.s3-adquick{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:0 12px 14px; }
+.s3-adfold[open] + .s3-adquick{ display:none; }
+.s3-adquick button{ display:flex; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:44px; padding:0 4px; border-radius:10px; background:var(--fill); color:var(--text); font-size:12px; font-weight:800; white-space:nowrap; }
+.s3-adquick button span{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.s3-adquick button .ic{ width:14px; height:14px; color:var(--blue-ink); }
+.s3-adquick button:active{ transform:scale(.97); background:var(--blue-weak); color:var(--blue-ink); }
+@media (max-width:359px){ .s3-adquick{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .sw{ display:inline-flex; align-items:center; gap:6px; min-height:44px; cursor:pointer; flex:none; position:relative; }
 .sw input{ position:absolute; opacity:0; width:1px; height:1px; }
 .sw .sw-t{ min-width:56px; min-height:32px; padding:0 10px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; background:var(--fill); color:var(--sub); }
@@ -2903,9 +2927,23 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       <p class="s3-note">광고 4곳과 회사 상조회 사이트는 아직 이직 전이라 <b>미설정</b> 상태입니다. 아래 <b>사이트 설정</b>에 사이트명·URL·메모만 넣어 두면 이직 후 <b>볼트(보안 카드)</b>로 로그인을 연결해 자동 로그인이 활성화됩니다. 비밀번호는 이 앱에 입력하지 않습니다. 외부 상사 견적용 <b>구글 폼 · 차량사진 드라이브 폴더 · 견적 시트</b>는 이미 연결되어 있습니다.</p>
     </section>
 
-    <section class="card" id="s3Ads">
-      <div class="card-head"><h2>광고 자동 업로드 4곳</h2><span class="sec-note" id="s3OnCount">4곳 중 4곳 ON</span></div>
-      <div id="s3AdCards"></div>
+    <section class="card s3-adcard" id="s3Ads">
+      <details class="s3-adfold" id="s3AdFold">
+        <summary>
+          <span class="adf-tt">
+            <b>광고 자동 업로드 · 문구 수정</b>
+            <em><span id="s3OnCount">4곳 중 4곳 ON</span> · <span class="adf-t-open">탭해서 문구 펼치기</span><span class="adf-t-close">탭해서 접기</span></em>
+          </span>
+          <span class="adf-r">
+            <span class="badge ok" id="s3AdFoldBadge">복사·업로드 준비됨</span>
+            <svg class="ic chev" aria-hidden="true"><use href="#ic-chev"></use></svg>
+          </span>
+        </summary>
+        <div class="s3-adfold-body" id="s3AdFoldBody">
+          <div id="s3AdCards"></div>
+        </div>
+      </details>
+      <div class="s3-adquick" id="s3AdQuick" role="group" aria-label="플랫폼별 광고 문구 바로 복사"></div>
     </section>
 
     <section class="card" id="s3Auction" aria-labelledby="h-s3-auction">
@@ -9903,6 +9941,18 @@ function getAdCopy(id){
 }
 function resetAdCopy(id){ LS.del(ADCOPY_PREFIX + id); renderStep3(); toast('자동 문구로 되돌렸습니다.'); }
 
+/* ---------- ③ 광고 자동 업로드 접힘 요약 (build 20261229-adfold01) ---------- */
+var AD_QUICK_LABEL = { enka:'SK엔카', companyA:'회사 A', companyB:'회사 B', kcar:'케이카' };
+function updateAdFoldSummary(onCount){
+  var cnt = $('#s3OnCount'); if (cnt) cnt.textContent = CH_ADS.length + '곳 중 ' + onCount + '곳 ON';
+  var bd = $('#s3AdFoldBadge');
+  if (bd) {
+    if (onCount === CH_ADS.length) { bd.textContent = '복사·업로드 준비됨'; bd.className = 'badge ok'; }
+    else if (onCount > 0) { bd.textContent = onCount + '곳 ON · 복사 가능'; bd.className = 'badge info'; }
+    else { bd.textContent = CH_ADS.length + '곳 모두 OFF'; bd.className = 'badge warn'; }
+  }
+}
+
 /* ---------- 상조회 입찰 ---------- */
 function getAuction(){
   var o = readJSON(AUCTION_KEY) || {};
@@ -10071,12 +10121,13 @@ function renderStep3(){
 
   var box = $('#s3AdCards');
   if (box) {
-    var onCount = 0;
+    var onCount = 0, quick = [];
     box.innerHTML = CH_ADS.map(function(c){
       var cc = ch.ads[c.id];
       var ac = getAdCopy(c.id);
       var conf = !!(cc.url || '').trim();
       if (cc.on) onCount++;
+      quick.push('<button type="button" data-ad-copy-btn="' + c.id + '" data-ad-quick="1" aria-label="' + esc(cc.name) + ' 광고 문구 바로 복사"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg><span>' + esc(AD_QUICK_LABEL[c.id] || cc.name) + '</span></button>');
       return '<article class="ad-card' + (cc.on ? '' : ' off') + '" data-ad-card="' + c.id + '">'
         + '<div class="ad-head">'
         + '<div class="ad-title"><b>' + esc(cc.name) + '</b><span class="badge ' + (conf ? 'info' : 'warn') + '">' + (conf ? '설정됨 · 자동 로그인 대기' : '미설정 (이직 후 연동 예정)') + '</span></div>'
@@ -10090,7 +10141,8 @@ function renderStep3(){
         + '</div>'
         + '</article>';
     }).join('');
-    var cnt = $('#s3OnCount'); if (cnt) cnt.textContent = CH_ADS.length + '곳 중 ' + onCount + '곳 ON';
+    var qbox = $('#s3AdQuick'); if (qbox) qbox.innerHTML = quick.join('');
+    updateAdFoldSummary(onCount);
   }
   renderAuction();
   renderBids();
@@ -10666,7 +10718,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-fixbar01';
+  var BUILD = '20261229-adfold01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
