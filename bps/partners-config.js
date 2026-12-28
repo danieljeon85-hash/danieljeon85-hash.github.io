@@ -21,7 +21,7 @@ window.PARTNERS_CONFIG = {
   COPY_TEMPLATES: {
     newCar: [
       "[For Daniel's Partners · 차량 매물·시세 문의]",
-      "안녕하세요, 영진입니다.",
+      "안녕하세요, BMW 인천 BPS 전영진 과장입니다.",
       "신차 파트너 차량의 매물·시세 문의는 아래 링크에서 바로 올려 주세요.",
       "",
       "👉 {NEW_URL}",
@@ -32,7 +32,7 @@ window.PARTNERS_CONFIG = {
 
     dealer: [
       "[For Daniel's Partners · 중고차 상사 블라인드 입찰]",
-      "안녕하세요, 영진입니다.",
+      "안녕하세요, BMW 인천 BPS 전영진 과장입니다.",
       "올라온 매물을 확인하고 아래 링크에서 입찰해 주세요.",
       "",
       "👉 {PARTNER_URL}",
