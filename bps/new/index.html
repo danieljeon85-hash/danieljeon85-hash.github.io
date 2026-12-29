@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-stripe01">
+<html lang="ko" data-build="20261229-newphoto01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1171,6 +1171,68 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
   body[data-step="2"] .maincard{ padding:0; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   📸 필수 사진 8컷 촬영 가이드 · 업로드 + 필요 서류 안내 (build 20261229-newphoto01)
+   A · Stripe 톤 — 화이트 카드 · 상단 3px 블루 라인 · 에메랄드 '✓ 촬영됨'
+   ═══════════════════════════════════════════════════════════════════ */
+.photo-guide{ position:relative; background:#FFFFFF; border:1px solid #E2E8F0; border-top:3px solid #1D4ED8; border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.2); margin-top:12px; }
+.pg-sum{ list-style:none; display:flex; align-items:center; gap:10px; min-height:58px; padding:12px 14px 11px; cursor:pointer; }
+.pg-sum::-webkit-details-marker{ display:none; }
+.pg-sic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; background:#EFF6FF; color:#1D4ED8; font-size:16px; line-height:1; }
+.pg-sh{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.pg-sh b{ font-size:14px; font-weight:800; letter-spacing:-.02em; color:#0F172A; line-height:1.3; }
+.pg-sh small{ font-size:10.5px; font-weight:500; color:#64748B; line-height:1.4; }
+.pg-pill{ margin-left:auto; flex:none; display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:999px; background:#EFF6FF; border:1px solid #DBEAFE; color:#1D4ED8; font-size:11px; font-weight:800; white-space:nowrap; }
+.pg-pill.full{ background:#ECFDF5; border-color:#D1FAE5; color:#047857; }
+.pg-sum::after{ content:""; flex:none; width:7px; height:7px; margin:0 2px 3px 4px; border-right:1.8px solid #64748B; border-bottom:1.8px solid #64748B; transform:rotate(45deg); transition:transform .15s; }
+.photo-guide[open] .pg-sum::after{ transform:rotate(225deg); margin:3px 2px 0 4px; }
+.pg-body{ padding:0 14px 14px; }
+.pg-prog{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:10px 12px; }
+.pg-prog-h{ display:flex; align-items:baseline; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
+.pg-prog-h b{ font-size:12.5px; font-weight:800; color:#0F172A; letter-spacing:-.01em; }
+.pg-prog-h span{ font-size:10.5px; font-weight:600; color:#64748B; }
+.pg-bar{ margin-top:7px; height:6px; border-radius:999px; background:#E2E8F0; overflow:hidden; }
+.pg-bar i{ display:block; height:100%; width:0; border-radius:999px; background:#1D4ED8; transition:width .25s ease; }
+.pg-prog.full .pg-bar i{ background:#047857; }
+.pg-honest{ margin:8px 2px 0; font-size:10.5px; line-height:1.5; font-weight:500; color:#94A3B8; }
+.pg-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:10px; }
+.pg-card{ position:relative; display:flex; flex-direction:column; min-width:0; border:1px solid #E2E8F0; border-radius:12px; background:#FFFFFF; transition:border-color .15s, box-shadow .15s; }
+.pg-card.has{ border-color:#A7F3D0; box-shadow:0 0 0 2px rgba(4,120,87,.08); }
+.pg-hit{ display:flex; flex-direction:column; cursor:pointer; min-width:0; }
+.pg-art{ position:relative; display:block; aspect-ratio:120/84; border-radius:11px 11px 0 0; overflow:hidden; background:linear-gradient(160deg,#F8FAFC 0%,#EEF2F6 100%); border-bottom:1px solid #EEF2F6; }
+.pg-art svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.pg-prev{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.pg-done{ position:absolute; left:6px; top:6px; z-index:2; display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:9.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 2px 6px rgba(15,23,42,.12); }
+.pg-x{ position:absolute; right:5px; top:5px; z-index:3; width:26px; height:26px; padding:0; border-radius:50%; border:0; background:rgba(15,23,42,.72); color:#FFFFFF; font-size:11px; font-weight:700; line-height:1; display:grid; place-items:center; cursor:pointer; -webkit-appearance:none; appearance:none; }
+.pg-x:active{ background:#0F172A; }
+.pg-info{ display:flex; flex-direction:column; gap:2px; padding:7px 8px 8px; min-width:0; }
+.pg-t{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:12px; font-weight:800; letter-spacing:-.02em; color:#0F172A; line-height:1.25; }
+.pg-b{ font-style:normal; font-size:9px; font-weight:800; padding:1px 5px; border-radius:999px; line-height:1.4; }
+.pg-b.req{ background:#EFF6FF; color:#1D4ED8; border:1px solid #DBEAFE; }
+.pg-b.opt{ background:#F1F5F9; color:#64748B; border:1px solid #E2E8F0; }
+.pg-cnt{ font-size:9.5px; font-weight:800; color:#047857; background:#ECFDF5; border:1px solid #D1FAE5; border-radius:999px; padding:1px 5px; line-height:1.4; }
+.pg-tip{ font-size:10px; font-weight:500; line-height:1.4; color:#64748B; }
+.pg-gal{ display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 8px; }
+.pg-gi{ position:relative; display:inline-block; }
+.pg-gi img{ width:34px; height:34px; object-fit:cover; border-radius:7px; border:1px solid #E2E8F0; display:block; }
+.pg-gx{ position:absolute; right:-5px; top:-5px; width:17px; height:17px; padding:0; border-radius:50%; border:1px solid #FFFFFF; background:#0F172A; color:#FFFFFF; font-size:8.5px; font-weight:700; line-height:1; display:grid; place-items:center; cursor:pointer; -webkit-appearance:none; appearance:none; }
+.pg-docs{ margin-top:10px; border:1px solid #E2E8F0; border-radius:12px; background:#F8FAFC; padding:10px 12px; }
+.pg-docs > b{ display:block; font-size:12px; font-weight:800; color:#0F172A; letter-spacing:-.01em; }
+.pg-docs p{ margin:4px 0 0; font-size:10.5px; line-height:1.55; font-weight:500; color:#64748B; }
+.pg-docs p b{ color:#0F172A; font-weight:700; }
+.pg-docst{ display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; }
+.pg-docst span{ display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:999px; border:1px solid #E2E8F0; background:#FFFFFF; color:#94A3B8; font-size:10px; font-weight:700; white-space:nowrap; }
+.pg-docst span.on{ border-color:#A7F3D0; background:#ECFDF5; color:#047857; }
+.pg-acts{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:10px; }
+.pg-acts .btn{ margin-top:0; width:100%; min-height:44px; padding:0 6px; border-radius:10px; font-size:12px; font-weight:700; line-height:1.2; white-space:normal; }
+.pg-prevd{ margin-top:8px; border-top:1px dashed #E2E8F0; padding-top:7px; }
+.pg-prevd summary{ list-style:none; cursor:pointer; font-size:11.5px; font-weight:800; color:#1D4ED8; }
+.pg-prevd summary::-webkit-details-marker{ display:none; }
+.pg-prevd summary::after{ content:' ▾'; }
+.pg-prevd[open] summary::after{ content:' ▴'; }
+.pg-prevd pre{ margin:7px 0 0; white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:11px; font-weight:600; line-height:1.55; color:#0F172A; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:9px 10px; }
+
 </style>
 </head>
 <body data-view="lookup" data-step="1">
@@ -1504,16 +1566,301 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
           </div>
 
           <div class="s3-b">
+          <!-- 📸 필수 사진 8컷 촬영 가이드 · 업로드 + 필요 서류 안내 (build 20261229-newphoto01) -->
+          <details class="photo-guide" id="photoGuide">
+            <summary class="pg-sum">
+              <span class="pg-sic" aria-hidden="true">📸</span>
+              <span class="pg-sh"><b>필수 사진 8컷 촬영 가이드</b><small>그림대로 찍어 첨부 · 문자로 안내</small></span>
+              <span class="pg-pill" id="photoSumPill">0/7 필수</span>
+            </summary>
+            <div class="pg-body">
+              <div class="pg-prog" id="photoProg" role="progressbar" aria-label="필수 사진 업로드 진행" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+                <div class="pg-prog-h"><b id="photoProgTxt">업로드 진행 0 / 7 필수</b><span id="photoProgSub">선택(스크래치·데미지) 0장</span></div>
+                <div class="pg-bar"><i id="photoBar"></i></div>
+              </div>
+              <p class="pg-honest">※ 현재 미리보기 단계 · 입사 후 구글 드라이브 자동 업로드 연동 예정 (민감 서류·신분증은 직접 전달 권장)</p>
+              <div class="pg-grid" id="photoGrid">
+
+                <!-- 1 · 전면 45° -->
+                <div class="pg-card" data-cut="1">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98" stroke="#94A3B8" stroke-width="1.5"/>
+                        <g transform="translate(64 40) rotate(135)">
+                          <rect x="-16" y="-12.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="8" y="-12.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="-16" y="9.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="8" y="9.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="-21" y="-9.5" width="42" height="19" rx="7" fill="#FFFFFF"/>
+                          <path d="M8 -7.5 Q11 0 8 7.5" stroke="#94A3B8" stroke-width="1.3"/>
+                          <path d="M-12 -7 Q-15 0 -12 7" stroke="#94A3B8" stroke-width="1.3"/>
+                          <circle cx="18" cy="-5.4" r="1.8" fill="#1D4ED8" stroke="none"/>
+                          <circle cx="18" cy="5.4" r="1.8" fill="#1D4ED8" stroke="none"/>
+                        </g>
+                        <g transform="translate(12 58)">
+                          <path d="M5 4 7 1.5h6L15 4" stroke="#0B1F3A"/>
+                          <rect x="0" y="4" width="20" height="13" rx="3" fill="#FFFFFF" stroke="#0B1F3A"/>
+                          <circle cx="10" cy="10.5" r="3.4" fill="#EFF6FF" stroke="#0B1F3A"/>
+                        </g>
+                        <path d="M33 62 47 53M33 71 55 66" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+                        <text x="30" y="47" font-size="8.5" font-weight="800" fill="#1D4ED8" stroke="none">45°</text>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">전면 45° <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">범퍼·그릴·차량 전체가 들어오게 3m 거리</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="1" accept="image/*" hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="1" aria-label="전면 45° 사진 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 2 · 후면 45° -->
+                <div class="pg-card" data-cut="2">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98" stroke="#94A3B8" stroke-width="1.5"/>
+                        <g transform="translate(64 40) rotate(-45)">
+                          <rect x="-16" y="-12.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="8" y="-12.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="-16" y="9.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="8" y="9.5" width="7" height="3" rx="1.2" fill="#334155" stroke="none"/>
+                          <rect x="-21" y="-9.5" width="42" height="19" rx="7" fill="#FFFFFF"/>
+                          <path d="M8 -7.5 Q11 0 8 7.5" stroke="#94A3B8" stroke-width="1.3"/>
+                          <path d="M-12 -7 Q-15 0 -12 7" stroke="#94A3B8" stroke-width="1.3"/>
+                          <rect x="-20" y="-7.4" width="3.4" height="4.2" rx="1" fill="#DC2626" stroke="none"/>
+                          <rect x="-20" y="3.2" width="3.4" height="4.2" rx="1" fill="#DC2626" stroke="none"/>
+                        </g>
+                        <g transform="translate(12 58)">
+                          <path d="M5 4 7 1.5h6L15 4" stroke="#0B1F3A"/>
+                          <rect x="0" y="4" width="20" height="13" rx="3" fill="#FFFFFF" stroke="#0B1F3A"/>
+                          <circle cx="10" cy="10.5" r="3.4" fill="#EFF6FF" stroke="#0B1F3A"/>
+                        </g>
+                        <path d="M33 62 47 53M33 71 55 66" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+                        <text x="30" y="47" font-size="8.5" font-weight="800" fill="#1D4ED8" stroke="none">45°</text>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">후면 45° <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">뒷범퍼·테일램프·배기 전체</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="2" accept="image/*" hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="2" aria-label="후면 45° 사진 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 3 · 좌·우 측면 (좌·우 각 1장 · 여러 장) -->
+                <div class="pg-card" data-cut="3">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <text x="16" y="24" font-size="8" font-weight="800" fill="#1D4ED8" stroke="none">L</text>
+                        <text x="104" y="24" text-anchor="end" font-size="8" font-weight="800" fill="#1D4ED8" stroke="none">R</text>
+                        <line x1="12" y1="71.5" x2="108" y2="71.5" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+                        <path d="M15 59 17 51Q19 45 27 44L38 40Q44 32 53 32H72Q81 32 87 39L95 44Q103 46 104 53L105 59Q105 63 102 63H18Q15 63 15 59Z" fill="#FFFFFF"/>
+                        <path d="M42 42Q46 36 54 36H68Q74 36 79 42Z" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.3"/>
+                        <line x1="58" y1="36" x2="58" y2="42" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="56" y1="42" x2="56" y2="63" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="78" y1="42" x2="78" y2="63" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="61" y1="49" x2="66" y2="49" stroke="#64748B" stroke-width="1.3"/>
+                        <line x1="83" y1="49" x2="88" y2="49" stroke="#64748B" stroke-width="1.3"/>
+                        <circle cx="35" cy="63" r="7.5" fill="#F8FAFC"/>
+                        <circle cx="35" cy="63" r="3"/>
+                        <circle cx="86" cy="63" r="7.5" fill="#F8FAFC"/>
+                        <circle cx="86" cy="63" r="3"/>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">좌·우 측면 <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">수평 정면으로 도어·휀더 전체 (좌·우 각 1장)</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="3" accept="image/*" multiple hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="3" aria-label="좌·우 측면 사진 전체 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 4 · 계기판 (km) -->
+                <div class="pg-card" data-cut="4">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <rect x="18" y="15" width="84" height="54" rx="12" fill="#FFFFFF"/>
+                        <circle cx="36" cy="36" r="11"/>
+                        <path d="M36 36 30 30" stroke="#1D4ED8" stroke-width="2"/>
+                        <circle cx="36" cy="36" r="1.5" fill="#334155" stroke="none"/>
+                        <circle cx="84" cy="36" r="11"/>
+                        <path d="M84 36 90 41" stroke="#1D4ED8" stroke-width="2"/>
+                        <circle cx="84" cy="36" r="1.5" fill="#334155" stroke="none"/>
+                        <rect x="49" y="25" width="22" height="27" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+                        <text x="60" y="37" text-anchor="middle" font-size="6.2" font-weight="800" fill="#1D4ED8" stroke="none">12,345</text>
+                        <text x="60" y="46" text-anchor="middle" font-size="6" font-weight="700" fill="#64748B" stroke="none">km</text>
+                        <circle cx="48" cy="57" r="2.1" fill="#F59E0B" stroke="none"/>
+                        <circle cx="60" cy="57" r="2.1" fill="#10B981" stroke="none"/>
+                        <circle cx="72" cy="57" r="2.1" fill="#CBD5E1" stroke="none"/>
+                        <text x="60" y="66.5" text-anchor="middle" font-size="6.4" font-weight="700" fill="#64748B" stroke="none">시동 ON</text>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">계기판 (km) <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">시동 ON · 누적 주행거리·경고등 선명</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="4" accept="image/*" hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="4" aria-label="계기판 (km) 사진 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 5 · 운전석·시트 -->
+                <div class="pg-card" data-cut="5">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <path d="M101 18Q113 44 99 72" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>
+                        <circle cx="24" cy="42" r="11"/>
+                        <circle cx="24" cy="42" r="3.2" fill="#EFF6FF"/>
+                        <path d="M24 42V31M24 42 33.5 47M24 42 14.5 47" stroke-width="1.3"/>
+                        <rect x="54" y="20" width="20" height="12" rx="4.5" fill="#FFFFFF"/>
+                        <rect x="46" y="34" width="36" height="31" rx="9" fill="#FFFFFF"/>
+                        <rect x="54" y="40" width="20" height="19" rx="5" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="64" y1="40" x2="64" y2="59" stroke="#CBD5E1" stroke-width="1.2"/>
+                        <path d="M42 65H88Q91 65 91 68.5V71H39V68.5Q39 65 42 65Z" fill="#FFFFFF"/>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">운전석·시트 <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">문 열고 앞좌석 가죽·핸들 전체</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="5" accept="image/*" hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="5" aria-label="운전석·시트 사진 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 6 · 뒷좌석·실내 -->
+                <div class="pg-card" data-cut="6">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <path d="M14 30Q60 12 106 30" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>
+                        <rect x="55" y="15" width="10" height="4" rx="2" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2"/>
+                        <rect x="33" y="27" width="14" height="10" rx="3.5" fill="#FFFFFF"/>
+                        <rect x="53" y="25" width="14" height="11" rx="3.5" fill="#FFFFFF"/>
+                        <rect x="73" y="27" width="14" height="10" rx="3.5" fill="#FFFFFF"/>
+                        <rect x="24" y="40" width="72" height="31" rx="8" fill="#FFFFFF"/>
+                        <line x1="48" y1="40" x2="48" y2="71" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="72" y1="40" x2="72" y2="71" stroke="#94A3B8" stroke-width="1.2"/>
+                        <rect x="14" y="42" width="8" height="27" rx="3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+                        <rect x="98" y="42" width="8" height="27" rx="3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">뒷좌석·실내 <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">시트 상태·도어트림·천장</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="6" accept="image/*" hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="6" aria-label="뒷좌석·실내 사진 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 7 · 휠 4개 (기스) · 바퀴 1개씩 4장 -->
+                <div class="pg-card" data-cut="7">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <text x="106" y="26" text-anchor="end" font-size="11" font-weight="800" fill="#1D4ED8" stroke="none">×4</text>
+                        <circle cx="56" cy="46" r="27" fill="#FFFFFF"/>
+                        <circle cx="56" cy="46" r="16.5" fill="#F8FAFC"/>
+                        <circle cx="56" cy="46" r="4" fill="#EFF6FF"/>
+                        <path d="M56 42V29.5M59.8 44.8 71.7 40.9M58.35 49.2 65.7 59.35M53.65 49.2 46.3 59.35M52.2 44.8 40.3 40.9"/>
+                        <path d="M60 54 63 56 60.5 58.5 64.5 60" stroke="#1D4ED8" stroke-width="1.8"/>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">휠 4개 (기스) <em class="pg-b req">필수</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">바퀴 1개씩 가까이 정면 4장</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="7" accept="image/*" multiple hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="7" aria-label="휠 4개 (기스) 사진 전체 삭제" hidden>✕</button>
+                </div>
+
+                <!-- 8 · 스크래치·데미지 부위 (선택 · 여러 장) -->
+                <div class="pg-card" data-cut="8">
+                  <label class="pg-hit">
+                    <span class="pg-art">
+                      <svg viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 22V10h12M98 10h12v12M110 62v12H98M22 74H10V62" stroke="#94A3B8" stroke-width="1.5"/>
+                        <rect x="20" y="18" width="66" height="52" rx="9" fill="#FFFFFF"/>
+                        <line x1="20" y1="47" x2="86" y2="47" stroke="#94A3B8" stroke-width="1.2"/>
+                        <rect x="64" y="26" width="14" height="5" rx="2.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+                        <path d="M30 36 37 40 33 43 41 47 37 50 44 53" stroke="#1D4ED8" stroke-width="1.9"/>
+                        <circle cx="84" cy="56" r="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+                        <path d="M78 56 81 58 79 60 83 62" stroke="#1D4ED8" stroke-width="1.4"/>
+                        <path d="M93 65 102 73" stroke="#1D4ED8" stroke-width="2.2"/>
+                      </svg>
+                      <img class="pg-prev" alt="" hidden>
+                      <span class="pg-done" hidden>✓ 촬영됨</span>
+                    </span>
+                    <span class="pg-info">
+                      <span class="pg-t">스크래치·데미지 부위 <em class="pg-b opt">선택</em><span class="pg-cnt" hidden></span></span>
+                      <span class="pg-tip">기스·문콕·찌그러짐은 멀리 1장(위치) + 가까이 1장(크기)</span>
+                    </span>
+                    <input type="file" class="pg-in" data-cut="8" accept="image/*" multiple hidden>
+                  </label>
+                  <span class="pg-gal" hidden></span>
+                  <button type="button" class="pg-x" data-cut="8" aria-label="스크래치·데미지 부위 사진 전체 삭제" hidden>✕</button>
+                </div>
+
+              </div>
+              <div class="pg-docs" id="photoDocs">
+                <b>📄 필요 서류 첨부 안내</b>
+                <p>자동차등록증 · 리스 정산서 / 상환 스케줄표 · 사업자등록증 — 해당하는 서류만 올리면 돼요(선택 첨부 · 0개로도 접수 가능). 바로 아래 <b>서류 첨부</b> 칸에서 올리면 미리보기와 함께 여기에도 표시돼요.</p>
+                <div class="pg-docst" id="photoDocState"><span>자동차등록증 0장</span><span>사업자등록증 0장</span><span>리스 정산서 0장</span><span>스케줄표 0장</span></div>
+              </div>
+              <div class="pg-acts">
+                <button type="button" class="btn primary" id="photoCopyBtn">촬영 가이드 문자 복사</button>
+                <a class="btn soft" id="photoSmsBtn" href="sms:?&amp;body=">문자 발송 준비 (sms:)</a>
+              </div>
+              <details class="pg-prevd"><summary>문구 미리보기</summary><pre id="photoPrevTxt"></pre></details>
+            </div>
+          </details>
+
           <!-- 서류 첨부 (전부 선택 — 0개로도 접수 가능) -->
           <div class="chip-label">서류 첨부 <small>모두 선택 · 0개로도 접수 가능</small></div>
           <div class="up-grid">
-            <label class="up-card" data-slot="차량등록증">
-              <span class="up-t">차량등록증 <em class="req">필수</em></span>
+            <label class="up-card" data-slot="자동차등록증">
+              <span class="up-t">자동차등록증 <em class="req">필수</em></span>
               <span class="up-s">사진/PDF · 여러 개</span>
               <span class="up-pick">파일 선택</span>
               <span class="up-files"></span>
               <span class="up-thumbs"></span>
-              <input type="file" id="upReg" data-slot="차량등록증" accept="image/*,.pdf" multiple hidden>
+              <input type="file" id="upReg" data-slot="자동차등록증" accept="image/*,.pdf" multiple hidden>
             </label>
             <label class="up-card" data-slot="사업자등록증">
               <span class="up-t">사업자등록증 <em class="opt">해당 시</em></span>
@@ -2118,7 +2465,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     '전기차': ['보조금 수령 사실 확인 (국고·지자체)', '의무운행기간 확인 (지자체별 상이)', '보조금 반환 여부 확인', '충전카드 · 보조금 계좌 정보']
   };
   var OWNER_KEY = 'fdp:sales:docByOwner';
-  var UPLOAD_SLOTS = ['차량등록증', '사업자등록증', '리스·할부 정산서', '상환 스케줄표'];
+  var UPLOAD_SLOTS = ['자동차등록증', '사업자등록증', '리스·할부 정산서', '상환 스케줄표'];
 
   /* ───────── 상태 ───────── */
   var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false, brandFilter: 'all', autoFill: { ext: false, int: false, trim: false, opt: false } };
@@ -2689,6 +3036,8 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     // 고객 정보는 오직 memo에만 저장 — 상사 API(listingForDealer_)가 memo를 제거하므로 상사 화면에 노출되지 않음
     if (custName || custPhone) memoParts.push('고객: ' + [custName, custPhone].filter(Boolean).join(' / '));
     memoParts.push(docSummary());
+    var photoSum = photoSummary();
+    if (photoSum) memoParts.push(photoSum);
     if (edition) memoParts.push('에디션: ' + edition);
     var memoHead = memoParts.join(' · ');
     if (special) {
@@ -2716,7 +3065,8 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
       new_car_price_man: td.car > 0 ? String(td.car) : '',
       tradein_rate_pct: td.rate > 0 ? String(td.rate) : '',
       tradein_flat_man: td.flat > 0 ? String(td.flat) : '',
-      tradein_subsidy_man: tdc.sub > 0 ? String(Math.round(tdc.sub * 10) / 10) : ''
+      tradein_subsidy_man: tdc.sub > 0 ? String(Math.round(tdc.sub * 10) / 10) : '',
+      photos_summary: photoSum
     };
   }
 
@@ -2744,7 +3094,8 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
       new_car_price_man: payload.new_car_price_man || '',
       tradein_rate_pct: payload.tradein_rate_pct || '',
       tradein_flat_man: payload.tradein_flat_man || '',
-      tradein_subsidy_man: payload.tradein_subsidy_man || ''
+      tradein_subsidy_man: payload.tradein_subsidy_man || '',
+      photos_summary: payload.photos_summary || ''
     };
     return new Promise(function (resolve, reject) {
       var settled = false;
@@ -2849,6 +3200,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     html += recRow('사고 · 데미지', payload.accident_history || '미입력');
     html += recRow('결제 · 금융', finTypeLabel() || '미확인');
     html += recRow('첨부서류', docSummary());
+    html += recRow('첨부사진', photoSummary());
     html += recRow('희망 시세', $('#fTarget').value.trim());
     html += recRow('마감 시간', state.deadline);
     html += recRow('작성자', [payload.submitter_name, payload.submitter_phone].filter(Boolean).join(' · '));
@@ -2877,6 +3229,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     state.brandFilter = 'all';
     renderFinType();
     clearUploads();
+    clearPhotos();
     setDeadline('2시간');
     renderChips();
     renderBrandFilter();
@@ -3192,6 +3545,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
   }
   function filesOf(slot) { return (state.files && state.files[slot]) || []; }
   function renderSlot(slot) {
+    try { renderDocGuideState(); } catch (e) { }
     var card = document.querySelector('.up-card[data-slot="' + slot + '"]'); if (!card) return;
     var files = filesOf(slot);
     var thumbs = card.querySelector('.up-thumbs');
@@ -3246,6 +3600,175 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     });
     if (!have.length) return '첨부: 없음';
     return '첨부: ' + have.join(' · ') + (miss.length ? ' · 미첨부: ' + miss.join(',') : '');
+  }
+
+  /* ───────── 📸 필수 사진 8컷 촬영 가이드 · 업로드 + 필요 서류 안내 (2026-12-29 · build 20261229-newphoto01) ─────────
+     · 필수 7컷(전면 45°·후면 45°·좌·우 측면·계기판·운전석·뒷좌석·휠 4개) + 선택 1컷(스크래치·데미지 부위 · 여러 장)
+     · 사진 파일은 이 기기 미리보기 전용(업로드 API 없음) · 입사 후 구글 드라이브 자동 업로드 연동 예정
+     · 촬영 가이드 문자는 고객에게 그대로 보낼 수 있는 8컷 체크리스트(작성자 이름·차량 자동 반영) */
+  var PHOTO_REQ_TOTAL = 7;
+  var PHOTO_CUTS = [
+    { id: 1, name: '전면 45°', req: true, multi: false, tip: '범퍼·그릴·차량 전체가 들어오게 3m 거리' },
+    { id: 2, name: '후면 45°', req: true, multi: false, tip: '뒷범퍼·테일램프·배기 전체' },
+    { id: 3, name: '좌·우 측면', req: true, multi: true, tip: '수평 정면으로 도어·휀더 전체 (좌·우 각 1장)' },
+    { id: 4, name: '계기판 (km)', req: true, multi: false, tip: '시동 ON · 누적 주행거리·경고등 선명' },
+    { id: 5, name: '운전석·시트', req: true, multi: false, tip: '문 열고 앞좌석 가죽·핸들 전체' },
+    { id: 6, name: '뒷좌석·실내', req: true, multi: false, tip: '시트 상태·도어트림·천장' },
+    { id: 7, name: '휠 4개 (기스)', req: true, multi: true, tip: '바퀴 1개씩 가까이 정면 4장' },
+    { id: 8, name: '스크래치·데미지 부위', req: false, multi: true, tip: '기스·문콕·찌그러짐은 멀리 1장(위치) + 가까이 1장(크기)' }
+  ];
+  function photoCutById(id) { for (var i = 0; i < PHOTO_CUTS.length; i++) { if (String(PHOTO_CUTS[i].id) === String(id)) return PHOTO_CUTS[i]; } return null; }
+  function photoFiles(id) { return (state.photos && state.photos[id]) || []; }
+  function photoDoneCount() {
+    var n = 0;
+    for (var i = 0; i < PHOTO_CUTS.length; i++) { var c = PHOTO_CUTS[i]; if (c.req && photoFiles(c.id).length) n++; }
+    return n;
+  }
+  function photoOptionalCount() { return photoFiles(8).length; }
+  function photoSummary() {
+    var done = photoDoneCount(), opt = photoOptionalCount();
+    if (!done && !opt) return '';
+    return '사진: 필수 ' + done + '/' + PHOTO_REQ_TOTAL + (opt ? ' · 스크래치·데미지 ' + opt + '장' : '');
+  }
+  function photoCardOf(id) { return document.querySelector('.pg-card[data-cut="' + id + '"]'); }
+  function revokePhotoUrls(card) {
+    if (card && card._urls) { card._urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) { } }); card._urls = []; }
+  }
+  function renderPhotoCut(id) {
+    var card = photoCardOf(id); if (!card) return;
+    revokePhotoUrls(card);
+    card._urls = [];
+    var files = photoFiles(id);
+    var prev = card.querySelector('.pg-prev');
+    var done = card.querySelector('.pg-done');
+    var x = card.querySelector('.pg-x');
+    var gal = card.querySelector('.pg-gal');
+    var cnt = card.querySelector('.pg-cnt');
+    card.classList.toggle('has', files.length > 0);
+    if (prev) {
+      if (files.length) {
+        try { var u = URL.createObjectURL(files[0]); card._urls.push(u); prev.src = u; prev.alt = files[0].name || '첨부 사진'; prev.hidden = false; }
+        catch (e) { prev.hidden = true; }
+      } else { prev.hidden = true; prev.removeAttribute('src'); }
+    }
+    if (done) done.hidden = !files.length;
+    if (x) x.hidden = !files.length;
+    if (cnt) { cnt.hidden = !(files.length > 1); cnt.textContent = files.length + '장'; }
+    var cutMeta = photoCutById(id);
+    if (gal) {
+      gal.innerHTML = '';
+      if (files.length && cutMeta && cutMeta.multi) {
+        files.forEach(function (f, i) {
+          var gi = document.createElement('span'); gi.className = 'pg-gi';
+          try {
+            var u2 = URL.createObjectURL(f); card._urls.push(u2);
+            var im = document.createElement('img'); im.src = u2; im.alt = (f.name || '사진') + ' ' + (i + 1) + '번째'; gi.appendChild(im);
+          } catch (e) { }
+          var gx = document.createElement('button'); gx.type = 'button'; gx.className = 'pg-gx'; gx.setAttribute('data-cut', String(id)); gx.setAttribute('data-idx', String(i));
+          gx.setAttribute('aria-label', (photoCutById(id) ? photoCutById(id).name : '사진') + ' ' + (i + 1) + '번째 사진 삭제'); gx.textContent = '✕';
+          gi.appendChild(gx); gal.appendChild(gi);
+        });
+        gal.hidden = false;
+      } else { gal.hidden = true; }
+    }
+  }
+  function renderPhotos() {
+    PHOTO_CUTS.forEach(function (c) { renderPhotoCut(c.id); });
+    var done = photoDoneCount(), opt = photoOptionalCount();
+    var prog = $('#photoProg'), txt = $('#photoProgTxt'), bar = $('#photoBar'), pill = $('#photoSumPill'), sub = $('#photoProgSub');
+    if (txt) txt.textContent = '업로드 진행 ' + done + ' / ' + PHOTO_REQ_TOTAL + ' 필수';
+    if (bar) bar.style.width = Math.round(done / PHOTO_REQ_TOTAL * 100) + '%';
+    if (prog) { prog.setAttribute('aria-valuenow', String(done)); prog.classList.toggle('full', done >= PHOTO_REQ_TOTAL); }
+    if (pill) { pill.textContent = done + '/' + PHOTO_REQ_TOTAL + ' 필수'; pill.classList.toggle('full', done >= PHOTO_REQ_TOTAL); }
+    if (sub) sub.textContent = '선택(스크래치·데미지) ' + opt + '장';
+  }
+  function photoAddFiles(id, fileList) {
+    var cut = photoCutById(id); if (!cut) return;
+    var arr = Array.prototype.slice.call(fileList || []);
+    if (!arr.length) return;
+    state.photos = state.photos || {};
+    var cur = (state.photos[id] || []).slice();
+    if (!cut.multi) cur = [arr[0]];
+    else {
+      arr.forEach(function (f) {
+        var dup = cur.some(function (x) { return x.name === f.name && x.size === f.size && x.lastModified === f.lastModified; });
+        if (!dup) cur.push(f);
+      });
+    }
+    state.photos[id] = cur;
+    renderPhotos();
+  }
+  function photoRemove(id, idx) {
+    state.photos = state.photos || {};
+    var cur = (state.photos[id] || []).slice();
+    if (idx === null || idx === undefined) cur = [];
+    else cur.splice(idx, 1);
+    state.photos[id] = cur;
+    renderPhotos();
+  }
+  function clearPhotos() {
+    state.photos = {};
+    $$('.pg-in').forEach(function (inp) { try { inp.value = ''; } catch (e) { } });
+    renderPhotos();
+  }
+  function photoGuideText() {
+    var car = regmailCarLabel();
+    var carTxt = car ? ('차량(' + car + ') ') : '차량 ';
+    var nm = (($('#fName') && $('#fName').value) || '').trim();
+    var org = (($('#fOrg') && $('#fOrg').value) || '').trim();
+    var who = nm ? ('BMW 신차 담당 ' + nm + (org ? '(' + org + ')' : '') + '입니다.') : 'BMW 신차 담당자입니다.';
+    var L = [];
+    L.push('안녕하세요, ' + who + ' 진행 중인 ' + carTxt + '매입 심사용 사진 8컷 안내드립니다.');
+    L.push('');
+    L.push('■ 아래대로 휴대폰 카메라로 찍어 회신 주세요. (필수 7컷 + 선택 1컷)');
+    PHOTO_CUTS.forEach(function (c, i) {
+      L.push((i + 1) + '. ' + c.name + ' (' + (c.req ? '필수' : '선택') + ') — ' + c.tip);
+    });
+    L.push('');
+    L.push('※ 밝은 곳에서 흔들림 없이, 번호판·계기판 숫자가 선명하게 나오도록 찍어 주세요.');
+    L.push('※ 사진은 이 문자 회신으로 편하게 보내 주세요. (담당: BMW 인천 BPS 전영진 과장 · 010-4083-3205)');
+    return L.join('\n');
+  }
+  function photoSmsHref() {
+    var tel = String(($('#fCustPhone') && $('#fCustPhone').value) || '').replace(/[^0-9+]/g, '');
+    return 'sms:' + tel + '?&body=' + encodeURIComponent(photoGuideText());
+  }
+  function renderPhotoText() {
+    var pv = $('#photoPrevTxt'); if (pv) pv.textContent = photoGuideText();
+    var a = $('#photoSmsBtn'); if (a) a.setAttribute('href', photoSmsHref());
+  }
+  /* 필요 서류 첨부 안내 칸 — 바로 아래 서류 첨부(자동차등록증·사업자등록증·리스·할부 정산서·상환 스케줄표) 상태를 그대로 보여준다 */
+  function renderDocGuideState() {
+    var box = $('#photoDocState'); if (!box) return;
+    var slots = [['자동차등록증', '자동차등록증'], ['사업자등록증', '사업자등록증'], ['리스·할부 정산서', '리스 정산서'], ['상환 스케줄표', '스케줄표']];
+    box.innerHTML = '';
+    slots.forEach(function (s) {
+      var n = filesOf(s[0]).length;
+      var sp = document.createElement('span');
+      if (n) sp.className = 'on';
+      sp.textContent = (n ? '✓ ' : '') + s[1] + ' ' + n + '장';
+      box.appendChild(sp);
+    });
+  }
+  function initPhotoGuide() {
+    state.photos = {};
+    $$('.pg-in').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var id = inp.getAttribute('data-cut');
+        photoAddFiles(id, inp.files);
+        try { inp.value = ''; } catch (e) { }
+      });
+    });
+    var grid = $('#photoGrid');
+    if (grid) grid.addEventListener('click', function (ev) {
+      var gx = ev.target.closest('.pg-gx');
+      if (gx) { ev.preventDefault(); ev.stopPropagation(); photoRemove(gx.getAttribute('data-cut'), Number(gx.getAttribute('data-idx'))); return; }
+      var x = ev.target.closest('.pg-x');
+      if (x) { ev.preventDefault(); ev.stopPropagation(); photoRemove(x.getAttribute('data-cut'), null); }
+    });
+    renderPhotos();
+    renderPhotoText();
+    renderDocGuideState();
   }
 
   /* ───────── 뷰 전환 ───────── */
@@ -3540,7 +4063,13 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     renderRegmail();
   });
   ['#fName', '#fOrg', '#fCustPhone', '#fCustName', '#fModel', '#fTrim', '#plateInput'].forEach(function (s) {
-    var el = $(s); if (el) el.addEventListener('input', function () { try { renderRegmail(); } catch (e) { } });
+    var el = $(s); if (el) el.addEventListener('input', function () { try { renderRegmail(); } catch (e) { } try { renderPhotoText(); } catch (e2) { } });
+  });
+  // 📸 사진 촬영 가이드 문자 복사 (build 20261229-newphoto01)
+  $('#photoCopyBtn').addEventListener('click', function () {
+    FDP.copyText(photoGuideText()).then(function (ok) {
+      FDP.toast(ok ? '촬영 가이드 문자 복사됨 · 고객에게 그대로 보내세요' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+    });
   });
 
   // 명함·안내 — 3초 서류 조합 (명의 · 연료 · 금융·저당)
@@ -3616,6 +4145,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
   renderDocCombo();
   renderFinType();
   initUploads();
+  initPhotoGuide();
   updateCalc();
   applyProfile();
   updateChips();
@@ -3631,7 +4161,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-stripe01';
+  var BUILD = '20261229-newphoto01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
