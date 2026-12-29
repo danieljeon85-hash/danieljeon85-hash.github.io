@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-carry01">
+<html lang="ko" data-wide data-build="20261229-psfinal01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1721,6 +1721,19 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
 .bps-result .rday[data-tone="danger"]{ background:#FEF2F2; color:#B91C1C; }
 .bps-result .bstack .seg-lease{ background:#A78BFA; }
 .bps-result .rdot.c-lease{ background:#7C3AED; }
+
+/* ===== 보증 4단계 신호등 · 상품화비 웍스 연동 안내 (build 20261229-psfinal01) ===== */
+.war-select-line{ margin-bottom:10px; }
+.war-select-line .fld-l em{ font-style:normal; font-weight:600; color:var(--faint); font-size:11px; margin-left:4px; }
+.war-banner{ margin-top:8px; border:1px solid; border-radius:12px; padding:9px 11px; font-size:12.5px; font-weight:700; line-height:1.5; }
+.war-banner b{ display:block; font-weight:800; font-size:12.5px; }
+.war-banner span{ display:block; font-weight:600; font-size:11.5px; opacity:.92; margin-top:1px; }
+.war-banner[data-tone="void"]{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.war-banner[data-tone="check"]{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.war-banner[data-tone="extended"]{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+.war-banner[data-tone="basic"]{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.goods-works-note{ display:flex; align-items:flex-start; gap:6px; margin-top:8px; background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; border-radius:10px; padding:7px 10px; font-size:11.5px; font-weight:700; line-height:1.45; }
+.goods-works-note .gw-ic{ flex:none; font-weight:800; }
 </style>
 </head>
 <body>
@@ -2925,6 +2938,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
                 <span class="goods-total">합계 <b id="bGoodsTotal">0</b>원</span>
               </div>
               <div class="bps-goods" id="bGoodsList"></div>
+              <div class="goods-works-note" id="bGoodsWorksNote" role="note"><span class="gw-ic" aria-hidden="true">↻</span><span>웍스 예상·실제 상품화비 자동 연동 예정 (실제 &gt; 예상 시 초과 차액 경고)</span></div>
               <p class="hint">체크한 항목만 합계에 들어갑니다. 기본값(탁송 50,000 · 성능 150,000 · 광택 135,000 · 광고비 30,000)은 자유롭게 고칠 수 있어요.</p>
             </section>
 
@@ -2934,6 +2948,15 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
                 <h2 id="h-bew">BPS 보증 (EW 충당금)</h2>
                 <span class="sec-note">25년 5월 출고분 기준</span>
               </div>
+              <label class="fld war-select-line"><span class="fld-l">보증 상태 <em>최초 신차 구매 시 보증연장·중간 환불 여부</em></span>
+                <span class="sel-wrap"><select id="bWarranty" class="ctl" aria-label="보증 상태">
+                  <option value="extended">보증연장 적용</option>
+                  <option value="basic">기본 보증 잔여</option>
+                  <option value="check">⚠ 연장/환불 확인 필요</option>
+                  <option value="void">⛔ 중간 해지·환불 (보증 불가)</option>
+                </select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+              </label>
+              <div class="war-banner" id="bWarrantyBanner" role="status" aria-live="polite" hidden></div>
               <div class="grid-2">
                 <label class="fld"><span class="fld-l">시리즈</span>
                   <span class="sel-wrap"><select id="bSeries" class="ctl" aria-label="EW 시리즈"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
@@ -3128,7 +3151,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
   <section id="panel-step3" class="panel" aria-label="③ 광고·상조회 업로드" hidden>
 
     <section class="card s3-head" id="s3Head">
-      <div class="s1-kicker"><span class="n">3</span><span>광고 4곳 · 상조회 입찰 · 외부 상사 견적 자동 업로드</span></div>
+      <div class="s1-kicker"><span class="n">3</span><span>광고 4곳 · 상조회 입찰 · 외부 상사 견적 업로드 준비</span></div>
       <div class="s3-vehline" id="s3VehLine">차량 정보가 없습니다.</div>
       <p class="s3-note">광고 4곳과 회사 상조회 사이트는 아직 이직 전이라 <b>미설정</b> 상태입니다. 아래 <b>사이트 설정</b>에 사이트명·URL·메모만 넣어 두면 이직 후 <b>볼트(보안 카드)</b>로 로그인을 연결해 자동 로그인이 활성화됩니다. 비밀번호는 이 앱에 입력하지 않습니다. 외부 상사 견적용 <b>구글 폼 · 차량사진 드라이브 폴더 · 견적 시트</b>는 이미 연결되어 있습니다.</p>
     </section>
@@ -3137,7 +3160,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       <details class="s3-adfold" id="s3AdFold">
         <summary>
           <span class="adf-tt">
-            <b>광고 자동 업로드 · 문구 수정</b>
+            <b>광고 업로드 문구 준비 · 수정</b>
             <em><span id="s3OnCount">4곳 중 4곳 ON</span> · <span class="adf-t-open">탭해서 문구 펼치기</span><span class="adf-t-close">탭해서 접기</span></em>
           </span>
           <span class="adf-r">
@@ -3153,7 +3176,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
     </section>
 
     <section class="card" id="s3Auction" aria-labelledby="h-s3-auction">
-      <div class="card-head"><h2 id="h-s3-auction">상조회 입찰 자동 업로드</h2><span class="sec-note">회사 상조회 입찰 사이트</span></div>
+      <div class="card-head"><h2 id="h-s3-auction">상조회 입찰 업로드 준비</h2><span class="sec-note">회사 상조회 입찰 사이트</span></div>
       <div class="ad-head">
         <div class="ad-title"><b id="s3AuctionName">회사 상조회 입찰 사이트</b><span class="badge warn" id="s3AuctionBadge">미설정 — 이직 후 연동 예정</span></div>
       </div>
@@ -7972,6 +7995,7 @@ var BPS_DEFAULT_DRAFT = {
   liability: 0, other: 0, interest: 0, tax: 0,
   monthlyLease: 0, holdDays: 30, leaseDeductOn: true,
   term: 60, left: 42, cancelValue: 0, unrecovered: 28500000, takeover: 28500000, transferFee: 0,
+  warranty: 'check',
   memo: '', vehicle: null
 };
 var calcMode = 'normal';
@@ -8066,6 +8090,7 @@ function normalizeBpsDraft(d){
   base.tradeInWorks = normTradeInWorks(d.tradeInWorks);
   if (base.tradeInMode === 'pct') base.tradeIn = Math.round(base.newCarPrice * base.tradeInPct / 100);
   if (typeof d.type === 'string' && E.TYPES.indexOf(d.type) >= 0) base.type = d.type;
+  if (typeof d.warranty === 'string' && ['extended','basic','check','void'].indexOf(d.warranty) >= 0) base.warranty = d.warranty;
   if (d.goods && typeof d.goods === 'object') {
     BPS_GOODS_NAMES.forEach(function(name){
       var g = d.goods[name];
@@ -8293,6 +8318,34 @@ function initBpsChecks(){
   });
 }
 
+/* ---------- 보증 4단계 신호등 (build 20261229-psfinal01) ---------- */
+var BPS_WARRANTY_STATES = [
+  { key:'extended', label:'보증연장 적용', tone:'extended', title:'보증연장 적용', desc:'잔여 보증기간을 확인하고 고객에게 안내하세요.' },
+  { key:'basic', label:'기본 보증 잔여', tone:'basic', title:'기본 보증 잔여', desc:'보증기간 내 수리 해당 여부를 확인하세요.' },
+  { key:'check', label:'⚠ 연장/환불 확인 필요', tone:'check', title:'⚠ 연장/환불 확인 필요', desc:'최초 신차 구매 시 보증연장 가입·중간 환불 이력 미확인 — 확인 후 매입가에 반영하세요.' },
+  { key:'void', label:'⛔ 중간 해지·환불 (보증 불가)', tone:'void', title:'⛔ 중간 해지·환불 (보증 불가)', desc:'보증 적용 불가 — 매입가·고객 안내 주의' }
+];
+function bpsWarrantyMeta(key){
+  for (var i = 0; i < BPS_WARRANTY_STATES.length; i++) if (BPS_WARRANTY_STATES[i].key === key) return BPS_WARRANTY_STATES[i];
+  return BPS_WARRANTY_STATES[2];
+}
+function bpsWarrantyLabel(key){ return bpsWarrantyMeta(key).label; }
+function bpsWarrantyLine(key){
+  var m = bpsWarrantyMeta(key);
+  if (m.key === 'void') return m.label + ' · 보증 적용 불가 — 매입가·고객 안내 주의';
+  if (m.key === 'check') return m.label + ' — 보증연장 가입·중간 환불 이력 확인 필요';
+  return m.label;
+}
+function renderBpsWarranty(){
+  var d = bpsState.draft; if (!d) return;
+  var m = bpsWarrantyMeta(d.warranty);
+  var sel = $('#bWarranty'); if (sel) sel.value = m.key;
+  var box = $('#bWarrantyBanner'); if (!box) return;
+  box.hidden = false;
+  box.setAttribute('data-tone', m.tone);
+  box.innerHTML = '<b>' + esc(m.title) + '</b><span>' + esc(m.desc) + '</span>';
+}
+
 /* ---------- 렌더 ---------- */
 function bpsDisplayVal(el, v){
   if (el.hasAttribute('data-bmoney')) return v ? wfmt(v) : '';
@@ -8316,6 +8369,7 @@ function syncBpsControls(){
   if (s) s.value = d.ew.series;
   if (m) m.value = d.ew.months;
   if (t) t.checked = !!d.ew.directOn;
+  var wsel = $('#bWarranty'); if (wsel) wsel.value = bpsWarrantyMeta(d.warranty).key;
   $$('[data-bgoods]').forEach(function(cb){
     var name = cb.getAttribute('data-bgoods');
     cb.checked = !!(d.goods[name] && d.goods[name].on);
@@ -8782,6 +8836,7 @@ function renderBps(){
   renderBpsLeaseDaily(r);
   renderBpsTaxCheck(r);
   renderBpsGoods(r);
+  renderBpsWarranty();
   renderBpsEw(r);
   renderBpsResult(r);
   renderBpsCompare();
@@ -9073,6 +9128,7 @@ function bpsSummaryText(){
   L.push('[BPS 인증중고 마진 계산] ' + nowStr() + ' · 담당 ' + getProfile());
   if (v.plate || v.model) L.push('차량: ' + [(v.plate ? fmtPlate(v.plate) : ''), v.brand, v.model, v.trim].filter(Boolean).join(' ') + (v.year ? ' · ' + v.year + '년' : '') + (num(v.mileage) ? ' · ' + fmtInt(v.mileage) + 'km' : ''));
   L.push('금융유형: ' + d.type);
+  L.push('· 보증 상태: ' + bpsWarrantyLine(d.warranty));
   L.push('· 예상 판매가 ' + wfmt(r.sale) + '원 / 예상 매입가 ' + wfmt(r.buy) + '원' + (r.tradeIn ? ' / 트레이드인 지원금 +' + wfmt(r.tradeIn) + '원' + tradeInPctSuffix(d) : ''));
   if (r.vat) L.push('· 예상 부가세 ' + wfmt(r.vat) + '원');
   if (r.acquisitionFee) L.push('· 매입취등록비 ' + wfmt(r.acquisitionFee) + '원');
@@ -9104,6 +9160,7 @@ function bpsReportBody(){
   } else {
     h += kvRow('차량', '차량 연동 없음');
   }
+  h += kvRow('보증 상태', esc(bpsWarrantyLine(d.warranty)));
   h += '</table>';
   h += '<h2>비용 상세 (원)</h2><table class="kv">'
     + kvRow('예상 판매가', wfmt(r.sale) + '원')
@@ -9253,6 +9310,7 @@ function bpsOnChange(e){
     bpsTouch();
     return;
   }
+  if (el.id === 'bWarranty') { bpsState.draft.warranty = bpsWarrantyMeta(el.value).key; bpsTouch(); return; }
   if (el.id === 'bSeries') { bpsState.draft.ew.series = el.value; bpsTouch(); return; }
   if (el.id === 'bMonths') { bpsState.draft.ew.months = el.value; bpsTouch(); return; }
   if (el.id === 'bEwDirectToggle') { bpsState.draft.ew.directOn = !!el.checked; bpsTouch(); return; }
@@ -11322,7 +11380,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-carry01';
+  var BUILD = '20261229-psfinal01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

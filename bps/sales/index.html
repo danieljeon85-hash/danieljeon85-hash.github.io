@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-carry01">
+<html lang="ko" data-wide data-build="20261229-psfinal01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -667,6 +667,38 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 .advice-strip[data-lvl="danger"]{ background:#FEF2F2; color:#B91C1C; }
 .advice-strip .adv-txt{ flex:1; min-width:0; }
 .advice-strip .adv-txt b{ font-weight:800; }
+
+/* ===== 보증 4단계 · 4대장 광고 · 차량 핵심 상태 (build 20261229-psfinal01) ===== */
+.war-badge{ display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.2; white-space:nowrap; border:1px solid transparent; }
+.war-badge.extended{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+.war-badge.basic{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.war-badge.check{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.war-badge.void{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.ad-badge{ display:inline-flex; align-items:center; min-height:22px; padding:0 8px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.2; white-space:nowrap; border:1px solid transparent; }
+.ad-badge.live{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+.ad-badge.unreg{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.ad-badge.pending{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.ad-badge.down{ background:#EEF0F3; border-color:#CBD5E1; color:#3E4A5A; }
+.ms-ads{ margin-top:8px; background:#F8FAFC; border:1px solid #EEF2F6; border-radius:12px; padding:8px 10px; font-size:11.5px; font-weight:700; color:var(--sub); line-height:1.45; }
+.ms-ads .ads-line b{ color:var(--text); font-weight:800; }
+.ms-ads .ads-line strong{ color:var(--text); font-weight:800; }
+.ms-ads .ads-line .ads-pending{ color:#B91C1C; font-weight:800; }
+.ms-ads .ads-note{ margin:2px 0 0; font-size:10.5px; font-weight:600; color:var(--sub); }
+.ms-row .ms-tags{ display:inline-flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.veh-war{ display:flex; flex-wrap:wrap; gap:4px 5px; align-items:center; margin-top:4px; }
+.veh-flags{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.kf{ display:inline-flex; align-items:center; gap:4px; min-height:22px; padding:0 7px; border-radius:6px; background:#F8FAFC; border:1px solid #EEF2F6; font-size:10.5px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.kf b{ font-weight:800; }
+.kf.wide{ flex:1 1 100%; white-space:normal; align-items:flex-start; line-height:1.35; padding:4px 7px; }
+.kf[data-tone="ok"]{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+.kf[data-tone="warn"]{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.kf[data-tone="danger"]{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.kf[data-tone="blue"]{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.kf .kf-l{ color:var(--sub); font-weight:700; font-size:10px; }
+.vd-keycard .row .k{ min-width:104px; }
+.vd-keycard .row .v{ display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+.vd-keycard .row .kf{ min-height:24px; font-size:11px; }
+.vd-warline{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -753,6 +785,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
         <span class="sec-note">보유일 · 일할 비용 · 가격 조정 권고</span>
       </div>
       <div class="ms-sum" id="myStockSummary" aria-live="polite"></div>
+      <div class="ms-ads" id="myAdSummary" aria-live="polite"></div>
       <div class="ms-kinds" id="chipMyKind" role="group" aria-label="재고 종류 필터"></div>
       <div class="ms-list" id="myStockList"></div>
       <div class="ms-foot">
@@ -847,10 +880,10 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
           <div class="fin-detail" id="qFinDetail"></div>
         </section>
 
-        <!-- 필요서류 원탭 전송 매트릭스 -->
+        <!-- 필요서류 원탭 복사 매트릭스 -->
         <section class="card req-card" id="reqCard" aria-label="필요서류 안내">
           <div class="card-head">
-            <h2>필요서류 원탭 전송</h2>
+            <h2>필요서류 원탭 복사</h2>
             <span class="sec-note">고객 유형 × 결제 방식</span>
           </div>
           <div class="req-block">
@@ -898,7 +931,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
           <div class="mgr-note mgr-only" id="qMgrStrip"></div>
           <div class="action-grid">
             <button type="button" class="btn" data-act="copy-quote"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>견적 문구 복사</button>
-            <button type="button" class="btn" id="qSms" data-act="sms-quote"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 보내기</button>
+            <button type="button" class="btn" id="qSms" data-act="sms-quote"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 문구 복사</button>
             <button type="button" class="btn" data-act="dl-quote"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 견적서 저장</button>
             <button type="button" class="btn primary" data-act="save-quote"><svg class="ic" aria-hidden="true"><use href="#ic-saved"></use></svg>고객 견적 저장</button>
           </div>
@@ -1050,12 +1083,12 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   </div>
 </div>
 
-<!-- ================= 문구 복사 · 문자 보내기 시트 ================= -->
+<!-- ================= 문구 복사 · 문자 보내기 준비 시트 ================= -->
 <div class="sheet-wrap" id="sheetCopy" hidden>
   <div class="sheet-back" data-act="close-sheet"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetCopyTitle">
     <div class="sheet-top">
-      <h2 id="sheetCopyTitle">문구 복사 · 문자 보내기</h2>
+      <h2 id="sheetCopyTitle">문구 복사 · 문자 보내기 준비</h2>
       <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
     </div>
     <div class="sheet-body">
@@ -1216,7 +1249,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       perf: { flood: '없음', total: '없음', damage: '1건 · 82만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '1면 · 우측 앞 휀더', '도색': '2면 · 우측 앞 휀더, 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 82만원', '경고등': '없음', '타이어': '앞 70% · 뒤 65%', '브레이크': '패드 60% · 디스크 양호', '기타': '정비 이력 3건 · 실내 냄새 없음' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '진행중', '시트 스팀 1일'], ['도색', '필요', '리어 범퍼 · 2일'], ['덴트', '필요', '우측 도어 1건'], ['타이어', '완료', '앞 2본 신품'], ['키 복제', '완료', '스페어 키 1개'], ['경정비', '완료', '엔진오일·와이퍼'], ['휠 복원', '필요', '좌측 앞 경미']]),
-      ads: { enka: 'https://www.encar.com', kcar: '', a: '', b: 'https://www.bavarian-bps.co.kr/index.php' },
+      ads: { enka: 'https://www.encar.com', kcar: 'https://www.kcar.com', a: 'https://www.bavarian-bps.co.kr/index.php', b: 'https://www.bavarian-bps.co.kr/index.php' },
+      warranty: { state: 'extended', until: '2029-04-20' },
+      wheelScratches: 1,
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1229,7 +1264,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 리어 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 55% · 뒤 60%', '브레이크': '패드 50%', '기타': '정비 이력 5건 · 루프랙 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '진행중', '리어 범퍼 · 1일'], ['덴트', '완료', '해당 없음'], ['타이어', '필요', '앞 2본 교체 권장'], ['키 복제', '완료', '키 2개'], ['경정비', '진행중', '브레이크 오일'], ['휠 복원', '완료', '손상 없음']]),
-      ads: { enka: '', kcar: 'https://www.kcar.com', a: '', b: '' },
+      ads: { enka: 'https://www.encar.com', kcar: 'https://www.kcar.com', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      warranty: { state: 'basic', until: '2027-09-24' },
+      wheelScratches: 3,
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1242,7 +1279,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       perf: { flood: '없음', total: '없음', damage: '없음', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 80% · 뒤 80%', '브레이크': '패드 70%', '기타': '정비 이력 2건 · 무사고 추정' },
       insp: insp([['광택', '진행중', '예약 12/23'], ['실내클리닝', '필요', '실내 클리닝'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일'], ['휠 복원', '완료', '손상 없음']]),
-      ads: { enka: '', kcar: '', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      ads: { enka: 'https://www.encar.com', kcar: '', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      warranty: { state: 'basic', until: '2028-01-20' },
+      wheelScratches: 0,
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1255,7 +1294,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       perf: { flood: '없음', total: '없음', damage: '1건 · 45만원', replace: '없음' },
       special: { '교환부위': '없음', '판금': '없음', '도색': '1면 · 앞 범퍼', '침수 / 전손': '없음 / 없음', '내차피해': '1건 · 45만원', '경고등': '없음', '타이어': '앞 65% · 뒤 70%', '브레이크': '패드 65%', '기타': '정비 이력 4건 · 선루프' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '앞 범퍼 완료'], ['덴트', '진행중', '좌측 도어 1건'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '엔진오일·필터'], ['휠 복원', '완료', '손상 없음']]),
-      ads: { enka: 'https://www.encar.com', kcar: '', a: '', b: '' },
+      ads: { enka: 'https://www.encar.com', kcar: 'https://www.kcar.com', a: 'https://www.bavarian-bps.co.kr/index.php', b: 'https://www.bavarian-bps.co.kr/index.php' },
+      warranty: { state: 'check', note: '보증연장 가입·중간 환불 이력 미확인' },
+      wheelScratches: 1,
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1269,6 +1310,9 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       special: { '교환부위': '없음', '판금': '없음', '도색': '없음', '침수 / 전손': '없음 / 없음', '내차피해': '없음', '경고등': '없음', '타이어': '앞 75% · 뒤 70%', '브레이크': '패드 75%', '기타': '배터리 상태 우수 · 충전 케이블 포함' },
       insp: insp([['광택', '완료', '외부 광택 완료'], ['실내클리닝', '완료', '내부 스팀 완료'], ['도색', '완료', '해당 없음'], ['덴트', '완료', '해당 없음'], ['타이어', '완료', '4본 양호'], ['키 복제', '완료', '키 2개'], ['경정비', '완료', '배터리 점검'], ['휠 복원', '완료', '손상 없음']]),
       ads: { enka: '', kcar: '', a: 'https://www.bavarian-bps.co.kr/index.php', b: '' },
+      adSold: true,
+      warranty: { state: 'extended', until: '2030-06-15' },
+      wheelScratches: 0,
       photos: ['외관 1/4', '측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1283,6 +1327,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '없음 / 없음', '내차피해': '확인 중', '경고등': '없음', '타이어': '확인 중', '브레이크': '확인 중', '기타': '검수 진행 중 · 성능지 발급 예정' },
       insp: insp([['광택', '필요', '입고 후 진행'], ['실내클리닝', '필요', '입고 후 진행'], ['도색', '진행중', '범퍼 1면 예상'], ['덴트', '필요', '확인 중'], ['타이어', '필요', '교체 여부 확인'], ['키 복제', '필요', '키 확인 중'], ['경정비', '필요', '오일·배터리 점검'], ['휠 복원', '필요', '확인 중']]),
       ads: { enka: '', kcar: '', a: '', b: '' },
+      warranty: { state: 'check', note: '보증연장 가입·환불 이력 미확인' },
+      wheelScratches: 0,
       photos: ['검수 전 · 외관', '검수 전 · 측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     },
     {
@@ -1297,6 +1343,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       special: { '교환부위': '확인 중', '판금': '확인 중', '도색': '확인 중', '침수 / 전손': '확인 중 / 확인 중', '내차피해': '확인 중', '경고등': '확인 중', '타이어': '확인 중', '브레이크': '확인 중', '기타': '매입 품의 중 · 입고 후 검수' },
       insp: insp([['광택', '필요', '입고 후 진행'], ['실내클리닝', '필요', '입고 후 진행'], ['도색', '필요', '확인 중'], ['덴트', '필요', '확인 중'], ['타이어', '필요', '확인 중'], ['키 복제', '필요', '확인 중'], ['경정비', '필요', '확인 중'], ['휠 복원', '필요', '확인 중']]),
       ads: { enka: '', kcar: '', a: '', b: '' },
+      warranty: { state: 'void', note: '이전 차주 보증연장 중간 해지·환불' },
+      wheelScratches: 2,
       photos: ['검수 전 · 외관', '검수 전 · 측면', '실내'], inspPhotos: ['검수 · 외관', '검수 · 하부', '검수 · 실내']
     }
   ];
@@ -1371,7 +1419,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     return '<div class="docact-row"><div class="docact-head"><b>' + esc(m.name) + '</b><span>' + esc(m.sub) + '</span></div>' +
       '<div class="docact-btns">' +
       '<button type="button" class="btn subtle" data-act="doc-prev" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-image"></use></svg>미리보기</button>' +
-      '<button type="button" class="btn subtle" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 전송</button>' +
+      '<button type="button" class="btn subtle" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 문구 복사</button>' +
       '<button type="button" class="btn primary" data-act="doc-a4" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 1장 인쇄</button>' +
       '</div></div>';
   }
@@ -1379,7 +1427,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     var m = DOC_META[key];
     var rows = docRows(v, key);
     var L = ['[BPS 인증중고 · ' + m.name + ' 요약] ' + v.brand + ' ' + v.name + (v.grade ? ' ' + v.grade : ''),
-      '· ' + v.plate + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v)];
+      '· ' + v.plate + ' · ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v),
+      '· ' + keyFactsLine(v) + ' · 보증 ' + warrantyInfo(v).text];
     rows.forEach(function (r) { if (r[1]) L.push('· ' + r[0] + ': ' + r[1]); });
     L.push('· ' + m.name + ' 원본은 상담 시 함께 확인해 드려요.');
     L.push('· 문의: ' + signLine());
@@ -1419,7 +1468,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     var foot = $('#docPrevFoot');
     foot.style.gridTemplateColumns = '1fr 1fr';
     foot.innerHTML = '<button type="button" class="btn primary wide" data-act="doc-a4" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 1장 인쇄</button>' +
-      '<button type="button" class="btn" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 전송 복사</button>' +
+      '<button type="button" class="btn" data-act="doc-copy" data-vid="' + v.id + '" data-doc="' + key + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 문구 복사</button>' +
       '<button type="button" class="btn subtle" data-act="close-docprev">닫기</button>';
     openSheet('sheetDocPrev');
   }
@@ -1564,6 +1613,100 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   function setInsp(v, k, st) {
     var o = get('bpss:veh:insp:' + v.id, {}) || {};
     o[k] = st; set('bpss:veh:insp:' + v.id, o);
+  }
+
+  /* ===== 보증 4단계 · 4대장 광고 · 차량 핵심 상태 (build 20261229-psfinal01) ===== */
+  var ADS_SOLD_SAMPLE = [{ plate: '예시 4408', model: 'MINI 쿠퍼 S', soldAt: '2026-12-27' }];
+  var WARRANTY_META = {
+    extended: { cls: 'extended', label: '보증연장 적용' },
+    basic: { cls: 'basic', label: '기본 보증 잔여' },
+    check: { cls: 'check', label: '⚠ 연장/환불 확인 필요' },
+    void: { cls: 'void', label: '⛔ 중간 해지·환불 (보증 불가)' }
+  };
+  function warrantyInfo(v) {
+    var w = (v && v.warranty) || {};
+    var state = WARRANTY_META[w.state] ? w.state : 'check';
+    var meta = WARRANTY_META[state];
+    var days = null;
+    if ((state === 'extended' || state === 'basic') && w.until) { var dd = dayDiff(w.until, new Date()); days = dd === null ? null : -dd; }
+    if (days !== null && days < 0) {
+      return { state: 'void', cls: 'void', text: '⛔ 보증 만료 (D+' + Math.abs(days) + ')', until: w.until, days: days, note: w.note || '' };
+    }
+    var text = (days !== null && days >= 0) ? (meta.label + ' · D-' + days) : meta.label;
+    return { state: state, cls: meta.cls, text: text, until: w.until || '', days: days, note: w.note || '' };
+  }
+  function warrantyBadge(v) {
+    var w = warrantyInfo(v);
+    return '<span class="war-badge ' + w.cls + '" data-war="' + w.state + '">' + esc(w.text) + '</span>';
+  }
+  function adCount(v) { var ads = getAds(v), n = 0; SITE_META.forEach(function (m) { if (ads[m.key]) n++; }); return n; }
+  function adStateOf(v) {
+    var n = adCount(v), total = SITE_META.length;
+    var sold = !!v.adSold || v.status === '판매완료';
+    if (sold) {
+      if (n === 0) return { key: 'down', cls: 'down', text: '판매완료(내림)' };
+      return { key: 'pending', cls: 'pending', text: '판매완료 미내림' };
+    }
+    if (n >= total) return { key: 'live', cls: 'live', text: total + '/' + total + ' 완료' };
+    return { key: 'unreg', cls: 'unreg', text: '미등록 ' + (total - n) };
+  }
+  function adBadge(v) {
+    var s = adStateOf(v);
+    return '<span class="ad-badge ' + s.cls + '" data-ad="' + s.key + '">' + esc(s.text) + '</span>';
+  }
+  function adSummaryStats() {
+    var st = { live: 0, unreg: 0, down: ADS_SOLD_SAMPLE.length, pending: 0 };
+    VEHICLES.forEach(function (v) {
+      var k = adStateOf(v).key;
+      if (k === 'live') st.live++;
+      else if (k === 'unreg') st.unreg++;
+      else if (k === 'pending') st.pending++;
+      else if (k === 'down') st.down++;
+    });
+    return st;
+  }
+  function adSummaryHtml() {
+    var st = adSummaryStats();
+    return '<div class="ads-line"><b>내 광고 현황</b>: 광고 중 <strong>' + st.live + '대</strong> · 미등록 <strong>' + st.unreg + '대</strong> · 판매완료(내림) <strong>' + st.down + '대</strong>'
+      + (st.pending ? ' · <span class="ads-pending">판매완료 미내림 ' + st.pending + '대</span>' : '') + '</div>'
+      + '<p class="ads-note">입사 후 4대장 연동 시 판매완료 자동 내림' + (ADS_SOLD_SAMPLE.length ? ' · 예시: ' + esc(ADS_SOLD_SAMPLE[0].model) + ' ' + dateLabel(ADS_SOLD_SAMPLE[0].soldAt) + ' 판매완료 → 4대장 내림 완료' : '') + '</p>';
+  }
+  function firstMeasure(s) { return String(s || '').split('·')[0].trim(); }
+  function accidentInfo(v) {
+    var p = v.perf || {};
+    if (p.damage === '확인 중' || p.replace === '확인 중') return { tone: 'warn', text: '확인 중' };
+    if ((p.damage || '없음') === '없음' && (p.replace || '없음') === '없음') return { tone: 'ok', text: '무사고' };
+    return { tone: 'warn', text: '단순교환' };
+  }
+  function insuranceInfo(v) {
+    var d = (v.perf && v.perf.damage) || '없음';
+    if (d === '없음') return { tone: 'ok', text: '보험 이력 없음' };
+    if (d === '확인 중') return { tone: 'warn', text: '보험 이력 확인 중' };
+    return { tone: 'warn', text: '보험 이력 ' + d };
+  }
+  function productInfo(v) {
+    var sp = v.special || {};
+    var rep = sp['교환부위'] || '', plate = sp['판금'] || '', paint = sp['도색'] || '';
+    if (rep === '확인 중' || plate === '확인 중' || paint === '확인 중') return { tone: 'warn', text: '확인 중' };
+    var parts = [];
+    parts.push((rep && rep !== '없음') ? ('교환 ' + firstMeasure(rep)) : '교환 없음');
+    if (plate && plate !== '없음') parts.push('판금 ' + firstMeasure(plate));
+    parts.push((paint && paint !== '없음') ? ('도색 ' + firstMeasure(paint)) : '도색 없음');
+    return { tone: '', text: parts.join(' · ') };
+  }
+  function wheelInfo(v) {
+    var n = Math.max(0, Math.round(Number(v.wheelScratches) || 0));
+    var tone = n === 0 ? 'ok' : (n < 3 ? 'warn' : 'danger');
+    return { tone: tone, n: n, text: '휠기스 ' + n + '개' };
+  }
+  function keyFactsHtml(v) {
+    var acc = accidentInfo(v), ins = insuranceInfo(v), prod = productInfo(v), wh = wheelInfo(v);
+    return '<div class="veh-flags">'
+      + '<span class="kf" data-tone="' + acc.tone + '"><span class="kf-l">사고</span><b>' + esc(acc.text) + '</b></span>'
+      + '<span class="kf" data-tone="' + ins.tone + '">' + esc(ins.text) + '</span>'
+      + '<span class="kf" data-tone="' + wh.tone + '">' + esc(wh.text) + '</span>'
+      + '<span class="kf wide" data-tone="' + prod.tone + '"><span class="kf-l">상품화</span><b>' + esc(prod.text) + '</b></span>'
+      + '</div>';
   }
 
   /* ============================== 계산 ============================== */
@@ -1733,6 +1876,10 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     var p = v.perf;
     return '침수 ' + p.flood + ' · 전손 ' + p.total + ' · 내차피해 ' + p.damage + ' · 교환부위 ' + p.replace;
   }
+  function keyFactsLine(v) {
+    var acc = accidentInfo(v), ins = insuranceInfo(v), prod = productInfo(v), wh = wheelInfo(v);
+    return '사고 ' + acc.text + ' · ' + ins.text + ' · 휠기스 ' + wh.n + '개 · 상품화 ' + prod.text;
+  }
   function buildVehicleMsg(v) {
     var incoming = v.kind === 'incoming';
     var L = [];
@@ -1747,6 +1894,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v));
       L.push('· 판매가 ' + manStr(v.price * 10000) + '만원 · BPS 12개월 책임보증 포함');
       L.push('· 성능·이력: ' + perfLine(v));
+      L.push('· ' + keyFactsLine(v) + ' · 보증 ' + warrantyInfo(v).text);
       var insp = getInsp(v).filter(function (it) { return it.st === '진행중' || it.st === '필요'; }).map(function (it) { return it.k + ' ' + it.st; });
       if (insp.length) L.push('· 상품화: ' + insp.join(', '));
     }
@@ -1791,6 +1939,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     L.push('[상품화팀 검수 요약] ' + v.brand + ' ' + v.name + ' · ' + v.plate);
     L.push('· ' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + colorText(v) + ' · ' + v.fuel);
     L.push('· 상태: ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : v.status) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : ''));
+    L.push('· ' + keyFactsLine(v) + ' · 보증 ' + warrantyInfo(v).text);
     L.push('');
     L.push('[특이사항 & 사고내역]');
     Object.keys(v.special).forEach(function (k) { L.push('· ' + k + ': ' + v.special[k]); });
@@ -1859,7 +2008,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     ].map(function (r) { return '<tr class="sep"><td class="k">' + r[0] + '</td><td class="v" style="white-space:normal">' + r[1] + '</td></tr>'; }).join('');
     var body = docTop('BPS 판매 견적서', ymd()) +
       '<h1>BPS 인증중고 판매 견적서</h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' <span class="badge">연동 예시</span></p>' +
-      '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span></div>' +
+      '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span><br><span>' + esc(keyFactsLine(v)) + ' · 보증 ' + esc(warrantyInfo(v).text) + '</span></div>' +
       '<div class="box"><h2>총 구입 비용 (현금 기준 · ' + esc(c.region.id) + ' 등록)</h2><table>' + rows +
       '<tr class="total"><td class="k">총 결제금액</td><td class="v">' + won(c.cash) + '</td></tr></table></div>' +
       '<div class="box"><h2>결제 방법 비교</h2><table>' + fin + '</table><p class="note">할부·운용리스는 참고 계산이며 금융사 심사 조건(신용등급, 차량 연식·주행거리 등)에 따라 달라질 수 있어요. 운용리스는 보증금·취득세·등록 부대비가 별도입니다.</p></div>' +
@@ -1874,7 +2023,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     var ck = insp.map(function (it) { return '<tr><td class="k">' + esc(it.k) + '</td><td class="v" style="white-space:normal">' + esc(it.st) + (it.m ? ' · ' + esc(it.m) : '') + '</td></tr>'; }).join('');
     var body = docTop('상품화팀 검수 리포트', ymd()) +
       '<h1>상품화팀 검수 리포트 <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + '</p>' +
-      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.grade || v.trim) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : '') + '</span></div>' +
+      '<div class="box veh"><h2>차량</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.grade || v.trim) + (v.eta ? ' · 예상 입고 ' + kDate(v.eta) : '') + '</span><br><span>' + esc(keyFactsLine(v)) + ' · 보증 ' + esc(warrantyInfo(v).text) + '</span></div>' +
       '<div class="box"><h2>특이사항 &amp; 사고내역</h2><table>' + sp + '</table></div>' +
       '<div class="box"><h2>상품화 필요 항목 체크리스트</h2><table>' + ck + '</table></div>' +
       '<div class="box"><h2>첨부 검수사진</h2><p class="note" style="margin:0">검수사진 ' + ups(v.id, 'insp').length + '건 첨부' + (ups(v.id, 'insp').length ? ' (' + esc(ups(v.id, 'insp').map(function (u) { return u.name; }).join(', ')) + ')' : ' · 연동/첨부 대기') + '. 사진 파일은 차량 상세 화면의 갤러리에서 개별·전체 저장할 수 있어요.</p></div>' +
@@ -1890,7 +2039,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     var body = docTop('차량 요약 문서', ymd()) +
       '<h1>' + esc(v.brand) + ' ' + esc(v.name) + ' <span class="badge">연동 예시</span></h1><p class="lead">' + esc(v.plate) + ' · ' + (v.kind === 'incoming' ? '검수중 · 매입예정' : esc(v.status)) + (v.kind === 'incoming' ? ' · 예상 판매가 ' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '만원 · 예상 입고 ' + kDate(v.eta) : ' · 판매가 ' + manStr(v.price * 10000) + '만원') + '</p>' +
       '<div class="box veh"><h2>차량 정보</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span></div>' +
-      '<div class="box"><h2>성능지 · 사고/보험이력 요약</h2><table><tr><td class="k">침수</td><td class="v">' + esc(v.perf.flood) + '</td></tr><tr><td class="k">전손</td><td class="v">' + esc(v.perf.total) + '</td></tr><tr><td class="k">내차피해</td><td class="v">' + esc(v.perf.damage) + '</td></tr><tr><td class="k">교환부위</td><td class="v">' + esc(v.perf.replace) + '</td></tr></table><p class="note">성능점검기록부 첨부 ' + ups(v.id, 'doc').length + '건 · 실제 성능지·보험이력은 연동 또는 첨부 후 확정됩니다.</p></div>' +
+      '<div class="box"><h2>성능지 · 사고/보험이력 요약</h2><table><tr><td class="k">침수</td><td class="v">' + esc(v.perf.flood) + '</td></tr><tr><td class="k">전손</td><td class="v">' + esc(v.perf.total) + '</td></tr><tr><td class="k">내차피해</td><td class="v">' + esc(v.perf.damage) + '</td></tr><tr><td class="k">교환부위</td><td class="v">' + esc(v.perf.replace) + '</td></tr><tr><td class="k">사고 유무</td><td class="v">' + esc(accidentInfo(v).text) + '</td></tr><tr><td class="k">보험 이력</td><td class="v">' + esc(insuranceInfo(v).text) + '</td></tr><tr><td class="k">상품화 (도색·교환)</td><td class="v" style="white-space:normal">' + esc(productInfo(v).text) + '</td></tr><tr><td class="k">휠기스</td><td class="v">' + esc(wheelInfo(v).text) + '</td></tr><tr><td class="k">보증 상태</td><td class="v">' + esc(warrantyInfo(v).text) + '</td></tr></table><p class="note">성능점검기록부 첨부 ' + ups(v.id, 'doc').length + '건 · 실제 성능지·보험이력은 연동 또는 첨부 후 확정됩니다.</p></div>' +
       '<div class="box"><h2>상품화팀 검수 — 특이사항</h2><table>' + sp + '</table></div>' +
       '<div class="box"><h2>상품화 체크리스트</h2><table>' + ck + '</table></div>' +
       '<div class="box"><h2>광고 링크</h2><table>' + adRows + '</table></div>' +
@@ -2120,6 +2269,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       + '<span class="ms-i danger">60일↑ <b>' + st.n60 + '대</b></span>'
       + '<span class="ms-i danger">가격 조정 권고 <b>' + st.nAdv + '대</b></span>'
       + '<span class="ms-i">일일 리스료 합계 <b>−' + fmt(st.dailySum) + '원</b></span>';
+    var adEl = $('#myAdSummary');
+    if (adEl) adEl.innerHTML = adSummaryHtml();
     var chips = $('#chipMyKind');
     if (chips) chips.innerHTML = MY_KINDS.map(function (k) {
       var n = VEHICLES.filter(function (v) { return matchMyKind(v, k); }).length;
@@ -2144,6 +2295,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
         return '<button type="button" class="ms-row" data-lvl="' + a.level + '" data-act="open-veh" data-vid="' + v.id + '" aria-label="' + esc((v.plate || v.name) + ' ' + a.label) + '">'
           + '<span class="ms-name">' + esc(v.plate || v.name) + '<small>' + esc(v.brand + ' ' + v.name) + '</small></span>'
           + adviceBadge(a.level, a.label)
+          + '<span class="ms-tags">' + warrantyBadge(v) + adBadge(v) + '</span>'
           + '<span class="ms-meta">' + esc(meta.filter(Boolean).join(' · ')) + '</span>'
           + '</button>';
       }).join('');
@@ -2336,6 +2488,8 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
         '<div class="veh-name-row"><h3 class="veh-name">' + esc(v.name) + '</h3><span class="veh-year">' + v.year + '년 · ' + fmt(v.mileage) + 'km</span></div>' +
         adviceStripHtml(v) +
         '<p class="veh-colors">' + colorsHtml(v) + '</p>' +
+        '<div class="veh-war">' + warrantyBadge(v) + adBadge(v) + '</div>' +
+        keyFactsHtml(v) +
         '<div class="veh-opts">' + optHtml + '</div>' +
         (incm
           ? '<div class="veh-foot"><span class="veh-price">' + manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000) + '<small>만원 예상</small></span><span class="veh-eta">입고 ' + kDate(v.eta) + '</span></div>'
@@ -2495,6 +2649,20 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<div class="fact"><span>BPS 보증</span><b>12개월 포함</b></div>' +
       '</div>');
 
+    // 차량 상태 핵심 — 외장·내장 시트색 · 사고 · 보험 · 상품화 · 휠기스 · 보증 · 4대장
+    var accKf = accidentInfo(v), insKf = insuranceInfo(v), prodKf = productInfo(v), whKf = wheelInfo(v);
+    h.push('<div class="card vd-keycard" id="vdKeyCard" aria-label="차량 상태 핵심">' +
+      '<div class="card-head"><h3>차량 상태 핵심</h3><span class="sec-note">사고 · 보험 · 상품화 · 휠기스 · 보증</span></div>' +
+      '<div class="kv">' +
+      '<div class="row"><span class="k">외장색 · 내장 시트색</span><span class="v">' + esc(v.extColor || '—') + ' · ' + esc(v.intColor || '—') + '</span></div>' +
+      '<div class="row"><span class="k">사고 유무</span><span class="v"><span class="kf" data-tone="' + accKf.tone + '">' + esc(accKf.text) + '</span></span></div>' +
+      '<div class="row"><span class="k">보험 이력</span><span class="v"><span class="kf" data-tone="' + insKf.tone + '">' + esc(insKf.text) + '</span></span></div>' +
+      '<div class="row"><span class="k">상품화 작업 (도색·교환)</span><span class="v"><span class="kf" data-tone="' + prodKf.tone + '">' + esc(prodKf.text) + '</span></span></div>' +
+      '<div class="row"><span class="k">휠기스</span><span class="v"><span class="kf" data-tone="' + whKf.tone + '">' + esc(whKf.text) + '</span></span></div>' +
+      '<div class="row"><span class="k">보증 상태</span><span class="v">' + warrantyBadge(v) + '</span></div>' +
+      '<div class="row"><span class="k">4대장 광고</span><span class="v">' + adBadge(v) + '</span></div>' +
+      '</div></div>');
+
     // 4색 솔리드 핵심 수치 (A) — 시세 블루 · 마진 에메랄드(.mgr-only) · 환수/주의 앰버 · 리스 바이올렛
     h.push('<div class="vd-solids" aria-label="핵심 수치 요약">' + solidCardsHtml(v) + '</div>');
 
@@ -2560,7 +2728,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
       '<button type="button" class="btn" data-act="copy-inspect" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>전체 요약 복사</button>' +
       '</div></div>');
 
-    // 성능지 · 보험이력지 3버튼 액션 바 (미리보기 · 고객 전송 · A4 1장 인쇄)
+    // 성능지 · 보험이력지 3버튼 액션 바 (미리보기 · 고객 문구 복사 · A4 1장 인쇄)
     h.push('<div class="card"><div class="card-head"><h3>성능지 · 보험이력지</h3>' + (docs.length ? '<span class="badge blue">첨부 ' + docs.length + '건</span>' : '<span class="badge mis"><i></i>미연동 · 첨부 대기</span>') + '</div>' +
       '<div class="docact">' + docActionBar(v, 'perf') + docActionBar(v, 'ins') + '</div>' +
       '<div class="sub-head" style="margin-top:12px"><span>요약</span><span class="sec-note">침수·전손·내차피해·교환부위</span></div>' +
@@ -2591,7 +2759,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
           '<button type="button" class="btn sm subtle" data-act="ad-clear" data-vid="' + v.id + '" data-site="' + m.key + '">링크 지우기</button></div>' : '') +
         '</div>';
     }).join('');
-    h.push('<div class="card"><div class="card-head"><h3>현재 광고 중인 사이트 링크</h3><span class="sec-note">원탭 열기 · URL 수정</span></div>' + adRows +
+    h.push('<div class="card"><div class="card-head"><h3>현재 광고 중인 사이트 링크</h3><span class="sec-note">' + adBadge(v) + '</span></div>' + adRows +
       '<p class="hint">기본 사이트 주소는 <b>연동 설정 → 광고 사이트 4곳 기본 URL</b>에서 바꿀 수 있어요. 실제 광고 URL은 회사 사이트 연동 후 자동으로 채워질 예정이에요.</p></div>');
 
     $('#vehSheetBody').innerHTML = h.join('');
@@ -2600,7 +2768,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     $('#vehSheetFoot').innerHTML =
       '<button type="button" class="btn primary wide" data-act="to-quote" data-vid="' + v.id + '">→ 이 차량으로 견적 만들기</button>' +
       '<button type="button" class="btn" data-act="copy-veh" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>고객 문구 복사</button>' +
-      '<button type="button" class="btn" data-act="sms-veh" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 보내기</button>' +
+      '<button type="button" class="btn" data-act="sms-veh" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 문구 복사</button>' +
       '<button type="button" class="btn" data-act="dl-veh-doc" data-vid="' + v.id + '"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>문서/요약 저장</button>';
   }
 
@@ -3328,7 +3496,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-carry01';
+  var BUILD = '20261229-psfinal01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
