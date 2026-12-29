@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-newtd01">
+<html lang="ko" data-build="20261229-newtd02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -428,10 +428,10 @@ body[data-step="1"] .stepper{ display:none; }
 .infocard > summary::after{ content:"▾"; font-size:11px; color:#8FA0B6; transition:transform .15s; }
 .infocard[open] > summary::after{ transform:rotate(180deg); }
 .infocard .ic-body{ padding-bottom:14px; }
-.doclist{ display:flex; flex-direction:column; gap:2px; }
-.doc-item{ display:flex; align-items:flex-start; gap:9px; padding:8px 2px; font-size:12.5px; font-weight:600; color:#2A3A52; line-height:1.45; cursor:pointer; }
-.doc-item input{ width:18px; height:18px; margin:1px 0 0; accent-color:var(--cobalt); flex:none; }
-.doc-item.done span{ color:#95A1B2; text-decoration:line-through; }
+.doclist{ display:flex; flex-direction:column; gap:0; margin-top:8px; padding:2px 10px; background:#fff; border:1px solid var(--line-soft); border-radius:10px; }
+.doc-item{ display:flex; align-items:flex-start; gap:9px; padding:9px 2px; font-size:12.5px; font-weight:600; color:#2A3A52; line-height:1.45; border-top:1px solid var(--line-soft); }
+.doc-item:first-child{ border-top:0; }
+.doc-num{ flex:none; width:19px; height:19px; margin-top:-1px; border-radius:50%; background:var(--cobalt-weak); border:1px solid #C5DAF8; color:var(--cobalt-ink); font-size:10.5px; font-weight:800; display:grid; place-items:center; font-variant-numeric:tabular-nums; }
 .doc-item .doc-txt{ flex:1 1 auto; min-width:0; }
 .doc-tag{ flex:none; font-style:normal; margin-top:1px; font-size:9.5px; font-weight:700; line-height:1.4; padding:1px 6px; border-radius:999px; border:1px solid var(--line); background:var(--fill); color:#5C6B80; white-space:nowrap; }
 .doc-tag.t-owner{ background:var(--cobalt-weak); border-color:#C5DAF8; color:#1453AD; }
@@ -448,7 +448,8 @@ body[data-step="1"] .stepper{ display:none; }
 .combo-summary b{ font-weight:800; }
 .combo-summary .cs-lead{ font-weight:700; }
 .combo-summary .cs-sep{ color:#7FA3D8; }
-.doclist + #docsCopyBtn{ margin-top:8px; }
+.doc-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.doc-actions .btn{ margin-top:0; width:100%; }
 .faq-item{ border-top:1px solid var(--line-soft); padding:10px 0; }
 .faq-item:first-child{ border-top:0; }
 .faq-q{ font-size:13px; font-weight:700; color:var(--ink); display:flex; gap:6px; }
@@ -457,7 +458,8 @@ body[data-step="1"] .stepper{ display:none; }
 .card-title{ font-size:15px; font-weight:700; letter-spacing:-.02em; padding:14px 2px 0; display:flex; align-items:center; gap:6px; }
 .card-title span{ font-size:10.5px; font-weight:500; color:var(--faint); }
 
-/* Bottom dock — obsidian dock · iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-newtd01)
+/* Bottom dock — obsidian dock · iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-newtd02)
+   · 정중앙 정렬은 left:0; right:0; margin:0 auto (left:50% + translateX 금지 — transform이 있으면 iOS 26 고정이 풀림)
    · body 직계 자식 + bottom:0, safe-area는 안쪽 padding-bottom으로만 처리
    · transform / backdrop-filter / will-change / filter 제거: iOS 26 standalone는 fixed 레이어에 transform·blur가 있으면
      스크롤 중 레이어를 재샘플링하며 제자리를 벗어난다(WebKit bug 312149·315992)
@@ -483,7 +485,7 @@ html.kb-open .bottomnav{ visibility:hidden; pointer-events:none; }
 .bottomnav button.on{ color:#F4F8FD; }
 .bottomnav button.on svg{ color:#4F96F0; }
 .bottomnav button.on::before{
-  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  content:""; position:absolute; top:0; left:0; right:0; margin:0 auto;
   width:22px; height:2px; border-radius:0 0 2px 2px;
   background:var(--cobalt); box-shadow:0 2px 10px rgba(28,105,212,.9);
 }
@@ -538,7 +540,7 @@ html.kb-open .bottomnav{ visibility:hidden; pointer-events:none; }
 .callout{ margin-top:8px; background:#F8FAFC; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:11.5px; font-weight:600; line-height:1.55; color:#33455F; }
 .callout b{ font-weight:700; color:var(--ink); margin-right:4px; }
 
-.toast{ position:fixed; left:50%; bottom:calc(100px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--obsidian); color:#F7FAFF; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 12px 30px rgba(8,17,31,.35); opacity:0; pointer-events:none; transition:opacity .18s; }
+.toast{ position:fixed; left:0; right:0; margin:0 auto; width:fit-content; bottom:calc(100px + env(safe-area-inset-bottom)); background:var(--obsidian); color:#F7FAFF; padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:600; z-index:99999; max-width:90vw; text-align:center; box-shadow:0 12px 30px rgba(8,17,31,.35); opacity:0; pointer-events:none; transition:opacity .18s; }
 .toast.on{ opacity:1; }
 
 /* ───────── 2단계 트레이드인 신차 정보 카드 ───────── */
@@ -552,21 +554,21 @@ html.kb-open .bottomnav{ visibility:hidden; pointer-events:none; }
 .veh-km label .req{ margin-left:4px; }
 
 /* ───────── Pull-to-Refresh ───────── */
-.ptr{position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 8px); z-index:400; transform:translate(-50%,-140%); opacity:0; pointer-events:none;
+.ptr{position:fixed; left:0; right:0; margin:0 auto; width:fit-content; top:calc(env(safe-area-inset-top) + 8px); z-index:400; transform:translateY(-140%); opacity:0; pointer-events:none;
   display:flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:99px;
   background:#0B1F3A; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:-.01em;
   box-shadow:0 12px 30px -12px rgba(11,31,58,.55); transition:transform .18s ease, opacity .18s ease, background .15s}
-.ptr.on{opacity:1; transform:translate(-50%,0)}
+.ptr.on{opacity:1; transform:translateY(0)}
 .ptr.armed{background:#2563EB}
 .ptr .ptr-ic{display:inline-block; font-size:15px; line-height:1; transition:transform .15s}
 .ptr.armed .ptr-ic{transform:rotate(180deg)}
 .ptr.loading .ptr-ic{animation:ptrspin .8s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
-.ptr-toast{position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px);
+.ptr-toast{position:fixed; left:0; right:0; margin:0 auto; width:fit-content; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translateY(8px);
   background:#0B1F3A; color:#fff; padding:10px 16px; border-radius:12px; font-size:12.5px; font-weight:600; z-index:99998;
   max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
   transition:opacity .18s, transform .18s}
-.ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.ptr-toast.on{opacity:1; transform:translateY(0)}
 
 /* ───────── 반응형: 폴드(≥680) · 태블릿(≥960) · PC(≥1200) ───────── */
 body[data-view="card"] .hero, body[data-view="cases"] .hero{ padding:calc(env(safe-area-inset-top) + 24px) 0 22px; }
@@ -1192,10 +1194,13 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </div>
           </div>
           <div class="combo-summary" id="comboSummary" aria-live="polite"></div>
-          <div class="doclist" id="ownerDocs"></div>
-          <button type="button" class="btn soft" id="docsCopyBtn">서류 목록 문자 복사</button>
+          <div class="doclist" id="ownerDocs" role="list"></div>
+          <div class="doc-actions">
+            <button type="button" class="btn soft" id="docsCopyBtn">서류 목록 문자 복사</button>
+            <a class="btn soft" id="docsSmsBtn" href="sms:?body=">문자 발송 준비</a>
+          </div>
           <p class="fineprint">등록증·정산서 사진 자동 판독(AI OCR)은 추후 연동 예정입니다.</p>
-          <p class="fineprint">체크 표시는 이 기기에만 저장돼요 · 명의·연료·금융이 겹치는 서류는 자동으로 한 번만 표시됩니다.</p>
+          <p class="fineprint">명의·연료·금융이 겹치는 서류는 자동으로 한 번만 표시됩니다.</p>
         </div>
       </details>
 
@@ -2355,25 +2360,6 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
   /* ───────── 명함·안내 — 3초 서류 조합 ───────── */
   function normDocText(t) { return String(t || '').replace(/\s+/g, '').replace(/[()·,.\-]/g, ''); }
-  function getDocChecked() {
-    var raw = readJSON(OWNER_KEY, null);
-    if (!raw || typeof raw !== 'object') return [];
-    if (Array.isArray(raw.checked)) return raw.checked.slice();
-    // 레거시(탭별 인덱스 배열) → 서류명 정규화 키로 변환
-    var out = [];
-    for (var tab in raw) {
-      if (!Object.prototype.hasOwnProperty.call(raw, tab)) continue;
-      var arr = raw[tab]; if (!Array.isArray(arr)) continue;
-      var oldList = LEGACY_OWNER_DOCS[tab] || [];
-      for (var i = 0; i < arr.length; i++) {
-        var txt = oldList[arr[i]];
-        if (txt) { var k = normDocText(txt); if (out.indexOf(k) < 0) out.push(k); }
-      }
-    }
-    if (out.length) writeJSON(OWNER_KEY, { v: 2, checked: out });
-    return out;
-  }
-  function setDocChecked(keys) { writeJSON(OWNER_KEY, { v: 2, checked: keys }); }
   function buildDocCombo() {
     var c = state.combo || {};
     var owner = c.owner || '개인', fuel = c.fuel || '일반', fin = c.finance || '현금(완납)';
@@ -2409,30 +2395,35 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     $$('#fuelTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fuel') === c.fuel); });
     $$('#finComboTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fincombo') === c.finance); });
     var items = buildDocCombo();
-    var checked = getDocChecked();
     $('#ownerDocs').innerHTML = items.map(function (it, i) {
-      var on = checked.indexOf(normDocText(it.t)) >= 0;
-      return '<label class="doc-item' + (on ? ' done' : '') + '"><input type="checkbox" data-doc-idx="' + i + '"' + (on ? ' checked' : '') + '><span class="doc-txt">' + FDP.esc(it.t) + '</span><em class="doc-tag ' + docTagClass(it.tag) + '">' + FDP.esc(it.tag) + '</em></label>';
+      return '<div class="doc-item" role="listitem"><span class="doc-num" aria-hidden="true">' + (i + 1) + '</span><span class="doc-txt">' + FDP.esc(it.t) + '</span><em class="doc-tag ' + docTagClass(it.tag) + '">' + FDP.esc(it.tag) + '</em></div>';
     }).join('');
     var f = FIN_COMBO[c.finance] || FIN_COMBO['현금(완납)'];
     var sum = $('#comboSummary');
     if (sum) sum.innerHTML = '<span>총 <b>' + items.length + '</b>가지</span><span class="cs-sep" aria-hidden="true">·</span><span class="cs-lead">예상 소요 ' + FDP.esc(f.lead) + '</span>';
+    updateDocsSmsHref();
   }
   function docsSmsText() {
     var items = buildDocCombo();
     var c = state.combo || {};
     var f = FIN_COMBO[c.finance || '현금(완납)'] || FIN_COMBO['현금(완납)'];
     var lines = [
-      '안녕하세요, BMW 인천 BPS 전영진 과장입니다.',
-      '차량 처분(매각·트레이드인) 준비 서류를 정리해 드립니다.',
-      '',
-      '[' + comboLabel() + ']',
-      '예상 소요: ' + f.lead + ' · 총 ' + items.length + '가지',
+      '[BMW 인천 BPS] 매각 필요서류 안내',
+      '· 대상: ' + comboLabel(),
+      '· 예상 소요: ' + f.lead,
       ''
     ];
     for (var i = 0; i < items.length; i++) lines.push((i + 1) + '. ' + items[i].t);
-    lines.push('', '서류 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.', '문의: BMW 인천 BPS 전영진 과장 (010-4083-3205 · 팩스 0504-376-3205)');
+    lines.push('', '궁금하신 점은 편하게 회신 주세요.', '(담당: 전영진 과장 · BMW 인천 BPS)');
     return lines.join('\n');
+  }
+  function docsSmsHref() {
+    var tel = String(($('#fCustPhone') && $('#fCustPhone').value) || '').replace(/[^0-9+]/g, '');
+    return 'sms:' + tel + '?body=' + encodeURIComponent(docsSmsText());
+  }
+  function updateDocsSmsHref() {
+    var a = $('#docsSmsBtn'); if (!a) return;
+    a.setAttribute('href', docsSmsHref());
   }
   function fuelComboFromStep2() { return ($('#fFuel') && $('#fFuel').value === '전기') ? '전기차' : '일반'; }
   function finComboFromStep3() {
@@ -2843,18 +2834,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     state.comboManual = true;
     renderDocCombo();
   });
-  $('#ownerDocs').addEventListener('change', function (ev) {
-    var cb = ev.target.closest('input[data-doc-idx]'); if (!cb) return;
-    var items = buildDocCombo();
-    var it = items[Number(cb.getAttribute('data-doc-idx'))]; if (!it) return;
-    var key = normDocText(it.t);
-    var cur = getDocChecked();
-    var at = cur.indexOf(key);
-    if (cb.checked && at < 0) cur.push(key);
-    if (!cb.checked && at >= 0) cur.splice(at, 1);
-    setDocChecked(cur);
-    var lab = cb.closest('.doc-item'); if (lab) lab.classList.toggle('done', cb.checked);
-  });
+  if ($('#fCustPhone')) $('#fCustPhone').addEventListener('input', updateDocsSmsHref);
 
   // 체감가 계산기 (명함·안내 탭) — 2단계 트레이드인 카드와 양방향 연동
   ['#calcCar', '#calcRate', '#calcFixed', '#calcTrade'].forEach(function (s) {
@@ -2922,7 +2902,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-newtd01';
+  var BUILD = '20261229-newtd02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -3018,7 +2998,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 })();
 </script>
 <script>
-/* ===== iOS 홈 화면 웹앱: 하단 도크 고정 가드 (20261229-newtd01) =====
+/* ===== iOS 홈 화면 웹앱: 하단 도크 고정 가드 (20261229-newtd02) =====
    iOS 26 standalone는 키보드·viewport 변화 뒤 position:fixed 레이어를 예전 위치(화면 가운데)에
    남겨 두는 경우가 있다. 키보드가 올라온 동안에는 html.kb-open으로 도크를 숨기고,
    닫힌 뒤 레이어를 다시 만들어 bottom:0에 재고정한다. */
