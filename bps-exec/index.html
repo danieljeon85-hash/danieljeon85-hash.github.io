@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-gold01" data-scope="inc" data-role="exec">
+<html lang="ko" data-build="20261229-clean02" data-scope="inc" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#061428">
+<meta name="theme-color" content="#0B1220">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 운영 현황</title>
@@ -1440,140 +1440,21 @@ html[data-role="lead"] .foot{order:12}
   .v small{font-size:11px}
 }
 </style>
-
-<style id="gold01-20261229">
-/* ═══════════════════════════════════════════════════════════════════
-   2026-12-29 gold01 · 미드나잇 네이비 + 샴페인 골드 럭셔리 스킨 (bps-exec)
-   · 히어로: 미드나잇 네이비 그라데이션 + 2.5px 샴페인 골드 헤어라인 + 골드 '운영 현황'
-   · 전시장 사진: 기존 스타일 그대로 (데스크톱 풀블리드 · 모바일 우측 라운드 썸네일 / 금색 액자·캡션 없음)
-   · KPI: 미드나잇 네이비 럭셔리 카드 · 예상 순마진 순백(#FFFFFF) 발광 + 샴페인 골드 라벨 (#E2C58A)
-   · 시그니처 칩: daniel-avatar.jpg 20px + Built by 전영진 · 인천 BPS
-   ═══════════════════════════════════════════════════════════════════ */
-:root{
-  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
-  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
-  --g-ice:#B7C7DD; --g-ice-dim:#8FA3BF;
-  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
-}
-
-/* ── 히어로 ── */
-.hero{
-  background:
-    radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
-    radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
-    linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
-  border:1px solid rgba(235,210,158,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 30px 56px -30px rgba(6,20,40,.62), 0 2px 4px rgba(6,20,40,.10);
-}
-.hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); z-index:4; pointer-events:none; }
-.hero-topwrap::after{
-  background:
-    linear-gradient(90deg, rgba(6,20,40,.96) 0%, rgba(6,20,40,.90) 17%, rgba(6,20,40,.72) 24%, rgba(6,20,40,.36) 31%, rgba(6,20,40,.08) 38%, rgba(6,20,40,0) 46%),
-    linear-gradient(180deg, rgba(6,20,40,.22) 0%, rgba(6,20,40,0) 30%, rgba(6,20,40,.14) 72%, rgba(6,20,40,.74) 100%);
-}
-.hero-kicker{ color:#E2C58A; }
-.hero-kicker i{ background:#EBD29E; box-shadow:0 0 12px rgba(235,210,158,.9), 0 0 0 4px rgba(235,210,158,.14); }
-.hero-brand{ color:#8FA3BF; }
-.hero h1{ color:#FFFFFF; }
-.hero h1 .gold{ color:#F0D7A2; }
-.hero-sub{ color:#B7C7DD; }
-.hero-sub b{ color:#E8EEF7; }
-
-/* 시그니처 칩 — 작고 은은한 출처 각인 */
-.sig-chip{
-  display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px 0 3px; border-radius:999px;
-  background:rgba(255,255,255,.08); border:1px solid rgba(235,210,158,.36);
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-  font-size:10.5px; font-weight:700; letter-spacing:.01em; color:#F3E3BF; white-space:nowrap; line-height:1;
-  text-shadow:none;
-}
+<style id="clean02-20261229">
+/* 2026-12-29 clean02 · 시그니처 칩 (중립 다크 솔리드 — 샴페인 골드 제거, final01 클린 팔레트)
+   히어로 상단 ‘샘플 데이터’ 줄 옆에 배치 → 전시장 사진과 겹침 0 */
+.sample-note{ flex-wrap:wrap; row-gap:4px; }
+.sig-chip{ display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px 0 3px; border-radius:999px;
+  background:rgba(6,20,40,.82); border:1px solid rgba(255,255,255,.18);
+  font-size:10.5px; font-weight:700; letter-spacing:.01em; color:#FFFFFF; white-space:nowrap; line-height:1; text-shadow:none;
+  box-shadow:0 4px 10px -6px rgba(6,20,40,.45); }
 .sig-chip img{ width:20px; height:20px; border-radius:50%; object-fit:cover; object-position:center 26%; display:block; background:#fff;
-  box-shadow:0 0 0 1.5px rgba(235,210,158,.6); }
-
-/* ── 히어로 하단 컨트롤 띠 ── */
-.hero-foot{ background:rgba(4,14,30,.62); border-top:1px solid rgba(235,210,158,.18); }
-.hero-foot .seg, .hero-foot .mnav{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.28); }
-.hero-foot .seg button{ color:#B7C7DD; }
-.hero-foot .seg button[aria-pressed="true"]{
-  background:linear-gradient(180deg,#F6E7C4 0%,#E2C58A 48%,#C9A45C 100%); color:#0A1D3A;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 6px 14px -6px rgba(201,164,92,.7);
-}
-.hero-foot .mnav b{ color:#FFFFFF; }
-.hero-foot .mnav button{ color:#EBD29E; }
-.hero-foot .mnav button:hover:not(:disabled){ background:rgba(235,210,158,.14); }
-.year-sel{ color:#F3E3BF; }
-.year-sel:focus-visible{ outline:2px solid #EBD29E; }
-.hbtn.light{
-  background:linear-gradient(180deg,#F6E7C4 0%,#E2C58A 46%,#C9A45C 100%); color:#0A1D3A;
-  border:1px solid rgba(255,255,255,.4);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 10px 22px -10px rgba(201,164,92,.85);
-}
-.hbtn.light:hover{ background:linear-gradient(180deg,#FBEFD3 0%,#EBD29E 46%,#D3B069 100%); }
-.hbtn.obsidian{ background:#0B1526; color:#F3E3BF; border:1px solid rgba(235,210,158,.55); box-shadow:0 6px 14px -10px rgba(0,0,0,.85); }
-.hbtn.obsidian:hover{ background:#12203A; }
-.hbtn.obsidian svg{ color:#EBD29E; }
-
-/* ── KPI 스트립: 미드나잇 네이비 럭셔리 카드 ── */
-.kpi{
-  background:
-    radial-gradient(80% 120% at 100% 0%, rgba(184,147,74,.13) 0%, rgba(184,147,74,0) 60%),
-    linear-gradient(160deg,#0C2244 0%,#061428 100%);
-  border:1px solid rgba(235,210,158,.20); color:#F4F8FF;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 18px 30px -24px rgba(6,20,40,.55);
-}
-.kpi::before{ background:rgba(235,210,158,.35); height:2.5px; }
-.kpi.lead{
-  border-color:rgba(235,210,158,.46);
-  background:
-    radial-gradient(75% 130% at 100% 0%, rgba(235,210,158,.22) 0%, rgba(235,210,158,0) 58%),
-    radial-gradient(50% 110% at 0% 100%, rgba(29,78,140,.42) 0%, rgba(29,78,140,0) 62%),
-    linear-gradient(150deg,#12305C 0%,#08193A 55%,#061428 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 24px 40px -24px rgba(6,20,40,.7), 0 0 0 1px rgba(235,210,158,.10);
-}
-.kpi.lead::before{ height:2.5px; background:var(--g-hair); }
-.kpi .kpi-ic{ background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.34); color:#EBD29E; }
-.kpi .kpi-lbl{ color:#E2C58A; }
-.kpi .kpi-val{ color:#FFFFFF; }
-.kpi .kpi-val small{ color:#DCE6F3; }
-.kpi .kpi-val.orange, .kpi .kpi-val.pos, .kpi .kpi-val.amb{ color:#FFFFFF; text-shadow:0 0 24px rgba(235,210,158,.35), 0 0 2px rgba(255,255,255,.45); }
-.kpi .kpi-val.neg{ color:#FCA5A5; text-shadow:0 0 20px rgba(252,165,165,.30); }
-.kpi.lead .kpi-val{ font-size:37px; font-weight:600; color:#FFFFFF; text-shadow:0 0 28px rgba(235,210,158,.42), 0 0 3px rgba(255,255,255,.55); }
-.kpi.lead .kpi-val small{ font-size:17px; color:#F3E3BF; }
-.kpi .kpi-sub{ color:#B7C7DD; }
-.kpi .kpi-sub b{ color:#E8EEF7; }
-.kpi .kpi-state, .kpi .kpi-state.orange, .kpi .kpi-state.pos{ background:linear-gradient(180deg,#F6E7C4,#D9B878); color:#0A1D3A; border:1px solid rgba(255,255,255,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.55); }
-.kpi .kpi-state.neg, .kpi .kpi-state.amb{ background:rgba(252,165,165,.18); color:#FECACA; border:1px solid rgba(252,165,165,.4); }
-.kpi .kpi-badge, .kpi .kpi-badge.orange, .kpi .kpi-badge.cool, .kpi .kpi-badge.info, .kpi .kpi-badge.up{ color:#EBD29E; background:rgba(235,210,158,.11); border:1px solid rgba(235,210,158,.36); }
-.kpi .kpi-badge.down, .kpi .kpi-badge.warn, .kpi .kpi-badge.amb{ color:#FECACA; background:rgba(252,165,165,.12); border:1px solid rgba(252,165,165,.32); }
-.kpi .kpi-vbox.orange{ background:rgba(235,210,158,.08); border:1px solid rgba(235,210,158,.30); }
-.kpi .kpi-vbox.neg{ background:rgba(252,165,165,.09); border:1px solid rgba(252,165,165,.30); }
-.kpi .kpi-tint{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.22); color:#B7C7DD; }
-.kpi .kpi-tint.neg{ background:rgba(252,165,165,.12); border-color:rgba(252,165,165,.3); color:#FECACA; }
-
-/* ── 모바일/태블릿: 미드나잇 네이비 + 우측 라운드 썸네일 (기존 스타일) ── */
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.55); }
 @media (max-width:1023px){
-  .hero{
-    background:
-      radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
-      radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
-      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
-  }
-  .hero-brand{ display:none; }
   .sig-chip{ height:22px; font-size:9.5px; padding:0 8px 0 2px; gap:5px; }
   .sig-chip img{ width:18px; height:18px; }
-  .hero-thumb-m{ border:1px solid rgba(235,210,158,.36); box-shadow:0 10px 22px -14px rgba(0,0,0,.65); }
-  .hero-foot{ background:transparent; border-top:0; }
-  .hero-foot .mnav, .hero-foot .seg{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.28); }
-  .hero-foot .hbtn.light{ border:1px solid rgba(255,255,255,.4); }
-  .kpi .kpi-val{ font-size:20px; }
-  .kpi.lead .kpi-val{ font-size:21px; }
 }
-
-@media print{
-  .sig-chip{ display:none !important; }
-  .hero::before{ height:2px !important; }
-  .kpi .kpi-val, .kpi.lead .kpi-val{ text-shadow:none !important; }
-}
+@media print{ .sig-chip{ display:none !important; } }
 </style>
 </head>
 <body>
@@ -1582,7 +1463,7 @@ html[data-role="lead"] .foot{order:12}
 
 <main class="wrap">
 
-  <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정</p>
+  <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정<span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span></p>
 
   <!-- ① 히어로 -->
   <section class="hero" aria-label="인천 BPS 운영 현황">
@@ -1591,9 +1472,8 @@ html[data-role="lead"] .foot{order:12}
         <div class="hero-top">
           <span class="hero-kicker"><i></i>월간 운영 현황</span>
           <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
-          <span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span>
         </div>
-        <h1>인천 BPS <span class="gold">운영 현황</span></h1>
+        <h1>인천 BPS 운영 현황</h1>
         <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</span><span class="hs-short">2026년 12월 · 4개 지점 · 매입·판매·결재</span></p>
       </div>
       <img class="hero-thumb-m" src="assets/branch-incheon.webp" alt="" aria-hidden="true" decoding="async">
@@ -1987,7 +1867,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-gold01';
+var BUILD = '20261229-clean02';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -3902,5 +3782,70 @@ try{ history.replaceState(baseSnap(), ''); }catch(e){}
 
 })();
 </script>
+
+<!-- 2026-12-29 clean02 · 이용 안내 및 동의 (첫 방문 1회 · localStorage fdp_ip_agree_v1) -->
+<style id="clean02-ipnotice">
+html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
+.ip-back{ position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center;
+  padding:20px 16px calc(20px + env(safe-area-inset-bottom)); background:rgba(7,20,38,.62);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  font-family:'Pretendard','Inter Tight','Apple SD Gothic Neo','Malgun Gothic',sans-serif; letter-spacing:-.01em; }
+.ip-back[hidden]{ display:none !important; }
+.ip-card{ width:100%; max-width:440px; background:#fff; border-radius:22px; padding:24px 22px 20px;
+  box-shadow:0 34px 70px -28px rgba(7,20,38,.7), 0 2px 4px rgba(7,20,38,.08); border:1px solid rgba(255,255,255,.6); color:#0F172A; }
+.ip-eyebrow{ display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:800; letter-spacing:.14em; color:#1D4ED8; }
+.ip-eyebrow i{ width:6px; height:6px; border-radius:50%; background:#EA580C; display:block; }
+.ip-card h2{ margin:8px 0 0; font-size:21px; font-weight:800; letter-spacing:-.03em; color:#0B1F3A; line-height:1.25; }
+.ip-body{ margin:12px 0 0; font-size:13px; font-weight:600; line-height:1.65; color:#334155; word-break:keep-all; }
+.ip-check{ display:flex; align-items:center; gap:10px; margin-top:16px; padding:13px 14px; border-radius:13px; background:#F8FAFC; border:1px solid #E2E8F0; cursor:pointer; }
+.ip-check input{ width:20px; height:20px; margin:0; flex:none; accent-color:#0B1F3A; cursor:pointer; }
+.ip-check span{ font-size:13px; font-weight:700; color:#0F172A; letter-spacing:-.01em; line-height:1.35; }
+.ip-agree{ display:flex; align-items:center; justify-content:center; width:100%; height:50px; margin-top:12px; border:0; border-radius:13px;
+  background:#0B1F3A; color:#fff; font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+  transition:opacity .15s, transform .12s, background .15s; font-family:inherit; }
+.ip-agree:hover:not(:disabled){ background:#122B4F; }
+.ip-agree:active:not(:disabled){ transform:scale(.99); }
+.ip-agree:disabled{ background:#CBD5E1; color:#94A3B8; cursor:not-allowed; }
+.ip-fine{ margin:10px 0 0; text-align:center; font-size:10.5px; font-weight:600; color:#94A3B8; line-height:1.45; }
+@media print{ .ip-back{ display:none !important; } html.ip-lock, html.ip-lock body{ overflow:auto !important; } }
+</style>
+<div class="ip-back" id="ipBack" hidden>
+  <div class="ip-card" role="dialog" aria-modal="true" aria-labelledby="ipTitle" aria-describedby="ipBody">
+    <span class="ip-eyebrow"><i></i>NOTICE · 이용 안내</span>
+    <h2 id="ipTitle">이용 안내 및 동의</h2>
+    <p class="ip-body" id="ipBody">본 프로그램은 전영진(인천 BPS)이 개인적으로 제작·운영하는 업무 지원 도구입니다. 본인 업무 목적 외 무단 복제·캡처 배포·타 지점/외부 공유를 금하며, 소속 변경·보안 사유 등에 따라 이용 권한이 변경 또는 제한될 수 있습니다.</p>
+    <label class="ip-check" for="ipChk">
+      <input type="checkbox" id="ipChk">
+      <span>위 내용을 확인했으며 동의합니다.</span>
+    </label>
+    <button type="button" class="ip-agree" id="ipAgree" disabled>동의하고 시작하기 →</button>
+    <p class="ip-fine">이 안내는 이 기기에서 한 번만 표시됩니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'fdp_ip_agree_v1';
+  var agreed = false;
+  try { agreed = localStorage.getItem(KEY) === '1'; } catch (e) { agreed = false; }
+  if (agreed) return;
+  var back = document.getElementById('ipBack');
+  if (!back) return;
+  var chk = document.getElementById('ipChk');
+  var btn = document.getElementById('ipAgree');
+  if (!chk || !btn) return;
+  function sync(){ btn.disabled = !chk.checked; }
+  back.hidden = false;
+  document.documentElement.classList.add('ip-lock');
+  chk.addEventListener('change', sync);
+  sync();
+  btn.addEventListener('click', function(){
+    if (!chk.checked) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    back.hidden = true;
+    document.documentElement.classList.remove('ip-lock');
+  });
+})();
+</script>
+
 </body>
 </html>

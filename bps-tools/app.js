@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = 'incheon-bps-tools-v1';
 
-  /* 재고 종류 1줄 분류 (2026-12-29 gold01)
+  /* 재고 종류 1줄 분류 (2026-12-29 clean02)
      · 1줄: 전체 · 데모 · 일반 · 랜/비딩 · 위탁
      · 일반 선택 시 서브: 전체 · 현금 · 할부 · 리스 (차량 fundTypes 기준) */
   const STOCK_TYPES = [
@@ -34,10 +34,10 @@
   };
 
   const AD_PLATFORMS = [
-    { key: 'encar', short: '엔카', full: 'SK엔카' },
-    { key: 'bps', short: 'BPS', full: 'BMW BPS' },
-    { key: 'kcar', short: 'KCar', full: 'K Car' },
-    { key: 'bavarian', short: '바바리안', full: '바바리안 BPS' }
+    { key: 'encar', short: '엔카', full: 'SK엔카', card: '엔카', color: '#E1251B' },
+    { key: 'bps', short: 'BPS', full: 'BMW BPS', card: 'BMW KR', color: '#17406F' },
+    { key: 'kcar', short: 'KCar', full: 'K Car', card: '케이카', color: '#D22626' },
+    { key: 'bavarian', short: '바바리안', full: '바바리안 BPS', card: '바바리안', color: '#475569' }
   ];
 
   /* 판매완료 → 4대장 내림 완료 샘플 (입사 후 실제 연동 예정) */
@@ -388,6 +388,15 @@
     msDaily: $('msDaily'),
     msOver60Wrap: $('msOver60Wrap'),
     msAdjustWrap: $('msAdjustWrap'),
+    msList: $('msList'),
+    msCountAll: $('msCountAll'),
+    msCountLong: $('msCountLong'),
+    msCountIssue: $('msCountIssue'),
+    stockModal: $('stockModal'),
+    stockClose: $('stockClose'),
+    stockBody: $('stockBody'),
+    stockChips: $('stockChips'),
+    stockTitle: $('stockModalTitle'),
     inventoryReportBtn: $('inventoryReportBtn'),
     adLive: $('adLive'),
     adUnreg: $('adUnreg'),
@@ -546,10 +555,13 @@
   let currentSub = 'inventory';
   let currentModal = null;
   let currentWarrantyId = null;
+  let currentStockId = null;
   let currentLookup = null;
   let inventoryFilter = 'all';
   let stockTypeFilter = 'all';
   let fundTypeFilter = 'all';
+  let msFilter = 'all';
+  let adCheckMap = {};
   let searchQuery = '';
   let toastTimer = null;
   let savedTimer = null;
@@ -562,7 +574,7 @@
   let histSilent = 0;
 
   function histState() {
-    return { fdp: HIST_KEY, d: 0, view: currentView, sub: currentView === 'sell' ? currentSub : 'inventory', modal: currentModal, warranty: currentWarrantyId, lookup: currentView === 'buy' ? currentLookup : null };
+    return { fdp: HIST_KEY, d: 0, view: currentView, sub: currentView === 'sell' ? currentSub : 'inventory', modal: currentModal, warranty: currentWarrantyId, stock: currentStockId, lookup: currentView === 'buy' ? currentLookup : null };
   }
   function histDepth() {
     const s = window.history.state;
@@ -577,7 +589,7 @@
     try {
       const st = histState();
       const prev = window.history.state;
-      if (prev && prev.fdp === HIST_KEY && prev.view === st.view && prev.sub === st.sub && (prev.modal || null) === (st.modal || null) && (prev.lookup || null) === (st.lookup || null) && (prev.warranty || null) === (st.warranty || null)) return;
+      if (prev && prev.fdp === HIST_KEY && prev.view === st.view && prev.sub === st.sub && (prev.modal || null) === (st.modal || null) && (prev.lookup || null) === (st.lookup || null) && (prev.warranty || null) === (st.warranty || null) && (prev.stock || null) === (st.stock || null)) return;
       st.d = histDepth() + 1;
       window.history.pushState(st, '');
     } catch (e) { /* noop */ }
@@ -591,16 +603,18 @@
     } catch (e) { /* noop */ }
   }
   function applyHist(st) {
-    const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory', modal: null, warranty: null, lookup: null };
+    const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory', modal: null, warranty: null, stock: null, lookup: null };
     const view = ['home', 'sell', 'buy'].includes(src.view) ? src.view : 'home';
     const sub = view === 'sell' && src.sub === 'quote' ? 'quote' : 'inventory';
-    const modal = (src.modal === 'service' || src.modal === 'warranty' || src.modal === 'sns' || src.modal === 'crm') ? src.modal : null;
+    const modal = (src.modal === 'service' || src.modal === 'warranty' || src.modal === 'sns' || src.modal === 'crm' || src.modal === 'stock') ? src.modal : null;
     const warrantyId = typeof src.warranty === 'string' && src.warranty ? src.warranty : null;
+    const stockId = typeof src.stock === 'string' && src.stock ? src.stock : null;
     const lookup = typeof src.lookup === 'string' && src.lookup ? src.lookup : null;
     withoutHist(() => {
       setView(view, { scroll: false });
       setSub(sub, { scroll: false });
       currentWarrantyId = warrantyId;
+      currentStockId = stockId;
       setModal(modal);
       currentLookup = lookup;
       renderLookup(lookup);
@@ -1074,6 +1088,182 @@
       el.textContent = String(VEHICLES.filter((v) => v.stockType === 'general' && matchesFundType(v, key)).length);
     });
     renderAdBoard();
+    renderMsList();
+  }
+
+  /* ───────── 내 재고 한눈에 + 차량 · 광고 상세 시트 (2026-12-29 clean02) ───────── */
+  const AD_CHECK_KEY = 'incheon-bps-tools-adcheck-v1';
+  function loadAdCheckMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(AD_CHECK_KEY) || '{}');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function saveAdCheckMap() {
+    try { localStorage.setItem(AD_CHECK_KEY, JSON.stringify(adCheckMap)); } catch (e) { /* noop */ }
+  }
+  function adPlatformByKey(key) { return AD_PLATFORMS.find((p) => p.key === key) || AD_PLATFORMS[0]; }
+  function adLiveCount(v) {
+    const ads = (v && v.ads) || {};
+    return AD_PLATFORMS.filter((p) => !!ads[p.key]).length;
+  }
+  function msAdIssue(v) { return adLiveCount(v) < AD_PLATFORMS.length; }
+  function msFilterMatch(v, key) {
+    if (key === 'long') return holdingDaysOf(v) >= 60;
+    if (key === 'adissue') return msAdIssue(v);
+    return true;
+  }
+  function msAdPillsHtml(v) {
+    const ads = (v && v.ads) || {};
+    return AD_PLATFORMS.map((p) => {
+      const on = !!ads[p.key];
+      return `<span class="ms-ad ${on ? 'ok' : 'miss'}">${escapeHtml(p.card || p.short)}${on ? ' <b>✓</b>' : ' 미등록'}</span>`;
+    }).join('');
+  }
+  function msCardHtml(v, m) {
+    const advice = m.tier === 'adjust' ? '⚠ 가격 조정' : (m.tier === 'check' ? '노출·가격 점검' : '정상');
+    const tierCls = m.tier === 'ok' ? 'ok' : 'warn';
+    const on = adLiveCount(v);
+    return `<button class="ms-card" type="button" data-stock-open="${escapeHtml(v.id)}" aria-label="${escapeHtml(v.name)} 상세·광고 보기">
+      <span class="ms-card-top">
+        <span class="ms-thumb"><img src="${escapeHtml(v.image)}" alt="" width="88" height="62" loading="lazy" decoding="async"></span>
+        <span class="ms-info">
+          <span class="ms-row1"><span class="ms-name">${escapeHtml(v.name)}</span><span class="ms-plate">${escapeHtml(v.plate)}</span></span>
+          <span class="ms-meta">${v.year} · ${escapeHtml(v.mileage)} · ${escapeHtml(v.color)}</span>
+          <span class="ms-line"><span class="ms-held">보유 ${m.held}일</span><span class="ms-sep">·</span><span class="ms-daily">−${formatWon(m.daily)}/일</span><span class="ms-badge ${tierCls}">${escapeHtml(advice)}</span></span>
+        </span>
+      </span>
+      <span class="ms-ads">${msAdPillsHtml(v)}</span>
+      <span class="ms-card-foot">
+        <span class="ms-adsum">4대장 광고 <b>${on}</b>/${AD_PLATFORMS.length} 등록${on === 0 ? ' · 미등록 1대' : ''}</span>
+        <span class="ms-tap">상세·광고 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </span>
+    </button>`;
+  }
+  function renderMsList() {
+    if (!els.msList) return;
+    const rows = VEHICLES.map((v) => ({ v, m: inventoryMetrics(v) }));
+    const counts = {
+      all: rows.length,
+      long: rows.filter((r) => r.m.held >= 60).length,
+      adissue: rows.filter((r) => msAdIssue(r.v)).length
+    };
+    if (els.msCountAll) els.msCountAll.textContent = String(counts.all);
+    if (els.msCountLong) els.msCountLong.textContent = String(counts.long);
+    if (els.msCountIssue) els.msCountIssue.textContent = String(counts.adissue);
+    document.querySelectorAll('.ms-pill[data-ms-filter]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.msFilter === msFilter ? 'true' : 'false');
+    });
+    const list = rows.filter((r) => msFilterMatch(r.v, msFilter));
+    if (!list.length) {
+      els.msList.innerHTML = '<div class="ms-empty">조건에 맞는 재고가 없습니다 · 다른 필터를 선택해 보세요</div>';
+      return;
+    }
+    els.msList.innerHTML = list.map((r) => msCardHtml(r.v, r.m)).join('');
+  }
+  function stockAdExample(v, p) {
+    const held = holdingDaysOf(v);
+    const seed = (v.id.length * 7 + p.key.length * 13 + String(v.plate || '').charCodeAt(0) * 3) % 97 + 11;
+    return { days: held, views: 120 + (seed * 7) % 380, inq: seed % 6 };
+  }
+  function stockAdCopyText(v, p) {
+    const w = warrantyInfo(v);
+    const acc = accidentInfo(v);
+    return [
+      `[인천 BPS] ${v.name} (${v.plate}) · ${p.full} 등록 문구`,
+      `${v.year}년식 · ${v.mileage} · ${v.color} / 시트 ${v.interior}`,
+      `판매가 ${formatManValue(v.priceMan)} · ${acc.label} · 보증 ${w.text}`,
+      `상태: ${v.recondition}`,
+      '문의 010-4083-3205 (인천 BPS 전영진) · 4대장 광고 등록용 예시 문구'
+    ].join('\n');
+  }
+  function stockChannelHtml(v, p) {
+    const live = !!(v.ads && v.ads[p.key]);
+    const key = `${v.id}:${p.key}`;
+    const checked = !live && !!adCheckMap[key];
+    const ex = stockAdExample(v, p);
+    const status = live
+      ? '<span class="stock-astat live">광고중</span>'
+      : (checked ? '<span class="stock-astat done">처리 확인됨</span>' : '<span class="stock-astat miss">미등록</span>');
+    const meta = live
+      ? `<span class="stock-ameta"><b>D+${ex.days}</b> · 조회 <b>${ex.views}</b> · 문의 <b>${ex.inq}</b> <span class="stock-ex">예시</span></span>`
+      : `<span class="stock-ameta">${checked ? '직접 등록·내림 처리 확인됨 · 입사 후 자동 반영' : '문구 복사 → ' + escapeHtml(p.full) + '에 직접 등록'} <span class="stock-ex">예시</span></span>`;
+    const btns = live
+      ? `<button class="stock-abtn primary" type="button" data-stock-act="link-copy" data-ad="${p.key}">링크 복사</button>`
+      : `<button class="stock-abtn primary" type="button" data-stock-act="text-copy" data-ad="${p.key}">문구 복사</button>
+         <button class="stock-abtn${checked ? ' done' : ''}" type="button" data-stock-act="ad-check" data-ad="${p.key}" aria-pressed="${checked ? 'true' : 'false'}">${checked ? '✓ 처리 확인됨' : '처리 확인'}</button>`;
+    return `<div class="stock-arow" style="--bc:${p.color}">
+      <span class="bar" aria-hidden="true"></span>
+      <div class="stock-abody">
+        <div class="stock-atop"><span class="stock-abrand" style="color:${p.color}">${escapeHtml(p.card || p.short)}</span>${status}</div>
+        ${meta}
+      </div>
+      <div class="stock-abtns">${btns}</div>
+    </div>`;
+  }
+  function renderStockSheet() {
+    if (!els.stockBody) return;
+    const v = findVehicle(currentStockId);
+    if (!v) return;
+    const m = inventoryMetrics(v);
+    const acc = accidentInfo(v);
+    const wh = warrantyInfo(v);
+    const wheel = wheelInfo(v);
+    if (els.stockTitle) els.stockTitle.textContent = v.name;
+    if (els.stockChips) {
+      const badge = m.tier === 'adjust' ? '<span class="stock-chip warn">⚠ 가격 조정 권고</span>'
+        : (m.tier === 'check' ? '<span class="stock-chip warn">노출·가격 점검</span>' : '<span class="stock-chip ok">정상</span>');
+      els.stockChips.innerHTML = `<span class="stock-chip">${escapeHtml(v.plate)}</span><span class="stock-chip">보유 ${m.held}일</span>${badge}<span class="stock-chip cost">−${formatWon(m.daily)}/일</span>`;
+    }
+    const specs = [
+      `<span class="stock-spec"><i></i>외장 ${escapeHtml(v.color)}</span>`,
+      `<span class="stock-spec navy"><i></i>시트 ${escapeHtml(v.interior)}</span>`,
+      `<span class="stock-spec ${acc.tone === 'ok' ? 'good' : 'warn'}"><i></i>${escapeHtml(acc.label)}</span>`,
+      `<span class="stock-spec ${wheel.tone === 'ok' ? 'good' : 'warn'}"><i></i>휠기스 ${wheel.count}</span>`,
+      `<span class="stock-spec navy"><i></i>${escapeHtml(wh.text)}</span>`
+    ].join('');
+    const rows = AD_PLATFORMS.map((p) => stockChannelHtml(v, p)).join('');
+    const advice = m.tier === 'ok' ? '' : `<div class="stock-advice">
+      <span class="aic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.8 21 19.5H3L12 3.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.15" fill="currentColor"/></svg></span>
+      <div class="atxt"><strong>${m.tier === 'adjust' ? `가격 조정 권고 — 보유 ${m.held}일${m.held >= 60 ? ' · 60일 초과' : ' · 손익분기 임박'}` : `노출·가격 점검 — 보유 ${m.held}일`}</strong>
+      <span>일 <b>−${formatWon(m.daily)}</b>이 누적 중입니다. 가격 조정 계산으로 회전을 검토하세요.</span></div>
+    </div>`;
+    els.stockBody.innerHTML = `
+      <div class="stock-specs">${specs}</div>
+      <div class="stock-sechead"><span class="st">4대장 광고 상세 현황</span><span class="stock-sync"><i></i>예시 데이터 · 입사 후 자동 동기화</span></div>
+      <div class="stock-rows">${rows}</div>
+      ${advice}
+      <div class="stock-quick">
+        <div class="stock-qlabel">QUICK ACTIONS<span>이 차량 기준</span></div>
+        <div class="stock-qa-row">
+          <button class="stock-qa primary" type="button" data-stock-act="price-adjust"><svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>가격 조정 계산</button>
+          <button class="stock-qa ghost" type="button" data-stock-act="weekly-copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>주간 재고 보고 복사</button>
+        </div>
+      </div>
+      <p class="stock-foot">4대장 = SK엔카 · BMW BPS · K Car · 바바리안 BPS · 조회·문의 수치는 예시 · 판매완료 시 자동 내림 (입사 후 연동)</p>
+    `;
+  }
+  function openStockSheet(vehicleId) {
+    const v = findVehicle(vehicleId);
+    if (!v) return;
+    if (currentModal === 'stock' && currentStockId === vehicleId) return;
+    currentStockId = vehicleId;
+    withoutHist(() => setModal('stock'));
+    pushHist();
+  }
+  function closeStockSheet() {
+    const hs = window.history.state;
+    if (hs && hs.fdp === HIST_KEY && hs.modal === 'stock') { window.history.back(); return; }
+    currentStockId = null;
+    withoutHist(() => setModal(null));
+    replaceHist();
+  }
+  function stockPriceAdjust(v) {
+    if (!v) return;
+    currentStockId = null;
+    withoutHist(() => { setModal(null); setView('buy', { scroll: false }); });
+    applyLookupToCalculator(v);
+    replaceHist();
   }
 
   function buildWeeklyReport() {
@@ -1088,7 +1278,7 @@
       lines.push(`   예상 판매가 ${formatManValue(v.priceMan)} · 예상 순마진 ${formatManValue(m.est / 10000)} · ${m.isLease ? '일 리스료' : '재고이자'} -${formatWon(m.daily)}/일${dday ? ` · ${dday}` : ''}`);
       lines.push(`   보증 ${warrantyInfo(v).text} · 광고 ${adChipText(v)}`);
     });
-    lines.push('※ 샘플 재고 기준 자동 생성 · 인천 BPS 업무 툴');
+    lines.push('※ 샘플 재고 기준 자동 생성 · 인천 BPS 데스크');
     return lines.join('\n');
   }
 
@@ -2141,12 +2331,13 @@
   }
 
   function setModal(modal) {
-    const next = (modal === 'service' || modal === 'warranty' || modal === 'sns' || modal === 'crm') ? modal : null;
+    const next = (modal === 'service' || modal === 'warranty' || modal === 'sns' || modal === 'crm' || modal === 'stock') ? modal : null;
     currentModal = next;
     if (els.serviceModal) els.serviceModal.hidden = next !== 'service';
     if (els.warrantyModal) els.warrantyModal.hidden = next !== 'warranty';
     if (els.snsModal) els.snsModal.hidden = next !== 'sns';
     if (els.crmModal) els.crmModal.hidden = next !== 'crm';
+    if (els.stockModal) els.stockModal.hidden = next !== 'stock';
     document.body.classList.toggle('no-scroll', !!next);
     if (next === 'service') {
       renderServiceQueue();
@@ -2155,6 +2346,7 @@
     if (next === 'warranty') renderWarrantyModal();
     if (next === 'sns') renderSnsModal();
     if (next === 'crm') renderCrm();
+    if (next === 'stock') renderStockSheet();
   }
 
   function openServiceModal() {
@@ -2712,12 +2904,59 @@
       });
     }
 
-    /* 홈의 내 재고 관리 카드 → 01 판매 재고표로 이동 (복사 버튼 등 개별 버튼은 제외) */
+    /* 홈의 내 재고 한눈에: 필터 · 카드 탭 → 광고 상세 시트 · 나머지 영역 → 01 판매 재고표 */
     if (els.myStockBar) {
       els.myStockBar.addEventListener('click', (event) => {
+        const pill = event.target.closest('.ms-pill[data-ms-filter]');
+        if (pill) {
+          msFilter = pill.dataset.msFilter || 'all';
+          renderMsList();
+          return;
+        }
+        const card = event.target.closest('[data-stock-open]');
+        if (card) {
+          openStockSheet(card.dataset.stockOpen);
+          return;
+        }
         const inner = event.target.closest('button, a, input, select, textarea');
         if (inner && !inner.hasAttribute('data-open-inventory')) return;
         openInventoryView();
+      });
+    }
+
+    /* ── 차량 · 광고 상세 시트 ── */
+    if (els.stockClose) els.stockClose.addEventListener('click', closeStockSheet);
+    if (els.stockModal) {
+      els.stockModal.addEventListener('click', (event) => {
+        if (event.target === els.stockModal) closeStockSheet();
+      });
+    }
+    if (els.stockBody) {
+      els.stockBody.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-stock-act]');
+        if (!btn) return;
+        const v = findVehicle(currentStockId);
+        if (!v) return;
+        const act = btn.dataset.stockAct;
+        if (act === 'link-copy') {
+          const p = adPlatformByKey(btn.dataset.ad);
+          const txt = `${p.full} 광고 링크 · ${v.name} (${v.plate}) — 입사 후 실제 광고 링크 자동 연동 (현재 예시)`;
+          copyToClipboard(txt).then((ok) => showToast(ok ? `${p.card || p.short} 광고 링크를 복사했어요` : '복사에 실패했어요 — 다시 시도해 주세요'));
+        } else if (act === 'text-copy') {
+          const p = adPlatformByKey(btn.dataset.ad);
+          copyToClipboard(stockAdCopyText(v, p)).then((ok) => showToast(ok ? `${p.card || p.short} 등록 문구를 복사했어요` : '복사에 실패했어요 — 다시 시도해 주세요'));
+        } else if (act === 'ad-check') {
+          const p = adPlatformByKey(btn.dataset.ad);
+          const key = `${v.id}:${p.key}`;
+          if (adCheckMap[key]) delete adCheckMap[key]; else adCheckMap[key] = true;
+          saveAdCheckMap();
+          renderStockSheet();
+          showToast(adCheckMap[key] ? `${p.card || p.short} 처리 확인 표시했어요 (내 기기 저장)` : `${p.card || p.short} 처리 확인을 해제했어요`);
+        } else if (act === 'price-adjust') {
+          stockPriceAdjust(v);
+        } else if (act === 'weekly-copy') {
+          copyToClipboard(buildWeeklyReport()).then((ok) => showToast(ok ? '주간 재고 보고를 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요'));
+        }
       });
     }
 
@@ -3051,6 +3290,7 @@
       else if (currentModal === 'warranty') closeWarrantyModal();
       else if (currentModal === 'sns') closeSnsModal();
       else if (currentModal === 'crm') closeCrmModal();
+      else if (currentModal === 'stock') closeStockSheet();
     });
 
     /* ── 유료 보증연장 안내 모달 ── */
@@ -3208,6 +3448,7 @@
   function init() {
     populateStaticControls();
     bindEvents();
+    adCheckMap = loadAdCheckMap();
     renderMyStock();
     renderInventory();
     syncQuoteControls();

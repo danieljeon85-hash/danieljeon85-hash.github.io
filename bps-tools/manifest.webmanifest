@@ -1,6 +1,6 @@
 {
-  "name": "인천 BPS 업무 툴",
-  "short_name": "인천 BPS",
+  "name": "인천 BPS 데스크",
+  "short_name": "인천 BPS 데스크",
   "description": "데일리 재고표, 간이 취득세·리스/할부 견적서, 매입 마진 계산기. 입력한 정보는 본인 기기에만 저장됩니다.",
   "lang": "ko",
   "start_url": "./",

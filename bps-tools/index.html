@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-gold01">
+<html lang="ko" data-build="20261229-clean02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#061428">
+<meta name="theme-color" content="#0B1F3A">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
-<title>인천 BPS 업무 툴</title>
+<title>인천 BPS 데스크</title>
 <meta name="description" content="인천 BPS 내 재고 관리·데일리 재고표, 간이 취득세·리스/할부 견적서, 리스 일할 비용·부가세 체크 매입 마진 계산기. 입력한 정보는 본인 기기에만 저장됩니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261229ref01">
+<meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
+<link rel="manifest" href="manifest.webmanifest?v=20261229clean02">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229ref01">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229ref01">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229ref01">
@@ -330,7 +330,7 @@ html{ overscroll-behavior-y:contain; }
 
 <style id="final01-20261229">
 /* ═══════════════════════════════════════════════════════════════════
-   2026-12-29 final01 · bps-tools (인천 BPS 업무 툴)
+   2026-12-29 final01 · bps-tools (인천 BPS 데스크)
    ① 모바일(<768px) 홈 히어로 = 솔리드 딥 네이비 + 좌측 카피 + 우측 선명 쇼룸 썸네일
    ② 고객 유형 · 필요서류/절차 · 담당자 정보 · 견적 문자 문구 복사
    ③ A4 인앱 미리보기 (인쇄 · PDF 저장) + 월 납입금 화이트/샴페인 골드
@@ -412,114 +412,18 @@ html{ overscroll-behavior-y:contain; }
 @media print{ .apv{ display:none !important; } }
 </style>
 
-<style id="gold01-20261229">
-/* ═══════════════════════════════════════════════════════════════════
-   2026-12-29 gold01 · 미드나잇 네이비 + 샴페인 골드 B안 (bps-tools)
-   ① 홈 히어로: 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인 + 기존 라운드 전시장 사진(액자·캡션 없음)
-   ② 01 판매 · 02 매입 · 내 재고 관리: 통일 3px 샴페인 골드 헤어라인 + 좌상단 미니 배지(B안)
-      판매 = 슬레이트 #2F3E55 · 매입/재고 = 딥그린 #0F3D2E
-   ③ 일일 비용 합계 필 = 미드나잇 네이비 + 샴페인 골드 숫자
-   ④ 재고 종류 1줄 필터: 전체 · 데모 · 일반 · 랜/비딩 · 위탁 / 일반 선택 시 현금 · 할부 · 리스
-   ⑤ 인쇄(A4) 푸터: 7.5pt 미세 각인 Powered by Daniel's BPS Suite
-   ═══════════════════════════════════════════════════════════════════ */
-:root{
-  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
-  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
-  --g-ice:#B7C7DD;
-  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
-}
-
-/* ───────── ① 공통: 3px 샴페인 골드 헤어라인 + 미니 배지 ───────── */
-#view-home .portal-card::before, #view-home .my-stock::before{
-  background:var(--g-hair) !important; height:3px; top:0;
-}
-#view-home .portal-card::after, #view-home .my-stock::after{
-  content:'판매'; position:absolute; top:3px; left:18px; z-index:3; pointer-events:none;
-  display:inline-flex; align-items:center; height:19px; padding:0 8px; border-radius:0 0 7px 7px;
-  font-size:9.5px; font-weight:800; letter-spacing:.07em; color:#F1EADB;
-  background:linear-gradient(180deg,#3A4B65,#2F3E55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 3px 7px rgba(10,20,35,.22);
-  border:0;
-}
-#view-home .portal-card.buy::after{ content:'매입'; background:linear-gradient(180deg,#17553F,#0F3D2E); }
-#view-home .my-stock::after{ content:'재고'; background:linear-gradient(180deg,#17553F,#0F3D2E); }
-@media (min-width:721px){
-  #view-home .portal-card{ padding-top:21px; }
-  #view-home .my-stock{ padding-top:21px; }
-  #view-home .portal-card::after, #view-home .my-stock::after{ height:17px; font-size:8.5px; left:16px; }
-}
-@media (max-width:720px){
-  #view-home .portal-card{ padding-top:22px; }
-  #view-home .my-stock{ padding-top:22px; }
-  #view-home .portal-card::after, #view-home .my-stock::after{ left:14px; }
-}
-
-/* ───────── ① 홈 히어로: 미드나잇 네이비 + 샴페인 골드 ───────── */
-.hero{
-  background:
-    radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.18) 0%, rgba(184,147,74,0) 56%),
-    linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
-  border:1px solid rgba(235,210,158,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 24px 50px -34px rgba(6,20,40,.72);
-}
-.hero::after{
-  content:''; position:absolute; left:0; right:0; top:0; height:2.5px; z-index:5; pointer-events:none;
-  background:var(--g-hair); border-radius:22px 22px 0 0;
-}
-.hero-shade{
-  background:
-    linear-gradient(90deg, rgba(6,20,40,.95) 0%, rgba(6,20,40,.86) 30%, rgba(6,20,40,.56) 48%, rgba(6,20,40,.16) 66%, rgba(6,20,40,.02) 84%, rgba(6,20,40,0) 100%),
-    linear-gradient(0deg, rgba(6,20,40,.42) 0%, rgba(6,20,40,0) 34%),
-    linear-gradient(180deg, rgba(6,20,40,.24) 0%, rgba(6,20,40,0) 22%);
-}
-.hero-kicker{ color:#E2C58A; }
-.hero-kicker .dot{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.16); }
-.hero h1{ color:#FFFFFF; }
-.hero-sub{ color:#B7C7DD; }
-.hero-tags span{ color:#F3E3BF; background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.36); }
-.hero-credit{ color:rgba(235,225,200,.62); }
-
-@media (max-width:767px){
-  .hero{
-    background:
-      radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
-      radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
-      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
-  }
-  .hero::after{ border-radius:20px 20px 0 0; height:2.5px; }
-  .hero .hero-thumb-m{ border:1px solid rgba(235,210,158,.36); box-shadow:0 10px 22px -14px rgba(0,0,0,.65); }
-}
-
-/* 01 판매 · 02 매입 상단 헤더: 2.5px 골드 헤어라인 */
-#view-sell .view-head, #view-buy .view-head{
-  border:1px solid rgba(235,210,158,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 20px 38px -30px rgba(6,20,40,.6);
-}
-#view-sell .view-head::before, #view-buy .view-head::before{
-  content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); z-index:2; pointer-events:none;
-}
-#view-sell .view-head .eyebrow::before{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.18); }
-#view-buy .view-head .eyebrow::before{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.18); }
-#view-sell .view-head .eyebrow, #view-buy .view-head .eyebrow{ color:#E2C58A; }
-
-/* ───────── ② 포털 카드 · 내 재고 관리: 골드 포인트 ───────── */
-.portal-card .portal-no{ background:#FBF3E0; color:#7A5A1E; border:1px solid #EBD9B4; }
-.portal-card .portal-icon{ background:#FBF3E0; color:#8A6A2C; border:1px solid #EBD9B4; }
-.portal-card .portal-go{ color:#8A6A2C; }
-#view-home .my-stock .my-stock-title .card-ic{ background:#FBF3E0; color:#8A6A2C; border:1px solid #EBD9B4; }
-#view-home .my-stock .ms-stat.cost{
-  background:linear-gradient(180deg,#122B52,#08193A); border:1px solid rgba(235,210,158,.45); color:#E2C58A;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-}
-#view-home .my-stock .ms-stat.cost strong{ color:#F0D7A2; }
-
-/* ───────── ④ 재고 종류 1줄 필터 ───────── */
+<style id="clean02-20261229">
+/* 2026-12-29 clean02 · 기능 CSS만 유지 — gold01 샴페인 골드/미드나잇 스킨 제거, final01 클린 화이트/네이비/그린/오렌지 복원 */
+/* ───────── 재고 종류 1줄 필터 ───────── */
 .stock-type-row, .fund-row{ align-items:center; flex-wrap:nowrap; gap:6px; }
 .stock-type-row .filter-label, .fund-row .filter-label{ flex:none; padding-right:0; }
 .type-track{ display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 auto; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .type-track::-webkit-scrollbar{ display:none; }
 .filter-row .type-pill, .filter-row .fund-pill{ height:30px; padding:0 9px; font-size:11.5px; gap:3px; flex:none; }
 .filter-row .type-pill .pill-count, .filter-row .fund-pill .pill-count{ font-size:9.5px; padding:1px 4px; }
+.fund-pill{ display:inline-flex; align-items:center; gap:4px; }
+.fund-pill .pill-count{ font-style:normal; font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:800; line-height:1.2; padding:1px 4px; border-radius:999px; background:var(--gray-2); color:var(--sub); }
+.fund-pill[aria-pressed="true"] .pill-count{ background:rgba(255,255,255,.18); color:#fff; }
 @media (max-width:400px){
   .filter-row .type-pill, .filter-row .fund-pill{ padding:0 7px; font-size:11px; }
   .stock-type-row, .fund-row{ gap:4px; }
@@ -532,25 +436,148 @@ html{ overscroll-behavior-y:contain; }
 }
 .fund-row{ padding-top:8px; border-top:1px dashed var(--line-soft); }
 .fund-row[hidden]{ display:none !important; }
-.fund-row .filter-label{ color:#8A6A2C; }
-.fund-row .fund-pill[aria-pressed="true"]{ background:linear-gradient(180deg,#F6E7C4,#E2C58A); border-color:#C9A45C; color:#0A1D3A; }
-.fund-row .fund-pill[aria-pressed="true"] .pill-count{ background:rgba(10,29,58,.14); color:#0A1D3A; }
-
-/* ───────── ⑤ 화면·인쇄 미세 각인 ───────── */
+/* ───────── 화면·인쇄 미세 각인 ───────── */
 .site-wm{ font-size:9.5px; font-weight:600; color:#A1ACBC; letter-spacing:.01em; white-space:nowrap; }
 .print-wm{ display:none; }
 @media print{
   .print-sheet .print-foot{ margin-top:5pt !important; padding-top:4pt !important; }
-  .print-sheet .print-wm{
-    display:block !important; margin:2pt 0 0; text-align:right;
-    font-size:7.5pt; font-weight:600; letter-spacing:.01em; color:#A1ACBC; line-height:1.15;
-  }
-  .print-sheet .ps-hero{ border-left-color:#B8934A !important; background:linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%) !important; }
-  .print-sheet .ps-eyebrow{ color:#B8934A !important; }
-  .print-sheet .ps-cust-k, .print-sheet .ps-cust-pill{ color:#EBD29E !important; }
-  .print-sheet .ps-cust-pill{ border-color:rgba(235,210,158,.6) !important; }
-  .print-sheet .ps-head{ background:linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%) !important; }
-  .print-sheet .ps-logo{ background:#F6E7C4 !important; color:#0A1D3A !important; }
+  .print-sheet .print-wm{ display:block !important; margin:2pt 0 0; text-align:right; font-size:7.5pt; font-weight:600; letter-spacing:.01em; color:#A1ACBC; line-height:1.15; }
+}
+</style>
+
+<style id="clean02-mystock-20261229">
+/* 2026-12-29 clean02 · 내 재고 한눈에 + 차량·광고 상세 시트 (final01 화이트/네이비/오렌지 클린 팔레트 · gold 없음) */
+.my-stock{ cursor:default; }
+.ms-head-sub{ font-size:10.5px; font-weight:600; color:var(--muted); }
+.ms-strip{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:2px; padding:8px 2px 9px;
+  background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.ms-cell{ display:flex; flex-direction:column; align-items:center; gap:1px; border-left:1px solid var(--line-soft); padding:0 4px; text-align:center; min-width:0; }
+.ms-cell:first-child{ border-left:0; }
+.ms-lb{ font-size:9.5px; font-weight:700; color:var(--muted); letter-spacing:.01em; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.ms-cell.hot .ms-lb{ color:var(--amber); }
+.ms-cell.bad .ms-lb{ color:var(--red); }
+.ms-cell.hot .ms-lb::before, .ms-cell.bad .ms-lb::before{ content:''; width:5px; height:5px; border-radius:50%; background:currentColor; display:inline-block; }
+.ms-val{ display:inline-flex; align-items:baseline; gap:1px; }
+.ms-val strong{ font-family:'Inter Tight','Pretendard'; font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.2; }
+.ms-val em{ font-style:normal; font-size:10px; font-weight:700; color:var(--muted); }
+.ms-cell.hot .ms-val strong{ color:var(--amber); }
+.ms-cell.bad .ms-val strong{ color:var(--red); }
+.ms-costline{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 5px; font-size:11px; font-weight:650; color:var(--sub); }
+.ms-cost-lb{ color:var(--muted); }
+.ms-costline strong{ font-family:'Inter Tight','Pretendard'; font-weight:800; color:var(--navy); letter-spacing:-.02em; }
+.ms-costline strong.ms-daily{ color:#fff; background:#7C2D12; padding:2px 8px; border-radius:7px; }
+.ms-cost-sep{ width:1px; height:11px; background:var(--line); margin:0 2px; }
+.ms-filters{ display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding:2px 0 0; }
+.ms-filters::-webkit-scrollbar{ display:none; }
+.ms-pill{ display:inline-flex; align-items:center; gap:4px; height:29px; padding:0 11px; border-radius:999px; font-size:11px; font-weight:700; color:var(--sub); background:#fff; border:1px solid #CBD5E1; white-space:nowrap; flex:none; letter-spacing:-.01em; }
+.ms-pill .n{ font-family:'Inter Tight','Pretendard'; font-size:10px; font-weight:800; opacity:.55; margin-left:1px; }
+.ms-pill[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 4px 10px -6px rgba(11,31,58,.55); }
+.ms-pill[aria-pressed="true"] .n{ opacity:.9; }
+.ms-pill .alert{ width:5px; height:5px; border-radius:50%; background:#EA580C; display:inline-block; }
+.ms-sort{ margin-left:auto; font-size:10px; font-weight:700; color:var(--faint); white-space:nowrap; flex:none; }
+.ms-list{ display:flex; flex-direction:column; gap:8px; }
+@media (min-width:900px){ .ms-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+.ms-card{ display:flex; flex-direction:column; width:100%; text-align:left; padding:9px 11px 6px; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 20px -16px rgba(15,23,42,.22); transition:border-color .15s, box-shadow .15s, transform .12s; cursor:pointer; }
+.ms-card:hover{ border-color:#CBD5E1; box-shadow:0 2px 4px rgba(15,23,42,.05), 0 14px 24px -16px rgba(15,23,42,.28); }
+.ms-card:active{ transform:scale(.995); }
+.ms-card-top{ display:flex; align-items:center; gap:10px; }
+.ms-thumb{ width:88px; height:62px; border-radius:11px; overflow:hidden; flex:none; background:#E9EDF2; box-shadow:inset 0 0 0 1px rgba(11,31,58,.08); }
+.ms-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ms-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ms-row1{ display:flex; align-items:center; gap:6px; }
+.ms-name{ font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ms-plate{ flex:none; font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:700; color:#3B4C63; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:5px; padding:1.5px 5px; white-space:nowrap; }
+.ms-meta{ font-size:10px; font-weight:500; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ms-line{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:2px; }
+.ms-held{ font-size:11px; font-weight:800; color:var(--navy); letter-spacing:-.02em; }
+.ms-sep{ color:#CBD5E1; font-size:10px; }
+.ms-daily{ font-family:'Inter Tight','Pretendard'; font-size:11.5px; font-weight:800; color:var(--navy-2); letter-spacing:-.02em; }
+.ms-badge{ font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap; line-height:1.25; }
+.ms-badge.ok{ background:var(--green-bg); color:#0F5132; border:1px solid var(--green-line); }
+.ms-badge.warn{ background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line); }
+.ms-ads{ display:flex; align-items:center; gap:3.5px; margin-top:8px; flex-wrap:wrap; }
+.ms-ad{ display:inline-flex; align-items:center; gap:2.5px; height:21px; padding:0 6px; border-radius:7px; font-size:9.5px; font-weight:700; letter-spacing:-.015em; white-space:nowrap; line-height:1; }
+.ms-ad b{ font-size:9px; font-weight:900; line-height:1; }
+.ms-ad.ok{ background:#F3F7F4; color:#2C5643; border:1px solid #DDE9E1; }
+.ms-ad.ok b{ color:#12815A; }
+.ms-ad.miss{ background:#FFF2DF; color:#A34A08; border:1px solid #F3C587; }
+.ms-card-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:5px; border-top:1px solid var(--line-soft); }
+.ms-ads{ margin-bottom:7px; }
+.ms-adsum{ font-size:9.5px; font-weight:600; color:var(--faint); letter-spacing:-.01em; }
+.ms-adsum b{ font-weight:800; color:var(--sub); font-family:'Inter Tight','Pretendard'; }
+.ms-tap{ font-size:10px; font-weight:800; color:var(--cobalt-ink); letter-spacing:-.015em; display:inline-flex; align-items:center; gap:2px; white-space:nowrap; }
+.ms-tap .ico{ width:10px; height:10px; }
+.ms-empty{ padding:16px 12px; text-align:center; font-size:11.5px; font-weight:600; color:var(--muted); background:var(--surface); border:1px dashed var(--line); border-radius:12px; }
+.ms-listfoot{ font-size:9.5px; font-weight:600; color:var(--faint); text-align:center; line-height:1.45; }
+
+/* ───────── 차량 · 광고 상세 시트 ───────── */
+.stock-back{ align-items:flex-end; padding:0; }
+@media (min-width:640px){ .stock-back{ align-items:center; padding:16px 12px; } }
+.stock-sheet{ max-width:560px; width:100%; max-height:92vh; border-radius:22px 22px 0 0; border:0; background:var(--gray); }
+@media (min-width:640px){ .stock-sheet{ border-radius:22px; border:1px solid var(--line); } }
+.stock-head{ flex:none; position:relative; padding:10px 18px 16px; color:#fff; background:linear-gradient(145deg,#0B1628 0%,#11223D 100%); }
+.stock-grab{ width:42px; height:4px; border-radius:999px; background:rgba(255,255,255,.35); margin:0 auto 10px; }
+@media (min-width:640px){ .stock-grab{ display:none; } }
+.stock-headtop{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.stock-eyebrow{ font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:800; letter-spacing:.16em; color:#93C5FD; display:inline-flex; align-items:center; gap:6px; }
+.stock-eyebrow i{ width:12px; height:2px; border-radius:2px; background:#FB923C; display:block; }
+.stock-close{ width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#fff; font-size:18px; line-height:1; display:grid; place-items:center; }
+.stock-title{ margin-top:5px; font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.2; color:#fff; }
+.stock-chips{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:9px; }
+.stock-chip{ display:inline-flex; align-items:center; gap:4px; height:25px; padding:0 9px; border-radius:999px; font-size:10.5px; font-weight:700; letter-spacing:-.015em; white-space:nowrap; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#E6EEF9; }
+.stock-chip.warn{ background:#FFFBEB; border-color:#FDE68A; color:var(--amber); font-weight:800; }
+.stock-chip.ok{ background:var(--green-bg); border-color:var(--green-line); color:var(--green); font-weight:800; }
+.stock-chip.cost{ background:transparent; border:0; padding:0 2px; font-family:'Inter Tight','Pretendard'; font-size:12.5px; font-weight:800; color:#FDBA74; letter-spacing:-.02em; }
+.stock-body{ padding-top:13px; gap:9px; }
+.stock-specs{ display:flex; flex-wrap:wrap; gap:5px; }
+.stock-spec{ display:inline-flex; align-items:center; gap:5px; height:27px; padding:0 9px 0 8px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:10.5px; font-weight:700; color:#34455C; letter-spacing:-.015em; white-space:nowrap; }
+.stock-spec i{ width:5px; height:5px; border-radius:50%; background:#94A3B8; display:block; flex:none; }
+.stock-spec.good{ background:#F0F7F3; border-color:#CFE3D8; color:#1E523E; }
+.stock-spec.good i{ background:#059669; }
+.stock-spec.navy{ background:#F4F6FA; border-color:#C9D4E3; color:#17385F; }
+.stock-spec.navy i{ background:#1D4ED8; }
+.stock-spec.warn{ background:#FFF6E8; border-color:#FDE68A; color:#92400E; }
+.stock-spec.warn i{ background:#EA580C; }
+.stock-sechead{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px; padding:0 2px; }
+.stock-sechead .st{ display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:800; color:var(--navy); letter-spacing:-.03em; }
+.stock-sechead .st::before{ content:''; width:3px; height:14px; border-radius:2px; background:#EA580C; }
+.stock-sync{ font-size:9.5px; font-weight:600; color:var(--faint); letter-spacing:-.01em; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.stock-sync i{ width:5px; height:5px; border-radius:50%; background:#22A06B; display:block; }
+.stock-rows{ display:flex; flex-direction:column; gap:7px; }
+.stock-arow{ position:relative; display:flex; align-items:center; gap:9px; min-height:66px; padding:10px 10px 10px 15px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.03); overflow:hidden; }
+.stock-arow .bar{ position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--bc,#64748B); }
+.stock-abody{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.stock-atop{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.stock-abrand{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--bc,#334155); line-height:1.1; white-space:nowrap; }
+.stock-astat{ font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap; line-height:1.25; }
+.stock-astat.live{ background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); }
+.stock-astat.miss{ background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line); }
+.stock-astat.done{ background:var(--cobalt-weak); color:var(--cobalt-ink); border:1px solid var(--cobalt-line); }
+.stock-ameta{ font-size:10px; font-weight:600; color:var(--muted); letter-spacing:-.01em; display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.stock-ameta b{ font-family:'Inter Tight','Pretendard'; font-weight:800; color:#31445C; }
+.stock-ex{ font-size:8px; font-weight:800; padding:1px 4px; border-radius:4px; background:var(--gray-2); color:var(--muted); border:1px solid var(--line); }
+.stock-abtns{ flex:none; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+.stock-abtn{ display:inline-flex; align-items:center; justify-content:center; gap:3px; height:30px; padding:0 8px; border-radius:8px; font-size:9.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; background:#fff; border:1px solid #CBD5E1; color:var(--navy); }
+.stock-abtn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.stock-abtn.done{ background:var(--green-bg); border-color:var(--green-line); color:#065F46; }
+.stock-advice{ display:flex; gap:9px; align-items:flex-start; padding:10px 11px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); }
+.stock-advice .aic{ flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; color:#EA580C; background:#fff; border:1px solid var(--amber-line); }
+.stock-advice .aic svg{ width:14px; height:14px; }
+.stock-advice strong{ display:block; font-size:11.5px; font-weight:800; color:#92400E; letter-spacing:-.02em; line-height:1.3; }
+.stock-advice span{ display:block; font-size:10px; font-weight:600; color:#94643A; margin-top:2px; line-height:1.45; }
+.stock-advice b{ font-family:'Inter Tight','Pretendard'; font-weight:800; color:#92400E; }
+.stock-quick{ margin-top:2px; padding-top:10px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+.stock-qlabel{ display:flex; align-items:center; justify-content:space-between; font-size:8.5px; font-weight:800; letter-spacing:.14em; color:var(--cobalt-ink); }
+.stock-qlabel span{ font-size:9px; font-weight:600; letter-spacing:-.01em; color:var(--faint); }
+.stock-qa-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stock-qa{ height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:5px; font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+.stock-qa .ico{ width:14px; height:14px; }
+.stock-qa.primary{ background:var(--navy); color:#fff; box-shadow:var(--cta-sh); }
+.stock-qa.ghost{ background:#fff; color:var(--navy); border:1px solid #CBD5E1; }
+.stock-foot{ text-align:center; font-size:9px; font-weight:600; color:var(--faint); line-height:1.45; padding:2px 0 6px; }
+@media (max-width:360px){
+  .stock-title{ font-size:19px; }
+  .stock-qa-row{ grid-template-columns:1fr; }
 }
 </style>
 
@@ -588,7 +615,7 @@ html{ overscroll-behavior-y:contain; }
         <button class="brand" type="button" data-view="home" aria-label="홈으로 이동">
           <span class="brand-mark" aria-hidden="true">BPS</span>
           <span class="brand-copy">
-            <span class="brand-name">인천 BPS 업무 툴</span>
+            <span class="brand-name">인천 BPS 데스크</span>
             <span class="brand-sub">INCHEON BPS</span>
           </span>
         </button>
@@ -631,8 +658,8 @@ html{ overscroll-behavior-y:contain; }
           fetchpriority="high" decoding="async">
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>INCHEON BPS · DAILY TOOL</span>
-          <h1 id="homeTitle">인천 BPS <br>업무 툴</h1>
+          <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>INCHEON BPS · SALES DESK</span>
+          <h1 id="homeTitle">인천 BPS <br>데스크</h1>
           <p class="hero-sub">재고 확인부터 견적·매입 계산까지,<br>오늘의 업무를 한 화면에서.</p>
           <div class="hero-tags" aria-label="도구 요약">
             <span>샘플 재고 4대</span>
@@ -681,29 +708,32 @@ html{ overscroll-behavior-y:contain; }
             <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg></span>
             <div>
               <span class="eyebrow">MY STOCK</span>
-              <h3 id="myStockTitle">내 재고 관리</h3>
+              <h3 id="myStockTitle">내 재고 한눈에</h3>
             </div>
           </div>
+          <span class="ms-head-sub">보유일 · 일할 비용 · 4대장 광고를 카드 한 장에</span>
         </div>
-        <ul class="my-stock-stats" id="myStockStats" aria-label="내 재고 요약">
-          <li class="ms-stat"><span>보유</span> <strong id="msHold">4</strong><em>대</em></li>
-          <li class="ms-stat" id="msOver60Wrap"><span>60일↑</span> <strong id="msOver60">1</strong><em>대</em></li>
-          <li class="ms-stat" id="msAdjustWrap"><span>조정 권고</span> <strong id="msAdjust">1</strong><em>대</em></li>
-          <li class="ms-stat cost"><span>일일 비용 합계</span> <strong id="msDaily">-156,000원</strong></li>
+        <ul class="ms-strip" id="myStockStats" aria-label="내 재고 요약">
+          <li class="ms-cell"><span class="ms-lb">보유</span><span class="ms-val"><strong id="msHold">4</strong><em>대</em></span></li>
+          <li class="ms-cell hot" id="msOver60Wrap"><span class="ms-lb">장기</span><span class="ms-val"><strong id="msOver60">1</strong><em>대</em></span></li>
+          <li class="ms-cell hot" id="msUnregWrap"><span class="ms-lb">미등록</span><span class="ms-val"><strong id="adUnreg">1</strong><em>대</em></span></li>
+          <li class="ms-cell bad" id="msSoldWrap"><span class="ms-lb">미내림</span><span class="ms-val"><strong id="adSold">1</strong><em>대</em></span></li>
         </ul>
-        <div class="ad-board" id="adBoard" aria-labelledby="adBoardTitle">
-          <div class="ad-board-head">
-            <strong class="ad-board-title" id="adBoardTitle">내 광고 현황 <span>(4대장 기준)</span></strong>
-            <span class="ad-platforms">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
-          </div>
-          <ul class="ad-stats" aria-label="내 광고 현황 요약">
-            <li class="ad-stat live"><span>광고 중</span> <strong id="adLive">3</strong><em>대</em></li>
-            <li class="ad-stat off"><span>미등록</span> <strong id="adUnreg">1</strong><em>대</em></li>
-            <li class="ad-stat sold"><span>판매완료(내림)</span> <strong id="adSold">1</strong><em>대</em></li>
-          </ul>
-          <p class="ad-note">판매완료 시 4대장 자동 삭제/내림 (입사 후 연동 예정)</p>
+        <div class="ms-costline">
+          <span class="ms-cost-lb">일일 비용 합계</span><strong class="ms-daily" id="msDaily">-156,000원</strong>
+          <span class="ms-cost-sep" aria-hidden="true"></span>
+          <span class="ms-cost-lb">가격 조정 권고</span><strong id="msAdjust">1</strong><span class="ms-cost-lb">대</span>
+          <span class="ms-cost-sep" aria-hidden="true"></span>
+          <span class="ms-cost-lb">광고 중</span><strong id="adLive">3</strong><span class="ms-cost-lb">대</span>
         </div>
-        <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다. 카드를 누르면 01 판매 재고표로 이동합니다.</p>
+        <div class="ms-filters" role="group" aria-label="내 재고 필터">
+          <button class="ms-pill" type="button" data-ms-filter="all" aria-pressed="true">전체<span class="n" id="msCountAll">4</span></button>
+          <button class="ms-pill" type="button" data-ms-filter="long" aria-pressed="false"><i class="alert" aria-hidden="true"></i>장기재고<span class="n" id="msCountLong">1</span></button>
+          <button class="ms-pill" type="button" data-ms-filter="adissue" aria-pressed="false"><i class="alert" aria-hidden="true"></i>광고 이슈<span class="n" id="msCountIssue">2</span></button>
+          <span class="ms-sort">최신 입고순</span>
+        </div>
+        <div class="ms-list" id="msList" aria-live="polite"></div>
+        <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다. 차량 카드를 탭하면 4대장 광고 상세 시트가 열립니다.</p>
         <div class="my-stock-actions">
           <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
             <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
@@ -714,6 +744,7 @@ html{ overscroll-behavior-y:contain; }
             <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </button>
         </div>
+        <p class="ms-listfoot">4대장 = SK엔카 · BMW BPS · K Car · 바바리안 BPS · 판매완료 시 자동 내림 (입사 후 연동)</p>
       </section>
 
       <div class="home-tiles">
@@ -1291,7 +1322,7 @@ html{ overscroll-behavior-y:contain; }
     </section>
 
     <footer class="site-foot no-print">
-      <span>인천 BPS 업무 툴 · 샘플 버전</span>
+      <span>인천 BPS 데스크 · 샘플 버전</span>
       <span class="site-wm">Powered by Daniel's BPS Suite</span>
       <span>
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
@@ -1533,6 +1564,22 @@ html{ overscroll-behavior-y:contain; }
   </div>
 </div>
 
+<!-- 차량 · 광고 상세 시트 -->
+<div class="modal-back stock-back" id="stockModal" hidden>
+  <div class="modal-sheet stock-sheet" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+    <div class="stock-head">
+      <div class="stock-grab" aria-hidden="true"></div>
+      <div class="stock-headtop">
+        <span class="stock-eyebrow"><i></i>차량 · 광고 상세</span>
+        <button class="stock-close" id="stockClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <h3 class="stock-title" id="stockModalTitle">차량</h3>
+      <div class="stock-chips" id="stockChips"></div>
+    </div>
+    <div class="modal-scroll stock-body" id="stockBody"></div>
+  </div>
+</div>
+
 <!-- 쇼룸급 A4 1장 견적 제안서 (인쇄 전용) -->
 <section class="print-sheet" id="printSheet" aria-hidden="true">
   <header class="ps-head">
@@ -1671,7 +1718,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-gold01';
+  var BUILD = '20261229-clean02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -1766,5 +1813,70 @@ html{ overscroll-behavior-y:contain; }
   setTimeout(checkBuild, 900);
 })();
 </script>
+
+<!-- 2026-12-29 clean02 · 이용 안내 및 동의 (첫 방문 1회 · localStorage fdp_ip_agree_v1) -->
+<style id="clean02-ipnotice">
+html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
+.ip-back{ position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center;
+  padding:20px 16px calc(20px + env(safe-area-inset-bottom)); background:rgba(7,20,38,.62);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  font-family:'Pretendard','Inter Tight','Apple SD Gothic Neo','Malgun Gothic',sans-serif; letter-spacing:-.01em; }
+.ip-back[hidden]{ display:none !important; }
+.ip-card{ width:100%; max-width:440px; background:#fff; border-radius:22px; padding:24px 22px 20px;
+  box-shadow:0 34px 70px -28px rgba(7,20,38,.7), 0 2px 4px rgba(7,20,38,.08); border:1px solid rgba(255,255,255,.6); color:#0F172A; }
+.ip-eyebrow{ display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:800; letter-spacing:.14em; color:#1D4ED8; }
+.ip-eyebrow i{ width:6px; height:6px; border-radius:50%; background:#EA580C; display:block; }
+.ip-card h2{ margin:8px 0 0; font-size:21px; font-weight:800; letter-spacing:-.03em; color:#0B1F3A; line-height:1.25; }
+.ip-body{ margin:12px 0 0; font-size:13px; font-weight:600; line-height:1.65; color:#334155; word-break:keep-all; }
+.ip-check{ display:flex; align-items:center; gap:10px; margin-top:16px; padding:13px 14px; border-radius:13px; background:#F8FAFC; border:1px solid #E2E8F0; cursor:pointer; }
+.ip-check input{ width:20px; height:20px; margin:0; flex:none; accent-color:#0B1F3A; cursor:pointer; }
+.ip-check span{ font-size:13px; font-weight:700; color:#0F172A; letter-spacing:-.01em; line-height:1.35; }
+.ip-agree{ display:flex; align-items:center; justify-content:center; width:100%; height:50px; margin-top:12px; border:0; border-radius:13px;
+  background:#0B1F3A; color:#fff; font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+  transition:opacity .15s, transform .12s, background .15s; font-family:inherit; }
+.ip-agree:hover:not(:disabled){ background:#122B4F; }
+.ip-agree:active:not(:disabled){ transform:scale(.99); }
+.ip-agree:disabled{ background:#CBD5E1; color:#94A3B8; cursor:not-allowed; }
+.ip-fine{ margin:10px 0 0; text-align:center; font-size:10.5px; font-weight:600; color:#94A3B8; line-height:1.45; }
+@media print{ .ip-back{ display:none !important; } html.ip-lock, html.ip-lock body{ overflow:auto !important; } }
+</style>
+<div class="ip-back" id="ipBack" hidden>
+  <div class="ip-card" role="dialog" aria-modal="true" aria-labelledby="ipTitle" aria-describedby="ipBody">
+    <span class="ip-eyebrow"><i></i>NOTICE · 이용 안내</span>
+    <h2 id="ipTitle">이용 안내 및 동의</h2>
+    <p class="ip-body" id="ipBody">본 프로그램은 전영진(인천 BPS)이 개인적으로 제작·운영하는 업무 지원 도구입니다. 본인 업무 목적 외 무단 복제·캡처 배포·타 지점/외부 공유를 금하며, 소속 변경·보안 사유 등에 따라 이용 권한이 변경 또는 제한될 수 있습니다.</p>
+    <label class="ip-check" for="ipChk">
+      <input type="checkbox" id="ipChk">
+      <span>위 내용을 확인했으며 동의합니다.</span>
+    </label>
+    <button type="button" class="ip-agree" id="ipAgree" disabled>동의하고 시작하기 →</button>
+    <p class="ip-fine">이 안내는 이 기기에서 한 번만 표시됩니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'fdp_ip_agree_v1';
+  var agreed = false;
+  try { agreed = localStorage.getItem(KEY) === '1'; } catch (e) { agreed = false; }
+  if (agreed) return;
+  var back = document.getElementById('ipBack');
+  if (!back) return;
+  var chk = document.getElementById('ipChk');
+  var btn = document.getElementById('ipAgree');
+  if (!chk || !btn) return;
+  function sync(){ btn.disabled = !chk.checked; }
+  back.hidden = false;
+  document.documentElement.classList.add('ip-lock');
+  chk.addEventListener('change', sync);
+  sync();
+  btn.addEventListener('click', function(){
+    if (!chk.checked) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    back.hidden = true;
+    document.documentElement.classList.remove('ip-lock');
+  });
+})();
+</script>
+
 </body>
 </html>

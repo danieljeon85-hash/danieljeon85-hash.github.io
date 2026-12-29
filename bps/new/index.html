@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-gold01">
+<html lang="ko" data-build="20261229-clean02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#061428">
+<meta name="theme-color" content="#F5F7FA">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1717,44 +1717,13 @@ body[data-view="lookup"][data-step="1"] .hero::after{ display:none; }
 .ack-preview p{ margin:0; padding:10px 12px 12px; font-size:12px; line-height:1.55; font-weight:600; color:#0F172A; white-space:pre-wrap; word-break:keep-all; }
 </style>
 
-<style id="gold01-20261229">
+<style id="clean02-20261229">
 /* ═══════════════════════════════════════════════════════════════════
-   2026-12-29 gold01 · bps/new
-   ① Hero C — 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인 (전시장 썸네일 기존 스타일 유지)
-   ② CAD 도면 — 정상/덴트/도색/교환 · 뼈대 정상/사고 = 클릭 도구 버튼(고른 상태로 점 탭)
-   ③ 서류 발송 3단계 카드 + 실시간 도착 예상(주말·공휴일·16:30 마감 반영) + 내 주변 우체국
-   ④ 화면 하단 미세 각인: Powered by Daniel's BPS Suite
+   2026-12-29 clean02 · bps/new 기능 CSS만 유지 (gold01 샴페인 골드 히어로 헤어라인 제거 → final01 Hero C 클린 팔레트)
+   ① CAD 도면 상태 버튼 ② 서류 발송 3단계 (화이트/네이비/블루) ③ 화면 하단 미세 각인
    ═══════════════════════════════════════════════════════════════════ */
-:root{
-  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
-  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
-  --g-ice:#B7C7DD;
-  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
-}
 
-/* ───────── ① Hero C ───────── */
-body[data-view="lookup"][data-step="1"] .hero{
-  background:
-    radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.18) 0%, rgba(184,147,74,0) 56%),
-    linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
-}
-body[data-view="lookup"][data-step="1"] .hero::before{ content:""; display:block; inset:0; z-index:0; filter:none;
-  background:
-    radial-gradient(46% 130% at 92% -20%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 62%),
-    radial-gradient(60% 120% at 4% -30%, rgba(29,78,140,.22) 0%, rgba(29,78,140,0) 60%),
-    linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 26%);
-}
-body[data-view="lookup"][data-step="1"] .hero::after{ content:""; display:block; position:absolute; left:0; right:0; top:0; height:2.5px; z-index:5; pointer-events:none; background:var(--g-hair); }
-body[data-view="lookup"][data-step="1"] .hero h1 .soft{ color:#F0D7A2; }
-body[data-view="lookup"][data-step="1"] .hero-sub{ color:#B7C7DD; }
-body[data-view="lookup"][data-step="1"] .hero-badge{ color:#EBD29E; border-color:rgba(235,210,158,.36); }
-body[data-view="lookup"][data-step="1"] .hero-badge .dot{ background:#EBD29E; box-shadow:0 0 0 3px rgba(235,210,158,.18); }
-.hs-idrow .id-pill{ border-color:rgba(235,210,158,.42); }
-/* card/cases 뷰의 밝은 히어로에서는 프로필 칩 글씨가 또렷하게 */
-body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#fff; border-color:#DCE3ED; color:#0B1F3A; box-shadow:0 4px 10px -8px rgba(15,23,42,.3); }
-.hero-split .hs-thumb{ box-shadow:0 0 0 1px rgba(235,210,158,.30), 0 22px 44px -18px rgba(0,0,0,.72), 0 6px 14px -6px rgba(0,0,0,.45); }
-
-/* ───────── ② CAD 도면 상태 버튼 ───────── */
+/* ───────── ① CAD 도면 상태 버튼 ───────── */
 .dg-legend .dg-lgp{ cursor:pointer; -webkit-appearance:none; appearance:none; transition:box-shadow .15s, transform .1s; }
 .dg-legend .dg-lgp:active{ transform:scale(.96); }
 .dg-legend .dg-lgp.on{ box-shadow:0 0 0 2px #fff, 0 0 0 4px currentColor; font-weight:850; }
@@ -1762,37 +1731,37 @@ body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#f
 .dg-legend .dg-lgp:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
 .dg-lghint{ color:#334155; font-weight:800; }
 
-/* ───────── ③ 서류 발송 3단계 ───────── */
+/* ───────── ② 서류 발송 3단계 ───────── */
 .regmail .rm-sec-h{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin:10px 0 5px; }
 .regmail .rm-sec-h b{ font-size:11.5px; font-weight:800; color:#0B1F3A; }
-.regmail .rm-sec-h span{ font-size:9.5px; font-weight:700; color:#8A6A2C; text-align:right; }
+.regmail .rm-sec-h span{ font-size:9.5px; font-weight:700; color:#64748B; text-align:right; }
 .ship-tiers{ display:flex; flex-direction:column; gap:6px; }
 .ship-card{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; text-align:left;
   padding:9px 11px 8px 12px; border-radius:12px; border:1.5px solid #DCE4EE; background:#fff; cursor:pointer;
   transition:border-color .15s, box-shadow .15s, background .15s; }
 .ship-card:active{ transform:scale(.995); }
-.ship-card[aria-checked="true"]{ border-color:#B8934A; background:linear-gradient(180deg,#FFFDF6,#FBF4E4);
-  box-shadow:0 0 0 2px rgba(235,210,158,.45), 0 8px 18px -14px rgba(184,147,74,.5); }
+.ship-card[aria-checked="true"]{ border-color:#1D4ED8; background:linear-gradient(180deg,#F8FBFF,#EFF6FF);
+  box-shadow:0 0 0 2px rgba(37,99,235,.16), 0 8px 18px -14px rgba(29,78,216,.35); }
 .ship-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .ship-badge{ display:inline-flex; align-items:center; height:18px; padding:0 7px; border-radius:999px; font-size:9px; font-weight:800; letter-spacing:.03em; color:#fff; flex:none; }
 .ship-card[data-ship="courier"] .ship-badge{ background:linear-gradient(180deg,#3A4B65,#2F3E55); }
-.ship-card[data-ship="express"] .ship-badge{ background:#0B1F3A; color:#EBD29E; border:1px solid rgba(235,210,158,.5); }
+.ship-card[data-ship="express"] .ship-badge{ background:#0B1F3A; color:#fff; }
 .ship-card[data-ship="quick"] .ship-badge{ background:#7A2E1D; }
 .ship-title{ font-size:12.5px; font-weight:800; color:#0F172A; letter-spacing:-.015em; line-height:1.25; }
 .ship-title em{ font-style:normal; font-weight:700; color:#475569; }
 .ship-desc{ font-size:10.5px; font-weight:600; color:#64748B; line-height:1.4; }
 .ship-eta{ margin-top:3px; display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:#0A1D3A; letter-spacing:-.005em; }
-.ship-eta::before{ content:''; width:5px; height:5px; border-radius:50%; background:#B8934A; flex:none; }
-.ship-card[aria-checked="true"] .ship-eta{ color:#7A5A1E; }
+.ship-eta::before{ content:''; width:5px; height:5px; border-radius:50%; background:#2563EB; flex:none; }
+.ship-card[aria-checked="true"] .ship-eta{ color:#1D4ED8; }
 .ship-extra{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; padding:2px 2px 3px 4px; }
 .ship-extra[hidden]{ display:none !important; }
 .ship-map{ display:inline-flex; align-items:center; height:28px; padding:0 9px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; font-size:10px; font-weight:800; color:#0B1F3A; text-decoration:none; white-space:nowrap; }
 .ship-map.naver{ border-color:#CBE3C8; background:#F2FBF0; color:#0B6B2E; }
 .ship-map.kakao{ border-color:#F3E0B6; background:#FFF9E8; color:#5C3E00; }
-.ship-addrbtn{ display:inline-flex; align-items:center; height:28px; padding:0 9px; border-radius:8px; border:1px solid #C9A45C; background:#FBF3E0; font-size:10px; font-weight:800; color:#7A5A1E; cursor:pointer; white-space:nowrap; }
+.ship-addrbtn{ display:inline-flex; align-items:center; height:28px; padding:0 9px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; font-size:10px; font-weight:800; color:#0B1F3A; cursor:pointer; white-space:nowrap; }
 .ship-cutoff{ flex:1 1 100%; margin:1px 0 0; font-size:10px; font-weight:600; color:#64748B; line-height:1.45; }
 
-/* ───────── ④ 화면 하단 미세 각인 ───────── */
+/* ───────── ③ 화면 하단 미세 각인 ───────── */
 .dbs-wm{ margin:16px 0 4px; text-align:center; font-size:10px; font-weight:600; letter-spacing:.01em; color:#A1ACBC; }
 @media print{ .dbs-wm{ display:none !important; } }
 </style>
@@ -2781,7 +2750,7 @@ body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#f
   var CARD_SHARE_TEXT = '안녕하세요, BMW 인천 BPS 전영진 과장입니다.\n차량 트레이드인·매각 상담 편하게 연락 주세요.\n\n휴대폰 010-4083-3205 · 팩스 0504-376-3205\n차량번호만 남겨주시면 입찰부터 회신 가격까지 정리해 드립니다.';
   var CARD_SMS_TEXT = '안녕하세요, BMW 인천 BPS 전영진 과장입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205 (팩스 0504-376-3205)';
   var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 과장]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205 · 팩스 0504-376-3205';
-  /* ───────── 🚚 서류 발송 3단계 + 실시간 도착 예상 (2026-12-29 · build 20261229-gold01) ─────────
+  /* ───────── 🚚 서류 발송 3단계 + 실시간 도착 예상 (2026-12-29 · build 20261229-clean02) ─────────
      · 여유 = 방문수거(택배·착불 · 3~4일) · 급함 = 우체국 빠른등기(익일특급) · 초긴급 = 당일 착불 퀵
      · 주말 + 대한민국 공휴일(2026~2027) 건너뛰고, 평일 16:30 이후·휴일은 다음 영업일 접수 기준 */
   var SHIP_TIERS = {
@@ -3625,7 +3594,7 @@ body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#f
     if (!state.diag.panel || typeof state.diag.panel !== 'object') state.diag.panel = {};
     if (!state.diag.frame || typeof state.diag.frame !== 'object') state.diag.frame = {};
     if (state.diag.tab !== 'frame') state.diag.tab = 'panel';
-    /* 2026-12-29 gold01 · 클릭 도구 방식: 상태(붓) 고르고 → 도면 점 탭 */
+    /* 2026-12-29 clean02 · 클릭 도구 방식: 상태(붓) 고르고 → 도면 점 탭 */
     if (!state.diag.brush || typeof state.diag.brush !== 'object') state.diag.brush = { panel: 2, frame: 1 };
     if (typeof state.diag.brush.panel !== 'number') state.diag.brush.panel = 2;
     if (typeof state.diag.brush.frame !== 'number') state.diag.brush.frame = 1;
@@ -5025,7 +4994,7 @@ body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#f
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-gold01';
+  var BUILD = '20261229-clean02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -5219,5 +5188,70 @@ body[data-view="card"] .id-pill, body[data-view="cases"] .id-pill{ background:#f
   });
 })();
 </script>
+
+<!-- 2026-12-29 clean02 · 이용 안내 및 동의 (첫 방문 1회 · localStorage fdp_ip_agree_v1) -->
+<style id="clean02-ipnotice">
+html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
+.ip-back{ position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center;
+  padding:20px 16px calc(20px + env(safe-area-inset-bottom)); background:rgba(7,20,38,.62);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  font-family:'Pretendard','Inter Tight','Apple SD Gothic Neo','Malgun Gothic',sans-serif; letter-spacing:-.01em; }
+.ip-back[hidden]{ display:none !important; }
+.ip-card{ width:100%; max-width:440px; background:#fff; border-radius:22px; padding:24px 22px 20px;
+  box-shadow:0 34px 70px -28px rgba(7,20,38,.7), 0 2px 4px rgba(7,20,38,.08); border:1px solid rgba(255,255,255,.6); color:#0F172A; }
+.ip-eyebrow{ display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:800; letter-spacing:.14em; color:#1D4ED8; }
+.ip-eyebrow i{ width:6px; height:6px; border-radius:50%; background:#EA580C; display:block; }
+.ip-card h2{ margin:8px 0 0; font-size:21px; font-weight:800; letter-spacing:-.03em; color:#0B1F3A; line-height:1.25; }
+.ip-body{ margin:12px 0 0; font-size:13px; font-weight:600; line-height:1.65; color:#334155; word-break:keep-all; }
+.ip-check{ display:flex; align-items:center; gap:10px; margin-top:16px; padding:13px 14px; border-radius:13px; background:#F8FAFC; border:1px solid #E2E8F0; cursor:pointer; }
+.ip-check input{ width:20px; height:20px; margin:0; flex:none; accent-color:#0B1F3A; cursor:pointer; }
+.ip-check span{ font-size:13px; font-weight:700; color:#0F172A; letter-spacing:-.01em; line-height:1.35; }
+.ip-agree{ display:flex; align-items:center; justify-content:center; width:100%; height:50px; margin-top:12px; border:0; border-radius:13px;
+  background:#0B1F3A; color:#fff; font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+  transition:opacity .15s, transform .12s, background .15s; font-family:inherit; }
+.ip-agree:hover:not(:disabled){ background:#122B4F; }
+.ip-agree:active:not(:disabled){ transform:scale(.99); }
+.ip-agree:disabled{ background:#CBD5E1; color:#94A3B8; cursor:not-allowed; }
+.ip-fine{ margin:10px 0 0; text-align:center; font-size:10.5px; font-weight:600; color:#94A3B8; line-height:1.45; }
+@media print{ .ip-back{ display:none !important; } html.ip-lock, html.ip-lock body{ overflow:auto !important; } }
+</style>
+<div class="ip-back" id="ipBack" hidden>
+  <div class="ip-card" role="dialog" aria-modal="true" aria-labelledby="ipTitle" aria-describedby="ipBody">
+    <span class="ip-eyebrow"><i></i>NOTICE · 이용 안내</span>
+    <h2 id="ipTitle">이용 안내 및 동의</h2>
+    <p class="ip-body" id="ipBody">본 프로그램은 전영진(인천 BPS)이 개인적으로 제작·운영하는 업무 지원 도구입니다. 본인 업무 목적 외 무단 복제·캡처 배포·타 지점/외부 공유를 금하며, 소속 변경·보안 사유 등에 따라 이용 권한이 변경 또는 제한될 수 있습니다.</p>
+    <label class="ip-check" for="ipChk">
+      <input type="checkbox" id="ipChk">
+      <span>위 내용을 확인했으며 동의합니다.</span>
+    </label>
+    <button type="button" class="ip-agree" id="ipAgree" disabled>동의하고 시작하기 →</button>
+    <p class="ip-fine">이 안내는 이 기기에서 한 번만 표시됩니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'fdp_ip_agree_v1';
+  var agreed = false;
+  try { agreed = localStorage.getItem(KEY) === '1'; } catch (e) { agreed = false; }
+  if (agreed) return;
+  var back = document.getElementById('ipBack');
+  if (!back) return;
+  var chk = document.getElementById('ipChk');
+  var btn = document.getElementById('ipAgree');
+  if (!chk || !btn) return;
+  function sync(){ btn.disabled = !chk.checked; }
+  back.hidden = false;
+  document.documentElement.classList.add('ip-lock');
+  chk.addEventListener('change', sync);
+  sync();
+  btn.addEventListener('click', function(){
+    if (!chk.checked) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    back.hidden = true;
+    document.documentElement.classList.remove('ip-lock');
+  });
+})();
+</script>
+
 </body>
 </html>
