@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-adfold01">
+<html lang="ko" data-wide data-build="20261229-pricetop01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1587,6 +1587,22 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
 .bps-kpi-card .bps-kpi-actions .btn:active{ background:rgba(255,255,255,.26); }
 .bps-kpi-card .bps-kpi{ gap:10px 14px; }
 
+/* 예상 판매가 · 예상 매입가 최상단 카드 + 시세 출처 배지 (build 20261229-pricetop01) */
+.price-top-card{ padding:14px 14px 12px; }
+.price-top-card .card-head{ margin-bottom:10px; }
+.pt-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 10px; }
+.pt-grid .money{ padding-right:8px; }
+.pt-grid .money input{ font-size:clamp(15px, 4.4vw, 20px); padding:10px 4px 10px 8px; }
+.pt-grid .money .unit{ font-size:11.5px; }
+.src-badge{ display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; }
+.src-badge[data-src="auto"]{ background:var(--blue-weak); color:var(--blue-ink); }
+.src-badge[data-src="manual"]{ background:var(--green-weak); color:var(--green-ink); }
+.src-badge[data-src="none"]{ background:var(--fill); color:var(--sub); }
+.bps-kpi-card.is-empty .bk-v{ color:rgba(255,255,255,.74); letter-spacing:0; }
+.bps-kpi-card.is-empty .bk-v em{ display:none; }
+.bps-kpi-empty{ margin:8px 2px 0; font-size:12px; line-height:1.45; font-weight:600; color:rgba(255,255,255,.88); word-break:keep-all; }
+@media (min-width:760px){ .pt-grid{ gap:8px 14px; } .bps-kpi-empty{ font-size:12.5px; } }
+
 /* ③ 접기(상세) 정돈 */
 .fold{ border-radius:18px; }
 .fold > summary em{ color:var(--muted); }
@@ -2340,7 +2356,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       </div>
 
       <!-- 실시간 결과 요약 · 복사/인쇄/보관 -->
-      <div class="card bps-kpi-card">
+      <div class="card bps-kpi-card" id="bKpiCard">
         <div class="bps-kpi" aria-label="BPS 실시간 결과 요약">
           <div class="bk-cell bk-main" id="bKpiMainCell">
             <span class="bk-k">예상 순마진</span>
@@ -2359,6 +2375,7 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
             <b class="bk-v"><span id="bKpiSell">0</span><em>원</em></b>
           </div>
         </div>
+        <p class="bps-kpi-empty" id="bKpiEmpty" hidden>차량 조회 또는 아래 예상 판매가·매입가를 입력하면 계산돼요</p>
         <div class="bps-kpi-actions">
           <button type="button" class="btn ghost sm" id="bBtnCopySummary">요약 복사</button>
           <button type="button" class="btn ghost sm" id="bBtnPrint">A4 인쇄/저장</button>
@@ -2366,6 +2383,25 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
           <button type="button" class="btn ghost sm" id="bBtnLogRecord">기록 저장</button>
         </div>
       </div>
+
+      <!-- 예상 판매가 · 예상 매입가 — 최상단 단일 입력 (build 20261229-pricetop01) -->
+      <section class="card price-top-card" id="bPriceTopCard" aria-labelledby="h-bpricetop">
+        <div class="card-head">
+          <h2 id="h-bpricetop">예상 판매가 · 예상 매입가</h2>
+          <span class="sec-note">원 단위 · 직접 수정</span>
+        </div>
+        <div class="pt-grid">
+          <label class="fld">
+            <span class="fld-l">예상 판매가 <span class="src-badge" id="bSaleSrcBadge" data-src="none">미입력</span></span>
+            <div class="money"><input id="bSale" data-bbind="sale" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 판매가"><span class="unit">원</span></div>
+          </label>
+          <label class="fld">
+            <span class="fld-l">예상 매입가</span>
+            <div class="money"><input id="bBuy" data-bbind="buy" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 매입가"><span class="unit">원</span></div>
+          </label>
+        </div>
+        <p class="hint tight" id="bPriceTopHint">차량을 조회해 불러오면 시세 기준값이 자동으로 들어갑니다. 숫자를 직접 바꾸면 내 값으로 고정됩니다.</p>
+      </section>
 
       <!-- ===== 신차직원 매입문의 대응 (트레이드인 · 금융/리스 · 체크리스트 · 고객/신차직원 정보) ===== -->
       <section class="card inq-card" id="inqCard" aria-labelledby="h-inq">
@@ -2627,18 +2663,12 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               <p class="type-rule" id="bTypeRule"></p>
             </section>
 
-            <!-- 기본 금액 -->
+            <!-- 트레이드인 차량가 · 지원금 -->
             <section class="card" aria-labelledby="h-bamount">
               <div class="card-head">
-                <h2 id="h-bamount">기본 금액</h2>
+                <h2 id="h-bamount">트레이드인 차량가 · 지원금</h2>
                 <span class="sec-note">원 단위 · 콤마 자동</span>
               </div>
-              <label class="fld"><span class="fld-l">예상 판매가</span>
-                <div class="money"><input id="bSale" data-bbind="sale" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 판매가"><span class="unit">원</span></div>
-              </label>
-              <label class="fld mt"><span class="fld-l">예상 매입가</span>
-                <div class="money"><input id="bBuy" data-bbind="buy" data-bmoney inputmode="numeric" autocomplete="off" placeholder="0" aria-label="BPS 예상 매입가"><span class="unit">원</span></div>
-              </label>
               <div id="bTradeInBlock">
                 <label class="fld mt"><span class="fld-l">신차 차량가 <em class="opt">트레이드인 % 기준</em></span>
                   <div class="money"><input id="bNewCarPrice" data-bbind="newCarPrice" data-bmoney inputmode="numeric" autocomplete="off" placeholder="예: 100,000,000" aria-label="BPS 신차 차량가"><span class="unit">원</span></div>
@@ -7676,7 +7706,7 @@ var TRADEIN_BRANDS = ['BMW 3시리즈','BMW 5시리즈','BMW 7시리즈','BMW X3
 var TRADEIN_CONDITIONS = ['BMW 재구매','타사 트레이드인','법인','금융 연동'];
 var TIW_STATUSES = ['미등록','등록요청','등록완료'];
 var BPS_DEFAULT_DRAFT = {
-  type: '현금', sale: 28000000, buy: 25000000, tradeIn: 0,
+  type: '현금', sale: 0, buy: 0, saleSrc: '', tradeIn: 0,
   newCarPrice: 0, tradeInMode: 'pct', tradeInPct: 0, tradeInBrand: '', tradeInCondition: '',
   tradeInWorks: { purchaseConfirmed: false, newCarVin: '', newCarTrim: '', expectedDate: '', status: '미등록' },
   goods: {
@@ -7766,6 +7796,7 @@ function normalizeBpsDraft(d){
   ['sale','buy','tradeIn','liability','other','interest','tax','term','left','cancelValue','unrecovered','takeover','transferFee'].forEach(function(k){
     if (typeof d[k] === 'number' && isFinite(d[k])) base[k] = d[k];
   });
+  if (d.saleSrc === 'auto' || d.saleSrc === 'manual') base.saleSrc = d.saleSrc;
   if (typeof d.newCarPrice === 'number' && isFinite(d.newCarPrice)) base.newCarPrice = Math.max(0, Math.round(d.newCarPrice));
   /* 트레이드인 지원금 입력 방식 — 기존 저장값(원 단위 tradeIn만 있는 경우)은 'won'으로 안전 보존 */
   if (d.tradeInMode === 'pct' || d.tradeInMode === 'won') base.tradeInMode = d.tradeInMode;
@@ -7861,6 +7892,23 @@ function loadBpsDraft(){
   var raw = LS.get(BPS_KEYS.DRAFT, null);
   if (!raw) return null;
   try { return normalizeBpsDraft(JSON.parse(raw)); } catch(e){ return null; }
+}
+/* 예전 하드코딩 기본값(28,000,000 / 25,000,000 · 차량 없음)이 기기에 저장돼 있으면 1회 0/0으로 정리한다.
+   실제 사용자가 넣은 금액이나 차량 정보가 있는 저장값은 건드리지 않는다. */
+function migrateFakeBpsDefaultDraft(){
+  try {
+    var raw = LS.get(BPS_KEYS.DRAFT, null);
+    if (!raw) return false;
+    var o = JSON.parse(raw);
+    if (!o || typeof o !== 'object') return false;
+    if (num(o.sale) !== 28000000 || num(o.buy) !== 25000000) return false;
+    var v = o.vehicle;
+    var hasVeh = !!(v && typeof v === 'object' && ((String(v.plate || '').trim()) || (String(v.model || '').trim())));
+    if (hasVeh) return false;
+    o.sale = 0; o.buy = 0; o.saleSrc = '';
+    LS.set(BPS_KEYS.DRAFT, JSON.stringify(o));
+    return true;
+  } catch(e){ return false; }
 }
 function bpsSaveDraft(){ LS.set(BPS_KEYS.DRAFT, JSON.stringify(bpsState.draft)); }
 function bpsGetPath(p){ return p.split('.').reduce(function(o, k){ return (o == null) ? undefined : o[k]; }, bpsState.draft); }
@@ -8016,8 +8064,33 @@ function syncBpsControls(){
   if (memoEl && memoEl !== document.activeElement) memoEl.value = d.memo || '';
   bpsSyncBoundInputs();
 }
+function bpsSaleSrcState(){
+  var d = bpsState.draft;
+  if (!d || !(num(d.sale) > 0)) return 'none';
+  return d.saleSrc === 'auto' ? 'auto' : 'manual';
+}
+function renderBpsPriceSrc(){
+  var st = bpsSaleSrcState();
+  var el = $('#bSaleSrcBadge');
+  if (!el) return;
+  el.setAttribute('data-src', st);
+  el.textContent = st === 'auto' ? '시세 자동' : (st === 'manual' ? '직접 수정' : '미입력');
+}
 function renderBpsKpi(r){
-  var el;
+  var el, d = bpsState.draft;
+  var empty = !d || (!(num(d.sale) > 0) && !(num(d.buy) > 0));
+  var card = $('#bKpiCard');
+  if (card) card.classList.toggle('is-empty', empty);
+  if ((el = $('#bKpiEmpty'))) el.hidden = !empty;
+  renderBpsPriceSrc();
+  if (empty) {
+    if ((el = $('#bKpiMargin'))) el.textContent = '—';
+    if ((el = $('#bKpiRate'))) el.textContent = '—';
+    if ((el = $('#bKpiBuy'))) el.textContent = '—';
+    if ((el = $('#bKpiSell'))) el.textContent = '—';
+    if ((el = $('#bKpiMainCell'))) el.classList.remove('neg');
+    return;
+  }
   if ((el = $('#bKpiMargin'))) el.textContent = wfmt(r.margin);
   if ((el = $('#bKpiRate'))) el.textContent = (r.marginRate * 100).toFixed(1);
   if ((el = $('#bKpiBuy'))) el.textContent = wfmt(r.buyAllowance);
@@ -8208,8 +8281,25 @@ function bpsLinkVehicle(parts){
   var li = usedCarLinkInfo();
   if (!li) { toast('일반 매입 계산기에 차량 정보가 없습니다.'); return false; }
   var d = bpsState.draft;
+  var keepManualSale = false;
   if (parts !== 'tax') {
-    d.sale = round1(num(li.sale) * 10000);
+    var prevV = d.vehicle || null;
+    var sameVeh = !!(prevV && ((prevV.plate && li.plate && normPlate(prevV.plate) === normPlate(li.plate)) || (!prevV.plate && !li.plate && prevV.model && prevV.model === li.model)));
+    /* 시세 기준값 — ① 조회·시세의 자동 반영값(연식·키로수 보정) 또는 4대장 중앙값 */
+    var ap = null; try { ap = state.autoPrice; } catch(e){}
+    var st = null; try { st = quoteStats(); } catch(e){}
+    var autoSale = 0, autoSrc = '';
+    if (ap && ap.active && num(ap.sale) > 0) { autoSale = num(ap.sale); autoSrc = 'auto'; }
+    else if (num(li.sale) > 0) {
+      autoSale = num(li.sale);
+      autoSrc = (st && Math.abs(num(li.sale) - num(st.median)) < 0.06) ? 'auto' : 'manual';
+    } else if (st && num(st.median) > 0) { autoSale = num(st.median); autoSrc = 'auto'; }
+    /* 같은 차량에서 사용자가 직접 고친 예상 판매가는 덮어쓰지 않는다 (새 차량이면 시세로 교체) */
+    keepManualSale = !!(sameVeh && d.saleSrc === 'manual' && num(d.sale) > 0);
+    if (!keepManualSale && autoSale > 0) {
+      d.sale = round1(autoSale * 10000);
+      d.saleSrc = autoSrc;
+    }
     d.buy = round1(num(li.buy) * 10000);
     d.vehicle = { plate:li.plate, brand:li.brand, model:li.model, trim:li.trim, year:li.year, mileage:li.mileage, fuel:li.fuel, region:li.region, cc:li.cc };
   }
@@ -8217,7 +8307,9 @@ function bpsLinkVehicle(parts){
   bpsState.hasSaved = true;
   bpsSaveDraft();
   bpsTouch();
-  toast(parts === 'tax' ? ('세금 ' + wfmt(d.tax) + '원을 BPS 계산기에 불러왔습니다.') : '차량 정보·판매가·매입가·세금을 BPS 계산기에 불러왔습니다.');
+  toast(parts === 'tax' ? ('세금 ' + wfmt(d.tax) + '원을 BPS 계산기에 불러왔습니다.')
+    : (keepManualSale ? '차량 정보·매입가·세금을 불러왔습니다 · 직접 수정한 예상 판매가는 유지합니다.'
+      : '차량 정보·예상 판매가·매입가·세금을 BPS 계산기에 불러왔습니다.'));
   return true;
 }
 function renderBpsVehicle(){
@@ -8657,6 +8749,7 @@ function bpsOnInput(e){
       var formatted = n ? wfmt(n) : '';
       if (formatted !== el.value) el.value = formatted;
     }
+    if (path === 'sale') bpsState.draft.saleSrc = n > 0 ? 'manual' : '';
     if (path === 'newCarPrice') recalcTradeIn(bpsState.draft);
     bpsTouch();
     return;
@@ -8899,6 +8992,7 @@ function switchBpsTab(name){
 
 function bpsInit(){
   migrateLegacyBpsKeys();
+  migrateFakeBpsDefaultDraft();
   buildBpsTypeChips();
   buildBpsGoods();
   buildBpsEwTable();
@@ -10718,7 +10812,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-adfold01';
+  var BUILD = '20261229-pricetop01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
