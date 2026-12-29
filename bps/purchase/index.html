@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-psfinal01">
+<html lang="ko" data-wide data-build="20261229-hero01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -702,6 +702,7 @@ html.kb-open .tabbar{ visibility:hidden; pointer-events:none; }
   #nonbizSheet .sheet{ max-width:none; max-height:none; box-shadow:none; border-radius:0; overflow:visible; }
   #nonbizSheet .sheet-top, #nonbizSheet .sheet-actions, #nonbizSheet .hint, #nonbizSheet .sheet-back{ display:none !important; }
   #nonbizSheet .doc-text{ border:0; padding:0; font-size:14px; height:auto; overflow:visible; }
+  .s1-navy::before, .s1-navy::after{ display:none !important; }
 }
 /* ---------- 심플 상단 조회 카드 · 접힘 설정 ---------- */
 .lookup-card{ padding:13px 14px 12px; }
@@ -1518,17 +1519,25 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
   background: radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.30) 0%, rgba(37,99,235,0) 55%), linear-gradient(155deg,#17325A 0%,#122B4F 45%,#0B1F3A 100%);
   box-shadow:0 20px 40px -26px rgba(11,31,58,.7), inset 0 1px 0 rgba(255,255,255,.08); border:1px solid #0B1F3A;
   display:flex; flex-direction:column; gap:11px; }
+/* 인천 BPS 전시장 외관 사진(블러) + 딥 네이비 스크림 — bps-exec 히어로와 통일 */
+.s1-navy::before{ content:''; position:absolute; inset:-14px; z-index:0; pointer-events:none;
+  background:url('../assets/branch-incheon.webp') center 44%/cover no-repeat; filter:blur(4px); transform:scale(1.05); }
+.s1-navy::after{ content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.24) 0%, rgba(37,99,235,0) 55%),
+    linear-gradient(180deg, rgba(5,15,30,.64) 0%, rgba(5,15,30,.70) 42%, rgba(5,15,30,.84) 100%); }
+.s1-navy>*{ position:relative; z-index:1; }
 .nv-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .nv-kicker{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; letter-spacing:.04em; color:rgba(219,234,254,.86); }
 .nv-kicker i{ width:6px; height:6px; border-radius:50%; background:#60A5FA; box-shadow:0 0 0 3px rgba(96,165,250,.22); }
-.nv-brand{ font-size:9.5px; font-weight:800; letter-spacing:.14em; color:rgba(191,219,254,.6); white-space:nowrap; }
+.nv-brand{ font-size:9.5px; font-weight:800; letter-spacing:.14em; color:rgba(203,222,246,.8); white-space:nowrap; }
 .nv-title{ margin:0; font-size:24px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:#fff; }
 .nv-sub{ margin:-6px 0 0; font-size:12.5px; font-weight:600; color:rgba(219,234,254,.74); }
 .nv-plate{ margin-top:3px; }
 .nv-plate .plate-ctl{ width:100%; min-height:62px; height:62px; padding:6px 14px; border-radius:16px; border:1.5px solid rgba(147,197,253,.36);
-  background:rgba(15,23,42,.45); color:#fff; text-align:center; font-family:'Inter Tight','Pretendard',sans-serif; font-size:30px; font-weight:800; letter-spacing:.05em; box-shadow:none; }
-.nv-plate .plate-ctl::placeholder{ color:rgba(191,219,254,.42); font-weight:700; font-size:22px; letter-spacing:.02em; }
-.nv-plate .plate-ctl:focus{ outline:none; border-color:#60A5FA; background:rgba(15,23,42,.62); box-shadow:0 0 0 4px rgba(37,99,235,.3); }
+  background:rgba(8,17,32,.68); color:#fff; text-align:center; font-family:'Inter Tight','Pretendard',sans-serif; font-size:30px; font-weight:800; letter-spacing:.05em; box-shadow:none; }
+.nv-plate .plate-ctl::placeholder{ color:rgba(191,219,254,.56); font-weight:700; font-size:22px; letter-spacing:.02em; }
+.nv-plate .plate-ctl:focus{ outline:none; border-color:#60A5FA; background:rgba(8,17,33,.86); box-shadow:0 0 0 4px rgba(37,99,235,.3); }
 .nv-cta{ width:100%; min-height:54px; height:54px; border-radius:14px; background:#FFFFFF; color:#0B1F3A;
   font-size:16.5px; font-weight:800; letter-spacing:-.01em; box-shadow:0 14px 28px -18px rgba(0,0,0,.65); }
 .nv-cta:active{ transform:scale(.985); }

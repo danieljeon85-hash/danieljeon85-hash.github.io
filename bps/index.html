@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261228-ab01">
+<html lang="ko" data-build="20261229-hero01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -97,6 +97,14 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .pillars{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
 .pillar{ position:relative; display:flex; flex-direction:column; min-width:0; border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; }
 .pillar.p-navy{ background:linear-gradient(155deg,#17325A 0%, #122B4F 42%, #0B1F3A 100%); border:1px solid #0B1F3A; color:#fff; }
+/* 인천 BPS 전시장 외관 사진(블러) + 딥 네이비 스크림 — bps-exec 히어로와 통일 (01 매입 타일) */
+.pillar.p-navy::before{ content:''; position:absolute; inset:-14px; z-index:0; pointer-events:none;
+  background:url('assets/branch-incheon.webp') center 44%/cover no-repeat; filter:blur(4px); transform:scale(1.05); }
+.pillar.p-navy::after{ content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.26) 0%, rgba(37,99,235,0) 55%),
+    linear-gradient(160deg, rgba(5,15,30,.62) 0%, rgba(5,15,30,.78) 60%, rgba(5,15,30,.88) 100%); }
+.pillar.p-navy>*{ position:relative; z-index:1; }
 .pillar.p-blue{ background:linear-gradient(155deg,#2D7AE6 0%, #1C69D4 55%, #1559BC 100%); border:1px solid #1C69D4; color:#fff; }
 .pillar.p-white{ background:var(--white); border:1px solid #C7D2E1; color:var(--ink); }
 .p-main{ display:flex; align-items:center; gap:12px; padding:14px 14px 10px; min-height:78px; flex:1; color:inherit; transition:transform .12s ease-out; }
