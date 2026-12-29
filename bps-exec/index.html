@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec07" data-scope="all" data-role="exec">
+<html lang="ko" data-build="20261229-exec08" data-scope="all" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261229exec2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229exec2">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229exec2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229exec2">
+<link rel="manifest" href="manifest.webmanifest?v=20261229ref01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229ref01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -1670,7 +1670,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-exec07';
+var BUILD = '20261229-exec08';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -2056,8 +2056,8 @@ function renderKpis(d, scope){
   var km = {val:k.margin.val, unit:k.margin.unit, sub:k.margin.sub, badge:k.margin.badge, bcls:(pos ? 'orange' : 'warn')};
   $('kpis').innerHTML =
       kpiCard(marTone, IC.trend, '예상 순마진 · 평균 마진율', km, {cls:'lead', valCls:marCls, state:marLabel, stateCls:marCls, box:true, boxCls:(pos ? 'orange' : 'neg')})
-    + kpiCard('blue', IC.buy, '월간 매입', k.buy)
     + kpiCard('em', IC.sell, '월간 판매', k.sell)
+    + kpiCard('blue', IC.buy, '월간 매입', k.buy)
     + kpiCard('navy', IC.car, scope==='all' ? '전체 보유 재고' : '지점 보유 재고', k.stock);
 }
 

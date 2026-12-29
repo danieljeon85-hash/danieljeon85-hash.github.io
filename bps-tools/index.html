@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-toolspc01">
+<html lang="ko" data-build="20261229-toolsref01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,9 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=20261229ref01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229ref01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -107,26 +108,23 @@ html{ overscroll-behavior-y:contain; }
   .hero-credit{ top:14px; right:18px; }
 }
 
-/* ───────── 판매 · 매입 상단 헤더: 전시장 외관 사진(은은한 블러) + 딥 네이비 스크림 ───────── */
+/* ───────── 판매 · 매입 상단 헤더: 솔리드 딥네이비 그라디언트 + 선명한 쇼룸 썸네일 (build 20261229-toolsref01) ───────── */
 #view-sell .view-head, #view-buy .view-head{
   position:relative; isolation:isolate; overflow:hidden;
-  border-radius:18px; background:#0B1F3A; color:#fff;
-  border:1px solid rgba(11,31,58,.92);
-  box-shadow:0 20px 38px -30px rgba(11,31,58,.65);
-}
-#view-sell .view-head::before, #view-buy .view-head::before{
-  content:""; position:absolute; inset:-16px; z-index:-2;
-  background:url("assets/branch-incheon-1200.webp") center 55%/cover no-repeat;
-  filter:blur(4.5px) saturate(.92) brightness(.86);
-  transform:scale(1.06);
-}
-#view-sell .view-head::after, #view-buy .view-head::after{
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:
-    linear-gradient(90deg, rgba(7,20,38,.92) 0%, rgba(7,20,38,.83) 38%, rgba(7,20,38,.5) 70%, rgba(7,20,38,.36) 100%),
-    linear-gradient(180deg, rgba(7,20,38,.26) 0%, rgba(7,20,38,.06) 48%, rgba(7,20,38,.4) 100%);
+  border-radius:18px; color:#fff;
+  background:linear-gradient(135deg, #0B1A30 0%, #132848 100%);
+  border:1px solid rgba(11,26,48,.92);
+  box-shadow:0 20px 38px -30px rgba(11,31,58,.6);
 }
 #view-sell .view-head > *, #view-buy .view-head > *{ position:relative; z-index:1; }
+.vh-main{ display:flex; align-items:center; gap:14px; min-width:0; flex:1 1 auto; }
+.vh-thumb{
+  flex:none; display:block; width:104px; height:68px; border-radius:11px;
+  object-fit:cover; object-position:55% 62%;
+  border:1px solid rgba(255,255,255,.28); background:#0B1A30;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.55);
+}
+.vh-copy{ min-width:0; display:flex; flex-direction:column; }
 #view-sell .view-head .eyebrow, #view-buy .view-head .eyebrow{
   display:inline-flex; align-items:center; gap:6px;
   color:#B9D0EE; font-size:9.5px; letter-spacing:.16em;
@@ -136,11 +134,10 @@ html{ overscroll-behavior-y:contain; }
   box-shadow:0 0 0 4px rgba(96,165,250,.18);
 }
 #view-buy .view-head .eyebrow::before{ background:#34D399; box-shadow:0 0 0 4px rgba(52,211,153,.18); }
-#view-sell .view-head h2, #view-buy .view-head h2{ color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.35); }
-#view-sell .view-head .view-sub, #view-buy .view-head .view-sub{ color:#CBD9EB; text-shadow:0 1px 8px rgba(0,0,0,.35); }
+#view-sell .view-head h2, #view-buy .view-head h2{ color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.30); }
+#view-sell .view-head .view-sub, #view-buy .view-head .view-sub{ color:#CBD9EB; text-shadow:0 1px 8px rgba(0,0,0,.30); }
 #view-sell .view-head .sub-tabs{
   background:rgba(6,17,34,.6); border-color:rgba(190,214,245,.34);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
 }
 #view-sell .view-head .sub-tab{ color:#CFDDEF; }
 #view-sell .view-head .sub-tab[aria-pressed="true"]{ background:#fff; color:#0B1F3A; box-shadow:0 1px 2px rgba(0,0,0,.25); }
@@ -148,19 +145,22 @@ html{ overscroll-behavior-y:contain; }
 #view-sell .view-head .sub-tab[aria-pressed="true"] .count{ background:#DBEAFE; color:#1D4ED8; }
 #view-buy .view-head .ghost-btn{
   background:rgba(6,17,34,.6); border-color:rgba(190,214,245,.36); color:#fff;
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
 }
 #view-buy .view-head .ghost-btn:hover{ background:rgba(14,30,54,.78); color:#fff; }
 @media (min-width:721px){
-  #view-sell .view-head, #view-buy .view-head{ min-height:108px; padding:16px 22px; }
+  #view-sell .view-head, #view-buy .view-head{ min-height:96px; padding:14px 20px; }
   #view-sell .view-head h2, #view-buy .view-head h2{ font-size:24px; }
   #view-sell .view-head .view-sub, #view-buy .view-head .view-sub{ font-size:12px; }
 }
 @media (max-width:720px){
-  #view-sell .view-head, #view-buy .view-head{ padding:13px 15px; border-radius:16px; }
+  #view-sell .view-head, #view-buy .view-head{ min-height:0; padding:10px 12px; border-radius:16px; gap:8px; }
+  #view-buy .view-head{ align-items:center; }
+  .vh-main{ gap:10px; }
+  .vh-thumb{ width:64px; height:44px; border-radius:8px; }
   #view-sell .view-head h2, #view-buy .view-head h2{ font-size:21px; }
   #view-buy .view-head .view-sub{ display:none; }
 }
+
 
 /* ═══════════════════════════════════════════════════════════════════════
    02 매입 · 스트라잎/Mercury 톤 정돈 (섹션 번호 라벨 · 흰 카드 · 인스트루먼트) ═
@@ -504,10 +504,13 @@ html{ overscroll-behavior-y:contain; }
     <!-- 판매 -->
     <section class="view" id="view-sell" aria-labelledby="sellTitle" hidden>
       <div class="view-head">
-        <div>
-          <span class="eyebrow">SELLING DESK</span>
-          <h2 id="sellTitle">판매</h2>
-          <p class="view-sub">데일리 재고를 확인하고, 차량을 골라 간이 견적서까지 바로 이어갑니다.</p>
+        <div class="vh-main">
+          <img class="vh-thumb" src="assets/branch-incheon-1200.webp" width="104" height="68" alt="인천 BPS 전시장 쇼룸" loading="eager" decoding="async">
+          <div class="vh-copy">
+            <span class="eyebrow">SELLING DESK</span>
+            <h2 id="sellTitle">판매</h2>
+            <p class="view-sub">데일리 재고를 확인하고, 차량을 골라 간이 견적서까지 바로 이어갑니다.</p>
+          </div>
         </div>
         <div class="sub-tabs" role="group" aria-label="판매 도구">
           <button class="sub-tab" type="button" data-sub="inventory" aria-pressed="true">
@@ -728,10 +731,13 @@ html{ overscroll-behavior-y:contain; }
     <!-- 매입 -->
     <section class="view" id="view-buy" aria-labelledby="buyTitle" hidden>
       <div class="view-head">
-        <div>
-          <span class="eyebrow">BUYING DESK</span>
-          <h2 id="buyTitle">매입 마진 계산기</h2>
-          <p class="view-sub">리스 일할 비용·부가세까지 넣어, 신입도 놓치지 않게 예상 순마진을 계산합니다.</p>
+        <div class="vh-main">
+          <img class="vh-thumb" src="assets/branch-incheon-1200.webp" width="104" height="68" alt="인천 BPS 전시장 쇼룸" loading="eager" decoding="async">
+          <div class="vh-copy">
+            <span class="eyebrow">BUYING DESK</span>
+            <h2 id="buyTitle">매입 마진 계산기</h2>
+            <p class="view-sub">리스 일할 비용·부가세까지 넣어, 신입도 놓치지 않게 예상 순마진을 계산합니다.</p>
+          </div>
         </div>
         <button class="ghost-btn" id="marginReset" type="button">
           <svg class="ico" aria-hidden="true" style="width:14px;height:14px;margin-right:5px"><use href="#i-reset"></use></svg>
@@ -1311,7 +1317,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-toolspc01';
+  var BUILD = '20261229-toolsref01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

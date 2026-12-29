@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-newphoto02">
+<html lang="ko" data-build="20261229-newv2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,8 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Partners">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=20261229ref01">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=20261229ref01">
 <title>For Daniel's Partners — 차량번호 하나로 트레이드인 입찰까지</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="For Daniel's Partners">
@@ -1246,6 +1247,322 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
 .pg-prevd[open] summary::after{ content:' ▴'; }
 .pg-prevd pre{ margin:7px 0 0; white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:11px; font-weight:600; line-height:1.55; color:#0F172A; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:9px 10px; }
 
+
+/* ═══════════════════════════════════════════════════════════════════
+   v2 첫 화면 (build 20261229-newv2)
+   ① 사진 히어로(deep navy + blurred branch-incheon · center 65%) → ② 겹치는 조회 카드
+   ③ 풀폭 가로형 트레이드인 강조 카드 → ④ 자주 묻는 질문 4행 아코디언 (+ 상세 조건 모달)
+   · 조회 화면(lookup) 전용 — 내 접수·명함·안내 화면의 라이트 슬림 헤더는 그대로 유지
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── ① Hero band — deep navy + blurred showroom photo (center 65%) ───────── */
+body[data-view="lookup"][data-step="1"] .hero{ position:relative; overflow:hidden; color:#F7FAFF; padding:30px 0 112px; background:#0B1F3A; }
+body[data-view="lookup"][data-step="1"] .hero::before{
+  content:""; position:absolute; inset:-16px; z-index:0;
+  background:url('../assets/branch-incheon.webp') center 65% / cover no-repeat;
+  filter:blur(2.6px) saturate(.92) brightness(.82);
+}
+body[data-view="lookup"][data-step="1"] .hero::after{
+  content:""; display:block; position:absolute; inset:0; z-index:1; height:auto;
+  background:
+    radial-gradient(72% 110% at 12% 0%, rgba(29,78,216,.30) 0%, rgba(29,78,216,0) 60%),
+    linear-gradient(180deg, rgba(7,18,36,.72) 0%, rgba(8,22,44,.56) 42%, rgba(11,31,58,.95) 100%);
+}
+body[data-view="lookup"][data-step="1"] .hero-in{ position:relative; z-index:2; max-width:1040px; margin:0 auto; padding:0 24px; }
+body[data-view="lookup"][data-step="1"] .hero-badge{
+  display:inline-flex; align-items:center; gap:7px; padding:4px 12px 4px 10px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.20);
+  font-size:11px; font-weight:600; letter-spacing:.02em; color:#CBDCF2;
+}
+body[data-view="lookup"][data-step="1"] .hero-badge .dot{ width:6px; height:6px; background:#7FB3FF; box-shadow:0 0 0 3px rgba(127,179,255,.18); }
+body[data-view="lookup"][data-step="1"] .hero h1{
+  margin-top:12px; font-size:42px; line-height:1.1; font-weight:800; letter-spacing:-.038em;
+  color:#FFFFFF; text-shadow:0 2px 20px rgba(3,10,22,.55);
+}
+body[data-view="lookup"][data-step="1"] .hero h1 br{ display:none; }
+body[data-view="lookup"][data-step="1"] .hero h1 .soft{ display:inline; font-weight:300; color:#BFD2EA; margin-left:9px; }
+body[data-view="lookup"][data-step="1"] .hero-sub{
+  margin-top:9px; font-size:13.5px; line-height:1.5; font-weight:500;
+  letter-spacing:-.005em; color:rgba(220,233,249,.80);
+}
+
+/* ───────── ② Wrap + elevated lookup card ───────── */
+body[data-view="lookup"][data-step="1"] .wrap{ max-width:1040px; margin:-78px auto 0; padding:0 24px 0; position:relative; z-index:2; }
+body[data-view="lookup"][data-step="1"] .maincard.v2-lookup{
+  position:relative; background:#FFFFFF; border:1px solid rgba(226,232,240,.95); border-radius:22px;
+  padding:20px 20px 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 4px rgba(15,23,42,.05),
+    0 34px 64px -26px rgba(11,31,58,.45);
+}
+body[data-view="lookup"][data-step="1"] #step1{ max-width:none !important; margin:0 !important; }
+body[data-view="lookup"][data-step="1"] .s1-form{ max-width:none !important; margin:0 !important; }
+
+.v2-form{ display:grid; grid-template-columns:1.15fr .85fr 252px; gap:10px; align-items:stretch; }
+.v2-field{
+  display:flex; align-items:center; gap:12px; min-width:0; min-height:68px;
+  padding:7px 14px 7px 10px; border-radius:14px;
+  background:linear-gradient(180deg,#F8FAFC 0%, #F3F6FA 100%);
+  border:1px solid #D5DEEB;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.v2-field:focus-within{
+  background:#FFFFFF; border-color:#1D4ED8;
+  box-shadow:0 0 0 4px rgba(29,78,216,.11), inset 0 1px 2px rgba(15,23,42,.04);
+}
+.v2-field:has(.bad){ border-color:#E58F88; box-shadow:0 0 0 4px rgba(194,39,27,.10); }
+.v2-fic{
+  flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center;
+  background:linear-gradient(180deg,#EFF6FF 0%, #E3EEFF 100%);
+  border:1px solid #D3E2FA; color:#1D4ED8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.v2-fic svg{ width:23px; height:23px; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.v2-fbody{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.v2-fbody .field-label{ margin:0; font-size:11px; line-height:1.35; font-weight:700; letter-spacing:.015em; color:#64748B; }
+.v2-form .hero-input{
+  display:block; width:100%; height:28px !important; min-height:0 !important;
+  padding:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:none !important; outline:none;
+  color:#0B1F3A !important; text-align:left;
+  font-size:22px !important; font-weight:800 !important; letter-spacing:.05em !important; line-height:28px !important;
+}
+.v2-form .hero-input.km{ font-size:22px !important; letter-spacing:.005em !important; font-variant-numeric:tabular-nums; }
+.v2-form .hero-input::placeholder{ color:#A7B4C6 !important; font-weight:700 !important; letter-spacing:.04em !important; opacity:1; }
+.v2-form .hero-input:focus{ border:0 !important; box-shadow:none !important; background:transparent !important; }
+.v2-form .hero-input.bad{ box-shadow:none !important; }
+
+.v2-form .btn.primary.big{
+  position:relative; overflow:hidden; margin-top:0 !important; width:100%;
+  height:68px; min-height:68px !important; padding:0 18px; border-radius:14px;
+  font-size:16px; font-weight:800; letter-spacing:-.02em; color:#FFFFFF;
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(88,152,240,.42) 0%, rgba(88,152,240,0) 55%),
+    linear-gradient(135deg, #17335F 0%, #0F2547 48%, #0B1F3A 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(0,0,0,.25),
+    0 18px 30px -16px rgba(11,31,58,.62) !important;
+}
+.v2-form .btn.primary.big span{ white-space:nowrap; }
+.v2-form .btn.primary.big svg{ width:19px; height:19px; }
+.v2-form .btn.primary.big:hover{
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(88,152,240,.52) 0%, rgba(88,152,240,0) 58%),
+    linear-gradient(135deg, #1A3A6C 0%, #112A50 48%, #0C2141 100%) !important;
+}
+.v2-form .btn.primary.big:active{ transform:translateY(1px); }
+
+#step1 .step-err{ margin-top:8px; }
+#step1 .quicklinks{ margin-top:12px; gap:8px; justify-content:center; }
+#step1 .tiny-link{ font-size:12.5px; border-bottom-color:rgba(100,116,139,.32); }
+#step1 .quicklinks .sep{ color:#CBD5E1; }
+#step1 .welcome-hint{ margin-top:8px; font-size:10.5px; color:#94A3B8; text-align:center; }
+
+/* ───────── ③ 풀폭 가로형 트레이드인 강조 카드 ───────── */
+.v2-ti{
+  position:relative; overflow:hidden; margin-top:14px; border-radius:22px;
+  padding:20px 22px 20px; color:#F4F8FF; z-index:1;
+  background:
+    radial-gradient(92% 170% at 100% 0%, rgba(64,122,232,.40) 0%, rgba(64,122,232,0) 58%),
+    radial-gradient(60% 120% at 0% 100%, rgba(29,78,216,.20) 0%, rgba(29,78,216,0) 60%),
+    linear-gradient(180deg, #122B52 0%, #0B1F3A 100%);
+  border:1px solid rgba(132,168,222,.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 2px 4px rgba(15,23,42,.06),
+    0 26px 46px -26px rgba(11,31,58,.60);
+}
+.v2-ti::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:3px;
+  background:linear-gradient(90deg, #C6A05C 0%, #EBD29E 36%, rgba(235,210,158,.10) 100%);
+}
+.v2-ti::after{
+  content:""; position:absolute; right:-46px; bottom:-70px; width:260px; height:260px; border-radius:50%;
+  border:1px solid rgba(150,184,235,.12); box-shadow:0 0 0 34px rgba(150,184,235,.045); pointer-events:none;
+}
+.v2-ti-top{ position:relative; z-index:1; display:flex; align-items:center; gap:11px; flex-wrap:wrap; row-gap:8px; }
+.v2-ti-ic{
+  flex:none; width:36px; height:36px; border-radius:11px; display:grid; place-items:center;
+  background:rgba(235,210,158,.13); border:1px solid rgba(235,210,158,.36); color:#ECD29C;
+}
+.v2-ti-ic svg{ width:19px; height:19px; display:block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.v2-ti-title{ font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.03em; color:#FFFFFF; white-space:nowrap; }
+.v2-ti-title span{ color:#F0D7A2; }
+.v2-ti-tag{
+  display:inline-flex; align-items:center; height:25px; padding:0 10px; border-radius:999px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.32);
+  color:#E6CF9C; font-size:11px; font-weight:700; letter-spacing:-.005em; white-space:nowrap;
+}
+.v2-ti-more{
+  margin-left:auto; display:inline-flex; align-items:center; gap:5px;
+  padding:7px 13px; border-radius:999px; white-space:nowrap;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.20);
+  color:#FFFFFF; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+  transition:background .15s ease, border-color .15s ease;
+}
+.v2-ti-more:hover{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.32); }
+.v2-ti-more i{ font-style:normal; color:#ECD29C; font-weight:800; }
+.v2-ti-stats{ position:relative; z-index:1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:14px; }
+.v2-stat{
+  min-width:0; padding:10px 14px 11px; border-radius:14px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(150,184,235,.17);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.v2-stat span{ display:block; font-size:11px; line-height:1.35; font-weight:700; letter-spacing:.03em; color:#94AED2; }
+.v2-stat b{ display:block; margin-top:3px; font-size:17.5px; line-height:1.3; font-weight:800; letter-spacing:-.022em; color:#FFFFFF; }
+.v2-stat b em{ font-style:normal; font-weight:600; font-size:.78em; color:#B9CCE6; }
+
+/* ───────── ④ 자주 묻는 질문 — 컴팩트 4행 아코디언 ───────── */
+.v2-faq{ margin-top:16px; }
+.v2-faq-head{ display:flex; align-items:center; gap:8px; padding:0 4px 8px; }
+.v2-faq-k{ font-size:15px; font-weight:800; letter-spacing:-.025em; color:#0B1F3A; }
+.v2-faq-k span{ color:#1D4ED8; }
+.v2-faq-hint{ margin-left:auto; font-size:11px; font-weight:500; color:#94A3B8; white-space:nowrap; }
+.v2-faq-list{
+  background:#FFFFFF; border:1px solid #E2E8F0; border-radius:18px; padding:6px 8px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.20);
+}
+.v2-fq + .v2-fq{ border-top:1px solid #F1F5F9; }
+.v2-fq > summary{
+  list-style:none; display:flex; align-items:center; gap:10px; min-height:54px;
+  padding:7px 8px; border-radius:12px; cursor:pointer;
+}
+.v2-fq > summary::-webkit-details-marker{ display:none; }
+.v2-fq > summary:hover{ background:#F8FAFC; }
+.v2-fq-n{
+  flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+  background:#F1F5F9; color:#64748B; font-size:11px; font-weight:800; letter-spacing:-.01em;
+}
+.v2-fq-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.v2-fq-t b{ font-size:13.5px; line-height:1.3; font-weight:800; letter-spacing:-.022em; color:#0F172A; }
+.v2-fq-t small{ font-size:11px; line-height:1.4; font-weight:500; letter-spacing:-.005em; color:#64748B; }
+.v2-chev{
+  flex:none; width:7px; height:7px; margin:0 6px 0 0;
+  border-right:1.7px solid #CBD5E1; border-top:1.7px solid #CBD5E1;
+  transform:rotate(45deg); transition:transform .15s ease;
+}
+.v2-fq[open] > summary .v2-chev{ transform:rotate(135deg); margin-top:4px; }
+.v2-fq[open] > summary .v2-fq-n{ background:#1D4ED8; color:#FFFFFF; }
+.v2-fq-a{ padding:0 12px 12px 48px; }
+.v2-fq-a p{ font-size:12px; line-height:1.65; color:#475569; font-weight:500; }
+.v2-fq-a b{ color:#0F172A; font-weight:700; }
+
+/* ───────── ⑤ 상세 조건 모달 (샘플 가이드) ───────── */
+body.v2-modal-open{ overflow:hidden; }
+.v2-modal{ position:fixed; inset:0; z-index:600; display:flex; align-items:flex-end; justify-content:center; }
+.v2-modal[hidden]{ display:none; }
+.v2-modal-bg{ position:absolute; inset:0; background:rgba(5,12,24,.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+.v2-modal-panel{
+  position:relative; z-index:1; width:100%; max-height:88vh; max-height:88dvh; overflow:auto; -webkit-overflow-scrolling:touch;
+  background:#FFFFFF; border-radius:22px 22px 0 0;
+  box-shadow:0 -20px 60px -20px rgba(2,8,20,.6);
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));
+}
+.v2-modal-head{
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:11px;
+  padding:16px 16px 14px; color:#F4F8FF;
+  background:
+    radial-gradient(92% 170% at 100% 0%, rgba(64,122,232,.40) 0%, rgba(64,122,232,0) 58%),
+    linear-gradient(180deg, #122B52 0%, #0B1F3A 100%);
+  border-radius:22px 22px 0 0;
+}
+.v2-modal-head::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; border-radius:22px 22px 0 0; background:linear-gradient(90deg, #C6A05C 0%, #EBD29E 36%, rgba(235,210,158,.10) 100%); }
+.v2-modal-hc{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.v2-modal-tag{ font-size:10.5px; font-weight:700; letter-spacing:.01em; color:#E6CF9C; }
+.v2-modal-hc h2{ margin:0; font-size:18px; line-height:1.25; font-weight:800; letter-spacing:-.03em; color:#FFFFFF; }
+.v2-modal-x{
+  flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); color:#FFFFFF; font-size:14px; font-weight:700; line-height:1;
+}
+.v2-modal-x:active{ background:rgba(255,255,255,.18); }
+.v2-modal-body{ padding:14px 16px 0; }
+.v2-mdl{ margin:0; display:flex; flex-direction:column; }
+.v2-mdl > div{ display:grid; grid-template-columns:96px minmax(0,1fr); gap:10px; padding:10px 2px; border-top:1px solid #F1F5F9; }
+.v2-mdl > div:first-child{ border-top:0; padding-top:2px; }
+.v2-mdl dt{ font-size:11.5px; font-weight:700; color:#64748B; line-height:1.5; letter-spacing:-.005em; }
+.v2-mdl dd{ margin:0; font-size:12.5px; font-weight:600; color:#0F172A; line-height:1.5; letter-spacing:-.01em; word-break:keep-all; }
+.v2-mdl dd em{ font-style:normal; font-weight:600; color:#64748B; font-size:.92em; }
+.v2-mdl dd a{ color:#1D4ED8; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+.v2-modal-note{
+  margin-top:10px; padding:10px 12px; border-radius:12px;
+  background:#F8FAFC; border:1px solid #E2E8F0;
+  font-size:11px; line-height:1.6; font-weight:500; color:#64748B;
+}
+.v2-modal-note b{ color:#0F172A; font-weight:700; }
+.v2-modal-ok{
+  margin-top:12px; width:100%; height:48px; border-radius:12px;
+  background:linear-gradient(135deg, #17335F 0%, #0F2547 48%, #0B1F3A 100%); color:#FFFFFF;
+  font-size:14.5px; font-weight:800; letter-spacing:-.01em;
+  box-shadow:0 14px 24px -16px rgba(11,31,58,.55);
+}
+
+/* ───────── 반응형 ───────── */
+@media (max-width:679px){
+  body[data-view="lookup"][data-step="1"] .hero{ padding:calc(env(safe-area-inset-top) + 18px) 0 56px; }
+  body[data-view="lookup"][data-step="1"] .hero-in{ padding:0 16px; }
+  body[data-view="lookup"][data-step="1"] .hero-badge{ font-size:10px; padding:3px 9px 3px 8px; }
+  body[data-view="lookup"][data-step="1"] .hero h1{ margin-top:8px; font-size:26.5px; letter-spacing:-.035em; }
+  body[data-view="lookup"][data-step="1"] .hero h1 .soft{ margin-left:6px; }
+  body[data-view="lookup"][data-step="1"] .hero-sub{ margin-top:5px; font-size:11.5px; }
+
+  body[data-view="lookup"][data-step="1"] .wrap{ margin-top:-48px; padding:0 14px 0; }
+  body[data-view="lookup"][data-step="1"] .maincard.v2-lookup{ padding:12px 13px 11px; border-radius:18px; }
+  .v2-form{ grid-template-columns:1fr; gap:7px; }
+  .v2-field{ min-height:54px; padding:5px 11px 5px 9px; gap:10px; border-radius:12px; }
+  .v2-fic{ width:36px; height:36px; border-radius:10px; }
+  .v2-fic svg{ width:19px; height:19px; }
+  .v2-fbody .field-label{ font-size:10.5px; }
+  .v2-form .hero-input{ font-size:20px !important; height:25px !important; line-height:25px !important; }
+  .v2-form .hero-input.km{ font-size:20px !important; }
+  .v2-form .btn.primary.big{ height:50px; min-height:50px !important; margin-top:1px !important; border-radius:12px; font-size:15px; }
+  #step1 .quicklinks{ margin-top:8px; gap:5px; }
+  #step1 .tiny-link{ font-size:11.5px; padding:3px 0; }
+  #step1 .welcome-hint{ margin-top:4px; font-size:10px; }
+
+  .v2-ti{ margin-top:10px; border-radius:18px; padding:13px 13px 12px; }
+  .v2-ti-ic{ width:30px; height:30px; border-radius:9px; }
+  .v2-ti-ic svg{ width:16px; height:16px; }
+  .v2-ti-top{ gap:8px; row-gap:6px; }
+  .v2-ti-title{ font-size:17px; letter-spacing:-.03em; }
+  .v2-ti-tag{ height:22px; padding:0 8px; font-size:10px; }
+  .v2-ti-more{ font-size:11.5px; padding:5px 10px; }
+  .v2-ti-stats{ gap:6px; margin-top:9px; }
+  .v2-stat{ padding:7px 9px 8px; border-radius:11px; }
+  .v2-stat span{ font-size:9.5px; letter-spacing:.02em; }
+  .v2-stat b{ margin-top:2px; font-size:12.5px; letter-spacing:-.025em; }
+
+  .v2-faq{ margin-top:10px; }
+  .v2-faq-head{ padding:0 2px 5px; }
+  .v2-faq-k{ font-size:14.5px; }
+  .v2-faq-hint{ display:none; }
+  .v2-faq-list{ padding:4px 6px; border-radius:16px; }
+  .v2-fq > summary{ min-height:44px; gap:9px; padding:5px 6px; }
+  .v2-fq-n{ width:25px; height:25px; border-radius:8px; font-size:10.5px; }
+  .v2-fq-t b{ font-size:12.5px; }
+  .v2-fq-t small{ font-size:10px; }
+  .v2-fq-a{ padding:0 8px 8px 40px; }
+  .v2-fq-a p{ font-size:11.5px; }
+
+  .v2-modal-head{ padding:14px 14px 12px; }
+  .v2-modal-hc h2{ font-size:16.5px; }
+  .v2-mdl > div{ grid-template-columns:84px minmax(0,1fr); gap:8px; }
+}
+
+@media (min-width:680px){
+  .v2-form{ grid-template-columns:1.15fr .85fr 252px; }
+  .v2-modal{ align-items:center; padding:20px; }
+  .v2-modal-panel{ width:min(560px, 100%); border-radius:20px; padding-bottom:14px; max-height:84vh; }
+  .v2-modal-head{ border-radius:20px 20px 0 0; padding:18px 20px 16px; }
+  .v2-modal-head::before{ border-radius:20px 20px 0 0; }
+  .v2-modal-body{ padding:16px 20px 0; }
+}
+
+@media (min-width:680px) and (max-width:1023px){
+  .v2-form{ grid-template-columns:1fr 1fr; }
+  .v2-form .btn.primary.big{ grid-column:1 / -1; height:58px; min-height:58px !important; }
+}
 </style>
 </head>
 <body data-view="lookup" data-step="1">
@@ -1254,7 +1571,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
   <div class="hero-in">
     <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS · 전영진</span>
     <h1>For Daniel's <br><span class="soft">Partners</span></h1>
-    <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 · 연식/주행거리 무관 접수</p>
+    <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 접수</p>
     <div class="stat-chips" aria-label="내 접수 요약" hidden>
       <div class="stat"><b id="stTotal">0</b><span>내 접수</span></div>
       <div class="stat"><b id="stOpen">0</b><span>입찰 중</span></div>
@@ -1273,7 +1590,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
   <!-- ══════════ VIEW · 차량 조회 ══════════ -->
   <section id="viewLookup">
 
-    <div class="maincard">
+    <div class="maincard v2-lookup">
 
       <div id="mainFlow">
         <ol class="stepper" id="stepper" aria-label="단계">
@@ -1287,12 +1604,24 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
         <!-- STEP 1 -->
         <div class="step" id="step1">
           <div class="s1-form">
-            <label class="field-label" for="plateInput">차량번호</label>
-            <input id="plateInput" class="hero-input plate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="12가 3456" aria-label="차량번호 또는 차대번호(VIN)" maxlength="24">
-            <label class="field-label" for="kmInput">주행거리 (km)</label>
-            <input id="kmInput" class="hero-input km" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
+            <div class="v2-form">
+              <div class="v2-field">
+                <span class="v2-fic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M6.4 10h1.5M10 10h1.5M13.6 10h1.5M17.2 10h.4M6.4 14h3.4M11.6 14h6"/></svg></span>
+                <div class="v2-fbody">
+                  <label class="field-label" for="plateInput">차량번호</label>
+                  <input id="plateInput" class="hero-input plate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="12가 3456" aria-label="차량번호 또는 차대번호(VIN)" maxlength="24">
+                </div>
+              </div>
+              <div class="v2-field">
+                <span class="v2-fic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.7 17.4a8.6 8.6 0 1 1 14.6 0"/><path d="M12 14.1l4.2-4.5"/><circle cx="12" cy="14.2" r="1.45"/><path d="M7.3 15.2h.01M16.7 15.2h.01"/></svg></span>
+                <div class="v2-fbody">
+                  <label class="field-label" for="kmInput">주행거리 (km)</label>
+                  <input id="kmInput" class="hero-input km" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
+                </div>
+              </div>
+              <button type="button" class="btn primary big" id="lookupBtn"><span>차량 정보 불러오기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
             <p class="step-err" id="step1Err" hidden></p>
-            <button type="button" class="btn primary big" id="lookupBtn"><span>차량 정보 불러오기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             <div class="quicklinks">
               <button type="button" class="tiny-link" id="noPlateBtn">번호를 모르겠어요</button>
               <span class="sep" aria-hidden="true">·</span>
@@ -1443,7 +1772,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
                 </div>
                 <div class="field col2">
                   <label for="fOrg">소속/지점 <span class="opt">선택 · 권장</span></label>
-                  <input id="fOrg" type="text" autocomplete="organization" placeholder="예: 송도 전시장 · 영업팀" maxlength="40">
+                  <input id="fOrg" type="text" autocomplete="organization" placeholder="예: 인천 전시장 · 영업팀" maxlength="40">
                 </div>
               </div>
             </div>
@@ -1841,6 +2170,74 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
       </div>
     </div>
 
+    <!-- ══════════ v2 · 풀폭 가로형 트레이드인 강조 카드 (20261229-newv2) ══════════ -->
+    <section id="v2Tradein" class="v2-ti" aria-label="2026년 12월 트레이드인 조건">
+      <div class="v2-ti-top">
+        <span class="v2-ti-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4-4 4 4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></span>
+        <h2 class="v2-ti-title">2026년 12월 <span>트레이드인 조건</span></h2>
+        <span class="v2-ti-tag">매월 1일 업데이트 · 샘플</span>
+        <button type="button" class="v2-ti-more" id="v2TiMore">상세 조건 보기 <i aria-hidden="true">→</i></button>
+      </div>
+      <div class="v2-ti-stats">
+        <div class="v2-stat"><span>대상 브랜드</span><b>BMW · MINI 신차</b></div>
+        <div class="v2-stat"><span>최대 지원율</span><b>모델별 상이 <em>(샘플)</em></b></div>
+        <div class="v2-stat"><span>중복 적용</span><b>프로모션 확인 필수</b></div>
+      </div>
+    </section>
+
+    <!-- ══════════ v2 · 자주 묻는 질문 4행 아코디언 (20261229-newv2) ══════════ -->
+    <section id="v2Faq" class="v2-faq" aria-label="자주 묻는 질문">
+      <div class="v2-faq-head">
+        <h2 class="v2-faq-k">자주 묻는 <span>질문</span></h2>
+        <span class="v2-faq-hint">항목을 누르면 답변이 열려요</span>
+      </div>
+      <div class="v2-faq-list">
+        <details class="v2-fq">
+          <summary>
+            <span class="v2-fq-n">01</span>
+            <span class="v2-fq-t"><b>BPS 직접 매입 vs 상사 입찰 기준</b><small>BMW·MINI 5년/10만km 이내 직접 · 그 외 상사 입찰</small></span>
+            <i class="v2-chev" aria-hidden="true"></i>
+          </summary>
+          <div class="v2-fq-a"><p>BMW·MINI 5년 이내·10만km 미만·큰 사고 없음은 <b>BPS 직접 매입</b>으로, 그 외 국산·수입 전 차종은 <b>협력 상사 최고가 입찰</b>로 연결됩니다. 어느 쪽이든 모두 정상 접수돼요.</p></div>
+        </details>
+        <details class="v2-fq">
+          <summary>
+            <span class="v2-fq-n">02</span>
+            <span class="v2-fq-t"><b>필요 서류 안내 (개인·법인·리스)</b><small>공통·개인·법인·리스 서류 + 고객 빠른등기 문자 복사</small></span>
+            <i class="v2-chev" aria-hidden="true"></i>
+          </summary>
+          <div class="v2-fq-a">
+            <p><b>공통</b> 자동차 등록증 원본 · 자동차 등록원부 (갑·을) · 자동차세 완납증명서<br>
+<b>개인</b> 소유자 신분증 사본 · 주민등록초본 · 인감증명서 (또는 본인서명사실확인서) · 매도용 인감 · 통장 사본 (매각 대금)<br>
+<b>개인사업자</b> 소유자 신분증 사본 · 주민등록초본 · 인감증명서 (또는 본인서명사실확인서) · 매도용 인감 · 사업자등록증 사본 · 사업자 명의 통장 사본 · 세금계산서 발행 정보 (거래처 정산 시)<br>
+<b>법인</b> 법인등기사항증명서 · 법인인감증명서 · 법인 인감 · 법인 위임장 (대리인) · 대표자 신분증 사본 · 사업자등록증 사본 · 법인 통장 사본 · 이사회 결의서 (정관상 필요 시)<br>
+<b>공동명의</b> 공동명의자 전원 신분증 · 공동명의자 전원 인감증명서 (또는 본인서명사실확인서) · 공동명의자 인감 · 매도용 인감 · 공동명의 합의 확인 (위임 시 위임장) · 통장 사본 (매각 대금)<br>
+<b>할부(저당)</b> 금융사 상환(완납) 정산서 · 저당해지 서류 (근저당 말소 동의서) · 상환 스케줄표 (금융사 발급)<br>
+<b>리스</b> 리스사 중도해지·양도승계 정산서 · 리스사 양식 위임장 · 리스사 제출용 인감 · 법인서류 · 리스계약서 사본 (잔여기간·양도 조건 확인)<br>
+<b>장기렌트</b> 렌트사 반납·인수 조건 확인서 · 위약금·정산서<br>
+<b>전기차</b> 보조금 수령 사실 확인 (국고·지자체) · 보조금 의무운행기간 확인 (지자체별 상이) · 보조금 반환 여부 확인 · 충전카드 · 보조금 계좌 정보<br>
+— 고객 <b>빠른등기 요청 문자 복사</b>까지 한 번에 보낼 수 있어요.</p>
+          </div>
+        </details>
+        <details class="v2-fq">
+          <summary>
+            <span class="v2-fq-n">03</span>
+            <span class="v2-fq-t"><b>정산 · 지원금 지급 일정</b><small>계약~출고~신차 대금 반영·입금 흐름</small></span>
+            <i class="v2-chev" aria-hidden="true"></i>
+          </summary>
+          <div class="v2-fq-a"><p>계약 → 출고 → <b>신차 대금 반영·입금</b> 순서로 진행돼요. 금융 유형별 예상 소요는 <b>현금(완납)</b> 당일~영업일 1~2일 · <b>할부(저당)</b> 영업일 2~4일 · <b>리스</b> 영업일 3~7일 · <b>장기렌트</b> 영업일 5~10일. 세부 일정은 계약 조건과 정산 일정에 따라 달라집니다. (샘플)</p></div>
+        </details>
+        <details class="v2-fq">
+          <summary>
+            <span class="v2-fq-n">04</span>
+            <span class="v2-fq-t"><b>리스 · 할부 차량 주의사항</b><small>잔여 원금 · 해지 정산서 · 부가세 체크</small></span>
+            <i class="v2-chev" aria-hidden="true"></i>
+          </summary>
+          <div class="v2-fq-a"><p>리스·할부 차량은 <b>잔여 원금</b>과 <b>중도해지 정산서</b>, <b>부가세</b>를 먼저 확인해요. 리스사 양식 위임장과 저당해지 서류가 필요합니다.</p></div>
+        </details>
+      </div>
+    </section>
+
     <section class="guide-strip" aria-label="안내 바로가기">
       <button type="button" class="guide-link" id="promoGoCard"><span>트레이드인 판정 기준 · 체감가 계산기 · 서류 안내</span><span class="ar" aria-hidden="true">→</span></button>
     </section>
@@ -2022,31 +2419,6 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
         <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인 · 확인용 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.</p>
       </div>
 
-      <details class="infocard" open id="secFaq">
-        <summary>자주 묻는 질문</summary>
-        <div class="ic-body">
-          <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>회신 가격은 언제 알 수 있나요?</div>
-            <div class="faq-a">차량 상태를 확인한 뒤 블라인드 입찰로 회신 가격을 정리해 안내드립니다. 접수 후 보통 당일~다음 영업일 안에 연락드려요.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>간편 시세와 확정 매입가가 다른 이유는?</div>
-            <div class="faq-a">무사고·기본 조건 기준의 보수적 참고 범위라서 주행거리·사고 이력·색상·옵션·실시간 시세에 따라 달라져요. 확정 매입가는 입찰·검수 후 회신됩니다.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>차량번호만으로 모든 이력이 조회되나요?</div>
-            <div class="faq-a">허브에 한 번 등록한 차량은 등록이력에서 바로 불러오고, 처음 보는 차량은 간편 시세표로 매입 참고 범위를 보여드려요. 실차 이력은 카히스토리·자동차365 바로가기에서 확인한 내용을 골라 담아 주세요.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>BPS 직접과 기타 차종 상사 입찰은 어떻게 다른가요?</div>
-            <div class="faq-a">BMW · MINI 5년 이내·10만km 미만·큰 사고 없음은 BPS 직접(트레이드인 가능)으로, 그 외 국산·수입 전 차종(타 브랜드·5년 초과·10만km 이상 포함)은 협력 상사 최고가 입찰로 연결됩니다. 어느 쪽이든 모두 정상 접수 가능합니다.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q"><i>Q.</i>제 연락처가 상사에게 보이나요?</div>
-            <div class="faq-a">아니요. 신차 파트너 연락처와 작성자 정보, 관리 메모는 상사에게 보이지 않습니다.</div>
-          </div>
-        </div>
-      </details>
     </div>
 
     <p class="foot"><b>For Daniel's Partners</b>BMW · MINI BPS 트레이드인 입찰 허브 · 블라인드 입찰로 회신 가격을 안내합니다</p>
@@ -2068,6 +2440,34 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
     명함·안내
   </button>
 </nav>
+
+<!-- ══════════ v2 · 트레이드인 상세 조건 모달 (샘플 가이드) ══════════ -->
+<div class="v2-modal" id="v2TiModal" hidden role="dialog" aria-modal="true" aria-labelledby="v2TiModalTitle">
+  <div class="v2-modal-bg" id="v2TiModalBg"></div>
+  <div class="v2-modal-panel" role="document">
+    <div class="v2-modal-head">
+      <span class="v2-ti-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4-4 4 4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></span>
+      <div class="v2-modal-hc">
+        <span class="v2-modal-tag">매월 1일 업데이트 · 샘플</span>
+        <h2 id="v2TiModalTitle">2026년 12월 트레이드인 조건</h2>
+      </div>
+      <button type="button" class="v2-modal-x" id="v2TiClose" aria-label="상세 조건 닫기">✕</button>
+    </div>
+    <div class="v2-modal-body">
+      <dl class="v2-mdl">
+        <div><dt>대상 브랜드</dt><dd>BMW · MINI 신차</dd></div>
+        <div><dt>지원 대상</dt><dd>기존 보유 차량을 트레이드인으로 반납하고 BMW · MINI 신차를 계약하는 개인 · 법인</dd></div>
+        <div><dt>최대 지원율</dt><dd>모델·재고·출고월·금융 조건별 상이 <em>(샘플)</em></dd></div>
+        <div><dt>중복 적용</dt><dd>타 프로모션·법인/개인 조건에 따라 중복 불가 또는 변동 — 계약 전 확인 필수</dd></div>
+        <div><dt>적용 기간</dt><dd>매월 1일 조건 업데이트 · 2026년 12월 샘플 기준</dd></div>
+        <div><dt>필요 서류</dt><dd>차량·명의·금융 유형별 서류 — 위 ‘자주 묻는 질문 02’ 참고</dd></div>
+        <div><dt>문의</dt><dd>인천 BPS 전영진 과장 · <a href="tel:01040833205">010-4083-3205</a></dd></div>
+      </dl>
+      <p class="v2-modal-note">본 화면의 조건은 구성용 <b>샘플</b>입니다. 실제 지원율·중복 적용·대상 모델은 BMW·MINI 본사 및 BPS 공식 프로모션 공지와 계약 시점 기준으로 확정됩니다.</p>
+      <button type="button" class="v2-modal-ok" id="v2TiClose2">확인</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -4087,7 +4487,7 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-newphoto02';
+  var BUILD = '20261229-newv2';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -4247,6 +4647,38 @@ input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 
       queueResync();
     }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   }
+})();
+</script>
+<script>
+/* ===== v2 트레이드인 상세 조건 모달 (20261229-newv2) ===== */
+(function v2TiModal(){
+  var modal = document.getElementById('v2TiModal');
+  var openBtn = document.getElementById('v2TiMore');
+  if (!modal || !openBtn) return;
+  var bg = document.getElementById('v2TiModalBg');
+  var x = document.getElementById('v2TiClose');
+  var ok = document.getElementById('v2TiClose2');
+  var lastFocus = null;
+  function open(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('v2-modal-open');
+    var c = document.getElementById('v2TiClose') || modal;
+    try { c.focus(); } catch (e) {}
+  }
+  function close(){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('v2-modal-open');
+    try { (lastFocus && lastFocus.focus) ? lastFocus.focus() : openBtn.focus(); } catch (e) {}
+  }
+  openBtn.addEventListener('click', open);
+  if (bg) bg.addEventListener('click', close);
+  if (x) x.addEventListener('click', close);
+  if (ok) ok.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modal.hidden) { e.preventDefault(); close(); }
+  });
 })();
 </script>
 </body>
