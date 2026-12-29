@@ -3,12 +3,19 @@
 
   const STORAGE_KEY = 'incheon-bps-tools-v1';
 
+  /* 재고 종류 1줄 분류 (2026-12-29 gold01)
+     · 1줄: 전체 · 데모 · 일반 · 랜/비딩 · 위탁
+     · 일반 선택 시 서브: 전체 · 현금 · 할부 · 리스 (차량 fundTypes 기준) */
   const STOCK_TYPES = [
-    { key: 'general', label: '일반매입' },
     { key: 'demo', label: '데모' },
-    { key: 'landing', label: '랜딩' },
-    { key: 'bidding', label: '비딩' },
-    { key: 'lease', label: '리스승계' }
+    { key: 'general', label: '일반' },
+    { key: 'landing', label: '랜/비딩', keys: ['landing', 'bidding'] },
+    { key: 'consign', label: '위탁' }
+  ];
+  const FUND_TYPES = [
+    { key: 'cash', label: '현금' },
+    { key: 'installment', label: '할부' },
+    { key: 'lease', label: '리스' }
   ];
 
   /* 보증 4단계 신호등 — extended(연장) · basic(기본) · check(확인 필요) · void(중간 해지·환불) */
@@ -105,6 +112,7 @@
       vin: 'WBA53FJ00RWH12345',
       purchase: '리스 전용',
       stockType: 'general',
+      fundTypes: ['lease'],
       intakeDate: '2026-12-18',
       dailyCost: 33000,
       estMargin: 3200000,
@@ -141,6 +149,7 @@
       vin: 'WMZ53BR00S3P56789',
       purchase: '리스·할부·현금 가능',
       stockType: 'demo',
+      fundTypes: ['lease', 'installment', 'cash'],
       intakeDate: '2026-11-20',
       dailyCost: 28000,
       estMargin: 2600000,
@@ -176,6 +185,7 @@
       vin: 'WBA53FJ05RWH67890',
       purchase: '할부·현금 가능',
       stockType: 'landing',
+      fundTypes: ['installment', 'cash'],
       intakeDate: '2026-10-26',
       dailyCost: 55000,
       estMargin: 4200000,
@@ -211,7 +221,9 @@
       plate: '78라 3456',
       vin: 'WMZ53BR02S3P43210',
       purchase: '리스승계 · 현금 가능',
-      stockType: 'lease',
+      stockType: 'general',
+      fundTypes: ['lease', 'cash'],
+      isLease: true,
       intakeDate: '2026-12-22',
       dailyCost: 40000,
       estMargin: 1900000,
@@ -315,6 +327,8 @@
   };
 
   const MARGIN_KEYS = Object.keys(MARGIN_KEY_MAP);
+  /* 02 매입 · 사고·수리 부위 메모(선택) — 계산에는 쓰지 않고 요약에만 표시 */
+  const MARGIN_MEMO_MAX = 80;
 
   const DEFAULT_STATE = {
     vehicleId: 'bmw-520i',
@@ -335,6 +349,7 @@
     savedQuotes: [],
     crmCustomers: [],
     margin: { purchase: '', sale: '', recondition: '', transport: '', transfer: '', ad: '', fee: '' },
+    marginAccidentMemo: '',
     marginMode: 'cash',
     monthlyLease: '',
     holdDays: '30',
@@ -362,8 +377,10 @@
     inventoryGrid: $('inventoryGrid'),
     inventoryCount: $('inventoryCount'),
     subInventoryCount: $('subInventoryCount'),
-    filterBtns: Array.from(document.querySelectorAll('.filter-pill:not(.type-pill)')),
+    filterBtns: Array.from(document.querySelectorAll('.filter-pill:not(.type-pill):not(.fund-pill)')),
     stockTypeBtns: Array.from(document.querySelectorAll('.type-pill')),
+    fundTypeBtns: Array.from(document.querySelectorAll('.fund-pill')),
+    fundRow: $('fundRow'),
     myStockBar: $('myStockBar'),
     msHold: $('msHold'),
     msOver60: $('msOver60'),
@@ -485,6 +502,7 @@
     stripDday: $('stripDday'),
     taxList: $('taxList'),
     mWarranty: $('mWarranty'),
+    mAccidentMemo: $('mAccidentMemo'),
     warrantyBanner: $('warrantyBanner'),
     marginForm: document.querySelector('.margin-form'),
     plateForm: $('plateForm'),
@@ -531,6 +549,7 @@
   let currentLookup = null;
   let inventoryFilter = 'all';
   let stockTypeFilter = 'all';
+  let fundTypeFilter = 'all';
   let searchQuery = '';
   let toastTimer = null;
   let savedTimer = null;
@@ -743,6 +762,7 @@
         if (typeof value === 'string' || typeof value === 'number') base.margin[key] = String(value).slice(0, 14);
       });
     }
+    if (typeof raw.marginAccidentMemo === 'string') base.marginAccidentMemo = raw.marginAccidentMemo.slice(0, MARGIN_MEMO_MAX);
 
     if (raw.marginMode === 'lease' || raw.marginMode === 'cash') base.marginMode = raw.marginMode;
     if (typeof raw.monthlyLease === 'string' || typeof raw.monthlyLease === 'number') {
@@ -985,8 +1005,17 @@
   }
 
   function stockTypeLabel(key) {
-    const found = STOCK_TYPES.find((t) => t.key === key);
-    return found ? found.label : '일반매입';
+    const found = STOCK_TYPES.find((t) => t.key === key || (t.keys && t.keys.includes(key)));
+    return found ? found.label : '일반';
+  }
+  function matchesStockType(v, key) {
+    if (key === 'all') return true;
+    if (key === 'landing') return v.stockType === 'landing' || v.stockType === 'bidding';
+    return v.stockType === key;
+  }
+  function matchesFundType(v, key) {
+    if (key === 'all') return true;
+    return Array.isArray(v.fundTypes) && v.fundTypes.includes(key);
   }
 
   function inventoryMetrics(v) {
@@ -998,7 +1027,7 @@
     let tier = 'ok';
     if (held >= 60 || (remain != null && remain <= 15)) tier = 'adjust';
     else if (held >= 31) tier = 'check';
-    return { held, daily, est, breakEven, remain, tier, isLease: v.stockType === 'lease' };
+    return { held, daily, est, breakEven, remain, tier, isLease: v.stockType === 'lease' || !!v.isLease };
   }
 
   function adviceLabel(tier) {
@@ -1038,7 +1067,11 @@
     if (els.msAdjustWrap) els.msAdjustWrap.classList.toggle('bad', s.adjust > 0);
     document.querySelectorAll('[data-type-count]').forEach((el) => {
       const key = el.getAttribute('data-type-count');
-      el.textContent = String(VEHICLES.filter((v) => v.stockType === key).length);
+      el.textContent = String(VEHICLES.filter((v) => matchesStockType(v, key)).length);
+    });
+    document.querySelectorAll('[data-fund-count]').forEach((el) => {
+      const key = el.getAttribute('data-fund-count');
+      el.textContent = String(VEHICLES.filter((v) => v.stockType === 'general' && matchesFundType(v, key)).length);
     });
     renderAdBoard();
   }
@@ -1093,7 +1126,8 @@
       if (inventoryFilter === 'mini' && v.brand !== 'MINI') return false;
       if (inventoryFilter === 'immediate' && v.statusKey !== 'immediate') return false;
       if (inventoryFilter === 'prep' && v.statusKey !== 'prep') return false;
-      if (stockTypeFilter !== 'all' && v.stockType !== stockTypeFilter) return false;
+      if (!matchesStockType(v, stockTypeFilter)) return false;
+      if (stockTypeFilter === 'general' && !matchesFundType(v, fundTypeFilter)) return false;
 
       if (!query) return true;
       const statusKeyword = v.statusKey === 'prep' ? '상품화중' : '즉시출고';
@@ -1190,6 +1224,7 @@
   function resetInventoryFilters() {
     inventoryFilter = 'all';
     stockTypeFilter = 'all';
+    fundTypeFilter = 'all';
     searchQuery = '';
     els.inventorySearch.value = '';
     els.searchClear.hidden = true;
@@ -1199,6 +1234,10 @@
     els.stockTypeBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.stockType === 'all' ? 'true' : 'false');
     });
+    els.fundTypeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.fundType === 'all' ? 'true' : 'false');
+    });
+    if (els.fundRow) els.fundRow.hidden = true;
     renderInventory();
   }
 
@@ -1587,6 +1626,7 @@
       els.mHoldDays.value = state.holdDays === '' || state.holdDays == null ? '' : String(state.holdDays);
     }
     if (els.mWarranty) els.mWarranty.value = ['check', 'extended', 'basic', 'void'].includes(state.warrantyStatus) ? state.warrantyStatus : 'check';
+    if (els.mAccidentMemo) els.mAccidentMemo.value = state.marginAccidentMemo || '';
   }
 
   /* 매입 계산기 · 보증 상태 배지 */
@@ -1764,6 +1804,14 @@
       <div class="summary-row lease-row">
         <dt class="k">누적 리스료 <small>예상 보유 ${v.holdDays}일 · ${v.dailyLease > 0 ? `-${formatWon(v.dailyLease)}/일` : '월 리스료 미입력'}</small></dt>
         <dd class="v">${formatManValue(v.leaseCostWon / 10000)}</dd>
+      </div>`;
+    }
+    var memoText = String(state.marginAccidentMemo || '').trim();
+    if (memoText) {
+      breakdownHtml += `
+      <div class="summary-row memo-row">
+        <dt class="k">사고·수리 부위 메모</dt>
+        <dd class="v" style="white-space:normal;text-align:right">${escapeHtml(memoText)}</dd>
       </div>`;
     }
     els.marginBreakdown.innerHTML = breakdownHtml;
@@ -2638,6 +2686,20 @@
         els.stockTypeBtns.forEach((other) => {
           other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
         });
+        if (stockTypeFilter !== 'general') {
+          fundTypeFilter = 'all';
+          els.fundTypeBtns.forEach((other) => other.setAttribute('aria-pressed', other.dataset.fundType === 'all' ? 'true' : 'false'));
+        }
+        if (els.fundRow) els.fundRow.hidden = stockTypeFilter !== 'general';
+        renderInventory();
+      });
+    });
+    els.fundTypeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fundTypeFilter = btn.dataset.fundType || 'all';
+        els.fundTypeBtns.forEach((other) => {
+          other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+        });
         renderInventory();
       });
     });
@@ -2881,6 +2943,13 @@
         saveState();
       });
     });
+    if (els.mAccidentMemo) {
+      els.mAccidentMemo.addEventListener('input', () => {
+        state.marginAccidentMemo = els.mAccidentMemo.value.slice(0, MARGIN_MEMO_MAX);
+        updateMargin();
+        saveState();
+      });
+    }
 
     els.marginModeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2929,6 +2998,8 @@
         state.margin[key] = '';
         getMarginInput(key).value = '';
       });
+      state.marginAccidentMemo = '';
+      if (els.mAccidentMemo) els.mAccidentMemo.value = '';
       state.marginMode = 'cash';
       state.monthlyLease = '';
       state.holdDays = '30';

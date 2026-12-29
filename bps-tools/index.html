@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-final01">
+<html lang="ko" data-build="20261229-gold01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#061428">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 업무 툴</title>
@@ -412,6 +412,148 @@ html{ overscroll-behavior-y:contain; }
 @media print{ .apv{ display:none !important; } }
 </style>
 
+<style id="gold01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 gold01 · 미드나잇 네이비 + 샴페인 골드 B안 (bps-tools)
+   ① 홈 히어로: 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인 + 기존 라운드 전시장 사진(액자·캡션 없음)
+   ② 01 판매 · 02 매입 · 내 재고 관리: 통일 3px 샴페인 골드 헤어라인 + 좌상단 미니 배지(B안)
+      판매 = 슬레이트 #2F3E55 · 매입/재고 = 딥그린 #0F3D2E
+   ③ 일일 비용 합계 필 = 미드나잇 네이비 + 샴페인 골드 숫자
+   ④ 재고 종류 1줄 필터: 전체 · 데모 · 일반 · 랜/비딩 · 위탁 / 일반 선택 시 현금 · 할부 · 리스
+   ⑤ 인쇄(A4) 푸터: 7.5pt 미세 각인 Powered by Daniel's BPS Suite
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
+  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
+  --g-ice:#B7C7DD;
+  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
+}
+
+/* ───────── ① 공통: 3px 샴페인 골드 헤어라인 + 미니 배지 ───────── */
+#view-home .portal-card::before, #view-home .my-stock::before{
+  background:var(--g-hair) !important; height:3px; top:0;
+}
+#view-home .portal-card::after, #view-home .my-stock::after{
+  content:'판매'; position:absolute; top:3px; left:18px; z-index:3; pointer-events:none;
+  display:inline-flex; align-items:center; height:19px; padding:0 8px; border-radius:0 0 7px 7px;
+  font-size:9.5px; font-weight:800; letter-spacing:.07em; color:#F1EADB;
+  background:linear-gradient(180deg,#3A4B65,#2F3E55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 3px 7px rgba(10,20,35,.22);
+  border:0;
+}
+#view-home .portal-card.buy::after{ content:'매입'; background:linear-gradient(180deg,#17553F,#0F3D2E); }
+#view-home .my-stock::after{ content:'재고'; background:linear-gradient(180deg,#17553F,#0F3D2E); }
+@media (min-width:721px){
+  #view-home .portal-card{ padding-top:21px; }
+  #view-home .my-stock{ padding-top:21px; }
+  #view-home .portal-card::after, #view-home .my-stock::after{ height:17px; font-size:8.5px; left:16px; }
+}
+@media (max-width:720px){
+  #view-home .portal-card{ padding-top:22px; }
+  #view-home .my-stock{ padding-top:22px; }
+  #view-home .portal-card::after, #view-home .my-stock::after{ left:14px; }
+}
+
+/* ───────── ① 홈 히어로: 미드나잇 네이비 + 샴페인 골드 ───────── */
+.hero{
+  background:
+    radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.18) 0%, rgba(184,147,74,0) 56%),
+    linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  border:1px solid rgba(235,210,158,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 24px 50px -34px rgba(6,20,40,.72);
+}
+.hero::after{
+  content:''; position:absolute; left:0; right:0; top:0; height:2.5px; z-index:5; pointer-events:none;
+  background:var(--g-hair); border-radius:22px 22px 0 0;
+}
+.hero-shade{
+  background:
+    linear-gradient(90deg, rgba(6,20,40,.95) 0%, rgba(6,20,40,.86) 30%, rgba(6,20,40,.56) 48%, rgba(6,20,40,.16) 66%, rgba(6,20,40,.02) 84%, rgba(6,20,40,0) 100%),
+    linear-gradient(0deg, rgba(6,20,40,.42) 0%, rgba(6,20,40,0) 34%),
+    linear-gradient(180deg, rgba(6,20,40,.24) 0%, rgba(6,20,40,0) 22%);
+}
+.hero-kicker{ color:#E2C58A; }
+.hero-kicker .dot{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.16); }
+.hero h1{ color:#FFFFFF; }
+.hero-sub{ color:#B7C7DD; }
+.hero-tags span{ color:#F3E3BF; background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.36); }
+.hero-credit{ color:rgba(235,225,200,.62); }
+
+@media (max-width:767px){
+  .hero{
+    background:
+      radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
+      radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
+      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  }
+  .hero::after{ border-radius:20px 20px 0 0; height:2.5px; }
+  .hero .hero-thumb-m{ border:1px solid rgba(235,210,158,.36); box-shadow:0 10px 22px -14px rgba(0,0,0,.65); }
+}
+
+/* 01 판매 · 02 매입 상단 헤더: 2.5px 골드 헤어라인 */
+#view-sell .view-head, #view-buy .view-head{
+  border:1px solid rgba(235,210,158,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 20px 38px -30px rgba(6,20,40,.6);
+}
+#view-sell .view-head::before, #view-buy .view-head::before{
+  content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); z-index:2; pointer-events:none;
+}
+#view-sell .view-head .eyebrow::before{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.18); }
+#view-buy .view-head .eyebrow::before{ background:#EBD29E; box-shadow:0 0 0 4px rgba(235,210,158,.18); }
+#view-sell .view-head .eyebrow, #view-buy .view-head .eyebrow{ color:#E2C58A; }
+
+/* ───────── ② 포털 카드 · 내 재고 관리: 골드 포인트 ───────── */
+.portal-card .portal-no{ background:#FBF3E0; color:#7A5A1E; border:1px solid #EBD9B4; }
+.portal-card .portal-icon{ background:#FBF3E0; color:#8A6A2C; border:1px solid #EBD9B4; }
+.portal-card .portal-go{ color:#8A6A2C; }
+#view-home .my-stock .my-stock-title .card-ic{ background:#FBF3E0; color:#8A6A2C; border:1px solid #EBD9B4; }
+#view-home .my-stock .ms-stat.cost{
+  background:linear-gradient(180deg,#122B52,#08193A); border:1px solid rgba(235,210,158,.45); color:#E2C58A;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#view-home .my-stock .ms-stat.cost strong{ color:#F0D7A2; }
+
+/* ───────── ④ 재고 종류 1줄 필터 ───────── */
+.stock-type-row, .fund-row{ align-items:center; flex-wrap:nowrap; gap:6px; }
+.stock-type-row .filter-label, .fund-row .filter-label{ flex:none; padding-right:0; }
+.type-track{ display:flex; align-items:center; gap:4px; min-width:0; flex:1 1 auto; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.type-track::-webkit-scrollbar{ display:none; }
+.filter-row .type-pill, .filter-row .fund-pill{ height:30px; padding:0 9px; font-size:11.5px; gap:3px; flex:none; }
+.filter-row .type-pill .pill-count, .filter-row .fund-pill .pill-count{ font-size:9.5px; padding:1px 4px; }
+@media (max-width:400px){
+  .filter-row .type-pill, .filter-row .fund-pill{ padding:0 7px; font-size:11px; }
+  .stock-type-row, .fund-row{ gap:4px; }
+  .type-track{ gap:3px; }
+}
+@media (max-width:360px){
+  .stock-type-row .filter-label, .fund-row .filter-label{ font-size:10px; }
+  .filter-row .type-pill, .filter-row .fund-pill{ padding:0 6px; font-size:10.5px; }
+  .filter-row .type-pill .pill-count, .filter-row .fund-pill .pill-count{ font-size:9px; padding:1px 3px; }
+}
+.fund-row{ padding-top:8px; border-top:1px dashed var(--line-soft); }
+.fund-row[hidden]{ display:none !important; }
+.fund-row .filter-label{ color:#8A6A2C; }
+.fund-row .fund-pill[aria-pressed="true"]{ background:linear-gradient(180deg,#F6E7C4,#E2C58A); border-color:#C9A45C; color:#0A1D3A; }
+.fund-row .fund-pill[aria-pressed="true"] .pill-count{ background:rgba(10,29,58,.14); color:#0A1D3A; }
+
+/* ───────── ⑤ 화면·인쇄 미세 각인 ───────── */
+.site-wm{ font-size:9.5px; font-weight:600; color:#A1ACBC; letter-spacing:.01em; white-space:nowrap; }
+.print-wm{ display:none; }
+@media print{
+  .print-sheet .print-foot{ margin-top:5pt !important; padding-top:4pt !important; }
+  .print-sheet .print-wm{
+    display:block !important; margin:2pt 0 0; text-align:right;
+    font-size:7.5pt; font-weight:600; letter-spacing:.01em; color:#A1ACBC; line-height:1.15;
+  }
+  .print-sheet .ps-hero{ border-left-color:#B8934A !important; background:linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%) !important; }
+  .print-sheet .ps-eyebrow{ color:#B8934A !important; }
+  .print-sheet .ps-cust-k, .print-sheet .ps-cust-pill{ color:#EBD29E !important; }
+  .print-sheet .ps-cust-pill{ border-color:rgba(235,210,158,.6) !important; }
+  .print-sheet .ps-head{ background:linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%) !important; }
+  .print-sheet .ps-logo{ background:#F6E7C4 !important; color:#0A1D3A !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -652,12 +794,22 @@ html{ overscroll-behavior-y:contain; }
           </div>
           <div class="filter-row stock-type-row" role="group" aria-label="재고 종류 필터">
             <span class="filter-label">재고 종류</span>
-            <button class="filter-pill type-pill" type="button" data-stock-type="all" aria-pressed="true">전체</button>
-            <button class="filter-pill type-pill" type="button" data-stock-type="general" aria-pressed="false">일반매입<small class="pill-count" data-type-count="general">1</small></button>
-            <button class="filter-pill type-pill" type="button" data-stock-type="demo" aria-pressed="false">데모<small class="pill-count" data-type-count="demo">1</small></button>
-            <button class="filter-pill type-pill" type="button" data-stock-type="landing" aria-pressed="false">랜딩<small class="pill-count" data-type-count="landing">1</small></button>
-            <button class="filter-pill type-pill" type="button" data-stock-type="bidding" aria-pressed="false">비딩<small class="pill-count" data-type-count="bidding">0</small></button>
-            <button class="filter-pill type-pill" type="button" data-stock-type="lease" aria-pressed="false">리스승계<small class="pill-count" data-type-count="lease">1</small></button>
+            <div class="type-track" id="typeTrack">
+              <button class="filter-pill type-pill" type="button" data-stock-type="all" aria-pressed="true">전체</button>
+              <button class="filter-pill type-pill" type="button" data-stock-type="demo" aria-pressed="false">데모<small class="pill-count" data-type-count="demo">1</small></button>
+              <button class="filter-pill type-pill" type="button" data-stock-type="general" aria-pressed="false">일반<small class="pill-count" data-type-count="general">2</small></button>
+              <button class="filter-pill type-pill" type="button" data-stock-type="landing" aria-pressed="false">랜/비딩<small class="pill-count" data-type-count="landing">1</small></button>
+              <button class="filter-pill type-pill" type="button" data-stock-type="consign" aria-pressed="false">위탁<small class="pill-count" data-type-count="consign">0</small></button>
+            </div>
+          </div>
+          <div class="filter-row fund-row" id="fundRow" role="group" aria-label="일반 재고 구매 방식" hidden>
+            <span class="filter-label">일반</span>
+            <div class="type-track">
+              <button class="filter-pill fund-pill" type="button" data-fund-type="all" aria-pressed="true">전체</button>
+              <button class="filter-pill fund-pill" type="button" data-fund-type="cash" aria-pressed="false">현금<small class="pill-count" data-fund-count="cash">1</small></button>
+              <button class="filter-pill fund-pill" type="button" data-fund-type="installment" aria-pressed="false">할부<small class="pill-count" data-fund-count="installment">0</small></button>
+              <button class="filter-pill fund-pill" type="button" data-fund-type="lease" aria-pressed="false">리스<small class="pill-count" data-fund-count="lease">2</small></button>
+            </div>
           </div>
           <div class="inv-meta-row">
             <span class="sample-badge">
@@ -986,6 +1138,15 @@ html{ overscroll-behavior-y:contain; }
               </label>
             </div>
           </div>
+          <div class="ig">
+            <div class="ig-label">사고 · 수리 부위</div>
+            <div class="margin-fields">
+              <label class="field full">
+                <span>사고·수리 부위 메모 (선택)</span>
+                <input id="mAccidentMemo" type="text" maxlength="80" autocomplete="off" placeholder="예: 보닛 교환 · 앞범퍼 도색 · 휠기스 1개">
+              </label>
+            </div>
+          </div>
         </section>
 
         <!-- 03 · 보증 상태 · 금융 유형 -->
@@ -1131,6 +1292,7 @@ html{ overscroll-behavior-y:contain; }
 
     <footer class="site-foot no-print">
       <span>인천 BPS 업무 툴 · 샘플 버전</span>
+      <span class="site-wm">Powered by Daniel's BPS Suite</span>
       <span>
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
         각자 입력한 정보는 본인 기기에만 저장
@@ -1454,6 +1616,7 @@ html{ overscroll-behavior-y:contain; }
     <span>인천 BPS · INCHEON BPS</span>
     <span id="printManager">담당 전영진 · 010-4083-3205</span>
   </footer>
+  <p class="print-wm">Powered by Daniel's BPS Suite</p>
 </section>
 
 <!-- A4 견적서 인앱 미리보기 -->
@@ -1508,7 +1671,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-final01';
+  var BUILD = '20261229-gold01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

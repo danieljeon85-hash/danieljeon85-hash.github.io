@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-final01">
+<html lang="ko" data-wide data-build="20261229-gold01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#061428">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -854,6 +854,23 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 @media print{ .apv, .syncbtn, .filterbtn, .miniq{ display:none !important; } }
 </style>
 
+<style id="gold01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 gold01 · bps/sales
+   · 모바일 차량 상세 히어로: 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인
+   · 화면 하단·A4 출력물 미세 각인: Powered by Daniel's BPS Suite
+   ═══════════════════════════════════════════════════════════════════ */
+.dbs-wm{ margin:14px 0 2px; text-align:center; font-size:10px; font-weight:600; letter-spacing:.01em; color:#A1ACBC; }
+@media (max-width:680px){
+  .vd-hero{
+    background:
+      linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%) top/100% 2.5px no-repeat,
+      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  }
+}
+@media print{ .dbs-wm{ display:none !important; } }
+</style>
+
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -1252,6 +1269,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   <p class="hint" style="text-align:center">이 앱은 영진님 전용 미니앱이에요 · 저장값은 모두 <b>bpss:</b> 네임스페이스에 저장되며 기존 앱 저장값은 건드리지 않아요. <span class="savedflash" id="setSaved">저장됨</span></p>
     </section>
 
+  <p class="dbs-wm">Powered by Daniel's BPS Suite</p>
 </div>
 
 <!-- ================= 탭바 ================= -->
@@ -2270,6 +2288,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       'tr.sep td{border-top:1px solid #E5E8EB}tr.total td{border-top:2px solid #191F28;padding-top:5px;font-size:10.8pt;font-weight:800}' +
       '.big{font-size:14pt;font-weight:800;color:#1D64D8;margin:4px 0 2px}.badge{display:inline-block;font-size:7.5pt;font-weight:700;padding:1px 6px;border-radius:99px;background:#F2F4F6;color:#5A6675;margin-left:5px;vertical-align:2px}' +
       '.note{font-size:8pt;color:#6B7684;line-height:1.45;margin-top:6px}.sign{margin-top:10px;border-top:1px solid #DDE2E8;padding-top:7px;font-size:8.8pt;line-height:1.4}.sign b{font-size:10pt}' +
+      '.pdf-wm{margin:3px 0 0;text-align:right;font-size:7.5pt;font-weight:600;letter-spacing:.01em;color:#A1ACBC;line-height:1.2}' +
       /* 차량 요약 문서(모든 섹션 펼침) 전용 밀도 규칙 — 1장 강제 */
       '.doc-veh .top{padding-bottom:6px;margin-bottom:7px}.doc-veh h1{font-size:14pt}.doc-veh .lead{margin-bottom:6px}' +
       '.doc-veh .box{padding:6px 10px;margin-bottom:5px}.doc-veh .box h2{font-size:9pt;margin:0 0 3px}' +
@@ -2284,7 +2303,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   function docShell(title, body, printBtn, extraClass) {
     return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + docCss() + '</style></head><body' + (extraClass ? ' class="' + extraClass + '"' : '') + '>' +
       (printBtn ? '<div class="prtbar"><button type="button" class="prt" onclick="window.print()">인쇄 / PDF 저장</button><span class="prttip">PC는 인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</span></div>' : '') +
-      '<div class="page">' + body + '</div></body></html>';
+      '<div class="page">' + body + '<p class="pdf-wm">Powered by Daniel\'s BPS Suite</p></div></body></html>';
   }
   function docTop(sub, date) {
     var mgr = [settings.mgrName, settings.mgrPhone].filter(Boolean).join(' · ');
@@ -3912,7 +3931,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-final01';
+  var BUILD = '20261229-gold01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

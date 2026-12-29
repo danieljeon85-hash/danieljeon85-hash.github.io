@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-final01" data-scope="inc" data-role="exec">
+<html lang="ko" data-build="20261229-gold01" data-scope="inc" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#061428">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 운영 현황</title>
@@ -1440,6 +1440,141 @@ html[data-role="lead"] .foot{order:12}
   .v small{font-size:11px}
 }
 </style>
+
+<style id="gold01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 gold01 · 미드나잇 네이비 + 샴페인 골드 럭셔리 스킨 (bps-exec)
+   · 히어로: 미드나잇 네이비 그라데이션 + 2.5px 샴페인 골드 헤어라인 + 골드 '운영 현황'
+   · 전시장 사진: 기존 스타일 그대로 (데스크톱 풀블리드 · 모바일 우측 라운드 썸네일 / 금색 액자·캡션 없음)
+   · KPI: 미드나잇 네이비 럭셔리 카드 · 예상 순마진 순백(#FFFFFF) 발광 + 샴페인 골드 라벨 (#E2C58A)
+   · 시그니처 칩: daniel-avatar.jpg 20px + Built by 전영진 · 인천 BPS
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
+  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
+  --g-ice:#B7C7DD; --g-ice-dim:#8FA3BF;
+  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
+}
+
+/* ── 히어로 ── */
+.hero{
+  background:
+    radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
+    radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
+    linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  border:1px solid rgba(235,210,158,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 30px 56px -30px rgba(6,20,40,.62), 0 2px 4px rgba(6,20,40,.10);
+}
+.hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); z-index:4; pointer-events:none; }
+.hero-topwrap::after{
+  background:
+    linear-gradient(90deg, rgba(6,20,40,.96) 0%, rgba(6,20,40,.90) 17%, rgba(6,20,40,.72) 24%, rgba(6,20,40,.36) 31%, rgba(6,20,40,.08) 38%, rgba(6,20,40,0) 46%),
+    linear-gradient(180deg, rgba(6,20,40,.22) 0%, rgba(6,20,40,0) 30%, rgba(6,20,40,.14) 72%, rgba(6,20,40,.74) 100%);
+}
+.hero-kicker{ color:#E2C58A; }
+.hero-kicker i{ background:#EBD29E; box-shadow:0 0 12px rgba(235,210,158,.9), 0 0 0 4px rgba(235,210,158,.14); }
+.hero-brand{ color:#8FA3BF; }
+.hero h1{ color:#FFFFFF; }
+.hero h1 .gold{ color:#F0D7A2; }
+.hero-sub{ color:#B7C7DD; }
+.hero-sub b{ color:#E8EEF7; }
+
+/* 시그니처 칩 — 작고 은은한 출처 각인 */
+.sig-chip{
+  display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px 0 3px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(235,210,158,.36);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  font-size:10.5px; font-weight:700; letter-spacing:.01em; color:#F3E3BF; white-space:nowrap; line-height:1;
+  text-shadow:none;
+}
+.sig-chip img{ width:20px; height:20px; border-radius:50%; object-fit:cover; object-position:center 26%; display:block; background:#fff;
+  box-shadow:0 0 0 1.5px rgba(235,210,158,.6); }
+
+/* ── 히어로 하단 컨트롤 띠 ── */
+.hero-foot{ background:rgba(4,14,30,.62); border-top:1px solid rgba(235,210,158,.18); }
+.hero-foot .seg, .hero-foot .mnav{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.28); }
+.hero-foot .seg button{ color:#B7C7DD; }
+.hero-foot .seg button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F6E7C4 0%,#E2C58A 48%,#C9A45C 100%); color:#0A1D3A;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 6px 14px -6px rgba(201,164,92,.7);
+}
+.hero-foot .mnav b{ color:#FFFFFF; }
+.hero-foot .mnav button{ color:#EBD29E; }
+.hero-foot .mnav button:hover:not(:disabled){ background:rgba(235,210,158,.14); }
+.year-sel{ color:#F3E3BF; }
+.year-sel:focus-visible{ outline:2px solid #EBD29E; }
+.hbtn.light{
+  background:linear-gradient(180deg,#F6E7C4 0%,#E2C58A 46%,#C9A45C 100%); color:#0A1D3A;
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 10px 22px -10px rgba(201,164,92,.85);
+}
+.hbtn.light:hover{ background:linear-gradient(180deg,#FBEFD3 0%,#EBD29E 46%,#D3B069 100%); }
+.hbtn.obsidian{ background:#0B1526; color:#F3E3BF; border:1px solid rgba(235,210,158,.55); box-shadow:0 6px 14px -10px rgba(0,0,0,.85); }
+.hbtn.obsidian:hover{ background:#12203A; }
+.hbtn.obsidian svg{ color:#EBD29E; }
+
+/* ── KPI 스트립: 미드나잇 네이비 럭셔리 카드 ── */
+.kpi{
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(184,147,74,.13) 0%, rgba(184,147,74,0) 60%),
+    linear-gradient(160deg,#0C2244 0%,#061428 100%);
+  border:1px solid rgba(235,210,158,.20); color:#F4F8FF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 18px 30px -24px rgba(6,20,40,.55);
+}
+.kpi::before{ background:rgba(235,210,158,.35); height:2.5px; }
+.kpi.lead{
+  border-color:rgba(235,210,158,.46);
+  background:
+    radial-gradient(75% 130% at 100% 0%, rgba(235,210,158,.22) 0%, rgba(235,210,158,0) 58%),
+    radial-gradient(50% 110% at 0% 100%, rgba(29,78,140,.42) 0%, rgba(29,78,140,0) 62%),
+    linear-gradient(150deg,#12305C 0%,#08193A 55%,#061428 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 24px 40px -24px rgba(6,20,40,.7), 0 0 0 1px rgba(235,210,158,.10);
+}
+.kpi.lead::before{ height:2.5px; background:var(--g-hair); }
+.kpi .kpi-ic{ background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.34); color:#EBD29E; }
+.kpi .kpi-lbl{ color:#E2C58A; }
+.kpi .kpi-val{ color:#FFFFFF; }
+.kpi .kpi-val small{ color:#DCE6F3; }
+.kpi .kpi-val.orange, .kpi .kpi-val.pos, .kpi .kpi-val.amb{ color:#FFFFFF; text-shadow:0 0 24px rgba(235,210,158,.35), 0 0 2px rgba(255,255,255,.45); }
+.kpi .kpi-val.neg{ color:#FCA5A5; text-shadow:0 0 20px rgba(252,165,165,.30); }
+.kpi.lead .kpi-val{ font-size:37px; font-weight:600; color:#FFFFFF; text-shadow:0 0 28px rgba(235,210,158,.42), 0 0 3px rgba(255,255,255,.55); }
+.kpi.lead .kpi-val small{ font-size:17px; color:#F3E3BF; }
+.kpi .kpi-sub{ color:#B7C7DD; }
+.kpi .kpi-sub b{ color:#E8EEF7; }
+.kpi .kpi-state, .kpi .kpi-state.orange, .kpi .kpi-state.pos{ background:linear-gradient(180deg,#F6E7C4,#D9B878); color:#0A1D3A; border:1px solid rgba(255,255,255,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.55); }
+.kpi .kpi-state.neg, .kpi .kpi-state.amb{ background:rgba(252,165,165,.18); color:#FECACA; border:1px solid rgba(252,165,165,.4); }
+.kpi .kpi-badge, .kpi .kpi-badge.orange, .kpi .kpi-badge.cool, .kpi .kpi-badge.info, .kpi .kpi-badge.up{ color:#EBD29E; background:rgba(235,210,158,.11); border:1px solid rgba(235,210,158,.36); }
+.kpi .kpi-badge.down, .kpi .kpi-badge.warn, .kpi .kpi-badge.amb{ color:#FECACA; background:rgba(252,165,165,.12); border:1px solid rgba(252,165,165,.32); }
+.kpi .kpi-vbox.orange{ background:rgba(235,210,158,.08); border:1px solid rgba(235,210,158,.30); }
+.kpi .kpi-vbox.neg{ background:rgba(252,165,165,.09); border:1px solid rgba(252,165,165,.30); }
+.kpi .kpi-tint{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.22); color:#B7C7DD; }
+.kpi .kpi-tint.neg{ background:rgba(252,165,165,.12); border-color:rgba(252,165,165,.3); color:#FECACA; }
+
+/* ── 모바일/태블릿: 미드나잇 네이비 + 우측 라운드 썸네일 (기존 스타일) ── */
+@media (max-width:1023px){
+  .hero{
+    background:
+      radial-gradient(70% 150% at 100% 0%, rgba(184,147,74,.20) 0%, rgba(184,147,74,0) 56%),
+      radial-gradient(60% 130% at 0% 100%, rgba(29,78,140,.26) 0%, rgba(29,78,140,0) 62%),
+      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  }
+  .hero-brand{ display:none; }
+  .sig-chip{ height:22px; font-size:9.5px; padding:0 8px 0 2px; gap:5px; }
+  .sig-chip img{ width:18px; height:18px; }
+  .hero-thumb-m{ border:1px solid rgba(235,210,158,.36); box-shadow:0 10px 22px -14px rgba(0,0,0,.65); }
+  .hero-foot{ background:transparent; border-top:0; }
+  .hero-foot .mnav, .hero-foot .seg{ background:rgba(255,255,255,.06); border:1px solid rgba(235,210,158,.28); }
+  .hero-foot .hbtn.light{ border:1px solid rgba(255,255,255,.4); }
+  .kpi .kpi-val{ font-size:20px; }
+  .kpi.lead .kpi-val{ font-size:21px; }
+}
+
+@media print{
+  .sig-chip{ display:none !important; }
+  .hero::before{ height:2px !important; }
+  .kpi .kpi-val, .kpi.lead .kpi-val{ text-shadow:none !important; }
+}
+</style>
 </head>
 <body>
 
@@ -1456,8 +1591,9 @@ html[data-role="lead"] .foot{order:12}
         <div class="hero-top">
           <span class="hero-kicker"><i></i>월간 운영 현황</span>
           <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
+          <span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span>
         </div>
-        <h1>인천 BPS 운영 현황</h1>
+        <h1>인천 BPS <span class="gold">운영 현황</span></h1>
         <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</span><span class="hs-short">2026년 12월 · 4개 지점 · 매입·판매·결재</span></p>
       </div>
       <img class="hero-thumb-m" src="assets/branch-incheon.webp" alt="" aria-hidden="true" decoding="async">
@@ -1851,7 +1987,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-final01';
+var BUILD = '20261229-gold01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();

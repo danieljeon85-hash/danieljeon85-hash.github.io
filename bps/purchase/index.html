@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-final01">
+<html lang="ko" data-wide data-build="20261229-gold01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#061428">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1972,6 +1972,30 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 }
 </style>
 
+<style id="gold01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 gold01 · bps/purchase
+   · CAD 도면 상태 버튼: 정상/덴트/도색/교환 · 뼈대 정상/사고 = 클릭 도구
+   · 모바일 매입 히어로: 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인
+   · 화면 하단·A4 출력물 미세 각인: Powered by Daniel's BPS Suite
+   ═══════════════════════════════════════════════════════════════════ */
+.dbs-wm{ margin:14px 0 2px; text-align:center; font-size:10px; font-weight:600; letter-spacing:.01em; color:#A1ACBC; }
+@media (max-width:720px){
+  .s1-navy{
+    background:
+      linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%) top/100% 2.5px no-repeat,
+      linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  }
+}
+.dg-legend .dg-lgp{ cursor:pointer; -webkit-appearance:none; appearance:none; transition:box-shadow .15s, transform .1s; }
+.dg-legend .dg-lgp:active{ transform:scale(.96); }
+.dg-legend .dg-lgp.on{ box-shadow:0 0 0 2px #fff, 0 0 0 4px currentColor; font-weight:850; }
+.dg-legend .dg-lgp.n.on{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #64748B; }
+.dg-legend .dg-lgp:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
+.dg-lghint{ color:#334155; font-weight:800; }
+@media print{ .dbs-wm{ display:none !important; } }
+</style>
+
 </head>
 <body>
 
@@ -3206,7 +3230,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
                       <div class="dg-pins" id="dgPinsFrame"></div>
                     </div>
                   </div>
-                  <div class="dg-legend" id="dgLegend"></div>
+                  <div class="dg-legend" id="dgLegend" role="group" aria-label="도면에 표시할 상태 선택"></div>
                   <div class="dg-sumrow">
                     <span class="dg-sumk" id="dgSumK">선택 <em>0건</em></span>
                     <span class="dg-sumchips" id="dgSumChips"></span>
@@ -3697,6 +3721,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   <p class="hint" style="text-align:center">새 차량을 시작할 때도 위 기본값과 프리셋이 자동으로 채워집니다.</p>
     </section>
 
+  <p class="dbs-wm">Powered by Daniel's BPS Suite</p>
 </main>
 
 <!-- 하단 단계 탭바 제거 — 상담 흐름 단일 페이지(bundle01) -->
@@ -7231,11 +7256,12 @@ function printDocHtml(title, bodyHtml){
     + '.kv.byyear{table-layout:fixed}.kv.byyear th,.kv.byyear td{font-size:9.2px;padding:2.3px 5px}.kv.byyear th:nth-child(1){width:11%}.kv.byyear th:nth-child(2){width:17%}.kv.byyear th:nth-child(3){width:40%}.kv.byyear th:nth-child(4){width:32%}.kv.byyear th{width:auto}'
     + '.big{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.big div{flex:1 1 110px;border:1px solid #CBD2DA;border-radius:7px;padding:4px 7px}.big span{display:block;font-size:8.5px;color:#555;line-height:1.3}.big b{font-size:13px;line-height:1.3}'
     + 'p{margin:2px 0 4px;font-size:9.8px}.note{color:#555;font-size:8.6px;margin-top:5px;line-height:1.4}'
+    + '.pdf-wm{margin:4px 0 0;text-align:right;font-size:7.5pt;font-weight:600;letter-spacing:.01em;color:#A1ACBC;line-height:1.2}'
     + '.doc-form{font-size:13px;line-height:2}.doc-form h1{font-size:19px;margin-bottom:10px}.doc-form h2{font-size:13px;margin:16px 0 6px}.doc-form p{margin:4px 0;font-size:13px;line-height:1.9}'
     + '@media print{.prtbar{display:none !important}.sheet{padding:0;max-width:none}tr,.big div,table{break-inside:avoid}}';
   return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + css + '</style></head><body>'
     + '<div class="prtbar"><button type="button" class="prt" onclick="window.print()">인쇄 / PDF 저장</button><span class="prttip">PC는 인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</span></div>'
-    + '<div class="sheet">' + bodyHtml + '</div></body></html>';
+    + '<div class="sheet">' + bodyHtml + '<div class="pdf-wm">Powered by Daniel\'s BPS Suite</div></div></body></html>';
 }
 function downloadPrint(filename, html){
   /* 웹(GitHub Pages): 새 창에 A4 문서를 띄워 「인쇄 / PDF 저장」 버튼(window.print)으로 바로 인쇄·PDF 저장.
@@ -11702,6 +11728,10 @@ function boot(){
     if (!state.dg.panel || typeof state.dg.panel !== 'object') state.dg.panel = {};
     if (!state.dg.frame || typeof state.dg.frame !== 'object') state.dg.frame = {};
     if (state.dg.tab !== 'frame') state.dg.tab = 'panel';
+    /* 2026-12-29 gold01 · 클릭 도구 방식: 상태(붓) 고르고 → 도면 점 탭 */
+    if (!state.dg.brush || typeof state.dg.brush !== 'object') state.dg.brush = { panel: 2, frame: 1 };
+    if (typeof state.dg.brush.panel !== 'number') state.dg.brush.panel = 2;
+    if (typeof state.dg.brush.frame !== 'number') state.dg.brush.frame = 1;
   }
   function dgFrameHits() { dgInit(); return DG_FRAME.filter(function (f) { return !!state.dg.frame[f.id]; }); }
   function dgPanelHits() { dgInit(); return DG_PANEL.filter(function (p) { return (Number(state.dg.panel[p.id]) || 0) > 0; }); }
@@ -11780,9 +11810,15 @@ function boot(){
     }
     var lg = $('#dgLegend');
     if (lg) {
+      var bp = state.dg.brush.panel, bf = state.dg.brush.frame;
+      var bs = function (cls, val, on, txt) {
+        return '<button type="button" class="dg-lgp ' + cls + (on ? ' on' : '') + '" data-dg-brush="' + val + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i>' + txt + '</button>';
+      };
       lg.innerHTML = tab === 'panel'
-        ? '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp d"><i></i>덴트</span><span class="dg-lgp p"><i></i>도색</span><span class="dg-lgp s"><i></i>교환</span><span class="dg-lghint">탭 = 정상→덴트→도색→교환</span>'
-        : '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp x"><i></i>사고 (뼈대 손상)</span><span class="dg-lghint">탭 = 사고 표시 / 해제</span>';
+        ? bs('n', 0, bp === 0, '정상') + bs('d', 1, bp === 1, '덴트') + bs('p', 2, bp === 2, '도색') + bs('s', 3, bp === 3, '교환')
+          + '<span class="dg-lghint">① 상태 고르고 → ② 도면 점 탭</span>'
+        : bs('n', 0, bf === 0, '정상') + bs('x', 1, bf === 1, '사고 (뼈대 손상)')
+          + '<span class="dg-lghint">① 상태 고르고 → ② 도면 점 탭</span>';
     }
     var sk = $('#dgSumK'), sc = $('#dgSumChips');
     var total = pHits.length + fHits.length;
@@ -11795,13 +11831,25 @@ function boot(){
     }
     var acc = $('#dgAccCnt'); if (acc) acc.textContent = total;
   }
+  function dgPickBrush(brush) {
+    dgInit();
+    var b = Math.max(0, Math.min(3, Number(brush) || 0));
+    if (state.dg.tab === 'frame') state.dg.brush.frame = b > 0 ? 1 : 0;
+    else state.dg.brush.panel = b;
+    renderDiag();
+  }
   function dgCycle(kind, id) {
     dgInit();
-    if (kind === 'frame') { if (state.dg.frame[id]) delete state.dg.frame[id]; else state.dg.frame[id] = 1; }
-    else {
-      var n = (Number(state.dg.panel[id]) || 0);
-      n = (n + 1) % 4;
-      if (n === 0) delete state.dg.panel[id]; else state.dg.panel[id] = n;
+    if (kind === 'frame') {
+      var bf = state.dg.brush.frame;
+      if (bf === 1) { if (state.dg.frame[id]) delete state.dg.frame[id]; else state.dg.frame[id] = 1; }
+      else delete state.dg.frame[id];
+    } else {
+      var bp = state.dg.brush.panel;
+      var cur = Number(state.dg.panel[id]) || 0;
+      /* 고른 상태로 칠하기 · 이미 같은 상태면 다시 탭 시 정상으로 */
+      if (bp === 0 || cur === bp) delete state.dg.panel[id];
+      else state.dg.panel[id] = bp;
     }
     renderDiag();
   }
@@ -11810,7 +11858,9 @@ function boot(){
     root.addEventListener('click', function (ev) {
       var tabBtn = ev.target.closest ? ev.target.closest('.dg-tab') : null;
       if (tabBtn) { dgInit(); state.dg.tab = tabBtn.getAttribute('data-dg-tab') === 'frame' ? 'frame' : 'panel'; renderDiag(); return; }
-      if (ev.target.closest && ev.target.closest('#dgReset')) { dgInit(); state.dg = { tab: state.dg.tab, panel: {}, frame: {} }; renderDiag(); return; }
+      if (ev.target.closest && ev.target.closest('#dgReset')) { dgInit(); state.dg = { tab: state.dg.tab, panel: {}, frame: {}, brush: state.dg.brush }; renderDiag(); return; }
+      var br = ev.target.closest ? ev.target.closest('[data-dg-brush]') : null;
+      if (br) { dgPickBrush(br.getAttribute('data-dg-brush')); return; }
       var hit = ev.target.closest ? ev.target.closest('[data-dg-kind]') : null;
       if (hit) { dgCycle(hit.getAttribute('data-dg-kind'), hit.getAttribute('data-dg-id')); return; }
     });
@@ -11855,7 +11905,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-final01';
+  var BUILD = '20261229-gold01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

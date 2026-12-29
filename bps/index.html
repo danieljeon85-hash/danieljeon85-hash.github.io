@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-bundle01">
+<html lang="ko" data-build="20261229-gold01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#061428">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -261,6 +261,89 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
   transition:opacity .18s, transform .18s}
 .ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 gold01 · 미드나잇 네이비 + 샴페인 골드 럭셔리 스킨 (bps/ 허브)
+   · 상단 바: 미드나잇 네이비 + 2.5px 샴페인 골드 헤어라인 + 골드 BPS 마크
+   · 3기둥(01 매입 · 02 판매 · 03 현황·케어): 미드나잇 네이비 그라데이션 + 3px 골드 헤어라인
+     + 전시장 실사 크롭 텍스처 + 골드 칩(인천 BPS CRM)
+   · 복사 바 버튼: 상단 2.5px 골드 헤어라인
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --g-navy-900:#061428; --g-navy-800:#0A1D3A; --g-navy-700:#0E274A;
+  --g-gold-700:#B8934A; --g-gold-500:#C9A45C; --g-gold-300:#EBD29E; --g-gold-200:#E2C58A; --g-gold-100:#F0D7A2;
+  --g-ice:#B7C7DD;
+  --g-hair:linear-gradient(90deg,#B8934A 0%,#EBD29E 42%,#C9A45C 78%,#B8934A 100%);
+}
+/* ── 상단 바 ── */
+.appbar{
+  background:linear-gradient(135deg,#061428 0%,#0A1D3A 48%,#0E274A 100%);
+  border-bottom:1px solid rgba(235,210,158,.22);
+}
+.appbar::after{ content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); pointer-events:none; }
+.bpsmark{ background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.55); color:#EBD29E; }
+.appbar h1{ color:#FFFFFF; }
+.who-badge{ color:#EBD29E; background:rgba(255,255,255,.05); border:1px solid rgba(235,210,158,.45); }
+
+/* ── 3기둥 ── */
+.pillar{
+  border:1px solid rgba(235,210,158,.24); color:#F4F8FF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 28px 46px -26px rgba(6,20,40,.62);
+  background:linear-gradient(135deg,#061428 0%,#0A1D3A 46%,#0E274A 100%);
+}
+.pillar::before{ content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--g-hair); z-index:3; pointer-events:none; }
+.pillar .p-lines{ display:none; }
+.pillar .p-bg{ background-image:url('assets/branch-incheon.webp'); background-size:cover; background-repeat:no-repeat; }
+
+.pillar.p-buy{ background:linear-gradient(135deg,#061428 0%,#0A1D3A 50%,#0B2246 100%); }
+.p-buy .p-bg{ background-position:center 62%; opacity:.72; }
+.p-buy .p-veil{
+  background:
+    linear-gradient(90deg, #061428 0%, #061428 30%, rgba(6,20,40,.92) 44%, rgba(6,20,40,.56) 66%, rgba(6,20,40,.30) 100%),
+    linear-gradient(0deg, rgba(6,20,40,.55) 0%, rgba(6,20,40,0) 38%);
+}
+.pillar.p-sale{
+  background:linear-gradient(135deg,#0B2142 0%,#12305C 55%,#173A6C 100%);
+  border-color:rgba(235,210,158,.34);
+}
+.p-sale .p-bg{ background-position:center 38%; opacity:.95; filter:saturate(1.05) brightness(1.04); }
+.p-sale .p-veil{
+  background:
+    linear-gradient(90deg, rgba(11,33,66,.97) 0%, rgba(11,33,66,.93) 30%, rgba(12,36,72,.80) 46%, rgba(12,36,72,.40) 68%, rgba(10,30,60,.16) 100%),
+    linear-gradient(0deg, rgba(8,24,48,.72) 0%, rgba(8,24,48,0) 46%),
+    linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 30%);
+}
+.pillar.p-care{ background:linear-gradient(135deg,#061428 0%,#0A1D3A 46%,#0E274A 100%); }
+.p-care .p-bg{ background-position:center 80%; opacity:.44; filter:saturate(.7); }
+.p-care .p-veil{
+  background:
+    linear-gradient(105deg, #061428 0%, #071a34 40%, rgba(10,29,58,.84) 64%, rgba(14,39,74,.42) 100%),
+    linear-gradient(0deg, rgba(6,20,40,.6) 0%, rgba(6,20,40,0) 45%);
+}
+
+.pillar .p-title{ color:#FFFFFF; text-shadow:0 2px 22px rgba(0,0,0,.4); }
+.pillar .p-sub{ color:#B7C7DD; text-shadow:none; }
+.pillar .p-num{ background:rgba(235,210,158,.10); border:1px solid rgba(235,210,158,.55); color:#EBD29E; }
+.pillar .p-go{ background:rgba(255,255,255,.07); border:1px solid rgba(235,210,158,.42); color:#EBD29E; }
+.pillar .chip{ background:rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.18); color:#E8EEF7;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.pillar .chip:active{ background:rgba(255,255,255,.16); }
+.pillar .chip.chip-crm{
+  background:linear-gradient(180deg,#F6E7C4 0%,#E2C58A 48%,#C9A45C 100%); border-color:rgba(255,255,255,.3);
+  color:#0A1D3A; font-weight:800; box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.p-buy .p-main:focus-visible, .p-buy .chip:focus-visible,
+.p-sale .p-main:focus-visible, .p-sale .chip:focus-visible,
+.p-care .p-main:focus-visible, .p-care .chip:focus-visible{ outline:2px solid #EBD29E; outline-offset:2px; }
+
+/* ── 복사 바 ── */
+.cbtn{ position:relative; overflow:hidden; }
+.cbtn::before{ content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:var(--g-hair); pointer-events:none; }
+.cbtn.c-new{ background:#fff; color:#0A1D3A; border:1px solid #DCE3ED; box-shadow:0 12px 22px -18px rgba(11,31,58,.4); }
+.cbtn.c-mgr{ background:linear-gradient(180deg,#0E274A 0%,#061428 100%); color:#FFFFFF; border:1px solid rgba(235,210,158,.34); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+.cbtn.c-cust{ background:linear-gradient(180deg,#3B4C66 0%,#2A3A52 100%); color:#F1F5FA; border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.copybar{ border-color:#DCE3ED; }
+
 </style>
 </head>
 <body>
@@ -315,6 +398,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     </article>
 
     <article class="pillar p-care">
+      <span class="p-bg" aria-hidden="true"></span>
+      <span class="p-veil" aria-hidden="true"></span>
       <span class="p-lines" aria-hidden="true"></span>
       <a class="p-main" href="./pipeline/">
         <span class="p-num">03</span>
@@ -539,7 +624,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-bundle01';
+  var BUILD = '20261229-gold01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
