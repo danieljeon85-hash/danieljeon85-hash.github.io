@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-toolscarry01">
+<html lang="ko" data-build="20261229-toolsfinal01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,6 +61,8 @@ html{ overscroll-behavior-y:contain; }
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 10v4.5M12 17.6h.01"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.3 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.2 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -132,7 +134,7 @@ html{ overscroll-behavior-y:contain; }
             <span class="portal-icon"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg></span>
           </span>
           <span class="portal-title">판매</span>
-          <span class="portal-desc">내 재고 관리 · 간이 견적서<br>A4 인쇄 · PDF</span>
+          <span class="portal-desc">재고표 · 간이 견적서<br>A4 인쇄 · PDF</span>
           <span class="portal-foot">
             <span class="portal-meta">샘플 재고 4대</span>
             <span class="portal-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
@@ -151,6 +153,56 @@ html{ overscroll-behavior-y:contain; }
           </span>
         </button>
       </div>
+
+      <section class="my-stock" id="myStockBar" aria-labelledby="myStockTitle">
+        <div class="my-stock-head">
+          <div class="my-stock-title">
+            <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg></span>
+            <div>
+              <span class="eyebrow">MY STOCK</span>
+              <h3 id="myStockTitle">내 재고 관리</h3>
+            </div>
+          </div>
+          <div class="my-stock-actions">
+            <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+              주간 재고 보고 복사
+            </button>
+            <button class="ghost-btn go-btn" type="button" data-open-inventory>
+              재고 관리 보기
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </div>
+        <ul class="my-stock-stats" id="myStockStats" aria-label="내 재고 요약">
+          <li class="ms-stat"><span>보유</span> <strong id="msHold">4</strong><em>대</em></li>
+          <li class="ms-stat" id="msOver60Wrap"><span>60일↑</span> <strong id="msOver60">1</strong><em>대</em></li>
+          <li class="ms-stat" id="msAdjustWrap"><span>조정 권고</span> <strong id="msAdjust">1</strong><em>대</em></li>
+          <li class="ms-stat cost"><span>일일 비용 합계</span> <strong id="msDaily">-156,000원</strong></li>
+        </ul>
+        <div class="ad-board" id="adBoard" aria-labelledby="adBoardTitle">
+          <div class="ad-board-head">
+            <strong class="ad-board-title" id="adBoardTitle">내 광고 현황 <span>(4대장 기준)</span></strong>
+            <span class="ad-platforms">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
+          </div>
+          <ul class="ad-stats" aria-label="내 광고 현황 요약">
+            <li class="ad-stat live"><span>광고 중</span> <strong id="adLive">3</strong><em>대</em></li>
+            <li class="ad-stat off"><span>미등록</span> <strong id="adUnreg">1</strong><em>대</em></li>
+            <li class="ad-stat sold"><span>판매완료(내림)</span> <strong id="adSold">1</strong><em>대</em></li>
+          </ul>
+          <p class="ad-note">판매완료 시 4대장 자동 삭제/내림 (입사 후 연동 예정)</p>
+        </div>
+        <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다. 카드를 누르면 01 판매 재고표로 이동합니다.</p>
+      </section>
+
+      <button class="service-bar" type="button" id="openServiceBtn" data-open-service aria-haspopup="dialog">
+        <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+        <span class="service-bar-copy">
+          <strong>센터 예약 · 대차 요청</strong>
+          <span>사고 · 고장 · 소모품 정리 + 대차(렌트카) 적격 자동 판정</span>
+        </span>
+        <span class="service-bar-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </button>
 
       <p class="home-note">
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
@@ -178,28 +230,6 @@ html{ overscroll-behavior-y:contain; }
 
       <!-- 재고표 -->
       <div class="subpanel" id="panel-inventory">
-        <section class="my-stock" id="myStockBar" aria-labelledby="myStockTitle">
-          <div class="my-stock-head">
-            <div class="my-stock-title">
-              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg></span>
-              <div>
-                <span class="eyebrow">MY STOCK</span>
-                <h3 id="myStockTitle">내 재고 관리</h3>
-              </div>
-            </div>
-            <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
-              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
-              주간 재고 보고 복사
-            </button>
-          </div>
-          <ul class="my-stock-stats" id="myStockStats" aria-label="내 재고 요약">
-            <li class="ms-stat"><span>보유</span> <strong id="msHold">4</strong><em>대</em></li>
-            <li class="ms-stat" id="msOver60Wrap"><span>60일↑</span> <strong id="msOver60">1</strong><em>대</em></li>
-            <li class="ms-stat" id="msAdjustWrap"><span>조정 권고</span> <strong id="msAdjust">1</strong><em>대</em></li>
-            <li class="ms-stat cost"><span>일일 비용 합계</span> <strong id="msDaily">-156,000원</strong></li>
-          </ul>
-          <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다.</p>
-        </section>
         <div class="inv-toolbar">
           <div class="search-box">
             <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -462,6 +492,19 @@ html{ overscroll-behavior-y:contain; }
             </label>
           </div>
 
+          <div class="warranty-block">
+            <label class="field warranty-field">
+              <span>보증 상태</span>
+              <select id="mWarranty" aria-describedby="warrantyBanner">
+                <option value="check">미확인 · 확인 필요</option>
+                <option value="extended">보증연장 적용</option>
+                <option value="basic">기본 보증 잔여</option>
+                <option value="void">중간 해지 · 환불 (보증 불가)</option>
+              </select>
+            </label>
+            <div class="warranty-banner" id="warrantyBanner" data-state="check" role="status" aria-live="polite"></div>
+          </div>
+
           <div class="finance-block">
             <div class="finance-head">
               <span class="finance-label">금융 유형</span>
@@ -579,6 +622,112 @@ html{ overscroll-behavior-y:contain; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 센터 예약 · 대차 요청 모달 -->
+<div class="modal-back" id="serviceModal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle" aria-describedby="serviceModalSub">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">CENTER SERVICE</span>
+        <h3 id="serviceModalTitle">센터 예약 · 대차 요청</h3>
+      </div>
+      <button class="modal-close" id="serviceClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="modal-sub" id="serviceModalSub">요청 내용을 정리해 복사하는 도구입니다. 실제 접수는 회사 전산·센터에서 진행됩니다.</p>
+
+    <div class="modal-scroll">
+      <div class="field-grid sv-grid">
+        <label class="field">
+          <span>차량번호</span>
+          <input id="svPlate" type="text" maxlength="12" placeholder="예: 12가 3456" autocomplete="off" spellcheck="false">
+          <span class="field-hint" id="svPlateHint" hidden></span>
+        </label>
+        <label class="field">
+          <span>유형</span>
+          <select id="svType">
+            <option value="breakdown">고장</option>
+            <option value="accident">사고</option>
+            <option value="consumable">소모품</option>
+          </select>
+        </label>
+        <label class="field full">
+          <span>희망 일시</span>
+          <input id="svWhen" type="datetime-local">
+        </label>
+        <label class="field full">
+          <span>증상 / 메모</span>
+          <textarea id="svMemo" rows="3" maxlength="300" placeholder="예: 앞범퍼 단순 접촉 사고 · 외판 교체 예상"></textarea>
+        </label>
+      </div>
+
+      <label class="toggle-row" id="svLongWrap" hidden>
+        <input id="svLong" type="checkbox">
+        <span class="toggle-copy">
+          <strong>보증 장기수리</strong>
+          <em>보증기간 내 입고 5일 이상 예상 시 선택</em>
+        </span>
+      </label>
+
+      <div class="loaner-box" id="loanerBox">
+        <label class="toggle-row loaner-toggle">
+          <input id="svLoaner" type="checkbox" role="switch">
+          <span class="toggle-copy">
+            <strong>대차(렌트카) 함께 요청</strong>
+            <em>사고 · 보증 장기수리 선택 시 자동으로 열립니다</em>
+          </span>
+        </label>
+
+        <div class="loaner-gate" id="loanerGate" hidden>
+          <div class="gate-fields">
+            <label class="field">
+              <span>보증 상태</span>
+              <select id="svWarranty">
+                <option value="extended">보증연장</option>
+                <option value="basic">기본 보증</option>
+                <option value="check">미확인 · 확인 필요</option>
+                <option value="expired">만료</option>
+                <option value="void">중간 해지·환불</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>올해 사용 횟수</span>
+              <select id="svUsed">
+                <option value="0">0회</option>
+                <option value="1">1회</option>
+                <option value="2">2회</option>
+                <option value="3">3회 소진</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>요청 기간</span>
+              <span class="input-wrap">
+                <input id="svDays" type="number" inputmode="numeric" min="1" max="15" step="1" value="3">
+                <span class="unit">일</span>
+              </span>
+            </label>
+          </div>
+          <ul class="gate-list" id="loanerChecks" aria-live="polite"></ul>
+          <div class="gate-banner" id="loanerBanner" data-tone="ok" role="status" aria-live="polite"></div>
+          <p class="gate-note">참고: BPS 보증 대차 1회 최대 5일 · 연 3회 (입사 후 사내 규정·약관 최종 확인)</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ghost-btn sv-btn" id="svCopy" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+          요청 내용 복사
+        </button>
+        <button class="primary-btn sv-btn" id="svQueue" type="button">접수 대기 추가(시연)</button>
+      </div>
+      <button class="loaner-copy" id="svLoanerCopy" type="button" disabled>
+        <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+        대차 요청 문자 복사
+      </button>
+      <p class="modal-fine">※ 실제 웍스 연동 전입니다. 복사한 내용을 회사 전산·센터에 직접 전달하세요. '접수 대기 추가(시연)'는 이 기기에만 저장됩니다.</p>
+      <div class="sv-queue" id="svQueueList" hidden></div>
+    </div>
+  </div>
+</div>
+
 <section class="print-sheet" id="printSheet" aria-hidden="true">
   <header class="print-head">
     <div class="print-brand">
@@ -637,7 +786,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-toolscarry01';
+  var BUILD = '20261229-toolsfinal01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

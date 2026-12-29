@@ -807,7 +807,7 @@ input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:50
 @media print{
   @page{ size:A4; margin:8mm 10mm; }
   html, body{ background:#fff !important; width:auto; }
-  .app, .toast{ display:none !important; }
+  .app, .toast, .modal-back{ display:none !important; }
   .print-sheet{
     display:block !important; color:var(--navy); background:#fff;
     font-family:'Inter Tight','Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
@@ -861,3 +861,213 @@ input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:50
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ scroll-behavior:auto !important; transition-duration:.001ms !important; animation-duration:.001ms !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   2026-12-29 final · 보증 4단계 신호등 · 내 광고 현황 · 센터 예약·대차 게이트
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ───────── 보증 4단계 신호등 ───────── */
+.warranty-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.warranty-badge{
+  display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:8px;
+  border:1px solid transparent; font-size:11px; font-weight:800; line-height:1.3; white-space:nowrap;
+}
+.warranty-badge.extended{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+.warranty-badge.basic{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.warranty-badge.check{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.warranty-badge.void{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.warranty-until{ font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.4; }
+
+/* ───────── 내 광고 현황 (4대장) ───────── */
+.ad-board{ display:flex; flex-direction:column; gap:7px; padding-top:10px; border-top:1px solid var(--line-soft); }
+.ad-board-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.ad-board-title{ font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.ad-board-title span{ font-weight:650; color:var(--muted); font-size:11px; }
+.ad-platforms{ font-size:10px; font-weight:650; color:var(--muted); }
+.ad-stats{ display:flex; flex-wrap:wrap; gap:6px; }
+.ad-stat{
+  display:inline-flex; align-items:baseline; gap:4px; white-space:nowrap;
+  padding:5px 9px; border-radius:9px; border:1px solid var(--line); background:var(--surface);
+  font-size:11px; font-weight:650; color:var(--sub); line-height:1.25;
+}
+.ad-stat strong{ font-family:'Inter Tight','Pretendard'; font-size:14px; font-weight:800; color:var(--ink); }
+.ad-stat em{ font-style:normal; font-size:10.5px; font-weight:700; color:var(--muted); }
+.ad-stat.live{ background:var(--green-bg); border-color:var(--green-line); color:#065F46; }
+.ad-stat.live strong{ color:var(--green); }
+.ad-stat.off{ background:var(--amber-bg); border-color:var(--amber-line); color:#92400E; }
+.ad-stat.off strong{ color:var(--amber); }
+.ad-stat.sold{ background:var(--gray-2); border-color:var(--line); color:var(--sub); }
+.ad-note{ font-size:10.5px; font-weight:550; line-height:1.5; color:var(--muted); }
+.car-ad-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.ad-chip{
+  display:inline-flex; align-items:center; padding:3px 7px; border-radius:6px;
+  font-size:10px; font-weight:750; line-height:1.3; white-space:nowrap;
+  border:1px solid var(--line); background:var(--surface); color:var(--sub);
+}
+.ad-chip.on{ background:var(--green-bg); border-color:var(--green-line); color:var(--green); }
+.ad-chip.partial{ background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber); }
+.ad-chip.off{ background:var(--red-bg); border-color:var(--red-line); color:var(--red); }
+
+/* ───────── 매입 계산기 · 보증 상태 ───────── */
+.warranty-block{ display:flex; flex-direction:column; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line-soft); }
+.warranty-banner{
+  display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:10px;
+  border:1px solid var(--line); background:var(--surface); font-size:11.5px; font-weight:600; line-height:1.45;
+}
+.warranty-banner strong{ font-size:12px; font-weight:800; }
+.warranty-banner[data-state="void"]{ background:var(--red-bg); border-color:var(--red-line); color:#991B1B; }
+.warranty-banner[data-state="void"] strong{ color:var(--red); }
+.warranty-banner[data-state="check"]{ background:var(--amber-bg); border-color:var(--amber-line); color:#92400E; }
+.warranty-banner[data-state="check"] strong{ color:var(--amber); }
+.warranty-banner[data-state="extended"]{ background:var(--green-bg); border-color:var(--green-line); color:#065F46; }
+.warranty-banner[data-state="extended"] strong{ color:var(--green); }
+.warranty-banner[data-state="basic"]{ background:var(--cobalt-weak); border-color:var(--cobalt-line); color:#1E3A8A; }
+.warranty-banner[data-state="basic"] strong{ color:var(--cobalt-ink); }
+
+/* ───────── 홈 · 센터 예약 버튼 ───────── */
+.service-bar{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:16px;
+  box-shadow:var(--shadow); transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, border-color .18s;
+}
+.service-bar:hover{ transform:translateY(-2px); border-color:#CBD5E1; box-shadow:var(--shadow-lift); }
+.service-bar:active{ transform:scale(.995); }
+.service-bar-ic{ width:40px; height:40px; border-radius:11px; flex:none; display:grid; place-items:center; background:var(--violet-bg); color:var(--violet); }
+.service-bar-ic .ico{ width:20px; height:20px; }
+.service-bar-copy{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.service-bar-copy strong{ font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+.service-bar-copy span{ font-size:11.5px; font-weight:600; color:var(--sub); line-height:1.4; }
+.service-bar-go{ display:inline-flex; align-items:center; gap:4px; flex:none; font-size:12.5px; font-weight:800; color:var(--violet); white-space:nowrap; }
+.service-bar-go .ico{ width:14px; height:14px; }
+
+/* ───────── 센터 예약 · 대차 요청 모달 ───────── */
+body.no-scroll{ overflow:hidden; }
+.modal-back{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:16px 12px calc(16px + env(safe-area-inset-bottom));
+  background:rgba(7,20,38,.56); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+}
+.modal-sheet{
+  position:relative; display:flex; flex-direction:column; width:100%; max-width:580px; max-height:90vh;
+  background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  box-shadow:0 30px 60px -24px rgba(7,20,38,.6);
+}
+.modal-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:16px 16px 2px; }
+.modal-head h3{ margin-top:3px; font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+.modal-close{
+  width:34px; height:34px; flex:none; border-radius:50%; display:grid; place-items:center;
+  border:1px solid var(--line); background:var(--surface); color:var(--sub); font-size:19px; line-height:1;
+}
+.modal-sub{ padding:0 16px 8px; font-size:11.5px; font-weight:600; line-height:1.5; color:var(--sub); }
+.modal-scroll{ display:flex; flex-direction:column; gap:10px; padding:0 16px 16px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.sv-grid{ margin-top:0; }
+.sv-grid textarea{ min-height:56px; }
+.field-hint{ font-size:10.5px; font-weight:600; color:var(--cobalt-ink); line-height:1.4; }
+.toggle-row{
+  display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface); cursor:pointer;
+}
+.toggle-row input[type="checkbox"]{
+  width:20px; height:20px; flex:none; margin:0; accent-color:var(--navy); cursor:pointer;
+}
+.toggle-copy{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.toggle-copy strong{ font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.toggle-copy em{ font-style:normal; font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.4; }
+.loaner-box{ display:flex; flex-direction:column; gap:10px; }
+.loaner-toggle:has(input:checked){ background:var(--cobalt-weak); border-color:var(--cobalt-line); }
+.loaner-gate{
+  display:flex; flex-direction:column; gap:9px; padding:12px; border-radius:14px;
+  border:1px solid var(--line); background:#fff;
+}
+.gate-fields{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.gate-fields .field select, .gate-fields .field input{ height:40px; font-size:12.5px; }
+.gate-fields .field:last-child{ grid-column:1/-1; }
+@media (min-width:560px){
+  .gate-fields{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gate-fields .field:last-child{ grid-column:auto; }
+  .gate-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.gate-list{ display:flex; flex-direction:column; gap:5px; }
+.gate-item{
+  display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:9px;
+  border:1px solid var(--line); background:var(--surface); font-size:11.5px; font-weight:650; line-height:1.35;
+}
+.gate-mark{ width:16px; flex:none; text-align:center; font-weight:800; }
+.gate-k{ flex:none; color:var(--sub); }
+.gate-v{ margin-left:auto; text-align:right; color:var(--ink); font-weight:750; }
+.gate-item.ok{ background:var(--green-bg); border-color:var(--green-line); color:#065F46; }
+.gate-item.ok .gate-v{ color:var(--green); }
+.gate-item.warn{ background:var(--amber-bg); border-color:var(--amber-line); color:#92400E; }
+.gate-item.warn .gate-v{ color:var(--amber); }
+.gate-item.bad{ background:var(--red-bg); border-color:var(--red-line); color:#991B1B; }
+.gate-item.bad .gate-v{ color:var(--red); }
+.gate-item.ok .gate-k, .gate-item.warn .gate-k, .gate-item.bad .gate-k{ color:inherit; }
+.gate-banner{
+  display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:10px;
+  border:1px solid var(--line); background:var(--surface); font-size:11.5px; font-weight:600; line-height:1.45;
+}
+.gate-banner strong{ font-size:13px; font-weight:800; }
+.gate-banner[data-tone="ok"]{ background:var(--green-bg); border-color:var(--green-line); color:#065F46; }
+.gate-banner[data-tone="ok"] strong{ color:var(--green); }
+.gate-banner[data-tone="bad"]{ background:var(--red-bg); border-color:var(--red-line); color:#991B1B; }
+.gate-banner[data-tone="bad"] strong{ color:var(--red); }
+.gate-note{ font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.45; }
+.modal-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sv-btn{ width:100%; height:46px; gap:6px; }
+.sv-btn .ico{ width:15px; height:15px; margin:0; }
+.primary-btn{
+  display:inline-flex; align-items:center; justify-content:center; border-radius:10px;
+  background:var(--navy); color:#fff; font-size:13px; font-weight:800; letter-spacing:-.01em;
+  box-shadow:var(--cta-sh); transition:background .15s, transform .12s;
+}
+.primary-btn:hover{ background:var(--navy-2); }
+.primary-btn:active{ transform:scale(.99); }
+.loaner-copy{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; height:46px; border-radius:10px;
+  background:var(--cobalt); color:#fff; font-size:13px; font-weight:800; letter-spacing:-.01em;
+  transition:background .15s, opacity .15s;
+}
+.loaner-copy .ico{ width:15px; height:15px; }
+.loaner-copy:disabled{ background:#CBD5E1; color:#64748B; box-shadow:none; cursor:not-allowed; }
+.modal-fine{ font-size:10.5px; font-weight:550; color:var(--muted); line-height:1.5; }
+.sv-queue{ display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--line); }
+.sv-queue-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.sv-queue-head strong{ font-size:11.5px; font-weight:800; color:var(--ink); }
+.sv-queue-head em{ font-style:normal; font-weight:650; color:var(--muted); font-size:10.5px; }
+.sv-queue-clear{ font-size:11px; font-weight:750; color:var(--cobalt-ink); }
+.sv-queue-items{ display:flex; flex-direction:column; gap:4px; }
+.sv-queue-item{ display:flex; flex-direction:column; gap:1px; padding:6px 8px; border-radius:8px; background:#fff; border:1px solid var(--line); }
+.sv-queue-item strong{ font-size:11.5px; font-weight:800; color:var(--ink); }
+.sv-queue-item span{ font-size:10.5px; font-weight:600; color:var(--sub); }
+@media (max-width:420px){
+  .modal-head h3{ font-size:17.5px; }
+  .modal-actions{ grid-template-columns:1fr; }
+}
+
+/* ───────── 홈으로 이동한 내 재고 관리 카드 (클릭 → 01 판매 재고표) ───────── */
+.my-stock{ cursor:pointer; transition:border-color .18s, box-shadow .18s; }
+.my-stock:hover{ border-color:#CBD5E1; box-shadow:var(--shadow-lift); }
+.my-stock-actions{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.go-btn{ gap:4px; height:36px; padding:0 12px; font-size:12px; border-color:var(--cobalt-line); background:var(--cobalt-weak); color:var(--cobalt-ink); }
+.go-btn:hover{ background:#DBEAFE; color:var(--cobalt-ink); }
+.go-btn .ico{ width:14px; height:14px; }
+
+/* ───────── 01 판매 · 차량 카드 핵심 스펙 미니 그리드 (외장·시트 · 사고 · 휠기스 · 상품화 · 보험) ───────── */
+.car-specs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-top:9px; }
+.spec-chip{
+  display:flex; align-items:center; gap:5px; min-width:0;
+  padding:5px 8px; border-radius:8px; border:1px solid var(--line); background:var(--surface);
+  font-size:11px; line-height:1.3; color:var(--sub);
+}
+.spec-chip.wide{ grid-column:1/-1; }
+.spec-chip .spec-tag{ flex:none; font-style:normal; font-size:9.5px; font-weight:750; letter-spacing:-.01em; color:var(--muted); }
+.spec-chip b{ font-weight:750; color:var(--ink); font-size:11.5px; min-width:0; }
+.spec-chip.ok{ background:var(--green-bg); border-color:var(--green-line); }
+.spec-chip.ok b, .spec-chip.ok .spec-tag{ color:var(--green); }
+.spec-chip.ok .spec-tag{ opacity:.78; }
+.spec-chip.warn{ background:var(--amber-bg); border-color:var(--amber-line); }
+.spec-chip.warn b, .spec-chip.warn .spec-tag{ color:var(--amber); }
+.spec-chip.warn .spec-tag{ opacity:.82; }
+.spec-chip.bad{ background:var(--red-bg); border-color:var(--red-line); }
+.spec-chip.bad b, .spec-chip.bad .spec-tag{ color:var(--red); }
+.spec-chip.bad .spec-tag{ opacity:.82; }
