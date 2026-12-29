@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec02" data-scope="all" data-role="exec">
+<html lang="ko" data-build="20261229-exec03" data-scope="all" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -56,19 +56,14 @@ body.modal-open{overflow:hidden}
 .hero{order:2}
 .alert-bar{order:3}
 .kpis{order:4}
-.board{order:5}
-.field-pair{order:6}
-.ev{order:7}
-.interview{order:8}
-.queue{order:9}
-.branch{order:10}
-.foot{order:11}
-html[data-scope="all"] .branch{order:5}
-html[data-scope="all"] .board{order:6}
-html[data-scope="all"] .field-pair{order:7}
-html[data-scope="all"] .ev{order:8}
-html[data-scope="all"] .interview{order:9}
-html[data-scope="all"] .queue{order:10}
+.queue{order:5}
+.branch{order:6}
+.interview{order:7}
+.board{order:8}
+.field-pair{order:9}
+.ads{order:10}
+.ev{order:11}
+.foot{order:12}
 
 /* ── hero ── */
 .hero{position:relative;overflow:hidden;border-radius:20px;background:var(--hero-bg);color:#fff;
@@ -81,7 +76,7 @@ html[data-scope="all"] .queue{order:10}
 .hero-brand{font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(147,180,217,.6);white-space:nowrap}
 .hero h1{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.22}
 .hero-sub{margin-top:4px;font-size:12.5px;font-weight:500;color:#93AAC6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-thumb{flex:none;width:152px;height:84px;border-radius:12px;border:1px solid rgba(147,180,217,.32);
+.hero-thumb{flex:none;width:120px;height:74px;border-radius:12px;border:1px solid rgba(147,180,217,.32);
   background:url('assets/branch-incheon.webp') center 62%/cover no-repeat;
   box-shadow:0 12px 26px -14px rgba(0,0,0,.65)}
 .hero-ctrl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -287,7 +282,7 @@ html[data-scope="all"] .queue{order:10}
 .evm-cnt{font-size:11.5px;font-weight:800;color:#0F172A;white-space:nowrap}
 .evm-cnt small{font-size:10px;font-weight:600;color:var(--sub)}
 .evm-cnt i{font-style:normal;font-size:9.5px;font-weight:800;color:#047857;margin-left:3px}
-.evm-bar{margin-top:5px;height:4px;border-radius:99px;background:#E2E8F0;overflow:hidden}
+.evm-bar{display:block;margin-top:5px;height:4px;border-radius:99px;background:#E2E8F0;overflow:hidden}
 .evm-bar i{display:block;height:100%;border-radius:99px;background:#10B981}
 .evm.short .evm-bar i{background:#F59E0B}
 .ev-res{margin-top:9px;padding:8px 10px;border-radius:10px;background:#F0FDF8;border:1px solid #A7F3D0}
@@ -297,6 +292,55 @@ html[data-scope="all"] .queue{order:10}
 .ev-chip b{font-weight:700;color:#0F172A}
 .ev-chip em{font-style:normal;color:#047857;font-weight:700}
 .ev-note{margin-top:8px;font-size:10.5px;color:var(--muted);line-height:1.5}
+button.evm{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;transition:box-shadow .15s}
+button.evm:hover{filter:brightness(.985)}
+button.evm[aria-expanded="true"]{box-shadow:inset 0 0 0 2px #2563EB}
+.evm-chev{font-size:9.5px;color:var(--sub);flex:none;display:inline-block;transition:transform .15s}
+button.evm[aria-expanded="true"] .evm-chev{transform:rotate(180deg);color:#1D4ED8}
+.ev-details{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+.evd{border:1px solid var(--line);border-radius:11px;background:#FBFCFE;overflow:hidden}
+.evd-head{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#F8FAFC;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.evd-head .av{width:20px;height:20px;font-size:9.5px}
+.evd-head b{font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap}
+.evd-cnt{font-size:11px;font-weight:800;color:#0F172A;white-space:nowrap}
+.evd-src{margin-left:auto;display:inline-flex;gap:4px;flex-wrap:wrap}
+.evb{display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;line-height:1.4}
+.evb.blue{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.evb.em{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.evd-tbl{padding:2px 10px 6px}
+.evd-row{display:grid;grid-template-columns:64px 1fr 1fr 104px 1.5fr auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #EEF2F7;font-size:11px;font-weight:600;color:#334155}
+.evd-row:first-child{border-top:0}
+.evd-row.evd-hd{font-size:9.5px;font-weight:700;color:var(--sub);padding:4px 0 2px}
+.evd-row b{font-weight:800;color:#0F172A;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evd-row .evd-memo{color:#64748B;word-break:keep-all;line-height:1.4}
+.evd-row .evd-ph{font-variant-numeric:tabular-nums;white-space:nowrap}
+.evd-x{font-size:10px;font-weight:700;color:#64748B;padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.evd-x:hover{color:#B91C1C;border-color:#FECACA;background:#FEF2F2}
+.evd-empty{padding:8px 10px;font-size:10.5px;color:var(--muted);line-height:1.45}
+.ev-form{margin-top:9px;padding:10px 11px;border:1px solid #BFDBFE;border-radius:12px;background:#F8FBFF}
+.evf-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.evf-h b{font-size:12px;font-weight:800;color:#0F172A}
+.evf-sub{font-size:10px;font-weight:600;color:var(--sub)}
+.evf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.evf-f{display:flex;flex-direction:column;gap:2px;min-width:0}
+.evf-f.evf-wide{grid-column:1 / -1}
+.evf-f > span{font-size:10px;font-weight:700;color:var(--sub)}
+.evf-f input,.evf-f select{width:100%;min-width:0;height:32px;border:1px solid #CBD5E1;border-radius:8px;padding:0 8px;font:inherit;font-size:11.5px;font-weight:600;color:#0F172A;background:#fff;outline:none}
+.evf-f input:focus,.evf-f select:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.evf-foot{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.evf-err{flex:1;min-width:120px;font-size:10.5px;font-weight:700;color:#B91C1C}
+@media (max-width:900px){
+  .evf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evd-row{grid-template-columns:60px 1fr 1fr 96px auto;gap:6px}
+  .evd-row .evd-hd-n,.evd-row.evd-hd span:nth-child(5){display:none}
+  .evd-row .evd-memo{grid-column:2 / -1}
+}
+@media (max-width:640px){
+  .evf-grid{grid-template-columns:1fr 1fr}
+  .evd-row{grid-template-columns:56px 1fr auto;gap:2px 6px;padding:6px 0}
+  .evd-row.evd-hd{display:none}
+  .evd-row > span:nth-child(3),.evd-row > span:nth-child(4),.evd-row > span:nth-child(5),.evd-row > .evd-memo{grid-column:2 / -1}
+}
 
 /* ── 결재 · 승인 대기 ── */
 .q-tools{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -497,12 +541,13 @@ html[data-role="exec"] .leadboard, html[data-role="exec"] .weekly{display:none}
 html[data-role="lead"] .alert-bar, html[data-role="lead"] .branch, html[data-role="lead"] .team, html[data-role="lead"] .queue{display:none}
 html[data-role="lead"] .seg.scope{display:none}
 html[data-role="lead"] .leadboard{order:5}
-html[data-role="lead"] .interview{order:6}
-html[data-role="lead"] .weekly{order:7}
-html[data-role="lead"] .board{grid-template-columns:1fr;order:8}
-html[data-role="lead"] .ev{order:9}
-html[data-role="lead"] .field-pair{order:10}
-html[data-role="lead"] .foot{order:11}
+html[data-role="lead"] .ads{order:6}
+html[data-role="lead"] .interview{order:7}
+html[data-role="lead"] .weekly{order:8}
+html[data-role="lead"] .board{grid-template-columns:1fr;order:9}
+html[data-role="lead"] .ev{order:10}
+html[data-role="lead"] .field-pair{order:11}
+html[data-role="lead"] .foot{order:12}
 
 /* ── KPI 추가 톤 (오렌지 · 앰버 · 레드) + 틴트 강조 박스 ── */
 .kpi.orange{--acc:#EA580C;--tint:#FFF7ED;--accd:#EA580C}
@@ -616,6 +661,124 @@ html[data-role="lead"] .foot{order:11}
 .iv-row .ivc{color:#334155;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iv-row.total{background:#F8FAFC;border-radius:9px;font-weight:800;border-top:0;margin-top:4px}
 .iv-print{display:none;font-size:8pt;color:#334155;line-height:1.5;margin-top:4px}
+.seg.iv-freq{padding:2px;border-radius:9px;background:#F1F5F9;border:1px solid var(--line);gap:1px}
+.seg.iv-freq button{height:26px;padding:0 11px;border-radius:7px;font-size:11.5px;font-weight:700;color:#64748B;white-space:nowrap}
+.seg.iv-freq button[aria-pressed="true"]{background:#fff;color:#0B1F3A;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.iv-guide{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;margin:-5px 0 10px 0;font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.5}
+.iv-orgb{font-size:9.5px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.iv-guide b{color:#B45309;font-weight:800;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.iv-link-guide{color:#475569}
+.iv-lnk{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;padding:1px 6px;text-decoration:none;white-space:nowrap;margin-left:4px}
+.iv-lnk:hover{background:#DBEAFE}
+.iv-up{display:inline-block;font-size:10px;font-weight:700;color:#64748B;margin-left:4px;white-space:nowrap}
+.iv-up.amb{color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:0 5px}
+.iv-badge{display:inline-block;font-size:9.5px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.iv-row .ivc.act{white-space:normal;overflow:visible;line-height:1.8}
+@media (max-width:640px){
+  .seg.iv-freq{order:5}
+  .card.interview .card-note{flex-basis:100%;margin-left:0;white-space:normal}
+}
+
+/* ── 4대장 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) ── */
+.card.ads{--acc:#2563EB;--tint:#EFF6FF;--accd:#1D4ED8}
+.ads-kpis{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ads-kpi{display:inline-flex;align-items:baseline;gap:4px;padding:5px 10px;border-radius:9px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line);background:#F8FAFC;color:#334155}
+.ads-kpi b{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.ads-kpi small{font-size:10px;font-weight:600;color:var(--sub)}
+.ads-kpi.blue{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.ads-kpi.blue small{color:#3B82F6}
+.ads-kpi.amb{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+.ads-kpi.red{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.ads-kpi.ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.ads-chans{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ads-ch{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#475569;padding:2px 8px;border-radius:999px;background:#F1F5F9;border:1px solid var(--line);white-space:nowrap}
+.ads-ch b{font-weight:800;color:#0F172A}
+.ads-ch.amb{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+.ads-ch.amb b{color:#B45309}
+.ads-ch em{font-style:normal;font-weight:800;font-size:9.5px;color:#B45309}
+.ads-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.ads-row{padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:#FBFCFE;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ads-row.amb{border-color:#FDE68A;background:#FFFDF5}
+.ads-row.red{border-color:#FECACA;background:#FFF8F8}
+.ads-top{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.ads-row .av{width:20px;height:20px;font-size:9.5px}
+.ads-nm{font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap}
+.ads-pill{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.ads-pill.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.ads-pill.amb{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.ads-pill.red{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.ads-det{font-size:10px;font-weight:600;color:#475569;line-height:1.4;word-break:keep-all}
+.ads-row.red .ads-det{color:#B91C1C}
+.ads-row.amb .ads-det{color:#B45309}
+.ads-fine{margin-top:7px;font-size:10px;color:var(--muted);line-height:1.5}
+.ads-fine b{color:#B45309;font-weight:700}
+@media (max-width:900px){ .ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:460px){ .ads-grid{grid-template-columns:1fr} .ads-kpi{font-size:10.5px;padding:4px 8px} }
+
+/* ── 센터 예약 · 대차 요청 모달 ── */
+.center-mask{position:fixed;inset:0;z-index:910;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,31,58,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.center-modal{width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:18px;padding:16px 18px 10px;box-shadow:0 30px 60px -24px rgba(11,31,58,.55);animation:mIn .18s ease-out}
+.ct-title-row{display:flex;align-items:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ct-title-row h3{font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;flex:1;min-width:0}
+.ct-sub{width:100%;font-size:11.5px;font-weight:500;color:var(--sub);line-height:1.45}
+.ct-form{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px 8px;margin-top:9px}
+.ct-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ct-f.ct-wide{grid-column:1 / -1}
+.ct-f > span{font-size:10.5px;font-weight:700;color:var(--sub)}
+.ct-f input,.ct-f select,.ct-f textarea{width:100%;min-width:0;border:1px solid #CBD5E1;border-radius:9px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;color:#0F172A;background:#fff;outline:none}
+.ct-f input:focus,.ct-f select:focus,.ct-f textarea:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ct-f textarea{resize:vertical;min-height:38px;line-height:1.4;font-weight:500}
+.ct-rent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 11px;border-radius:11px;border:1px solid var(--line);background:#F8FAFC}
+.ct-rent.on{border-color:#BFDBFE;background:#EFF6FF}
+.ct-toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#0F172A;cursor:pointer;user-select:none;position:relative}
+.ct-toggle input{position:absolute;opacity:0;width:0;height:0}
+.ct-sw{width:36px;height:20px;border-radius:999px;background:#CBD5E1;position:relative;transition:background .15s;flex:none}
+.ct-sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transition:transform .15s}
+.ct-toggle input:checked + .ct-sw{background:#2563EB}
+.ct-toggle input:checked + .ct-sw::after{transform:translateX(16px)}
+.ct-toggle input:focus-visible + .ct-sw{box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.ct-rent-hint{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--sub)}
+.ct-rent.on .ct-rent-hint{color:#1D4ED8}
+.ct-gate{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ct-gate-h{display:flex;align-items:center;gap:6px;padding:5px 10px;background:#F8FAFC;font-size:11px;font-weight:800;color:#334155;border-bottom:1px solid var(--line)}
+.ct-gate-h small{margin-left:auto;font-size:10px;font-weight:600;color:var(--sub)}
+.ct-grow{display:grid;grid-template-columns:112px 1fr;gap:3px 8px;align-items:center;padding:5px 10px;border-top:1px solid #F1F5F9}
+.ct-gate-h + .ct-grow{border-top:0}
+.ct-gk{font-size:10.5px;font-weight:700;color:#475569;line-height:1.3}
+.ct-gc{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.ct-gc select,.ct-gc input{height:30px;border:1px solid #CBD5E1;border-radius:8px;padding:0 8px;font:inherit;font-size:11.5px;font-weight:700;color:#0F172A;background:#fff;min-width:0}
+.ct-gc input{width:56px;text-align:right}
+.ct-gc .ct-unit{font-size:10.5px;font-weight:600;color:var(--sub)}
+.ct-verdict{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.ct-verdict.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.ct-verdict.no{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.ct-verdict.warn{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.ct-res{margin:6px 10px 8px;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:800;line-height:1.45}
+.ct-res.ok{background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+.ct-res.no{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+.ct-res small{display:block;font-size:10.5px;font-weight:600;line-height:1.45;margin-top:2px}
+.ct-res.no small{color:#B91C1C}
+.ct-res.ok small{color:#047857}
+.ct-queue{margin-top:7px}
+.ct-qh{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#334155}
+.ct-qlist{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.ct-qi{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:#FBFCFE;font-size:11px;font-weight:600;color:#334155;flex-wrap:wrap}
+.ct-qi b{font-size:11.5px;font-weight:800;color:#0F172A}
+.ct-qi .ct-qi-x{margin-left:auto;font-size:10.5px;font-weight:700;color:#64748B;padding:2px 6px;border-radius:6px}
+.ct-qi .ct-qi-x:hover{background:#F1F5F9;color:#B91C1C}
+.ct-qempty{font-size:10.5px;color:var(--muted);line-height:1.45}
+.ct-foot{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap;position:sticky;bottom:-10px;background:#fff;padding:8px 0 2px}
+.ct-note{margin-top:6px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.m-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;filter:none}
+@media (max-width:640px){
+  .center-mask{padding:10px}
+  .center-modal{padding:15px 14px 13px;border-radius:16px}
+  .ct-form{grid-template-columns:1fr 1fr}
+  .ct-f.ct-when{grid-column:1 / -1}
+  .ct-grow{grid-template-columns:94px 1fr;padding:6px 8px}
+  .ct-rent-hint{margin-left:0;width:100%}
+  .ct-foot .m-btn{flex:1 1 auto}
+}
 
 /* ── responsive ── */
 @media (max-width:1080px){
@@ -777,7 +940,7 @@ html[data-role="lead"] .foot{order:11}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
   html,body{background:#fff !important}
   .ptr,.ptr-toast,.toast,.modal-mask,.report-mask,.no-print{display:none !important}
-  .wrap{max-width:none !important;padding:0 !important;display:block !important}
+  .wrap{max-width:none !important;padding:0 !important;display:flex !important;flex-direction:column !important;gap:0 !important}
   .wrap>*{margin-top:6px !important}
   .sample-note{padding:0 0 2px !important;margin-top:0 !important;font-size:8pt !important}
   .hero{padding:8px 12px !important;border-radius:9px !important;gap:10px !important;box-shadow:none !important;align-items:center !important}
@@ -1041,16 +1204,32 @@ html[data-role="lead"] .foot{order:11}
 }
 @page{size:A4 portrait;margin:6mm 8mm}
 @media print{
-  html[data-role="exec"] .interview{display:none !important}
   .wrap>*{margin-top:2px !important}
-  .card{padding:4px 7px !important}
-  .card-head{margin-bottom:2px !important}
+  .card{padding:3px 7px !important}
+  .card-head{margin-bottom:1px !important}
+  .iv-print{font-size:6.4pt !important;line-height:1.35 !important;margin-top:0 !important}
   .hero{padding:6px 10px !important}
   .hero h1{font-size:14.5pt !important}
   .kpi{padding:3px 6px 3px !important}
   .kpi-val{font-size:13.6pt !important}
   .kpi-sub{font-size:6.2pt !important}
   .q-note,.ev-note,.b-fine{display:none !important}
+  .ads-kpis{gap:3px !important}
+  .ads-kpi{font-size:5.8pt !important;padding:1px 4px !important;border-radius:4px !important;gap:2px !important}
+  .ads-kpi b{font-size:6.6pt !important}
+  .ads-kpi small{font-size:5pt !important}
+  .ads-chans{margin-top:2px !important;gap:2px !important}
+  .ads-ch{font-size:5.2pt !important;padding:0 4px !important;gap:2px !important}
+  .ads-ch em{font-size:4.8pt !important}
+  .ads-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:2px !important;margin-top:3px !important}
+  .ads-row{padding:2px 4px !important;border-radius:4px !important;gap:1px !important}
+  .ads-row .av{width:10px !important;height:10px !important;font-size:4.6pt !important}
+  .ads-nm{font-size:5.8pt !important}
+  .ads-pill{font-size:4.8pt !important;padding:0 3px !important}
+  .ads-det{display:none !important}
+  .ads-fine{font-size:4.8pt !important;margin-top:2px !important}
+  .ev-details,.ev-form,.ev-detail-btn,.ev-add-btn{display:none !important}
+  .center-mask{display:none !important}
   .q-item{padding:2px 5px !important}
   .team-row{padding:1.5px 5px !important}
   .over-item{padding:1.5px 4px !important}
@@ -1101,6 +1280,7 @@ html[data-role="lead"] .foot{order:11}
         </div>
         <button type="button" class="hbtn light" id="reportBtn">📊 월간 회의 보고서</button>
         <button type="button" class="hbtn ghost" id="pdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>A4 1장 보고서 PDF</button>
+        <button type="button" class="hbtn light" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
       </div>
     </div>
   </section>
@@ -1113,6 +1293,20 @@ html[data-role="lead"] .foot{order:11}
 
   <!-- ③ 핵심 KPI 4카드 -->
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+
+  <!-- ③-1 4대장 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 팀별·개인별 -->
+  <section class="card ads" id="adsCard" aria-labelledby="adsH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+      <h2 id="adsH">4대장 광고 현황</h2>
+      <span class="ev-rule">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
+      <span class="card-note" id="adsNote">인천 BPS · 2026년 12월</span>
+    </div>
+    <div class="ads-kpis" id="adsKpis"></div>
+    <div class="ads-chans" id="adsChans"></div>
+    <div class="ads-grid" id="adsGrid"></div>
+    <p class="ads-fine" id="adsFine">등록률 = 4대장 모두 등록 완료 차량 ÷ 보유 대수 · 담당자별 행이 곧 개인 광고 현황 · <b>1월 입사 후 4대장 연동 시 판매완료 자동 내림</b></p>
+  </section>
 
   <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 보드 -->
   <section class="card leadboard" id="leadBoard" aria-labelledby="lbH">
@@ -1208,11 +1402,29 @@ html[data-role="lead"] .foot{order:11}
       </div>
       <div class="ev-actions">
         <button type="button" class="ev-btn primary" id="evLoad">토요일 센터예약 명단 불러오기 (시연)</button>
+        <button type="button" class="ev-btn ghost ev-add-btn" id="evAddBtn">+ 모객 직접 입력</button>
+        <button type="button" class="ev-btn ghost ev-detail-btn" id="evDetailBtn" aria-expanded="false">상세보기 ▾</button>
         <button type="button" class="ev-btn ghost" id="evCopy">취합 목록 복사</button>
         <button type="button" class="reset-link" id="evUndo" hidden>불러오기 취소</button>
       </div>
     </div>
     <div class="ev-members" id="evMembers"></div>
+    <div class="ev-details" id="evDetails" hidden></div>
+    <div class="ev-form" id="evForm" hidden>
+      <div class="evf-h"><b>+ 모객 직접 입력</b><span class="evf-sub">개인별 입력 → 취합 명세에 즉시 반영 · 이 기기에 저장(localStorage)</span></div>
+      <div class="evf-grid">
+        <label class="evf-f"><span>담당자</span><select id="evfTo"></select></label>
+        <label class="evf-f"><span>고객명</span><input id="evfName" type="text" placeholder="예: 홍길동" maxlength="20" autocomplete="off"></label>
+        <label class="evf-f"><span>차종</span><input id="evfCar" type="text" placeholder="예: BMW 520i" maxlength="30" autocomplete="off"></label>
+        <label class="evf-f"><span>연락처</span><input id="evfPh" type="tel" placeholder="010-0000-0000" maxlength="16" autocomplete="off"></label>
+        <label class="evf-f evf-wide"><span>메모</span><input id="evfMemo" type="text" placeholder="관심 조건 · 방문 예정 · 소개 경로 등" maxlength="60" autocomplete="off"></label>
+      </div>
+      <div class="evf-foot">
+        <span class="evf-err" id="evfErr"></span>
+        <button type="button" class="ev-btn ghost" id="evfCancel">닫기</button>
+        <button type="button" class="ev-btn primary" id="evfSave">명단에 추가</button>
+      </div>
+    </div>
     <div class="ev-res" id="evRes" hidden></div>
     <p class="ev-note">실제 입사 후 토요일 센터예약 엑셀·CSV를 업로드하면 미달 담당자에게 자동 매칭·취합됩니다.</p>
   </section>
@@ -1223,8 +1435,13 @@ html[data-role="lead"] .foot{order:11}
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
       <h2 id="ivH">영업 활동 · 파이프라인 · 1:1 면담 현황</h2>
       <span class="ev-rule">주간·월간 보고</span>
+      <div class="seg iv-freq no-print" role="group" aria-label="활동 집계 기간">
+        <button type="button" data-freq="week" id="ivWeek" aria-pressed="false">주간</button>
+        <button type="button" data-freq="month" id="ivMonth" aria-pressed="true">월간</button>
+      </div>
       <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
     </div>
+    <p class="iv-guide no-print"><span class="iv-orgb">조직도 연동 · 퇴사 자동 제외</span><span>신차직원 파트너는 조직도에서 퇴사 처리되면 자동으로 개인 파트너 명단에서 빠집니다.</span><b>이번 달 퇴사 제외 1명</b><span class="iv-link-guide">링크 등록 시 자동 집계 — 직원이 블로그·SNS 주소만 입력해 두면 업로드 수·최근 업로드일이 자동으로 반영됩니다.</span></p>
     <div id="ivBody"></div>
     <p class="iv-print" id="ivPrint"></p>
   </section>
@@ -1324,9 +1541,95 @@ html[data-role="lead"] .foot{order:11}
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ═══ 센터 예약 · 대차 요청 모달 (적격 자동 판정 게이트) ═══ -->
+<div class="center-mask" id="centerMask" hidden>
+  <div class="center-modal" role="dialog" aria-modal="true" aria-labelledby="ctTitle">
+    <div class="m-head">
+      <span class="q-tag blue">센터 예약</span>
+      <span class="demo-badge">샘플 시연</span>
+      <span class="pill-q" id="ctQCount">접수 대기 0건</span>
+      <button type="button" class="m-x" id="ctClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="ct-title-row">
+      <h3 id="ctTitle">센터 예약 · 대차 요청</h3>
+      <p class="ct-sub">사고 · 고장 · 소모품 정비 예약 + 보증 대차(렌트카) 4조건 자동 적격 판정 — 하나라도 맞지 않으면 대차 요청을 잠급니다.</p>
+    </div>
+    <div class="ct-form">
+      <label class="ct-f"><span>차량번호</span><input id="ctCar" type="text" placeholder="예: 12가 3456" maxlength="12" autocomplete="off"></label>
+      <label class="ct-f"><span>유형</span><select id="ctType"><option value="">선택</option><option value="사고">사고</option><option value="고장">고장</option><option value="소모품">소모품</option></select></label>
+      <label class="ct-f ct-when"><span>희망 일시</span><input id="ctWhen" type="datetime-local"></label>
+      <label class="ct-f ct-wide"><span>증상 / 메모</span><textarea id="ctMemo" rows="2" placeholder="증상 · 연락처 · 픽업 장소 등" maxlength="200"></textarea></label>
+    </div>
+    <div class="ct-rent">
+      <label class="ct-toggle"><input type="checkbox" id="ctRent"><span class="ct-sw" aria-hidden="true"></span><span>대차(렌트카) 함께 요청</span></label>
+      <span class="ct-rent-hint" id="ctRentHint">유형을 사고로 고르면 자동으로 켜집니다</span>
+    </div>
+    <div class="ct-gate" id="ctGate" hidden>
+      <div class="ct-gate-h">대차 적격 자동 판정 <small>보증 4조건 · 바바리안모터스 렌트카 부서 기준</small></div>
+      <div class="ct-grow">
+        <span class="ct-gk">① 보증 유효</span>
+        <div class="ct-gc">
+          <select id="ctWarranty" aria-label="보증 상태">
+            <option value="">보증 상태 선택</option>
+            <option value="ext">연장 보증</option>
+            <option value="base">기본 보증</option>
+            <option value="expired">보증 만료</option>
+            <option value="cancel">중간 해지 · 환불</option>
+          </select>
+          <span class="ct-verdict warn" id="ctV1">확인 필요</span>
+        </div>
+      </div>
+      <div class="ct-grow">
+        <span class="ct-gk">② 수리 유형</span>
+        <div class="ct-gc">
+          <select id="ctRepair" aria-label="수리 유형">
+            <option value="accident">사고</option>
+            <option value="long">보증 장기수리</option>
+            <option value="repair">일반 고장</option>
+            <option value="wear">소모품</option>
+          </select>
+          <span class="ct-verdict ok" id="ctV2">✓ 대차 가능</span>
+        </div>
+      </div>
+      <div class="ct-grow">
+        <span class="ct-gk">③ 올해 사용 횟수</span>
+        <div class="ct-gc">
+          <select id="ctUsed" aria-label="올해 대차 사용 횟수">
+            <option value="">선택</option>
+            <option value="0">0회</option>
+            <option value="1">1회</option>
+            <option value="2">2회</option>
+            <option value="3">3회 소진</option>
+          </select>
+          <span class="ct-verdict warn" id="ctV3">확인 필요</span>
+        </div>
+      </div>
+      <div class="ct-grow">
+        <span class="ct-gk">④ 요청 기간</span>
+        <div class="ct-gc">
+          <input id="ctDays" type="number" min="1" max="14" step="1" value="3" inputmode="numeric" aria-label="요청 기간(일)">
+          <span class="ct-unit">일 (최대 5일)</span>
+          <span class="ct-verdict ok" id="ctV4">✓ 3일</span>
+        </div>
+      </div>
+      <div class="ct-res no" id="ctGateRes"></div>
+    </div>
+    <div class="ct-queue" id="ctQueue">
+      <div class="ct-qh">접수 대기 <span class="demo-badge">시연 · 이 기기에만 저장</span></div>
+      <div class="ct-qlist" id="ctQList"></div>
+    </div>
+    <p class="ct-note">실제 접수는 센터 유선·전산으로 진행됩니다 · 대차는 보증 유효 + 사고/보증 장기수리 + 연 3회 이내 + 1회 최대 5일일 때만 요청할 수 있습니다.</p>
+    <div class="ct-foot">
+      <button type="button" class="m-btn ghost" id="ctClose2">닫기</button>
+      <span class="m-sp"></span>
+      <button type="button" class="m-btn ghost" id="ctCopyReq">요청 내용 복사</button>
+      <button type="button" class="m-btn ghost" id="ctCopyRent" disabled>대차 요청 문자 복사</button>
+      <button type="button" class="m-btn primary" id="ctAdd">접수 대기 추가(시연)</button>
+    </div>
+  </div>
+</div>
 
-<!-- ===== Pull-to-Refresh ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
@@ -1334,7 +1637,7 @@ html[data-role="lead"] .foot{order:11}
 (function(){
 'use strict';
 
-var BUILD = '20261229-exec02';
+var BUILD = '20261229-exec03';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -1509,51 +1812,90 @@ var EVENT = {
   '2026-12': {
     per:5, base:[4,3,4,3],
     res:[
-      {name:'박OO', car:'520i', time:'토 10:00', to:0},
-      {name:'정OO', car:'X3', time:'토 11:00', to:1},
-      {name:'한OO', car:'320i', time:'토 13:00', to:2},
-      {name:'윤OO', car:'컨트리맨', time:'토 14:00', to:3},
-      {name:'서OO', car:'530i', time:'토 15:00', to:1},
-      {name:'오OO', car:'X1', time:'토 16:00', to:3}
+      {name:'박OO', car:'520i', time:'토 10:00', to:0, ph:'010-2345-1178'},
+      {name:'정OO', car:'X3', time:'토 11:00', to:1, ph:'010-3456-2204'},
+      {name:'한OO', car:'320i', time:'토 13:00', to:2, ph:'010-4567-3319'},
+      {name:'윤OO', car:'컨트리맨', time:'토 14:00', to:3, ph:'010-5678-4420'},
+      {name:'서OO', car:'530i', time:'토 15:00', to:1, ph:'010-6789-5531'},
+      {name:'오OO', car:'X1', time:'토 16:00', to:3, ph:'010-7890-6642'}
     ]
   },
   '2026-11': {
     per:5, base:[5,4,5,4],
     res:[
-      {name:'강OO', car:'520d', time:'토 10:30', to:1},
-      {name:'임OO', car:'X1', time:'토 14:30', to:3}
+      {name:'강OO', car:'520d', time:'토 10:30', to:1, ph:'010-2345-7710'},
+      {name:'임OO', car:'X1', time:'토 14:30', to:3, ph:'010-3456-8821'}
     ]
   }
 };
 var EV_KEY = 'fdp:exec:event:v1';
+var MOEK_KEY = 'fdp:exec:moek:v1';
+
+/* 4대장 광고 현황 샘플 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 담당자별 = 개인별 */
+var ADS = {
+  '2026-12': {
+    stock:16, done:14, missing:2, notDown:2,
+    chans:[
+      {k:'SK엔카', n:14, miss:2}, {k:'BMW BPS', n:16, miss:0}, {k:'K Car', n:16, miss:0}, {k:'바바리안 BPS', n:16, miss:0}
+    ],
+    rows:[
+      {name:'김OO 팀장', ini:'김', stock:5, done:5, missing:0, notDown:0, det:'4대장 5대 모두 등록 · 판매완료 미내림 없음'},
+      {name:'박OO 과장', ini:'박', stock:4, done:3, missing:1, notDown:0, det:'SK엔카 1대 미등록 — 오늘 등록 필요'},
+      {name:'이OO 대리', ini:'이', stock:4, done:4, missing:0, notDown:1, det:'판매완료 후 K Car 1대 미내림 — 즉시 내림 필요'},
+      {name:'최OO 주임', ini:'최', stock:3, done:2, missing:1, notDown:1, det:'SK엔카 1대 미등록 · 판매완료 후 SK엔카 1대 미내림'}
+    ]
+  },
+  '2026-11': {
+    stock:14, done:13, missing:1, notDown:1,
+    chans:[
+      {k:'SK엔카', n:13, miss:1}, {k:'BMW BPS', n:14, miss:0}, {k:'K Car', n:14, miss:0}, {k:'바바리안 BPS', n:14, miss:0}
+    ],
+    rows:[
+      {name:'김OO 팀장', ini:'김', stock:4, done:4, missing:0, notDown:0, det:'4대장 4대 모두 등록 · 판매완료 미내림 없음'},
+      {name:'박OO 과장', ini:'박', stock:4, done:3, missing:1, notDown:0, det:'SK엔카 1대 미등록'},
+      {name:'이OO 대리', ini:'이', stock:3, done:3, missing:0, notDown:1, det:'판매완료 후 K Car 1대 미내림'},
+      {name:'최OO 주임', ini:'최', stock:3, done:3, missing:0, notDown:0, det:'4대장 3대 모두 등록 · 판매완료 미내림 없음'}
+    ]
+  }
+};
 
 /* 팀원별 재고 · 주간 보고 · 1:1 면담 데이터 (샘플 · 인천 BPS 팀) */
 var TMEM = {
   '2026-12': [
     { name:'김OO 팀장', ini:'김', stock:5, avg:41, report:'done',
-      pros:5, talk:3, deal:2, prob:'hi', gBuy:4, gSell:4, aBuy:4, aSell:3, blog:3, sns:10, visit:2, partner:2, intro:4 },
+      pros:5, talk:3, deal:2, prob:'hi', gBuy:4, gSell:4, aBuy:4, aSell:3, blog:3, sns:10, visit:2, partner:2, intro:4,
+      wk:{blog:1, sns:3, visit:1}, bl:'https://blog.example.com/incheon-bps-kim', sn:'https://sns.example.com/incheon-bps-kim', up:'12-28' },
     { name:'박OO 과장', ini:'박', stock:4, avg:34, report:'done',
-      pros:4, talk:2, deal:2, prob:'hi', gBuy:4, gSell:3, aBuy:3, aSell:3, blog:2, sns:8, visit:3, partner:3, intro:4 },
+      pros:4, talk:2, deal:2, prob:'hi', gBuy:4, gSell:3, aBuy:3, aSell:3, blog:2, sns:8, visit:3, partner:3, intro:4,
+      wk:{blog:1, sns:2, visit:1}, bl:'https://blog.example.com/incheon-bps-park', sn:'https://sns.example.com/incheon-bps-park', up:'12-27' },
     { name:'이OO 대리', ini:'이', stock:4, avg:36, report:'done',
-      pros:5, talk:3, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:2, blog:3, sns:9, visit:2, partner:2, intro:3 },
+      pros:5, talk:3, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:2, blog:3, sns:9, visit:2, partner:2, intro:3,
+      wk:{blog:1, sns:2, visit:0}, bl:'https://blog.example.com/incheon-bps-lee', sn:'https://sns.example.com/incheon-bps-lee', up:'12-26' },
     { name:'최OO 주임', ini:'최', stock:3, avg:26, report:'pending',
-      pros:3, talk:1, deal:0, prob:'lo', gBuy:3, gSell:2, aBuy:2, aSell:1, blog:3, sns:9, visit:2, partner:2, intro:3 }
+      pros:3, talk:1, deal:0, prob:'lo', gBuy:3, gSell:2, aBuy:2, aSell:1, blog:3, sns:9, visit:2, partner:2, intro:3,
+      wk:{blog:0, sns:1, visit:0}, bl:'https://blog.example.com/incheon-bps-choi', sn:'https://sns.example.com/incheon-bps-choi', up:'12-21' }
   ],
   '2026-11': [
     { name:'김OO 팀장', ini:'김', stock:4, avg:30, report:'done',
-      pros:4, talk:2, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:4, blog:2, sns:7, visit:2, partner:2, intro:3 },
+      pros:4, talk:2, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:4, blog:2, sns:7, visit:2, partner:2, intro:3,
+      wk:{blog:1, sns:2, visit:1}, bl:'https://blog.example.com/incheon-bps-kim', sn:'https://sns.example.com/incheon-bps-kim', up:'11-29' },
     { name:'박OO 과장', ini:'박', stock:4, avg:33, report:'done',
-      pros:3, talk:2, deal:1, prob:'hi', gBuy:3, gSell:3, aBuy:3, aSell:3, blog:2, sns:6, visit:2, partner:2, intro:2 },
+      pros:3, talk:2, deal:1, prob:'hi', gBuy:3, gSell:3, aBuy:3, aSell:3, blog:2, sns:6, visit:2, partner:2, intro:2,
+      wk:{blog:1, sns:1, visit:0}, bl:'https://blog.example.com/incheon-bps-park', sn:'https://sns.example.com/incheon-bps-park', up:'11-27' },
     { name:'이OO 대리', ini:'이', stock:3, avg:36, report:'done',
-      pros:3, talk:1, deal:1, prob:'mid', gBuy:3, gSell:3, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:2 },
+      pros:3, talk:1, deal:1, prob:'mid', gBuy:3, gSell:3, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:2,
+      wk:{blog:0, sns:2, visit:0}, bl:'https://blog.example.com/incheon-bps-lee', sn:'https://sns.example.com/incheon-bps-lee', up:'11-25' },
     { name:'최OO 주임', ini:'최', stock:3, avg:25, report:'done',
-      pros:2, talk:1, deal:0, prob:'lo', gBuy:2, gSell:2, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:1 }
+      pros:2, talk:1, deal:0, prob:'lo', gBuy:2, gSell:2, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:1,
+      wk:{blog:0, sns:1, visit:1}, bl:'https://blog.example.com/incheon-bps-choi', sn:'https://sns.example.com/incheon-bps-choi', up:'11-24' }
   ]
 };
 
 /* ═══════════ state ═══════════ */
-var state = { month:'2026-12', scope:'all', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), aud:'branch' };
-var openId = null, lastFocus = null, lastFocusReport = null;
+var state = { month:'2026-12', scope:'all', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), moek:loadMoek(), aud:'branch', center:loadCenter(), ivFreq:'month' };
+var openId = null, lastFocus = null, lastFocusReport = null, lastFocusCenter = null;
+var evDetail = {};   /* '2026-12|0' → true : 담당자별 상세보기 펼침 */
+var evFormOpen = false;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -1579,6 +1921,45 @@ function saveEv(){
   try{
     if(Object.keys(state.ev).length) localStorage.setItem(EV_KEY, JSON.stringify(state.ev));
     else localStorage.removeItem(EV_KEY);
+  }catch(e){}
+}
+function loadMoek(){
+  try{
+    var o = JSON.parse(localStorage.getItem(MOEK_KEY) || '{}'), out = {};
+    if(o && typeof o === 'object'){
+      MONTHS.forEach(function(m){
+        if(!Array.isArray(o[m])) return;
+        var arr = o[m].filter(function(x){ return x && typeof x === 'object' && x.name && x.to != null; }).map(function(x, i){
+          return { id:String(x.id || (m + '-m' + i + '-' + Date.now())), to:Number(x.to) || 0, name:String(x.name || ''), car:String(x.car || ''), ph:String(x.ph || ''), memo:String(x.memo || ''), at:String(x.at || '') };
+        }).filter(function(x){ return x.to >= 0 && x.to < 6; });
+        if(arr.length) out[m] = arr;
+      });
+    }
+    return out;
+  }catch(e){ return {}; }
+}
+function saveMoek(){
+  try{
+    var o = {};
+    MONTHS.forEach(function(m){ if(state.moek[m] && state.moek[m].length) o[m] = state.moek[m]; });
+    if(Object.keys(o).length) localStorage.setItem(MOEK_KEY, JSON.stringify(o));
+    else localStorage.removeItem(MOEK_KEY);
+  }catch(e){}
+}
+var CENTER_KEY = 'fdp:exec:center:v1';
+function loadCenter(){
+  try{
+    var o = JSON.parse(localStorage.getItem(CENTER_KEY) || '[]');
+    if(!Array.isArray(o)) return [];
+    return o.filter(function(x){ return x && typeof x === 'object' && x.car; }).map(function(x, i){
+      return { id:String(x.id || ('ct' + i + '-' + Date.now())), car:String(x.car || ''), type:String(x.type || ''), when:String(x.when || ''), memo:String(x.memo || ''), rent:!!x.rent, at:String(x.at || '') };
+    });
+  }catch(e){ return []; }
+}
+function saveCenter(){
+  try{
+    if(state.center && state.center.length) localStorage.setItem(CENTER_KEY, JSON.stringify(state.center));
+    else localStorage.removeItem(CENTER_KEY);
   }catch(e){}
 }
 function loadTeam(){
@@ -1787,20 +2168,42 @@ function renderField(d){
 }
 
 /* ═══════════ render: 모객행사 · 센터예약 연동 ═══════════ */
+function maskPh(p){
+  p = String(p || '').trim();
+  if(!p) return '—';
+  var d = p.replace(/[^0-9]/g, '');
+  if(d.length < 7) return p;
+  return d.slice(0, 3) + '-****-' + d.slice(-4);
+}
+function evDirect(month){ return state.moek[month] || []; }
+function evGuestList(month, i){
+  var e = evData(month), ev = e.ev, out = [];
+  if(e.loaded){
+    ev.res.forEach(function(r){
+      if(r.to === i) out.push({src:'센터예약', name:r.name, car:r.car, ph:maskPh(r.ph), memo:r.time + ' 센터예약', id:null});
+    });
+  }
+  evDirect(month).forEach(function(m){
+    if(m.to === i) out.push({src:'직접입력', name:m.name, car:m.car || '—', ph:maskPh(m.ph), memo:m.memo || '—', id:m.id});
+  });
+  return out;
+}
+function evDetailOpen(month, i){ return !!evDetail[month + '|' + i]; }
 function evData(month){
   var ev = EVENT[month], loaded = !!state.ev[month];
   var team = TEAM[month];
   var counts = ev.base.slice();
   if(loaded){ ev.res.forEach(function(r){ counts[r.to]++; }); }
+  evDirect(month).forEach(function(m){ if(counts[m.to] != null) counts[m.to]++; });
   var done = counts.reduce(function(s,n){ return s + n; }, 0);
-  return {ev:ev, per:ev.per, loaded:loaded, counts:counts, done:done, target:team.length * ev.per};
+  return {ev:ev, per:ev.per, loaded:loaded, counts:counts, done:done, target:team.length * ev.per, direct:evDirect(month)};
 }
 function renderEvent(){
   var month = state.month, e = evData(month), ev = e.ev, team = TEAM[month];
   var pct = Math.min(100, Math.round(e.done / e.target * 100));
   var gap = Math.max(0, e.target - e.done);
   var shortN = e.counts.filter(function(n){ return n < ev.per; }).length;
-  $('evNote').textContent = '인천 BPS · 담당 ' + team.length + '명 · ' + D[month].label;
+  $('evNote').textContent = '인천 BPS · 담당 ' + team.length + '명 · ' + D[month].label + (e.direct.length ? ' · 직접입력 ' + e.direct.length + '명' : '');
   $('evDone').textContent = e.done;
   $('evTarget').textContent = e.target;
   $('evPct').textContent = pct + '%';
@@ -1809,13 +2212,14 @@ function renderEvent(){
   $('evBar').style.width = pct + '%';
   $('evBar').className = pct >= 100 ? '' : 'warn';
   $('evMembers').innerHTML = team.map(function(x, i){
-    var c = e.counts[i], full = c >= ev.per, add = c - ev.base[i];
-    return '<div class="evm ' + (full ? 'full' : 'short') + '">'
-      + '<div class="evm-top"><span class="av">' + esc(x.ini) + '</span><span class="evm-name">' + esc(x.name) + '</span>'
-      + '<span class="evm-cnt">' + c + '<small>/' + ev.per + '</small>' + (add > 0 ? '<i>+' + add + '</i>' : '') + '</span></div>'
-      + '<div class="evm-bar"><i style="width:' + Math.min(100, Math.round(c / ev.per * 100)) + '%"></i></div>'
-      + '</div>';
+    var c = e.counts[i], full = c >= ev.per, add = c - ev.base[i], open = evDetailOpen(month, i);
+    return '<button type="button" class="evm ' + (full ? 'full' : 'short') + '" data-evm="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(x.name) + ' 상세 명단 ' + (open ? '접기' : '보기') + '">'
+      + '<span class="evm-top"><span class="av">' + esc(x.ini) + '</span><span class="evm-name">' + esc(x.name) + '</span>'
+      + '<span class="evm-cnt">' + c + '<small>/' + ev.per + '</small>' + (add > 0 ? '<i>+' + add + '</i>' : '') + '</span><span class="evm-chev">▾</span></span>'
+      + '<span class="evm-bar"><i style="width:' + Math.min(100, Math.round(c / ev.per * 100)) + '%"></i></span>'
+      + '</button>';
   }).join('');
+  renderEvDetails(e, team, month);
   var box = $('evRes');
   if(e.loaded){
     box.hidden = false;
@@ -1829,6 +2233,101 @@ function renderEvent(){
   $('evLoad').disabled = e.loaded || gap === 0;
   $('evLoad').textContent = e.loaded ? '센터예약 명단 반영됨 ✓' : (gap === 0 ? '전원 목표 달성 ✓' : '토요일 센터예약 명단 불러오기 (시연)');
   $('evUndo').hidden = !e.loaded;
+  var openAny = team.some(function(x, i){ return evDetailOpen(month, i); });
+  var allOpen = team.every(function(x, i){ return evDetailOpen(month, i); });
+  $('evDetailBtn').textContent = allOpen ? '상세보기 접기 ▴' : '상세보기 ▾';
+  $('evDetailBtn').setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+  $('evDetails').hidden = !openAny;
+  $('evForm').hidden = !evFormOpen;
+  $('evAddBtn').setAttribute('aria-expanded', evFormOpen ? 'true' : 'false');
+  $('evAddBtn').textContent = evFormOpen ? '+ 모객 직접 입력 닫기' : '+ 모객 직접 입력';
+  var sel = $('evfTo'), cur = sel.value;
+  sel.innerHTML = team.map(function(x, i){ return '<option value="' + i + '">' + esc(x.name) + '</option>'; }).join('');
+  if(cur !== '' && cur != null && team[Number(cur)]) sel.value = cur; else sel.value = '0';
+}
+function renderEvDetails(e, team, month){
+  var any = team.some(function(x, i){ return evDetailOpen(month, i); });
+  if(!any){ $('evDetails').innerHTML = ''; return; }
+  $('evDetails').innerHTML = team.map(function(x, i){
+    if(!evDetailOpen(month, i)) return '';
+    var rows = evGuestList(month, i);
+    var sc = rows.filter(function(r){ return r.src === '센터예약'; }).length;
+    var dc = rows.filter(function(r){ return r.src === '직접입력'; }).length;
+    var body;
+    if(!rows.length){
+      body = '<p class="evd-empty">표시할 상세 명단이 없어요 — 현재 ' + e.counts[i] + '/' + e.ev.per + '명(요약 실적 ' + e.ev.base[i] + '명 기준) · 위 "센터예약 명단 불러오기" 또는 "+ 모객 직접 입력"으로 추가하세요.</p>';
+    } else {
+      body = '<div class="evd-tbl"><div class="evd-row evd-hd"><span>구분</span><span>고객명</span><span>차종</span><span>연락처</span><span>메모</span><span></span></div>'
+        + rows.map(function(r){
+          return '<div class="evd-row">'
+            + '<span class="evb ' + (r.src === '센터예약' ? 'blue' : 'em') + '">' + r.src + '</span>'
+            + '<b>' + esc(r.name) + '</b>'
+            + '<span>' + esc(r.car) + '</span>'
+            + '<span class="evd-ph">' + esc(r.ph) + '</span>'
+            + '<span class="evd-memo">' + esc(r.memo) + '</span>'
+            + (r.id ? '<button type="button" class="evd-x" data-evdel="' + esc(r.id) + '">삭제</button>' : '<span></span>')
+            + '</div>';
+        }).join('')
+        + '</div>';
+    }
+    return '<div class="evd"><div class="evd-head"><span class="av">' + esc(x.ini) + '</span><b>' + esc(x.name) + '</b>'
+      + '<span class="evd-cnt">' + e.counts[i] + '/' + e.ev.per + '명</span>'
+      + '<span class="evd-src"><span class="evb blue">센터예약 ' + sc + '</span><span class="evb em">직접입력 ' + dc + '</span></span></div>'
+      + body + '</div>';
+  }).join('');
+}
+function evToggleDetail(i){
+  var month = state.month, k = month + '|' + i;
+  if(evDetail[k]) delete evDetail[k]; else evDetail[k] = true;
+  renderEvent();
+}
+function evToggleAllDetails(){
+  var month = state.month, team = TEAM[month];
+  var allOpen = team.every(function(x, i){ return evDetailOpen(month, i); });
+  team.forEach(function(x, i){ if(allOpen) delete evDetail[month + '|' + i]; else evDetail[month + '|' + i] = true; });
+  renderEvent();
+  pulse($('evDetails'));
+}
+function evFormShow(on){
+  evFormOpen = !!on;
+  if(on) $('evfErr').textContent = '';
+  renderEvent();
+  if(on){ try{ $('evfName').focus(); }catch(e){} }
+}
+function evAddSave(){
+  var month = state.month, team = TEAM[month];
+  var to = parseInt($('evfTo').value, 10) || 0;
+  var name = $('evfName').value.trim();
+  var car = $('evfCar').value.trim();
+  var ph = $('evfPh').value.trim();
+  var memo = $('evfMemo').value.trim();
+  if(!name){ $('evfErr').textContent = '고객명을 입력해 주세요'; $('evfName').focus(); return; }
+  if(!car){ $('evfErr').textContent = '차종을 입력해 주세요'; $('evfCar').focus(); return; }
+  if(ph && !/^[0-9+\-\s]{8,16}$/.test(ph)){ $('evfErr').textContent = '연락처는 숫자·하이픈으로 입력해 주세요'; $('evfPh').focus(); return; }
+  var before = evData(month).done;
+  if(!state.moek[month]) state.moek[month] = [];
+  state.moek[month].push({ id:'m' + Date.now() + '-' + Math.floor(Math.random() * 1000), to:to, name:name, car:car, ph:ph, memo:memo, at:stampNow() });
+  saveMoek();
+  evDetail[month + '|' + to] = true;
+  evFormOpen = false;
+  $('evfName').value = ''; $('evfCar').value = ''; $('evfPh').value = ''; $('evfMemo').value = ''; $('evfErr').textContent = '';
+  renderEvent();
+  var a = evData(month);
+  showToast('모객 명단에 추가했어요 — ' + team[to].name + ' ' + a.counts[to] + '/' + a.ev.per + '명 · 전체 ' + before + '/' + a.target + ' → ' + a.done + '/' + a.target + '명 (' + Math.round(a.done / a.target * 100) + '%)');
+  pulse($('evCard'));
+  if(!$('reportMask').hidden) renderReport();
+}
+function evDelete(id){
+  var month = state.month;
+  if(!state.moek[month]) return;
+  var before = state.moek[month].length;
+  state.moek[month] = state.moek[month].filter(function(m){ return m.id !== id; });
+  if(state.moek[month].length === before) return;
+  saveMoek();
+  renderEvent();
+  var a = evData(month);
+  showToast('직접입력 명단에서 삭제했어요 — 전체 ' + a.done + '/' + a.target + '명');
+  if(!$('reportMask').hidden) renderReport();
 }
 function evLoadRes(){
   var month = state.month, e = evData(month);
@@ -1857,13 +2356,15 @@ function evSummaryText(){
   var shortN = e.counts.filter(function(n){ return n < ev.per; }).length;
   var lines = [];
   lines.push('[인천 BPS ' + D[month].label + ' 모객행사 취합 현황 · 샘플]');
-  lines.push('목표: 담당 ' + team.length + '명 × 1인당 ' + ev.per + '명 = ' + e.target + '명 · 달성 ' + e.done + '명 (' + pct + '%)' + (e.done >= e.target ? ' · 전원 목표 달성' : ' · 목표까지 ' + (e.target - e.done) + '명 · 미달 ' + shortN + '명'));
+  lines.push('목표: 담당 ' + team.length + '명 × 1인당 ' + ev.per + '명 = ' + e.target + '명 · 달성 ' + e.done + '명 (' + pct + '%)' + (e.done >= e.target ? ' · 전원 목표 달성' : ' · 목표까지 ' + (e.target - e.done) + '명 · 미달 ' + shortN + '명') + (e.direct.length ? ' · 직접입력 ' + e.direct.length + '명 포함' : ''));
   team.forEach(function(x, i){
-    var assigned = e.loaded ? ev.res.filter(function(r){ return r.to === i; }).map(function(r){ return r.name + ' ' + r.car; }) : [];
-    lines.push('- ' + x.name + ' ' + e.counts[i] + '/' + ev.per + '명' + (assigned.length ? ' (센터예약 배정: ' + assigned.join(', ') + ')' : ''));
+    var rows = evGuestList(month, i);
+    var names = rows.map(function(r){ return r.src + ' ' + r.name + ' ' + r.car + (r.ph && r.ph !== '—' ? ' ' + r.ph : '') + (r.memo && r.memo !== '—' ? ' (' + r.memo + ')' : ''); });
+    lines.push('- ' + x.name + ' ' + e.counts[i] + '/' + ev.per + '명' + (names.length ? ' — ' + names.join(', ') : ''));
   });
   if(e.loaded) lines.push('토요일 센터예약 명단: ' + ev.res.map(function(r){ return r.name + ' ' + r.car + '(' + r.time + ') → ' + team[r.to].name; }).join(' / '));
   else lines.push('토요일 센터예약 명단: 미불러오기 (미달 ' + shortN + '명)');
+  if(e.direct.length) lines.push('직접입력 명단: ' + e.direct.map(function(m){ return (team[m.to] ? team[m.to].name + ' ← ' : '') + m.name + ' ' + (m.car || ''); }).join(' / '));
   return lines.join('\n');
 }
 function evCopy(){
@@ -1948,12 +2449,18 @@ function teamSummary(month){
 function probCls(p){ return p === 'hi' ? 'hi' : (p === 'mid' ? 'mid' : 'lo'); }
 function probTxt(p){ return p === 'hi' ? '가능성 상' : (p === 'mid' ? '가능성 중' : '가능성 하'); }
 function probWord(p){ return p === 'hi' ? '상' : (p === 'mid' ? '중' : '하'); }
-function ivTotals(month){
+function ivAct(m, freq){
+  if(freq === 'week'){ var w = m.wk || {}; return {blog:w.blog || 0, sns:w.sns || 0, visit:w.visit || 0}; }
+  return {blog:m.blog, sns:m.sns, visit:m.visit};
+}
+function ivTotals(month, freq){
+  var f = freq === 'week' ? 'week' : 'month';
   var t = {pros:0, talk:0, deal:0, hi:0, mid:0, lo:0, gBuy:0, gSell:0, aBuy:0, aSell:0, blog:0, sns:0, visit:0, partner:0, intro:0};
   TMEM[month].forEach(function(m){
+    var a = ivAct(m, f);
     t.pros += m.pros; t.talk += m.talk; t.deal += m.deal; t[m.prob]++;
     t.gBuy += m.gBuy; t.gSell += m.gSell; t.aBuy += m.aBuy; t.aSell += m.aSell;
-    t.blog += m.blog; t.sns += m.sns; t.visit += m.visit; t.partner += m.partner; t.intro += m.intro;
+    t.blog += a.blog; t.sns += a.sns; t.visit += a.visit; t.partner += m.partner; t.intro += m.intro;
   });
   return t;
 }
@@ -2024,40 +2531,54 @@ function renderLeadBoard(month){
       + '</article>';
   }).join('');
 }
-function ivCard(m){
+function ivActLinks(m){
+  return '<a class="iv-lnk" href="' + esc(m.bl || '#') + '" target="_blank" rel="noopener" title="샘플 링크">블로그 ↗</a>'
+    + '<a class="iv-lnk" href="' + esc(m.sn || '#') + '" target="_blank" rel="noopener" title="샘플 링크">SNS ↗</a>';
+}
+function ivCard(m, freq){
+  var act = ivAct(m, freq);
   var buyPct = Math.min(100, Math.round(m.aBuy / m.gBuy * 100));
   var sellPct = Math.min(100, Math.round(m.aSell / m.gSell * 100));
   var buyCls = buyPct >= 100 ? 'pos' : (buyPct >= 70 ? '' : 'amb');
   var sellCls = sellPct >= 100 ? 'pos' : (sellPct >= 70 ? '' : 'amb');
+  var stale = freq === 'week' && (act.blog + act.sns) === 0;
+  var fl = freq === 'week' ? '이번 주' : '이번 달';
   return '<article class="ivm" data-name="' + esc(m.name) + '">'
     + '<div class="ivm-top"><span class="av">' + esc(m.ini) + '</span><b class="ivm-name">' + esc(m.name) + '</b>'
     + '<span class="prob ' + probCls(m.prob) + '">' + probTxt(m.prob) + '</span>'
     + '<button type="button" class="ivm-copy" data-iv="' + esc(m.name) + '">면담 요약 복사</button></div>'
     + '<div class="ivm-row"><span class="ivm-k">고객 파이프라인</span><span class="ivm-v"><span class="g">가망 <b>' + m.pros + '</b></span> · <span class="g">상담 중 <b>' + m.talk + '</b></span> · <span class="g">계약 중 <b>' + m.deal + '</b></span></span></div>'
     + '<div class="ivm-row"><span class="ivm-k">월간 목표 vs 실적</span><span class="ivm-v"><span class="g">매입 <b class="' + buyCls + '">' + m.aBuy + '</b>/' + m.gBuy + '대 (' + buyPct + '%)</span> · <span class="g">판매 <b class="' + sellCls + '">' + m.aSell + '</b>/' + m.gSell + '대 (' + sellPct + '%)</span></span></div>'
-    + '<div class="ivm-row"><span class="ivm-k">노력 · 활동</span><span class="ivm-v"><span class="g">블로그 <b>' + m.blog + '</b>편</span> · <span class="g">SNS <b>' + m.sns + '</b>건</span> · <span class="g">신차전시장 방문 <b>' + m.visit + '</b>회</span></span></div>'
-    + '<div class="ivm-row"><span class="ivm-k">협업 신차직원 파트너</span><span class="ivm-v"><span class="g">활성 파트너 <b>' + m.partner + '</b>명</span> · <span class="g">이달 소개 <b>' + m.intro + '</b>건</span></span></div>'
+    + '<div class="ivm-row"><span class="ivm-k">노력 · 활동</span><span class="ivm-v"><span class="g">' + fl + ' 블로그 <b>' + act.blog + '</b>편</span> · <span class="g">SNS <b>' + act.sns + '</b>건</span> · <span class="g">신차전시장 방문 <b>' + act.visit + '</b>회</span>'
+    + ivActLinks(m) + '<span class="iv-up' + (stale ? ' amb' : '') + '">최근 업로드 ' + esc(m.up || '—') + (stale ? ' · 이번 주 0건' : '') + '</span></span></div>'
+    + '<div class="ivm-row"><span class="ivm-k">협업 신차직원 파트너</span><span class="ivm-v"><span class="g">활성 파트너 <b>' + m.partner + '</b>명</span> · <span class="g">이달 소개 <b>' + m.intro + '</b>건</span><span class="iv-badge">조직도 연동 · 퇴사 자동 제외</span></span></div>'
     + '</article>';
 }
 function renderInterview(month){
   var role = state.role, scope = role === 'lead' ? 'inc' : state.scope;
-  var ms = TMEM[month], t = ivTotals(month);
-  $('ivNote').textContent = ((role === 'lead' || scope === 'inc') ? '인천 BPS · 팀원 ' : '전체 요약 · 인천 BPS 팀원 ') + ms.length + '명 · ' + D[month].label;
+  var freq = state.ivFreq === 'week' ? 'week' : 'month';
+  var fl = freq === 'week' ? '주간' : '월간';
+  var ms = TMEM[month], t = ivTotals(month, freq);
+  $('ivWeek').setAttribute('aria-pressed', freq === 'week' ? 'true' : 'false');
+  $('ivMonth').setAttribute('aria-pressed', freq === 'month' ? 'true' : 'false');
+  $('ivNote').textContent = ((role === 'lead' || scope === 'inc') ? '인천 BPS · 팀원 ' : '전체 요약 · 인천 BPS 팀원 ') + ms.length + '명 · ' + D[month].label + ' · ' + fl + ' 활동';
   $('ivPrint').textContent = '팀 파이프라인 — 가망 ' + t.pros + ' · 상담 중 ' + t.talk + ' · 계약 중 ' + t.deal
-    + ' (가능성 상 ' + t.hi + ' / 중 ' + t.mid + ' / 하 ' + t.lo + ') · 블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 신차전시장 방문 ' + t.visit + '회'
-    + ' · 협업 신차직원 파트너 ' + t.partner + '명(이달 소개 ' + t.intro + '건) · 팀 목표 매입 ' + t.aBuy + '/' + t.gBuy + ' · 판매 ' + t.aSell + '/' + t.gSell + '대';
+    + ' (가능성 상 ' + t.hi + ' / 중 ' + t.mid + ' / 하 ' + t.lo + ') · ' + fl + ' 블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 신차전시장 방문 ' + t.visit + '회'
+    + ' · 협업 신차직원 파트너 ' + t.partner + '명(이달 소개 ' + t.intro + '건 · 조직도 연동 · 퇴사 자동 제외) · 팀 목표 매입 ' + t.aBuy + '/' + t.gBuy + ' · 판매 ' + t.aSell + '/' + t.gSell + '대';
   if(role === 'lead' || scope === 'inc'){
-    $('ivBody').innerHTML = '<div class="iv-grid">' + ms.map(ivCard).join('') + '</div>';
+    $('ivBody').innerHTML = '<div class="iv-grid">' + ms.map(function(m){ return ivCard(m, freq); }).join('') + '</div>';
   } else {
     $('ivBody').innerHTML = '<div class="iv-rows">'
-      + '<div class="iv-hd"><span>담당자</span><span>고객 파이프라인</span><span>월간 목표 vs 실적</span><span>노력 · 활동</span><span>협업 파트너</span><span></span></div>'
+      + '<div class="iv-hd"><span>담당자</span><span>고객 파이프라인</span><span>월간 목표 vs 실적</span><span>노력 · 활동(' + fl + ')</span><span>협업 파트너</span><span></span></div>'
       + ms.map(function(m){
+          var a = ivAct(m, freq);
+          var stale = freq === 'week' && (a.blog + a.sns) === 0;
           return '<div class="iv-row">'
             + '<span class="who"><span class="av">' + esc(m.ini) + '</span><b class="nm">' + esc(m.name) + '</b> <span class="prob ' + probCls(m.prob) + '">' + probWord(m.prob) + '</span></span>'
             + '<span class="ivc" data-label="파이프라인">가망 ' + m.pros + ' · 상담 ' + m.talk + ' · 계약 ' + m.deal + '</span>'
             + '<span class="ivc" data-label="목표/실적">매입 ' + m.aBuy + '/' + m.gBuy + ' · 판매 ' + m.aSell + '/' + m.gSell + '</span>'
-            + '<span class="ivc" data-label="활동">블로그 ' + m.blog + '편 · SNS ' + m.sns + '건 · 방문 ' + m.visit + '회</span>'
-            + '<span class="ivc" data-label="파트너">파트너 ' + m.partner + '명 · 소개 ' + m.intro + '건</span>'
+            + '<span class="ivc act" data-label="활동">블로그 ' + a.blog + '편 · SNS ' + a.sns + '건 · 방문 ' + a.visit + '회' + ivActLinks(m) + '<span class="iv-up' + (stale ? ' amb' : '') + '">최근 ' + esc(m.up || '—') + '</span></span>'
+            + '<span class="ivc act" data-label="파트너">파트너 ' + m.partner + '명 · 소개 ' + m.intro + '건<span class="iv-badge">조직도 연동 · 퇴사 자동 제외</span></span>'
             + '<button type="button" class="ivm-copy" data-iv="' + esc(m.name) + '">면담 요약 복사</button>'
             + '</div>';
         }).join('')
@@ -2065,7 +2586,7 @@ function renderInterview(month){
       + '<span class="who"><b class="nm">팀 합계</b></span>'
       + '<span class="ivc" data-label="가망·상담·계약">가망 ' + t.pros + ' · 상담 ' + t.talk + ' · 계약 ' + t.deal + ' (상 ' + t.hi + ' / 중 ' + t.mid + ' / 하 ' + t.lo + ')</span>'
       + '<span class="ivc" data-label="목표/실적">매입 ' + t.aBuy + '/' + t.gBuy + ' · 판매 ' + t.aSell + '/' + t.gSell + '</span>'
-      + '<span class="ivc" data-label="활동">블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 방문 ' + t.visit + '회</span>'
+      + '<span class="ivc" data-label="활동(' + fl + ')">블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 방문 ' + t.visit + '회</span>'
       + '<span class="ivc" data-label="파트너">파트너 ' + t.partner + '명 · 소개 ' + t.intro + '건</span>'
       + '<span></span></div>'
       + '</div>';
@@ -2074,14 +2595,17 @@ function renderInterview(month){
 function interviewText(name, month){
   var m = TMEM[month].filter(function(x){ return x.name === name; })[0];
   if(!m) return '';
+  var freq = state.ivFreq === 'week' ? 'week' : 'month';
+  var act = ivAct(m, freq);
   var recs = recsOf(name, month);
   var buyPct = Math.round(m.aBuy / m.gBuy * 100), sellPct = Math.round(m.aSell / m.gSell * 100);
   var L = [];
   L.push('[인천 BPS 1:1 면담 요약 · ' + m.name + ' · ' + D[month].label + ']');
   L.push('■ 고객 파이프라인: 가망 ' + m.pros + '명 · 상담 중 ' + m.talk + '명 · 계약 중 ' + m.deal + '명 (가능성 ' + probWord(m.prob) + ')');
   L.push('■ 월간 목표 vs 실적: 매입 ' + m.aBuy + '/' + m.gBuy + '대 (' + buyPct + '%) · 판매 ' + m.aSell + '/' + m.gSell + '대 (' + sellPct + '%)');
-  L.push('■ 노력 · 활동: 블로그 ' + m.blog + '편 · SNS ' + m.sns + '건 · 신차전시장 방문 ' + m.visit + '회');
-  L.push('■ 협업 신차직원 파트너: 활성 파트너 ' + m.partner + '명 · 이달 소개 ' + m.intro + '건');
+  L.push('■ 노력 · 활동(' + (freq === 'week' ? '주간' : '월간') + '): 블로그 ' + act.blog + '편 · SNS ' + act.sns + '건 · 신차전시장 방문 ' + act.visit + '회');
+  L.push('  링크: 블로그 ' + (m.bl || '-') + ' · SNS ' + (m.sn || '-') + ' · 최근 업로드 ' + (m.up || '-'));
+  L.push('■ 협업 신차직원 파트너: 활성 파트너 ' + m.partner + '명 · 이달 소개 ' + m.intro + '건 (조직도 연동 · 퇴사 자동 제외)');
   if(recs.length){
     L.push('■ 가격 조정 권고 재고 ' + recs.length + '대');
     recs.forEach(function(o){
@@ -2156,6 +2680,34 @@ function renderWeekly(month){
   $('wkAll').hidden = submitted || allRev;
 }
 
+/* ═══════════ render: 4대장 광고 현황 ═══════════ */
+function renderAds(month){
+  var a = ADS[month];
+  if(!a) return;
+  var rate = Math.round(a.done / a.stock * 100);
+  $('adsNote').textContent = '인천 BPS · ' + D[month].label;
+  $('adsKpis').innerHTML =
+      '<span class="ads-kpi blue">광고 등록률 <b>' + rate + '%</b><small>' + a.done + '/' + a.stock + '대</small></span>'
+    + '<span class="ads-kpi ' + (a.missing ? 'amb' : 'ok') + '">미등록 <b>' + a.missing + '대</b></span>'
+    + '<span class="ads-kpi ' + (a.notDown ? 'red' : 'ok') + '">판매완료 미내림 <b>' + a.notDown + '대</b>' + (a.notDown ? ' ⚠' : '') + '</span>';
+  $('adsChans').innerHTML = a.chans.map(function(c){
+    return '<span class="ads-ch' + (c.miss ? ' amb' : '') + '">' + esc(c.k) + ' <b>' + c.n + '/' + a.stock + '</b>' + (c.miss ? '<em>미등록 ' + c.miss + '</em>' : '') + '</span>';
+  }).join('');
+  $('adsGrid').innerHTML = a.rows.map(function(r){
+    var cls = r.notDown ? 'red' : (r.missing ? 'amb' : 'ok');
+    var pill, pc;
+    if(r.notDown && r.missing){ pill = '미등록 ' + r.missing + ' · 미내림 ' + r.notDown + '⚠'; pc = 'red'; }
+    else if(r.notDown){ pill = '미내림 ' + r.notDown + '⚠'; pc = 'red'; }
+    else if(r.missing){ pill = '미등록 ' + r.missing; pc = 'amb'; }
+    else { pill = r.done + '/' + r.stock + ' 완료'; pc = 'ok'; }
+    return '<div class="ads-row ' + cls + '" data-ads-row="' + esc(r.name) + '">'
+      + '<div class="ads-top"><span class="av">' + esc(r.ini) + '</span><span class="ads-nm">' + esc(r.name) + '</span>'
+      + '<span class="ads-pill ' + pc + '">' + pill + '</span></div>'
+      + '<p class="ads-det">등록 ' + r.done + '/' + r.stock + '대 · ' + esc(r.det) + '</p>'
+      + '</div>';
+  }).join('');
+}
+
 /* ═══════════ render: 전체 ═══════════ */
 function renderAll(animate){
   var month = state.month, role = state.role;
@@ -2175,6 +2727,7 @@ function renderAll(animate){
   renderTeam(month);
   renderBranch(month, scope);
   renderField(d);
+  renderAds(month);
   renderEvent();
   renderInterview(month);
   renderQueue();
@@ -2188,13 +2741,13 @@ function renderAll(animate){
     renderWeekly(month);
   } else {
     $('heroBrand').textContent = 'INCHEON BPS · BRANCH OVERVIEW';
-    $('heroSub').textContent = mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 회전 · 결재 대기';
+    $('heroSub').textContent = mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 · 결재 대기';
     $('evH').textContent = '모객행사 · 센터예약 연동';
     $('bnH').textContent = '상품화 병목 현황';
     renderKpis(d, scope);
   }
   if(animate){
-    pulse($('kpis')); pulse($('branchCard')); pulse($('invCard')); pulse($('teamCard')); pulse($('bnGrid')); pulse($('rkGrid')); pulse($('evMembers')); pulse($('leadBoard')); pulse($('interviewCard')); pulse($('weeklyCard'));
+    pulse($('kpis')); pulse($('branchCard')); pulse($('invCard')); pulse($('teamCard')); pulse($('bnGrid')); pulse($('rkGrid')); pulse($('evMembers')); pulse($('leadBoard')); pulse($('interviewCard')); pulse($('weeklyCard')); pulse($('adsCard'));
   }
 }
 
@@ -2213,7 +2766,7 @@ function closeModal(viaHistory){
   if($('modalMask').hidden) return;
   if(!viaHistory && history.state && history.state.modal){ history.back(); return; }
   $('modalMask').hidden = true; openId = null;
-  if($('reportMask').hidden) document.body.classList.remove('modal-open');
+  if($('reportMask').hidden && $('centerMask').hidden) document.body.classList.remove('modal-open');
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function renderModal(){
@@ -2231,6 +2784,144 @@ function renderModal(){
     return '<div class="mf'+(f.hl ? ' hl' : '')+'"><span class="mf-k">'+esc(f.k)+'</span><b class="mf-v">'+esc(f.v)+'</b></div>';
   }).join('');
   $('mReason').textContent = q.reason;
+}
+
+/* ═══════════ 센터 예약 · 대차 요청 모달 (적격 자동 판정 게이트) ═══════════ */
+var CT_RENT_MAX = 5, CT_RENT_LIMIT = 3;
+function fmtWhen(v){
+  if(!v) return '';
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v);
+  return m ? (m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5]) : v;
+}
+function centerGate(){
+  var w = $('ctWarranty').value, r = $('ctRepair').value, u = $('ctUsed').value, dRaw = $('ctDays').value;
+  var d = parseInt(dRaw, 10);
+  var wLbl = w === 'ext' ? '연장 보증' : w === 'base' ? '기본 보증' : w === 'expired' ? '보증 만료' : w === 'cancel' ? '중간 해지·환불' : '미선택';
+  var rLbl = r === 'accident' ? '사고' : r === 'long' ? '보증 장기수리' : r === 'repair' ? '일반 고장' : r === 'wear' ? '소모품' : '미선택';
+  var ok1 = (w === 'ext' || w === 'base');
+  var ok2 = (r === 'accident' || r === 'long');
+  var ok3 = (u === '0' || u === '1' || u === '2');
+  var ok4 = (!isNaN(d) && d >= 1 && d <= CT_RENT_MAX);
+  var v1 = !w ? {t:'확인 필요', c:'warn'} : ok1 ? {t:'✓ 유효', c:'ok'} : {t:'⛔ 대차 불가', c:'no'};
+  var v2 = !r ? {t:'확인 필요', c:'warn'} : ok2 ? {t:'✓ 대차 가능', c:'ok'} : {t:'⛔ 대차 불가', c:'no'};
+  var v3 = u === '' ? {t:'확인 필요', c:'warn'} : ok3 ? {t:'✓ 잔여 ' + (CT_RENT_LIMIT - Number(u)) + '회', c:'ok'} : {t:'⛔ 한도 초과', c:'no'};
+  var v4 = (dRaw === '' || isNaN(d)) ? {t:'확인 필요', c:'warn'} : ok4 ? {t:'✓ ' + d + '일', c:'ok'} : (d > CT_RENT_MAX ? {t:'⚠ 최대 5일 초과', c:'warn'} : {t:'확인 필요', c:'warn'});
+  var fails = [];
+  if(!w) fails.push('보증 상태 미입력');
+  else if(w === 'expired') fails.push('보증 만료');
+  else if(w === 'cancel') fails.push('보증 중간 해지·환불');
+  if(!r) fails.push('수리 유형 미선택');
+  else if(r === 'repair') fails.push('일반 고장은 대차 대상 아님');
+  else if(r === 'wear') fails.push('소모품은 대차 대상 아님');
+  if(u === '') fails.push('올해 사용 횟수 미입력');
+  else if(u === '3') fails.push('올해 대차 한도 3회 소진 — ⛔ 한도 초과');
+  if(dRaw === '' || isNaN(d)) fails.push('요청 기간 미입력');
+  else if(d > CT_RENT_MAX) fails.push('최대 5일 초과 — 5일 이내 조정 필요');
+  else if(d < 1) fails.push('요청 기간은 1일 이상');
+  var ok = ok1 && ok2 && ok3 && ok4;
+  return {ok:ok, w:w, r:r, u:u, d:d, wLbl:wLbl, rLbl:rLbl, v:[v1,v2,v3,v4], fails:fails};
+}
+function renderCenter(){
+  var rent = $('ctRent').checked;
+  var rentBox = document.querySelector('.ct-rent');
+  if(rentBox) rentBox.classList.toggle('on', rent);
+  $('ctRentHint').textContent = rent ? '아래 4조건 자동 판정을 모두 통과해야 대차 요청 문자를 복사할 수 있어요' : '유형을 사고로 고르면 자동으로 켜집니다';
+  $('ctGate').hidden = !rent;
+  var g = centerGate();
+  ['ctV1', 'ctV2', 'ctV3', 'ctV4'].forEach(function(id, i){ var el = $(id); el.textContent = g.v[i].t; el.className = 'ct-verdict ' + g.v[i].c; });
+  var res = $('ctGateRes');
+  if(rent){
+    res.hidden = false;
+    if(g.ok){
+      res.className = 'ct-res ok';
+      res.innerHTML = '✓ 대차 요청 가능 — 4조건 모두 통과<small>보증 유효(' + g.wLbl + ') · ' + g.rLbl + ' · 올해 ' + g.u + '회 사용(잔여 ' + (CT_RENT_LIMIT - Number(g.u)) + '회) · ' + g.d + '일(최대 5일 이내)</small>';
+    } else {
+      res.className = 'ct-res no';
+      res.innerHTML = '⛔ 대차 불가 — ' + g.fails[0] + (g.fails.length > 1 ? ' 외 ' + (g.fails.length - 1) + '건' : '') + '<small>불가 사유: ' + g.fails.join(' · ') + ' — 대차 요청 문자 복사 잠금</small>';
+    }
+  } else {
+    res.hidden = true; res.innerHTML = '';
+  }
+  $('ctCopyRent').disabled = !(rent && g.ok);
+  renderCenterQueue();
+  return g;
+}
+function renderCenterQueue(){
+  var q = state.center || [];
+  $('ctQCount').textContent = '접수 대기 ' + q.length + '건';
+  if(!q.length){
+    $('ctQList').innerHTML = '<p class="ct-qempty">아직 접수 대기 항목이 없어요 — "접수 대기 추가(시연)"로 쌓입니다. (실제 접수 아님)</p>';
+    return;
+  }
+  $('ctQList').innerHTML = q.map(function(x){
+    return '<div class="ct-qi" data-id="' + esc(x.id) + '"><span class="q-tag ' + (x.rent ? 'blue' : 'em') + '">' + (x.rent ? '센터+대차' : '센터') + '</span>'
+      + '<b>' + esc(x.car) + '</b><span>' + esc(x.type) + (x.when ? ' · ' + esc(x.when) : '') + (x.memo ? ' · ' + esc(x.memo) : '') + '</span>'
+      + '<span class="pill-q">접수 대기</span>'
+      + '<button type="button" class="ct-qi-x" data-ctdel="' + esc(x.id) + '">삭제</button></div>';
+  }).join('');
+}
+function centerReqText(){
+  var car = $('ctCar').value.trim(), type = $('ctType').value, when = $('ctWhen').value, memo = $('ctMemo').value.trim();
+  var L = ['[인천 BPS 센터 예약 요청]'];
+  L.push('차량번호: ' + (car || '(미입력)'));
+  L.push('유형: ' + (type || '(미선택)'));
+  L.push('희망 일시: ' + (when ? when.replace('T', ' ') : '(미정)'));
+  L.push('증상/메모: ' + (memo || '(없음)'));
+  if($('ctRent').checked){
+    var g = centerGate();
+    L.push('');
+    if(g.ok){
+      L.push('[대차(렌트카) 함께 요청]');
+      L.push('보증: ' + g.wLbl);
+      L.push('수리 유형: ' + g.rLbl);
+      L.push('올해 대차 사용: ' + g.u + '회 (잔여 ' + (CT_RENT_LIMIT - Number(g.u)) + '회)');
+      L.push('요청 기간: ' + g.d + '일 (최대 5일 이내)');
+    } else {
+      L.push('[대차 미요청 — 적격 조건 미충족: ' + g.fails.join(', ') + ']');
+    }
+  }
+  return L.join('\n');
+}
+function centerRentText(){
+  var g = centerGate();
+  if(!g.ok) return '';
+  var car = $('ctCar').value.trim(), when = $('ctWhen').value, memo = $('ctMemo').value.trim();
+  var L = ['[인천 BPS 보증 대차(렌트카) 요청]'];
+  L.push('차량번호: ' + (car || '(미입력)'));
+  L.push('수리 유형: ' + g.rLbl + ' · 희망 일시: ' + (when ? when.replace('T', ' ') : '(미정)'));
+  L.push('보증: ' + g.wLbl + ' (유효)');
+  L.push('올해 대차 사용: ' + g.u + '회 (잔여 ' + (CT_RENT_LIMIT - Number(g.u)) + '회)');
+  L.push('요청 기간: ' + g.d + '일 (최대 5일 이내)');
+  if(memo) L.push('증상/메모: ' + memo);
+  L.push('— 바바리안모터스 렌트카 부서 전달용');
+  return L.join('\n');
+}
+function openCenter(){
+  lastFocusCenter = document.activeElement;
+  renderCenter();
+  $('centerMask').hidden = false;
+  document.body.classList.add('modal-open');
+  $('ctClose').focus();
+  pushSnap();
+}
+function closeCenter(viaHistory){
+  if($('centerMask').hidden) return;
+  if(!viaHistory && history.state && history.state.center){ history.back(); return; }
+  $('centerMask').hidden = true;
+  if($('modalMask').hidden && $('reportMask').hidden) document.body.classList.remove('modal-open');
+  if(lastFocusCenter && lastFocusCenter.focus) lastFocusCenter.focus();
+}
+function centerAdd(){
+  var car = $('ctCar').value.trim(), type = $('ctType').value;
+  if(!car){ showToast('차량번호를 먼저 입력해 주세요'); $('ctCar').focus(); return; }
+  if(!type){ showToast('유형(사고 · 고장 · 소모품)을 먼저 선택해 주세요'); $('ctType').focus(); return; }
+  var rent = $('ctRent').checked, g = centerGate();
+  if(rent && !g.ok){ showToast('⛔ 대차 불가 조건이라 접수할 수 없어요 — 대차 토글을 끄면 센터 예약만 접수 대기에 추가됩니다'); return; }
+  state.center.unshift({id:'ct' + Date.now() + '-' + Math.floor(Math.random() * 1000), car:car, type:type, when:fmtWhen($('ctWhen').value), memo:$('ctMemo').value.trim(), rent:rent, at:stampNow()});
+  saveCenter();
+  renderCenter();
+  showToast('접수 대기에 추가했어요 (시연) — 실제 접수는 센터 유선·전산으로 진행됩니다');
+  pulse($('ctQueue'));
 }
 
 /* ═══════════ 토스트 · 알림 미리보기 ═══════════ */
@@ -2453,7 +3144,7 @@ function closeReport(viaHistory){
   if($('reportMask').hidden) return;
   if(!viaHistory && history.state && history.state.report){ history.back(); return; }
   $('reportMask').hidden = true;
-  if($('modalMask').hidden) document.body.classList.remove('modal-open');
+  if($('modalMask').hidden && $('centerMask').hidden) document.body.classList.remove('modal-open');
   if(lastFocusReport && lastFocusReport.focus) lastFocusReport.focus();
 }
 function copyText(t){
@@ -2486,7 +3177,7 @@ window.addEventListener('afterprint', function(){ document.body.classList.remove
 
 /* ═══════════ history (뒤로가기 · 홈 복귀) ═══════════ */
 var isPopState = false;
-function baseSnap(){ return {exec:1, role:'exec', scope:'all', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0}; }
+function baseSnap(){ return {exec:1, role:'exec', scope:'all', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0, center:0}; }
 function currentSnap(){
   return {
     exec:1,
@@ -2495,7 +3186,8 @@ function currentSnap(){
     month:state.month,
     aud:state.aud,
     modal:(!$('modalMask').hidden && openId) ? openId : null,
-    report:$('reportMask').hidden ? 0 : 1
+    report:$('reportMask').hidden ? 0 : 1,
+    center:$('centerMask').hidden ? 0 : 1
   };
 }
 function pushSnap(){ if(isPopState) return; try{ history.pushState(currentSnap(), ''); }catch(e){} }
@@ -2512,18 +3204,22 @@ function applySnap(sn){
   if(sn.report){
     renderReport();
     $('reportMask').hidden = false;
-    document.body.classList.add('modal-open');
   } else if(!$('reportMask').hidden){
     $('reportMask').hidden = true;
-    if($('modalMask').hidden) document.body.classList.remove('modal-open');
   }
   if(sn.modal && QUEUE.some(function(q){ return q.id === sn.modal; })){
     if($('modalMask').hidden || openId !== sn.modal){ openId = sn.modal; renderModal(); $('modalMask').hidden = false; }
-    document.body.classList.add('modal-open');
   } else if(!$('modalMask').hidden){
     $('modalMask').hidden = true; openId = null;
-    if($('reportMask').hidden) document.body.classList.remove('modal-open');
   }
+  if(sn.center){
+    if($('centerMask').hidden) renderCenter();
+    $('centerMask').hidden = false;
+  } else if(!$('centerMask').hidden){
+    $('centerMask').hidden = true;
+  }
+  var anyOpen = !$('modalMask').hidden || !$('reportMask').hidden || !$('centerMask').hidden;
+  document.body.classList.toggle('modal-open', anyOpen);
 }
 window.addEventListener('popstate', function(e){
   isPopState = true;
@@ -2546,7 +3242,48 @@ Array.prototype.forEach.call(document.querySelectorAll('.seg.role button'), func
     if(r !== state.role){ state.role = r; renderAll(true); pushSnap(); }
   });
 });
+Array.prototype.forEach.call(document.querySelectorAll('.seg.iv-freq button'), function(b){
+  b.addEventListener('click', function(){
+    var f = b.getAttribute('data-freq');
+    if(f !== state.ivFreq){ state.ivFreq = f; renderInterview(state.month); pulse($('interviewCard')); }
+  });
+});
 $('pdfBtn').addEventListener('click', function(){ window.print(); });
+$('centerBtn').addEventListener('click', openCenter);
+$('ctClose').addEventListener('click', function(){ closeCenter(); });
+$('ctClose2').addEventListener('click', function(){ closeCenter(); });
+$('centerMask').addEventListener('click', function(e){ if(e.target === $('centerMask')) closeCenter(); });
+$('ctType').addEventListener('change', function(){
+  var t = $('ctType').value;
+  if(t === '사고'){ $('ctRepair').value = 'accident'; $('ctRent').checked = true; }
+  else if(t === '고장'){ if($('ctRepair').value === 'accident') $('ctRepair').value = 'repair'; }
+  else if(t === '소모품'){ $('ctRepair').value = 'wear'; }
+  renderCenter();
+});
+$('ctRent').addEventListener('change', renderCenter);
+['ctWarranty', 'ctRepair', 'ctUsed', 'ctDays'].forEach(function(id){
+  $(id).addEventListener('input', renderCenter);
+  $(id).addEventListener('change', renderCenter);
+});
+$('ctCopyReq').addEventListener('click', function(){
+  if(!$('ctCar').value.trim() || !$('ctType').value){ showToast('차량번호와 유형을 먼저 입력해 주세요'); return; }
+  copyText(centerReqText()).then(function(ok){ showToast(ok ? '센터 예약 요청 내용을 복사했어요 — 문자·전산에 붙여넣기' : '복사에 실패했어요 — 다시 시도해 주세요'); });
+});
+$('ctCopyRent').addEventListener('click', function(){
+  var g = centerGate();
+  if(!$('ctRent').checked || !g.ok) return;
+  if(!$('ctCar').value.trim()){ showToast('차량번호를 먼저 입력해 주세요'); return; }
+  copyText(centerRentText()).then(function(ok){ showToast(ok ? '대차 요청 문자를 복사했어요 — 렌트카 부서·센터에 전달' : '복사에 실패했어요 — 다시 시도해 주세요'); });
+});
+$('ctAdd').addEventListener('click', centerAdd);
+$('ctQList').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-ctdel]') : null;
+  if(!b) return;
+  var id = b.getAttribute('data-ctdel');
+  state.center = state.center.filter(function(x){ return x.id !== id; });
+  saveCenter(); renderCenter();
+  showToast('접수 대기에서 삭제했어요');
+});
 $('reportBtn').addEventListener('click', openReport);
 $('rpClose').addEventListener('click', function(){ closeReport(); });
 $('reportMask').addEventListener('click', function(e){ if(e.target === $('reportMask')) closeReport(); });
@@ -2566,6 +3303,23 @@ $('notifyBtn').addEventListener('click', notifyPreview);
 $('evLoad').addEventListener('click', evLoadRes);
 $('evCopy').addEventListener('click', evCopy);
 $('evUndo').addEventListener('click', evUndoLoad);
+$('evMembers').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-evm]') : null;
+  if(!b) return;
+  evToggleDetail(parseInt(b.getAttribute('data-evm'), 10));
+});
+$('evDetailBtn').addEventListener('click', evToggleAllDetails);
+$('evAddBtn').addEventListener('click', function(){ evFormShow(!evFormOpen); });
+$('evfCancel').addEventListener('click', function(){ evFormShow(false); });
+$('evfSave').addEventListener('click', evAddSave);
+['evfName', 'evfCar', 'evfPh', 'evfMemo'].forEach(function(id){
+  $(id).addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); evAddSave(); } });
+});
+$('evDetails').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-evdel]') : null;
+  if(!b) return;
+  evDelete(b.getAttribute('data-evdel'));
+});
 $('lbGrid').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.tlm-copy') : null;
   if(!b) return;
@@ -2632,6 +3386,7 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     if(!$('reportMask').hidden) closeReport();
     else if(!$('modalMask').hidden) closeModal();
+    else if(!$('centerMask').hidden) closeCenter();
   }
 });
 
@@ -2657,7 +3412,7 @@ try{ history.replaceState(baseSnap(), ''); }catch(e){}
     if(b && (b.classList.contains('no-scroll') || b.classList.contains('locked') || b.classList.contains('modal-open'))) return true;
     if(b && b.style.overflow === 'hidden') return true;
     if(document.documentElement.style.overflow === 'hidden') return true;
-    if(visOpen('.modal, .report-modal')) return true;
+    if(visOpen('.modal, .report-modal, .center-modal')) return true;
     var t = e.target;
     if(t && t.closest){
       if(t.closest('input, textarea, select, [contenteditable="true"], .ptr, .ptr-toast')) return true;

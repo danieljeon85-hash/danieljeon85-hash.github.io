@@ -1,7 +1,7 @@
 {
-  "name": "인천 BPS 경영 대시보드",
+  "name": "인천 BPS 운영 현황",
   "short_name": "인천 BPS",
-  "description": "매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 경영 대시보드 (샘플 데이터).",
+  "description": "매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 운영 현황 (샘플 데이터).",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
