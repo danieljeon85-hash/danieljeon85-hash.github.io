@@ -1,15 +1,16 @@
-/* 우리집 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'family-studio-20261229-fs01';
+/* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
+const V = 'clipko-20261229-clipko01';
+const Q = '?v=20261229clipko01';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'assets/sample-snow.webp',
   'assets/fonts/PretendardVariable.woff2',
-  'icon-192.png',
-  'icon-512.png',
-  'apple-touch-icon.png',
-  'favicon.png'
+  'icons/icon-192.png' + Q,
+  'icons/icon-512.png' + Q,
+  'icons/apple-touch-icon.png' + Q,
+  'icons/favicon.png' + Q
 ];
 
 self.addEventListener('install', (e) => {
