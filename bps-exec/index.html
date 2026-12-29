@@ -54,7 +54,6 @@ body.modal-open{overflow:hidden}
 .sample-note{order:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;color:var(--sub);letter-spacing:-.005em}
 .sample-note::before{content:"";width:5px;height:5px;border-radius:50%;background:#94A3B8}
 .hero{order:2}
-.alert-bar{order:3}
 .kpis{order:4}
 .queue{order:5}
 .branch{order:6}
@@ -97,17 +96,6 @@ body.modal-open{overflow:hidden}
 .hbtn.light:hover{background:#F1F5F9}
 .hbtn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(147,180,217,.36);color:#fff}
 .hbtn.ghost:hover{background:rgba(255,255,255,.13)}
-
-/* ── alert strip ── */
-.alert-bar{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 14px;border-radius:12px;
-  background:#FFFBEB;border:1px solid #FDE68A;color:#B45309;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;
-  transition:background .15s,border-color .15s,color .15s}
-.alert-bar:hover{filter:brightness(.985)}
-.alert-bar.info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
-.alert-bar.ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
-.ab-txt{flex:1;min-width:0}
-.ab-go{display:inline-flex;align-items:center;gap:1px;white-space:nowrap;font-weight:700;flex:none}
-.ab-go svg{width:14px;height:14px}
 
 /* ── KPI cards ── */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -538,7 +526,7 @@ button.evm[aria-expanded="true"] .evm-chev{transform:rotate(180deg);color:#1D4ED
 
 /* ── 팀장 뷰 표시/숨김 + 순서 ── */
 html[data-role="exec"] .leadboard, html[data-role="exec"] .weekly{display:none}
-html[data-role="lead"] .alert-bar, html[data-role="lead"] .branch, html[data-role="lead"] .team, html[data-role="lead"] .queue{display:none}
+html[data-role="lead"] .branch, html[data-role="lead"] .team, html[data-role="lead"] .queue{display:none}
 html[data-role="lead"] .seg.scope{display:none}
 html[data-role="lead"] .leadboard{order:5}
 html[data-role="lead"] .ads{order:6}
@@ -824,7 +812,6 @@ html[data-role="lead"] .foot{order:12}
   .card-ic{width:28px;height:28px;border-radius:8px}
   .card-ic svg{width:14px;height:14px}
   .card-note{font-size:10.5px}
-  .alert-bar{font-size:11.5px;padding:9px 11px;border-radius:11px;gap:6px}
   .sig-legend{gap:5px 12px}
   .sig-legend li{font-size:11px}
   .over-item{padding:8px 10px}
@@ -959,8 +946,6 @@ html[data-role="lead"] .foot{order:12}
   .mnav button{display:none !important}
   .mnav b{font-size:7.6pt !important;min-width:0 !important;padding:0 7px !important}
   .hbtn{display:none !important}
-  .alert-bar{padding:5px 9px !important;font-size:8.2pt !important;border-radius:6px !important}
-  .ab-go{display:none !important}
   .kpis{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:5px !important}
   .kpi{padding:5px 8px 5px !important;border-radius:7px !important;box-shadow:none !important}
   .kpi::before{height:2px !important}
@@ -1076,8 +1061,7 @@ html[data-role="lead"] .foot{order:12}
   .foot{margin-top:3px !important;padding-top:3px !important}
   .foot-main{font-size:6.2pt !important}
   .foot-brand{font-size:5.4pt !important}
-  .card.flash{box-shadow:none !important}
-  .card,.kpi,.alert-bar,.hero,.over-item,.q-item{break-inside:avoid;page-break-inside:avoid}
+  .card,.kpi,.hero,.over-item,.q-item{break-inside:avoid;page-break-inside:avoid}
 }
 
 /* A4 1장 맞춤 — 인쇄 간격 미세 압축 (1페이지 초과 시 조정) */
@@ -1285,13 +1269,7 @@ html[data-role="lead"] .foot{order:12}
     </div>
   </section>
 
-  <!-- ② 결재 지연 알림 띠 -->
-  <button type="button" class="alert-bar warn" id="alertBar" title="알림 기준 · 상신 후 2시간 초과">
-    <span class="ab-txt" id="alertTxt">🔔 결재 승인 대기 3건 · 지연 2건 — 즉시 확인</span>
-    <span class="ab-go" id="alertGo">바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-  </button>
-
-  <!-- ③ 핵심 KPI 4카드 -->
+  <!-- ② 핵심 KPI 4카드 -->
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
 
   <!-- ③-1 4대장 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 팀별·개인별 -->
@@ -1476,11 +1454,11 @@ html[data-role="lead"] .foot{order:12}
       <span class="pill-q del" id="qDelay" hidden>지연 2건</span>
       <span class="demo-badge">샘플 시연</span>
       <span class="q-tools">
-        <span class="q-rule">🔔 <b>알림 기준</b> · 2시간 초과 시 알림</span>
+        <span class="q-rule">🔔 <b>알림 기준</b> · 즉시 · 30분 · 1시간</span>
         <button type="button" class="notify-btn" id="notifyBtn">🔔 브라우저 알림 미리보기</button>
       </span>
     </div>
-    <p class="q-note">실제 연동 시 2시간 초과 결재는 브라우저 알림과 문자·카톡으로 자동 발송됩니다.</p>
+    <p class="q-note">최초 상신 즉시 · 30분 미결재 · 1시간 초과 시 브라우저·문자·카톡 알림(연동 시)</p>
     <ul class="q-list" id="qList"></ul>
   </section>
 
@@ -1641,8 +1619,8 @@ var BUILD = '20261229-exec03';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
-var ALERT_MIN = 120; /* 2시간 초과 시 알림 */
-var DELAY_MIN = 1440; /* 24시간 이상 = 지연(레드) */
+var ALERT_MIN = 30;  /* 30분 이상 = 앰버 알림 */
+var DELAY_MIN = 60;  /* 1시간 이상 = 레드 알림 */
 
 var IC = {
   buy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>',
@@ -2376,8 +2354,8 @@ function evCopy(){
 /* ═══════════ render: 결재 큐 · 알림 ═══════════ */
 function elapsedMin(q){ return Math.max(1, Math.floor((SAMPLE_NOW - new Date(q.at).getTime()) / 60000)); }
 function elapsedInfo(m){
-  if(m >= DELAY_MIN) return {cls:'red',  text:Math.floor(m/60)+'시간 지연'};
-  if(m >= ALERT_MIN) return {cls:'amb',  text:Math.floor(m/60)+'시간 경과'};
+  if(m >= DELAY_MIN) return {cls:'red',  text:Math.floor(m/60)+'시간 초과'};
+  if(m >= ALERT_MIN) return {cls:'amb',  text:m+'분 경과'};
   return {cls:'slate', text:m+'분 경과'};
 }
 function queueState(){
@@ -2411,22 +2389,6 @@ function renderQueue(){
   $('qCount').className = 'pill-q' + (s.pending ? '' : ' ok');
   $('qDelay').hidden = !s.delayed;
   $('qDelay').textContent = '지연 ' + s.delayed + '건';
-  renderAlert(s);
-}
-function renderAlert(s){
-  var el = $('alertBar');
-  el.classList.remove('warn','info','ok');
-  if(s.pending === 0){
-    el.classList.add('ok');
-    $('alertTxt').textContent = '🔔 결재 승인 대기 없음 — 모두 처리 완료';
-  } else if(s.delayed > 0){
-    el.classList.add('warn');
-    $('alertTxt').textContent = '🔔 결재 승인 대기 ' + s.pending + '건 · 지연 ' + s.delayed + '건 — 즉시 확인';
-  } else {
-    el.classList.add('info');
-    $('alertTxt').textContent = '🔔 결재 승인 대기 ' + s.pending + '건 · 지연 없음 — 즉시 확인';
-  }
-  $('alertGo').hidden = s.pending === 0;
 }
 
 /* ═══════════ 팀장 뷰 · 재고 · 권고 · 주간보고 · 면담 ═══════════ */
@@ -3074,7 +3036,7 @@ function buildReport(month, scope, aud){
   l04.push('<b>인천 BPS 담당자 ' + team.length + '명 합계</b> — 매입 ' + tb + '건 · 판매 ' + ts + '건 · 진행 ' + tp + '건 · 마진 기여 ' + fmtMan(tm));
   l04.push('마진 기여 1위 <b>' + esc(topM.name) + '</b> ' + fmtMan(topM.margin) + '(기여 ' + Math.round(topM.margin / tm * 100) + '%) · 판매 1위 <b>' + esc(topS.name) + '</b> ' + topS.sell + '건');
   var sNow = queueState();
-  l04.push('결재 대기 현황 — ' + (sNow.pending ? '대기 ' + sNow.pending + '건 · 지연 ' + sNow.delayed + '건' : '모두 처리 완료') + ' (2시간 초과 시 자동 알림)');
+  l04.push('결재 대기 현황 — ' + (sNow.pending ? '대기 ' + sNow.pending + '건 · 지연 ' + sNow.delayed + '건' : '모두 처리 완료') + ' (즉시 · 30분 · 1시간 알림)');
   var evd = evData(month);
   l04.push('모객행사 달성 현황 — 목표 ' + evd.target + '명(' + team.length + '명 × 1인당 ' + evd.per + '명) · 달성 ' + evd.done + '명(' + Math.round(evd.done / evd.target * 100) + '%)' + (evd.done >= evd.target ? ' · 전원 목표 달성' : ' · 미달 ' + evd.counts.filter(function(n){ return n < evd.per; }).length + '명'));
   var ivT = ivTotals(month);
@@ -3293,12 +3255,6 @@ Array.prototype.forEach.call(document.querySelectorAll('.rp-aud button'), functi
 $('rpCopy').addEventListener('click', copyReport);
 $('rpPdf').addEventListener('click', printReport);
 
-$('alertBar').addEventListener('click', function(){
-  var qc = $('queueCard');
-  try{ qc.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ qc.scrollIntoView(); }
-  qc.classList.add('flash');
-  setTimeout(function(){ qc.classList.remove('flash'); }, 1400);
-});
 $('notifyBtn').addEventListener('click', notifyPreview);
 $('evLoad').addEventListener('click', evLoadRes);
 $('evCopy').addEventListener('click', evCopy);
