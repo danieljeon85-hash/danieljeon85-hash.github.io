@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec01" data-scope="all">
+<html lang="ko" data-build="20261229-exec02" data-scope="all" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0B1F3A">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
-<title>인천 BPS 경영 대시보드</title>
-<meta name="description" content="매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 경영 대시보드 (샘플 데이터).">
+<title>인천 BPS 운영 현황</title>
+<meta name="description" content="매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 운영 현황 (샘플 데이터).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -59,14 +59,16 @@ body.modal-open{overflow:hidden}
 .board{order:5}
 .field-pair{order:6}
 .ev{order:7}
-.queue{order:8}
-.branch{order:9}
-.foot{order:10}
+.interview{order:8}
+.queue{order:9}
+.branch{order:10}
+.foot{order:11}
 html[data-scope="all"] .branch{order:5}
 html[data-scope="all"] .board{order:6}
 html[data-scope="all"] .field-pair{order:7}
 html[data-scope="all"] .ev{order:8}
-html[data-scope="all"] .queue{order:9}
+html[data-scope="all"] .interview{order:9}
+html[data-scope="all"] .queue{order:10}
 
 /* ── hero ── */
 .hero{position:relative;overflow:hidden;border-radius:20px;background:var(--hero-bg);color:#fff;
@@ -211,10 +213,14 @@ html[data-scope="all"] .queue{order:9}
 .adv-k{font-weight:700;color:#B91C1C;margin-right:2px}
 
 /* ── 담당자별 실적 ── */
-.team-head{display:grid;grid-template-columns:1.35fr .62fr .62fr .62fr 1.08fr;gap:6px;padding:0 8px 5px;font-size:11px;font-weight:600;color:var(--sub)}
+.team-head{display:grid;grid-template-columns:1.15fr .5fr .5fr .5fr .92fr .92fr;gap:6px;padding:0 8px 5px;font-size:11px;font-weight:600;color:var(--sub)}
 .team-head span:nth-child(n+2){text-align:right}
 #teamRows{display:flex;flex-direction:column}
-.team-row{display:grid;grid-template-columns:1.35fr .62fr .62fr .62fr 1.08fr;gap:6px;align-items:center;padding:8px 8px;border-top:1px solid #F1F5F9}
+.team-row{display:grid;grid-template-columns:1.15fr .5fr .5fr .5fr .92fr .92fr;gap:6px;align-items:center;padding:8px 8px;border-top:1px solid #F1F5F9}
+.team-row .rec{display:flex;justify-content:flex-end}
+.rec-b{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.rec-b.neg{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.rec-b.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
 .who{display:flex;align-items:center;gap:7px;min-width:0}
 .av{width:25px;height:25px;border-radius:50%;background:#EEF2F7;color:#0B1F3A;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
 .nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -392,8 +398,9 @@ html[data-scope="all"] .queue{order:9}
 .m-state em{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.75);border:1px solid currentColor;margin-left:3px;vertical-align:1px}
 .m-state b{font-weight:800}
 .m-note{margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.5}
-.m-foot{display:flex;align-items:center;gap:7px;margin-top:13px}
+.m-foot{display:flex;align-items:center;gap:7px;margin-top:13px;flex-wrap:wrap}
 .m-sp{flex:1}
+.m-btn.erp{flex:0 1 auto;min-width:0}
 .m-btn{height:40px;padding:0 14px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .m-btn.primary{background:#0B1F3A;color:#fff;box-shadow:0 10px 18px -12px rgba(11,31,58,.55);padding:0 22px}
 .m-btn.ghost{background:#fff;border:1px solid #CBD5E1;color:#475569}
@@ -481,6 +488,135 @@ html[data-scope="all"] .queue{order:9}
   max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 26px rgba(11,31,58,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .ptr-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ── 히어로 역할 전환 (대표님 | 팀장) ── */
+.seg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg-row .seg button{padding:0 11px}
+
+/* ── 팀장 뷰 표시/숨김 + 순서 ── */
+html[data-role="exec"] .leadboard, html[data-role="exec"] .weekly{display:none}
+html[data-role="lead"] .alert-bar, html[data-role="lead"] .branch, html[data-role="lead"] .team, html[data-role="lead"] .queue{display:none}
+html[data-role="lead"] .seg.scope{display:none}
+html[data-role="lead"] .leadboard{order:5}
+html[data-role="lead"] .interview{order:6}
+html[data-role="lead"] .weekly{order:7}
+html[data-role="lead"] .board{grid-template-columns:1fr;order:8}
+html[data-role="lead"] .ev{order:9}
+html[data-role="lead"] .field-pair{order:10}
+html[data-role="lead"] .foot{order:11}
+
+/* ── KPI 추가 톤 (오렌지 · 앰버 · 레드) + 틴트 강조 박스 ── */
+.kpi.orange{--acc:#EA580C;--tint:#FFF7ED;--accd:#EA580C}
+.kpi.amb{--acc:#D97706;--tint:#FFFBEB;--accd:#B45309}
+.kpi.red{--acc:#DC2626;--tint:#FEF2F2;--accd:#B91C1C}
+.kpi.lead::before{height:4px}
+.kpi-val.orange{color:#EA580C}
+.kpi-val.orange small{color:#EA580C}
+.kpi-state.orange{background:#FFEDD5;color:#EA580C;border:1px solid #FDBA74}
+.kpi-badge.orange{background:#FFEDD5;color:#EA580C}
+.kpi-badge.amb{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.kpi-vbox{margin-top:7px;border-radius:10px}
+.kpi-vbox.orange{background:#FFF7ED;border:1px solid #FFEDD5;padding:5px 8px 6px}
+.kpi-vbox.neg{background:#FEF2F2;border:1px solid #FECACA;padding:5px 8px 6px}
+.kpi-vbox .kpi-valrow{margin-top:0}
+.kpi-tint{margin-top:6px;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-tint.neg{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+.kpi-tint.amb{background:#FFFBEB;border:1px solid #FDE68A;color:#B45309}
+.kpi-tint.pos{background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+.pill-q.blue{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE}
+
+/* ── 팀장 뷰: 팀원별 재고 · 가격 조정 권고 보드 ── */
+.card.leadboard{--acc:#DC2626;--tint:#FEF2F2;--accd:#B91C1C}
+.card.weekly{--acc:#0B1F3A;--tint:#EEF2F7;--accd:#0B1F3A}
+.card.interview{--acc:#2563EB;--tint:#EFF6FF;--accd:#1D4ED8}
+.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tlm{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FBFCFE;min-width:0;display:flex;flex-direction:column;gap:7px}
+.tlm.warn{border-color:#FECACA;background:#FFFBFB}
+.tlm.ok{border-color:#D1FAE5;background:#FAFEFC}
+.tlm-top{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.tlm-who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tlm-who b{font-size:13px;font-weight:800;color:#0F172A;white-space:nowrap}
+.tlm-who small{font-size:10.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.tlm-rec{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.tlm-rec.neg{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.tlm-rec.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.tlm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tlm-st{display:flex;flex-direction:column;gap:1px;padding:5px 7px;border-radius:8px;background:#fff;border:1px solid #EEF2F7;min-width:0}
+.tlm-st span{font-size:9.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.tlm-st b{font-size:13px;font-weight:800;color:#0F172A;white-space:nowrap;letter-spacing:-.01em}
+.tlm-st b small{font-size:9.5px;font-weight:600;color:var(--sub);margin-left:1px}
+.tlm-st b.neg{color:#B91C1C}
+.tlm-st b.amb{color:#B45309}
+.tlm-st b.pos{color:#047857}
+.tlm-st.rec{background:#FEF2F2;border-color:#FECACA}
+.tlm-st.rec.zero{background:#ECFDF5;border-color:#A7F3D0}
+.tlm-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tlm-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.tlm-tag.neg{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.tlm-tag.amb{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.tlm-tag.pos{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.tlm-tag.mut{background:#F1F5F9;color:#64748B;border:1px solid var(--line)}
+.tlm-recs{display:flex;flex-direction:column;gap:3px}
+.tlm-rec-l{position:relative;padding-left:10px;font-size:10.5px;color:#334155;line-height:1.45;word-break:keep-all}
+.tlm-rec-l::before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#DC2626}
+.tlm-rec-l.ok::before{background:#10B981}
+.tlm-rec-l b{color:#0F172A;font-weight:700}
+.tlm-rec-l em{font-style:normal;font-weight:800;color:#B91C1C}
+.tlm-rec-l em.amb{color:#B45309}
+.tlm-rec-l em.pos{color:#047857}
+.tlm-copy{align-self:flex-start;height:30px;padding:0 11px;border-radius:9px;background:#0B1F3A;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.tlm-copy:hover{filter:brightness(1.12)}
+.lb-fine{margin-top:8px;font-size:10px;color:var(--muted);line-height:1.5}
+
+/* ── 팀장 뷰: 주간 보고 취합 → 대표님 상신 ── */
+.wk-note{margin:-2px 0 9px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.wk-note b{color:#0F172A;font-weight:700}
+.wk-list{display:flex;flex-direction:column;gap:6px}
+.wk-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#FBFCFE;min-width:0}
+.wk-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wk-main b{font-size:12.5px;font-weight:700;color:#0F172A}
+.wk-main small{font-size:10.5px;color:var(--sub);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-b{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.wk-b.pos{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.wk-b.amb{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.wk-chk{height:28px;padding:0 9px;border-radius:8px;font-size:10.5px;font-weight:700;border:1px solid #CBD5E1;background:#fff;color:#475569;white-space:nowrap}
+.wk-chk[aria-pressed="true"]{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.wk-chk:disabled{opacity:.5;cursor:default}
+.wk-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wk-sum{font-size:11px;font-weight:700;color:var(--sub)}
+.wk-acts{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wk-btn{height:34px;padding:0 13px;border-radius:10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wk-btn.primary{background:#0B1F3A;color:#fff;box-shadow:0 10px 18px -12px rgba(11,31,58,.55)}
+.wk-btn.ghost{background:#fff;border:1px solid #CBD5E1;color:#475569}
+.wk-btn:hover:not([disabled]){filter:brightness(.97)}
+.wk-btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* ── 영업 활동 · 파이프라인 · 1:1 면담 현황 ── */
+.iv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ivm{border:1px solid var(--line);border-radius:12px;background:#FBFCFE;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ivm-top{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.ivm-name{font-size:12.5px;font-weight:800;color:#0F172A;white-space:nowrap}
+.prob{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.prob.hi{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.prob.mid{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.prob.lo{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.ivm-copy{margin-left:auto;height:26px;padding:0 9px;border-radius:8px;background:#fff;border:1px solid #CBD5E1;color:#334155;font-size:10.5px;font-weight:700;white-space:nowrap}
+.ivm-copy:hover{background:#F1F5F9}
+.ivm-row{display:grid;grid-template-columns:106px minmax(0,1fr);gap:6px;align-items:baseline;padding-top:4px;border-top:1px solid #EEF2F7}
+.ivm-k{font-size:10px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ivm-v{font-size:11px;font-weight:600;color:#334155;line-height:1.45;word-break:keep-all}
+.ivm-v b{font-weight:800;color:#0F172A}
+.ivm-v .g{white-space:nowrap}
+.ivm-v b.pos{color:#047857}
+.ivm-v b.amb{color:#B45309}
+.ivm-v b.neg{color:#B91C1C}
+.iv-rows{display:flex;flex-direction:column}
+.iv-hd,.iv-row{display:grid;grid-template-columns:1.2fr 1.2fr .95fr 1.45fr 1.05fr auto;gap:8px;align-items:center;padding:6px 8px;font-size:11px}
+.iv-hd{font-size:10.5px;font-weight:600;color:var(--sub);border-bottom:1px solid var(--line)}
+.iv-row{border-top:1px solid #F1F5F9}
+.iv-row .ivc{color:#334155;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-row.total{background:#F8FAFC;border-radius:9px;font-weight:800;border-top:0;margin-top:4px}
+.iv-print{display:none;font-size:8pt;color:#334155;line-height:1.5;margin-top:4px}
+
 /* ── responsive ── */
 @media (max-width:1080px){
   .hero-thumb{display:none}
@@ -540,10 +676,11 @@ html[data-scope="all"] .queue{order:9}
   .team-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#FBFCFE}
   .team-row:first-child{border-top:1px solid var(--line)}
   .who{grid-column:1 / -1}
-  .team-row .num,.team-row .mgn{align-items:flex-start;justify-content:flex-start}
+  .team-row .num,.team-row .mgn,.team-row .rec{align-items:flex-start;justify-content:flex-start}
   .team-row .num{flex-direction:column;gap:1px}
   .team-row .mgn{flex-direction:column;gap:4px}
-  .team-row .num::before,.team-row .mgn::before{content:attr(data-label);font-size:10px;font-weight:600;color:var(--sub)}
+  .team-row .num::before,.team-row .mgn::before,.team-row .rec::before{content:attr(data-label);font-size:10px;font-weight:600;color:var(--sub)}
+  .team-row .rec{flex-direction:column;gap:3px}
   .mbar{max-width:none}
   .team-total{flex-direction:column;align-items:flex-start;gap:2px}
   /* admin signals */
@@ -592,6 +729,7 @@ html[data-scope="all"] .queue{order:9}
   .modal{padding:16px 15px 14px;border-radius:16px}
   .m-grid{gap:6px}
   .m-btn{height:40px;padding:0 12px;font-size:12px}
+  .m-btn.erp{flex:1}
   .report-mask{padding:10px 10px}
   .report-modal{padding:15px 14px 13px;border-radius:16px}
   .rp-head h3{font-size:15px}
@@ -603,6 +741,34 @@ html[data-scope="all"] .queue{order:9}
   .rp-b-row .g-hide{display:none}
   .rp-btns{width:100%}
   .rp-btns .m-btn{flex:1}
+}
+
+/* ── 팀장 뷰 · 면담 보드 반응형 ── */
+@media (max-width:900px){
+  .seg-row{justify-content:stretch}
+  .seg-row .seg{flex:1 1 0;min-width:0}
+  .seg-row .seg button{padding:0 6px;font-size:12px}
+  .lb-grid,.iv-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .seg-row{gap:6px}
+  .seg-row .seg button{padding:0 4px;font-size:11px}
+  .kpi-tint{white-space:normal;line-height:1.35}
+  .tlm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ivm-row{grid-template-columns:1fr;gap:1px}
+  .ivm-k{font-size:9.5px}
+  .iv-hd{display:none}
+  .iv-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);border-radius:10px;padding:8px 9px;margin-top:6px;font-size:10.5px}
+  .iv-row:first-child{margin-top:0}
+  .iv-row .ivc{white-space:normal;font-size:10.5px}
+  .iv-row .ivc::before{content:attr(data-label) ' · ';font-weight:700;color:var(--sub)}
+  .iv-row.total{flex-direction:row;flex-wrap:wrap;gap:4px 10px;background:#F8FAFC}
+  .iv-row.total .ivc::before{content:attr(data-label) ' ';}
+  .wk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .wk-main{flex:1 1 55%}
+  .wk-acts{margin-left:0;width:100%}
+  .wk-btn{flex:1}
+  .wk-foot{gap:6px}
 }
 
 /* ── A4 1장 보고서 (인쇄) ── */
@@ -831,31 +997,101 @@ html[data-scope="all"] .queue{order:9}
   body.printing-report .rp-tasks li{font-size:10.2pt !important;line-height:1.5 !important;gap:6px !important}
   body.printing-report .rp-tasks li::before{width:17px !important;height:17px !important;font-size:8pt !important;border-radius:5px !important}
 }
+/* ── 팀장 뷰 · 새 섹션 인쇄 압축 ── */
+@media print{
+  .kpi-vbox{margin-top:1px !important;padding:1px 4px !important;border-radius:4px !important}
+  .kpi-vbox .kpi-valrow{margin-top:0 !important}
+  .kpi-tint{margin-top:1.5px !important;padding:0 3px !important;font-size:5.6pt !important;border-radius:3px !important}
+  .rec-b{font-size:5.6pt !important;padding:0 3px !important}
+  .interview .iv-grid,.interview .iv-rows{display:none !important}
+  .iv-print{display:block !important;margin-top:1px !important;font-size:7pt !important;line-height:1.45 !important;color:#334155 !important}
+  html[data-role="lead"] .board{grid-template-columns:1fr !important}
+  html[data-role="lead"] .lb-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:3px !important}
+  .tlm{padding:3px 5px !important;border-radius:5px !important;gap:2px !important}
+  .tlm-top{gap:2px 4px !important}
+  .tlm .av,.wk-row .av{width:12px !important;height:12px !important;font-size:5pt !important}
+  .tlm-who{flex-direction:row !important;align-items:baseline !important;gap:3px !important}
+  .tlm-who b{font-size:6.6pt !important}
+  .tlm-who small{font-size:5pt !important}
+  .tlm-rec{font-size:5pt !important;padding:0 3px !important;border-radius:3px !important}
+  .tlm-stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:1.5px !important}
+  .tlm-st{padding:1px 3px !important;border-radius:3px !important}
+  .tlm-st span{font-size:4.4pt !important}
+  .tlm-st b{font-size:6.2pt !important}
+  .tlm-st b small{font-size:4.4pt !important}
+  .tlm-tags{gap:1.5px !important}
+  .tlm-tag{font-size:4.6pt !important;padding:0 2px !important}
+  .tlm-recs{gap:1px !important}
+  .tlm-rec-l{font-size:5pt !important;line-height:1.35 !important;padding-left:6px !important}
+  .tlm-rec-l::before{width:3px !important;height:3px !important;top:2px !important}
+  .tlm-copy,.ivm-copy{display:none !important}
+  .lb-fine{font-size:4.8pt !important;margin-top:1px !important}
+  html[data-role="lead"] .wk-list{display:grid !important;grid-template-columns:1fr 1fr !important;gap:2px 5px !important}
+  .wk-row{padding:2px 4px !important;border-radius:4px !important;gap:2px 4px !important;display:grid !important;grid-template-columns:auto 1fr auto !important}
+  .wk-main b{font-size:6.2pt !important}
+  .wk-main small{font-size:4.8pt !important;white-space:normal !important}
+  .wk-b{font-size:4.8pt !important;padding:0 3px !important}
+  .wk-chk{display:none !important}
+  .wk-foot{margin-top:2px !important}
+  .wk-sum{font-size:5.4pt !important}
+  .wk-acts .wk-btn,.wk-acts .reset-link{display:none !important}
+  .wk-note{font-size:5.4pt !important;margin:0 0 2px !important}
+  .card.weekly,.card.leadboard{padding:4px 6px !important}
+  html[data-role="lead"] .seg.scope{display:none !important}
+}
+@page{size:A4 portrait;margin:6mm 8mm}
+@media print{
+  html[data-role="exec"] .interview{display:none !important}
+  .wrap>*{margin-top:2px !important}
+  .card{padding:4px 7px !important}
+  .card-head{margin-bottom:2px !important}
+  .hero{padding:6px 10px !important}
+  .hero h1{font-size:14.5pt !important}
+  .kpi{padding:3px 6px 3px !important}
+  .kpi-val{font-size:13.6pt !important}
+  .kpi-sub{font-size:6.2pt !important}
+  .q-note,.ev-note,.b-fine{display:none !important}
+  .q-item{padding:2px 5px !important}
+  .team-row{padding:1.5px 5px !important}
+  .over-item{padding:1.5px 4px !important}
+  .oi-fin{margin-top:1px !important}
+  .b-row{padding:1.5px 5px !important}
+  .bn-tile,.rk-tile{padding:1px 3px !important}
+  .evm{padding:2px 4px !important}
+  .ev-top{gap:5px !important}
+  .foot{margin-top:1px !important;padding-top:1px !important}
+}
 </style>
 </head>
 <body>
 
-<noscript><p style="padding:16px;font-size:13px">JavaScript를 켜면 인천 BPS 경영 대시보드가 표시됩니다.</p></noscript>
+<noscript><p style="padding:16px;font-size:13px">JavaScript를 켜면 인천 BPS 운영 현황이 표시됩니다.</p></noscript>
 
 <main class="wrap">
 
   <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정</p>
 
   <!-- ① 히어로 -->
-  <section class="hero" aria-label="인천 BPS 경영 대시보드">
+  <section class="hero" aria-label="인천 BPS 운영 현황">
     <div class="hero-copy">
       <div class="hero-top">
-        <span class="hero-kicker"><i></i>월간 경영 현황</span>
-        <span class="hero-brand">INCHEON BPS · EXECUTIVE OVERVIEW</span>
+        <span class="hero-kicker"><i></i>월간 운영 현황</span>
+        <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
       </div>
-      <h1>인천 BPS 경영 대시보드</h1>
+      <h1>인천 BPS 운영 현황</h1>
       <p class="hero-sub" id="heroSub">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</p>
     </div>
     <div class="hero-thumb" aria-hidden="true"></div>
     <div class="hero-ctrl">
-      <div class="seg" role="group" aria-label="조회 범위">
-        <button type="button" data-scope="all" id="scopeAll" aria-pressed="true">전체 지점 토탈</button>
-        <button type="button" data-scope="inc" id="scopeInc" aria-pressed="false">인천 BPS</button>
+      <div class="seg-row">
+        <div class="seg role" role="group" aria-label="화면 역할">
+          <button type="button" data-role="exec" id="roleExec" aria-pressed="true">대표님</button>
+          <button type="button" data-role="lead" id="roleLead" aria-pressed="false">팀장</button>
+        </div>
+        <div class="seg scope" role="group" aria-label="조회 범위">
+          <button type="button" data-scope="all" id="scopeAll" aria-pressed="true">전체 지점 토탈</button>
+          <button type="button" data-scope="inc" id="scopeInc" aria-pressed="false">인천 BPS</button>
+        </div>
       </div>
       <div class="hero-row2">
         <div class="mnav" role="group" aria-label="조회 월">
@@ -877,6 +1113,17 @@ html[data-scope="all"] .queue{order:9}
 
   <!-- ③ 핵심 KPI 4카드 -->
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+
+  <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 보드 -->
+  <section class="card leadboard" id="leadBoard" aria-labelledby="lbH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <h2 id="lbH">팀원별 재고 · 가격 조정 권고</h2>
+      <span class="card-note" id="lbNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
+    </div>
+    <div class="lb-grid" id="lbGrid"></div>
+    <p class="lb-fine">가격 조정 권고 = 보유 60일 초과 또는 손익분기 D-15 이내 · 일할 비용은 리스료·재고이자 기준(샘플)</p>
+  </section>
 
   <!-- ④ 지점별 토탈 현황 (전체 지점 토탈 모드에서 상단 · 인천 BPS 모드에선 하단 참고) -->
   <section class="card branch" id="branchCard" aria-labelledby="branchH">
@@ -916,7 +1163,7 @@ html[data-scope="all"] .queue{order:9}
         <h2 id="teamH">담당자별 실적</h2>
         <span class="card-note" id="teamNote">인천 BPS · 샘플 4명</span>
       </div>
-      <div class="team-head"><span>담당자</span><span>매입</span><span>판매</span><span>진행</span><span>마진 기여</span></div>
+      <div class="team-head"><span>담당자</span><span>매입</span><span>판매</span><span>진행</span><span>마진 기여</span><span>가격 조정 권고</span></div>
       <div id="teamRows"></div>
       <div class="team-total" id="teamTotal"></div>
     </section>
@@ -970,6 +1217,39 @@ html[data-scope="all"] .queue{order:9}
     <p class="ev-note">실제 입사 후 토요일 센터예약 엑셀·CSV를 업로드하면 미달 담당자에게 자동 매칭·취합됩니다.</p>
   </section>
 
+  <!-- ⑦-2 영업 활동 · 파이프라인 · 1:1 면담 현황 -->
+  <section class="card interview" id="interviewCard" aria-labelledby="ivH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
+      <h2 id="ivH">영업 활동 · 파이프라인 · 1:1 면담 현황</h2>
+      <span class="ev-rule">주간·월간 보고</span>
+      <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
+    </div>
+    <div id="ivBody"></div>
+    <p class="iv-print" id="ivPrint"></p>
+  </section>
+
+  <!-- ⑦-3 팀장 모드: 팀원 주간 보고 취합 → 대표님 상신 (시연) -->
+  <section class="card weekly" id="weeklyCard" aria-labelledby="wkH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+      <h2 id="wkH">주간 보고 취합 → 대표님 상신</h2>
+      <span class="demo-badge">샘플 시연</span>
+      <span class="pill-q" id="wkStatus">검수 중</span>
+    </div>
+    <p class="wk-note">팀원 4명의 주간 재고 보고를 검수한 뒤 <b>대표님께 요약 보고</b>를 복사·상신합니다. 상신 상태는 이 기기에만 저장됩니다(localStorage).</p>
+    <ul class="wk-list" id="wkList"></ul>
+    <div class="wk-foot">
+      <span class="wk-sum" id="wkSum"></span>
+      <span class="wk-acts">
+        <button type="button" class="reset-link" id="wkAll">제출 보고 일괄 검수</button>
+        <button type="button" class="wk-btn ghost" id="wkCopy" disabled>대표님께 요약 보고 복사</button>
+        <button type="button" class="wk-btn primary" id="wkSubmit" disabled>대표님께 상신 (시연)</button>
+        <button type="button" class="reset-link" id="wkReset" hidden>상신 취소</button>
+      </span>
+    </div>
+  </section>
+
   <!-- ⑧ 결재 · 승인 대기 큐 -->
   <section class="card queue" id="queueCard" aria-labelledby="qH">
     <div class="card-head q-head">
@@ -981,7 +1261,6 @@ html[data-scope="all"] .queue{order:9}
       <span class="q-tools">
         <span class="q-rule">🔔 <b>알림 기준</b> · 2시간 초과 시 알림</span>
         <button type="button" class="notify-btn" id="notifyBtn">🔔 브라우저 알림 미리보기</button>
-        <button type="button" class="reset-link" id="resetDec" hidden>시연 초기화</button>
       </span>
     </div>
     <p class="q-note">실제 연동 시 2시간 초과 결재는 브라우저 알림과 문자·카톡으로 자동 발송됩니다.</p>
@@ -990,7 +1269,7 @@ html[data-scope="all"] .queue{order:9}
 
   <footer class="foot">
     <p class="foot-main">실제 사내 전산·재고표·결재 시스템과 연동 시 실시간 자동 집계됩니다.</p>
-    <p class="foot-brand">인천 BPS 경영 대시보드 · INCHEON BPS EXECUTIVE OVERVIEW</p>
+    <p class="foot-brand">인천 BPS 운영 현황 · INCHEON BPS BRANCH OVERVIEW</p>
   </footer>
 </main>
 
@@ -1009,14 +1288,11 @@ html[data-scope="all"] .queue{order:9}
     <p class="m-meta" id="mMeta"></p>
     <div class="m-grid" id="mGrid"></div>
     <div class="m-reason"><span>상신 사유</span><p id="mReason"></p></div>
-    <div class="m-state" id="mState" hidden></div>
-    <p class="m-note" id="mNote">샘플 시연 · localStorage에만 임시 저장되며 실제 결재는 사내 시스템에서 처리됩니다.</p>
+    <p class="m-note" id="mNote">샘플 시연 · 실제 결재는 회사 전산에서 진행됩니다.</p>
     <div class="m-foot">
       <button type="button" class="m-btn ghost" id="mClose2">닫기</button>
       <span class="m-sp"></span>
-      <button type="button" class="m-btn ghost" id="mReject">반려</button>
-      <button type="button" class="m-btn primary" id="mApprove">승인</button>
-      <button type="button" class="m-btn ghost" id="mRestore" hidden>되돌리기</button>
+      <button type="button" class="m-btn primary erp" id="mErp">회사 전산에서 결재 열기 →</button>
     </div>
   </div>
 </div>
@@ -1058,9 +1334,9 @@ html[data-scope="all"] .queue{order:9}
 (function(){
 'use strict';
 
-var BUILD = '20261229-exec01';
+var BUILD = '20261229-exec02';
 var MONTHS = ['2026-11','2026-12'];
-var DEC_KEY = 'fdp:exec:decisions:v1';
+var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
 var ALERT_MIN = 120; /* 2시간 초과 시 알림 */
 var DELAY_MIN = 1440; /* 24시간 이상 = 지연(레드) */
@@ -1070,6 +1346,9 @@ var IC = {
   sell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.25"/></svg>',
   car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2v-5a2 2 0 0 0-1.4-1.9L17 9l-1.6-3.3A2 2 0 0 0 13.6 4.6h-3.2a2 2 0 0 0-1.8 1.1L7 9l-2.6 1.1A2 2 0 0 0 3 12v5h2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>',
   trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  report:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
 };
 
@@ -1248,8 +1527,32 @@ var EVENT = {
 };
 var EV_KEY = 'fdp:exec:event:v1';
 
+/* 팀원별 재고 · 주간 보고 · 1:1 면담 데이터 (샘플 · 인천 BPS 팀) */
+var TMEM = {
+  '2026-12': [
+    { name:'김OO 팀장', ini:'김', stock:5, avg:41, report:'done',
+      pros:5, talk:3, deal:2, prob:'hi', gBuy:4, gSell:4, aBuy:4, aSell:3, blog:3, sns:10, visit:2, partner:2, intro:4 },
+    { name:'박OO 과장', ini:'박', stock:4, avg:34, report:'done',
+      pros:4, talk:2, deal:2, prob:'hi', gBuy:4, gSell:3, aBuy:3, aSell:3, blog:2, sns:8, visit:3, partner:3, intro:4 },
+    { name:'이OO 대리', ini:'이', stock:4, avg:36, report:'done',
+      pros:5, talk:3, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:2, blog:3, sns:9, visit:2, partner:2, intro:3 },
+    { name:'최OO 주임', ini:'최', stock:3, avg:26, report:'pending',
+      pros:3, talk:1, deal:0, prob:'lo', gBuy:3, gSell:2, aBuy:2, aSell:1, blog:3, sns:9, visit:2, partner:2, intro:3 }
+  ],
+  '2026-11': [
+    { name:'김OO 팀장', ini:'김', stock:4, avg:30, report:'done',
+      pros:4, talk:2, deal:1, prob:'mid', gBuy:4, gSell:3, aBuy:3, aSell:4, blog:2, sns:7, visit:2, partner:2, intro:3 },
+    { name:'박OO 과장', ini:'박', stock:4, avg:33, report:'done',
+      pros:3, talk:2, deal:1, prob:'hi', gBuy:3, gSell:3, aBuy:3, aSell:3, blog:2, sns:6, visit:2, partner:2, intro:2 },
+    { name:'이OO 대리', ini:'이', stock:3, avg:36, report:'done',
+      pros:3, talk:1, deal:1, prob:'mid', gBuy:3, gSell:3, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:2 },
+    { name:'최OO 주임', ini:'최', stock:3, avg:25, report:'done',
+      pros:2, talk:1, deal:0, prob:'lo', gBuy:2, gSell:2, aBuy:2, aSell:2, blog:1, sns:5, visit:1, partner:1, intro:1 }
+  ]
+};
+
 /* ═══════════ state ═══════════ */
-var state = { month:'2026-12', scope:'all', decisions:loadDecisions(), ev:loadEv(), aud:'branch' };
+var state = { month:'2026-12', scope:'all', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), aud:'branch' };
 var openId = null, lastFocus = null, lastFocusReport = null;
 
 function $(id){ return document.getElementById(id); }
@@ -1265,23 +1568,6 @@ function fmtMan(n){ return n.toLocaleString('ko-KR')+'만 원'; }
 function prevOf(month){ var i = MONTHS.indexOf(month); return i>0 ? MONTHS[i-1] : null; }
 function pulse(el){ try{ if(el && el.animate) el.animate([{opacity:.4},{opacity:1}],{duration:240,easing:'ease-out'}); }catch(e){} }
 
-function loadDecisions(){
-  try{
-    var raw = localStorage.getItem(DEC_KEY);
-    if(!raw) return {};
-    var o = JSON.parse(raw), out = {};
-    if(o && typeof o === 'object'){
-      QUEUE.forEach(function(q){ if(o[q.id]==='approved' || o[q.id]==='rejected') out[q.id] = o[q.id]; });
-    }
-    return out;
-  }catch(e){ return {}; }
-}
-function saveDecisions(){
-  try{
-    if(Object.keys(state.decisions).length) localStorage.setItem(DEC_KEY, JSON.stringify(state.decisions));
-    else localStorage.removeItem(DEC_KEY);
-  }catch(e){}
-}
 function loadEv(){
   try{
     var o = JSON.parse(localStorage.getItem(EV_KEY) || '{}'), out = {};
@@ -1295,27 +1581,70 @@ function saveEv(){
     else localStorage.removeItem(EV_KEY);
   }catch(e){}
 }
+function loadTeam(){
+  try{
+    var o = JSON.parse(localStorage.getItem(TEAM_KEY) || '{}'), out = {};
+    if(o && typeof o === 'object'){
+      MONTHS.forEach(function(m){
+        var s = o[m];
+        if(!s || typeof s !== 'object') return;
+        var rev = {};
+        if(s.review && typeof s.review === 'object'){
+          TMEM[m].forEach(function(x){ if(s.review[x.name]) rev[x.name] = true; });
+        }
+        out[m] = { review: rev, submitted: (typeof s.submitted === 'string' && s.submitted) ? s.submitted : null };
+      });
+    }
+    return out;
+  }catch(e){ return {}; }
+}
+function saveTeam(){
+  try{
+    var o = {};
+    MONTHS.forEach(function(m){
+      var s = state.team[m];
+      if(s && ((s.review && Object.keys(s.review).length) || s.submitted)) o[m] = s;
+    });
+    if(Object.keys(o).length) localStorage.setItem(TEAM_KEY, JSON.stringify(o));
+    else localStorage.removeItem(TEAM_KEY);
+  }catch(e){}
+}
+function teamRec(month){
+  if(!state.team[month]) state.team[month] = {review:{}, submitted:null};
+  if(!state.team[month].review) state.team[month].review = {};
+  return state.team[month];
+}
+function stampNow(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
 
 /* ═══════════ render: KPI ═══════════ */
 function kpiCard(tone, icon, label, x, mod){
   mod = mod || {};
+  var row = '<div class="kpi-valrow"><span class="kpi-val'+(mod.valCls ? ' '+mod.valCls : '')+'">'+esc(x.val)+'<small>'+esc(x.unit)+'</small></span>'
+    + '<span class="kpi-badge '+x.bcls+'">'+esc(x.badge)+'</span></div>';
   return '<article class="kpi '+tone+(mod.cls ? ' '+mod.cls : '')+'">'
     + '<div class="kpi-head"><span class="kpi-ic">'+icon+'</span><span class="kpi-lbl">'+esc(label)+'</span>'
     + (mod.state ? '<span class="kpi-state '+mod.stateCls+'">'+esc(mod.state)+'</span>' : '') + '</div>'
-    + '<div class="kpi-valrow"><span class="kpi-val'+(mod.valCls ? ' '+mod.valCls : '')+'">'+esc(x.val)+'<small>'+esc(x.unit)+'</small></span>'
-    + '<span class="kpi-badge '+x.bcls+'">'+esc(x.badge)+'</span></div>'
+    + (mod.box ? '<div class="kpi-vbox '+(mod.boxCls || '')+'">' + row + '</div>' : row)
     + '<p class="kpi-sub">'+esc(x.sub)+'</p>'
+    + (mod.tint ? '<div class="kpi-tint '+(mod.tintCls || 'neg')+'">'+esc(mod.tint)+'</div>' : '')
     + '</article>';
 }
 function renderKpis(d, scope){
   var k = d.kpi;
-  var mar = d.m.margin >= 0 ? 'pos' : 'neg';
-  var marLabel = d.m.margin >= 0 ? '흑자' : '적자';
+  var pos = d.m.margin >= 0;
+  var marTone = pos ? 'orange' : 'red';
+  var marCls = pos ? 'orange' : 'neg';
+  var marLabel = pos ? '흑자' : '적자';
+  var km = {val:k.margin.val, unit:k.margin.unit, sub:k.margin.sub, badge:k.margin.badge, bcls:(pos ? 'orange' : 'warn')};
   $('kpis').innerHTML =
-      kpiCard('blue', IC.buy, '월간 매입', k.buy)
+      kpiCard(marTone, IC.trend, '예상 순마진 · 평균 마진율', km, {cls:'lead', valCls:marCls, state:marLabel, stateCls:marCls, box:true, boxCls:(pos ? 'orange' : 'neg')})
+    + kpiCard('blue', IC.buy, '월간 매입', k.buy)
     + kpiCard('em', IC.sell, '월간 판매', k.sell)
-    + kpiCard('navy', IC.car, scope==='all' ? '전체 보유 재고' : '지점 보유 재고', k.stock)
-    + kpiCard('em', IC.trend, '예상 순마진 · 평균 마진율', k.margin, {valCls:mar, state:marLabel, stateCls:mar});
+    + kpiCard('navy', IC.car, scope==='all' ? '전체 보유 재고' : '지점 보유 재고', k.stock);
 }
 
 /* ═══════════ render: 재고 회전 · 장기재고 ═══════════ */
@@ -1376,13 +1705,17 @@ function renderAging(d, scope){
   }).join('');
 }
 
-/* ═══════════ render: 담당자별 실적 ═══════════ */
+/* ═══════════ render: 담당자별 실적 (+ 가격 조정 권고 배지) ═══════════ */
 function renderTeam(month){
-  var team = TEAM[month];
+  var team = TEAM[month], mem = TMEM[month];
   var max = Math.max.apply(null, team.map(function(x){ return x.margin; }));
-  var tb = 0, ts = 0, tp = 0, tm = 0;
-  $('teamRows').innerHTML = team.map(function(x){
+  var tb = 0, ts = 0, tp = 0, tm = 0, recTot = 0, repDone = 0;
+  $('teamRows').innerHTML = team.map(function(x, i){
     tb += x.buy; ts += x.sell; tp += x.prog; tm += x.margin;
+    var m = mem[i] || {};
+    var recN = m.name ? recsOf(m.name, month).length : 0;
+    recTot += recN;
+    if(m.report === 'done') repDone++;
     var w = Math.round(x.margin / max * 100);
     return '<div class="team-row">'
       + '<div class="who"><span class="av">'+esc(x.ini)+'</span><span class="nm">'+esc(x.name)+'</span></div>'
@@ -1390,9 +1723,10 @@ function renderTeam(month){
       + '<span class="num" data-label="판매"><span class="v"><b>'+x.sell+'</b><small>건</small></span></span>'
       + '<span class="num" data-label="진행"><span class="v"><b>'+x.prog+'</b><small>건</small></span></span>'
       + '<span class="mgn" data-label="마진 기여"><span class="v"><b>'+x.margin.toLocaleString('ko-KR')+'</b><small>만</small></span><span class="mbar"><i style="width:'+w+'%"></i></span></span>'
+      + '<span class="rec" data-label="가격 조정 권고"><span class="rec-b '+(recN ? 'neg' : 'ok')+'">'+recN+'대</span></span>'
       + '</div>';
   }).join('');
-  $('teamTotal').innerHTML = '<span class="tt-k">합계</span><span class="tt-s">매입 <b>'+tb+'</b>건 · 판매 <b>'+ts+'</b>건 · 진행 <b>'+tp+'</b>건 · 마진 기여 <b>'+tm.toLocaleString('ko-KR')+'만 원</b></span>';
+  $('teamTotal').innerHTML = '<span class="tt-k">합계</span><span class="tt-s">매입 <b>'+tb+'</b>건 · 판매 <b>'+ts+'</b>건 · 진행 <b>'+tp+'</b>건 · 마진 기여 <b>'+tm.toLocaleString('ko-KR')+'만 원</b> · 가격 조정 권고 <b>'+recTot+'대</b> · 주간 보고 <b>'+repDone+'/'+team.length+'</b> 제출</span>';
 }
 
 /* ═══════════ render: 지점별 토탈 현황 ═══════════ */
@@ -1576,7 +1910,6 @@ function renderQueue(){
   $('qCount').className = 'pill-q' + (s.pending ? '' : ' ok');
   $('qDelay').hidden = !s.delayed;
   $('qDelay').textContent = '지연 ' + s.delayed + '건';
-  $('resetDec').hidden = !Object.keys(state.decisions).length;
   renderAlert(s);
 }
 function renderAlert(s){
@@ -1595,26 +1928,273 @@ function renderAlert(s){
   $('alertGo').hidden = s.pending === 0;
 }
 
+/* ═══════════ 팀장 뷰 · 재고 · 권고 · 주간보고 · 면담 ═══════════ */
+function recsOf(name, month){
+  return D[month].inc.over.filter(function(o){ return o.meta.indexOf(name) >= 0; });
+}
+function teamSummary(month){
+  var ms = TMEM[month], stock = 0, wsum = 0, daily = 0, over = 0, near = 0, done = 0;
+  ms.forEach(function(m){
+    var recs = recsOf(m.name, month);
+    stock += m.stock; wsum += m.stock * m.avg; done += (m.report === 'done' ? 1 : 0);
+    over += recs.length;
+    recs.forEach(function(o){ daily += o.daily; if(o.margin >= 0 && ddayInfo(o).cls === 'amb') near++; });
+  });
+  var inc = D[month].inc;
+  var loss = inc.over.filter(function(o){ return o.margin < 0; }).length;
+  return {stock:stock, avg:(stock ? Math.round(wsum / stock) : 0), daily:daily, over:over, near:near, loss:loss, done:done, n:ms.length,
+          normal:inc.aging.normal, warn:inc.aging.warn, crit:inc.aging.over};
+}
+function probCls(p){ return p === 'hi' ? 'hi' : (p === 'mid' ? 'mid' : 'lo'); }
+function probTxt(p){ return p === 'hi' ? '가능성 상' : (p === 'mid' ? '가능성 중' : '가능성 하'); }
+function probWord(p){ return p === 'hi' ? '상' : (p === 'mid' ? '중' : '하'); }
+function ivTotals(month){
+  var t = {pros:0, talk:0, deal:0, hi:0, mid:0, lo:0, gBuy:0, gSell:0, aBuy:0, aSell:0, blog:0, sns:0, visit:0, partner:0, intro:0};
+  TMEM[month].forEach(function(m){
+    t.pros += m.pros; t.talk += m.talk; t.deal += m.deal; t[m.prob]++;
+    t.gBuy += m.gBuy; t.gSell += m.gSell; t.aBuy += m.aBuy; t.aSell += m.aSell;
+    t.blog += m.blog; t.sns += m.sns; t.visit += m.visit; t.partner += m.partner; t.intro += m.intro;
+  });
+  return t;
+}
+function coachText(name, month){
+  var m = TMEM[month].filter(function(x){ return x.name === name; })[0];
+  if(!m) return '';
+  var recs = recsOf(name, month);
+  var daily = recs.reduce(function(s,o){ return s + o.daily; }, 0);
+  var near = recs.filter(function(o){ return o.margin >= 0 && ddayInfo(o).cls === 'amb'; }).length;
+  var L = [];
+  L.push('[인천 BPS 재고 확인 · ' + m.name + ']');
+  L.push('안녕하세요, ' + m.name + '님. 이번 주 보유 재고 점검 결과 공유드립니다.');
+  L.push('· 보유 ' + m.stock + '대 · 평균 보유일 ' + m.avg + '일 · 일할 비용 ' + (daily > 0 ? '−' + daily.toFixed(1) + '만 원/일' : '없음'));
+  if(recs.length){
+    L.push('· 가격 조정 권고 ' + recs.length + '대 (60일↑ ' + recs.length + ' · D-15 이내 ' + near + '대)');
+    recs.forEach(function(o){
+      L.push('  - ' + o.name + ' · ' + o.days + '일 · 현재 예상 순마진 ' + marginInfo(o).text + ' · 손익분기 ' + ddayInfo(o).text + ' · 권고: ' + o.adv);
+    });
+    L.push('가격 조정 검토 후 오늘 중 회신 부탁드립니다.');
+  } else {
+    L.push('· 가격 조정 권고 대상 없음 — 현재 보유 ' + m.stock + '대는 정상 회전 구간입니다.');
+  }
+  L.push(m.report === 'done' ? '· 주간 재고 보고: 제출 완료 (검수 후 대표님께 취합 보고)' : '· 주간 재고 보고: 미제출 — 오늘 18시까지 제출 부탁드립니다.');
+  return L.join('\n');
+}
+function renderLeadKpis(month){
+  var d = D[month].inc, s = teamSummary(month), ts = state.team[month] || {review:{}, submitted:null};
+  var ms = TMEM[month];
+  var pending = ms.filter(function(m){ return m.report !== 'done'; }).map(function(m){ return m.name; });
+  var maxDays = d.over.reduce(function(a,o){ return Math.max(a, o.days); }, 0);
+  $('kpis').innerHTML =
+      kpiCard('navy', IC.car, '우리 팀 보유 재고', {val:String(s.stock), unit:'대', sub:'정상 ' + s.normal + ' · 주의 ' + s.warn + ' · 초과 ' + s.crit + ' · 평균 보유 ' + s.avg + '일', badge:'60일↑ ' + s.crit + '대', bcls:'warn'})
+    + kpiCard('amb', IC.clock, '일일 리스료/이자 합계', {val:'−' + s.daily.toFixed(1) + '만', unit:'원/일', sub:'D-15 이내 ' + s.near + '대 · 적자 전환 ' + s.loss + '대', badge:'집중관리 ' + s.over + '대', bcls:'amb'}, {valCls:'amb'})
+    + kpiCard('red', IC.alert, '가격 조정 권고 대상', {val:String(s.over), unit:'대', sub:'집중관리 ' + s.over + '대 · 최장 보유 ' + maxDays + '일', badge:'가격 조정 필요', bcls:'warn'}, {state:'조치 필요', stateCls:'neg', tint:'60일↑ ' + s.over + '대 · D-15 이내 ' + s.near + '대 · 적자 ' + s.loss + '대', tintCls:'neg'})
+    + kpiCard('blue', IC.report, '주간 보고 제출 현황', {val:String(s.done) + '/' + s.n, unit:' 제출', sub:(pending.length ? '미제출 ' + pending.join(', ') : '전원 제출 완료'), badge:(ts.submitted ? '상신 완료' : '상신 전'), bcls:(ts.submitted ? 'up' : 'amb')}, {state:(pending.length ? '미제출 ' + pending.length + '명' : '전원 제출'), stateCls:(pending.length ? 'amb' : 'pos')});
+}
+function renderLeadBoard(month){
+  var ms = TMEM[month];
+  $('lbNote').textContent = '인천 BPS · 팀원 ' + ms.length + '명 · ' + D[month].label + ' · 권고 ' + teamSummary(month).over + '대';
+  $('lbGrid').innerHTML = ms.map(function(m){
+    var recs = recsOf(m.name, month);
+    var near = recs.filter(function(o){ return o.margin >= 0 && ddayInfo(o).cls === 'amb'; }).length;
+    var recN = recs.length;
+    var daily = recs.reduce(function(s,o){ return s + o.daily; }, 0);
+    var isDone = m.report === 'done';
+    return '<article class="tlm ' + (recN ? 'warn' : 'ok') + '" data-name="' + esc(m.name) + '">'
+      + '<div class="tlm-top"><span class="av">' + esc(m.ini) + '</span>'
+      + '<span class="tlm-who"><b>' + esc(m.name) + '</b><small>보유 ' + m.stock + '대 · 평균 ' + m.avg + '일</small></span>'
+      + '<span class="tlm-rec ' + (recN ? 'neg' : 'ok') + '">' + (recN ? '권고 ' + recN + '대' : '권고 없음') + '</span></div>'
+      + '<div class="tlm-stats">'
+      +   '<div class="tlm-st"><span>보유</span><b>' + m.stock + '<small>대</small></b></div>'
+      +   '<div class="tlm-st"><span>평균 보유일</span><b>' + m.avg + '<small>일</small></b></div>'
+      +   '<div class="tlm-st"><span>일할 비용</span><b class="' + (daily > 0 ? 'amb' : 'pos') + '">' + (daily > 0 ? '−' + daily.toFixed(1) + '만' : '0') + '<small>' + (daily > 0 ? '원/일' : '원') + '</small></b></div>'
+      +   '<div class="tlm-st rec' + (recN ? '' : ' zero') + '"><span>가격 조정 권고</span><b class="' + (recN ? 'neg' : 'pos') + '">' + recN + '<small>대</small></b></div>'
+      + '</div>'
+      + '<div class="tlm-tags">'
+      +   (recN ? '<span class="tlm-tag neg">60일↑ ' + recN + '대</span><span class="tlm-tag ' + (near ? 'amb' : 'mut') + '">D-15 이내 ' + near + '대</span>' : '<span class="tlm-tag pos">가격 조정 권고 없음</span>')
+      +   '<span class="tlm-tag ' + (isDone ? 'pos' : 'amb') + '">주간 보고 ' + (isDone ? '제출 완료' : '미제출') + '</span>'
+      + '</div>'
+      + '<div class="tlm-recs">'
+      +   (recN ? recs.map(function(o){
+            var dd = ddayInfo(o);
+            return '<p class="tlm-rec-l"><b>' + esc(o.name) + '</b> · ' + o.days + '일 · <em class="' + dd.cls + '">' + esc(dd.text) + '</em> · 권고: ' + esc(o.adv) + '</p>';
+          }).join('')
+          : '<p class="tlm-rec-l ok">가격 조정 권고 대상 없음 — 정상 회전 구간 유지</p>')
+      + '</div>'
+      + '<button type="button" class="tlm-copy" data-name="' + esc(m.name) + '">코칭/확인 문자 복사</button>'
+      + '</article>';
+  }).join('');
+}
+function ivCard(m){
+  var buyPct = Math.min(100, Math.round(m.aBuy / m.gBuy * 100));
+  var sellPct = Math.min(100, Math.round(m.aSell / m.gSell * 100));
+  var buyCls = buyPct >= 100 ? 'pos' : (buyPct >= 70 ? '' : 'amb');
+  var sellCls = sellPct >= 100 ? 'pos' : (sellPct >= 70 ? '' : 'amb');
+  return '<article class="ivm" data-name="' + esc(m.name) + '">'
+    + '<div class="ivm-top"><span class="av">' + esc(m.ini) + '</span><b class="ivm-name">' + esc(m.name) + '</b>'
+    + '<span class="prob ' + probCls(m.prob) + '">' + probTxt(m.prob) + '</span>'
+    + '<button type="button" class="ivm-copy" data-iv="' + esc(m.name) + '">면담 요약 복사</button></div>'
+    + '<div class="ivm-row"><span class="ivm-k">고객 파이프라인</span><span class="ivm-v"><span class="g">가망 <b>' + m.pros + '</b></span> · <span class="g">상담 중 <b>' + m.talk + '</b></span> · <span class="g">계약 중 <b>' + m.deal + '</b></span></span></div>'
+    + '<div class="ivm-row"><span class="ivm-k">월간 목표 vs 실적</span><span class="ivm-v"><span class="g">매입 <b class="' + buyCls + '">' + m.aBuy + '</b>/' + m.gBuy + '대 (' + buyPct + '%)</span> · <span class="g">판매 <b class="' + sellCls + '">' + m.aSell + '</b>/' + m.gSell + '대 (' + sellPct + '%)</span></span></div>'
+    + '<div class="ivm-row"><span class="ivm-k">노력 · 활동</span><span class="ivm-v"><span class="g">블로그 <b>' + m.blog + '</b>편</span> · <span class="g">SNS <b>' + m.sns + '</b>건</span> · <span class="g">신차전시장 방문 <b>' + m.visit + '</b>회</span></span></div>'
+    + '<div class="ivm-row"><span class="ivm-k">협업 신차직원 파트너</span><span class="ivm-v"><span class="g">활성 파트너 <b>' + m.partner + '</b>명</span> · <span class="g">이달 소개 <b>' + m.intro + '</b>건</span></span></div>'
+    + '</article>';
+}
+function renderInterview(month){
+  var role = state.role, scope = role === 'lead' ? 'inc' : state.scope;
+  var ms = TMEM[month], t = ivTotals(month);
+  $('ivNote').textContent = ((role === 'lead' || scope === 'inc') ? '인천 BPS · 팀원 ' : '전체 요약 · 인천 BPS 팀원 ') + ms.length + '명 · ' + D[month].label;
+  $('ivPrint').textContent = '팀 파이프라인 — 가망 ' + t.pros + ' · 상담 중 ' + t.talk + ' · 계약 중 ' + t.deal
+    + ' (가능성 상 ' + t.hi + ' / 중 ' + t.mid + ' / 하 ' + t.lo + ') · 블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 신차전시장 방문 ' + t.visit + '회'
+    + ' · 협업 신차직원 파트너 ' + t.partner + '명(이달 소개 ' + t.intro + '건) · 팀 목표 매입 ' + t.aBuy + '/' + t.gBuy + ' · 판매 ' + t.aSell + '/' + t.gSell + '대';
+  if(role === 'lead' || scope === 'inc'){
+    $('ivBody').innerHTML = '<div class="iv-grid">' + ms.map(ivCard).join('') + '</div>';
+  } else {
+    $('ivBody').innerHTML = '<div class="iv-rows">'
+      + '<div class="iv-hd"><span>담당자</span><span>고객 파이프라인</span><span>월간 목표 vs 실적</span><span>노력 · 활동</span><span>협업 파트너</span><span></span></div>'
+      + ms.map(function(m){
+          return '<div class="iv-row">'
+            + '<span class="who"><span class="av">' + esc(m.ini) + '</span><b class="nm">' + esc(m.name) + '</b> <span class="prob ' + probCls(m.prob) + '">' + probWord(m.prob) + '</span></span>'
+            + '<span class="ivc" data-label="파이프라인">가망 ' + m.pros + ' · 상담 ' + m.talk + ' · 계약 ' + m.deal + '</span>'
+            + '<span class="ivc" data-label="목표/실적">매입 ' + m.aBuy + '/' + m.gBuy + ' · 판매 ' + m.aSell + '/' + m.gSell + '</span>'
+            + '<span class="ivc" data-label="활동">블로그 ' + m.blog + '편 · SNS ' + m.sns + '건 · 방문 ' + m.visit + '회</span>'
+            + '<span class="ivc" data-label="파트너">파트너 ' + m.partner + '명 · 소개 ' + m.intro + '건</span>'
+            + '<button type="button" class="ivm-copy" data-iv="' + esc(m.name) + '">면담 요약 복사</button>'
+            + '</div>';
+        }).join('')
+      + '<div class="iv-row total">'
+      + '<span class="who"><b class="nm">팀 합계</b></span>'
+      + '<span class="ivc" data-label="가망·상담·계약">가망 ' + t.pros + ' · 상담 ' + t.talk + ' · 계약 ' + t.deal + ' (상 ' + t.hi + ' / 중 ' + t.mid + ' / 하 ' + t.lo + ')</span>'
+      + '<span class="ivc" data-label="목표/실적">매입 ' + t.aBuy + '/' + t.gBuy + ' · 판매 ' + t.aSell + '/' + t.gSell + '</span>'
+      + '<span class="ivc" data-label="활동">블로그 ' + t.blog + '편 · SNS ' + t.sns + '건 · 방문 ' + t.visit + '회</span>'
+      + '<span class="ivc" data-label="파트너">파트너 ' + t.partner + '명 · 소개 ' + t.intro + '건</span>'
+      + '<span></span></div>'
+      + '</div>';
+  }
+}
+function interviewText(name, month){
+  var m = TMEM[month].filter(function(x){ return x.name === name; })[0];
+  if(!m) return '';
+  var recs = recsOf(name, month);
+  var buyPct = Math.round(m.aBuy / m.gBuy * 100), sellPct = Math.round(m.aSell / m.gSell * 100);
+  var L = [];
+  L.push('[인천 BPS 1:1 면담 요약 · ' + m.name + ' · ' + D[month].label + ']');
+  L.push('■ 고객 파이프라인: 가망 ' + m.pros + '명 · 상담 중 ' + m.talk + '명 · 계약 중 ' + m.deal + '명 (가능성 ' + probWord(m.prob) + ')');
+  L.push('■ 월간 목표 vs 실적: 매입 ' + m.aBuy + '/' + m.gBuy + '대 (' + buyPct + '%) · 판매 ' + m.aSell + '/' + m.gSell + '대 (' + sellPct + '%)');
+  L.push('■ 노력 · 활동: 블로그 ' + m.blog + '편 · SNS ' + m.sns + '건 · 신차전시장 방문 ' + m.visit + '회');
+  L.push('■ 협업 신차직원 파트너: 활성 파트너 ' + m.partner + '명 · 이달 소개 ' + m.intro + '건');
+  if(recs.length){
+    L.push('■ 가격 조정 권고 재고 ' + recs.length + '대');
+    recs.forEach(function(o){
+      L.push('  - ' + o.name + ' (' + o.days + '일 · ' + ddayInfo(o).text + ' · 일할 −' + o.daily.toFixed(1) + '만 원/일): ' + o.adv);
+    });
+  } else L.push('■ 가격 조정 권고 재고: 없음');
+  L.push('■ 주간 보고: ' + (m.report === 'done' ? '제출 완료' : '미제출'));
+  L.push('→ 면담 포인트: 컨택 ' + (m.pros + m.talk + m.deal) + '명 · 가능성 ' + probWord(m.prob) + ' · 매입 목표 ' + buyPct + '% · 판매 목표 ' + sellPct + '%' + (recs.length ? ' · 가격 조정 권고 ' + recs.length + '대 확인' : ''));
+  return L.join('\n');
+}
+function weeklySummaryText(month){
+  var ts = state.team[month] || {review:{}, submitted:null};
+  var sum = teamSummary(month), iv = ivTotals(month), ms = TMEM[month];
+  var doneN = ms.filter(function(m){ return m.report === 'done'; }).length;
+  var pending = ms.filter(function(m){ return m.report !== 'done'; }).map(function(m){ return m.name; });
+  var revN = ms.filter(function(m){ return m.report === 'done' && ts.review && ts.review[m.name]; }).length;
+  var L = [];
+  L.push('[인천 BPS 주간 재고 보고 · ' + D[month].label + ' · 팀장 취합]');
+  L.push('기준 ' + D[month].label + ' · 팀원 ' + ms.length + '명 · 샘플 데이터');
+  L.push('');
+  L.push('■ 팀 현황');
+  L.push('- 보유 재고 ' + sum.stock + '대 (정상 ' + sum.normal + ' · 주의 ' + sum.warn + ' · 초과 ' + sum.crit + ') · 평균 보유 ' + sum.avg + '일');
+  L.push('- 일일 리스료/이자 합계 −' + sum.daily.toFixed(1) + '만 원/일 · 가격 조정 권고 ' + sum.over + '대 (60일↑ ' + sum.over + ' · D-15 이내 ' + sum.near + '대' + (sum.loss ? ' · 적자 전환 ' + sum.loss + '대' : '') + ')');
+  L.push('- 주간 보고 제출 ' + doneN + '/' + ms.length + (pending.length ? ' (미제출 ' + pending.join(', ') + ')' : ' · 전원 제출') + ' · 검수 ' + revN + '/' + doneN);
+  L.push('');
+  L.push('■ 팀원별 재고');
+  ms.forEach(function(m){
+    var recs = recsOf(m.name, month);
+    L.push('- ' + m.name + ': 보유 ' + m.stock + '대 · 평균 ' + m.avg + '일 · 권고 ' + recs.length + '대 · 주간 보고 ' + (m.report === 'done' ? '제출 완료' : '미제출'));
+    recs.forEach(function(o){ L.push('  · ' + o.name + ' ' + o.days + '일 (' + ddayInfo(o).text + ') — ' + o.adv); });
+  });
+  L.push('');
+  L.push('■ 영업 활동 · 파이프라인');
+  L.push('- 파이프라인: 가망 ' + iv.pros + ' · 상담 중 ' + iv.talk + ' · 계약 중 ' + iv.deal + ' (가능성 상 ' + iv.hi + ' / 중 ' + iv.mid + ' / 하 ' + iv.lo + ')');
+  L.push('- 월간 목표: 매입 ' + iv.aBuy + '/' + iv.gBuy + '대 · 판매 ' + iv.aSell + '/' + iv.gSell + '대');
+  L.push('- 활동: 블로그 ' + iv.blog + '편 · SNS ' + iv.sns + '건 · 신차전시장 방문 ' + iv.visit + '회');
+  L.push('- 협업 신차직원 파트너 ' + iv.partner + '명 · 이달 소개 ' + iv.intro + '건');
+  L.push('');
+  L.push('■ 검수: ' + revN + '/' + doneN + ' 완료' + (ts.submitted ? ' · 대표님 상신 완료 (' + ts.submitted + ')' : ' · 상신 대기'));
+  return L.join('\n');
+}
+function renderWeekly(month){
+  var ms = TMEM[month], ts = state.team[month] || {review:{}, submitted:null};
+  var rev = ts.review || {};
+  var doneMs = ms.filter(function(m){ return m.report === 'done'; });
+  var reviewedN = doneMs.filter(function(m){ return rev[m.name]; }).length;
+  var allRev = reviewedN === doneMs.length;
+  var submitted = !!ts.submitted;
+  $('wkList').innerHTML = ms.map(function(m){
+    var recs = recsOf(m.name, month);
+    var isDone = m.report === 'done';
+    var rv = !!rev[m.name];
+    return '<li class="wk-row">'
+      + '<span class="av">' + esc(m.ini) + '</span>'
+      + '<span class="wk-main"><b>' + esc(m.name) + '</b><small>보유 ' + m.stock + '대 · 권고 ' + recs.length + '대 · 가망 ' + m.pros + ' · 상담 ' + m.talk + ' · 계약 ' + m.deal + '</small></span>'
+      + (isDone ? '<span class="wk-b pos">제출 완료</span>' : '<span class="wk-b amb">미제출</span>')
+      + (isDone
+          ? '<button type="button" class="wk-chk" data-wk="' + esc(m.name) + '" aria-pressed="' + (rv ? 'true' : 'false') + '"' + ((submitted) ? ' disabled' : '') + '>' + (rv ? '검수 완료 ✓' : '검수 완료') + '</button>'
+          : '<button type="button" class="wk-chk" disabled>검수 대기</button>')
+      + '</li>';
+  }).join('');
+  var st = $('wkStatus');
+  if(submitted){ st.className = 'pill-q ok'; st.textContent = '상신 완료'; }
+  else if(allRev){ st.className = 'pill-q blue'; st.textContent = '검수 완료 · 상신 대기'; }
+  else { st.className = 'pill-q'; st.textContent = '검수 ' + reviewedN + '/' + doneMs.length; }
+  $('wkSum').textContent = '제출 ' + doneMs.length + '/' + ms.length + ' · 검수 ' + reviewedN + '/' + doneMs.length
+    + (submitted ? ' · 대표님 상신 완료 (' + ts.submitted + ')' : (allRev ? ' · 상신 가능' : ' · 제출 보고를 검수하면 상신할 수 있어요'));
+  $('wkCopy').disabled = !allRev || submitted;
+  $('wkSubmit').disabled = !allRev || submitted;
+  $('wkSubmit').textContent = submitted ? '상신 완료 ✓' : '대표님께 상신 (시연)';
+  $('wkReset').hidden = !submitted;
+  $('wkAll').hidden = submitted || allRev;
+}
+
 /* ═══════════ render: 전체 ═══════════ */
 function renderAll(animate){
-  var month = state.month, scope = state.scope, d = D[month][scope], mLabel = D[month].label;
-  document.documentElement.setAttribute('data-scope', scope);
-  $('scopeAll').setAttribute('aria-pressed', scope === 'all' ? 'true' : 'false');
-  $('scopeInc').setAttribute('aria-pressed', scope === 'inc' ? 'true' : 'false');
+  var month = state.month, role = state.role;
+  var scope = role === 'lead' ? 'inc' : state.scope;
+  var d = D[month][scope], mLabel = D[month].label;
+  document.documentElement.setAttribute('data-scope', state.scope);
+  document.documentElement.setAttribute('data-role', role);
+  $('scopeAll').setAttribute('aria-pressed', state.scope === 'all' ? 'true' : 'false');
+  $('scopeInc').setAttribute('aria-pressed', state.scope === 'inc' ? 'true' : 'false');
+  $('roleExec').setAttribute('aria-pressed', role === 'exec' ? 'true' : 'false');
+  $('roleLead').setAttribute('aria-pressed', role === 'lead' ? 'true' : 'false');
   $('monthLbl').textContent = mLabel;
   $('prevM').disabled = MONTHS.indexOf(month) === 0;
   $('nextM').disabled = MONTHS.indexOf(month) === MONTHS.length - 1;
-  $('heroSub').textContent = mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 회전 · 결재 대기';
   $('invNote').textContent = (scope === 'all' ? '전체 ' : '인천 BPS ') + (d.aging.normal + d.aging.warn + d.aging.over) + '대 기준';
-  renderKpis(d, scope);
   renderAging(d, scope);
   renderTeam(month);
   renderBranch(month, scope);
   renderField(d);
   renderEvent();
+  renderInterview(month);
   renderQueue();
+  if(role === 'lead'){
+    $('heroBrand').textContent = 'INCHEON BPS · TEAM LEAD VIEW';
+    $('heroSub').textContent = mLabel + ' 기준 · 인천 BPS 팀 · 재고 · 가격 조정 권고 · 주간 보고';
+    $('evH').textContent = '우리 팀 월간 모객행사 진척';
+    $('bnH').textContent = '상품화 병목 · 우리 팀 담당 차량';
+    renderLeadKpis(month);
+    renderLeadBoard(month);
+    renderWeekly(month);
+  } else {
+    $('heroBrand').textContent = 'INCHEON BPS · BRANCH OVERVIEW';
+    $('heroSub').textContent = mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 회전 · 결재 대기';
+    $('evH').textContent = '모객행사 · 센터예약 연동';
+    $('bnH').textContent = '상품화 병목 현황';
+    renderKpis(d, scope);
+  }
   if(animate){
-    pulse($('kpis')); pulse($('branchCard')); pulse($('invCard')); pulse($('teamCard')); pulse($('bnGrid')); pulse($('rkGrid')); pulse($('evMembers'));
+    pulse($('kpis')); pulse($('branchCard')); pulse($('invCard')); pulse($('teamCard')); pulse($('bnGrid')); pulse($('rkGrid')); pulse($('evMembers')); pulse($('leadBoard')); pulse($('interviewCard')); pulse($('weeklyCard'));
   }
 }
 
@@ -1639,48 +2219,18 @@ function closeModal(viaHistory){
 function renderModal(){
   var q = QUEUE.filter(function(x){ return x.id === openId; })[0];
   if(!q) return;
-  var dec = state.decisions[q.id], ei = elapsedInfo(elapsedMin(q));
+  var ei = elapsedInfo(elapsedMin(q));
   $('mTag').className = 'q-tag ' + q.tone;
   $('mTag').textContent = q.tag;
   $('mTitle').textContent = q.title;
   $('mMeta').textContent = q.who + ' · ' + q.atText + ' 상신';
   var tm = $('mTime');
-  tm.className = 'q-time ' + (dec === 'approved' ? 'ok' : dec === 'rejected' ? 'rej' : ei.cls);
-  tm.textContent = dec === 'approved' ? '승인 완료' : dec === 'rejected' ? '반려' : ei.text;
+  tm.className = 'q-time ' + ei.cls;
+  tm.textContent = ei.text;
   $('mGrid').innerHTML = q.fields.map(function(f){
     return '<div class="mf'+(f.hl ? ' hl' : '')+'"><span class="mf-k">'+esc(f.k)+'</span><b class="mf-v">'+esc(f.v)+'</b></div>';
   }).join('');
   $('mReason').textContent = q.reason;
-  var st = $('mState');
-  if(dec){
-    st.hidden = false;
-    st.className = 'm-state ' + (dec === 'approved' ? 'ok' : 'rej');
-    var s = queueState();
-    st.innerHTML = (dec === 'approved' ? '✓ 승인 완료<em>샘플 시연</em>' : '↺ 반려 처리<em>샘플 시연</em>')
-      + ' · 결재 대기 <b>' + s.pending + '건</b> · 지연 <b>' + s.delayed + '건</b>';
-    $('mApprove').hidden = true; $('mReject').hidden = true; $('mRestore').hidden = false;
-  } else {
-    st.hidden = true;
-    $('mApprove').hidden = false; $('mReject').hidden = false; $('mRestore').hidden = true;
-  }
-}
-function decide(kind){
-  if(!openId) return;
-  state.decisions[openId] = kind;
-  saveDecisions(); renderQueue(); renderModal();
-  pulse($('alertBar')); pulse($('queueCard'));
-}
-function restoreDecision(){
-  if(!openId) return;
-  delete state.decisions[openId];
-  saveDecisions(); renderQueue(); renderModal();
-  pulse($('alertBar')); pulse($('queueCard'));
-}
-function resetDecisions(){
-  state.decisions = {}; saveDecisions(); renderQueue();
-  if(openId) renderModal();
-  showToast('시연 상태를 초기화했어요 · 결재 대기 3건');
-  pulse($('alertBar')); pulse($('queueCard'));
 }
 
 /* ═══════════ 토스트 · 알림 미리보기 ═══════════ */
@@ -1698,10 +2248,10 @@ function notifyPreview(){
   try{
     if('Notification' in window){
       if(Notification.permission === 'granted'){
-        new Notification('인천 BPS 경영 대시보드', {body:body});
+        new Notification('인천 BPS 운영 현황', {body:body});
       } else if(Notification.permission !== 'denied'){
         Notification.requestPermission().then(function(r){
-          if(r === 'granted'){ try{ new Notification('인천 BPS 경영 대시보드', {body:body}); }catch(e){} }
+          if(r === 'granted'){ try{ new Notification('인천 BPS 운영 현황', {body:body}); }catch(e){} }
         });
       }
     }
@@ -1836,6 +2386,8 @@ function buildReport(month, scope, aud){
   l04.push('결재 대기 현황 — ' + (sNow.pending ? '대기 ' + sNow.pending + '건 · 지연 ' + sNow.delayed + '건' : '모두 처리 완료') + ' (2시간 초과 시 자동 알림)');
   var evd = evData(month);
   l04.push('모객행사 달성 현황 — 목표 ' + evd.target + '명(' + team.length + '명 × 1인당 ' + evd.per + '명) · 달성 ' + evd.done + '명(' + Math.round(evd.done / evd.target * 100) + '%)' + (evd.done >= evd.target ? ' · 전원 목표 달성' : ' · 미달 ' + evd.counts.filter(function(n){ return n < evd.per; }).length + '명'));
+  var ivT = ivTotals(month);
+  l04.push('팀 파이프라인·활동 — 가망 ' + ivT.pros + ' · 상담 중 ' + ivT.talk + ' · 계약 중 ' + ivT.deal + ' (가능성 상 ' + ivT.hi + ' / 중 ' + ivT.mid + ' / 하 ' + ivT.lo + ') · 블로그 ' + ivT.blog + '편 · SNS ' + ivT.sns + '건 · 신차전시장 방문 ' + ivT.visit + '회 · 협업 신차직원 파트너 ' + ivT.partner + '명(이달 소개 ' + ivT.intro + '건) · 목표 매입 ' + ivT.aBuy + '/' + ivT.gBuy + ' · 판매 ' + ivT.aSell + '/' + ivT.gSell + '대');
   secs.push({no:'04', title:'담당자 · 운영 현황 요약',
     html:'<div class="rp-lines">' + l04.map(function(x){ return '<p class="rp-line">' + x + '</p>'; }).join('') + '</div>',
     text:l04.map(function(x){ return '- ' + strip(x); })});
@@ -1865,24 +2417,25 @@ function buildReport(month, scope, aud){
   }
   var headHtml = '<header class="rp-doc-head">'
     + '<div class="rp-doc-kicker">INCHEON BPS · MONTHLY REVIEW</div>'
-    + '<h2 class="rp-doc-title">' + mLabel + ' 월간 경영 보고 <small>· ' + scopeName + '</small></h2>'
+    + '<h2 class="rp-doc-title">' + mLabel + ' 월간 운영 보고 <small>· ' + scopeName + '</small></h2>'
     + '<p class="rp-doc-aud">' + audName + ' · 샘플 데이터 기준</p>'
     + (headline ? '<div class="rp-headline">' + esc(headline) + '</div>' : '')
     + '</header>';
   var html = headHtml + secs.map(function(s){
     return '<section class="rp-sec"><div class="rp-sec-h"><span class="rp-sec-no">' + s.no + '</span>' + s.title + '</div><div class="rp-sec-b">' + s.html + '</div></section>';
   }).join('');
-  var text = '[' + mLabel + ' 월간 경영 보고 · ' + scopeName + ']\n' + audName + ' · 샘플 데이터 기준'
+  var text = '[' + mLabel + ' 월간 운영 보고 · ' + scopeName + ']\n' + audName + ' · 샘플 데이터 기준'
     + (headline ? '\n▶ ' + headline : '')
     + '\n\n' + secs.map(function(s){ return '■ ' + s.no + ' ' + s.title + '\n' + s.text.join('\n'); }).join('\n\n');
   return {html:html, text:text};
 }
 
 function renderReport(){
-  var r = buildReport(state.month, state.scope, state.aud);
+  var sc = state.role === 'lead' ? 'inc' : state.scope;
+  var r = buildReport(state.month, sc, state.aud);
   $('rpSheet').innerHTML = r.html;
   reportTextCache = r.text;
-  $('rpSub').textContent = D[state.month].label + ' · ' + (state.scope === 'all' ? '전체 지점 토탈' : '인천 BPS');
+  $('rpSub').textContent = D[state.month].label + ' · ' + (state.role === 'lead' ? '인천 BPS 팀 (팀장)' : (state.scope === 'all' ? '전체 지점 토탈' : '인천 BPS'));
   Array.prototype.forEach.call(document.querySelectorAll('.rp-aud button'), function(b){
     b.setAttribute('aria-pressed', b.getAttribute('data-aud') === state.aud ? 'true' : 'false');
   });
@@ -1933,10 +2486,11 @@ window.addEventListener('afterprint', function(){ document.body.classList.remove
 
 /* ═══════════ history (뒤로가기 · 홈 복귀) ═══════════ */
 var isPopState = false;
-function baseSnap(){ return {exec:1, scope:'all', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0}; }
+function baseSnap(){ return {exec:1, role:'exec', scope:'all', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0}; }
 function currentSnap(){
   return {
     exec:1,
+    role:state.role,
     scope:state.scope,
     month:state.month,
     aud:state.aud,
@@ -1948,11 +2502,12 @@ function pushSnap(){ if(isPopState) return; try{ history.pushState(currentSnap()
 function replaceSnap(){ if(isPopState) return; try{ history.replaceState(currentSnap(), ''); }catch(e){} }
 function applySnap(sn){
   if(!sn || !sn.exec) sn = baseSnap();
+  var rl = sn.role === 'lead' ? 'lead' : 'exec';
   var sc = sn.scope === 'inc' ? 'inc' : 'all';
   var mn = MONTHS.indexOf(sn.month) >= 0 ? sn.month : MONTHS[MONTHS.length - 1];
   var au = sn.aud === 'exec' ? 'exec' : 'branch';
-  var needRender = (sc !== state.scope) || (mn !== state.month);
-  state.scope = sc; state.month = mn; state.aud = au;
+  var needRender = (sc !== state.scope) || (mn !== state.month) || (rl !== state.role);
+  state.role = rl; state.scope = sc; state.month = mn; state.aud = au;
   if(needRender) renderAll(false);
   if(sn.report){
     renderReport();
@@ -1979,10 +2534,16 @@ window.addEventListener('popstate', function(e){
 /* ═══════════ 이벤트 ═══════════ */
 $('prevM').addEventListener('click', function(){ var i = MONTHS.indexOf(state.month); if(i > 0){ state.month = MONTHS[i-1]; renderAll(true); pushSnap(); } });
 $('nextM').addEventListener('click', function(){ var i = MONTHS.indexOf(state.month); if(i < MONTHS.length - 1){ state.month = MONTHS[i+1]; renderAll(true); pushSnap(); } });
-Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){
+Array.prototype.forEach.call(document.querySelectorAll('.seg.scope button'), function(b){
   b.addEventListener('click', function(){
     var s = b.getAttribute('data-scope');
     if(s !== state.scope){ state.scope = s; renderAll(true); pushSnap(); }
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('.seg.role button'), function(b){
+  b.addEventListener('click', function(){
+    var r = b.getAttribute('data-role');
+    if(r !== state.role){ state.role = r; renderAll(true); pushSnap(); }
   });
 });
 $('pdfBtn').addEventListener('click', function(){ window.print(); });
@@ -2002,10 +2563,61 @@ $('alertBar').addEventListener('click', function(){
   setTimeout(function(){ qc.classList.remove('flash'); }, 1400);
 });
 $('notifyBtn').addEventListener('click', notifyPreview);
-$('resetDec').addEventListener('click', resetDecisions);
 $('evLoad').addEventListener('click', evLoadRes);
 $('evCopy').addEventListener('click', evCopy);
 $('evUndo').addEventListener('click', evUndoLoad);
+$('lbGrid').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.tlm-copy') : null;
+  if(!b) return;
+  var name = b.getAttribute('data-name');
+  copyText(coachText(name, state.month)).then(function(ok){
+    showToast(ok ? name + ' 코칭·확인 문자를 복사했어요 — 문자·카톡에 붙여넣기' : '복사에 실패했어요 — 다시 시도해 주세요');
+  });
+});
+$('ivBody').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.ivm-copy') : null;
+  if(!b) return;
+  var name = b.getAttribute('data-iv');
+  copyText(interviewText(name, state.month)).then(function(ok){
+    showToast(ok ? name + ' 면담 요약을 복사했어요 — 1:1 면담·주간 보고에 붙여넣기' : '복사에 실패했어요 — 다시 시도해 주세요');
+  });
+});
+$('wkList').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.wk-chk') : null;
+  if(!b || b.disabled) return;
+  var name = b.getAttribute('data-wk'), month = state.month;
+  var ts = teamRec(month);
+  if(ts.submitted) return;
+  if(ts.review[name]) delete ts.review[name]; else ts.review[name] = true;
+  saveTeam(); renderWeekly(month); renderLeadKpis(month);
+});
+$('wkAll').addEventListener('click', function(){
+  var month = state.month, ts = teamRec(month);
+  if(ts.submitted) return;
+  TMEM[month].forEach(function(m){ if(m.report === 'done') ts.review[m.name] = true; });
+  saveTeam(); renderWeekly(month); renderLeadKpis(month);
+  showToast('제출된 주간 보고를 모두 검수 처리했어요 — 대표님께 상신할 수 있어요');
+});
+$('wkCopy').addEventListener('click', function(){
+  copyText(weeklySummaryText(state.month)).then(function(ok){
+    showToast(ok ? '대표님께 보낼 주간 요약 보고를 복사했어요 — 결재·보고에 붙여넣기' : '복사에 실패했어요 — 다시 시도해 주세요');
+  });
+});
+$('wkSubmit').addEventListener('click', function(){
+  var month = state.month, ts = teamRec(month);
+  var doneMs = TMEM[month].filter(function(m){ return m.report === 'done'; });
+  var reviewedN = doneMs.filter(function(m){ return ts.review[m.name]; }).length;
+  if(reviewedN !== doneMs.length || ts.submitted) return;
+  ts.submitted = stampNow();
+  saveTeam(); renderWeekly(month); renderLeadKpis(month);
+  showToast('대표님께 주간 보고를 상신했어요 (시연) — ' + ts.submitted);
+  pulse($('weeklyCard'));
+});
+$('wkReset').addEventListener('click', function(){
+  var month = state.month, ts = teamRec(month);
+  ts.submitted = null; saveTeam(); renderWeekly(month); renderLeadKpis(month);
+  showToast('상신을 취소했어요 — 검수 상태는 유지됩니다');
+});
 $('qList').addEventListener('click', function(e){
   var btn = e.target.closest ? e.target.closest('.q-item') : null;
   if(btn) openModal(btn.getAttribute('data-id'));
@@ -2013,9 +2625,9 @@ $('qList').addEventListener('click', function(e){
 $('modalMask').addEventListener('click', function(e){ if(e.target === $('modalMask')) closeModal(); });
 $('mClose').addEventListener('click', function(){ closeModal(); });
 $('mClose2').addEventListener('click', function(){ closeModal(); });
-$('mApprove').addEventListener('click', function(){ decide('approved'); });
-$('mReject').addEventListener('click', function(){ decide('rejected'); });
-$('mRestore').addEventListener('click', restoreDecision);
+$('mErp').addEventListener('click', function(){
+  showToast('입사 후 회사 결재 문서 주소 연동 시 해당 결재 페이지로 바로 열립니다');
+});
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     if(!$('reportMask').hidden) closeReport();
