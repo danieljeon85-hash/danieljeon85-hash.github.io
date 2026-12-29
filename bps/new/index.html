@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-newtd02">
+<html lang="ko" data-build="20261229-newab01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -458,7 +458,7 @@ body[data-step="1"] .stepper{ display:none; }
 .card-title{ font-size:15px; font-weight:700; letter-spacing:-.02em; padding:14px 2px 0; display:flex; align-items:center; gap:6px; }
 .card-title span{ font-size:10.5px; font-weight:500; color:var(--faint); }
 
-/* Bottom dock — obsidian dock · iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-newtd02)
+/* Bottom dock — obsidian dock · iOS 26 홈 화면 웹앱 고정 최적화 (build 20261229-newab01)
    · 정중앙 정렬은 left:0; right:0; margin:0 auto (left:50% + translateX 금지 — transform이 있으면 iOS 26 고정이 풀림)
    · body 직계 자식 + bottom:0, safe-area는 안쪽 padding-bottom으로만 처리
    · transform / backdrop-filter / will-change / filter 제거: iOS 26 standalone는 fixed 레이어에 transform·blur가 있으면
@@ -570,6 +570,166 @@ html.kb-open .bottomnav{ visibility:hidden; pointer-events:none; }
   transition:opacity .18s, transform .18s}
 .ptr-toast.on{opacity:1; transform:translateY(0)}
 
+/* ═══════════════════════════════════════════════════════════════════
+   2단계 A+B 리디자인 (build 20261229-newab01) — bps/purchase·sales와 동일 톤
+   ① 딥 네이비 히어로 → ② 블루(#2563EB 차량)·에메랄드(#059669 트레이드인)·바이올렛(#7C3AED 작성자) → ③ 보조 접힘
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --ab-navy-1:#142D52; --ab-navy-2:#0B1F3A;
+  --ab-blue:#2563EB; --ab-blue-2:#1D4ED8;
+  --ab-emerald:#059669; --ab-emerald-2:#047857;
+  --ab-violet:#6D28D9; --ab-violet-2:#7C3AED;
+  --ab-red:#DC2626; --ab-red-2:#B91C1C;
+}
+
+/* ① 1순위 — 딥 네이비 히어로 */
+.ab-hero{
+  position:relative; overflow:hidden; border-radius:20px; padding:16px 16px 15px; color:#fff; min-width:0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.32) 0%, rgba(37,99,235,0) 55%),
+    linear-gradient(155deg,#17325A 0%,#122B4F 45%,#0B1F3A 100%);
+  box-shadow:0 20px 40px -26px rgba(11,31,58,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  border:1px solid #0B1F3A;
+  display:flex; flex-direction:column; gap:10px;
+}
+.hv-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.hv-kicker{ display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.03em; color:rgba(219,234,254,.88); }
+.hv-kicker i{ width:6px; height:6px; border-radius:50%; background:#60A5FA; box-shadow:0 0 0 3px rgba(96,165,250,.22); }
+.hv-brand{ font-size:9px; font-weight:800; letter-spacing:.12em; color:rgba(191,219,254,.55); white-space:nowrap; }
+.hv-plate-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:-2px; }
+.hv-plate{ min-width:0; display:flex; flex-direction:column; gap:1px; }
+.hv-plate .k{ font-size:10.5px; font-weight:700; color:rgba(191,219,254,.72); }
+.hv-plate b{ font-size:26px; font-weight:800; letter-spacing:.035em; line-height:1.15; color:#fff; overflow-wrap:anywhere; }
+.hv-change{ flex:none; min-height:36px; padding:0 13px; border-radius:10px; background:rgba(255,255,255,.12); border:1px solid rgba(147,197,253,.38); color:#fff; font-size:12.5px; font-weight:700; }
+.hv-change:active{ transform:scale(.97); }
+.hv-model{ margin:0; padding:0; font-size:12px; font-weight:600; line-height:1.45; letter-spacing:-.01em; color:rgba(219,234,254,.92); overflow-wrap:anywhere; }
+.hv-model b{ color:#fff; font-weight:800; }
+.hv-model .vs-sep{ color:rgba(147,197,253,.55); margin:0 2px; }
+.hv-model .vs-cls.bps{ color:#93C5FD; }
+.hv-model .vs-cls.b2b{ color:#6EE7B7; }
+.hv-model .vs-cls.no{ color:#FCA5A5; }
+.hv-msg{ font-size:11.5px; font-weight:600; line-height:1.45; color:rgba(191,219,254,.8); }
+.hv-kmrow{ display:flex; align-items:center; gap:10px; }
+.hv-kmrow label{ flex:none; display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:rgba(219,234,254,.9); white-space:nowrap; }
+.hv-kmrow label small{ font-size:10.5px; font-weight:600; color:rgba(147,197,253,.7); }
+.hv-kmrow .req{ background:rgba(255,255,255,.95); color:#0B1F3A; font-size:10px; }
+.hv-kmrow input{
+  flex:1 1 auto; min-width:0; max-width:170px; margin-left:auto; height:44px !important; min-height:44px !important;
+  padding:0 12px !important; text-align:right;
+  border:1.5px solid rgba(147,197,253,.36) !important; border-radius:12px !important;
+  background:rgba(15,23,42,.45) !important; color:#fff !important;
+  font-size:19px !important; font-weight:800 !important; letter-spacing:-.01em !important;
+  box-shadow:none !important;
+}
+.hv-kmrow input::placeholder{ color:rgba(191,219,254,.4) !important; font-weight:700 !important; }
+.hv-kmrow input:focus{ border-color:#60A5FA !important; background:rgba(15,23,42,.62) !important; box-shadow:0 0 0 3px rgba(37,99,235,.3) !important; }
+
+.hv-price{ border-top:1px solid rgba(147,197,253,.22); padding-top:12px; display:flex; flex-direction:column; gap:7px; }
+.hv-phead{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.hv-pk{ font-size:11px; font-weight:800; letter-spacing:.02em; color:rgba(219,234,254,.86); }
+.hv-badge{ font-size:9.5px; font-weight:700; color:rgba(191,219,254,.72); background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.22); padding:2px 7px; border-radius:999px; white-space:nowrap; }
+.hv-pill{ display:flex; flex-wrap:wrap; gap:6px; }
+.hv-price .cls-tag{ min-height:26px; padding:0 10px; font-size:11.5px; }
+.hv-price .cls-tag.bps{ background:#2563EB; color:#fff; box-shadow:0 6px 14px -8px rgba(37,99,235,.9); }
+.hv-price .cls-tag.b2b{ background:#059669; color:#fff; border:0; }
+.hv-price .cls-tag.check{ background:#DC2626; color:#fff; border:0; }
+.hv-price .cls-tag.none{ background:rgba(255,255,255,.14); color:#DBEAFE; }
+.hv-big{ font-size:clamp(25px, 7.6vw, 31px); font-weight:800; letter-spacing:-.035em; line-height:1.12; color:#fff; overflow-wrap:anywhere; }
+.hv-big i{ font-style:normal; opacity:.55; font-weight:700; margin:0 1px; }
+.hv-big small{ font-size:.46em; font-weight:700; letter-spacing:-.01em; opacity:.88; margin-left:4px; }
+.hv-psub{ font-size:11px; font-weight:600; color:rgba(191,219,254,.82); line-height:1.45; }
+.hv-psub em{ font-style:normal; font-size:10px; font-weight:700; color:#DBEAFE; background:rgba(255,255,255,.12); padding:1px 7px; border-radius:999px; white-space:nowrap; }
+.hv-warn{ font-size:11px; font-weight:700; color:#FCD34D; line-height:1.4; }
+.hv-pempty{ font-size:11.5px; font-weight:600; line-height:1.5; color:rgba(191,219,254,.82); }
+.hv-pempty b{ color:#fff; font-weight:800; }
+
+/* ② 2순위 — 컬러 코딩 핵심 카드 (블루 · 에메랄드 · 바이올렛) */
+.ab-card{
+  position:relative; border-radius:18px; padding:14px 15px 14px; color:#fff; min-width:0; overflow:hidden;
+  display:flex; flex-direction:column; gap:10px; margin-top:10px;
+  box-shadow:0 14px 28px -20px rgba(11,31,58,.55);
+}
+.ab-card::after{ content:""; position:absolute; right:-46px; top:-66px; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.08); pointer-events:none; }
+.ab-card > *{ position:relative; z-index:1; }
+.ab-blue{ background:linear-gradient(160deg,#2563EB 0%,#1D4ED8 100%); }
+.ab-emerald{ background:linear-gradient(160deg,#059669 0%,#047857 100%); }
+.ab-violet{ background:linear-gradient(160deg,#7C3AED 0%,#6D28D9 100%); }
+.ab-c-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ab-k{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#fff; }
+.ab-k i{ width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.ab-note{ font-size:10.5px; font-weight:700; opacity:.82; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ab-field{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.ab-field label, .ab-card .field label{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,.9); display:flex; align-items:center; gap:5px; }
+.ab-field .req, .ab-card .req{ background:rgba(255,255,255,.95); color:#0B1F3A; }
+.ab-blue .req{ color:#1D4ED8; }
+.ab-violet .req{ color:#6D28D9; }
+.ab-field .opt, .ab-card .opt{ background:rgba(255,255,255,.18); color:#fff; }
+.ab-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ab-card input, .ab-card select{ background:#fff !important; color:var(--ink) !important; border-color:transparent !important; }
+.ab-card input::placeholder{ color:#94A3B8 !important; }
+.ab-card input:focus, .ab-card select:focus{ border-color:#fff !important; box-shadow:0 0 0 3px rgba(255,255,255,.35) !important; }
+.ab-help-row{ display:flex; align-items:center; justify-content:space-between; gap:6px 8px; flex-wrap:wrap; font-size:10.5px; font-weight:600; color:rgba(255,255,255,.82); }
+.ab-inline-btn{ min-height:32px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); color:#fff; font-size:11px; font-weight:700; white-space:nowrap; }
+.ab-inline-btn:active{ background:rgba(255,255,255,.26); }
+
+/* 에메랄드 — 트레이드인 신차 정보 (details · 기본 펼침) */
+details.ab-emerald{ display:block; padding:13px 15px 14px; }
+details.ab-emerald > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:24px; cursor:pointer; }
+details.ab-emerald > summary::-webkit-details-marker{ display:none; }
+details.ab-emerald > summary::after{ content:""; width:7px; height:7px; border-right:1.8px solid #fff; border-bottom:1.8px solid #fff; transform:rotate(45deg); opacity:.85; transition:transform .15s; flex:none; margin:0 3px 4px 0; }
+details.ab-emerald[open] > summary::after{ transform:rotate(225deg); margin:4px 3px 0 0; }
+details.ab-emerald .ab-body{ padding-bottom:0; }
+.ab-emerald .td-fields{ display:flex; flex-direction:column; gap:8px; }
+.ab-td-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ab-emerald .calc-field label{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,.9); display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-height:0; }
+.ab-emerald .calc-field label small{ font-size:10px; font-weight:600; color:rgba(255,255,255,.72); }
+.ab-emerald .calc-field input{ text-align:right; font-size:16px !important; font-weight:800 !important; }
+.ab-emerald .calc-out{ margin-top:2px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+.ab-emerald .calc-out > div{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.ab-emerald .calc-out span{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,.86); }
+.ab-emerald .calc-out b{ font-size:15px; font-weight:800; color:#fff; letter-spacing:-.01em; }
+.ab-emerald .calc-out .hl{ background:#fff; border-radius:10px; padding:8px 10px; margin:1px -2px; }
+.ab-emerald .calc-out .hl span{ color:#065F46; font-weight:800; font-size:11.5px; }
+.ab-emerald .calc-out .hl b{ color:#065F46; font-size:19px; font-weight:800; }
+.ab-emerald .fineprint{ margin-top:0; font-size:10.5px; line-height:1.5; color:rgba(255,255,255,.78); }
+.ab-emerald .fineprint b{ color:#fff; font-weight:800; }
+
+/* 바이올렛 — 작성자·고객 접수 + 다음 CTA */
+.ab-violet .profile-box{ margin:0; padding:0; border-top:0; }
+.ab-violet .profile-saved{ margin-top:0; background:rgba(11,31,58,.22); border:1px solid rgba(255,255,255,.18); border-radius:12px; }
+.ab-violet .profile-saved b{ color:#fff; }
+.ab-violet .profile-saved span{ color:rgba(255,255,255,.9); }
+.ab-violet .profile-saved small{ color:#fff; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.22); }
+.ab-violet .mini-link{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.3); color:#fff; }
+.ab-violet .field-grid{ margin-top:0; }
+.ab-more{ position:relative; z-index:1; background:rgba(11,31,58,.22); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:0 11px; margin-top:0; }
+.ab-more > summary{ list-style:none; min-height:44px; display:flex; align-items:center; gap:6px; cursor:pointer; color:#fff; font-size:12.5px; font-weight:700; }
+.ab-more > summary::-webkit-details-marker{ display:none; }
+.ab-more > summary::after{ content:""; width:6px; height:6px; margin-left:auto; border-right:1.7px solid #fff; border-bottom:1.7px solid #fff; transform:rotate(45deg); opacity:.8; transition:transform .15s; flex:none; margin-right:2px; }
+.ab-more[open] > summary::after{ transform:rotate(225deg); }
+.ab-more .ab-more-sub{ font-size:10.5px; font-weight:600; color:rgba(255,255,255,.72); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ab-more .more-body{ padding:0 0 11px; }
+.ab-violet .cust-help{ margin:0 0 8px; font-size:11px; line-height:1.5; color:rgba(255,255,255,.85); font-weight:600; }
+.ab-violet .cust-help b{ color:#fff; }
+.ab-violet .step-nav{ margin-top:2px; gap:6px; }
+.ab-violet .ab-cta{ min-height:52px; border-radius:14px; background:#fff; color:#5B21B6; font-size:15.5px; font-weight:800; letter-spacing:-.02em; box-shadow:0 12px 24px -14px rgba(11,31,58,.55); }
+.ab-violet .ab-cta:hover{ background:#F5F3FF; }
+.ab-violet .ab-cta:active{ transform:scale(.985); }
+.ab-violet .ab-ghost{ background:transparent; color:rgba(255,255,255,.82); font-weight:600; min-height:40px; font-size:12.5px; }
+.ab-violet .ab-ghost:hover{ background:rgba(255,255,255,.08); }
+
+/* ③ 3순위 — 보조 정보 접힘 */
+.s2-folds{ margin-top:12px; }
+.s2-fold{ margin-top:8px; }
+.s2-folds .s2-fold:first-child{ margin-top:0; }
+.s2-fold > summary{ min-height:46px; }
+.fold-l{ display:flex; align-items:center; gap:6px; min-width:0; flex:1; }
+.fold-t{ flex:0 0 auto; max-width:100%; font-size:12.5px; font-weight:700; color:#26364D; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fold-sub{ flex:1 1 auto; min-width:0; font-size:10.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; }
+.fold-badge{ flex:none; font-size:9.5px; font-weight:700; color:var(--blue-ink); background:var(--cobalt-weak); border:1px solid #C5DAF8; padding:1px 6px; border-radius:99px; white-space:nowrap; }
+.s2-folds .field-grid{ margin-top:2px; }
+.s2-folds .ext-grid{ margin-top:2px; }
+
 /* ───────── 반응형: 폴드(≥680) · 태블릿(≥960) · PC(≥1200) ───────── */
 body[data-view="card"] .hero, body[data-view="cases"] .hero{ padding:calc(env(safe-area-inset-top) + 24px) 0 22px; }
 body[data-view="card"] .hero-badge, body[data-view="cases"] .hero-badge{ display:none; }
@@ -608,6 +768,14 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   .step-nav{ flex-direction:row; align-items:stretch; gap:8px; }
   .step-nav .btn.primary{ flex:2 1 0; }
   .step-nav .btn.ghost{ flex:1 1 0; }
+  #step2 .step-nav .ab-cta{ flex:2 1 0; }
+  #step2 .step-nav .ab-ghost{ flex:1 1 0; }
+  #detailOpt .field-grid, .ab-more .field-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .ab-card{ padding:16px 18px 16px; }
+  details.ab-emerald{ padding:15px 18px 16px; }
+  .hv-plate b{ font-size:30px; }
+  .hv-big{ font-size:34px; }
+  .hv-model{ font-size:13px; }
 
   .up-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
   .sec-h{ font-size:16px; }
@@ -632,9 +800,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 
   #step1{ max-width:520px; margin:0 auto; }
 
-  #step2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:32px; align-items:start; }
-  .s2-sum > :first-child, .s2-form > :first-child{ margin-top:0; }
-  #step2 .ext-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  #step2{ display:block; max-width:720px; margin:0 auto; }
   #step2 .field-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   #step2 .field.col2{ grid-column:1 / -1; }
 
@@ -723,152 +889,102 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           </div>
         </div>
 
-        <!-- STEP 2 -->
+        <!-- STEP 2 — A+B 개편 (20261229-newab01): ① 딥네이비 히어로 → ② 블루·에메랄드·바이올렛 핵심 카드 → ③ 보조 접힘 -->
         <div class="step" id="step2" hidden>
-          <div class="s2-sum">
-          <div class="veh-bar">
-            <div class="veh-plate"><span class="k" id="sPlateK">차량번호</span><b id="sPlate">미입력</b></div>
-            <button type="button" class="mini-link" id="editPlateBtn">변경</button>
-          </div>
-          <div class="veh-km">
-            <label for="kmInput2">현재 주행거리 (km) <span class="req">필수</span></label>
-            <input id="kmInput2" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
-          </div>
 
-          <!-- 1줄 요약 (차종 선택 후) · 조회 안내 1줄 -->
-          <div class="veh-sum" id="vehSummary" hidden></div>
-          <p class="lookup-msg" id="lookupMsg" hidden></p>
-
-          <!-- 간편 매입 시세 + 분류 pill -->
-          <div class="price-card" id="priceCard"></div>
-
-          <!-- 산정 기준·기본 기준 접기 -->
-          <details class="more basis-more" id="basisMore">
-            <summary>산정 기준 · 기본 기준 안내</summary>
-            <div class="more-body">
-              <p class="bm-line" id="clsBasis">차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.</p>
-              <p class="bm-line" id="pcTierNote" hidden></p>
-              <p class="fineprint">기본 기준(2026-12) · 파랑 BMW · MINI 5년 이내·10만km 미만·큰 사고 없음 → BPS 직접 / 초록 그 외 국산·수입 전 차종 → 협력 상사 입찰 / 빨강 침수·전손·압류·소유권 분쟁 → 사전 확인 · 실제 조건은 당월 프로모션에 따라 달라져요.</p>
-              <p class="fineprint">SK엔카 공개 실매물 기반 참고 추정치(2026-12-27) · 실제 매입가는 상태·옵션 확인 후 확정됩니다. 주행거리·사고·색상·옵션·실시간 시세에 따라 달라지며, 확정 매입가는 입찰·검수 후 최종 회신됩니다.</p>
+          <!-- ① 1순위 · 딥 네이비 히어로 — 차량번호 · 차종명 · 주행거리 · 간편 매입 참고 시세 -->
+          <section class="ab-hero" id="s2Hero" aria-label="차량 요약">
+            <div class="hv-top">
+              <span class="hv-kicker"><i></i>차량 조회 결과</span>
+              <span class="hv-brand">DANIEL'S BMW · MINI BPS</span>
             </div>
-          </details>
-
-          <!-- 외부 실차 조회 바로가기 -->
-          <div class="ext-block">
-            <div class="sec-label" style="margin-top:12px">실차 이력·시세 바로 확인 <span>탭하면 차량번호 원탭 복사</span></div>
-            <div class="ext-grid">
-              <a class="ext-chip" href="https://www.carhistory.or.kr" target="_blank" rel="noopener" data-ext="카히스토리"><span>카히스토리 무료<span class="ar">↗</span></span><small>침수·폐차 이력</small></a>
-              <a class="ext-chip" href="https://www.car365.go.kr" target="_blank" rel="noopener" data-ext="자동차365"><span>자동차365<span class="ar">↗</span></span><small>통합이력</small></a>
-              <a class="ext-chip" href="https://www.encar.com" target="_blank" rel="noopener" data-ext="엔카"><span>SK엔카 시세<span class="ar">↗</span></span><small>시세 바로가기</small></a>
-              <a class="ext-chip" href="https://www.heydealer.com/market/cars" target="_blank" rel="noopener" data-ext="헤이딜러"><span>헤이딜러 시세<span class="ar">↗</span></span><small>시세 바로가기</small></a>
+            <div class="hv-plate-row">
+              <div class="hv-plate">
+                <span class="k" id="sPlateK">차량번호</span>
+                <b id="sPlate">미입력</b>
+              </div>
+              <button type="button" class="hv-change" id="editPlateBtn">변경</button>
             </div>
-            <p class="fineprint">카히스토리·자동차365 상세 이력은 인증/유료 조회가 필요해 아래 바로가기로 확인 후, 확인된 내용만 골라 담아 주세요.</p>
-          </div>
-          </div>
+            <div class="veh-sum hv-model" id="vehSummary" hidden></div>
+            <p class="hv-msg" id="lookupMsg" hidden></p>
+            <div class="hv-kmrow">
+              <label for="kmInput2">현재 주행거리 <span class="req">필수</span> <small>km</small></label>
+              <input id="kmInput2" type="text" inputmode="numeric" autocomplete="off" placeholder="45,000" maxlength="12">
+            </div>
+            <div class="hv-price" id="priceCard" aria-live="polite"></div>
+          </section>
 
-          <div class="s2-form">
-          <!-- 차량 정보 -->
-          <div class="sec-label">차량 정보 <span>조회 결과 자동 채움 · 수정 가능</span></div>
-          <div class="field-grid">
-            <div class="field col2">
+          <!-- ② 2순위 · 블루 — 차량/시세 -->
+          <section class="ab-card ab-blue" id="s2Blue" aria-label="차량 정보">
+            <div class="ab-c-head">
+              <span class="ab-k"><i></i>차량 정보</span>
+              <span class="ab-note">자동 채움 · 수정 가능</span>
+            </div>
+            <div class="ab-field">
               <label for="fModel">차종 <span class="req">필수</span></label>
               <input id="fModel" type="text" placeholder="예: BMW 520i · 현대 그랜저 · 벤츠 E300" maxlength="60" autocomplete="off">
-              <span class="field-help">국산·수입 전 차종 입력 가능 (현대·기아·제네시스·벤츠·아우디·포르쉐·테슬라·볼보·BMW·MINI 등) · 연식·주행거리 무관</span>
             </div>
-            <div class="field">
-              <label for="fYear">연식</label>
-              <input id="fYear" type="text" inputmode="numeric" placeholder="예: 2023" maxlength="10" autocomplete="off">
+            <div class="ab-grid2">
+              <div class="ab-field">
+                <label for="fYear">연식</label>
+                <input id="fYear" type="text" inputmode="numeric" placeholder="예: 2023" maxlength="10" autocomplete="off">
+              </div>
+              <div class="ab-field">
+                <label for="fFuel">연료</label>
+                <select id="fFuel">
+                  <option value="">선택 안 함</option>
+                  <option value="가솔린">가솔린</option>
+                  <option value="디젤">디젤</option>
+                  <option value="하이브리드">하이브리드</option>
+                  <option value="전기">전기</option>
+                  <option value="LPG">LPG</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
             </div>
-            <div class="field">
-              <label for="fFuel">연료</label>
-              <select id="fFuel">
-                <option value="">선택 안 함</option>
-                <option value="가솔린">가솔린</option>
-                <option value="디젤">디젤</option>
-                <option value="하이브리드">하이브리드</option>
-                <option value="전기">전기</option>
-                <option value="LPG">LPG</option>
-                <option value="기타">기타</option>
-              </select>
+            <div class="ab-help-row">
+              <span>국산·수입 전 차종 · 연식·주행거리 무관</span>
+              <button type="button" class="ab-inline-btn" id="openModelPick">시세표 29종에서 고르기 ▾</button>
             </div>
-            <div class="field col2 attr-field">
-              <label for="fExt">외부 색상 <span class="auto-hint" id="autoHintExt" hidden>자동 입력됨 · 수정 가능</span></label>
-              <div class="achips" id="extChips" role="group" aria-label="외부 색상 빠른 선택"></div>
-              <input id="fExt" type="text" placeholder="기타 직접 입력 · 예: 탄자니트블루" maxlength="20" autocomplete="off">
-            </div>
-            <div class="field col2 attr-field">
-              <label for="fInt">내부 색상 <span class="auto-hint" id="autoHintInt" hidden>자동 입력됨 · 수정 가능</span></label>
-              <div class="achips" id="intChips" role="group" aria-label="내부 색상 빠른 선택"></div>
-              <input id="fInt" type="text" placeholder="기타 직접 입력 · 예: 꼬냑" maxlength="20" autocomplete="off">
-            </div>
-            <div class="field col2 attr-field">
-              <label for="fTrim">등급 (트림) <span class="auto-hint" id="autoHintTrim" hidden>자동 입력됨 · 수정 가능</span></label>
-              <div class="achips" id="trimChips" role="group" aria-label="등급 빠른 선택"></div>
-              <input id="fTrim" type="text" placeholder="기타 직접 입력 · 예: M스포츠" maxlength="30" autocomplete="off">
-            </div>
-            <div class="field col2 attr-field">
-              <label for="fOptions">핵심 옵션 <span class="opt">다중 선택</span> <span class="auto-hint" id="autoHintOpt" hidden>자동 입력됨 · 수정 가능</span></label>
-              <div class="achips" id="optChips" role="group" aria-label="핵심 옵션 빠른 선택"></div>
-              <input id="fOptions" type="text" placeholder="기타 직접 입력 · 예: 컴포트 패키지, 앰비언트 라이트" maxlength="200" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="fPrevKm">이전 주행거리 <span class="opt">선택</span></label>
-              <input id="fPrevKm" type="text" inputmode="numeric" placeholder="예: 38,000" maxlength="12" autocomplete="off">
-            </div>
-            <div class="field col2">
-              <label for="fInsurance">보험이력</label>
-              <select id="fInsurance">
-                <option value="">선택 안 함</option>
-                <option value="무사고">무사고</option>
-                <option value="단순 사고 이력">단순 사고 이력</option>
-                <option value="사고(침수·전손) 이력">사고(침수·전손) 이력</option>
-                <option value="미확인">미확인</option>
-              </select>
-            </div>
-          </div>
+          </section>
 
-          <details class="more" id="modelPick">
-            <summary>차종 빠른 선택 · 간편 시세표 29종</summary>
-            <div class="more-body">
-              <div class="bfchips" id="brandFilter" role="group" aria-label="브랜드 필터"></div>
-              <div class="mchips" id="modelChips"></div>
-              <p class="fineprint">간편 시세표는 BMW·MINI·현대·기아·제네시스·벤츠·아우디·테슬라·볼보·포르쉐 29차종 기준이에요. 그 외 국산·수입 전 차종도 차종만 입력하면 그대로 접수됩니다.</p>
-            </div>
-          </details>
-
-
-          <!-- 트레이드인 신차 정보 (선택 — 비워도 접수 가능) : 신차 가격·지원율·정액 → 지원금 자동 계산 · 영진님께 함께 접수 -->
-          <details class="more tradein-card" id="tradeinCard" open>
-            <summary>트레이드인 신차 정보 <em class="opt">선택 · 비워도 접수 가능</em></summary>
-            <div class="more-body">
+          <!-- ② 2순위 · 에메랄드 — 트레이드인 지원금·혜택 (기본 펼침 유지) -->
+          <details class="ab-card ab-emerald" id="tradeinCard" open>
+            <summary>
+              <span class="ab-k"><i></i>트레이드인 신차 정보</span>
+              <span class="ab-note">선택 · 비워도 접수 가능</span>
+            </summary>
+            <div class="more-body ab-body">
               <div class="td-fields">
-                <div class="calc-field">
-                  <label for="tdCarPrice">신차 가격 (만 원) <span class="opt">선택</span></label>
-                  <input id="tdCarPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 6,800" maxlength="12">
-                </div>
-                <div class="calc-field">
-                  <label for="tdRate">트레이드인 지원율 (%) <span class="opt">매월 공식 조건</span></label>
-                  <select id="tdRate" autocomplete="off">
-                    <option value="">선택 안 함 (0%)</option>
-                    <option value="1">1%</option>
-                    <option value="1.5">1.5%</option>
-                    <option value="2">2%</option>
-                    <option value="2.5">2.5%</option>
-                    <option value="3">3%</option>
-                    <option value="3.5">3.5%</option>
-                    <option value="4">4%</option>
-                    <option value="4.5">4.5%</option>
-                    <option value="5">5%</option>
-                    <option value="6">6%</option>
-                    <option value="custom">직접 입력</option>
-                  </select>
+                <div class="ab-td-grid">
+                  <div class="calc-field">
+                    <label for="tdCarPrice">신차 가격 <small>(만 원)</small></label>
+                    <input id="tdCarPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 6,800" maxlength="12">
+                  </div>
+                  <div class="calc-field">
+                    <label for="tdRate">지원율 <small>(%)</small></label>
+                    <select id="tdRate" autocomplete="off">
+                      <option value="">선택 안 함</option>
+                      <option value="1">1%</option>
+                      <option value="1.5">1.5%</option>
+                      <option value="2">2%</option>
+                      <option value="2.5">2.5%</option>
+                      <option value="3">3%</option>
+                      <option value="3.5">3.5%</option>
+                      <option value="4">4%</option>
+                      <option value="4.5">4.5%</option>
+                      <option value="5">5%</option>
+                      <option value="6">6%</option>
+                      <option value="custom">직접 입력</option>
+                    </select>
+                  </div>
                 </div>
                 <div class="calc-field" id="tdRateCustomWrap" hidden>
                   <label for="tdRateCustom">지원율 직접 입력 (%)</label>
                   <input id="tdRateCustom" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 2.7" maxlength="6">
                 </div>
                 <div class="calc-field">
-                  <label for="tdFlat">또는 정액 지원금 (만 원) <span class="opt">정액 우선</span></label>
+                  <label for="tdFlat">또는 정액 지원금 <small>(만 원 · 정액 우선)</small></label>
                   <input id="tdFlat" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 200" maxlength="10">
                 </div>
               </div>
@@ -881,51 +997,132 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </div>
           </details>
 
-          <!-- 작성자 (1회 입력 자동 기억) -->
-          <div class="profile-box">
-            <div class="sec-label" style="margin-top:12px">작성자 <span>한 번 입력하면 자동 기억</span></div>
-            <div id="profileSaved" class="profile-saved" hidden>
-              <div><b id="profNameView"></b><span id="profOrgView"></span><span id="profPhoneView"></span><small>자동 저장됨</small></div>
-              <button type="button" class="mini-link" id="profileEditBtn">수정</button>
+          <!-- ② 2순위 · 바이올렛 — 작성자·고객 접수 + 다음 CTA -->
+          <section class="ab-card ab-violet" id="s2Violet" aria-label="작성자·고객 접수">
+            <div class="ab-c-head">
+              <span class="ab-k"><i></i>작성자</span>
+              <span class="ab-note">한 번 입력하면 자동 기억</span>
             </div>
-            <div id="profileEdit" class="field-grid">
-              <div class="field">
-                <label for="fName">이름 <span class="req">필수</span></label>
-                <input id="fName" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="40">
+            <div class="profile-box">
+              <div id="profileSaved" class="profile-saved" hidden>
+                <div><b id="profNameView"></b><span id="profOrgView"></span><span id="profPhoneView"></span><small>자동 저장됨</small></div>
+                <button type="button" class="mini-link" id="profileEditBtn">수정</button>
               </div>
-              <div class="field">
-                <label for="fPhone">연락처 <span class="opt">선택</span></label>
-                <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="30">
-              </div>
-              <div class="field col2">
-                <label for="fOrg">소속/지점 <span class="opt">선택 · 권장</span></label>
-                <input id="fOrg" type="text" autocomplete="organization" placeholder="예: 송도 전시장 · 영업팀" maxlength="40">
-              </div>
-            </div>
-          </div>
-
-          <!-- 고객 정보 (선택 · collapsible) — memo에만 저장되어 상사 화면에 노출되지 않음 -->
-          <details class="more cust-info" id="custInfo">
-            <summary>고객 정보 입력 (선택 · 관리자 전영진만 열람)</summary>
-            <div class="more-body">
-              <p class="cust-help">직접 고객 연락이 필요한 경우에만 입력해 주세요. <b>중고차 상사 화면에는 절대 보이지 않습니다.</b></p>
-              <div class="field-grid">
+              <div id="profileEdit" class="field-grid">
                 <div class="field">
-                  <label for="fCustName">고객 이름 <span class="opt">선택</span></label>
-                  <input id="fCustName" type="text" autocomplete="off" placeholder="예: 홍길동" maxlength="30">
+                  <label for="fName">이름 <span class="req">필수</span></label>
+                  <input id="fName" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="40">
                 </div>
                 <div class="field">
-                  <label for="fCustPhone">고객 연락처 <span class="opt">선택</span></label>
-                  <input id="fCustPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" maxlength="20">
+                  <label for="fPhone">연락처 <span class="opt">선택</span></label>
+                  <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="30">
+                </div>
+                <div class="field col2">
+                  <label for="fOrg">소속/지점 <span class="opt">선택 · 권장</span></label>
+                  <input id="fOrg" type="text" autocomplete="organization" placeholder="예: 송도 전시장 · 영업팀" maxlength="40">
                 </div>
               </div>
             </div>
-          </details>
 
-          <div class="step-nav">
-            <button type="button" class="btn primary" id="toStep3Btn">다음 · 상태·특이사항 입력</button>
-            <button type="button" class="btn ghost" id="backStep1Btn">← 차량번호 다시 입력</button>
-          </div>
+            <!-- 고객 정보 (선택 · 접힘 유지) — memo에만 저장되어 상사 화면에 노출되지 않음 -->
+            <details class="ab-more" id="custInfo">
+              <summary>고객 정보 입력 <span class="ab-more-sub">선택 · 관리자 전영진만 열람</span></summary>
+              <div class="more-body">
+                <p class="cust-help">직접 고객 연락이 필요한 경우에만 입력해 주세요. <b>중고차 상사 화면에는 절대 보이지 않습니다.</b></p>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="fCustName">고객 이름 <span class="opt">선택</span></label>
+                    <input id="fCustName" type="text" autocomplete="off" placeholder="예: 홍길동" maxlength="30">
+                  </div>
+                  <div class="field">
+                    <label for="fCustPhone">고객 연락처 <span class="opt">선택</span></label>
+                    <input id="fCustPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" maxlength="20">
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="step-nav">
+              <button type="button" class="btn ab-cta" id="toStep3Btn">다음 · 상태·특이사항 입력</button>
+              <button type="button" class="btn ab-ghost" id="backStep1Btn">← 차량번호 다시 입력</button>
+            </div>
+          </section>
+
+          <!-- ③ 3순위 · 보조 정보 — 전부 기본 접힘 -->
+          <div class="s2-folds" aria-label="보조 정보">
+            <details class="more s2-fold" id="modelPick">
+              <summary><span class="fold-l"><span class="fold-t">차종 빠른 선택 · 간편 시세표 29종</span></span></summary>
+              <div class="more-body">
+                <div class="bfchips" id="brandFilter" role="group" aria-label="브랜드 필터"></div>
+                <div class="mchips" id="modelChips"></div>
+                <p class="fineprint">간편 시세표는 BMW·MINI·현대·기아·제네시스·벤츠·아우디·테슬라·볼보·포르쉐 29차종 기준이에요. 그 외 국산·수입 전 차종도 차종만 입력하면 그대로 접수됩니다.</p>
+              </div>
+            </details>
+
+            <details class="more s2-fold" id="detailOpt">
+              <summary><span class="fold-l"><span class="fold-t">상세 옵션 · 색상 · 이전 주행거리 · 보험이력</span><span class="fold-badge" id="detailOptBadge" hidden>입력됨</span></span></summary>
+              <div class="more-body">
+                <div class="field-grid">
+                  <div class="field col2 attr-field">
+                    <label for="fExt">외부 색상 <span class="auto-hint" id="autoHintExt" hidden>자동 입력됨 · 수정 가능</span></label>
+                    <div class="achips" id="extChips" role="group" aria-label="외부 색상 빠른 선택"></div>
+                    <input id="fExt" type="text" placeholder="기타 직접 입력 · 예: 탄자니트블루" maxlength="20" autocomplete="off">
+                  </div>
+                  <div class="field col2 attr-field">
+                    <label for="fInt">내부 색상 <span class="auto-hint" id="autoHintInt" hidden>자동 입력됨 · 수정 가능</span></label>
+                    <div class="achips" id="intChips" role="group" aria-label="내부 색상 빠른 선택"></div>
+                    <input id="fInt" type="text" placeholder="기타 직접 입력 · 예: 꼬냑" maxlength="20" autocomplete="off">
+                  </div>
+                  <div class="field col2 attr-field">
+                    <label for="fTrim">등급 (트림) <span class="auto-hint" id="autoHintTrim" hidden>자동 입력됨 · 수정 가능</span></label>
+                    <div class="achips" id="trimChips" role="group" aria-label="등급 빠른 선택"></div>
+                    <input id="fTrim" type="text" placeholder="기타 직접 입력 · 예: M스포츠" maxlength="30" autocomplete="off">
+                  </div>
+                  <div class="field col2 attr-field">
+                    <label for="fOptions">핵심 옵션 <span class="opt">다중 선택</span> <span class="auto-hint" id="autoHintOpt" hidden>자동 입력됨 · 수정 가능</span></label>
+                    <div class="achips" id="optChips" role="group" aria-label="핵심 옵션 빠른 선택"></div>
+                    <input id="fOptions" type="text" placeholder="기타 직접 입력 · 예: 컴포트 패키지, 앰비언트 라이트" maxlength="200" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="fPrevKm">이전 주행거리 <span class="opt">선택</span></label>
+                    <input id="fPrevKm" type="text" inputmode="numeric" placeholder="예: 38,000" maxlength="12" autocomplete="off">
+                  </div>
+                  <div class="field col2">
+                    <label for="fInsurance">보험이력</label>
+                    <select id="fInsurance">
+                      <option value="">선택 안 함</option>
+                      <option value="무사고">무사고</option>
+                      <option value="단순 사고 이력">단순 사고 이력</option>
+                      <option value="사고(침수·전손) 이력">사고(침수·전손) 이력</option>
+                      <option value="미확인">미확인</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="more s2-fold" id="extFold">
+              <summary><span class="fold-l"><span class="fold-t">실차 이력·시세 바로 확인</span><span class="fold-sub">카히스토리·365·엔카·헤이딜러</span></span></summary>
+              <div class="more-body">
+                <div class="ext-grid">
+                  <a class="ext-chip" href="https://www.carhistory.or.kr" target="_blank" rel="noopener" data-ext="카히스토리"><span>카히스토리 무료<span class="ar">↗</span></span><small>침수·폐차 이력</small></a>
+                  <a class="ext-chip" href="https://www.car365.go.kr" target="_blank" rel="noopener" data-ext="자동차365"><span>자동차365<span class="ar">↗</span></span><small>통합이력</small></a>
+                  <a class="ext-chip" href="https://www.encar.com" target="_blank" rel="noopener" data-ext="엔카"><span>SK엔카 시세<span class="ar">↗</span></span><small>시세 바로가기</small></a>
+                  <a class="ext-chip" href="https://www.heydealer.com/market/cars" target="_blank" rel="noopener" data-ext="헤이딜러"><span>헤이딜러 시세<span class="ar">↗</span></span><small>시세 바로가기</small></a>
+                </div>
+                <p class="fineprint">탭하면 차량번호 원탭 복사 · 카히스토리·자동차365 상세 이력은 인증/유료 조회가 필요해 아래 바로가기로 확인 후, 확인된 내용만 골라 담아 주세요.</p>
+              </div>
+            </details>
+
+            <details class="more s2-fold basis-more" id="basisMore">
+              <summary><span class="fold-l"><span class="fold-t">산정 기준 · 기본 기준 안내</span></span></summary>
+              <div class="more-body">
+                <p class="bm-line" id="clsBasis">차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.</p>
+                <p class="bm-line" id="pcTierNote" hidden></p>
+                <p class="fineprint">기본 기준(2026-12) · 파랑 BMW · MINI 5년 이내·10만km 미만·큰 사고 없음 → BPS 직접 / 초록 그 외 국산·수입 전 차종 → 협력 상사 입찰 / 빨강 침수·전손·압류·소유권 분쟁 → 사전 확인 · 실제 조건은 당월 프로모션에 따라 달라져요.</p>
+                <p class="fineprint">SK엔카 공개 실매물 기반 참고 추정치(2026-12-27) · 실제 매입가는 상태·옵션 확인 후 확정됩니다. 주행거리·사고·색상·옵션·실시간 시세에 따라 달라지며, 확정 매입가는 입찰·검수 후 최종 회신됩니다.</p>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -1444,6 +1641,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
         hint.textContent = state.autoFill[k] ? '자동 입력됨 · 수정 가능' : '수정 가능';
       }
     });
+    updateDetailBadge();
   }
   function onAttrChipClick(key, ev) {
     var b = ev.target.closest('.achip'); if (!b) return;
@@ -1762,9 +1960,9 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     return '<span class="cls-tag none" id="clsTag">분류 대기</span>';
   }
   function clsShortTxt(c) {
-    if (c.cls === 'bps') return 'BPS 직접 가능';
-    if (c.cls === 'b2b') return '상사 입찰 가능';
-    if (c.cls === 'no') return '사전 확인 필요';
+    if (c.cls === 'bps') return 'BPS 직접';
+    if (c.cls === 'b2b') return '상사 입찰';
+    if (c.cls === 'no') return '사전 확인';
     return '';
   }
   function renderSummary(info) {
@@ -1802,25 +2000,20 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var pc = $('#priceCard');
     var e = info.price;
     var c = evalClass(info);
-    var pill = info.model ? ('<div class="pc-pill-row">' + clsPillHtml(c) + '</div>') : '';
     if (!e) {
       var hasModel = !!info.model;
-      pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 29차종</span></div>'
-        + pill
+      pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">보수적 참고 범위 · 29차종</span></div>'
         + (hasModel
-          ? '<p class="pc-empty"><b>' + FDP.esc(info.model) + '</b> — 간편 시세표에 없어도 <b>국산·수입 전 차종 접수 가능</b>해요. 입력한 차종 그대로 접수되고, 실시간 시세·입찰로 회신드려요.</p>'
-          : '<p class="pc-empty">차종을 입력하거나 아래 <b>차종 빠른 선택</b>에서 고르면 보수적 매입 참고 범위를 바로 보여드려요. 간편 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>');
+          ? '<p class="hv-pempty"><b>' + FDP.esc(info.model) + '</b> — 간편 시세표에 없어도 <b>국산·수입 전 차종 접수 가능</b>해요. 실시간 시세·입찰로 회신드려요.</p>'
+          : '<p class="hv-pempty">차종을 입력하면 보수적 매입 참고 범위를 바로 보여드려요. 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>');
       return;
     }
     var r = priceRange(e);
-    var warn = info.km >= 100000 ? '<p class="pc-warn">주행거리 10만km 이상은 매입 시세를 더 낮춰 잡아야 해요.</p>' : '';
-    pc.innerHTML = '<div class="pc-head"><span class="pc-k">간편 매입 시세</span><span class="pc-badge">보수적 참고 범위 · 시세표 2026-12-27</span></div>'
-      + '<div class="pc-name">' + FDP.esc(e.label) + '</div>'
-      + '<div class="pc-range">'
-      + pill
-      + '<b>약 ' + cm(r.lo) + ' ~ ' + cm(r.hi) + '만 원대</b>'
-      + '<span class="pc-range-k">매입 참고 범위 <em>' + FDP.esc(e.tierLabel || '') + '</em></span>'
-      + '</div>'
+    var warn = info.km >= 100000 ? '<p class="hv-warn">주행거리 10만km 이상은 매입 시세를 더 낮춰 잡아야 해요.</p>' : '';
+    pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">보수적 참고 범위 · 시세표 2026-12-27</span></div>'
+      + '<div class="hv-pill">' + clsPillHtml(c) + '</div>'
+      + '<div class="hv-big">약 ' + cm(r.lo) + ' <i>~</i> ' + cm(r.hi) + '<small>만 원대</small></div>'
+      + '<div class="hv-psub"><em>' + FDP.esc(e.tierLabel || '') + '</em> 매입 참고 범위 · ' + FDP.esc(e.label) + '</div>'
       + warn;
     // highlight matched quick chip
     $$('#modelChips .mchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === e.id); });
@@ -1872,6 +2065,12 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       + '<div class="sb-row2"><span>' + FDP.esc(pl) + '</span><span>' + FDP.esc(who) + '</span></div>';
   }
 
+  function updateDetailBadge() {
+    var b = $('#detailOptBadge'); if (!b) return;
+    var has = !!($('#fExt').value.trim() || $('#fInt').value.trim() || $('#fTrim').value.trim() || $('#fOptions').value.trim() || $('#fPrevKm').value.trim() || $('#fInsurance').value);
+    b.hidden = !has;
+  }
+
   function refreshEval() {
     var info = currentInfo();
     renderSummary(info);
@@ -1880,6 +2079,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     // plate summary bar
     $('#sPlateK').textContent = info.vin ? '차대번호' : '차량번호';
     $('#sPlate').textContent = info.plateRaw || '미입력';
+    updateDetailBadge();
     renderStep3Sum();
   }
 
@@ -1986,12 +2186,11 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       }
     }
 
-    // new vehicle (plate / VIN not in cache)
-    showLookupMsg('info', '허브 등록 이력이 없어요 · 차종을 고르거나 직접 입력해 주세요');
+    // new vehicle (plate / VIN not in cache) — 보조 접힘 유지: 시세표는 '시세표 29종에서 고르기' 버튼으로만 펼침
+    showLookupMsg('info', '허브 등록 이력이 없어요 · 차종을 입력해 주세요');
     state.maxStep = Math.max(state.maxStep, 2);
     refreshEval();
     goStep(2);
-    try { $('#modelPick').open = true; } catch (e) { }
   }
 
   /* ───────── 단계 이동 ───────── */
@@ -2617,7 +2816,6 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   $('#noPlateBtn').addEventListener('click', function () {
     state.maxStep = Math.max(state.maxStep, 2);
     showLookupMsg('info', '차량번호 없이 진행 · 차종과 주행거리를 직접 입력해 주세요');
-    try { $('#modelPick').open = true; } catch (e) { }
     goStep(2);
   });
   $('#goCasesBtn').addEventListener('click', function () { switchView('cases'); });
@@ -2637,6 +2835,12 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   $('#editPlateBtn').addEventListener('click', function () { goStep(1); $('#plateInput').focus(); });
   $('#backStep1Btn').addEventListener('click', function () { goStep(1); });
   $('#backStep2Btn').addEventListener('click', function () { goStep(2); });
+  // 블루 카드 — 시세표 29종 빠른 선택 펼치기
+  $('#openModelPick').addEventListener('click', function () {
+    var d = $('#modelPick'); if (!d) return;
+    d.open = true;
+    try { d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+  });
   ['#fModel', '#fTrim', '#fYear', '#fFuel', '#fInsurance'].forEach(function (s) {
     $(s).addEventListener('input', refreshEval);
     $(s).addEventListener('change', refreshEval);
@@ -2902,7 +3106,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-newtd02';
+  var BUILD = '20261229-newab01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -2998,7 +3202,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 })();
 </script>
 <script>
-/* ===== iOS 홈 화면 웹앱: 하단 도크 고정 가드 (20261229-newtd02) =====
+/* ===== iOS 홈 화면 웹앱: 하단 도크 고정 가드 (20261229-newab01) =====
    iOS 26 standalone는 키보드·viewport 변화 뒤 position:fixed 레이어를 예전 위치(화면 가운데)에
    남겨 두는 경우가 있다. 키보드가 올라온 동안에는 html.kb-open으로 도크를 숨기고,
    닫힌 뒤 레이어를 다시 만들어 bottom:0에 재고정한다. */
