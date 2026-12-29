@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-stripe01">
+<html lang="ko" data-wide data-build="20261229-carry01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1659,6 +1659,68 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
   max-width:calc(100vw - 32px); text-align:center; box-shadow:0 10px 26px rgba(11,31,58,.35); opacity:0; pointer-events:none;
   transition:opacity .18s, transform .18s}
 .ptr-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* ===== 리스 일할 비용 · 손익분기 D-Day · 세금·부가세 체크 (build 20261229-carry01) ===== */
+.lease-daily-card{ position:relative; overflow:hidden; }
+.lease-daily-card::before{ content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:3px; background:#6D28D9; }
+.lease-daily-card .card-head{ margin-bottom:8px; }
+.ld-inputs{ margin-top:6px; }
+.ld-cash{ margin-top:4px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0 11px; }
+.ld-cash > summary{ list-style:none; min-height:44px; display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--text); cursor:pointer; }
+.ld-cash > summary::-webkit-details-marker{ display:none; }
+.ld-cash > summary::after{ content:"▾"; color:var(--faint); font-size:12px; margin-left:auto; }
+.ld-cash[open] > summary::after{ transform:rotate(180deg); }
+.ld-cash-body{ padding-bottom:10px; }
+.ld-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
+.ld-tile{ background:#F5F3FF; border-radius:12px; padding:9px 9px 8px; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ld-tile span{ font-size:10.5px; font-weight:800; color:#6D28D9; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ld-tile b{ font-family:'Inter Tight','Pretendard',sans-serif; font-size:clamp(12.5px,3.5vw,19px); font-weight:800; letter-spacing:-.04em; color:#5B21B6; line-height:1.2; white-space:nowrap; }
+.ld-tile b em{ font-style:normal; font-size:9.5px; font-weight:700; color:#6D28D9; margin-left:1px; letter-spacing:0; }
+.ld-tile small{ font-size:10px; font-weight:700; color:#6D28D9; opacity:.82; line-height:1.3; }
+.ld-tile.ld-dday[data-tone="ok"]{ background:#ECFDF5; }
+.ld-tile.ld-dday[data-tone="ok"] span, .ld-tile.ld-dday[data-tone="ok"] small, .ld-tile.ld-dday[data-tone="ok"] b{ color:#047857; }
+.ld-tile.ld-dday[data-tone="warn"]{ background:#FFFBEB; }
+.ld-tile.ld-dday[data-tone="warn"] span, .ld-tile.ld-dday[data-tone="warn"] small, .ld-tile.ld-dday[data-tone="warn"] b{ color:#B45309; }
+.ld-tile.ld-dday[data-tone="danger"]{ background:#FEF2F2; }
+.ld-tile.ld-dday[data-tone="danger"] span, .ld-tile.ld-dday[data-tone="danger"] small, .ld-tile.ld-dday[data-tone="danger"] b{ color:#B91C1C; }
+.ld-tile.ld-dday[data-tone="neutral"]{ background:#F8FAFC; }
+.ld-tile.ld-dday[data-tone="neutral"] span, .ld-tile.ld-dday[data-tone="neutral"] small, .ld-tile.ld-dday[data-tone="neutral"] b{ color:#64748B; }
+.ld-deduct{ margin-top:4px; }
+.ld-deduct .chk-label em{ font-style:normal; font-weight:700; color:var(--sub); }
+
+/* 놓치기 쉬운 세금 · 부가세 체크 */
+.tax-chk-card{ position:relative; overflow:hidden; }
+.tax-chk-card::before{ content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:3px; background:#047857; }
+.tax-chk-card[data-tone="warn"]::before{ background:#B45309; }
+.tax-chk-card .card-head{ margin-bottom:6px; }
+.tc-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.tc-row{ display:flex; align-items:flex-start; gap:8px; font-size:12px; font-weight:600; line-height:1.45; color:var(--text); background:#F8FAFC; border-radius:10px; padding:8px 10px; }
+.tc-row .tc-ic{ flex:none; width:18px; height:18px; border-radius:6px; display:grid; place-items:center; font-size:10px; font-weight:800; background:#ECFDF5; color:#047857; margin-top:1px; }
+.tc-row .tc-ic::before{ content:"✓"; }
+.tc-row[data-tone="warn"]{ background:#FFFBEB; }
+.tc-row[data-tone="warn"] .tc-ic{ background:#FDE68A; color:#92400E; }
+.tc-row[data-tone="warn"] .tc-ic::before{ content:"!"; }
+.tc-row[data-tone="warn"] .tc-k{ color:#B45309; }
+.tc-row[data-tone="blue"] .tc-ic{ background:#EFF6FF; color:#1D4ED8; }
+.tc-row[data-tone="blue"] .tc-ic::before{ content:"i"; }
+.tc-row .tc-k{ flex:none; font-weight:800; white-space:nowrap; }
+.tc-row .tc-v{ flex:1; min-width:0; color:var(--muted); font-weight:600; word-break:keep-all; }
+.tc-row[data-tone="warn"] .tc-v{ color:#92400E; }
+
+/* 예상 순마진 톤 — 흑자 에메랄드 / 주의 앰버 / 적자 레드 */
+.bps-kpi-card[data-tone="warn"]::before{ background:#B45309; }
+.bps-kpi-card:not(.is-empty)[data-tone="warn"] .bk-main{ background:#FFFBEB; }
+.bps-kpi-card:not(.is-empty)[data-tone="warn"] .bk-main .bk-v, .bps-kpi-card:not(.is-empty)[data-tone="warn"] .bk-main .bk-v em{ color:#B45309; }
+.bps-kpi-card[data-tone="danger"]::before{ background:#B91C1C; }
+.bps-kpi-card:not(.is-empty)[data-tone="danger"] .bk-main{ background:#FEF2F2; }
+.bps-kpi-card:not(.is-empty)[data-tone="danger"] .bk-main .bk-v, .bps-kpi-card:not(.is-empty)[data-tone="danger"] .bk-main .bk-v em{ color:#B91C1C; }
+.bps-result .rhero.warn .hv{ color:#B45309; }
+.bps-result .rday{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px; padding:8px 10px; border-radius:10px; background:#F5F3FF; color:#5B21B6; font-size:11.5px; font-weight:700; }
+.bps-result .rday b{ font-weight:800; }
+.bps-result .rday[data-tone="warn"]{ background:#FFFBEB; color:#B45309; }
+.bps-result .rday[data-tone="danger"]{ background:#FEF2F2; color:#B91C1C; }
+.bps-result .bstack .seg-lease{ background:#A78BFA; }
+.bps-result .rdot.c-lease{ background:#7C3AED; }
 </style>
 </head>
 <body>
@@ -2801,6 +2863,61 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
               </div>
             </section>
 
+            <!-- ===== 리스 일할 비용 · 손익분기 D-Day (build 20261229-carry01) ===== -->
+            <section class="card lease-daily-card" id="bLeaseDailyCard" aria-labelledby="h-bleasedaily">
+              <div class="card-head">
+                <h2 id="h-bleasedaily">리스 일할 비용 · 손익분기 D-Day</h2>
+                <span class="sec-note">하루마다 줄어드는 마진</span>
+              </div>
+              <p class="hint tight" id="bLeaseDailyHint">월 리스료를 넣으면 하루치 리스료와 적자 전환 시점(D-Day)을 자동 계산해 예상 순마진에 반영합니다.</p>
+
+              <!-- 리스 유형: 월 리스료 + 예상 보유일수 -->
+              <div id="bLeaseLeaseWrap">
+                <div class="grid-2 ld-inputs">
+                  <label class="fld"><span class="fld-l">월 리스료 (원)</span>
+                    <div class="money"><input id="bMonthlyLease" data-bbind="monthlyLease" data-bmoney inputmode="numeric" autocomplete="off" placeholder="예: 1,200,000" aria-label="월 리스료"><span class="unit">원</span></div>
+                  </label>
+                  <label class="fld"><span class="fld-l">예상 보유일수 (일)</span>
+                    <div class="money"><input id="bHoldDays" data-bbind="holdDays" inputmode="numeric" autocomplete="off" placeholder="30" aria-label="예상 보유일수"><span class="unit">일</span></div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 현금·할부: 재고금융 일 이자 참고 (접힘 · 선택) -->
+              <details class="ld-cash" id="bLeaseCashWrap" hidden>
+                <summary>재고금융 일 이자 참고 <span class="opt">현금·할부는 선택 입력</span></summary>
+                <div class="ld-cash-body">
+                  <div class="grid-2 ld-inputs">
+                    <label class="fld"><span class="fld-l">월 재고금융 이자 (원)</span>
+                      <div class="money"><input id="bMonthlyLeaseCash" data-bbind="monthlyLease" data-bmoney inputmode="numeric" autocomplete="off" placeholder="예: 1,200,000" aria-label="월 재고금융 이자"><span class="unit">원</span></div>
+                    </label>
+                    <label class="fld"><span class="fld-l">예상 보유일수 (일)</span>
+                      <div class="money"><input id="bHoldDaysCash" data-bbind="holdDays" inputmode="numeric" autocomplete="off" placeholder="30" aria-label="예상 보유일수"><span class="unit">일</span></div>
+                    </label>
+                  </div>
+                </div>
+              </details>
+
+              <div class="ld-grid" id="bLeaseDailyOut" aria-live="polite">
+                <div class="ld-tile ld-daily"><span>일 리스료</span><b id="bDailyLease">—</b><small id="bDailyLeaseSub">월 리스료 ÷ 30</small></div>
+                <div class="ld-tile ld-total"><span>예상 보유기간 누적</span><b id="bHoldingLease">—</b><small id="bHoldingLeaseSub">일 리스료 × 보유일수</small></div>
+                <div class="ld-tile ld-dday" id="bDdayTile" data-tone="neutral"><span>손익분기 D-Day</span><b id="bDdayVal">—</b><small id="bDdaySub">적자 전환 시점</small></div>
+              </div>
+              <label class="inline-chk ld-deduct" for="bLeaseDeductOn">
+                <input type="checkbox" class="cb" id="bLeaseDeductOn"><span class="cb-box"></span>
+                <span class="chk-label">예상 순마진에 보유기간 리스료 자동 차감 <em id="bLeaseDeductTxt"></em></span>
+              </label>
+            </section>
+
+            <!-- ===== 놓치기 쉬운 세금 · 부가세 체크 (입력값 자동 판정) ===== -->
+            <section class="card tax-chk-card" id="bTaxCheckCard" aria-labelledby="h-btaxchk" data-tone="ok">
+              <div class="card-head">
+                <h2 id="h-btaxchk">놓치기 쉬운 세금 · 부가세 체크</h2>
+                <span class="sec-note" id="bTaxCheckNote">입력값 자동 판정</span>
+              </div>
+              <ul class="tc-list" id="bTaxCheckList" aria-live="polite"></ul>
+            </section>
+
             <!-- 예상 상품화 -->
             <section class="card" aria-labelledby="h-bgoods">
               <div class="card-head">
@@ -3525,6 +3642,12 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
     var takeover = num(inp.takeover);
     var transferFee = num(inp.transferFee);
     var tax = num(inp.tax); // 통합: 일반 매입 세금(취득세·공채 등) 연동 — 미입력 시 0으로 원래 계산과 동일
+    /* 리스 일할 비용 · 보유일수 자동 차감 (build 20261229-carry01) */
+    var monthlyLease = Math.max(0, num(inp.monthlyLease));      // 월 리스료(또는 재고금융 이자)
+    var holdDays = (inp.holdDays == null || inp.holdDays === '') ? 30 : Math.max(0, Math.round(num(inp.holdDays)));
+    var leaseDeductOn = inp.leaseDeductOn !== false;            // 기본 ON
+    var dailyLease = monthlyLease > 0 ? Math.round(monthlyLease / 30) : 0;
+    var holdingLease = leaseDeductOn ? dailyLease * holdDays : 0;
 
     // 예상 상품화합
     var goodsTotal = 0;
@@ -3573,9 +3696,11 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       penalty = (unrecovered - sale) * ratio * 0.15;
     }
 
-    // 예상 마진
-    var margin = sale - buy - vat - acq - goodsTotal - bpsTotal - liability - penalty - other - interest - tax + tradeIn;
+    // 예상 마진 (보유기간 리스료 차감 전 / 후)
+    var marginBeforeHolding = sale - buy - vat - acq - goodsTotal - bpsTotal - liability - penalty - other - interest - tax + tradeIn;
+    var margin = marginBeforeHolding - holdingLease;
     var marginRate = sale > 0 ? margin / sale : 0;
+    var breakEvenDays = dailyLease > 0 ? Math.floor(marginBeforeHolding / dailyLease) : null;
 
     return {
       type: type,
@@ -3585,6 +3710,9 @@ details.cap-item[open] > summary{ border-bottom:1px solid var(--line-soft); back
       ewAuto: ewAuto, ewDirect: ewDirect, ewUsed: ewUsed, rent: rent, bpsTotal: bpsTotal,
       penalty: penalty,
       liability: liability, other: other, interest: interest, tax: tax,
+      monthlyLease: monthlyLease, holdDays: holdDays, leaseDeductOn: leaseDeductOn,
+      dailyLease: dailyLease, holdingLease: holdingLease,
+      marginBeforeHolding: marginBeforeHolding, breakEvenDays: breakEvenDays,
       margin: margin, marginRate: marginRate,
       buyAllowance: Math.max(0, margin * 0.15),
       sellAllowance: Math.max(0, margin * 0.20),
@@ -7842,6 +7970,7 @@ var BPS_DEFAULT_DRAFT = {
   },
   ew: { series:'', months:'미가입', directOn:false, direct:0 },
   liability: 0, other: 0, interest: 0, tax: 0,
+  monthlyLease: 0, holdDays: 30, leaseDeductOn: true,
   term: 60, left: 42, cancelValue: 0, unrecovered: 28500000, takeover: 28500000, transferFee: 0,
   memo: '', vehicle: null
 };
@@ -7923,6 +8052,9 @@ function normalizeBpsDraft(d){
   ['sale','buy','tradeIn','liability','other','interest','tax','term','left','cancelValue','unrecovered','takeover','transferFee'].forEach(function(k){
     if (typeof d[k] === 'number' && isFinite(d[k])) base[k] = d[k];
   });
+  if (typeof d.monthlyLease === 'number' && isFinite(d.monthlyLease)) base.monthlyLease = Math.max(0, Math.round(d.monthlyLease));
+  if (typeof d.holdDays === 'number' && isFinite(d.holdDays)) base.holdDays = Math.min(3650, Math.max(0, Math.round(d.holdDays)));
+  if (d.leaseDeductOn === false) base.leaseDeductOn = false; else if (d.leaseDeductOn === true) base.leaseDeductOn = true;
   if (d.saleSrc === 'auto' || d.saleSrc === 'manual') base.saleSrc = d.saleSrc;
   if (typeof d.newCarPrice === 'number' && isFinite(d.newCarPrice)) base.newCarPrice = Math.max(0, Math.round(d.newCarPrice));
   /* 트레이드인 지원금 입력 방식 — 기존 저장값(원 단위 tradeIn만 있는 경우)은 'won'으로 안전 보존 */
@@ -8050,6 +8182,7 @@ function bpsToInput(d){
     items: d.goods,
     ewSeries: d.ew.series, ewMonths: d.ew.months, ewDirect: d.ew.directOn ? d.ew.direct : 0,
     liability: d.liability, other: d.other, interest: d.interest, tax: d.tax,
+    monthlyLease: d.monthlyLease, holdDays: d.holdDays, leaseDeductOn: d.leaseDeductOn,
     term: d.term, left: d.left, cancelValue: d.cancelValue,
     unrecovered: d.unrecovered, takeover: d.takeover, transferFee: d.transferFee
   };
@@ -8208,6 +8341,7 @@ function renderBpsKpi(r){
   var empty = !d || (!(num(d.sale) > 0) && !(num(d.buy) > 0));
   var card = $('#bKpiCard');
   if (card) card.classList.toggle('is-empty', empty);
+  if (card) card.setAttribute('data-tone', empty ? '' : bpsToneOf(r));
   if ((el = $('#bKpiEmpty'))) el.hidden = !empty;
   renderBpsPriceSrc();
   if (empty) {
@@ -8240,6 +8374,15 @@ function renderBpsTypeFields(){
   if (rule) rule.innerHTML = '<b>이 유형 계산</b> · ' + esc(meta.rule);
   var note = $('#bResultTypeNote');
   if (note) note.textContent = d.type;
+  /* 리스 유형이면 월 리스료 직접 입력 · 현금/할부는 재고금융 일 이자 참고 접힘 (build 20261229-carry01) */
+  var leaseType = !!BPS_VAT_NEED[d.type];
+  var lw = $('#bLeaseLeaseWrap'), cw = $('#bLeaseCashWrap');
+  if (lw) lw.hidden = !leaseType;
+  if (cw) cw.hidden = leaseType;
+  var lh = $('#bLeaseDailyHint');
+  if (lh) lh.innerHTML = leaseType
+    ? ('<b>' + esc(d.type) + '</b> 리스 유형 — 월 리스료를 넣으면 하루치 리스료와 적자 전환 시점(D-Day)을 자동 계산해 예상 순마진에 반영합니다.')
+    : '현금·할부 유형 — 재고금융 일 이자는 <b>재고금융 일 이자 참고</b>를 펼쳐 선택 입력할 수 있어요.';
 }
 /* ⚠ 리스 부가세 누락 주의 — 리스 케이스별로 꼭 필요한 값이 0이면 자동 경고 (build 20261229-stripe01) */
 var BPS_VAT_NEED = {
@@ -8277,6 +8420,111 @@ function bpsVatWarnGo(){
   var fld = inp.closest('.fld') || inp;
   fld.classList.remove('vw-flash'); void fld.offsetWidth; fld.classList.add('vw-flash');
   setTimeout(function(){ try { inp.focus({ preventScroll:true }); } catch(e){ try { inp.focus(); } catch(_){} } }, 380);
+}
+/* 리스 일할 비용 · 손익분기 D-Day · 세금·부가세 체크 (build 20261229-carry01) */
+function bpsIsLeaseType(t){ return !!BPS_VAT_NEED[t]; }
+function bpsToneOf(r){
+  if (!r) return 'ok';
+  if (r.margin < 0) return 'danger';
+  var warn = (num(r.sale) > 0 && r.marginRate < 0.03);
+  if (r.dailyLease > 0 && r.breakEvenDays != null) {
+    if (r.breakEvenDays <= 15) warn = true;
+    if (num(r.holdDays) > r.breakEvenDays) warn = true;
+  }
+  return warn ? 'warn' : 'ok';
+}
+function bpsDdayInfo(r){
+  var daily = num(r.dailyLease), before = num(r.marginBeforeHolding);
+  if (daily <= 0) {
+    return { tone:'neutral', day:null, text:'—', sub:(before < 0 ? '이미 적자 · 월 리스료를 입력하면 D-Day 계산' : '월 리스료를 입력하면 계산') };
+  }
+  var day = Math.floor(before / daily);
+  if (before < 0) {
+    var over = Math.max(0, Math.ceil(-before / daily));
+    return { tone:'danger', day:day, text:'적자 전환 D+' + over, sub:'이미 적자 — 보유할수록 ' + wfmt(daily) + '원/일 손실' };
+  }
+  if (day <= 0) return { tone:'danger', day:0, text:'적자 전환 D+0', sub:'보유 1일 만에 적자 전환' };
+  if (day > 30) return { tone:'ok', day:day, text:'D-' + day + ' 적자 전환', sub:'여유 — 보유 ' + day + '일째에 손익분기' };
+  return { tone:'warn', day:day, text:'D-' + day + ' 적자 전환', sub:'보유 ' + day + '일째에 손익분기' };
+}
+function renderBpsLeaseDaily(r){
+  var d = bpsState.draft; if (!d) return;
+  var daily = num(r.dailyLease), hold = Math.max(0, Math.round(num(r.holdDays)));
+  var el;
+  if ((el = $('#bDailyLease'))) el.innerHTML = daily > 0 ? ('−' + wfmt(daily) + '<em>원/일</em>') : '—';
+  if ((el = $('#bDailyLeaseSub'))) el.textContent = daily > 0 ? ('월 ' + wfmt(num(r.monthlyLease)) + '원 ÷ 30') : '월 리스료 ÷ 30';
+  if ((el = $('#bHoldingLease'))) el.innerHTML = daily > 0 ? ('−' + wfmt(r.holdingLease) + '<em>원</em>') : '—';
+  if ((el = $('#bHoldingLeaseSub'))) el.textContent = daily > 0 ? (wfmt(daily) + '원 × ' + hold + '일' + (r.leaseDeductOn ? ' · 순마진 반영' : ' · 반영 꺼짐')) : '일 리스료 × 보유일수';
+  var dd = bpsDdayInfo(r);
+  var tile = $('#bDdayTile');
+  if (tile) tile.setAttribute('data-tone', dd.tone);
+  if ((el = $('#bDdayVal'))) el.textContent = dd.text;
+  if ((el = $('#bDdaySub'))) el.textContent = dd.sub;
+  var on = $('#bLeaseDeductOn');
+  if (on) on.checked = r.leaseDeductOn !== false;
+  if ((el = $('#bLeaseDeductTxt'))) el.textContent = daily > 0 ? ('· −' + wfmt(r.holdingLease) + '원 반영') : '· 리스료 입력 시 자동 반영';
+}
+function bpsTaxRows(r){
+  var d = bpsState.draft, E = bpsEngine();
+  var meta = E.TYPE_META[d.type] || E.TYPE_META['현금'];
+  var rows = [];
+  var g = d.goods || {};
+  var gAmt = function (k) { return (g[k] && g[k].on) ? num(g[k].v) : 0; };
+  var typeName = d.type;
+  var isReFin = typeName === 'SF운용/SF금융(재금융)';
+
+  /* 1) 마진 부가세 (일반 / 미회수원금 / 해지계산서·잔존가치) */
+  if (meta.vat === 'buy') {
+    if (r.vat > 0) rows.push({ tone:'ok', k:'마진 부가세', v:'(판매가−매입가)÷11 반영 · ' + wfmt(r.vat) + '원' });
+    else rows.push({ tone:'warn', k:'마진 부가세', v:(num(d.sale) > 0 ? '판매가 ≤ 매입가 — 부가세 0원 · 마진 적자 확인' : '판매가·매입가를 입력하면 (판매가−매입가)÷11을 자동 반영') });
+  } else if (meta.vat === 'unrecovered') {
+    if (num(d.unrecovered) > 0) rows.push({ tone:'ok', k:'운용리스 부가세', v:'(판매가−미회수원금)÷11 반영 · ' + wfmt(r.vat) + '원 (미회수원금 ' + wfmt(num(d.unrecovered)) + '원)' });
+    else rows.push({ tone:'warn', k:'운용리스 부가세', v:'미회수원금 미입력 — 부가세 0원으로 계산될 수 있어요' });
+  } else if (meta.vat === 'cancel') {
+    var cl = isReFin ? '잔존가치' : '해지계산서';
+    if (num(d.cancelValue) > 0) rows.push({ tone:'ok', k:cl + ' 부가세', v:'(판매가−' + cl + ')÷11 반영 · ' + wfmt(r.vat) + '원' });
+    else rows.push({ tone:'warn', k:cl + ' 부가세', v:cl + ' 미입력 — 부가세 0원으로 계산될 수 있어요' });
+  }
+
+  /* 2) 감액패널티 · 리스 정산 확인 상태 */
+  if (meta.penaltyRate > 0) {
+    if (r.penalty > 0.5) rows.push({ tone:'ok', k:'감액패널티', v:'발생 ' + wfmt(r.penalty) + '원 — 승계신청금액 > 판매가 (' + Math.round(meta.penaltyRate * 100) + '%)' });
+    else if (num(d.takeover) <= 0) rows.push({ tone:'warn', k:'감액패널티', v:'승계신청금액 미입력 — 감액패널티 0원으로 계산될 수 있어요' });
+    else rows.push({ tone:'ok', k:'감액패널티', v:'없음 — 승계신청금액 ' + wfmt(num(d.takeover)) + '원 ≤ 판매가 (' + Math.round(meta.penaltyRate * 100) + '%)' });
+  } else if (bpsIsLeaseType(typeName)) {
+    rows.push({ tone:(num(d.cancelValue) > 0 ? 'ok' : 'warn'), k:'리스 해지 정산', v:(num(d.cancelValue) > 0 ? '해지계산서 기준 계산 · 감액패널티 없음 (' + typeName + ')' : '해지계산서 미입력 — 부가세·취득비 0원 위험') });
+  } else {
+    rows.push({ tone:'ok', k:'감액패널티', v:'없음 — ' + typeName + ' (해당 없음)' });
+  }
+
+  /* 3) 취득·등록비 */
+  if (r.acquisitionFee > 0) rows.push({ tone:'ok', k:'매입취등록비', v:'1.05% + 이전수수료 반영 · ' + wfmt(r.acquisitionFee) + '원' });
+  else if (meta.acq === 'none') rows.push({ tone:'blue', k:'매입취등록비', v:'리스 승계·재금융 유형 — 매입취등록비 미적용' });
+  else rows.push({ tone:'warn', k:'매입취등록비', v:'취득비 0원 — 매입가·해지계산서 2,800만원 이하인지 확인' });
+
+  /* 4) 누락 비용 점검 (매도비 · 이전비 · 상품화 · 탁송 · 광고비) */
+  var miss = [];
+  if (meta.acq !== 'none' && num(d.transferFee) <= 0) miss.push('이전수수료 0원');
+  if (r.goodsTotal <= 0) miss.push('상품화 0원');
+  else {
+    if (gAmt('탁송') <= 0) miss.push('탁송 0원');
+    if (gAmt('광고비') <= 0) miss.push('광고비 0원');
+  }
+  if (num(d.liability) <= 0 && num(d.other) <= 0) miss.push('매도비(책임보험·기타비용) 0원');
+  if (miss.length) rows.push({ tone:'warn', k:'누락 비용', v:miss.join(' · ') + ' — 빠뜨리면 마진이 실제보다 커 보여요' });
+  else rows.push({ tone:'ok', k:'누락 비용', v:'매도비·이전비·상품화·탁송·광고비 입력 확인' });
+
+  return rows;
+}
+function renderBpsTaxCheck(r){
+  var list = $('#bTaxCheckList'), card = $('#bTaxCheckCard'); if (!list) return;
+  var rows = bpsTaxRows(r);
+  var warnN = rows.filter(function(x){ return x.tone === 'warn'; }).length;
+  list.innerHTML = rows.map(function (x) {
+    return '<li class="tc-row" data-tone="' + x.tone + '"><span class="tc-ic" aria-hidden="true"></span><b class="tc-k">' + esc(x.k) + '</b><span class="tc-v">' + esc(x.v) + '</span></li>';
+  }).join('');
+  if (card) card.setAttribute('data-tone', warnN ? 'warn' : 'ok');
+  var note = $('#bTaxCheckNote'); if (note) note.textContent = warnN ? ('확인 필요 ' + warnN + '건') : '모두 반영됨';
 }
 function renderBpsGoods(r){
   var d = bpsState.draft;
@@ -8332,6 +8580,7 @@ function renderBpsResult(r){
   var box = $('#bResultBody'); if (!box) return;
   var costs = [
     ['buy', r.buy], ['vat', r.vat], ['acq', r.acquisitionFee], ['goods', r.goodsTotal],
+    ['lease', r.holdingLease],
     ['bps', r.bpsTotal], ['pen', r.penalty], ['tax', r.tax], ['etc', r.liability + r.other + r.interest]
   ].filter(function(x){ return x[1] > 0.5; });
   var costSum = costs.reduce(function(s, x){ return s + x[1]; }, 0);
@@ -8354,6 +8603,7 @@ function renderBpsResult(r){
     + bpsRow('−', '예상 부가세', r.vat, 'vat')
     + bpsRow('−', '매입취등록비', r.acquisitionFee, 'acq')
     + bpsRow('−', '예상 상품화합', r.goodsTotal, 'goods')
+    + bpsRow('−', '보유기간 리스료 (' + Math.round(num(r.holdDays)) + '일)', r.holdingLease, 'lease')
     + bpsRow('−', 'BPS보증 합계', r.bpsTotal, 'bps')
     + bpsRow('−', '책임보험료', r.liability, 'etc')
     + bpsRow('−', '감액패널티', r.penalty, 'pen')
@@ -8362,9 +8612,11 @@ function renderBpsResult(r){
     + bpsRow('−', '세금 (취득세·공채 등)', r.tax, 'tax')
     + bpsRow('+', '트레이드인 지원금', r.tradeIn, 'ti')
     + '</div>'
-    + '<div class="rhero ' + (r.margin < 0 ? 'neg' : (r.margin > 0 ? 'pos' : '')) + '">'
+    + '<div class="rhero ' + (r.margin < 0 ? 'neg' : (bpsToneOf(r) === 'warn' ? 'warn' : (r.margin > 0 ? 'pos' : ''))) + '">'
     + '<span class="hl">예상 마진</span><span class="hv">' + wfmt(r.margin) + '<em>원</em></span></div>'
     + '<div class="rrate"><span>마진율</span><b>' + (r.marginRate * 100).toFixed(1) + '%</b></div>'
+    + (r.dailyLease > 0 ? '<div class="rday" data-tone="' + bpsDdayInfo(r).tone + '"><span>보유 리스료 <b>' + wfmt(r.dailyLease) + '원/일</b> × ' + Math.round(num(r.holdDays)) + '일</span><span><b>' + esc(bpsDdayInfo(r).text) + '</b></span></div>' : '')
+    + ((r.leaseDeductOn === false && r.dailyLease > 0) ? '<p class="hint">보유기간 리스료 자동 차감이 꺼져 있어 예상 마진에 반영되지 않았습니다.</p>' : '')
     + overflow + bpsNote + taxNote
     + '<div class="rallow">'
     + '<div class="arow"><span>매입수당<em>15%</em></span><b>' + wfmt(r.buyAllowance) + '원</b></div>'
@@ -8408,6 +8660,7 @@ function renderBpsCompare(){
       + '<div><span>감액패널티</span><b>' + wfmt(r.penalty) + '원</b></div>'
       + '<div><span>BPS보증 합계</span><b>' + wfmt(r.bpsTotal) + '원</b></div>'
       + '<div><span>예상 상품화합</span><b>' + wfmt(r.goodsTotal) + '원</b></div>'
+      + (r.holdingLease > 0 ? '<div><span>보유기간 리스료 (' + Math.round(num(r.holdDays)) + '일)</span><b>' + wfmt(r.holdingLease) + '원</b></div>' : '')
       + (r.tax > 0 ? '<div><span>세금 (취득세·공채 등)</span><b>' + wfmt(r.tax) + '원</b></div>' : '')
       + '</div>'
       + '<div class="bcmp-allow">'
@@ -8526,6 +8779,8 @@ function renderBps(){
   renderBpsKpi(r);
   renderBpsTypeFields();
   renderBpsVatWarn();
+  renderBpsLeaseDaily(r);
+  renderBpsTaxCheck(r);
   renderBpsGoods(r);
   renderBpsEw(r);
   renderBpsResult(r);
@@ -8828,6 +9083,7 @@ function bpsSummaryText(){
   if (r.other) L.push('· 기타비용 ' + wfmt(r.other) + '원');
   if (r.interest) L.push('· 이자비용 ' + wfmt(r.interest) + '원');
   if (r.tax) L.push('· 세금(취득세·공채 등) ' + wfmt(r.tax) + '원');
+  if (r.dailyLease > 0) L.push('· 보유기간 리스료 ' + wfmt(r.holdingLease) + '원 (일 ' + wfmt(r.dailyLease) + '원 × ' + Math.round(num(r.holdDays)) + '일' + (r.leaseDeductOn ? '' : ' · 미반영') + ') · ' + bpsDdayInfo(r).text);
   L.push('▶ 예상 마진 ' + wfmt(r.margin) + '원 (마진율 ' + (r.marginRate * 100).toFixed(1) + '%)');
   L.push('▶ 매입수당 15% ' + wfmt(r.buyAllowance) + '원 · 판매수당 20% ' + wfmt(r.sellAllowance) + '원 · 합산 35% ' + wfmt(r.totalAllowance) + '원');
   if (String(d.memo || '').trim()) L.push('· 메모: ' + String(d.memo).trim());
@@ -8856,6 +9112,7 @@ function bpsReportBody(){
     + kvRow('예상 부가세', '−' + wfmt(r.vat) + '원')
     + kvRow('매입취등록비', '−' + wfmt(r.acquisitionFee) + '원 (매입가·해지계산서 2,800만원 초과 시 1.05% + 이전수수료 ' + wfmt(d.transferFee) + '원)')
     + kvRow('예상 상품화합', '−' + wfmt(r.goodsTotal) + '원')
+    + (r.dailyLease > 0 ? kvRow('보유기간 리스료 (' + Math.round(num(r.holdDays)) + '일)', '−' + wfmt(r.holdingLease) + '원 (일 ' + wfmt(r.dailyLease) + '원 · ' + esc(bpsDdayInfo(r).text) + ')') : '')
     + kvRow('BPS보증 합계', '−' + wfmt(r.bpsTotal) + '원 (EW ' + wfmt(r.ewUsed) + '원 + 렌트충당금 ' + wfmt(r.rent) + '원' + (d.ew.series ? ' · ' + esc(d.ew.series) + ' / ' + esc(d.ew.months) : '') + ')')
     + kvRow('책임보험료', '−' + wfmt(r.liability) + '원')
     + kvRow('감액패널티', '−' + wfmt(r.penalty) + '원')
@@ -8909,6 +9166,7 @@ function bpsOnInput(e){
     var digits = String(el.value || '').replace(/[^\d]/g, '');
     var n = digits ? parseInt(digits, 10) : 0;
     if (!isFinite(n)) n = 0;
+    if (path === 'holdDays') n = Math.min(3650, n);
     bpsSetPath(path, n);
     if (el.hasAttribute('data-bmoney')) {
       var formatted = n ? wfmt(n) : '';
@@ -8998,6 +9256,7 @@ function bpsOnChange(e){
   if (el.id === 'bSeries') { bpsState.draft.ew.series = el.value; bpsTouch(); return; }
   if (el.id === 'bMonths') { bpsState.draft.ew.months = el.value; bpsTouch(); return; }
   if (el.id === 'bEwDirectToggle') { bpsState.draft.ew.directOn = !!el.checked; bpsTouch(); return; }
+  if (el.id === 'bLeaseDeductOn') { bpsState.draft.leaseDeductOn = !!el.checked; bpsTouch(); return; }
   if (el.hasAttribute('data-bchk')) {
     var key = el.getAttribute('data-bchk');
     LS.set(BPS_KEYS.CHK + key, el.checked ? '1' : '0');
@@ -11063,7 +11322,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-stripe01';
+  var BUILD = '20261229-carry01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
