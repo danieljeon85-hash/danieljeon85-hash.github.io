@@ -53,6 +53,20 @@
     void: '중간 해지·환불 (보증 불가)'
   };
 
+  /* 유료 보증연장 안내 — 차급별 1년 / 2년 (공식 요금표 연동 예정 · 예시 자리) */
+  const WARRANTY_EXT_TIERS = [
+    { key: 'bmw-3', label: 'BMW 3·4시리즈', y1: '예: 89만 원', y2: '예: 158만 원' },
+    { key: 'bmw-5', label: 'BMW 5시리즈', y1: '예: 109만 원', y2: '예: 196만 원' },
+    { key: 'bmw-x', label: 'BMW X·6·7시리즈', y1: '예: 139만 원', y2: '예: 250만 원' },
+    { key: 'mini', label: 'MINI', y1: '예: 79만 원', y2: '예: 142만 원' }
+  ];
+  const WARRANTY_TIER_OF = {
+    'bmw-520i': 'bmw-5',
+    'bmw-530i': 'bmw-5',
+    'mini-countryman': 'mini',
+    'mini-countryman-grey': 'mini'
+  };
+
   const VEHICLES = [
     {
       id: 'bmw-520i',
@@ -78,7 +92,16 @@
       warranty: { state: 'extended', until: '2028-06-30' },
       ads: { encar: true, bps: true, kcar: true, bavarian: true },
       image: 'assets/vehicles/bmw-520i.webp',
-      alt: 'BMW 520i M 스포츠 스튜디오 이미지'
+      alt: 'BMW 520i M 스포츠 스튜디오 이미지',
+      lookup: {
+        market: { buyFrom: 5250, buyTo: 5550, saleFrom: 5800, saleTo: 6100 },
+        auto: { purchase: 5400, sale: 5980 },
+        service: [
+          { date: '2026.08', item: '엔진오일/필터 교환', km: '18,400km' },
+          { date: '2026.05', item: '앞 브레이크 패드 교체', km: '15,900km' },
+          { date: '2025.11', item: '타이어 4본 교체', km: '12,600km' }
+        ]
+      }
     },
     {
       id: 'mini-countryman',
@@ -104,7 +127,15 @@
       warranty: { state: 'basic', until: '2027-11-15' },
       ads: { encar: true, bps: true, kcar: false, bavarian: true },
       image: 'assets/vehicles/mini-countryman.webp',
-      alt: 'MINI 컨트리맨 S 브리티시 그린 스튜디오 이미지'
+      alt: 'MINI 컨트리맨 S 브리티시 그린 스튜디오 이미지',
+      lookup: {
+        market: { buyFrom: 4150, buyTo: 4380, saleFrom: 4650, saleTo: 4900 },
+        auto: { purchase: 4280, sale: 4780 },
+        service: [
+          { date: '2026.09', item: '엔진오일/필터 교환', km: '8,200km' },
+          { date: '2026.03', item: '에어컨 필터 교체', km: '5,100km' }
+        ]
+      }
     },
     {
       id: 'bmw-530i',
@@ -130,7 +161,16 @@
       warranty: { state: 'check', note: '보증연장 가입·환불 이력 미확인' },
       ads: { encar: true, bps: true, kcar: true, bavarian: true },
       image: 'assets/vehicles/bmw-530i-rear.webp',
-      alt: 'BMW 530i M 스포츠 리어 스튜디오 이미지'
+      alt: 'BMW 530i M 스포츠 리어 스튜디오 이미지',
+      lookup: {
+        market: { buyFrom: 5700, buyTo: 5980, saleFrom: 6300, saleTo: 6650 },
+        auto: { purchase: 5860, sale: 6480 },
+        service: [
+          { date: '2026.10', item: '운전석 휀더 교환', km: '27,900km' },
+          { date: '2026.07', item: '엔진오일/필터 교환', km: '25,300km' },
+          { date: '2026.02', item: '앞범퍼 도색', km: '22,100km' }
+        ]
+      }
     },
     {
       id: 'mini-countryman-grey',
@@ -156,7 +196,15 @@
       warranty: { state: 'void', note: '중간 해지·환불 이력' },
       ads: { encar: false, bps: false, kcar: false, bavarian: false },
       image: 'assets/vehicles/mini-countryman-grey.webp',
-      alt: 'MINI 컨트리맨 S 멜팅 실버 스튜디오 이미지'
+      alt: 'MINI 컨트리맨 S 멜팅 실버 스튜디오 이미지',
+      lookup: {
+        market: { buyFrom: 3950, buyTo: 4200, saleFrom: 4480, saleTo: 4700 },
+        auto: { purchase: 4080, sale: 4590 },
+        service: [
+          { date: '2026.11', item: '엔진오일/필터 교환', km: '11,200km' },
+          { date: '2026.06', item: '브레이크 오일 교환', km: '7,800km' }
+        ]
+      }
     }
   ];
 
@@ -242,7 +290,8 @@
     monthlyLease: '',
     holdDays: '30',
     warrantyStatus: 'check',
-    serviceQueue: []
+    serviceQueue: [],
+    sns: { naver: '', instagram: '', youtube: '' }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -292,13 +341,8 @@
     modeFine: $('modeFine'),
     financeSliders: $('financeSliders'),
     cashNote: $('cashNote'),
-    depositRange: $('depositRange'),
-    depositOutput: $('depositOutput'),
     depositInput: $('depositInput'),
     depositPills: Array.from(document.querySelectorAll('#depositPills .quick-pill')),
-    depositMaxScale: $('depositMaxScale'),
-    termRange: $('termRange'),
-    termOutput: $('termOutput'),
     termInput: $('termInput'),
     termPills: Array.from(document.querySelectorAll('#termPills .quick-pill')),
     summaryBigLabel: $('summaryBigLabel'),
@@ -345,7 +389,23 @@
     taxList: $('taxList'),
     mWarranty: $('mWarranty'),
     warrantyBanner: $('warrantyBanner'),
+    marginForm: document.querySelector('.margin-form'),
+    plateForm: $('plateForm'),
+    plateInput: $('plateInput'),
+    plateResult: $('plateResult'),
+    plateChips: Array.from(document.querySelectorAll('.plate-chip')),
     serviceModal: $('serviceModal'),
+    warrantyModal: $('warrantyModal'),
+    warrantyClose: $('warrantyClose'),
+    warrantyBody: $('warrantyBody'),
+    snsModal: $('snsModal'),
+    snsClose: $('snsClose'),
+    snsSaveBtn: $('snsSaveBtn'),
+    snsNaver: $('snsNaver'),
+    snsInsta: $('snsInsta'),
+    snsYoutube: $('snsYoutube'),
+    snsRegBadge: $('snsRegBadge'),
+    snsTile: $('openSnsBtn'),
     serviceClose: $('serviceClose'),
     svPlate: $('svPlate'),
     svPlateHint: $('svPlateHint'),
@@ -370,6 +430,8 @@
   let currentView = 'home';
   let currentSub = 'inventory';
   let currentModal = null;
+  let currentWarrantyId = null;
+  let currentLookup = null;
   let inventoryFilter = 'all';
   let stockTypeFilter = 'all';
   let searchQuery = '';
@@ -382,7 +444,7 @@
   let histSilent = 0;
 
   function histState() {
-    return { fdp: HIST_KEY, d: 0, view: currentView, sub: currentView === 'sell' ? currentSub : 'inventory', modal: currentModal };
+    return { fdp: HIST_KEY, d: 0, view: currentView, sub: currentView === 'sell' ? currentSub : 'inventory', modal: currentModal, warranty: currentWarrantyId, lookup: currentView === 'buy' ? currentLookup : null };
   }
   function histDepth() {
     const s = window.history.state;
@@ -397,7 +459,7 @@
     try {
       const st = histState();
       const prev = window.history.state;
-      if (prev && prev.fdp === HIST_KEY && prev.view === st.view && prev.sub === st.sub && (prev.modal || null) === (st.modal || null)) return;
+      if (prev && prev.fdp === HIST_KEY && prev.view === st.view && prev.sub === st.sub && (prev.modal || null) === (st.modal || null) && (prev.lookup || null) === (st.lookup || null) && (prev.warranty || null) === (st.warranty || null)) return;
       st.d = histDepth() + 1;
       window.history.pushState(st, '');
     } catch (e) { /* noop */ }
@@ -411,14 +473,20 @@
     } catch (e) { /* noop */ }
   }
   function applyHist(st) {
-    const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory', modal: null };
+    const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory', modal: null, warranty: null, lookup: null };
     const view = ['home', 'sell', 'buy'].includes(src.view) ? src.view : 'home';
     const sub = view === 'sell' && src.sub === 'quote' ? 'quote' : 'inventory';
-    const modal = src.modal === 'service' ? 'service' : null;
+    const modal = (src.modal === 'service' || src.modal === 'warranty' || src.modal === 'sns') ? src.modal : null;
+    const warrantyId = typeof src.warranty === 'string' && src.warranty ? src.warranty : null;
+    const lookup = typeof src.lookup === 'string' && src.lookup ? src.lookup : null;
     withoutHist(() => {
       setView(view, { scroll: false });
       setSub(sub, { scroll: false });
+      currentWarrantyId = warrantyId;
       setModal(modal);
+      currentLookup = lookup;
+      renderLookup(lookup);
+      if (lookup && els.plateInput) els.plateInput.value = lookup;
     });
   }
   window.addEventListener('popstate', (event) => {
@@ -464,7 +532,8 @@
   function loadState() {
     const base = {
       ...DEFAULT_STATE,
-      margin: { ...DEFAULT_STATE.margin }
+      margin: { ...DEFAULT_STATE.margin },
+      sns: { ...DEFAULT_STATE.sns }
     };
     let raw = null;
     try {
@@ -522,6 +591,11 @@
       if (Number.isFinite(rawHoldDays) && rawHoldDays >= 0) base.holdDays = String(Math.min(365, Math.round(rawHoldDays)));
     }
     if (['check', 'extended', 'basic', 'void'].includes(raw.warrantyStatus)) base.warrantyStatus = raw.warrantyStatus;
+    if (raw.sns && typeof raw.sns === 'object') {
+      ['naver', 'instagram', 'youtube'].forEach((key) => {
+        if (typeof raw.sns[key] === 'string') base.sns[key] = raw.sns[key].slice(0, 300);
+      });
+    }
     if (Array.isArray(raw.serviceQueue)) {
       base.serviceQueue = raw.serviceQueue.filter((it) => it && typeof it === 'object').slice(0, 12).map((it) => ({
         id: String(it.id || ''),
@@ -651,6 +725,11 @@
     if (!['home', 'sell', 'buy'].includes(view)) view = 'home';
     const viewChanged = currentView !== view;
     currentView = view;
+
+    if (view !== 'buy' && currentLookup) {
+      currentLookup = null;
+      renderLookup(null);
+    }
 
     els.viewHome.hidden = view !== 'home';
     els.viewSell.hidden = view !== 'sell';
@@ -889,7 +968,7 @@
       const wheel = wheelInfo(v);
       const insCount = Math.max(0, Math.round(Number((v.insurance && v.insurance.count) || 0)));
       return `
-        <button class="car-card" type="button" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(v.statusLabel)} ${escapeHtml(typeLabel)} 보유 ${m.held}일 ${escapeHtml(adviceLabel(m.tier))} ${escapeHtml(w.text)} ${escapeHtml(acc.label)} 간이 견적서 열기">
+        <div class="car-card" role="button" tabindex="0" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(v.statusLabel)} ${escapeHtml(typeLabel)} 보유 ${m.held}일 ${escapeHtml(adviceLabel(m.tier))} ${escapeHtml(w.text)} ${escapeHtml(acc.label)} 간이 견적서 열기">
           <span class="car-media">
             <img src="${v.image}" alt="${escapeHtml(v.alt)}" width="1152" height="864" loading="eager" decoding="async">
             <span class="car-badge brand">${escapeHtml(v.brand)}</span>
@@ -913,7 +992,7 @@
               <span class="hold-info">입고 ${escapeHtml(v.intakeDate)} · <b>보유 ${m.held}일</b>${dday ? ` · ${escapeHtml(dday)}` : ''}</span>
             </span>
             <span class="warranty-row">
-              <span class="warranty-badge ${w.tone}" data-warranty="${w.tone}">${escapeHtml(w.text)}</span>
+              <button class="warranty-badge ${w.tone}" type="button" data-warranty-for="${v.id}" data-warranty="${w.tone}" aria-haspopup="dialog" aria-label="${escapeHtml(w.text)} — 유료 보증연장 안내 보기" title="유료 보증연장 안내 보기">${escapeHtml(w.text)}</button>
               ${wUntil ? `<span class="warranty-until">${escapeHtml(wUntil)}</span>` : ''}
             </span>
             <span class="car-ad-row">${adChipHtml(v)}</span>
@@ -931,7 +1010,7 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </span>
           </span>
-        </button>`;
+        </div>`;
     }).join('');
     /* eager 로딩 + 즉시 디코딩 — 화면 밖 카드도 스크롤 전에 선명하게 준비 */
     els.inventoryGrid.querySelectorAll('img').forEach((img) => {
@@ -1052,10 +1131,6 @@
     return rows;
   }
 
-  function setRangeFill(input, percent) {
-    input.style.setProperty('--pct', `${Math.max(0, Math.min(100, percent))}%`);
-  }
-
   function updateModeControls() {
     const mode = MODES.find((m) => m.id === state.mode) || MODES[0];
     els.modeBtns.forEach((btn) => {
@@ -1141,8 +1216,6 @@
     });
     if (document.activeElement !== els.depositInput) els.depositInput.value = q.depositMan.toLocaleString('ko-KR');
     if (document.activeElement !== els.termInput) els.termInput.value = String(q.months);
-    els.depositRange.value = String(q.depositMan);
-    els.termRange.value = String(q.months);
   }
 
   function syncQuoteControls() {
@@ -1169,11 +1242,6 @@
     els.regionLabel.textContent = q.region.name;
     els.regPreview.textContent = `약 ${formatWon(q.reg)}`;
 
-    els.depositOutput.textContent = `${pctText(q.depositPct)}% · ${formatManValue(q.depositMan)}`;
-    els.depositMaxScale.textContent = `최대 ${formatManValue(q.maxDepositMan)} (${Math.round((mode.maxDepositRate || 0) * 100)}%)`;
-    els.termOutput.textContent = `${q.months}개월`;
-    setRangeFill(els.depositRange, q.maxDepositMan > 0 ? (q.depositMan / q.maxDepositMan) * 100 : 0);
-    setRangeFill(els.termRange, ((q.months - TERM_MIN) / (TERM_MAX - TERM_MIN)) * 100);
     syncQuickControls(q);
 
     const rows = renderSummaryRows(q);
@@ -1426,6 +1494,139 @@
     return VEHICLES.find((v) => v.plate.replace(/\s+/g, '').toLowerCase() === norm) || null;
   }
 
+  /* ───────── 차량번호 원샷 조회 (샘플) ───────── */
+  function plateLookupRangeText(from, to) {
+    const f = Number(from) || 0;
+    const t = Number(to) || 0;
+    return `${numberFormat.format(f)}~${numberFormat.format(t)}만 원`;
+  }
+
+  function syncPlateChips(vehicle) {
+    els.plateChips.forEach((chip) => {
+      const same = !!vehicle && normalizeSearch(chip.dataset.plate) === normalizeSearch(vehicle.plate);
+      chip.setAttribute('aria-pressed', same ? 'true' : 'false');
+    });
+  }
+
+  function renderLookup(query) {
+    if (!els.plateResult) return;
+    const raw = String(query || '').trim();
+    if (!raw) {
+      els.plateResult.hidden = true;
+      els.plateResult.innerHTML = '';
+      syncPlateChips(null);
+      return;
+    }
+    const v = matchVehicleByPlate(raw);
+    if (!v) {
+      syncPlateChips(null);
+      els.plateResult.hidden = false;
+      els.plateResult.innerHTML = `
+        <div class="lookup-miss" role="status">
+          <span class="lookup-miss-ic" aria-hidden="true">?</span>
+          <p>샘플에 없는 번호예요 — 위 예시 번호를 눌러 체험하거나 아래 계산기에 직접 입력하세요</p>
+        </div>`;
+      return;
+    }
+    syncPlateChips(v);
+    const lk = v.lookup || {};
+    const mkt = lk.market || {};
+    const w = warrantyInfo(v);
+    const wUntil = w.until && (w.state === 'extended' || w.state === 'basic') ? `보증 만료 ${w.until.replace(/-/g, '.')}` : w.note;
+    const acc = accidentInfo(v);
+    const insCount = Math.max(0, Math.round(Number((v.insurance && v.insurance.count) || 0)));
+    const accDetail = v.accident === 'simpleExchange' ? '단순교환 1건 · 외판 교환' : '사고 이력 없음';
+    const insDetail = insCount > 0 ? '보험 이력 있음 · 보험사 확인 필요' : '보험 처리 이력 없음';
+    const services = Array.isArray(lk.service) ? lk.service : [];
+    els.plateResult.hidden = false;
+    els.plateResult.innerHTML = `
+      <div class="lookup-card" data-vehicle-id="${escapeHtml(v.id)}">
+        <div class="lookup-head">
+          <div class="lookup-id">
+            <span class="eyebrow">PLATE LOOKUP</span>
+            <h4 class="lookup-title">${escapeHtml(v.name)}</h4>
+            <p class="lookup-meta">${v.year}년식 · ${escapeHtml(v.mileage)} · ${escapeHtml(v.plate)}</p>
+            <p class="lookup-color">외장 ${escapeHtml(v.color)} · 시트 ${escapeHtml(v.interior)}</p>
+          </div>
+          <div class="warranty-row lookup-warranty">
+            <span class="warranty-badge ${w.tone}" data-warranty="${w.tone}">${escapeHtml(w.text)}</span>
+            ${wUntil ? `<span class="warranty-until">${escapeHtml(wUntil)}</span>` : ''}
+          </div>
+        </div>
+        <div class="lookup-cols">
+          <div class="lookup-col">
+            <div class="lookup-sec">
+              <span class="lookup-sec-title">참고 시세 <em>예상 매입 · 예상 판매</em></span>
+              <div class="lookup-prices">
+                <div class="lp-cell"><span>예상 매입</span><strong>${escapeHtml(plateLookupRangeText(mkt.buyFrom, mkt.buyTo))}</strong></div>
+                <div class="lp-cell sale"><span>예상 판매</span><strong>${escapeHtml(plateLookupRangeText(mkt.saleFrom, mkt.saleTo))}</strong></div>
+              </div>
+            </div>
+            <button class="primary-btn lookup-apply" id="lookupApplyBtn" type="button" data-apply-lookup="${escapeHtml(v.id)}">
+              계산기에 자동 채우기
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+          <div class="lookup-col">
+            <div class="lookup-sec">
+              <span class="lookup-sec-title">사고 · 보험 이력</span>
+              <div class="lookup-history">
+                <div class="lh-box ${acc.tone === 'ok' ? 'ok' : 'warn'}" data-lookup="accident">
+                  <span>사고</span>
+                  <strong>${escapeHtml(acc.label)}</strong>
+                  <em>${escapeHtml(accDetail)}</em>
+                </div>
+                <div class="lh-box ${insCount > 0 ? 'warn' : 'ok'}" data-lookup="insurance">
+                  <span>보험</span>
+                  <strong>${escapeHtml(insuranceText(v))}</strong>
+                  <em>${escapeHtml(insDetail)}</em>
+                </div>
+              </div>
+            </div>
+            <div class="lookup-sec">
+              <span class="lookup-sec-title">센터 정비 이력 <em>최근 ${services.length}건</em></span>
+              <ul class="lookup-services">
+                ${services.map((s) => `<li><span class="ls-date">${escapeHtml(s.date)}</span><span class="ls-sep" aria-hidden="true">·</span><strong>${escapeHtml(s.item)}</strong><span class="ls-sep" aria-hidden="true">·</span><em>${escapeHtml(s.km)}</em></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function runPlateLookup(plate, options = {}) {
+    const query = String(plate || (els.plateInput ? els.plateInput.value : '')).trim();
+    if (!query) {
+      showToast('차량번호를 입력해 주세요 (예: 12가 3456)');
+      if (els.plateInput) els.plateInput.focus();
+      return;
+    }
+    if (els.plateInput && els.plateInput.value !== query) els.plateInput.value = query;
+    currentLookup = query;
+    renderLookup(query);
+    if (options.hist === false) return;
+    const hs = window.history.state;
+    if (hs && hs.fdp === HIST_KEY && hs.lookup) replaceHist();
+    else pushHist();
+  }
+
+  function applyLookupToCalculator(v) {
+    if (!v) return;
+    const lk = v.lookup || {};
+    const auto = lk.auto || {};
+    state.margin.purchase = auto.purchase != null ? String(auto.purchase) : '';
+    state.margin.sale = auto.sale != null ? String(auto.sale) : '';
+    const ws = warrantyInfo(v).state;
+    state.warrantyStatus = ['extended', 'basic', 'check', 'void'].includes(ws) ? ws : 'check';
+    syncMarginInputs();
+    updateMargin();
+    saveState();
+    showToast(`${v.plate} · 매입가·예상 판매가·보증 상태를 계산기에 채웠어요`);
+    if (els.marginForm && els.marginForm.scrollIntoView) {
+      els.marginForm.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
   function serviceKindOf(type, longRepair) {
     if (type === 'accident') return 'accident';
     if (type === 'breakdown') return longRepair ? 'longRepair' : 'breakdown';
@@ -1573,14 +1774,18 @@
   }
 
   function setModal(modal) {
-    const next = modal === 'service' ? 'service' : null;
+    const next = (modal === 'service' || modal === 'warranty' || modal === 'sns') ? modal : null;
     currentModal = next;
-    if (els.serviceModal) els.serviceModal.hidden = !next;
+    if (els.serviceModal) els.serviceModal.hidden = next !== 'service';
+    if (els.warrantyModal) els.warrantyModal.hidden = next !== 'warranty';
+    if (els.snsModal) els.snsModal.hidden = next !== 'sns';
     document.body.classList.toggle('no-scroll', !!next);
     if (next === 'service') {
       renderServiceQueue();
       syncServiceTypeUI();
     }
+    if (next === 'warranty') renderWarrantyModal();
+    if (next === 'sns') renderSnsModal();
   }
 
   function openServiceModal() {
@@ -1597,6 +1802,165 @@
     }
     withoutHist(() => setModal(null));
     replaceHist();
+  }
+
+  /* ───────── 유료 보증연장 안내 모달 ───────── */
+  function warrantyTierFor(v) {
+    const key = WARRANTY_TIER_OF[v && v.id];
+    return WARRANTY_EXT_TIERS.find((t) => t.key === key) || WARRANTY_EXT_TIERS[1];
+  }
+
+  function renderWarrantyModal() {
+    if (!els.warrantyBody) return;
+    const v = findVehicle(currentWarrantyId);
+    if (!v) { els.warrantyBody.innerHTML = ''; return; }
+    const w = warrantyInfo(v);
+    const wUntil = w.until && (w.state === 'extended' || w.state === 'basic') ? `보증 만료 ${w.until.replace(/-/g, '.')}` : w.note;
+    const tier = warrantyTierFor(v);
+    const tierRows = WARRANTY_EXT_TIERS.map((t) => `
+      <tr class="${t.key === tier.key ? 'current' : ''}" data-tier="${t.key}">
+        <th scope="row">${escapeHtml(t.label)}${t.key === tier.key ? ' <em>내 차량</em>' : ''}</th>
+        <td>${escapeHtml(t.y1)}</td>
+        <td>${escapeHtml(t.y2)}</td>
+      </tr>`).join('');
+    const stateNote = w.state === 'void'
+      ? '<p class="wm-warn">⛔ 중간 해지·환불 이력이 있어 보증연장 재가입이 제한될 수 있어요. 보증사에 확인하세요.</p>'
+      : (w.state === 'check' ? '<p class="wm-warn wm-warn-check">⚠ 최초 신차 구매 시 보증연장 가입·환불 이력을 먼저 확인하세요.</p>' : '');
+    els.warrantyBody.innerHTML = `
+      <div class="wm-car">
+        <div class="wm-car-id">
+          <strong class="wm-car-name">${escapeHtml(v.name)}</strong>
+          <span class="wm-car-meta">${v.year}년식 · ${escapeHtml(v.mileage)} · ${escapeHtml(v.plate)}</span>
+        </div>
+        <div class="warranty-row">
+          <span class="warranty-badge ${w.tone}" data-warranty="${w.tone}">${escapeHtml(w.text)}</span>
+          ${wUntil ? `<span class="warranty-until">${escapeHtml(wUntil)}</span>` : ''}
+        </div>
+      </div>
+      ${stateNote}
+      <div class="wm-official">
+        <strong>공식 요금표 연동 예정 (예시)</strong>
+        <span>입사 후 사내 전산·보증사 공식 요금표가 자동 연동됩니다. 아래 금액은 자리만 보여 주는 예시예요.</span>
+      </div>
+      <div class="wm-block">
+        <div class="lookup-sec-title">차종별 보증연장 요금 <em>1년 / 2년 비교 · 예시</em></div>
+        <table class="wm-table">
+          <thead><tr><th scope="col">차종</th><th scope="col">1년</th><th scope="col">2년</th></tr></thead>
+          <tbody>${tierRows}</tbody>
+        </table>
+        <p class="wm-fine">실제 요금은 차량 연식·주행거리·보증 개시일·가입 시점에 따라 달라집니다.</p>
+      </div>
+      <div class="wm-block">
+        <div class="lookup-sec-title">보증 범위 요약</div>
+        <ul class="wm-range">
+          <li class="in"><span>보장</span><p>엔진·변속기(미션)·구동계와 주요 전장부품(ECU·전자제어) 등 — 공식 약관 기준</p></li>
+          <li class="out"><span>제외</span><p>타이어·브레이크 패드·오일·필터 등 소모품, 사고·침수·화재·개조 차량</p></li>
+          <li class="out"><span>확인</span><p>보증 기간 내 정비 이력 누락, 순정 외 부품 사용, 최초 보증연장 가입·중간 환불 이력</p></li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn sv-btn" id="warrantyCopyBtn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+          고객 안내 문구 복사
+        </button>
+        <button class="primary-btn sv-btn" id="warrantyCertBtn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
+          보증서 출력 (입사 후 공식 연동)
+        </button>
+      </div>
+      <p class="modal-fine">※ 실제 보증연장 가입·보증서 발급은 회사 전산·보증사 공식 절차로 진행됩니다. 이 화면은 고객 상담용 안내입니다.</p>
+    `;
+  }
+
+  function buildWarrantyText(v) {
+    const w = warrantyInfo(v);
+    const tier = warrantyTierFor(v);
+    const wUntil = w.until && (w.state === 'extended' || w.state === 'basic') ? ` (보증 만료 ${w.until.replace(/-/g, '.')})` : '';
+    return [
+      `[인천 BPS] 유료 보증연장 안내 · ${v.name} (${v.plate})`,
+      `· 현재 보증 상태: ${w.text}${wUntil}`,
+      `· 보증연장 요금 (예시 · 공식 요금표 연동 예정): 1년 ${tier.y1.replace('예: ', '')} / 2년 ${tier.y2.replace('예: ', '')}`,
+      '· 보증 범위: 엔진·변속기(미션)·구동계·주요 전장부품 등 (공식 약관 기준)',
+      '· 제외: 타이어·브레이크 패드·오일·필터 등 소모품, 사고·침수·화재·개조 차량 등',
+      '· 실제 요금·보증 범위는 차량 상태와 보증사 공식 요금표·약관으로 확정됩니다.'
+    ].join('\n');
+  }
+
+  function openWarrantyModal(vehicleId) {
+    const v = findVehicle(vehicleId);
+    if (!v) return;
+    if (currentModal === 'warranty' && currentWarrantyId === vehicleId) return;
+    currentWarrantyId = vehicleId;
+    withoutHist(() => setModal('warranty'));
+    pushHist();
+  }
+
+  function closeWarrantyModal() {
+    const hs = window.history.state;
+    if (hs && hs.fdp === HIST_KEY && hs.modal === 'warranty') {
+      window.history.back();
+      return;
+    }
+    currentWarrantyId = null;
+    withoutHist(() => setModal(null));
+    replaceHist();
+  }
+
+  /* ───────── 내 블로그 · SNS 링크 등록 모달 ───────── */
+  const SNS_LINK_KEYS = ['naver', 'instagram', 'youtube'];
+
+  function snsCount() {
+    const s = state.sns || {};
+    return SNS_LINK_KEYS.filter((key) => String(s[key] || '').trim() !== '').length;
+  }
+
+  function renderSnsBadge() {
+    const n = snsCount();
+    if (els.snsRegBadge) {
+      els.snsRegBadge.hidden = n === 0;
+      els.snsRegBadge.textContent = `등록됨 (${n}/3)`;
+    }
+    if (els.snsTile) els.snsTile.classList.toggle('has-reg', n > 0);
+  }
+
+  function renderSnsModal() {
+    if (els.snsNaver) els.snsNaver.value = state.sns.naver || '';
+    if (els.snsInsta) els.snsInsta.value = state.sns.instagram || '';
+    if (els.snsYoutube) els.snsYoutube.value = state.sns.youtube || '';
+  }
+
+  function openSnsModal() {
+    if (currentModal === 'sns') return;
+    withoutHist(() => setModal('sns'));
+    pushHist();
+  }
+
+  function closeSnsModal() {
+    const hs = window.history.state;
+    if (hs && hs.fdp === HIST_KEY && hs.modal === 'sns') {
+      window.history.back();
+      return;
+    }
+    withoutHist(() => setModal(null));
+    replaceHist();
+  }
+
+  function saveSnsLinks() {
+    const clean = (value) => {
+      let t = String(value || '').trim().slice(0, 300);
+      if (t && !/^https?:\/\//i.test(t)) t = `https://${t}`;
+      return t;
+    };
+    state.sns = {
+      naver: clean(els.snsNaver ? els.snsNaver.value : ''),
+      instagram: clean(els.snsInsta ? els.snsInsta.value : ''),
+      youtube: clean(els.snsYoutube ? els.snsYoutube.value : '')
+    };
+    saveState();
+    renderSnsBadge();
+    const n = snsCount();
+    showToast(n ? `링크를 저장했어요 · 등록됨 (${n}/3)` : '저장했어요 · 등록된 링크 없음 (0/3)');
+    closeSnsModal();
   }
 
   /* ───────── Event bindings ───────── */
@@ -1686,8 +2050,21 @@
         resetInventoryFilters();
         return;
       }
+      const warrantyBtn = event.target.closest('[data-warranty-for]');
+      if (warrantyBtn) {
+        openWarrantyModal(warrantyBtn.dataset.warrantyFor);
+        return;
+      }
       const card = event.target.closest('[data-vehicle-id]');
       if (card) openQuoteForVehicle(card.dataset.vehicleId);
+    });
+    els.inventoryGrid.addEventListener('keydown', (event) => {
+      const card = event.target.closest('.car-card[data-vehicle-id]');
+      if (!card || event.target !== card) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openQuoteForVehicle(card.dataset.vehicleId);
+      }
     });
 
     els.vehicleSelect.addEventListener('change', () => {
@@ -1751,13 +2128,6 @@
       });
     });
 
-    els.depositRange.addEventListener('input', () => {
-      state.depositMan = Math.round(Number(els.depositRange.value) || 0);
-      updateQuoteOutputs();
-      saveState();
-      markSaved();
-    });
-
     els.depositInput.addEventListener('input', () => {
       const digits = els.depositInput.value.replace(/[^0-9]/g, '');
       if (digits === '') return;
@@ -1784,12 +2154,6 @@
       });
     });
 
-    els.termRange.addEventListener('input', () => {
-      state.term = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(els.termRange.value) || 48)));
-      updateQuoteOutputs();
-      saveState();
-      markSaved();
-    });
     els.termInput.addEventListener('input', () => {
       const digits = els.termInput.value.replace(/[^0-9]/g, '');
       if (digits === '') return;
@@ -1902,6 +2266,23 @@
       });
     }
 
+    /* ── 차량번호 원샷 조회 ── */
+    if (els.plateForm) {
+      els.plateForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        runPlateLookup(els.plateInput ? els.plateInput.value : '');
+      });
+    }
+    els.plateChips.forEach((chip) => {
+      chip.addEventListener('click', () => runPlateLookup(chip.dataset.plate || ''));
+    });
+    if (els.plateResult) {
+      els.plateResult.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-apply-lookup]');
+        if (btn) applyLookupToCalculator(findVehicle(btn.dataset.applyLookup));
+      });
+    }
+
     /* ── 센터 예약 · 대차 요청 모달 ── */
     document.querySelectorAll('[data-open-service]').forEach((btn) => {
       btn.addEventListener('click', openServiceModal);
@@ -1913,8 +2294,50 @@
       });
     }
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && currentModal === 'service') closeServiceModal();
+      if (event.key !== 'Escape') return;
+      if (currentModal === 'service') closeServiceModal();
+      else if (currentModal === 'warranty') closeWarrantyModal();
+      else if (currentModal === 'sns') closeSnsModal();
     });
+
+    /* ── 유료 보증연장 안내 모달 ── */
+    if (els.warrantyClose) els.warrantyClose.addEventListener('click', closeWarrantyModal);
+    if (els.warrantyModal) {
+      els.warrantyModal.addEventListener('click', (event) => {
+        if (event.target === els.warrantyModal) closeWarrantyModal();
+      });
+    }
+    if (els.warrantyBody) {
+      els.warrantyBody.addEventListener('click', (event) => {
+        if (event.target.closest('#warrantyCopyBtn')) {
+          const v = findVehicle(currentWarrantyId);
+          if (!v) return;
+          copyToClipboard(buildWarrantyText(v)).then((ok) => {
+            showToast(ok ? '고객 안내 문구를 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요');
+          });
+        } else if (event.target.closest('#warrantyCertBtn')) {
+          showToast('보증서 출력은 입사 후 공식 전산·보증사 연동 예정이에요');
+        }
+      });
+    }
+
+    /* ── 내 블로그 · SNS 링크 등록 모달 ── */
+    document.querySelectorAll('[data-open-sns]').forEach((btn) => {
+      btn.addEventListener('click', openSnsModal);
+    });
+    if (els.snsClose) els.snsClose.addEventListener('click', closeSnsModal);
+    if (els.snsModal) {
+      els.snsModal.addEventListener('click', (event) => {
+        if (event.target === els.snsModal) closeSnsModal();
+      });
+      els.snsModal.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && event.target && event.target.tagName === 'INPUT') {
+          event.preventDefault();
+          saveSnsLinks();
+        }
+      });
+    }
+    if (els.snsSaveBtn) els.snsSaveBtn.addEventListener('click', saveSnsLinks);
 
     if (els.svPlate) {
       els.svPlate.addEventListener('input', () => {
@@ -1991,7 +2414,8 @@
     syncMarginInputs();
     updateMargin();
     renderServiceQueue();
-    try { window.history.replaceState({ fdp: HIST_KEY, d: 0, view: 'home', sub: 'inventory', modal: null }, ''); } catch (e) { /* noop */ }
+    renderSnsBadge();
+    try { window.history.replaceState({ fdp: HIST_KEY, d: 0, view: 'home', sub: 'inventory', modal: null, warranty: null, lookup: null }, ''); } catch (e) { /* noop */ }
     withoutHist(() => {
       setView('home', { scroll: false });
       setSub('inventory', { scroll: false });

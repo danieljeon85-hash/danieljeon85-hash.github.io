@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-toolsfinal01">
+<html lang="ko" data-build="20261229-toolslookup01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,6 +63,7 @@ html{ overscroll-behavior-y:contain; }
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.3 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.2 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -116,7 +117,7 @@ html{ overscroll-behavior-y:contain; }
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
           <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>INCHEON BPS · DAILY TOOL</span>
-          <h1 id="homeTitle">인천 BPS<br>업무 툴</h1>
+          <h1 id="homeTitle">인천 BPS <br>업무 툴</h1>
           <p class="hero-sub">재고 확인부터 견적·매입 계산까지,<br>오늘의 업무를 한 화면에서.</p>
           <div class="hero-tags" aria-label="도구 요약">
             <span>샘플 재고 4대</span>
@@ -195,14 +196,28 @@ html{ overscroll-behavior-y:contain; }
         <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다. 카드를 누르면 01 판매 재고표로 이동합니다.</p>
       </section>
 
-      <button class="service-bar" type="button" id="openServiceBtn" data-open-service aria-haspopup="dialog">
-        <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
-        <span class="service-bar-copy">
-          <strong>센터 예약 · 대차 요청</strong>
-          <span>사고 · 고장 · 소모품 정리 + 대차(렌트카) 적격 자동 판정</span>
-        </span>
-        <span class="service-bar-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-      </button>
+      <div class="home-tiles">
+        <button class="service-bar" type="button" id="openServiceBtn" data-open-service aria-haspopup="dialog">
+          <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+          <span class="service-bar-copy">
+            <strong>센터 예약 · 대차 요청</strong>
+            <span>사고 · 고장 · 소모품 정리 + 대차(렌트카) 적격 자동 판정</span>
+          </span>
+          <span class="service-bar-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </button>
+        <button class="service-bar sns-tile" type="button" id="openSnsBtn" data-open-sns aria-haspopup="dialog">
+          <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span>
+          <span class="service-bar-copy">
+            <strong>내 블로그 · SNS 링크 등록</strong>
+            <span>관리자 페이지(운영 현황) · 주간·월간 업로드 집계 연동</span>
+          </span>
+          <span class="service-bar-go sns-go">
+            <span class="sns-badge" id="snsRegBadge" hidden>등록됨 (0/3)</span>
+            <span class="sns-go-txt">등록</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </span>
+        </button>
+      </div>
 
       <p class="home-note">
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
@@ -335,12 +350,9 @@ html{ overscroll-behavior-y:contain; }
               <button class="mode-btn" type="button" data-mode="cash" aria-pressed="false">현금</button>
             </div>
             <div class="slider-block" id="financeSliders">
-              <div class="slider-head">
-                <label for="depositRange">선납금</label>
-                <output id="depositOutput" for="depositRange">20% · 1,196만 원</output>
+              <div class="quick-head">
+                <span class="quick-head-lab">선납금</span>
               </div>
-              <input id="depositRange" type="range" min="0" max="1794" step="1" value="1196" aria-label="선납금 조절 (만 원)">
-              <div class="slider-scale" aria-hidden="true"><span>0만 원</span><span id="depositMaxScale">최대 1,794만 원 (30%)</span></div>
               <div class="quick-row" id="depositPills" role="group" aria-label="선납금 비율 빠른 선택">
                 <button class="quick-pill" type="button" data-deposit-pct="0">0%</button>
                 <button class="quick-pill" type="button" data-deposit-pct="10">10%</button>
@@ -354,12 +366,9 @@ html{ overscroll-behavior-y:contain; }
                   <span class="unit">만 원</span>
                 </span>
               </label>
-              <div class="slider-head second">
-                <label for="termRange">기간</label>
-                <output id="termOutput" for="termRange">48개월</output>
+              <div class="quick-head second">
+                <span class="quick-head-lab">기간</span>
               </div>
-              <input id="termRange" type="range" min="24" max="60" step="1" value="48" aria-label="견적 기간 (개월)">
-              <div class="slider-scale" aria-hidden="true"><span>24개월</span><span>60개월</span></div>
               <div class="quick-row" id="termPills" role="group" aria-label="기간 빠른 선택">
                 <button class="quick-pill" type="button" data-term="24">24개월</button>
                 <button class="quick-pill" type="button" data-term="36">36개월</button>
@@ -432,6 +441,32 @@ html{ overscroll-behavior-y:contain; }
           초기화
         </button>
       </div>
+
+      <!-- 차량번호 원샷 조회 (샘플) -->
+      <section class="card plate-lookup tone-navy" id="plateLookup" aria-labelledby="plateLookupTitle">
+        <div class="card-head">
+          <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+          <h3 id="plateLookupTitle">차량번호 원샷 조회</h3>
+          <span class="right-note">샘플 4대</span>
+        </div>
+        <form class="plate-form" id="plateForm" autocomplete="off" novalidate>
+          <label class="plate-input">
+            <span class="sr-only">차량번호</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-car"></use></svg>
+            <input id="plateInput" type="text" maxlength="12" placeholder="차량번호 입력 (예: 12가 3456)" aria-label="차량번호" autocomplete="off" spellcheck="false">
+          </label>
+          <button class="primary-btn plate-go" id="plateGo" type="submit">조회</button>
+        </form>
+        <div class="plate-examples" role="group" aria-label="예시 차량번호">
+          <span class="plate-ex-label">예시</span>
+          <button class="plate-chip" type="button" data-plate="12가 3456" aria-pressed="false">12가 3456</button>
+          <button class="plate-chip" type="button" data-plate="34나 5678" aria-pressed="false">34나 5678</button>
+          <button class="plate-chip" type="button" data-plate="56다 9012" aria-pressed="false">56다 9012</button>
+          <button class="plate-chip" type="button" data-plate="78라 3456" aria-pressed="false">78라 3456</button>
+        </div>
+        <p class="plate-note">샘플 조회 · 입사 후 사내 전산·보험 API 연동 예정</p>
+        <div class="plate-result" id="plateResult" hidden aria-live="polite"></div>
+      </section>
 
       <div class="margin-grid">
         <section class="card margin-form tone-blue" aria-labelledby="marginFormTitle">
@@ -728,6 +763,54 @@ html{ overscroll-behavior-y:contain; }
   </div>
 </div>
 
+<!-- 유료 보증연장 안내 모달 -->
+<div class="modal-back" id="warrantyModal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="warrantyModalTitle" aria-describedby="warrantyModalSub">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">WARRANTY EXTENSION</span>
+        <h3 id="warrantyModalTitle">유료 보증연장 안내</h3>
+      </div>
+      <button class="modal-close" id="warrantyClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="modal-sub" id="warrantyModalSub">상담 참고용 안내입니다. 실제 요금·보증 범위는 보증사 공식 요금표와 약관으로 확정됩니다.</p>
+    <div class="modal-scroll wm-scroll" id="warrantyBody"></div>
+  </div>
+</div>
+
+<!-- 내 블로그 · SNS 링크 등록 모달 -->
+<div class="modal-back" id="snsModal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="snsModalTitle" aria-describedby="snsModalSub">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">MY CHANNELS</span>
+        <h3 id="snsModalTitle">내 블로그 · SNS 링크 등록</h3>
+      </div>
+      <button class="modal-close" id="snsClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="modal-sub" id="snsModalSub">한 번만 등록해 두면 관리자 페이지(운영 현황)에서 내 주간·월간 업로드를 확인할 수 있습니다.</p>
+    <div class="modal-scroll">
+      <div class="field-grid sns-fields">
+        <label class="field full">
+          <span>네이버 블로그 URL</span>
+          <input id="snsNaver" type="text" inputmode="url" maxlength="300" placeholder="https://blog.naver.com/..." autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field full">
+          <span>인스타그램 URL</span>
+          <input id="snsInsta" type="text" inputmode="url" maxlength="300" placeholder="https://www.instagram.com/..." autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field full">
+          <span>유튜브 URL</span>
+          <input id="snsYoutube" type="text" inputmode="url" maxlength="300" placeholder="https://www.youtube.com/@..." autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <p class="sns-info">최초 1회 등록 시 입사 후 관리자 페이지(운영 현황)와 연동되어 주간·월간 업로드가 자동 집계됩니다.</p>
+      <button class="primary-btn sv-btn sns-save" id="snsSaveBtn" type="button">저장</button>
+      <p class="modal-fine">※ 입력한 링크는 이 기기에만 저장되며, 입사 후 관리자 페이지 연동 전까지는 다른 사람에게 보이지 않습니다.</p>
+    </div>
+  </div>
+</div>
+
 <section class="print-sheet" id="printSheet" aria-hidden="true">
   <header class="print-head">
     <div class="print-brand">
@@ -786,7 +869,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-toolsfinal01';
+  var BUILD = '20261229-toolslookup01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
