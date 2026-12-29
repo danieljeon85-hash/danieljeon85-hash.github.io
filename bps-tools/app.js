@@ -67,6 +67,24 @@
     'mini-countryman-grey': 'mini'
   };
 
+  /* ───────── 내 고객 (CRM) 5단계 ───────── */
+  const CRM_STAGES = [
+    { key: 'prospect', label: '가망' },
+    { key: 'consulting', label: '상담 중' },
+    { key: 'contract', label: '계약 중' },
+    { key: 'delivered', label: '출고 완료' },
+    { key: 'lost', label: '해약·이탈' }
+  ];
+  const CRM_CHANCE_LABEL = { high: '상', mid: '중', low: '하' };
+  /* 샘플 고객 5명 (단계별 1명 · localStorage에 저장됨) */
+  const CRM_SAMPLES = [
+    { id: 'crm-s1', name: '김민준', phone: '010-1234-0001', model: 'BMW 520i M 스포츠', chance: 'high', lastContact: '2026-12-27', stage: 'prospect', memo: '주말 시승 예약 · 배우자와 재방문 예정', sample: true },
+    { id: 'crm-s2', name: '이서연', phone: '010-1234-0002', model: 'MINI 컨트리맨 S', chance: 'mid', lastContact: '2026-12-28', stage: 'consulting', memo: '운용리스 48개월 견적 전달 · 선납금 조정 문의', sample: true },
+    { id: 'crm-s3', name: '박지훈', phone: '010-1234-0003', model: 'BMW 530i M 스포츠', chance: 'high', lastContact: '2026-12-26', stage: 'contract', memo: '금융 심사 서류 접수 · 12/30 계약 예정', sample: true },
+    { id: 'crm-s4', name: '최유진', phone: '010-1234-0004', model: 'MINI 컨트리맨 S (그레이)', chance: 'mid', lastContact: '2026-12-22', stage: 'delivered', memo: '12/24 출고 완료 · 1주 후 사후 연락 예정', sample: true },
+    { id: 'crm-s5', name: '정현우', phone: '010-1234-0005', model: 'BMW 520i M 스포츠', chance: 'low', lastContact: '2026-12-19', stage: 'lost', memo: '금리 부담으로 보류 · 3개월 후 재문의 요청', sample: true }
+  ];
+
   const VEHICLES = [
     {
       id: 'bmw-520i',
@@ -84,6 +102,7 @@
       statusLabel: '즉시 출고',
       statusKey: 'immediate',
       plate: '12가 3456',
+      vin: 'WBA53FJ00RWH12345',
       purchase: '리스 전용',
       stockType: 'general',
       intakeDate: '2026-12-18',
@@ -119,6 +138,7 @@
       statusLabel: '상품화 D+3',
       statusKey: 'prep',
       plate: '34나 5678',
+      vin: 'WMZ53BR00S3P56789',
       purchase: '리스·할부·현금 가능',
       stockType: 'demo',
       intakeDate: '2026-11-20',
@@ -153,6 +173,7 @@
       statusLabel: '즉시 출고',
       statusKey: 'immediate',
       plate: '56다 9012',
+      vin: 'WBA53FJ05RWH67890',
       purchase: '할부·현금 가능',
       stockType: 'landing',
       intakeDate: '2026-10-26',
@@ -188,6 +209,7 @@
       statusLabel: '상품화 D+1',
       statusKey: 'prep',
       plate: '78라 3456',
+      vin: 'WMZ53BR02S3P43210',
       purchase: '리스승계 · 현금 가능',
       stockType: 'lease',
       intakeDate: '2026-12-22',
@@ -285,6 +307,10 @@
     depositMan: null,
     term: 48,
     memo: '',
+    customerName: '',
+    customerPhone: '',
+    savedQuotes: [],
+    crmCustomers: [],
     margin: { purchase: '', sale: '', recondition: '', transport: '', transfer: '', ad: '', fee: '' },
     marginMode: 'cash',
     monthlyLease: '',
@@ -359,10 +385,44 @@
     printPrice: $('printPrice'),
     printHeroLabel: $('printHeroLabel'),
     printHeroAmount: $('printHeroAmount'),
-    printModeLabel: $('printModeLabel'),
-    printTermLabel: $('printTermLabel'),
-    printRows: $('printRows'),
+    printHeroNote: $('printHeroNote'),
+    printGMode: $('printGMode'),
+    printGTerm: $('printGTerm'),
+    printGDeposit: $('printGDeposit'),
+    printGResidual: $('printGResidual'),
+    printTableLeft: $('printTableLeft'),
+    printTableRight: $('printTableRight'),
+    printCarMedia: $('printCarMedia'),
+    printCarImg: $('printCarImg'),
+    printSpecs: $('printSpecs'),
+    printWarranty: $('printWarranty'),
+    printCustomer: $('printCustomer'),
+    printCustomerPhone: $('printCustomerPhone'),
     printMemo: $('printMemo'),
+    custName: $('custName'),
+    custPhone: $('custPhone'),
+    saveQuoteBtn: $('saveQuoteBtn'),
+    savedQuoteToggle: $('savedQuoteToggle'),
+    savedQuoteCount: $('savedQuoteCount'),
+    savedQuoteList: $('savedQuoteList'),
+    crmModal: $('crmModal'),
+    crmClose: $('crmClose'),
+    crmStageChips: $('crmStageChips'),
+    crmList: $('crmList'),
+    crmListTitle: $('crmListTitle'),
+    crmListCount: $('crmListCount'),
+    crmAddToggle: $('crmAddToggle'),
+    crmForm: $('crmForm'),
+    crmFormCancel: $('crmFormCancel'),
+    crmName: $('crmName'),
+    crmPhone: $('crmPhone'),
+    crmModel: $('crmModel'),
+    crmChance: $('crmChance'),
+    crmStage: $('crmStage'),
+    crmLastContact: $('crmLastContact'),
+    crmMemo: $('crmMemo'),
+    crmCopyBtn: $('crmCopyBtn'),
+    crmTotalBadge: $('crmTotalBadge'),
     marginResult: $('marginResult'),
     marginStatus: $('marginStatus'),
     marginTotalCost: $('marginTotalCost'),
@@ -437,6 +497,8 @@
   let searchQuery = '';
   let toastTimer = null;
   let savedTimer = null;
+  let crmFilter = 'all';
+  let crmFormOpen = false;
 
   /* ───────── History back (마우스 뒤로가기 · 폰 스와이프 → 홈) ───────── */
   const HIST_KEY = 'fdp-tools';
@@ -476,7 +538,7 @@
     const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory', modal: null, warranty: null, lookup: null };
     const view = ['home', 'sell', 'buy'].includes(src.view) ? src.view : 'home';
     const sub = view === 'sell' && src.sub === 'quote' ? 'quote' : 'inventory';
-    const modal = (src.modal === 'service' || src.modal === 'warranty' || src.modal === 'sns') ? src.modal : null;
+    const modal = (src.modal === 'service' || src.modal === 'warranty' || src.modal === 'sns' || src.modal === 'crm') ? src.modal : null;
     const warrantyId = typeof src.warranty === 'string' && src.warranty ? src.warranty : null;
     const lookup = typeof src.lookup === 'string' && src.lookup ? src.lookup : null;
     withoutHist(() => {
@@ -529,11 +591,63 @@
     return `${map.year}.${map.month}.${map.day}`;
   }
 
+  const sampleCrmCustomers = () => CRM_SAMPLES.map((c) => ({ ...c }));
+
+  function cleanCrmCustomer(it) {
+    if (!it || typeof it !== 'object') return null;
+    const name = String(it.name || '').trim().slice(0, 30);
+    if (!name) return null;
+    const stage = CRM_STAGES.some((s) => s.key === it.stage) ? it.stage : 'prospect';
+    const chance = ['high', 'mid', 'low'].includes(it.chance) ? it.chance : 'mid';
+    const lastContact = /^\d{4}-\d{2}-\d{2}$/.test(String(it.lastContact || '')) ? it.lastContact : '';
+    return {
+      id: String(it.id || ('crm-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36))).slice(0, 40),
+      name,
+      phone: String(it.phone || '').slice(0, 20),
+      model: String(it.model || '').slice(0, 60),
+      chance,
+      lastContact,
+      stage,
+      memo: String(it.memo || '').slice(0, 300),
+      sample: !!it.sample
+    };
+  }
+
+  function cleanSavedQuote(it) {
+    if (!it || typeof it !== 'object') return null;
+    const vehicleLabel = String(it.vehicleLabel || '').trim().slice(0, 80);
+    if (!vehicleLabel) return null;
+    const mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
+    const region = REGIONS.some((r) => r.name === it.region) ? it.region : '서울';
+    const vehicleId = it.vehicleId === 'manual' || VEHICLES.some((v) => v.id === it.vehicleId) ? it.vehicleId : 'manual';
+    return {
+      id: String(it.id || ('sq-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36))).slice(0, 40),
+      savedAt: String(it.savedAt || ''),
+      customerName: String(it.customerName || '').trim().slice(0, 30) || '이름 없음',
+      customerPhone: String(it.customerPhone || '').trim().slice(0, 20),
+      vehicleId,
+      vehicleLabel,
+      manualName: String(it.manualName || '').slice(0, 80),
+      priceMan: Math.max(0, Math.min(100000, Number(it.priceMan) || 0)),
+      year: Math.max(1990, Math.min(2030, Math.round(Number(it.year) || 2024))),
+      region,
+      mode,
+      depositMan: Math.max(0, Number(it.depositMan) || 0),
+      term: Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(it.term) || 48))),
+      monthly: Math.max(0, Number(it.monthly) || 0),
+      totalPeriod: Math.max(0, Number(it.totalPeriod) || 0),
+      residual: Math.max(0, Number(it.residual) || 0),
+      memo: String(it.memo || '').slice(0, 500)
+    };
+  }
+
   function loadState() {
     const base = {
       ...DEFAULT_STATE,
       margin: { ...DEFAULT_STATE.margin },
-      sns: { ...DEFAULT_STATE.sns }
+      sns: { ...DEFAULT_STATE.sns },
+      savedQuotes: [],
+      crmCustomers: sampleCrmCustomers()
     };
     let raw = null;
     try {
@@ -574,6 +688,14 @@
     if (Number.isFinite(rawTerm)) base.term = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(rawTerm)));
 
     if (typeof raw.memo === 'string') base.memo = raw.memo.slice(0, 500);
+    if (typeof raw.customerName === 'string') base.customerName = raw.customerName.slice(0, 30);
+    if (typeof raw.customerPhone === 'string') base.customerPhone = raw.customerPhone.slice(0, 20);
+    if (Array.isArray(raw.savedQuotes)) {
+      base.savedQuotes = raw.savedQuotes.map(cleanSavedQuote).filter(Boolean).slice(0, 30);
+    }
+    if (Array.isArray(raw.crmCustomers)) {
+      base.crmCustomers = raw.crmCustomers.map(cleanCrmCustomer).filter(Boolean).slice(0, 200);
+    }
 
     if (raw.margin && typeof raw.margin === 'object') {
       MARGIN_KEYS.forEach((key) => {
@@ -618,6 +740,13 @@
     } catch (err) {
       // Storage can be unavailable in private or restricted contexts.
     }
+  }
+
+  /* 첫 방문 시 샘플 CRM 포함 기본값을 localStorage에 한 번 저장 */
+  function saveDefaultStateOnce() {
+    try {
+      if (!localStorage.getItem(STORAGE_KEY)) saveState();
+    } catch (err) { /* noop */ }
   }
 
   function markSaved() {
@@ -1174,27 +1303,85 @@
     return rows;
   }
 
+  function printTableBodyHtml(rows) {
+    return rows.map((row) => `
+      <tr class="${row.total ? 'total' : ''}">
+        <td class="k">${escapeHtml(row.k)}${row.s ? `<small>${escapeHtml(row.s)}</small>` : ''}</td>
+        <td class="v">${escapeHtml(row.v)}</td>
+      </tr>`).join('');
+  }
+
   function renderPrintSheet(q, rows, valid) {
     const vehicle = getSelectedVehicle();
     const name = vehicle ? vehicle.name : (state.manualName.trim() || '직접 입력 차량');
     const meta = vehicle
-      ? `${state.year}년식 · ${vehicle.mileage} · ${vehicle.plate} · ${vehicle.color}`
+      ? `${state.year}년식 · ${vehicle.mileage} · ${vehicle.plate} · ${vehicle.color} · ${vehicle.interior}`
       : `${state.year}년식 · 직접 입력`;
     const isCash = q.mode.id === 'cash';
+    const custName = (state.customerName || '').trim();
+    const custPhone = (state.customerPhone || '').trim();
 
     els.printDate.textContent = getToday();
+    els.printCustomer.textContent = custName ? `${custName} 고객님` : '고객명 미입력';
+    els.printCustomerPhone.textContent = custPhone;
     els.printVehicleName.textContent = name;
     els.printVehicleMeta.textContent = meta;
     els.printPrice.textContent = formatManValue(q.priceMan);
+
+    /* 차량 스튜디오 사진 + 5종 핵심 스펙 + 보증 배지 */
+    if (vehicle) {
+      els.printCarMedia.hidden = false;
+      if (els.printCarImg) {
+        els.printCarImg.src = vehicle.image;
+        els.printCarImg.alt = vehicle.alt || vehicle.name;
+      }
+      const acc = accidentInfo(vehicle);
+      const wheel = wheelInfo(vehicle);
+      const insCount = Math.max(0, Math.round(Number((vehicle.insurance && vehicle.insurance.count) || 0)));
+      const w = warrantyInfo(vehicle);
+      els.printSpecs.innerHTML = `
+        <span class="ps-spec wide plain"><em>외장·시트</em><b>${escapeHtml(vehicle.color)} · ${escapeHtml(vehicle.interior)}</b></span>
+        <span class="ps-spec ${acc.tone}"><em>사고</em><b>${escapeHtml(acc.label)}</b></span>
+        <span class="ps-spec ${wheel.tone}"><em>휠기스</em><b>${escapeHtml(wheel.text)}</b></span>
+        <span class="ps-spec wide ${recondTone(vehicle)}"><em>상품화</em><b>${escapeHtml(vehicle.recondition)}</b></span>
+        <span class="ps-spec wide ${insCount > 0 ? 'warn' : 'ok'}"><em>보험</em><b>${escapeHtml(insuranceText(vehicle))}</b></span>`;
+      els.printWarranty.hidden = false;
+      els.printWarranty.className = `ps-war ${w.tone}`;
+      els.printWarranty.textContent = w.text;
+    } else {
+      els.printCarMedia.hidden = true;
+      if (els.printCarImg) els.printCarImg.removeAttribute('src');
+      els.printSpecs.innerHTML = '<span class="ps-spec wide plain"><em>차량</em><b>직접 입력 차량 · 상세 스펙은 재고 차량 선택 시 표시</b></span>';
+      els.printWarranty.hidden = true;
+      els.printWarranty.textContent = '';
+    }
+
+    /* 고대비 월 납입금 + 4칸 그리드 */
     els.printHeroLabel.textContent = isCash ? '현금 일시 납부' : '월 납입 예상';
     els.printHeroAmount.textContent = valid ? formatWon(isCash ? q.totalCost : q.monthly) : '—';
-    els.printModeLabel.textContent = q.mode.label;
-    els.printTermLabel.textContent = isCash ? '일시 납부' : `${q.months}개월`;
-    els.printRows.innerHTML = rows.map((row) => `
-      <tr class="${row.total ? 'total' : ''}">
-        <td>${escapeHtml(row.k)}${row.s ? ` · ${escapeHtml(row.s)}` : ''}</td>
-        <td>${escapeHtml(row.v)}</td>
-      </tr>`).join('');
+    els.printHeroNote.textContent = isCash
+      ? '현금 구매 · 차량가 + 취득세 + 등록 실비'
+      : `${q.mode.label} · 연 ${(q.mode.rate * 100).toFixed(1)}% · 만기 잔가 ${pctText(q.residualRate * 100)}% 가정`;
+    els.printGMode.textContent = q.mode.label;
+    els.printGTerm.textContent = isCash ? '일시 납부' : `${q.months}개월`;
+    els.printGDeposit.textContent = isCash ? '—' : formatWon(q.deposit);
+    els.printGResidual.textContent = (!isCash && q.residual > 0) ? formatWon(q.residual) : '—';
+
+    /* 2열 상세 내역 표 — 왼쪽: 차량가 · 취득세 · 등록 실비 · 선납금 / 오른쪽: 구매 방식 · 기간 · 만기 잔가 · 총 납입 예상 */
+    const leftRows = [
+      { k: '차량가', v: formatWon(q.price) },
+      { k: '취득세 (7%)', s: '간이율', v: formatWon(q.tax) },
+      { k: '등록 실비', s: q.region.name, v: formatWon(q.reg) },
+      { k: '선납금', s: isCash ? '현금 결제' : `${pctText(q.depositPct)}%`, v: isCash ? '—' : formatWon(q.deposit) }
+    ];
+    const rightRows = [
+      { k: '구매 방식', s: isCash ? '일시 납부' : `연 ${(q.mode.rate * 100).toFixed(1)}%`, v: q.mode.label },
+      { k: '기간', v: isCash ? '일시 납부' : `${q.months}개월` },
+      { k: '만기 잔가', s: q.residual > 0 ? `차량가의 ${pctText(q.residualRate * 100)}%` : '해당 없음', v: q.residual > 0 ? formatWon(q.residual) : '—' },
+      { k: isCash ? '총 납부 예상' : '총 납입 예상', s: isCash ? '취득세·등록 실비 포함' : (q.residual > 0 ? '선납금 포함 · 잔가 제외' : '선납금 포함'), v: formatWon(isCash ? q.totalCost : q.totalPeriod), total: true }
+    ];
+    els.printTableLeft.querySelector('tbody').innerHTML = printTableBodyHtml(leftRows);
+    els.printTableRight.querySelector('tbody').innerHTML = printTableBodyHtml(rightRows);
     els.printMemo.textContent = state.memo.trim() || '—';
   }
 
@@ -1227,6 +1414,8 @@
     els.yearInput.value = state.year ?? '';
     els.regionSelect.value = state.region;
     els.quoteMemo.value = state.memo ?? '';
+    if (els.custName) els.custName.value = state.customerName ?? '';
+    if (els.custPhone) els.custPhone.value = state.customerPhone ?? '';
     els.modeBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
     });
@@ -1494,7 +1683,19 @@
     return VEHICLES.find((v) => v.plate.replace(/\s+/g, '').toLowerCase() === norm) || null;
   }
 
-  /* ───────── 차량번호 원샷 조회 (샘플) ───────── */
+  /* ───────── 차량번호 · 차대번호(VIN) 원샷 조회 (샘플) ───────── */
+  function matchVehicleByQuery(text) {
+    const norm = String(text || '').replace(/[\s-]+/g, '').toUpperCase();
+    if (!norm) return null;
+    return VEHICLES.find((v) => {
+      const plate = String(v.plate || '').replace(/[\s-]+/g, '').toUpperCase();
+      const vin = String(v.vin || '').toUpperCase();
+      if (plate === norm) return true;
+      if (vin && (vin === norm || vin.slice(-7) === norm)) return true;
+      return false;
+    }) || null;
+  }
+
   function plateLookupRangeText(from, to) {
     const f = Number(from) || 0;
     const t = Number(to) || 0;
@@ -1517,7 +1718,7 @@
       syncPlateChips(null);
       return;
     }
-    const v = matchVehicleByPlate(raw);
+    const v = matchVehicleByQuery(raw);
     if (!v) {
       syncPlateChips(null);
       els.plateResult.hidden = false;
@@ -1543,10 +1744,11 @@
       <div class="lookup-card" data-vehicle-id="${escapeHtml(v.id)}">
         <div class="lookup-head">
           <div class="lookup-id">
-            <span class="eyebrow">PLATE LOOKUP</span>
+            <span class="eyebrow">PLATE · VIN LOOKUP</span>
             <h4 class="lookup-title">${escapeHtml(v.name)}</h4>
             <p class="lookup-meta">${v.year}년식 · ${escapeHtml(v.mileage)} · ${escapeHtml(v.plate)}</p>
             <p class="lookup-color">외장 ${escapeHtml(v.color)} · 시트 ${escapeHtml(v.interior)}</p>
+            <p class="lookup-vin"><span>VIN</span><b>${escapeHtml(v.vin || '')}</b></p>
           </div>
           <div class="warranty-row lookup-warranty">
             <span class="warranty-badge ${w.tone}" data-warranty="${w.tone}">${escapeHtml(w.text)}</span>
@@ -1597,7 +1799,7 @@
   function runPlateLookup(plate, options = {}) {
     const query = String(plate || (els.plateInput ? els.plateInput.value : '')).trim();
     if (!query) {
-      showToast('차량번호를 입력해 주세요 (예: 12가 3456)');
+      showToast('차량번호 또는 차대번호(VIN)를 입력해 주세요');
       if (els.plateInput) els.plateInput.focus();
       return;
     }
@@ -1774,11 +1976,12 @@
   }
 
   function setModal(modal) {
-    const next = (modal === 'service' || modal === 'warranty' || modal === 'sns') ? modal : null;
+    const next = (modal === 'service' || modal === 'warranty' || modal === 'sns' || modal === 'crm') ? modal : null;
     currentModal = next;
     if (els.serviceModal) els.serviceModal.hidden = next !== 'service';
     if (els.warrantyModal) els.warrantyModal.hidden = next !== 'warranty';
     if (els.snsModal) els.snsModal.hidden = next !== 'sns';
+    if (els.crmModal) els.crmModal.hidden = next !== 'crm';
     document.body.classList.toggle('no-scroll', !!next);
     if (next === 'service') {
       renderServiceQueue();
@@ -1786,6 +1989,7 @@
     }
     if (next === 'warranty') renderWarrantyModal();
     if (next === 'sns') renderSnsModal();
+    if (next === 'crm') renderCrm();
   }
 
   function openServiceModal() {
@@ -1961,6 +2165,300 @@
     const n = snsCount();
     showToast(n ? `링크를 저장했어요 · 등록됨 (${n}/3)` : '저장했어요 · 등록된 링크 없음 (0/3)');
     closeSnsModal();
+  }
+
+  /* ───────── 내 고객 (CRM) 5단계 ───────── */
+  function crmStageMeta(key) {
+    return CRM_STAGES.find((s) => s.key === key) || CRM_STAGES[0];
+  }
+
+  function crmCounts() {
+    const counts = {};
+    CRM_STAGES.forEach((s) => { counts[s.key] = 0; });
+    (state.crmCustomers || []).forEach((c) => {
+      if (counts[c.stage] != null) counts[c.stage] += 1;
+    });
+    return counts;
+  }
+
+  function renderCrmBadge() {
+    if (els.crmTotalBadge) els.crmTotalBadge.textContent = `${(state.crmCustomers || []).length}명`;
+  }
+
+  function renderCrmChips() {
+    if (!els.crmStageChips) return;
+    const counts = crmCounts();
+    els.crmStageChips.innerHTML = CRM_STAGES.map((s) => `
+      <button class="crm-chip ${s.key}" type="button" data-crm-filter="${s.key}" aria-pressed="${crmFilter === s.key ? 'true' : 'false'}">${escapeHtml(s.label)}<span class="crm-chip-count">${counts[s.key]}</span></button>`).join('');
+  }
+
+  function renderCrmList() {
+    if (!els.crmList) return;
+    const all = state.crmCustomers || [];
+    const shown = crmFilter === 'all' ? all.slice() : all.filter((c) => c.stage === crmFilter);
+    if (els.crmListTitle) els.crmListTitle.textContent = crmFilter === 'all' ? '전체 고객' : `${crmStageMeta(crmFilter).label} 고객`;
+    if (els.crmListCount) els.crmListCount.textContent = `${shown.length}명`;
+    if (!shown.length) {
+      els.crmList.innerHTML = '<div class="crm-empty">이 단계의 고객이 없습니다. + 고객 추가로 등록해 보세요.</div>';
+      return;
+    }
+    els.crmList.innerHTML = shown.map((c) => {
+      const meta = crmStageMeta(c.stage);
+      const chanceLabel = CRM_CHANCE_LABEL[c.chance] || '중';
+      return `
+        <article class="crm-card" data-crm-id="${escapeHtml(c.id)}" data-crm-stage="${escapeHtml(c.stage)}">
+          <div class="crm-card-top">
+            <div class="crm-id">
+              <strong class="crm-name">${escapeHtml(c.name)}${c.sample ? ' <span class="crm-sample">샘플</span>' : ''}</strong>
+              <span class="crm-phone">${escapeHtml(c.phone || '연락처 미입력')}</span>
+            </div>
+            <span class="crm-stage-badge ${escapeHtml(c.stage)}">${escapeHtml(meta.label)}</span>
+          </div>
+          <dl class="crm-meta">
+            <div><dt>관심 차종</dt><dd>${escapeHtml(c.model || '미정')}</dd></div>
+            <div><dt>가능성</dt><dd><span class="crm-chance ${escapeHtml(c.chance)}">${escapeHtml(chanceLabel)}</span></dd></div>
+            <div><dt>최근 연락</dt><dd>${escapeHtml(c.lastContact || '—')}</dd></div>
+          </dl>
+          ${c.memo ? `<p class="crm-memo${c.stage === 'lost' ? ' reason' : ''}"><span>${c.stage === 'lost' ? '해약·이탈 사유' : '메모'}</span>${escapeHtml(c.memo)}</p>` : ''}
+          <div class="crm-card-foot">
+            <label class="crm-stage-edit">
+              <span>단계 변경</span>
+              <select data-crm-stage-set="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)} 단계 변경">
+                ${CRM_STAGES.map((s) => `<option value="${s.key}"${s.key === c.stage ? ' selected' : ''}>${escapeHtml(s.label)}</option>`).join('')}
+              </select>
+            </label>
+            <button class="crm-del" type="button" data-crm-del="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)} 삭제">삭제</button>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  function renderCrm() {
+    renderCrmBadge();
+    renderCrmChips();
+    renderCrmList();
+    if (els.crmForm) els.crmForm.hidden = !crmFormOpen;
+    if (els.crmAddToggle) els.crmAddToggle.setAttribute('aria-expanded', crmFormOpen ? 'true' : 'false');
+  }
+
+  function openCrmModal() {
+    if (currentModal === 'crm') return;
+    crmFormOpen = false;
+    withoutHist(() => setModal('crm'));
+    pushHist();
+  }
+
+  function closeCrmModal() {
+    const hs = window.history.state;
+    if (hs && hs.fdp === HIST_KEY && hs.modal === 'crm') {
+      window.history.back();
+      return;
+    }
+    crmFormOpen = false;
+    withoutHist(() => setModal(null));
+    replaceHist();
+  }
+
+  function setCrmFormOpen(open) {
+    crmFormOpen = !!open;
+    if (els.crmForm) els.crmForm.hidden = !crmFormOpen;
+    if (els.crmAddToggle) els.crmAddToggle.setAttribute('aria-expanded', crmFormOpen ? 'true' : 'false');
+    if (crmFormOpen) {
+      if (els.crmName) els.crmName.value = '';
+      if (els.crmPhone) els.crmPhone.value = '';
+      if (els.crmModel) els.crmModel.value = '';
+      if (els.crmChance) els.crmChance.value = 'mid';
+      if (els.crmStage) els.crmStage.value = crmFilter !== 'all' ? crmFilter : 'prospect';
+      if (els.crmLastContact) els.crmLastContact.value = kstTodayYmd();
+      if (els.crmMemo) els.crmMemo.value = '';
+      if (els.crmName) els.crmName.focus();
+    }
+  }
+
+  function addCrmCustomerFromForm() {
+    const name = String(els.crmName ? els.crmName.value : '').trim().slice(0, 30);
+    if (!name) {
+      showToast('고객 이름을 입력해 주세요');
+      if (els.crmName) els.crmName.focus();
+      return;
+    }
+    const item = cleanCrmCustomer({
+      id: 'crm-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+      name,
+      phone: els.crmPhone ? els.crmPhone.value : '',
+      model: els.crmModel ? els.crmModel.value : '',
+      chance: els.crmChance ? els.crmChance.value : 'mid',
+      lastContact: els.crmLastContact ? els.crmLastContact.value : '',
+      stage: els.crmStage ? els.crmStage.value : 'prospect',
+      memo: els.crmMemo ? els.crmMemo.value : '',
+      sample: false
+    });
+    if (!item) return;
+    state.crmCustomers = [item, ...(Array.isArray(state.crmCustomers) ? state.crmCustomers : [])].slice(0, 200);
+    saveState();
+    crmFormOpen = false;
+    renderCrm();
+    showToast(`${item.name} 고객을 ${crmStageMeta(item.stage).label} 단계에 추가했어요`);
+  }
+
+  function updateCrmStage(id, stage) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    if (!c || !CRM_STAGES.some((s) => s.key === stage)) return;
+    c.stage = stage;
+    saveState();
+    renderCrm();
+    showToast(`${c.name} → ${crmStageMeta(stage).label}`);
+  }
+
+  function deleteCrmCustomer(id) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    state.crmCustomers = (state.crmCustomers || []).filter((it) => it.id !== id);
+    saveState();
+    renderCrm();
+    showToast(c ? `${c.name} 고객을 삭제했어요` : '고객을 삭제했어요');
+  }
+
+  function buildCrmPipelineText() {
+    const list = Array.isArray(state.crmCustomers) ? state.crmCustomers : [];
+    const counts = crmCounts();
+    const lines = [];
+    lines.push(`[인천 BPS] 내 고객 파이프라인 (${getToday()} 기준)`);
+    lines.push(CRM_STAGES.map((s) => `${s.label} ${counts[s.key]}명`).join(' · '));
+    CRM_STAGES.forEach((s) => {
+      const group = list.filter((c) => c.stage === s.key);
+      lines.push('');
+      lines.push(`■ ${s.label} (${group.length}명)`);
+      if (!group.length) { lines.push('- 없음'); return; }
+      group.forEach((c) => {
+        lines.push(`· ${c.name}${c.phone ? ` (${c.phone})` : ''}${c.model ? ` · ${c.model}` : ''} · 가능성 ${CRM_CHANCE_LABEL[c.chance] || '중'}${c.lastContact ? ` · 최근 연락 ${c.lastContact}` : ''}`);
+        if (c.memo) lines.push(`  ${s.key === 'lost' ? '사유' : '메모'}: ${c.memo}`);
+      });
+    });
+    lines.push('');
+    lines.push('※ 내 기기에 저장된 간이 CRM · 입사 후 공통 시트 연동 예정');
+    return lines.join('\n');
+  }
+
+  /* ───────── 간이 견적서 · 고객 이름/연락처 · 견적 저장/불러오기 ───────── */
+  function formatSavedAt(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) return getToday();
+    try {
+      const parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+      return `${map.year}.${map.month}.${map.day}`;
+    } catch (e) { return getToday(); }
+  }
+
+  function renderSavedQuotes() {
+    if (!els.savedQuoteList) return;
+    const arr = Array.isArray(state.savedQuotes) ? state.savedQuotes : [];
+    if (els.savedQuoteCount) els.savedQuoteCount.textContent = String(arr.length);
+    if (!arr.length) {
+      els.savedQuoteList.innerHTML = '<p class="sq-empty">저장된 견적이 없습니다. 고객 이름을 넣고 ‘견적 저장’을 눌러 보세요.</p>';
+      return;
+    }
+    els.savedQuoteList.innerHTML = arr.map((it) => {
+      const modeLabel = (MODES.find((m) => m.id === it.mode) || MODES[0]).label;
+      const amount = it.mode === 'cash' ? `총 ${formatWon(it.monthly)}` : `월 ${formatWon(it.monthly)}`;
+      const termTxt = it.mode === 'cash' ? '일시 납부' : `${it.term}개월`;
+      return `
+        <div class="saved-quote" data-quote-id="${escapeHtml(it.id)}">
+          <button class="sq-load" type="button" data-sq-load="${escapeHtml(it.id)}">
+            <span class="sq-line1"><strong class="sq-name">${escapeHtml(it.customerName)}</strong><span class="sq-phone">${escapeHtml(it.customerPhone || '연락처 없음')}</span></span>
+            <span class="sq-line2">${escapeHtml(it.vehicleLabel)} · ${escapeHtml(modeLabel)} ${escapeHtml(termTxt)} · ${escapeHtml(amount)}</span>
+            <span class="sq-line3">${escapeHtml(formatSavedAt(it.savedAt))} 저장</span>
+          </button>
+          <button class="sq-del" type="button" data-sq-del="${escapeHtml(it.id)}" aria-label="${escapeHtml(it.customerName)} 견적 삭제">×</button>
+        </div>`;
+    }).join('');
+  }
+
+  function setSavedQuotesOpen(open) {
+    if (!els.savedQuoteList || !els.savedQuoteToggle) return;
+    els.savedQuoteList.hidden = !open;
+    els.savedQuoteToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function quoteSnapshot() {
+    const q = calcQuote();
+    const vehicle = getSelectedVehicle();
+    const label = vehicle ? vehicle.name : (state.manualName.trim() || '직접 입력 차량');
+    const isCash = q.mode.id === 'cash';
+    return {
+      id: 'sq-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+      savedAt: new Date().toISOString(),
+      customerName: (state.customerName || '').trim().slice(0, 30),
+      customerPhone: (state.customerPhone || '').trim().slice(0, 20),
+      vehicleId: state.vehicleId,
+      vehicleLabel: label,
+      manualName: state.manualName.trim().slice(0, 80),
+      priceMan: q.priceMan,
+      year: state.year,
+      region: q.region.name,
+      mode: q.mode.id,
+      depositMan: q.depositMan,
+      term: q.months,
+      monthly: isCash ? q.totalCost : q.monthly,
+      totalPeriod: q.totalPeriod,
+      residual: q.residual,
+      memo: (state.memo || '').trim().slice(0, 500)
+    };
+  }
+
+  function saveQuote() {
+    const name = String(els.custName ? els.custName.value : '').trim().slice(0, 30);
+    if (!name) {
+      showToast('고객 이름을 입력해 주세요');
+      if (els.custName) els.custName.focus();
+      return;
+    }
+    state.customerName = name;
+    state.customerPhone = String(els.custPhone ? els.custPhone.value : '').trim().slice(0, 20);
+    const snap = quoteSnapshot();
+    const arr = Array.isArray(state.savedQuotes) ? state.savedQuotes.slice() : [];
+    const idx = arr.findIndex((it) => it.customerName === snap.customerName && (it.customerPhone || '') === (snap.customerPhone || ''));
+    if (idx >= 0) {
+      snap.id = arr[idx].id;
+      arr.splice(idx, 1);
+    }
+    arr.unshift(snap);
+    state.savedQuotes = arr.slice(0, 30);
+    saveState();
+    refreshPrint();
+    renderSavedQuotes();
+    setSavedQuotesOpen(true);
+    showToast(`견적을 저장했어요 · ${snap.customerName} 고객님 · ${snap.vehicleLabel}`);
+  }
+
+  function loadSavedQuote(id) {
+    const it = (state.savedQuotes || []).find((q) => q.id === id);
+    if (!it) return;
+    state.vehicleId = (it.vehicleId === 'manual' || VEHICLES.some((v) => v.id === it.vehicleId)) ? it.vehicleId : 'manual';
+    state.manualName = it.manualName || '';
+    state.priceMan = it.priceMan;
+    state.year = it.year;
+    state.region = REGIONS.some((r) => r.name === it.region) ? it.region : '서울';
+    state.mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
+    state.depositMan = it.depositMan;
+    state.term = Math.min(TERM_MAX, Math.max(TERM_MIN, it.term || 48));
+    state.memo = it.memo || '';
+    state.customerName = it.customerName;
+    state.customerPhone = it.customerPhone || '';
+    saveState();
+    syncQuoteControls();
+    updateQuoteOutputs();
+    markSaved();
+    showToast(`견적을 불러왔어요 · ${it.customerName} 고객님`);
+    scrollTopSmooth();
+  }
+
+  function deleteSavedQuote(id) {
+    state.savedQuotes = (state.savedQuotes || []).filter((q) => q.id !== id);
+    saveState();
+    renderSavedQuotes();
+    showToast('저장된 견적을 삭제했어요');
   }
 
   /* ───────── Event bindings ───────── */
@@ -2192,6 +2690,39 @@
       window.print();
     });
 
+    /* ── 고객 이름 · 연락처 + 견적 저장/불러오기 ── */
+    if (els.custName) {
+      els.custName.addEventListener('input', () => {
+        state.customerName = els.custName.value.slice(0, 30);
+        refreshPrint();
+        saveState();
+        markSaved();
+      });
+    }
+    if (els.custPhone) {
+      els.custPhone.addEventListener('input', () => {
+        state.customerPhone = els.custPhone.value.slice(0, 20);
+        refreshPrint();
+        saveState();
+        markSaved();
+      });
+    }
+    if (els.saveQuoteBtn) els.saveQuoteBtn.addEventListener('click', saveQuote);
+    if (els.savedQuoteToggle) {
+      els.savedQuoteToggle.addEventListener('click', () => {
+        const open = els.savedQuoteList ? els.savedQuoteList.hidden : false;
+        setSavedQuotesOpen(open);
+      });
+    }
+    if (els.savedQuoteList) {
+      els.savedQuoteList.addEventListener('click', (event) => {
+        const del = event.target.closest('[data-sq-del]');
+        if (del) { deleteSavedQuote(del.dataset.sqDel); return; }
+        const load = event.target.closest('[data-sq-load]');
+        if (load) loadSavedQuote(load.dataset.sqLoad);
+      });
+    }
+
     MARGIN_KEYS.forEach((key) => {
       const input = getMarginInput(key);
       input.addEventListener('input', () => {
@@ -2298,6 +2829,7 @@
       if (currentModal === 'service') closeServiceModal();
       else if (currentModal === 'warranty') closeWarrantyModal();
       else if (currentModal === 'sns') closeSnsModal();
+      else if (currentModal === 'crm') closeCrmModal();
     });
 
     /* ── 유료 보증연장 안내 모달 ── */
@@ -2338,6 +2870,54 @@
       });
     }
     if (els.snsSaveBtn) els.snsSaveBtn.addEventListener('click', saveSnsLinks);
+
+    /* ── 내 고객 (CRM) 5단계 모달 ── */
+    document.querySelectorAll('[data-open-crm]').forEach((btn) => {
+      btn.addEventListener('click', openCrmModal);
+    });
+    if (els.crmClose) els.crmClose.addEventListener('click', closeCrmModal);
+    if (els.crmModal) {
+      els.crmModal.addEventListener('click', (event) => {
+        if (event.target === els.crmModal) closeCrmModal();
+      });
+    }
+    if (els.crmStageChips) {
+      els.crmStageChips.addEventListener('click', (event) => {
+        const chip = event.target.closest('[data-crm-filter]');
+        if (!chip) return;
+        const key = chip.dataset.crmFilter;
+        crmFilter = crmFilter === key ? 'all' : key;
+        renderCrmChips();
+        renderCrmList();
+      });
+    }
+    if (els.crmList) {
+      els.crmList.addEventListener('click', (event) => {
+        const del = event.target.closest('[data-crm-del]');
+        if (del) deleteCrmCustomer(del.dataset.crmDel);
+      });
+      els.crmList.addEventListener('change', (event) => {
+        const sel = event.target.closest('[data-crm-stage-set]');
+        if (sel) updateCrmStage(sel.dataset.crmStageSet, sel.value);
+      });
+    }
+    if (els.crmAddToggle) {
+      els.crmAddToggle.addEventListener('click', () => setCrmFormOpen(!crmFormOpen));
+    }
+    if (els.crmFormCancel) els.crmFormCancel.addEventListener('click', () => setCrmFormOpen(false));
+    if (els.crmForm) {
+      els.crmForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        addCrmCustomerFromForm();
+      });
+    }
+    if (els.crmCopyBtn) {
+      els.crmCopyBtn.addEventListener('click', () => {
+        copyToClipboard(buildCrmPipelineText()).then((ok) => {
+          showToast(ok ? '주간 파이프라인을 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요');
+        });
+      });
+    }
 
     if (els.svPlate) {
       els.svPlate.addEventListener('input', () => {
@@ -2415,6 +2995,9 @@
     updateMargin();
     renderServiceQueue();
     renderSnsBadge();
+    renderCrm();
+    renderSavedQuotes();
+    saveDefaultStateOnce();
     try { window.history.replaceState({ fdp: HIST_KEY, d: 0, view: 'home', sub: 'inventory', modal: null, warranty: null, lookup: null }, ''); } catch (e) { /* noop */ }
     withoutHist(() => {
       setView('home', { scroll: false });

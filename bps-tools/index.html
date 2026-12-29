@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-toolslookup01">
+<html lang="ko" data-build="20261229-toolscrm01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -64,6 +64,8 @@ html{ overscroll-behavior-y:contain; }
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.3 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.2 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.2"/><path d="M20 19v-1.4a3.4 3.4 0 0 0-2.6-3.3M15.5 4.6a3.2 3.2 0 0 1 0 5.8"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11L19.5 7v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M8 3.5V9h7V3.5M8 20.5v-6h8v6"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -164,16 +166,6 @@ html{ overscroll-behavior-y:contain; }
               <h3 id="myStockTitle">내 재고 관리</h3>
             </div>
           </div>
-          <div class="my-stock-actions">
-            <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
-              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
-              주간 재고 보고 복사
-            </button>
-            <button class="ghost-btn go-btn" type="button" data-open-inventory>
-              재고 관리 보기
-              <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-          </div>
         </div>
         <ul class="my-stock-stats" id="myStockStats" aria-label="내 재고 요약">
           <li class="ms-stat"><span>보유</span> <strong id="msHold">4</strong><em>대</em></li>
@@ -194,6 +186,16 @@ html{ overscroll-behavior-y:contain; }
           <p class="ad-note">판매완료 시 4대장 자동 삭제/내림 (입사 후 연동 예정)</p>
         </div>
         <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다. 카드를 누르면 01 판매 재고표로 이동합니다.</p>
+        <div class="my-stock-actions">
+          <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+            주간 재고 보고 복사
+          </button>
+          <button class="ghost-btn go-btn" type="button" data-open-inventory>
+            재고 관리 보기
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
       </section>
 
       <div class="home-tiles">
@@ -201,7 +203,7 @@ html{ overscroll-behavior-y:contain; }
           <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
           <span class="service-bar-copy">
             <strong>센터 예약 · 대차 요청</strong>
-            <span>사고 · 고장 · 소모품 정리 + 대차(렌트카) 적격 자동 판정</span>
+            <span>사고·고장·소모품 정리 · 대차 적격 판정</span>
           </span>
           <span class="service-bar-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
         </button>
@@ -209,11 +211,22 @@ html{ overscroll-behavior-y:contain; }
           <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span>
           <span class="service-bar-copy">
             <strong>내 블로그 · SNS 링크 등록</strong>
-            <span>관리자 페이지(운영 현황) · 주간·월간 업로드 집계 연동</span>
+            <span>주간·월간 업로드 → 운영 현황 자동 집계</span>
           </span>
           <span class="service-bar-go sns-go">
             <span class="sns-badge" id="snsRegBadge" hidden>등록됨 (0/3)</span>
             <span class="sns-go-txt">등록</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </span>
+        </button>
+        <button class="service-bar crm-tile" type="button" id="openCrmBtn" data-open-crm aria-haspopup="dialog">
+          <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <span class="service-bar-copy">
+            <strong>내 고객 (CRM)</strong>
+            <span>가망·상담·계약·출고·해약 5단계 관리</span>
+          </span>
+          <span class="service-bar-go crm-go">
+            <span class="crm-badge" id="crmTotalBadge">5명</span>
             <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </span>
         </button>
@@ -295,6 +308,27 @@ html{ overscroll-behavior-y:contain; }
               <h3 id="qVehicleTitle">차량 선택</h3>
               <span class="right-note">샘플 또는 직접 입력</span>
             </div>
+            <div class="cust-grid">
+              <label class="field">
+                <span>고객 이름</span>
+                <input id="custName" type="text" maxlength="30" placeholder="예: 김민준" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>연락처</span>
+                <input id="custPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+            <div class="qs-bar">
+              <button class="qs-save" id="saveQuoteBtn" type="button">
+                <svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg>
+                견적 저장
+              </button>
+              <button class="ghost-btn qs-toggle" id="savedQuoteToggle" type="button" aria-expanded="false" aria-controls="savedQuoteList">
+                저장된 견적 불러오기
+                <span class="qs-count" id="savedQuoteCount">0</span>
+              </button>
+            </div>
+            <div class="saved-quotes" id="savedQuoteList" hidden></div>
             <label class="field">
               <span>차량</span>
               <select id="vehicleSelect"></select>
@@ -446,14 +480,14 @@ html{ overscroll-behavior-y:contain; }
       <section class="card plate-lookup tone-navy" id="plateLookup" aria-labelledby="plateLookupTitle">
         <div class="card-head">
           <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          <h3 id="plateLookupTitle">차량번호 원샷 조회</h3>
+          <h3 id="plateLookupTitle">차량번호 · 차대번호(VIN) 원샷 조회</h3>
           <span class="right-note">샘플 4대</span>
         </div>
         <form class="plate-form" id="plateForm" autocomplete="off" novalidate>
           <label class="plate-input">
             <span class="sr-only">차량번호</span>
             <svg class="ico" aria-hidden="true"><use href="#i-car"></use></svg>
-            <input id="plateInput" type="text" maxlength="12" placeholder="차량번호 입력 (예: 12가 3456)" aria-label="차량번호" autocomplete="off" spellcheck="false">
+            <input id="plateInput" type="text" maxlength="24" placeholder="차량번호 또는 차대번호(VIN)" aria-label="차량번호 또는 차대번호(VIN)" autocomplete="off" spellcheck="false">
           </label>
           <button class="primary-btn plate-go" id="plateGo" type="submit">조회</button>
         </form>
@@ -811,54 +845,158 @@ html{ overscroll-behavior-y:contain; }
   </div>
 </div>
 
-<section class="print-sheet" id="printSheet" aria-hidden="true">
-  <header class="print-head">
-    <div class="print-brand">
-      <span class="print-mark">BPS</span>
+<!-- 내 고객 (CRM) 5단계 모달 -->
+<div class="modal-back" id="crmModal" hidden>
+  <div class="modal-sheet crm-sheet" role="dialog" aria-modal="true" aria-labelledby="crmModalTitle" aria-describedby="crmModalSub">
+    <div class="modal-head">
       <div>
-        <strong>인천 BPS 업무 툴</strong>
-        <span>INCHEON BPS</span>
+        <span class="eyebrow">MY CUSTOMERS · CRM</span>
+        <h3 id="crmModalTitle">내 고객 (CRM)</h3>
+      </div>
+      <button class="modal-close" id="crmClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="modal-sub" id="crmModalSub">내 고객을 5단계로 관리하고 주간 파이프라인을 복사합니다. 입력한 고객 정보는 이 기기에만 저장됩니다.</p>
+    <div class="modal-scroll crm-scroll">
+      <div class="crm-stage-row" id="crmStageChips" role="group" aria-label="고객 단계 필터"></div>
+      <div class="crm-tools">
+        <button class="primary-btn crm-add-toggle" id="crmAddToggle" type="button" aria-expanded="false" aria-controls="crmForm">+ 고객 추가</button>
+        <button class="ghost-btn crm-copy-btn" id="crmCopyBtn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+          주간 파이프라인 복사
+        </button>
+      </div>
+      <form class="crm-form" id="crmForm" hidden novalidate>
+        <div class="field-grid crm-fields">
+          <label class="field">
+            <span>이름</span>
+            <input id="crmName" type="text" maxlength="30" placeholder="예: 김민준" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>연락처</span>
+            <input id="crmPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off">
+          </label>
+          <label class="field full">
+            <span>관심 차종</span>
+            <input id="crmModel" type="text" maxlength="60" placeholder="예: BMW 520i M 스포츠" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>가능성</span>
+            <select id="crmChance">
+              <option value="high">상</option>
+              <option value="mid" selected>중</option>
+              <option value="low">하</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>단계</span>
+            <select id="crmStage">
+              <option value="prospect">가망</option>
+              <option value="consulting">상담 중</option>
+              <option value="contract">계약 중</option>
+              <option value="delivered">출고 완료</option>
+              <option value="lost">해약·이탈</option>
+            </select>
+          </label>
+          <label class="field full">
+            <span>최근 연락일</span>
+            <input id="crmLastContact" type="date">
+          </label>
+          <label class="field full">
+            <span>메모 · 해약·이탈 사유</span>
+            <input id="crmMemo" type="text" maxlength="300" placeholder="예: 주말 시승 예약 · 해약 시 사유" autocomplete="off">
+          </label>
+        </div>
+        <div class="crm-form-actions">
+          <button class="ghost-btn" id="crmFormCancel" type="button">취소</button>
+          <button class="primary-btn" id="crmFormSave" type="submit">저장</button>
+        </div>
+      </form>
+      <div class="crm-list-head">
+        <strong id="crmListTitle">전체 고객</strong>
+        <span id="crmListCount">0명</span>
+      </div>
+      <div class="crm-list" id="crmList" aria-live="polite"></div>
+      <p class="crm-note">입사 후 공통 시트 연동 시 관리자 페이지(운영 현황)에 자동 집계됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 쇼룸급 A4 1장 견적 제안서 (인쇄 전용) -->
+<section class="print-sheet" id="printSheet" aria-hidden="true">
+  <header class="ps-head">
+    <div class="ps-head-top">
+      <div class="ps-brand">
+        <span class="ps-logo">BPS</span>
+        <div class="ps-brand-txt">
+          <strong>인천 BPS</strong>
+          <span>INCHEON BPS · CERTIFIED PRE-OWNED</span>
+        </div>
+      </div>
+      <div class="ps-title">
+        <strong>견적 제안서</strong>
+        <span id="printDate">2026.12.29</span>
       </div>
     </div>
-    <div class="print-meta">
-      <strong>간이 견적서</strong>
-      <span id="printDate">2026.12.28</span>
+    <div class="ps-cust">
+      <span class="ps-cust-k">고객</span>
+      <strong id="printCustomer">고객명 미입력</strong>
+      <span class="ps-cust-phone" id="printCustomerPhone"></span>
+      <span class="ps-cust-pill">간이 예시 · 심사 후 확정</span>
     </div>
   </header>
-  <div class="print-rule"></div>
-  <div class="print-vehicle">
-    <div>
-      <span class="print-eyebrow">VEHICLE</span>
+
+  <section class="ps-car" aria-label="차량 요약">
+    <div class="ps-car-media" id="printCarMedia">
+      <img id="printCarImg" alt="" src="assets/vehicles/bmw-520i.webp">
+    </div>
+    <div class="ps-car-copy">
+      <span class="ps-eyebrow">VEHICLE</span>
       <h1 id="printVehicleName">BMW 520i M 스포츠</h1>
-      <p id="printVehicleMeta">2024년식 · 21,400 km · 12가 3456 · 미드나잇 네이비</p>
+      <p class="ps-car-meta" id="printVehicleMeta">2024년식 · 21,400 km · 12가 3456 · 미드나잇 네이비 · 코냑</p>
+      <div class="ps-specs" id="printSpecs"></div>
+      <div class="ps-car-foot">
+        <span class="ps-war extended" id="printWarranty">보증연장 적용</span>
+        <span class="ps-car-price">차량가 <strong id="printPrice">5,980만 원</strong></span>
+      </div>
     </div>
-    <div class="print-price">
-      <span>차량가</span>
-      <strong id="printPrice">5,980만 원</strong>
+  </section>
+
+  <section class="ps-hero" aria-label="월 납입 예상">
+    <div class="ps-hero-top">
+      <div>
+        <span class="ps-hero-label" id="printHeroLabel">월 납입 예상</span>
+        <strong class="ps-hero-amount" id="printHeroAmount">751,000원</strong>
+      </div>
+      <span class="ps-hero-note" id="printHeroNote">운용리스 · 연 6.5% · 만기 잔가 45% 가정</span>
     </div>
+    <div class="ps-grid4">
+      <div><span>구매 방식</span><strong id="printGMode">운용리스</strong></div>
+      <div><span>기간</span><strong id="printGTerm">48개월</strong></div>
+      <div><span>선납금</span><strong id="printGDeposit">11,960,000원</strong></div>
+      <div><span>만기 잔가</span><strong id="printGResidual">26,910,000원</strong></div>
+    </div>
+  </section>
+
+  <div class="ps-tables">
+    <table class="ps-table" id="printTableLeft">
+      <thead><tr><th colspan="2">차량 · 비용 내역</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <table class="ps-table" id="printTableRight">
+      <thead><tr><th colspan="2">납입 조건 · 합계</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
-  <div class="print-quote-hero">
-    <div>
-      <span id="printHeroLabel">월 납입 예상</span>
-      <strong id="printHeroAmount">0원</strong>
-      <em>간이 예시 · 심사 후 확정</em>
-    </div>
-    <div class="print-mode">
-      <span id="printModeLabel">운용리스</span>
-      <small id="printTermLabel">48개월</small>
-    </div>
-  </div>
-  <table class="print-table">
-    <tbody id="printRows"></tbody>
-  </table>
-  <div class="print-memo">
+
+  <section class="ps-memo">
     <span>상담 메모</span>
     <p id="printMemo">—</p>
-  </div>
-  <p class="print-disclaimer">본 견적서는 간이 예시입니다. 실제 취득세·등록 비용·금리·잔가·월 납입액은 지자체 고시와 심사 결과에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <p class="print-disclaimer" id="printDisclaimer">본 견적 제안서는 간이 예시입니다 (예시 · 심사 후 확정). 실제 취득세·등록 비용·금리·잔가·월 납입액은 지자체 고시와 심사 조건에 따라 달라질 수 있습니다.</p>
   <footer class="print-foot">
-    <span>인천 BPS 업무 툴</span>
-    <span>각자 입력한 정보는 본인 기기에만 저장</span>
+    <span>인천 BPS · INCHEON BPS</span>
+    <span>상담 참고용 · 입력 정보는 이 기기에만 저장</span>
   </footer>
 </section>
 
@@ -869,7 +1007,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-toolslookup01';
+  var BUILD = '20261229-toolscrm01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
