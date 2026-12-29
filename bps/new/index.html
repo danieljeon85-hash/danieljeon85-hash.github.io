@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-newv2">
+<html lang="ko" data-build="20261229-final01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1564,18 +1564,179 @@ body.v2-modal-open{ overflow:hidden; }
   .v2-form .btn.primary.big{ grid-column:1 / -1; height:58px; min-height:58px !important; }
 }
 </style>
+
+<style id="final01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 final01 · bps/new
+   ① Hero C안 (솔리드 딥네이비 + 프로필 칩 + 선명한 전시장 썸네일 · 데스크톱·모바일 공통)
+   ② 3단계 BMW 5시리즈 CAD 도면 (외판 | 뼈대) · 마감/희망가 폴리시 · 발송 문구 미리보기
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── ① Hero C ───────── */
+body[data-view="lookup"][data-step="1"] .hero{ padding:14px 0 98px; background:linear-gradient(135deg,#142F57 0%,#0D2343 44%,#0B1F3A 100%); }
+body[data-view="lookup"][data-step="1"] .hero::before{ content:""; display:block; inset:0; z-index:0; filter:none;
+  background:
+    radial-gradient(46% 130% at 92% -20%, rgba(56,130,246,.34) 0%, rgba(56,130,246,0) 62%),
+    radial-gradient(60% 120% at 4% -30%, rgba(29,78,216,.26) 0%, rgba(29,78,216,0) 60%),
+    linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 26%);
+}
+body[data-view="lookup"][data-step="1"] .hero::after{ display:none; }
+.hero-split{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
+.hero-split .hs-copy{ min-width:0; flex:1 1 auto; }
+.hero-split .hs-thumb{ flex:none; width:250px; height:143px; border-radius:16px; overflow:hidden; position:relative; background:#0B1F3A;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 22px 44px -18px rgba(0,0,0,.72), 0 6px 14px -6px rgba(0,0,0,.45); }
+.hero-split .hs-thumb::after{ content:""; position:absolute; inset:0; border-radius:16px; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.28); }
+.hero-split .hs-thumb img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 62%; }
+.hs-idrow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.hs-idrow .hero-badge{ margin:0; }
+.id-pill{ display:inline-flex; align-items:center; gap:8px; padding:4px 14px 4px 4px; border-radius:999px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -14px rgba(0,0,0,.6);
+  font-size:12px; line-height:1; font-weight:700; letter-spacing:.005em; color:#F2F7FF; white-space:nowrap; }
+.id-ava{ width:28px; height:28px; border-radius:50%; object-fit:cover; object-position:center 26%; display:block;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.65), 0 2px 6px rgba(0,0,0,.35); background:#fff; }
+@media (max-width:679px){
+  body[data-view="lookup"][data-step="1"] .hero{ padding:calc(env(safe-area-inset-top) + 14px) 0 54px; }
+  body[data-view="lookup"][data-step="1"] .hero-split{ gap:10px; }
+  .hero-split .hs-thumb{ width:106px; height:72px; border-radius:12px; }
+  .hs-idrow{ gap:5px; }
+  .id-pill{ font-size:10.5px; padding:3px 10px 3px 3px; gap:6px; }
+  .id-ava{ width:24px; height:24px; }
+  body[data-view="lookup"][data-step="1"] .hero-badge{ font-size:9.5px; padding:3px 8px 3px 7px; }
+  body[data-view="lookup"][data-step="1"] .hero h1{ margin-top:7px; font-size:25px; }
+  body[data-view="lookup"][data-step="1"] .hero-sub{ margin-top:4px; font-size:10.5px; }
+}
+
+/* ───────── ② 3단계 CAD 도면 ───────── */
+#step3 .sec-h small{ font-size:10.5px; font-weight:600; color:#94A3B8; margin-left:4px; }
+.dg-wrap{ display:flex; flex-direction:column; gap:7px; margin-top:6px; }
+.dg-tabs2{ display:grid; grid-template-columns:1fr 1fr; background:#E9EEF5; border:1px solid #DCE4EE; border-radius:14px; padding:3px; gap:3px; }
+.dg-tab{ height:42px; border-radius:11px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.12; background:transparent; }
+.dg-tab b{ font-size:13.5px; font-weight:840; letter-spacing:-.02em; color:#64748B; }
+.dg-tab small{ font-size:9px; font-weight:750; color:#94A3B8; margin-top:1px; letter-spacing:-.01em; }
+.dg-tab.on{ background:#0B1F3A; box-shadow:0 8px 16px -10px rgba(11,31,58,.65); }
+.dg-tab.on b{ color:#fff; }
+.dg-tab.on small{ color:#A9BCD4; }
+.dg-verdict{ display:flex; align-items:center; gap:9px; border-radius:13px; padding:8px 10px; }
+.dg-verdict.ok{ background:#ECFDF5; border:1px solid #A7F3D0; }
+.dg-verdict.bad{ background:#FEF2F2; border:1px solid #FECACA; }
+.dg-vic{ width:29px; height:29px; border-radius:9px; display:grid; place-items:center; flex:none; background:#047857; color:#fff; }
+.dg-verdict.bad .dg-vic{ background:#DC2626; }
+.dg-vtx{ min-width:0; }
+.dg-vtx b{ display:block; font-size:14px; font-weight:850; letter-spacing:-.025em; line-height:1.2; color:#065F46; }
+.dg-verdict.bad .dg-vtx b{ color:#991B1B; }
+.dg-vtx small{ display:block; margin-top:1px; font-size:9.5px; font-weight:650; letter-spacing:-.015em; color:#047857; }
+.dg-verdict.bad .dg-vtx small{ color:#B91C1C; }
+.dg-vauto{ margin-left:auto; flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; }
+.dg-vauto span{ font-size:8px; font-weight:800; letter-spacing:.02em; padding:3px 7px; border-radius:999px; background:#fff; color:#047857; border:1px solid #A7F3D0; white-space:nowrap; }
+.dg-verdict.bad .dg-vauto span{ color:#B91C1C; border-color:#FECACA; }
+.dg-vauto i{ font-style:normal; font-size:7.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-card{ background:#FFFFFF; border:1px solid #E4E9F1; border-radius:18px; padding:5px 6px 6px; box-shadow:0 1px 2px rgba(15,23,42,.03), 0 14px 30px -26px rgba(15,23,42,.28); display:flex; flex-direction:column; }
+.dg-chead{ height:20px; display:flex; align-items:center; justify-content:space-between; padding:0 6px; flex:none; }
+.dg-chead b{ font-size:9.5px; font-weight:820; color:#475569; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; }
+.dg-chead b i{ width:5px; height:5px; border-radius:50%; background:#2563EB; }
+.dg-chead b i.red{ background:#DC2626; }
+.dg-chead span{ font-size:8.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-stage{ position:relative; width:100%; max-width:350px; margin:0 auto; flex:none; user-select:none; }
+.dg-stage-a{ aspect-ratio:350 / 348; }
+.dg-stage-b{ aspect-ratio:350 / 324; }
+.dg-orient{ position:absolute; top:3.2%; font-size:8.5px; font-weight:760; color:#9AA8BA; letter-spacing:-.005em; }
+.dg-orient.l{ left:1%; }
+.dg-orient.r{ right:1%; }
+.dg-ground{ position:absolute; left:8.5%; right:8.5%; top:62.2%; height:1px; background:linear-gradient(90deg,rgba(148,163,184,0),#D5DDE8 12%,#D5DDE8 88%,rgba(148,163,184,0)); }
+.dg-car{ position:absolute; pointer-events:none; user-select:none; display:block; height:auto; }
+.dg-car-top{ left:26.66%; top:1.72%; width:46.69%; }
+.dg-car-frame{ left:1.43%; top:28.40%; width:97.14%; }
+.dg-leaders{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.dg-leaders line{ fill:none; stroke-width:1; stroke-linecap:round; }
+.dg-pins{ position:absolute; inset:0; }
+.dg-pin{ position:absolute; width:28px; height:28px; margin:-14px 0 0 -14px; display:grid; place-items:center; z-index:4; padding:0; border:0; background:transparent; border-radius:50%; }
+.dg-dot{ width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--c); box-shadow:0 0 0 5px var(--h), 0 2px 5px rgba(15,23,42,.16); position:relative; display:block; }
+.dg-dot::after{ content:''; position:absolute; left:50%; top:50%; width:4px; height:4px; transform:translate(-50%,-50%); border-radius:50%; background:var(--c); }
+.dg-pin.dg-sm .dg-dot{ width:11px; height:11px; border-width:1.8px; box-shadow:0 0 0 4px var(--h), 0 1px 4px rgba(15,23,42,.14); }
+.dg-pin.c-slate{ --c:#64748B; --h:rgba(100,116,139,.14); }
+.dg-pin.c-violet{ --c:#6D28D9; --h:rgba(109,40,217,.15); }
+.dg-pin.c-amber{ --c:#D97706; --h:rgba(217,119,6,.16); }
+.dg-pin.c-blue{ --c:#2563EB; --h:rgba(37,99,235,.14); }
+.dg-pin.c-red{ --c:#DC2626; --h:rgba(220,38,38,.18); }
+.dg-pin.on .dg-dot{ width:14px; height:14px; }
+.dg-pill{ position:absolute; display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px 0 7px; border-radius:999px; font-size:9.2px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; background:rgba(255,255,255,.95); border:1px solid #E2E8F0; color:#334155; box-shadow:0 2px 6px -2px rgba(15,23,42,.14); z-index:5; }
+.dg-pill i{ width:6px; height:6px; border-radius:50%; background:var(--c); flex:none; }
+.dg-pill b{ font-weight:830; color:#0F172A; }
+.dg-pill em{ font-style:normal; font-weight:850; color:var(--c); }
+.dg-pill.sm{ height:20px; font-size:9px; padding:0 8px 0 6px; }
+.dg-pill.p-violet{ --c:#6D28D9; background:#F8F5FF; border-color:#DDD6FE; }
+.dg-pill.p-violet b{ color:#36216E; }
+.dg-pill.p-amber{ --c:#D97706; background:#FFFBF2; border-color:#FCD9A0; }
+.dg-pill.p-amber b{ color:#5B3A0B; }
+.dg-pill.p-blue{ --c:#2563EB; background:#F4F9FF; border-color:#BFDBFE; }
+.dg-pill.p-blue b{ color:#17336B; }
+.dg-pill.slate{ --c:#64748B; background:#FFFFFF; border-color:#DDE4EE; height:20px; padding:0 8px; font-size:9.2px; font-weight:770; color:#475569; }
+.dg-pill.slate b{ font-weight:800; color:#475569; }
+.dg-pill.red{ --c:#DC2626; background:#FEF3F2; border-color:#FECACA; height:20px; padding:0 8px; font-size:9.2px; font-weight:800; color:#991B1B; }
+.dg-pill.red b{ color:#991B1B; }
+.dg-legend{ display:flex; align-items:center; gap:4px; padding:0 1px; flex-wrap:wrap; }
+.dg-lgp{ display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px 0 6px; border-radius:999px; font-size:10px; font-weight:780; border:1px solid #CBD5E1; background:#fff; color:#475569; white-space:nowrap; }
+.dg-lgp i{ width:8px; height:8px; border-radius:50%; flex:none; }
+.dg-lgp.n i{ background:#fff; border:1.5px solid #94A3B8; }
+.dg-lgp.d{ background:#F7F4FF; border-color:#C4B5FD; color:#5B21B6; }
+.dg-lgp.d i{ background:#6D28D9; }
+.dg-lgp.p{ background:#FFFBEB; border-color:#FCD34D; color:#92400E; }
+.dg-lgp.p i{ background:#D97706; }
+.dg-lgp.s{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.dg-lgp.s i{ background:#2563EB; }
+.dg-lgp.x{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.dg-lgp.x i{ background:#DC2626; }
+.dg-lghint{ margin-left:auto; font-size:8.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-sumrow{ display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #E2E8F0; border-radius:13px; padding:6px 7px 6px 10px; min-height:42px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.dg-sumk{ font-size:10px; font-weight:840; color:#0B1F3A; white-space:nowrap; flex:none; }
+.dg-sumk em{ font-style:normal; color:#1D4ED8; }
+.dg-sumchips{ display:flex; flex-wrap:wrap; gap:4px; min-width:0; flex:1; }
+.dg-none{ font-size:9.5px; font-weight:600; color:#94A3B8; }
+.dg-sc{ display:inline-flex; align-items:center; white-space:nowrap; font-size:9.2px; font-weight:740; padding:3px 6px; border-radius:7px; border:1px solid; letter-spacing:-.02em; }
+.dg-sc b{ font-weight:840; }
+.dg-sc.blue{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.dg-sc.amb{ background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+.dg-sc.vio{ background:#F5F3FF; border-color:#DDD6FE; color:#5B21B6; }
+.dg-sc.red{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.dg-reset{ flex:none; font-size:9.5px; font-weight:820; color:#475569; border:1px solid #E2E8F0; background:#F8FAFC; border-radius:8px; padding:5px 8px; white-space:nowrap; }
+
+/* ───────── ③ 마감 → 기본 당일 회신 + 급함 체크 / 고객 희망가 ───────── */
+.rush-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:9px 11px; border:1px dashed #CBD5E1; border-radius:11px; background:#F8FAFC; }
+.quiet-note{ font-size:11.5px; font-weight:700; color:#475569; letter-spacing:-.01em; }
+.chk-rush{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:750; color:#0F172A; cursor:pointer; }
+.chk-rush input{ width:16px; height:16px; accent-color:#1D4ED8; }
+.chk-rush em{ font-style:normal; font-size:10px; font-weight:600; color:#94A3B8; }
+
+/* ───────── ④ 발송 문구 미리보기 (접기) ───────── */
+.ack-preview{ margin:4px 0 8px; border:1px solid #E2E8F0; background:#F8FAFC; border-radius:12px; text-align:left; }
+.ack-preview summary{ cursor:pointer; list-style:none; padding:10px 12px; font-size:12px; font-weight:800; color:#334155; display:flex; align-items:center; justify-content:space-between; }
+.ack-preview summary::-webkit-details-marker{ display:none; }
+.ack-preview[open] summary{ border-bottom:1px solid #E2E8F0; }
+.ack-preview p{ margin:0; padding:10px 12px 12px; font-size:12px; line-height:1.55; font-weight:600; color:#0F172A; white-space:pre-wrap; word-break:keep-all; }
+</style>
+
 </head>
 <body data-view="lookup" data-step="1">
 
 <header class="hero" id="hero">
-  <div class="hero-in">
-    <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS · 전영진</span>
-    <h1>For Daniel's <br><span class="soft">Partners</span></h1>
-    <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 접수</p>
-    <div class="stat-chips" aria-label="내 접수 요약" hidden>
-      <div class="stat"><b id="stTotal">0</b><span>내 접수</span></div>
-      <div class="stat"><b id="stOpen">0</b><span>입찰 중</span></div>
-      <div class="stat"><b id="stDone">0</b><span>회신 완료</span></div>
+  <div class="hero-in hero-split">
+    <div class="hs-copy">
+      <div class="hs-idrow">
+        <span class="id-pill"><img class="id-ava" src="daniel-avatar.jpg" alt="전영진 프로필" width="28" height="28"><span>전영진 · 인천 BPS</span></span>
+        <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS</span>
+      </div>
+      <h1>For Daniel's <br><span class="soft">Partners</span></h1>
+      <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 접수</p>
+      <div class="stat-chips" aria-label="내 접수 요약" hidden>
+        <div class="stat"><b id="stTotal">0</b><span>내 접수</span></div>
+        <div class="stat"><b id="stOpen">0</b><span>입찰 중</span></div>
+        <div class="stat"><b id="stDone">0</b><span>회신 완료</span></div>
+      </div>
+    </div>
+    <div class="hs-thumb">
+      <img src="../assets/branch-incheon.webp" alt="인천 BPS 전시장 쇼룸" width="250" height="143" decoding="sync">
     </div>
   </div>
 </header>
@@ -1796,7 +1957,7 @@ body.v2-modal-open{ overflow:hidden; }
             </details>
 
             <div class="step-nav">
-              <button type="button" class="btn ab-cta" id="toStep3Btn">다음 · 상태·특이사항 입력</button>
+              <button type="button" class="btn ab-cta" id="toStep3Btn">다음 · 사진·서류·특이사항 입력</button>
               <button type="button" class="btn ab-ghost" id="backStep1Btn">← 차량번호 다시 입력</button>
             </div>
           </section>
@@ -1884,11 +2045,35 @@ body.v2-modal-open{ overflow:hidden; }
           <div class="s3-a">
           <div class="sum-bar" id="step3Sum"></div>
 
-          <h3 class="sec-h">사고 · 데미지 부위</h3>
-          <div class="chip-label">상태 <small>여러 개 선택 가능</small></div>
-          <div class="chips" id="statusChips"></div>
-          <div class="chip-label">부위 <small>터치해서 선택</small></div>
-          <div class="chips" id="partChips"></div>
+          <h3 class="sec-h">사고 · 손상 부위 <small>도면의 점을 탭해 입력</small></h3>
+          <div class="dg-wrap" id="damageDiagram">
+            <div class="dg-tabs2" role="tablist" aria-label="도면 구분">
+              <button type="button" class="dg-tab on" data-dg-tab="panel" role="tab" aria-selected="true"><b>외판</b><small>단순교환</small></button>
+              <button type="button" class="dg-tab" data-dg-tab="frame" role="tab" aria-selected="false"><b>뼈대</b><small>사고유무</small></button>
+            </div>
+            <div class="dg-verdict ok" id="dgVerdict" role="status" aria-live="polite"></div>
+            <div class="dg-card">
+              <div class="dg-chead"><b id="dgCheadT"><i></i>외판 도면 · 단순교환</b><span id="dgCheadS">12부위 · 위에서 본 모습</span></div>
+              <div class="dg-stage dg-stage-a" id="dgStagePanel">
+                <div class="dg-orient l">운전석 (좌)</div>
+                <div class="dg-orient r">조수석 (우)</div>
+                <img class="dg-car dg-car-top" src="../assets/damage-diagram/bmw-top.webp" alt="" width="400" height="822" decoding="async">
+                <div class="dg-pins" id="dgPinsPanel"></div>
+              </div>
+              <div class="dg-stage dg-stage-b" id="dgStageFrame" hidden>
+                <div class="dg-ground"></div>
+                <img class="dg-car dg-car-frame" src="../assets/damage-diagram/bmw-frame.webp" alt="" width="800" height="265" decoding="async">
+                <svg class="dg-leaders" viewBox="0 0 350 324" preserveAspectRatio="none" aria-hidden="true" id="dgLeaders"></svg>
+                <div class="dg-pins" id="dgPinsFrame"></div>
+              </div>
+            </div>
+            <div class="dg-legend" id="dgLegend"></div>
+            <div class="dg-sumrow">
+              <span class="dg-sumk" id="dgSumK">선택 <em>0건</em></span>
+              <span class="dg-sumchips" id="dgSumChips"></span>
+              <button type="button" class="dg-reset" id="dgReset">초기화</button>
+            </div>
+          </div>
 
           <div class="note-box">
             <div class="chip-label">에디션 모델 · 특이점 메모</div>
@@ -1909,7 +2094,7 @@ body.v2-modal-open{ overflow:hidden; }
 
           <div class="s3-b">
           <!-- 📸 필수 사진 8컷 촬영 가이드 · 업로드 + 필요 서류 안내 (build 20261229-newphoto02) · 실사 BMW 예시 8컷 WebP -->
-          <details class="photo-guide" id="photoGuide">
+          <details class="photo-guide" id="photoGuide" open>
             <summary class="pg-sum">
               <span class="pg-sic" aria-hidden="true">📸</span>
               <span class="pg-sh"><b>필수 사진 8컷 촬영 가이드</b><small>그림대로 찍어 첨부 · 문자로 안내</small></span>
@@ -2136,16 +2321,14 @@ body.v2-modal-open{ overflow:hidden; }
             <p class="fineprint">발송 전 담당자(전영진)에게 주소·수령 방식 확인 · 확인용 사본은 팩스(0504-376-3205) 또는 문자로 편하게 보내 주세요.</p>
           </div>
 
-          <div class="chip-label">마감 시간</div>
-          <div class="seg" id="deadlineSeg">
-            <button type="button" data-v="30분">30분</button>
-            <button type="button" data-v="2시간" class="on">2시간</button>
-            <button type="button" data-v="당일">당일</button>
+          <div class="rush-row">
+            <span class="quiet-note">기본 당일 회신</span>
+            <label class="chk-rush"><input type="checkbox" id="fRush"><span>급함 <em>가능하면 빨리 회신</em></span></label>
           </div>
 
           <div class="field" style="margin-top:12px">
-            <label for="fTarget">희망 시세 <span class="opt">선택</span></label>
-            <input id="fTarget" type="text" placeholder="예: 목표 3,300만 원" maxlength="60" autocomplete="off">
+            <label for="fTarget">고객 희망가 <span class="opt">선택</span></label>
+            <input id="fTarget" type="text" placeholder="선택 · 예: 타사 3,300만 원 받음 · 비워도 OK" maxlength="60" autocomplete="off">
           </div>
 
           <p class="formerr" id="formErr" hidden></p>
@@ -2163,6 +2346,10 @@ body.v2-modal-open{ overflow:hidden; }
         <h3>접수 완료!</h3>
         <p class="done-sub">차량 정보가 담당자에게 전달됐어요. 확인 후 회신 가격을 안내드립니다.</p>
         <div class="rec" id="doneRec"></div>
+        <details class="ack-preview" id="ackPreview">
+          <summary>발송 문구 미리보기 ▾</summary>
+          <p id="ackPreviewText"></p>
+        </details>
         <button type="button" class="btn soft" id="doneAckCopyBtn">고객 접수 안내 문자 복사</button>
         <button type="button" class="btn primary" id="doneCasesBtn">내 접수 보기</button>
         <button type="button" class="btn ghost" id="doneShareCardBtn">명함 보내기</button>
@@ -2490,6 +2677,7 @@ body.v2-modal-open{ overflow:hidden; }
   var CARD_SMS_TEXT = '안녕하세요, BMW 인천 BPS 전영진 과장입니다. 차량 트레이드인·매각 상담 편하게 연락 주세요. 010-4083-3205 (팩스 0504-376-3205)';
   var CARD_COPY_TEXT = '[전영진 · BMW · MINI BPS 과장]\n트레이드인 차량, 차량번호만 남겨 주시면 입찰부터 회신 가격까지 빠르고 정확하게 정리해 드립니다.\n010-4083-3205 · 팩스 0504-376-3205';
   var CASE_ACK_TEXT = '안녕하세요, 기존 차량 매각·트레이드인 확인 접수되었습니다. 담당자(BMW 인천 BPS 전영진 과장 · 010-4083-3205 · 팩스 0504-376-3205)가 확인 후 안내드리겠습니다.';
+  if ($('#ackPreviewText')) $('#ackPreviewText').textContent = CASE_ACK_TEXT;
 
   if (!FDP.isLive()) $('#modeBar').hidden = false;
 
@@ -2777,7 +2965,7 @@ body.v2-modal-open{ overflow:hidden; }
   var UPLOAD_SLOTS = ['자동차등록증', '사업자등록증', '리스·할부 정산서', '상환 스케줄표'];
 
   /* ───────── 상태 ───────── */
-  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '2시간', finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false, brandFilter: 'all', autoFill: { ext: false, int: false, trim: false, opt: false } };
+  var state = { step: 1, maxStep: 1, view: 'lookup', statuses: [], parts: [], deadline: '당일', urgent: false, diag: { tab: 'panel', panel: {}, frame: {} }, finType: '', files: {}, combo: { owner: '개인', fuel: '일반', finance: '현금(완납)' }, comboManual: false, lastPriceId: null, calcManual: false, brandFilter: 'all', autoFill: { ext: false, int: false, trim: false, opt: false } };
 
   /* ───────── 프로필 (fdp:sales:profile) ───────── */
   function getProfile() { var p = readJSON(PROF_KEY, null); return (p && typeof p === 'object' && p.name) ? p : null; }
@@ -3115,12 +3303,14 @@ body.v2-modal-open{ overflow:hidden; }
     $('#fEdition').value = hit.edition || '';
     $('#fSpecial').value = hit.special || '';
     $('#fTarget').value = hit.target || '';
-    state.statuses = Array.isArray(hit.statuses) ? hit.statuses.slice() : [];
-    state.parts = Array.isArray(hit.parts) ? hit.parts.slice() : [];
+    state.statuses = [];
+    state.parts = [];
+    state.diag = (hit.diag && typeof hit.diag === 'object') ? { tab: 'panel', panel: Object.assign({}, hit.diag.panel || {}), frame: Object.assign({}, hit.diag.frame || {}) } : { tab: 'panel', panel: {}, frame: {} };
+    state.urgent = !!hit.urgent;
+    if ($('#fRush')) $('#fRush').checked = !!hit.urgent;
     state.autoFill = { ext: !!hit.ext, int: !!hit.int, trim: !!hit.trim, opt: !!hit.options };
     renderChips();
     syncAttrChips();
-    setDeadline(hit.deadline || '2시간');
   }
   function applyEntry(e) {
     $('#fModel').value = e.model || '';
@@ -3232,56 +3422,182 @@ body.v2-modal-open{ overflow:hidden; }
     if (!fromHist) pushHistory(state.view, n);
   }
 
-  /* ───────── 칩 (사고·데미지) ───────── */
-  function renderChips() {
-    var sBox = $('#statusChips'), pBox = $('#partChips');
-    sBox.innerHTML = STATUS_CHIPS.map(function (v) {
-      return '<button type="button" class="chip' + (state.statuses.indexOf(v) >= 0 ? ' on' : '') + '" data-chip="status" data-v="' + FDP.esc(v) + '">' + FDP.esc(v) + '</button>';
-    }).join('');
-    pBox.innerHTML = PART_CHIPS.map(function (v) {
-      return '<button type="button" class="chip' + (state.parts.indexOf(v) >= 0 ? ' on' : '') + '" data-chip="part" data-v="' + FDP.esc(v) + '">' + FDP.esc(v) + '</button>';
-    }).join('');
+  /* ───────── 3단계 · BMW 5시리즈 CAD 도면 (외판 | 뼈대) — build 20261229-final01 ───────── */
+  var DG_PANEL = [
+    { id: 'frontBumper', nm: '앞범퍼', x: 175, y: 16, px: 175, py: 36, pa: 'c' },
+    { id: 'bonnet', nm: '보닛', x: 175, y: 64.8, px: 175, py: 86, pa: 'c' },
+    { id: 'fenderL', nm: '운전석 휀더', x: 115.4, y: 108.5, px: 108, py: 108.5, pa: 'l' },
+    { id: 'fenderR', nm: '조수석 휀더', x: 234.6, y: 108.5, px: 242, py: 108.5, pa: 'r' },
+    { id: 'doorFL', nm: '운전석 앞문', x: 117.8, y: 177.4, px: 110, py: 177.4, pa: 'l' },
+    { id: 'doorFR', nm: '조수석 앞문', x: 232.2, y: 177.4, px: 240, py: 177.4, pa: 'r' },
+    { id: 'roof', nm: '루프', x: 175, y: 215, px: 175, py: 237, pa: 'c' },
+    { id: 'doorRL', nm: '운전석 뒷문', x: 117.8, y: 245, px: 110, py: 245, pa: 'l' },
+    { id: 'doorRR', nm: '조수석 뒷문', x: 232.2, y: 245, px: 240, py: 245, pa: 'r' },
+    { id: 'quarterL', nm: '운전석 뒤휀다', x: 115.4, y: 288, px: 108, py: 288, pa: 'l' },
+    { id: 'quarterR', nm: '조수석 뒤휀다', x: 234.6, y: 288, px: 242, py: 288, pa: 'r' },
+    { id: 'trunk', nm: '트렁크', x: 175, y: 315, px: 175, py: 334, pa: 'c' }
+  ];
+  var DG_FRAME = [
+    { id: 'frontPanel', nm: '프론트패널', x: 33.9, y: 164.2, px: 52, py: 39 },
+    { id: 'pillar', nm: 'A·B·C필러', x: 193.7, y: 127, px: 194, py: 39 },
+    { id: 'rearPanel', nm: '리어패널', x: 330.7, y: 163.1, px: 298, py: 39 },
+    { id: 'sideMember', nm: '사이드멤버', x: 44.1, y: 182.2, px: 38, py: 260 },
+    { id: 'insidePanel', nm: '인사이드패널', x: 69.6, y: 150.1, px: 112, py: 260 },
+    { id: 'sideSill', nm: '사이드실', x: 151.2, y: 181.1, px: 190, py: 260 },
+    { id: 'trunkFloor', nm: '트렁크플로어', x: 290.6, y: 166.5, px: 290, py: 260 }
+  ];
+  var DG_LEADERS = [
+    [52, 49, 33.9, 164.2], [194, 49, 193.7, 127], [298, 49, 330.7, 163.1],
+    [38, 250, 44.1, 182.2], [112, 250, 69.6, 150.1], [190, 250, 151.2, 181.1], [290, 250, 290.6, 166.5]
+  ];
+  var DG_PCLS = ['', ' c-violet', ' c-amber', ' c-blue'];
+  var DG_PNM = ['', '덴트', '도색', '교환'];
+  var DG_PPILL = ['', ' p-violet', ' p-amber', ' p-blue'];
+  var DG_PSC = ['', ' vio', ' amb', ' blue'];
+  var DG_IC_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+  var DG_IC_BAD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 19.5h-19L12 3.5Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.1" r=".4" fill="currentColor"/></svg>';
+
+  function dgInit() {
+    if (!state.diag || typeof state.diag !== 'object') state.diag = { tab: 'panel', panel: {}, frame: {} };
+    if (!state.diag.panel || typeof state.diag.panel !== 'object') state.diag.panel = {};
+    if (!state.diag.frame || typeof state.diag.frame !== 'object') state.diag.frame = {};
+    if (state.diag.tab !== 'frame') state.diag.tab = 'panel';
   }
-  function toggleStatus(v) {
-    var arr = state.statuses;
-    var i = arr.indexOf(v);
-    if (i >= 0) { arr.splice(i, 1); }
-    else {
-      if (v === '무사고' || v === '미확인') {
-        state.statuses = [v];
-      } else {
-        state.statuses = arr.filter(function (x) { return x !== '무사고' && x !== '미확인'; });
-        state.statuses.push(v);
-      }
+  function dgFrameHits() { dgInit(); return DG_FRAME.filter(function (f) { return !!state.diag.frame[f.id]; }); }
+  function dgPanelHits() { dgInit(); return DG_PANEL.filter(function (p) { return (Number(state.diag.panel[p.id]) || 0) > 0; }); }
+  function dgPos(x, y, h) { return 'left:' + (x / 350 * 100).toFixed(2) + '%;top:' + (y / h * 100).toFixed(2) + '%;'; }
+  function dgPillPos(p, h) {
+    var t = p.pa === 'l' ? 'transform:translate(-100%,-50%);' : p.pa === 'r' ? 'transform:translate(0,-50%);' : 'transform:translate(-50%,-50%);';
+    return dgPos(p.px, p.py, h) + t;
+  }
+
+  function dgSummaryText() {
+    var fHits = dgFrameHits(), pHits = dgPanelHits();
+    var bits = [];
+    if (fHits.length) bits.push('뼈대 사고: ' + fHits.map(function (f) { return f.nm; }).join(', '));
+    var g = { 1: [], 2: [], 3: [] };
+    pHits.forEach(function (p) { g[Number(state.diag.panel[p.id])].push(p.nm); });
+    if (g[3].length) bits.push('교환: ' + g[3].join(', '));
+    if (g[2].length) bits.push('도색: ' + g[2].join(', '));
+    if (g[1].length) bits.push('덴트: ' + g[1].join(', '));
+    return bits.join(' · ');
+  }
+
+  function renderDiag() {
+    dgInit();
+    var root = $('#damageDiagram'); if (!root) return;
+    var tab = state.diag.tab;
+    var fHits = dgFrameHits(), pHits = dgPanelHits();
+    var bad = fHits.length > 0;
+
+    $$('#damageDiagram .dg-tab').forEach(function (b) {
+      var on = b.getAttribute('data-dg-tab') === tab;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    /* automatic verdict badge */
+    var v = $('#dgVerdict');
+    v.className = 'dg-verdict ' + (bad ? 'bad' : 'ok');
+    var cnt = { 1: 0, 2: 0, 3: 0 };
+    pHits.forEach(function (p) { cnt[Number(state.diag.panel[p.id])] += 1; });
+    var vsub = bad
+      ? ('뼈대 사고 ' + fHits.length + '건 · ' + fHits.map(function (f) { return f.nm; }).join(', ') + ' — 뼈대 손상 시 자동 사고차')
+      : ('외판 교환 ' + cnt[3] + ' · 도색 ' + cnt[2] + ' · 덴트 ' + cnt[1] + ' · 뼈대 손상 0건');
+    v.innerHTML = '<span class="dg-vic" aria-hidden="true">' + (bad ? DG_IC_BAD : DG_IC_OK) + '</span>'
+      + '<span class="dg-vtx"><b>' + (bad ? '사고차 판정 (뼈대 손상)' : '무사고 (단순교환만)') + '</b><small>' + FDP.esc(vsub) + '</small></span>'
+      + '<span class="dg-vauto"><span>자동 판정</span><i>뼈대 탭 기준</i></span>';
+
+    /* stage visibility + head */
+    var stP = $('#dgStagePanel'), stF = $('#dgStageFrame');
+    if (stP) stP.hidden = tab !== 'panel';
+    if (stF) stF.hidden = tab !== 'frame';
+    if ($('#dgCheadT')) $('#dgCheadT').innerHTML = tab === 'panel' ? '<i></i>외판 도면 · 단순교환' : '<i class="red"></i>뼈대 도면 · 사고유무';
+    if ($('#dgCheadS')) $('#dgCheadS').textContent = tab === 'panel' ? '12부위 · 위에서 본 모습' : '7부위 · 측면 투시';
+
+    /* panel pins */
+    var pinP = $('#dgPinsPanel');
+    if (pinP) {
+      var hP = '';
+      DG_PANEL.forEach(function (p) {
+        var st = Number(state.diag.panel[p.id]) || 0;
+        var cls = st === 0 ? ' c-slate' : DG_PCLS[st];
+        hP += '<button type="button" class="dg-pin' + cls + (st ? ' on' : '') + '" data-dg-kind="panel" data-dg-id="' + p.id + '" style="' + dgPos(p.x, p.y, 348) + '" aria-label="' + FDP.esc(p.nm) + ' · ' + (st ? DG_PNM[st] : '정상') + '" aria-pressed="' + (st ? 'true' : 'false') + '"><span class="dg-dot"></span></button>';
+        if (st > 0) {
+          hP += '<button type="button" class="dg-pill' + DG_PPILL[st] + ' sm" data-dg-kind="panel" data-dg-id="' + p.id + '" style="' + dgPillPos(p, 348) + '" tabindex="-1"><i></i><b>' + FDP.esc(p.nm) + '</b><em>' + DG_PNM[st] + '</em></button>';
+        }
+      });
+      pinP.innerHTML = hP;
     }
-    renderChips();
+
+    /* frame pins + labels + leaders */
+    var pinF = $('#dgPinsFrame');
+    if (pinF) {
+      var hF = '';
+      DG_FRAME.forEach(function (f, i) {
+        var on = !!state.diag.frame[f.id];
+        hF += '<button type="button" class="dg-pin dg-sm' + (on ? ' c-red' : ' c-slate') + (on ? ' on' : '') + '" data-dg-kind="frame" data-dg-id="' + f.id + '" style="' + dgPos(f.x, f.y, 324) + '" aria-label="' + FDP.esc(f.nm) + ' · ' + (on ? '사고' : '정상') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="dg-dot"></span></button>';
+        hF += '<button type="button" class="dg-pill ' + (on ? 'red' : 'slate') + '" data-dg-kind="frame" data-dg-id="' + f.id + '" style="' + dgPos(f.px, f.py, 324) + 'transform:translate(-50%,-50%);"><b>' + FDP.esc(f.nm) + '</b>' + (on ? '<em>· 사고</em>' : '') + '</button>';
+      });
+      pinF.innerHTML = hF;
+    }
+    var lv = $('#dgLeaders');
+    if (lv) {
+      lv.innerHTML = DG_LEADERS.map(function (l, i) {
+        var on = !!state.diag.frame[DG_FRAME[i].id];
+        return '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke="' + (on ? '#DC2626' : '#94A3B8') + '" stroke-opacity="' + (on ? '.75' : '.7') + '"/>';
+      }).join('');
+    }
+
+    /* legend */
+    var lg = $('#dgLegend');
+    if (lg) {
+      lg.innerHTML = tab === 'panel'
+        ? '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp d"><i></i>덴트</span><span class="dg-lgp p"><i></i>도색</span><span class="dg-lgp s"><i></i>교환</span><span class="dg-lghint">탭 = 정상→덴트→도색→교환</span>'
+        : '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp x"><i></i>사고 (뼈대 손상)</span><span class="dg-lghint">탭 = 사고 표시 / 해제</span>';
+    }
+
+    /* summary chips */
+    var sk = $('#dgSumK'), sc = $('#dgSumChips');
+    var total = pHits.length + fHits.length;
+    if (sk) sk.innerHTML = '선택 <em>' + total + '건</em>';
+    if (sc) {
+      var chips = '';
+      pHits.forEach(function (p) { var st = Number(state.diag.panel[p.id]); chips += '<span class="dg-sc' + DG_PSC[st] + '"><b>' + FDP.esc(p.nm) + '</b>(' + DG_PNM[st] + ')</span>'; });
+      fHits.forEach(function (f) { chips += '<span class="dg-sc red"><b>' + FDP.esc(f.nm) + '</b>(사고)</span>'; });
+      sc.innerHTML = chips || '<span class="dg-none">선택된 부위 없음 · 도면의 점을 탭하세요</span>';
+    }
+  }
+
+  function dgCycle(kind, id) {
+    dgInit();
+    if (kind === 'frame') {
+      if (state.diag.frame[id]) delete state.diag.frame[id]; else state.diag.frame[id] = 1;
+    } else {
+      var n = (Number(state.diag.panel[id]) || 0);
+      n = (n + 1) % 4;
+      if (n === 0) delete state.diag.panel[id]; else state.diag.panel[id] = n;
+    }
+    renderDiag();
     refreshEval();
   }
-  function togglePart(v) {
-    var i = state.parts.indexOf(v);
-    if (i >= 0) state.parts.splice(i, 1); else state.parts.push(v);
-    renderChips();
-    refreshEval();
-  }
-  function setDeadline(v) {
-    state.deadline = v;
-    $$('#deadlineSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
-  }
+
+  function renderChips() { renderDiag(); }
 
   /* ───────── 직렬화 (기존 submit_listing 필드에 100% 담기) ───────── */
   function buildAccident() {
     var ins = $('#fInsurance').value;
-    var st = state.statuses.filter(function (x) { return x !== '무사고'; });
+    var fHits = dgFrameHits(), pHits = dgPanelHits();
     var out = '';
-    if (state.statuses.indexOf('무사고') >= 0) out = '무사고';
-    else if (st.length || state.parts.length) {
-      var sp = state.parts.join(', ');
-      if (st.length && sp) out = st.join('/') + ' · ' + sp;
-      else if (st.length) out = st.join('/');
-      else out = '부위: ' + sp;
-    } else if (ins) {
-      out = ins;
-    }
+    var g = { 1: [], 2: [], 3: [] };
+    pHits.forEach(function (p) { g[Number(state.diag.panel[p.id])].push(p.nm); });
+    var pp = [];
+    if (g[3].length) pp.push('교환 ' + g[3].join(','));
+    if (g[2].length) pp.push('도색 ' + g[2].join(','));
+    if (g[1].length) pp.push('덴트 ' + g[1].join(','));
+    if (fHits.length) out = '뼈대 사고(' + fHits.map(function (f) { return f.nm; }).join(', ') + ')' + (pp.length ? ' · ' + pp.join(' · ') : '');
+    else if (pp.length) out = '무사고 · ' + pp.join(' · ');
+    else if (ins) out = ins;
+    else out = '무사고';
     return clamp(out, 80);
   }
   function buildColor() {
@@ -3313,8 +3629,8 @@ body.v2-modal-open{ overflow:hidden; }
     else if (info.plateRaw) tn.push('차량번호 ' + info.plateRaw);
     if (prevKm) tn.push('이전 ' + fmtNum(prevKm) + 'km');
     if (cls.label) tn.push(cls.label);
-    if (target) tn.push('희망 ' + target);
-    tn.push('마감 ' + state.deadline);
+    if (target) tn.push('고객 희망가 ' + target);
+    tn.push(state.urgent ? '회신 급함' : '기본 당일 회신');
     var targetNote = clamp(tn.join(' · '), 200);
 
     var custName = $('#fCustName').value.trim();
@@ -3344,6 +3660,8 @@ body.v2-modal-open{ overflow:hidden; }
     if (orgText) memoParts.push(orgText);
     // 고객 정보는 오직 memo에만 저장 — 상사 API(listingForDealer_)가 memo를 제거하므로 상사 화면에 노출되지 않음
     if (custName || custPhone) memoParts.push('고객: ' + [custName, custPhone].filter(Boolean).join(' / '));
+    var dgSum = dgSummaryText();
+    if (dgSum) memoParts.push('[손상 도면] ' + dgSum);
     memoParts.push(docSummary());
     var photoSum = photoSummary();
     if (photoSum) memoParts.push(photoSum);
@@ -3470,18 +3788,18 @@ body.v2-modal-open{ overflow:hidden; }
         plate: info.plateRaw, vin: info.vin,
         model: info.model, trim: info.trim, year: payload.year_month,
         km: kmv, fuel: payload.fuel, ext: $('#fExt').value.trim(), int: $('#fInt').value.trim(),
-        insurance: payload.options, statuses: state.statuses.slice(), parts: state.parts.slice(),
+        insurance: payload.options, statuses: [], parts: [],
         edition: $('#fEdition').value.trim(), special: $('#fSpecial').value.trim(), target: $('#fTarget').value.trim(),
-        deadline: state.deadline, cls: cls.label, status: 'open', reply: ''
+        deadline: state.urgent ? '급함' : '기본 당일', urgent: !!state.urgent, diag: { panel: Object.assign({}, state.diag.panel), frame: Object.assign({}, state.diag.frame) }, cls: cls.label, status: 'open', reply: ''
       };
       addCase(caseRec);
       // lookup cache: next time this plate fills everything
       var cacheVal = {
         model: info.model, trim: info.trim, year: payload.year_month, fuel: payload.fuel,
         ext: $('#fExt').value.trim(), int: $('#fInt').value.trim(), options: $('#fOptions').value.trim(), insurance: $('#fInsurance').value,
-        km: kmv, statuses: state.statuses.slice(), parts: state.parts.slice(),
+        km: kmv, statuses: [], parts: [],
         edition: $('#fEdition').value.trim(), special: $('#fSpecial').value.trim(), target: $('#fTarget').value.trim(),
-        deadline: state.deadline, savedAt: caseRec.at
+        urgent: !!state.urgent, diag: { panel: Object.assign({}, state.diag.panel), frame: Object.assign({}, state.diag.frame) }, deadline: state.urgent ? '급함' : '기본 당일', savedAt: caseRec.at
       };
       if (info.key) putCache(info.key, cacheVal);
       renderDone(rec, payload);
@@ -3510,8 +3828,9 @@ body.v2-modal-open{ overflow:hidden; }
     html += recRow('결제 · 금융', finTypeLabel() || '미확인');
     html += recRow('첨부서류', docSummary());
     html += recRow('첨부사진', photoSummary());
-    html += recRow('희망 시세', $('#fTarget').value.trim());
-    html += recRow('마감 시간', state.deadline);
+    html += recRow('손상 도면', dgSummaryText() || '선택 없음 (무사고)');
+    html += recRow('고객 희망가', $('#fTarget').value.trim());
+    html += recRow('회신', state.urgent ? '급함 요청' : '기본 당일 회신');
     html += recRow('작성자', [payload.submitter_name, payload.submitter_phone].filter(Boolean).join(' · '));
     html += '<div class="rec-id">접수번호 <code>' + FDP.esc(rec.id || '—') + '</code></div>';
     if (!FDP.isLive()) html += '<div class="rec-id">미리보기 저장됨 · 이 기기 브라우저에만 저장</div>';
@@ -3533,13 +3852,14 @@ body.v2-modal-open{ overflow:hidden; }
     showErr('');
     hideLookupMsg();
     state.statuses = []; state.parts = [];
+    state.diag = { tab: 'panel', panel: {}, frame: {} }; state.urgent = false;
+    if ($('#fRush')) $('#fRush').checked = false;
     state.finType = ''; state.lastPriceId = null; state.calcManual = false;
     state.autoFill = { ext: false, int: false, trim: false, opt: false };
     state.brandFilter = 'all';
     renderFinType();
     clearUploads();
     clearPhotos();
-    setDeadline('2시간');
     renderChips();
     renderBrandFilter();
     renderModelChips(true);
@@ -4262,18 +4582,20 @@ body.v2-modal-open{ overflow:hidden; }
     goStep(3);
   });
 
-  // Step 3 chips
-  $('#statusChips').addEventListener('click', function (ev) {
-    var b = ev.target.closest('.chip'); if (!b) return;
-    toggleStatus(b.getAttribute('data-v'));
-  });
-  $('#partChips').addEventListener('click', function (ev) {
-    var b = ev.target.closest('.chip'); if (!b) return;
-    togglePart(b.getAttribute('data-v'));
-  });
-  $('#deadlineSeg').addEventListener('click', function (ev) {
-    var b = ev.target.closest('button'); if (!b) return;
-    setDeadline(b.getAttribute('data-v'));
+  // Step 3 · CAD 도면 (외판 | 뼈대)
+  var dgRoot = $('#damageDiagram');
+  if (dgRoot) {
+    dgRoot.addEventListener('click', function (ev) {
+      var tabBtn = ev.target.closest('.dg-tab');
+      if (tabBtn) { dgInit(); state.diag.tab = tabBtn.getAttribute('data-dg-tab') === 'frame' ? 'frame' : 'panel'; renderDiag(); return; }
+      var rs = ev.target.closest('#dgReset');
+      if (rs) { state.diag = { tab: state.diag.tab, panel: {}, frame: {} }; renderDiag(); refreshEval(); return; }
+      var hit = ev.target.closest('[data-dg-kind]');
+      if (hit) { dgCycle(hit.getAttribute('data-dg-kind'), hit.getAttribute('data-dg-id')); return; }
+    });
+  }
+  if ($('#fRush')) $('#fRush').addEventListener('change', function () {
+    state.urgent = !!this.checked; state.deadline = this.checked ? '급함' : '기본 당일';
   });
   ['#fEdition', '#fSpecial', '#fOptions'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', refreshEval); });
   // 핵심 속성 입력칸은 항상 100% 직접 수정 가능 — 입력할 때마다 칩 하이라이트·자동입력 힌트 동기화
@@ -4487,7 +4809,7 @@ body.v2-modal-open{ overflow:hidden; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-newv2';
+  var BUILD = '20261229-final01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

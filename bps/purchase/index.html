@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-bundle01">
+<html lang="ko" data-wide data-build="20261229-final01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1821,6 +1821,157 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 .rfbody .list-head{ margin-top:2px; }
 @media (max-width:400px){ .rfd{ font-size:10.5px; } }
 </style>
+<style id="final01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 final01 · bps/purchase
+   ① 매입 히어로 모바일 = 솔리드 네이비 + 좌측 카피 + 우측 선명 쇼룸 썸네일
+   ② 사고·손상 부위 CAD 도면 (외판 | 뼈대) — bps/new 와 동일 컴포넌트
+   ③ 보험 사고이력 상세 (사고일 · 구분 · 부품·공임·도장 · 총액)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── ① 매입 히어로 모바일 다크 배너 ───────── */
+.nv-head{ display:flex; align-items:center; gap:14px; min-width:0; }
+.nv-head-copy{ min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:11px; }
+.nv-thumb{ display:none; }
+@media (max-width:720px){
+  .s1-navy{ background:linear-gradient(145deg,#0B1628 0%,#11223D 100%); }
+  .s1-navy::before, .s1-navy::after{ display:none !important; }
+  .nv-head{ gap:11px; }
+  .nv-head-copy{ gap:8px; }
+  .nv-thumb{ display:block; flex:none; width:102px; height:70px; border-radius:12px; object-fit:cover; object-position:55% 62%;
+    border:1px solid rgba(255,255,255,.24); box-shadow:0 10px 22px -14px rgba(0,0,0,.55); background:#0B1F3A; }
+  .nv-title{ font-size:23px; }
+  .nv-sub{ margin-top:-4px; }
+  .nv-top{ gap:6px; flex-wrap:nowrap; }
+  .nv-kicker{ white-space:nowrap; font-size:11px; }
+  .nv-brand{ display:none; }
+}
+
+/* ───────── ② CAD 도면 (bps/new 공유) ───────── */
+.dg-wrap{ display:flex; flex-direction:column; gap:7px; }
+.dg-tabs2{ display:grid; grid-template-columns:1fr 1fr; background:#E9EEF5; border:1px solid #DCE4EE; border-radius:14px; padding:3px; gap:3px; }
+.dg-tab{ height:42px; border-radius:11px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.12; background:transparent; border:0; }
+.dg-tab b{ font-size:13.5px; font-weight:840; letter-spacing:-.02em; color:#64748B; }
+.dg-tab small{ font-size:9px; font-weight:750; color:#94A3B8; margin-top:1px; letter-spacing:-.01em; }
+.dg-tab.on{ background:#0B1F3A; box-shadow:0 8px 16px -10px rgba(11,31,58,.65); }
+.dg-tab.on b{ color:#fff; }
+.dg-tab.on small{ color:#A9BCD4; }
+.dg-verdict{ display:flex; align-items:center; gap:9px; border-radius:13px; padding:8px 10px; }
+.dg-verdict.ok{ background:#ECFDF5; border:1px solid #A7F3D0; }
+.dg-verdict.bad{ background:#FEF2F2; border:1px solid #FECACA; }
+.dg-vic{ width:29px; height:29px; border-radius:9px; display:grid; place-items:center; flex:none; background:#047857; color:#fff; }
+.dg-verdict.bad .dg-vic{ background:#DC2626; }
+.dg-vtx{ min-width:0; }
+.dg-vtx b{ display:block; font-size:14px; font-weight:850; letter-spacing:-.025em; line-height:1.2; color:#065F46; }
+.dg-verdict.bad .dg-vtx b{ color:#991B1B; }
+.dg-vtx small{ display:block; margin-top:1px; font-size:9.5px; font-weight:650; letter-spacing:-.015em; color:#047857; }
+.dg-verdict.bad .dg-vtx small{ color:#B91C1C; }
+.dg-vauto{ margin-left:auto; flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; }
+.dg-vauto span{ font-size:8px; font-weight:800; letter-spacing:.02em; padding:3px 7px; border-radius:999px; background:#fff; color:#047857; border:1px solid #A7F3D0; white-space:nowrap; }
+.dg-verdict.bad .dg-vauto span{ color:#B91C1C; border-color:#FECACA; }
+.dg-vauto i{ font-style:normal; font-size:7.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-card{ background:#FFFFFF; border:1px solid #E4E9F1; border-radius:18px; padding:5px 6px 6px; box-shadow:0 1px 2px rgba(15,23,42,.03), 0 14px 30px -26px rgba(15,23,42,.28); display:flex; flex-direction:column; }
+.dg-chead{ height:20px; display:flex; align-items:center; justify-content:space-between; padding:0 6px; flex:none; }
+.dg-chead b{ font-size:9.5px; font-weight:820; color:#475569; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; }
+.dg-chead b i{ width:5px; height:5px; border-radius:50%; background:#2563EB; }
+.dg-chead b i.red{ background:#DC2626; }
+.dg-chead span{ font-size:8.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-stage{ position:relative; width:100%; max-width:350px; margin:0 auto; flex:none; user-select:none; }
+.dg-stage-a{ aspect-ratio:350 / 348; }
+.dg-stage-b{ aspect-ratio:350 / 324; }
+.dg-orient{ position:absolute; top:3.2%; font-size:8.5px; font-weight:760; color:#9AA8BA; letter-spacing:-.005em; }
+.dg-orient.l{ left:1%; }
+.dg-orient.r{ right:1%; }
+.dg-ground{ position:absolute; left:8.5%; right:8.5%; top:62.2%; height:1px; background:linear-gradient(90deg,rgba(148,163,184,0),#D5DDE8 12%,#D5DDE8 88%,rgba(148,163,184,0)); }
+.dg-car{ position:absolute; pointer-events:none; user-select:none; display:block; height:auto; }
+.dg-car-top{ left:26.66%; top:1.72%; width:46.69%; }
+.dg-car-frame{ left:1.43%; top:28.40%; width:97.14%; }
+.dg-leaders{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.dg-leaders line{ fill:none; stroke-width:1; stroke-linecap:round; }
+.dg-pins{ position:absolute; inset:0; }
+.dg-pin{ position:absolute; width:28px; height:28px; margin:-14px 0 0 -14px; display:grid; place-items:center; z-index:4; padding:0; border:0; background:transparent; border-radius:50%; }
+.dg-dot{ width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--c); box-shadow:0 0 0 5px var(--h), 0 2px 5px rgba(15,23,42,.16); position:relative; display:block; }
+.dg-dot::after{ content:''; position:absolute; left:50%; top:50%; width:4px; height:4px; transform:translate(-50%,-50%); border-radius:50%; background:var(--c); }
+.dg-pin.dg-sm .dg-dot{ width:11px; height:11px; border-width:1.8px; box-shadow:0 0 0 4px var(--h), 0 1px 4px rgba(15,23,42,.14); }
+.dg-pin.c-slate{ --c:#64748B; --h:rgba(100,116,139,.14); }
+.dg-pin.c-violet{ --c:#6D28D9; --h:rgba(109,40,217,.15); }
+.dg-pin.c-amber{ --c:#D97706; --h:rgba(217,119,6,.16); }
+.dg-pin.c-blue{ --c:#2563EB; --h:rgba(37,99,235,.14); }
+.dg-pin.c-red{ --c:#DC2626; --h:rgba(220,38,38,.18); }
+.dg-pin.on .dg-dot{ width:14px; height:14px; }
+.dg-pill{ position:absolute; display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px 0 7px; border-radius:999px; font-size:9.2px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; background:rgba(255,255,255,.95); border:1px solid #E2E8F0; color:#334155; box-shadow:0 2px 6px -2px rgba(15,23,42,.14); z-index:5; }
+.dg-pill i{ width:6px; height:6px; border-radius:50%; background:var(--c); flex:none; }
+.dg-pill b{ font-weight:830; color:#0F172A; }
+.dg-pill em{ font-style:normal; font-weight:850; color:var(--c); }
+.dg-pill.sm{ height:20px; font-size:9px; padding:0 8px 0 6px; }
+.dg-pill.p-violet{ --c:#6D28D9; background:#F8F5FF; border-color:#DDD6FE; }
+.dg-pill.p-violet b{ color:#36216E; }
+.dg-pill.p-amber{ --c:#D97706; background:#FFFBF2; border-color:#FCD9A0; }
+.dg-pill.p-amber b{ color:#5B3A0B; }
+.dg-pill.p-blue{ --c:#2563EB; background:#F4F9FF; border-color:#BFDBFE; }
+.dg-pill.p-blue b{ color:#17336B; }
+.dg-pill.slate{ --c:#64748B; background:#FFFFFF; border-color:#DDE4EE; height:20px; padding:0 8px; font-size:9.2px; font-weight:770; color:#475569; }
+.dg-pill.slate b{ font-weight:800; color:#475569; }
+.dg-pill.red{ --c:#DC2626; background:#FEF3F2; border-color:#FECACA; height:20px; padding:0 8px; font-size:9.2px; font-weight:800; color:#991B1B; }
+.dg-pill.red b{ color:#991B1B; }
+.dg-legend{ display:flex; align-items:center; gap:4px; padding:0 1px; flex-wrap:wrap; }
+.dg-lgp{ display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px 0 6px; border-radius:999px; font-size:10px; font-weight:780; border:1px solid #CBD5E1; background:#fff; color:#475569; white-space:nowrap; }
+.dg-lgp i{ width:8px; height:8px; border-radius:50%; flex:none; }
+.dg-lgp.n i{ background:#fff; border:1.5px solid #94A3B8; }
+.dg-lgp.d{ background:#F7F4FF; border-color:#C4B5FD; color:#5B21B6; }
+.dg-lgp.d i{ background:#6D28D9; }
+.dg-lgp.p{ background:#FFFBEB; border-color:#FCD34D; color:#92400E; }
+.dg-lgp.p i{ background:#D97706; }
+.dg-lgp.s{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.dg-lgp.s i{ background:#2563EB; }
+.dg-lgp.x{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.dg-lgp.x i{ background:#DC2626; }
+.dg-lghint{ margin-left:auto; font-size:8.5px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+.dg-sumrow{ display:flex; align-items:center; gap:5px; background:#fff; border:1px solid #E2E8F0; border-radius:13px; padding:6px 7px 6px 10px; min-height:42px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.dg-sumk{ font-size:10px; font-weight:840; color:#0B1F3A; white-space:nowrap; flex:none; }
+.dg-sumk em{ font-style:normal; color:#1D4ED8; }
+.dg-sumchips{ display:flex; flex-wrap:wrap; gap:4px; min-width:0; flex:1; }
+.dg-none{ font-size:9.5px; font-weight:600; color:#94A3B8; }
+.dg-sc{ display:inline-flex; align-items:center; white-space:nowrap; font-size:9.2px; font-weight:740; padding:3px 6px; border-radius:7px; border:1px solid; letter-spacing:-.02em; }
+.dg-sc b{ font-weight:840; }
+.dg-sc.blue{ background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+.dg-sc.amb{ background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+.dg-sc.vio{ background:#F5F3FF; border-color:#DDD6FE; color:#5B21B6; }
+.dg-sc.red{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.dg-reset{ flex:none; font-size:9.5px; font-weight:820; color:#475569; border:1px solid #E2E8F0; background:#F8FAFC; border-radius:8px; padding:5px 8px; white-space:nowrap; }
+.dg-copybtn{ width:100%; }
+
+/* ───────── ③ 보험 사고이력 상세 ───────── */
+.claim-history{ margin:2px 0 8px; }
+.ch-table{ border:1px solid #E2E8F0; border-radius:12px; overflow:hidden; background:#fff; }
+.ch-row{ display:grid; grid-template-columns:86px 76px 1fr 70px; align-items:center; gap:6px; padding:7px 9px; border-top:1px solid #EEF2F6; font-size:11.5px; font-weight:600; color:#334155; }
+.ch-row:first-child{ border-top:0; }
+.ch-row.ch-head{ background:#F8FAFC; font-size:10.5px; font-weight:800; color:#64748B; letter-spacing:.01em; }
+.ch-row .ch-date{ font-family:'Inter Tight','Pretendard',sans-serif; font-weight:800; color:#0F172A; letter-spacing:-.01em; white-space:nowrap; }
+.ch-type{ display:inline-flex; align-items:center; justify-content:center; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:800; white-space:nowrap; }
+.ch-type.self{ background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA; }
+.ch-type.other{ background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; }
+.ch-amt{ font-size:10.5px; color:#475569; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ch-amt b{ font-weight:800; color:#0F172A; }
+.ch-total{ text-align:right; font-weight:850; color:#0F172A; white-space:nowrap; }
+.ch-row.ch-sum{ background:#F8FAFC; font-weight:800; color:#0B1F3A; }
+.ch-note{ margin:5px 2px 0; font-size:10px; font-weight:600; color:#94A3B8; line-height:1.45; }
+.ch-empty{ padding:10px; font-size:11.5px; color:#64748B; }
+.lk-claims{ margin-top:4px; font-size:11px; font-weight:700; color:#475569; }
+.lk-claims b{ color:#0F172A; }
+.lk-claims .ch-type{ margin:0 2px; }
+@media (max-width:520px){
+  .ch-row{ grid-template-columns:1fr auto; grid-template-areas:"a d" "b c"; row-gap:3px; column-gap:8px; padding:8px 10px; }
+  .ch-row > *:nth-child(1){ grid-area:a; }
+  .ch-row > *:nth-child(2){ grid-area:b; justify-self:start; }
+  .ch-row > *:nth-child(3){ grid-area:c; justify-self:end; text-align:right; }
+  .ch-row > *:nth-child(4){ grid-area:d; justify-self:end; }
+  .ch-row.ch-head{ display:none; }
+  .ch-row.ch-sum{ background:#F8FAFC; }
+  .ch-row.ch-sum > *:nth-child(1){ font-weight:850; color:#0B1F3A; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1873,12 +2024,17 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
         <div class="ct"><span class="ceyebrow">VEHICLE LOOKUP</span><h2>차량번호 · 차대번호(VIN) 조회</h2></div>
       </div>
       <section class="s1-navy" id="s1Hero" aria-label="차량번호 조회">
-        <div class="nv-top">
-          <span class="nv-kicker"><i></i>차량번호 조회</span>
-          <span class="nv-brand">DANIEL'S BMW · MINI BPS</span>
+        <div class="nv-head">
+          <div class="nv-head-copy">
+            <div class="nv-top">
+              <span class="nv-kicker"><i></i>차량번호 조회</span>
+              <span class="nv-brand">DANIEL'S BMW · MINI BPS</span>
+            </div>
+            <h2 class="nv-title">번호 하나로 매입 판정</h2>
+            <p class="nv-sub">시세 · 이력 · 원부 · 환수까지 3초</p>
+          </div>
+          <img class="nv-thumb" src="../assets/branch-incheon.webp" alt="인천 BPS 전시장 쇼룸" width="104" height="70" loading="eager" decoding="async">
         </div>
-        <h2 class="nv-title">번호 하나로 매입 판정</h2>
-        <p class="nv-sub">시세 · 이력 · 원부 · 환수까지 3초</p>
         <div class="nv-plate">
           <input id="s1Plate" class="plate-ctl" type="text" maxlength="12" placeholder="예: 12가 3456" autocomplete="off" spellcheck="false" aria-label="조회할 차량번호">
         </div>
@@ -2668,7 +2824,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
               <label class="fld"><span class="fld-l">신차직원명</span>
                 <input id="cstStaffName" class="ctl" type="text" maxlength="30" data-contact="staffName" placeholder="예: 김신차" autocomplete="off"></label>
               <label class="fld"><span class="fld-l">지점 / 팀</span>
-                <input id="cstStaffBranch" class="ctl" type="text" maxlength="30" data-contact="staffBranch" placeholder="예: 송도전시장 2팀" autocomplete="off"></label>
+                <input id="cstStaffBranch" class="ctl" type="text" maxlength="30" data-contact="staffBranch" placeholder="예: 인천 BPS 2팀" autocomplete="off"></label>
             </div>
             <div class="grid-2 mt">
               <label class="fld"><span class="fld-l">신차직원 연락처</span>
@@ -3022,6 +3178,46 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
               </div>
             </details>
 
+            <!-- 사고·손상 부위 도면 (외판 | 뼈대) -->
+            <details class="acc" id="accDiag">
+              <summary class="acc-head">
+                <span class="acc-t"><svg class="ic" aria-hidden="true"><use href="#ic-hist"></use></svg><span><b class="acc-tt">사고 · 손상 부위 도면 <span class="tag" data-tag="diag">직접 입력</span></b><em class="acc-te">외판 | 뼈대 · 도면의 점을 탭해 입력</em></span></span>
+                <span class="acc-r"><b id="dgAccCnt">0</b>건<svg class="ic chev" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+              </summary>
+              <div class="acc-body">
+                <div class="dg-wrap" id="damageDiagram">
+                  <div class="dg-tabs2" role="tablist" aria-label="도면 구분">
+                    <button type="button" class="dg-tab on" data-dg-tab="panel" role="tab" aria-selected="true"><b>외판</b><small>단순교환</small></button>
+                    <button type="button" class="dg-tab" data-dg-tab="frame" role="tab" aria-selected="false"><b>뼈대</b><small>사고유무</small></button>
+                  </div>
+                  <div class="dg-verdict ok" id="dgVerdict" role="status" aria-live="polite"></div>
+                  <div class="dg-card">
+                    <div class="dg-chead"><b id="dgCheadT"><i></i>외판 도면 · 단순교환</b><span id="dgCheadS">12부위 · 위에서 본 모습</span></div>
+                    <div class="dg-stage dg-stage-a" id="dgStagePanel">
+                      <div class="dg-orient l">운전석 (좌)</div>
+                      <div class="dg-orient r">조수석 (우)</div>
+                      <img class="dg-car dg-car-top" src="../assets/damage-diagram/bmw-top.webp" alt="" width="400" height="822" loading="lazy" decoding="async">
+                      <div class="dg-pins" id="dgPinsPanel"></div>
+                    </div>
+                    <div class="dg-stage dg-stage-b" id="dgStageFrame" hidden>
+                      <div class="dg-ground"></div>
+                      <img class="dg-car dg-car-frame" src="../assets/damage-diagram/bmw-frame.webp" alt="" width="800" height="265" loading="lazy" decoding="async">
+                      <svg class="dg-leaders" viewBox="0 0 350 324" preserveAspectRatio="none" aria-hidden="true" id="dgLeaders"></svg>
+                      <div class="dg-pins" id="dgPinsFrame"></div>
+                    </div>
+                  </div>
+                  <div class="dg-legend" id="dgLegend"></div>
+                  <div class="dg-sumrow">
+                    <span class="dg-sumk" id="dgSumK">선택 <em>0건</em></span>
+                    <span class="dg-sumchips" id="dgSumChips"></span>
+                    <button type="button" class="dg-reset" id="dgReset">초기화</button>
+                  </div>
+                  <button type="button" class="btn ghost sm dg-copybtn" id="dgCopyBtn"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>손상 도면 요약 복사</button>
+                  <p class="hint tight">도면 입력은 참고용 · 실제 감가·수리비는 상품화·수리비와 이력 감가 항목에서 조정합니다.</p>
+                </div>
+              </div>
+            </details>
+
             <!-- 이력 감가 -->
             <details class="acc" id="accHist">
               <summary class="acc-head">
@@ -3030,6 +3226,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
               </summary>
               <div class="acc-body">
                 <div class="sub-head"><span>카히스토리 · 보험 사고이력</span><span class="sec-note">보험개발원</span></div>
+                <div class="claim-history" id="claimHistory" aria-live="polite"></div>
                 <div class="chk-list" id="histCar"></div>
                 <div class="sub-head"><span>자동차365 · 성능·정비·압류·소유자</span><span class="sec-note">국토교통부</span></div>
                 <div class="chk-list" id="histAuto"></div>
@@ -3884,7 +4081,7 @@ var SS = {
 var FUELS = ['가솔린','디젤','하이브리드','전기차','PHEV','수소'];
 var BRAND_GROUPS = [
   { label:'국산', items:['현대','기아','제네시스','르노코리아','KG모빌리티','쉐보레'] },
-  { label:'수입', items:['BMW','MINI','메르세데스-벤츠','아우디','폭스바겐','포르쉐','볼보','폴스타','랜드로버','푸조','지프','테슬라','포드','렉서스','토요타','혼다','BYD'] }
+  { label:'수입', items:['BMW','MINI','메르세데스-벤츠','아우디','폭스바겐','포르쉐','볼보','폴스타','랜드로버','푸조','지프','테슬라','포드','렉서스','토요타','혼다'] }
 ];
 var BRAND_ALL = [];
 BRAND_GROUPS.forEach(function(g){ g.items.forEach(function(b){ BRAND_ALL.push(b); }); });
@@ -4566,7 +4763,8 @@ var state = {
   recDelArmed: false,
   inqExport: false,
   bidExport: false,
-  evClaw: null
+  evClaw: null,
+  dg: null
 };
 
 /* ============================================================
@@ -5236,6 +5434,7 @@ function render(){
   try { renderStep1(); } catch(e){}
   try { renderTradeInWorks(); } catch(e){}
   try { renderRegmail(); } catch(e){}
+  try { renderClaimHistory(); } catch(e){}
 }
 
 /* ============================================================
@@ -6036,8 +6235,10 @@ function renderLookupResult(mode){
   box.innerHTML = ''
     + '<div class="lk-res-head"><b>' + esc((d.plate ? fmtPlate(d.plate) + ' · ' : '') + (fullName || '차량 정보')) + '</b><span class="lk-badge pickle">내 피클 조회 결과</span></div>'
     + '<div class="lk-compact-line"><span>예상 순마진 <b' + (r.margin < 0 ? ' class="neg"' : '') + '>' + fmt(r.margin) + '만 · ' + pct1(r.marginRate) + '%</b></span>'
-    + '<span>추천 매입가 <b>' + fmt(reco) + '만</b></span></div>';
+    + '<span>추천 매입가 <b>' + fmt(reco) + '만</b></span></div>'
+    + '<div class="lk-claims" id="lkClaims"></div>';
   box.hidden = false;
+  try { renderClaimHistory(); } catch(e){}
 }
 
 /* 내 피클이 저장한 ucd:vehicle(전체 정보·이력·EV)을 읽어 빈틈없이 자동 입력한다. */
@@ -8096,9 +8297,9 @@ var bpsState = { draft: null, result: null, pendingDel: null, tab: 'calc', hasSa
         '기존 보유차량 (증차 or 직접판매 or 첫차)',
         '(신차보증기간이 1년 이상 남음) 추가 EW 연장 미대상 차량입니다'
       ] },
-    { key:'b2b', title:'B2B판매품의', sub:'송도 · 인천 · 계양',
+    { key:'b2b', title:'B2B판매품의', sub:'인천 BPS · 인천 · 계양',
       info:[
-        ['대상', '(SF랜딩 or 일반매입 or 트레이드인) B2B 진행건 — 송도 · 인천 · 계양'],
+        ['대상', '(SF랜딩 or 일반매입 or 트레이드인) B2B 진행건 — 인천 BPS · 인천 · 계양'],
         ['조건', '보험이력 2,000만원 이상 및 5년 10만km over 차량으로 B2B 진행\n5년 10만 미만 트레이드인 차량 B2B 품의 완료'],
         ['품의 구조', '매입가 + 트레이드인 지원금 = 합계 매입가\n예상 판매가 (업체수수료 35만원 포함가) / 예상 마진'],
         ['완납승계', 'SF 완납승계 — 예상 마진에 캐피탈 계산서마진 반영 기준\n타사리스 완납승계 — xx캐피탈 계산서 발행 예정 금액 반영'],
@@ -11411,6 +11612,219 @@ function boot(){
   };
 }
 
+
+  /* ══════════════════════════════════════════════════════════════════
+     2026-12-29 final01 · 보험 사고이력 상세 + 사고·손상 부위 CAD 도면
+     ══════════════════════════════════════════════════════════════════ */
+  var CLAIM_SAMPLE = [
+    { date: '2025-04-18', type: '내차 피해', parts: 84, labor: 32, paint: 46, total: 162 },
+    { date: '2024-11-02', type: '타차 가해', parts: 40, labor: 18, paint: 22, total: 80 },
+    { date: '2023-07-09', type: '내차 피해', parts: 0, labor: 0, paint: 35, total: 35 }
+  ];
+  function normClaim(c) {
+    c = c || {};
+    var date = String(c.date || c.at || c.day || '').trim().replace(/[./]/g, '-').slice(0, 10);
+    if (/^\d{8}$/.test(date)) date = date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6, 8);
+    var t = String(c.type || c.kind || c.gubun || '');
+    if (/타차|other/i.test(t)) t = '타차 가해'; else if (/내차|self/i.test(t)) t = '내차 피해'; else t = t || '내차 피해';
+    var parts = num(c.parts), labor = num(c.labor), paint = num(c.paint);
+    var total = num(c.total);
+    if (!total) total = parts + labor + paint;
+    return { date: date || '—', type: t, parts: parts, labor: labor, paint: paint, total: total };
+  }
+  function claimList() {
+    var v = readJSON('ucd:vehicle');
+    var arr = null;
+    if (v && Array.isArray(v.claims) && v.claims.length) arr = v.claims;
+    else if (v && v.history && Array.isArray(v.history.claims) && v.history.claims.length) arr = v.history.claims;
+    else if (v && v.insurance && Array.isArray(v.insurance.claims) && v.insurance.claims.length) arr = v.insurance.claims;
+    if (arr && arr.length) return { list: arr.map(normClaim), sample: false };
+    return { list: CLAIM_SAMPLE.map(normClaim), sample: true };
+  }
+  function renderClaimHistory() {
+    var box = $('#claimHistory');
+    var cl = claimList(), list = cl.list;
+    var sumTotal = 0; list.forEach(function (c) { sumTotal += num(c.total); });
+    if (box) {
+      var h = '<div class="ch-table"><div class="ch-row ch-head"><span>사고일</span><span>구분</span><span>부품 · 공임 · 도장 (만원)</span><span class="ch-total">총액</span></div>';
+      list.forEach(function (c) {
+        h += '<div class="ch-row" data-claim-date="' + esc(c.date) + '">'
+          + '<span class="ch-date">' + esc(c.date) + '</span>'
+          + '<span class="ch-type ' + (c.type === '타차 가해' ? 'other' : 'self') + '">' + esc(c.type) + '</span>'
+          + '<span class="ch-amt">부품 <b>' + fmt(c.parts) + '</b> · 공임 <b>' + fmt(c.labor) + '</b> · 도장 <b>' + fmt(c.paint) + '</b></span>'
+          + '<span class="ch-total">' + fmt(c.total) + '만</span></div>';
+      });
+      h += '<div class="ch-row ch-sum"><span>합계</span><span>' + list.length + '건</span><span class="ch-amt">내차 ' + list.filter(function (c) { return c.type === '내차 피해'; }).length + '건 · 타차 ' + list.filter(function (c) { return c.type === '타차 가해'; }).length + '건</span><span class="ch-total">' + fmt(sumTotal) + '만</span></div></div>'
+        + '<p class="ch-note">' + (cl.sample ? '예시 데이터 · 카히스토리 조회 결과가 연동되면 실제 사고이력으로 자동 교체됩니다.' : '카히스토리 · 보험개발원 조회 결과 기준') + ' · 사고일(YYYY-MM-DD) · 구분(내차 피해 / 타차 가해) · 부품·공임·도장 / 총액(만원)</p>';
+      box.innerHTML = h;
+    }
+    var lk = $('#lkClaims');
+    if (lk) lk.innerHTML = '보험 사고이력 <b>' + list.length + '건</b> · 총 <b>' + fmt(sumTotal) + '만원</b>' + (cl.sample ? ' <span class="ch-type other">예시</span>' : '');
+  }
+
+  /* ───────── 사고·손상 부위 CAD 도면 (외판 | 뼈대) ───────── */
+  var DG_PANEL = [
+    { id: 'frontBumper', nm: '앞범퍼', x: 175, y: 16, px: 175, py: 36, pa: 'c' },
+    { id: 'bonnet', nm: '보닛', x: 175, y: 64.8, px: 175, py: 86, pa: 'c' },
+    { id: 'fenderL', nm: '운전석 휀더', x: 115.4, y: 108.5, px: 108, py: 108.5, pa: 'l' },
+    { id: 'fenderR', nm: '조수석 휀더', x: 234.6, y: 108.5, px: 242, py: 108.5, pa: 'r' },
+    { id: 'doorFL', nm: '운전석 앞문', x: 117.8, y: 177.4, px: 110, py: 177.4, pa: 'l' },
+    { id: 'doorFR', nm: '조수석 앞문', x: 232.2, y: 177.4, px: 240, py: 177.4, pa: 'r' },
+    { id: 'roof', nm: '루프', x: 175, y: 215, px: 175, py: 237, pa: 'c' },
+    { id: 'doorRL', nm: '운전석 뒷문', x: 117.8, y: 245, px: 110, py: 245, pa: 'l' },
+    { id: 'doorRR', nm: '조수석 뒷문', x: 232.2, y: 245, px: 240, py: 245, pa: 'r' },
+    { id: 'quarterL', nm: '운전석 뒤휀다', x: 115.4, y: 288, px: 108, py: 288, pa: 'l' },
+    { id: 'quarterR', nm: '조수석 뒤휀다', x: 234.6, y: 288, px: 242, py: 288, pa: 'r' },
+    { id: 'trunk', nm: '트렁크', x: 175, y: 315, px: 175, py: 334, pa: 'c' }
+  ];
+  var DG_FRAME = [
+    { id: 'frontPanel', nm: '프론트패널', x: 33.9, y: 164.2, px: 52, py: 39 },
+    { id: 'pillar', nm: 'A·B·C필러', x: 193.7, y: 127, px: 194, py: 39 },
+    { id: 'rearPanel', nm: '리어패널', x: 330.7, y: 163.1, px: 298, py: 39 },
+    { id: 'sideMember', nm: '사이드멤버', x: 44.1, y: 182.2, px: 38, py: 260 },
+    { id: 'insidePanel', nm: '인사이드패널', x: 69.6, y: 150.1, px: 112, py: 260 },
+    { id: 'sideSill', nm: '사이드실', x: 151.2, y: 181.1, px: 190, py: 260 },
+    { id: 'trunkFloor', nm: '트렁크플로어', x: 290.6, y: 166.5, px: 290, py: 260 }
+  ];
+  var DG_LEADERS = [
+    [52, 49, 33.9, 164.2], [194, 49, 193.7, 127], [298, 49, 330.7, 163.1],
+    [38, 250, 44.1, 182.2], [112, 250, 69.6, 150.1], [190, 250, 151.2, 181.1], [290, 250, 290.6, 166.5]
+  ];
+  var DG_PCLS = ['', ' c-violet', ' c-amber', ' c-blue'];
+  var DG_PNM = ['', '덴트', '도색', '교환'];
+  var DG_PPILL = ['', ' p-violet', ' p-amber', ' p-blue'];
+  var DG_PSC = ['', ' vio', ' amb', ' blue'];
+  var DG_IC_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+  var DG_IC_BAD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 19.5h-19L12 3.5Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.1" r=".4" fill="currentColor"/></svg>';
+
+  function dgInit() {
+    if (!state.dg || typeof state.dg !== 'object') state.dg = { tab: 'panel', panel: {}, frame: {} };
+    if (!state.dg.panel || typeof state.dg.panel !== 'object') state.dg.panel = {};
+    if (!state.dg.frame || typeof state.dg.frame !== 'object') state.dg.frame = {};
+    if (state.dg.tab !== 'frame') state.dg.tab = 'panel';
+  }
+  function dgFrameHits() { dgInit(); return DG_FRAME.filter(function (f) { return !!state.dg.frame[f.id]; }); }
+  function dgPanelHits() { dgInit(); return DG_PANEL.filter(function (p) { return (Number(state.dg.panel[p.id]) || 0) > 0; }); }
+  function dgPos(x, y, h) { return 'left:' + (x / 350 * 100).toFixed(2) + '%;top:' + (y / h * 100).toFixed(2) + '%;'; }
+  function dgPillPos(p, h) {
+    var t = p.pa === 'l' ? 'transform:translate(-100%,-50%);' : p.pa === 'r' ? 'transform:translate(0,-50%);' : 'transform:translate(-50%,-50%);';
+    return dgPos(p.px, p.py, h) + t;
+  }
+  function dgSummaryText() {
+    var fHits = dgFrameHits(), pHits = dgPanelHits();
+    var bits = [];
+    if (fHits.length) bits.push('뼈대 사고: ' + fHits.map(function (f) { return f.nm; }).join(', '));
+    var g = { 1: [], 2: [], 3: [] };
+    pHits.forEach(function (p) { g[Number(state.dg.panel[p.id])].push(p.nm); });
+    if (g[3].length) bits.push('교환: ' + g[3].join(', '));
+    if (g[2].length) bits.push('도색: ' + g[2].join(', '));
+    if (g[1].length) bits.push('덴트: ' + g[1].join(', '));
+    return bits.join(' · ');
+  }
+  function renderDiag() {
+    dgInit();
+    var root = $('#damageDiagram'); if (!root) return;
+    var tab = state.dg.tab;
+    var fHits = dgFrameHits(), pHits = dgPanelHits();
+    var bad = fHits.length > 0;
+    $$('#damageDiagram .dg-tab').forEach(function (b) {
+      var on = b.getAttribute('data-dg-tab') === tab;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var v = $('#dgVerdict');
+    if (v) {
+      v.className = 'dg-verdict ' + (bad ? 'bad' : 'ok');
+      var cnt = { 1: 0, 2: 0, 3: 0 };
+      pHits.forEach(function (p) { cnt[Number(state.dg.panel[p.id])] += 1; });
+      var vsub = bad
+        ? ('뼈대 사고 ' + fHits.length + '건 · ' + fHits.map(function (f) { return f.nm; }).join(', ') + ' — 뼈대 손상 시 자동 사고차')
+        : ('외판 교환 ' + cnt[3] + ' · 도색 ' + cnt[2] + ' · 덴트 ' + cnt[1] + ' · 뼈대 손상 0건');
+      v.innerHTML = '<span class="dg-vic" aria-hidden="true">' + (bad ? DG_IC_BAD : DG_IC_OK) + '</span>'
+        + '<span class="dg-vtx"><b>' + (bad ? '사고차 판정 (뼈대 손상)' : '무사고 (단순교환만)') + '</b><small>' + esc(vsub) + '</small></span>'
+        + '<span class="dg-vauto"><span>자동 판정</span><i>뼈대 탭 기준</i></span>';
+    }
+    var stP = $('#dgStagePanel'), stF = $('#dgStageFrame');
+    if (stP) stP.hidden = tab !== 'panel';
+    if (stF) stF.hidden = tab !== 'frame';
+    if ($('#dgCheadT')) $('#dgCheadT').innerHTML = tab === 'panel' ? '<i></i>외판 도면 · 단순교환' : '<i class="red"></i>뼈대 도면 · 사고유무';
+    if ($('#dgCheadS')) $('#dgCheadS').textContent = tab === 'panel' ? '12부위 · 위에서 본 모습' : '7부위 · 측면 투시';
+    var pinP = $('#dgPinsPanel');
+    if (pinP) {
+      var hP = '';
+      DG_PANEL.forEach(function (p) {
+        var st = Number(state.dg.panel[p.id]) || 0;
+        var cls = st === 0 ? ' c-slate' : DG_PCLS[st];
+        hP += '<button type="button" class="dg-pin' + cls + (st ? ' on' : '') + '" data-dg-kind="panel" data-dg-id="' + p.id + '" style="' + dgPos(p.x, p.y, 348) + '" aria-label="' + esc(p.nm) + ' · ' + (st ? DG_PNM[st] : '정상') + '" aria-pressed="' + (st ? 'true' : 'false') + '"><span class="dg-dot"></span></button>';
+        if (st > 0) {
+          hP += '<button type="button" class="dg-pill' + DG_PPILL[st] + ' sm" data-dg-kind="panel" data-dg-id="' + p.id + '" style="' + dgPillPos(p, 348) + '" tabindex="-1"><i></i><b>' + esc(p.nm) + '</b><em>' + DG_PNM[st] + '</em></button>';
+        }
+      });
+      pinP.innerHTML = hP;
+    }
+    var pinF = $('#dgPinsFrame');
+    if (pinF) {
+      var hF = '';
+      DG_FRAME.forEach(function (f) {
+        var on = !!state.dg.frame[f.id];
+        hF += '<button type="button" class="dg-pin dg-sm' + (on ? ' c-red' : ' c-slate') + (on ? ' on' : '') + '" data-dg-kind="frame" data-dg-id="' + f.id + '" style="' + dgPos(f.x, f.y, 324) + '" aria-label="' + esc(f.nm) + ' · ' + (on ? '사고' : '정상') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="dg-dot"></span></button>';
+        hF += '<button type="button" class="dg-pill ' + (on ? 'red' : 'slate') + '" data-dg-kind="frame" data-dg-id="' + f.id + '" style="' + dgPos(f.px, f.py, 324) + 'transform:translate(-50%,-50%);"><b>' + esc(f.nm) + '</b>' + (on ? '<em>· 사고</em>' : '') + '</button>';
+      });
+      pinF.innerHTML = hF;
+    }
+    var lv = $('#dgLeaders');
+    if (lv) {
+      lv.innerHTML = DG_LEADERS.map(function (l, i) {
+        var on = !!state.dg.frame[DG_FRAME[i].id];
+        return '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke="' + (on ? '#DC2626' : '#94A3B8') + '" stroke-opacity="' + (on ? '.75' : '.7') + '"/>';
+      }).join('');
+    }
+    var lg = $('#dgLegend');
+    if (lg) {
+      lg.innerHTML = tab === 'panel'
+        ? '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp d"><i></i>덴트</span><span class="dg-lgp p"><i></i>도색</span><span class="dg-lgp s"><i></i>교환</span><span class="dg-lghint">탭 = 정상→덴트→도색→교환</span>'
+        : '<span class="dg-lgp n"><i></i>정상</span><span class="dg-lgp x"><i></i>사고 (뼈대 손상)</span><span class="dg-lghint">탭 = 사고 표시 / 해제</span>';
+    }
+    var sk = $('#dgSumK'), sc = $('#dgSumChips');
+    var total = pHits.length + fHits.length;
+    if (sk) sk.innerHTML = '선택 <em>' + total + '건</em>';
+    if (sc) {
+      var chips = '';
+      pHits.forEach(function (p) { var st = Number(state.dg.panel[p.id]); chips += '<span class="dg-sc' + DG_PSC[st] + '"><b>' + esc(p.nm) + '</b>(' + DG_PNM[st] + ')</span>'; });
+      fHits.forEach(function (f) { chips += '<span class="dg-sc red"><b>' + esc(f.nm) + '</b>(사고)</span>'; });
+      sc.innerHTML = chips || '<span class="dg-none">선택된 부위 없음 · 도면의 점을 탭하세요</span>';
+    }
+    var acc = $('#dgAccCnt'); if (acc) acc.textContent = total;
+  }
+  function dgCycle(kind, id) {
+    dgInit();
+    if (kind === 'frame') { if (state.dg.frame[id]) delete state.dg.frame[id]; else state.dg.frame[id] = 1; }
+    else {
+      var n = (Number(state.dg.panel[id]) || 0);
+      n = (n + 1) % 4;
+      if (n === 0) delete state.dg.panel[id]; else state.dg.panel[id] = n;
+    }
+    renderDiag();
+  }
+  function initDamageDiagram() {
+    var root = $('#damageDiagram'); if (!root) return;
+    root.addEventListener('click', function (ev) {
+      var tabBtn = ev.target.closest ? ev.target.closest('.dg-tab') : null;
+      if (tabBtn) { dgInit(); state.dg.tab = tabBtn.getAttribute('data-dg-tab') === 'frame' ? 'frame' : 'panel'; renderDiag(); return; }
+      if (ev.target.closest && ev.target.closest('#dgReset')) { dgInit(); state.dg = { tab: state.dg.tab, panel: {}, frame: {} }; renderDiag(); return; }
+      var hit = ev.target.closest ? ev.target.closest('[data-dg-kind]') : null;
+      if (hit) { dgCycle(hit.getAttribute('data-dg-kind'), hit.getAttribute('data-dg-id')); return; }
+    });
+    var cp = $('#dgCopyBtn');
+    if (cp) cp.addEventListener('click', function () {
+      var t = dgSummaryText();
+      var line = '[사고·손상 부위 도면] ' + (t || '선택 없음 (무사고)');
+      try { if (typeof copyToClipboard === 'function') copyToClipboard(line); toast('손상 도면 요약을 복사했어요'); } catch (e) {}
+    });
+    renderDiag();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDamageDiagram); else initDamageDiagram();
+  try { renderClaimHistory(); } catch (e) {}
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
@@ -11441,7 +11855,7 @@ else boot();
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-bundle01';
+  var BUILD = '20261229-final01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

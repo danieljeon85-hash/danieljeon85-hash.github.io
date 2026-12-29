@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-bundle01">
+<html lang="ko" data-wide data-build="20261229-final01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -739,6 +739,121 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 #salesProgress .sd-loc{ display:flex; align-items:center; gap:8px; margin-top:6px; font-size:12px; font-weight:600; color:var(--sub); }
 @media (max-width:400px){ .rfd{ font-size:10.5px; } }
 </style>
+<style id="final01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 final01 · bps/sales
+   ① 헤더 ↻ 동기화 · 검색 1줄 + [필터] 시트 + 초슬림 요약 바
+   ② 모바일 컴팩트 차량 카드 (첫 화면에 2대 노출)
+   ③ 고객 유형 선택 · 필요서류/절차 · A4 인앱 미리보기 · 매니저 기본 화면
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── ① 헤더 ↻ + 검색 1줄 + [필터] + 요약 바 ───────── */
+.syncbtn{ position:relative; width:34px; height:34px; border-radius:10px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--muted); flex:none; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.syncbtn .ic{ width:18px; height:18px; }
+.syncbtn:active{ transform:scale(.94); }
+.syncbtn .syncdot{ position:absolute; right:6px; top:6px; width:7px; height:7px; border-radius:50%; background:#B45309; box-shadow:0 0 0 2px #fff; }
+.searchrow{ display:flex; gap:7px; align-items:stretch; }
+.searchrow .searchbar{ flex:1; min-width:0; padding:2px 6px 2px 12px; border-radius:12px; }
+.searchrow .searchbar input{ min-height:42px; font-size:15px; }
+.searchrow .searchbar .ic{ width:17px; height:17px; }
+.searchrow .searchbar .clr{ width:30px; height:30px; }
+.filterbtn{ position:relative; flex:none; display:inline-flex; align-items:center; gap:5px; padding:0 12px; border-radius:12px; background:#fff; border:1px solid #E2E8F0; box-shadow:0 1px 2px rgba(15,23,42,.04); font-size:12.5px; font-weight:800; color:#0F172A; }
+.filterbtn .ic{ width:16px; height:16px; stroke-width:2; }
+.filterbtn .fbdot{ position:absolute; top:7px; right:8px; width:8px; height:8px; border-radius:50%; background:#DC2626; box-shadow:0 0 0 2px #fff; }
+.miniq{ display:flex; align-items:center; gap:5px; width:100%; min-height:32px; padding:0 8px 0 10px; border-radius:11px; background:#fff; border:0; border-left:3px solid #047857;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 22px -20px rgba(15,23,42,.25); font-size:12px; font-weight:700; color:#065F46; white-space:nowrap; text-align:left; }
+.miniq .gd{ width:6px; height:6px; border-radius:50%; background:#047857; display:inline-block; margin-right:3px; }
+.miniq b{ font-weight:800; }
+.miniq .sep{ color:#CBD5E1; font-weight:700; }
+.miniq .mq-l.has, .miniq .mq-l.has b, .miniq .mq-n.has, .miniq .mq-n.has b{ color:#B91C1C; }
+.miniq .mr{ margin-left:auto; display:inline-flex; align-items:center; gap:1px; color:#1D4ED8; font-weight:800; font-size:11.5px; }
+.miniq .mr .ic{ width:14px; height:14px; stroke-width:2.4; }
+
+/* 필터 시트 안 */
+.filter-body{ display:flex; flex-direction:column; gap:13px; }
+.fgroup{ display:flex; flex-direction:column; gap:6px; }
+.fgroup-h{ font-size:11.5px; font-weight:800; color:#0B1F3A; letter-spacing:-.01em; }
+.filter-body .frow{ display:flex; flex-wrap:wrap; gap:6px; overflow:visible; }
+.filter-body .brandpills{ display:flex; flex-wrap:wrap; gap:6px; }
+.filter-body .frow > .chips{ flex-wrap:wrap; }
+.filter-body .frow .fl{ display:none; }
+.filter-body .chips{ gap:6px; }
+.filter-foot{ grid-template-columns:1fr 1.5fr !important; }
+
+/* ───────── ② 모바일 컴팩트 차량 카드 ───────── */
+@media (max-width:720px){
+  .cstep{ gap:7px; }
+  .cstep-head h2{ font-size:15.5px; }
+  #scstep1 .cstep-head{ padding-top:0; }
+  .veh-grid{ gap:9px; }
+  #vehGrid .veh-card{ border-radius:16px; }
+  #vehGrid .veh-thumb{ aspect-ratio:auto; height:96px; }
+  #vehGrid .veh-thumb img{ object-position:center 64%; }
+  #vehGrid .veh-thumb .badges{ left:8px; top:7px; gap:4px; }
+  #vehGrid .veh-thumb .badges .badge{ padding:2px 6px; font-size:9.5px; }
+  #vehGrid .veh-body{ padding:7px 11px 8px; gap:1.5px; }
+  #vehGrid .veh-brand{ font-size:10px; }
+  #vehGrid .veh-top .gradepill{ min-height:18px; padding:0 6px; font-size:9.5px; }
+  #vehGrid .veh-name{ font-size:15px; line-height:1.22; }
+  #vehGrid .veh-name-row .veh-year{ font-size:10.5px; }
+  #vehGrid .advice-strip{ margin-top:3px; padding:3px 7px; font-size:10px; border-radius:8px; gap:4px; }
+  #vehGrid .veh-colors{ font-size:10px; margin-top:0; gap:1px 7px; }
+  #vehGrid .veh-war{ margin-top:2px; gap:3px 4px; }
+  #vehGrid .veh-war .badge, #vehGrid .war-badge, #vehGrid .ad-badge{ padding:1px 6px; font-size:9px; min-height:17px; }
+  #vehGrid .veh-opts{ display:none; }
+  #vehGrid .mgr-strip{ display:none; }
+  #vehGrid .veh-flags{ margin-top:2px; }
+  #vehGrid .veh-flags .kf.wide{ display:none; }
+  #vehGrid .advice-strip .adv-badge{ min-height:17px; padding:0 6px; font-size:9px; }
+  #vehGrid .veh-flags .kf{ min-height:17px; padding:0 5px; font-size:9px; }
+  #vehGrid .veh-foot{ margin-top:2px; gap:4px; }
+  #vehGrid .veh-price{ font-size:18px; }
+  #vehGrid .veh-price small{ font-size:11px; }
+  #vehGrid .veh-ew, #vehGrid .veh-eta{ font-size:9.5px; padding:2px 6px; }
+  .countline{ font-size:11.5px; }
+}
+
+/* ───────── ③ 고객 유형 · 필요서류 · 절차 ───────── */
+.custypes{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:3px; border-radius:12px; background:var(--fill); }
+.custypes button{ min-height:40px; border-radius:9px; font-size:12px; font-weight:800; color:var(--sub); white-space:nowrap; }
+.custypes button.on{ background:#fff; color:#0F172A; box-shadow:0 1px 3px rgba(17,24,39,.12); }
+@media (max-width:420px){ .custypes button{ font-size:11px; padding:0 2px; } }
+.ct-docs{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
+@media (min-width:560px){ .ct-docs{ grid-template-columns:1fr 1fr; } }
+.ctd-col{ background:var(--fill); border-radius:12px; padding:10px 11px; min-width:0; }
+.ctd-col b{ display:block; font-size:11.5px; font-weight:800; color:#0B1F3A; margin-bottom:5px; }
+.ctd-col ul, .ctd-col ol{ margin:0; padding-left:16px; display:flex; flex-direction:column; gap:3px; }
+.ctd-col li{ font-size:11.5px; font-weight:600; line-height:1.45; color:#334155; }
+.ctd-col ol li::marker{ font-weight:800; color:#1D4ED8; }
+
+/* ───────── A4 인앱 미리보기 (풀스크린) ───────── */
+.apv{ position:fixed; inset:0; z-index:70; background:#E9EEF4; display:flex; flex-direction:column; }
+.apv-top{ flex:none; display:flex; align-items:center; gap:8px; padding:calc(env(safe-area-inset-top) + 8px) 12px 8px; background:#fff; border-bottom:1px solid #E2E8F0; }
+.apv-t{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.apv-t b{ font-size:14px; font-weight:800; letter-spacing:-.02em; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.apv-t small{ font-size:10.5px; font-weight:600; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.apv-body{ flex:1; min-height:0; padding:8px; }
+.apv-body iframe{ width:100%; height:100%; border:0; border-radius:12px; background:#fff; box-shadow:0 10px 30px -18px rgba(15,23,42,.4); display:block; }
+.apv-foot{ flex:none; display:grid; grid-template-columns:1fr 1.6fr; gap:8px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #E2E8F0; }
+.apv-foot .btn{ min-height:48px; font-size:14px; }
+@media (min-width:720px){ .apv-body{ padding:14px 24px; } .apv-top, .apv-foot{ padding-left:24px; padding-right:24px; } .apv-foot{ grid-template-columns:1fr 1fr; max-width:640px; margin:0 auto; width:100%; } }
+
+/* ───────── 차량 상세 딥네이비 히어로 · 모바일 = 솔리드 네이비 + 선명 썸네일 ───────── */
+.vh-thumb-m{ display:none; }
+@media (max-width:680px){
+  .vd-hero{ background:linear-gradient(145deg,#0B1628 0%,#11223D 100%); padding-right:112px; }
+  .vd-hero::before, .vd-hero::after{ display:none !important; }
+  .vh-thumb-m{ display:block; position:absolute; top:12px; right:12px; width:92px; height:64px; border-radius:12px; object-fit:cover; object-position:55% 62%;
+    border:1px solid rgba(255,255,255,.26); box-shadow:0 10px 22px -14px rgba(0,0,0,.6); background:#0B1F3A; z-index:2; }
+  .vh-stage{ min-height:88px; }
+  .vh-car{ width:150px; }
+  .vh-price b{ font-size:27px; }
+  .vh-top .vh-mgr{ margin-left:0; }
+}
+.detail-sync{ margin-top:0; }
+@media print{ .apv, .syncbtn, .filterbtn, .miniq{ display:none !important; } }
+</style>
+
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -763,6 +878,8 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4.1L16 4.8a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.6 18.6z"/></symbol>
   <symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2h.01"/></symbol>
   <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="ic-printer2" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 15h12v6H6z"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></symbol>
   <symbol id="ic-car" viewBox="0 0 24 24"><path d="M4 15.5v-2.6l1.9-4.8A2 2 0 0 1 7.8 6.8h8.4a2 2 0 0 1 1.9 1.3l1.9 4.8v2.6"/><path d="M3.5 15.5h17v3.2h-2.4v-1.2H5.9v1.2H3.5z"/><path d="M7 12.6h.01M17 12.6h.01"/></symbol>
 </svg>
 
@@ -776,6 +893,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     </nav>
     <span class="bpsmark">BPS</span>
     <h1>BPS 판매·재고 데스크</h1>
+    <button type="button" class="syncbtn" id="syncBtn" aria-label="최신 재고 동기화" title="최신 재고 동기화"><svg class="ic" aria-hidden="true"><use href="#ic-sync"></use></svg><i class="syncdot" aria-hidden="true"></i></button>
     <span class="who">바바리안 BPS · 매니저 데스크</span>
   </div>
 </header>
@@ -793,40 +911,24 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
         <span class="cnum c1">01</span>
         <div class="ct"><span class="ceyebrow">STOCK LOOKUP</span><h2>재고 검색 · 차량 선택</h2></div>
       </div>
-      <div class="syncbar">
-        <span class="sdot"></span>
-        <div class="sync-txt">
-          <b>재고 동기화</b>
-          <span>이직 후 회사 사이트 연동 예정 · 지금은 [연동 예시]</span>
+      <div class="searchrow">
+        <div class="searchbar">
+          <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+          <input type="search" id="stockSearch" placeholder="번호·모델·고객·담당자" autocomplete="off" aria-label="재고 통합 검색 — 차량번호·모델명·등급·색상·옵션·위치·고객명·전화번호·담당 신차직원">
+          <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
         </div>
-        <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
+        <button type="button" class="filterbtn" id="filterBtn" aria-haspopup="dialog" aria-controls="sheetFilter" aria-expanded="false">
+          <svg class="ic" aria-hidden="true"><use href="#ic-filter"></use></svg><span>필터</span><i class="fbdot" id="filterDot" hidden aria-hidden="true"></i>
+        </button>
       </div>
-      <div class="fbar" id="stockFbar">
-        <div class="fbar-top">
-          <div class="searchbar">
-            <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
-            <input type="search" id="stockSearch" placeholder="번호·모델·고객·담당자" autocomplete="off" aria-label="재고 통합 검색 — 차량번호·모델명·등급·색상·옵션·위치·고객명·전화번호·담당 신차직원">
-            <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
-          </div>
-          <div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div>
-        </div>
-        <div class="frow" id="chipSeries" role="group" aria-label="시리즈 필터"></div>
-        <div class="frow" id="chipQuick" role="group" aria-label="외장색 · 가격대 필터">
-          <span class="fl">외장색</span>
-          <div class="chips" id="chipExt"></div>
-          <span class="fdiv"></span>
-          <span class="fl">가격</span>
-          <div class="chips" id="chipPrice"></div>
-        </div>
-      </div>
-      <div class="card" style="padding:8px 14px">
-        <div class="frow"><span class="fl">상태</span><div class="chips" id="chipStatus"></div></div>
-        <div class="frow mt6"><span class="fl">수익</span><div class="chips" id="chipMgr"></div></div>
-        <div class="mgr-cap">예시 데이터 · 1월 실재고표 자동 연동 예정 · 고객 견적 인쇄 시 마진·입고구분 자동 숨김</div>
-      </div>
+      <button type="button" class="miniq" id="miniQ" aria-controls="srfAuto" aria-expanded="false">
+        <span class="mq-i mq-h"><i class="gd"></i>보유 <b id="mqHold">0</b></span><span class="sep">·</span><span class="mq-i mq-l" id="mqLongWrap">장기 <b id="mqLong">0</b></span><span class="sep">·</span><span class="mq-i mq-n" id="mqNotDownWrap">미내림 <b id="mqNotDown">0</b></span>
+        <span class="mr">상세 <svg class="ic" aria-hidden="true"><use href="#ic-chev-r"></use></svg></span>
+      </button>
       <div class="countline" id="stockCount"></div>
       <div class="veh-grid" id="vehGrid"></div>
       <p class="hint" style="text-align:center">예시 차량·성능 요약·수익 배지는 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.<br><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · <b>고객 견적 인쇄 시 마진·입고구분 자동 숨김</b></p>
+
     </div>
 
     <!-- 02 가격 · 할부 / 리스 견적 -->
@@ -837,12 +939,32 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       </div>
       <div class="viewbar">
         <div class="seg" id="viewbar" role="group" aria-label="화면 모드">
-          <button type="button" data-view="customer" class="on" aria-pressed="true">고객 화면</button>
-          <button type="button" data-view="manager" aria-pressed="false">매니저 화면</button>
+          <button type="button" data-view="manager" class="on" aria-pressed="true">매니저 화면</button>
+          <button type="button" data-view="customer" aria-pressed="false">고객 화면</button>
         </div>
       </div>
       <div class="quote-grid">
         <div class="qcol main">
+          <!-- 고객 정보 · 유형 -->
+          <section class="card" id="qCustCard">
+            <div class="card-head">
+              <h2>고객 정보 · 유형</h2>
+              <span class="sec-note">견적서 · 문자 문구에 자동 반영</span>
+            </div>
+            <div class="grid2">
+              <label class="fld" style="margin-top:0"><span>고객명</span><input type="text" id="qCustName" class="ctl" maxlength="30" placeholder="예: 김민준" autocomplete="off"></label>
+              <div class="fld" style="margin-top:0"><span>고객 유형</span>
+                <div class="custypes" id="qCustType" role="group" aria-label="고객 유형">
+                  <button type="button" data-ct="개인" class="on" aria-pressed="true">개인</button>
+                  <button type="button" data-ct="공동명의" aria-pressed="false">공동명의</button>
+                  <button type="button" data-ct="개인사업자" aria-pressed="false">개인사업자</button>
+                  <button type="button" data-ct="법인" aria-pressed="false">법인</button>
+                </div>
+              </div>
+            </div>
+            <div class="ct-docs" id="qCustDocs" aria-live="polite"></div>
+          </section>
+
           <!-- 선택 차량 -->
           <section class="card">
             <div class="card-head">
@@ -978,6 +1100,14 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
         <i class="rfchev" aria-hidden="true"></i>
       </summary>
       <div class="rfbody">
+      <div class="syncbar detail-sync">
+        <span class="sdot"></span>
+        <div class="sync-txt">
+          <b>재고 동기화</b>
+          <span>이직 후 회사 사이트 연동 예정 · 지금은 [연동 예시]</span>
+        </div>
+        <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
+      </div>
       <section class="card mystock-card" id="myStockCard" aria-labelledby="h-mystock">
         <div class="card-head">
           <h2 id="h-mystock">내 재고 관리</h2>
@@ -1216,6 +1346,43 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     </div>
     <div class="sheet-body" id="docPrevBody"></div>
     <div class="sheet-foot" id="docPrevFoot"></div>
+  </div>
+</div>
+
+<!-- ================= 필터 시트 ================= -->
+<div class="sheet-wrap" id="sheetFilter" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetFilterTitle">
+    <div class="sheet-top">
+      <h2 id="sheetFilterTitle">필터 · 정렬</h2>
+      <button type="button" class="iconbtn" data-act="close-sheet" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    </div>
+    <div class="sheet-body filter-body">
+      <div class="fgroup"><div class="fgroup-h">브랜드</div><div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div></div>
+      <div class="fgroup"><div class="fgroup-h">시리즈</div><div class="frow" id="chipSeries" role="group" aria-label="시리즈 필터"></div></div>
+      <div class="fgroup"><div class="fgroup-h">외장색</div><div class="chips" id="chipExt"></div></div>
+      <div class="fgroup"><div class="fgroup-h">가격</div><div class="chips" id="chipPrice"></div></div>
+      <div class="fgroup"><div class="fgroup-h">상태</div><div class="chips" id="chipStatus"></div></div>
+      <div class="fgroup"><div class="fgroup-h">수익 · 정렬 · 매입구분</div><div class="chips" id="chipMgr"></div></div>
+      <p class="mgr-cap">예시 데이터 · 1월 실재고표 자동 연동 예정 · 고객 견적 인쇄 시 마진·입고구분 자동 숨김</p>
+    </div>
+    <div class="sheet-foot filter-foot">
+      <button type="button" class="btn" id="filterReset">필터 초기화</button>
+      <button type="button" class="btn primary" data-act="close-sheet">적용 · 닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= A4 견적서 미리보기 (인앱 · 인쇄 / PDF 저장) ================= -->
+<div class="apv" id="sheetAPreview" hidden role="dialog" aria-modal="true" aria-labelledby="apvTitle">
+  <div class="apv-top">
+    <div class="apv-t"><b id="apvTitle">A4 견적서 미리보기</b><small>인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</small></div>
+    <button type="button" class="iconbtn" data-act="close-a4" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+  </div>
+  <div class="apv-body"><iframe id="apvFrame" title="A4 견적서 미리보기"></iframe></div>
+  <div class="apv-foot">
+    <button type="button" class="btn" data-act="close-a4">닫기</button>
+    <button type="button" class="btn primary" id="apvPrint"><svg class="ic" aria-hidden="true"><use href="#ic-printer2"></use></svg>인쇄 · PDF 저장</button>
   </div>
 </div>
 
@@ -1633,19 +1800,42 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     adKcar: 'https://www.kcar.com',
     adA: 'https://www.bavarian-bps.co.kr/index.php',
     adB: 'https://bavarian.co.kr/page/bmw-premium-selection',
-    mgrName: '매니저명', mgrBranch: '', mgrPhone: '', mgrEmail: ''
+    mgrName: '전영진', mgrBranch: '인천 BPS', mgrPhone: '010-4083-3205', mgrEmail: ''
   };
   var DEFAULT_QUOTE = {
     vid: 'v1', price: 5980, region: '인천', plate: false, bondRate: null, bondDisc: 5, adminFee: 30000,
     ew: 'included', trade: 0, tradeMemo: '', finance: 'cash', reliefType: 'none',
     hp: { downPct: 20, months: 60, rate: 5.9 },
     ls: { depositPct: 20, residPct: 45, months: 48, rate: 6.5 },
-    cost: 5380, mgrMemo: '', customer: '', memo: '', status: '상담중'
+    cost: 5380, mgrMemo: '', customer: '', custType: '개인', memo: '', status: '상담중'
   };
 
-  var S = { tab: 'stock', viewMode: 'customer', st: '전체', brand: '전체', series: '전체', ext: '전체', price: '전체', sort: 'default', promo: false, longOnly: false, lease: false, src: '전체', myKind: '전체', sq: '', svq: '', svf: '전체', pendingDel: null };
+  /* ───────── 고객 유형별 필요서류 · 이전·계약 절차 (공유 스펙) ───────── */
+  var CUST_TYPES = {
+    '개인': {
+      docs: ['매수인 신분증 (본인 확인)', '도장 — 개인 인감 또는 자필 서명', '잔금 (계좌이체 영수증)', '자동차보험 가입 확인', '취득세 감면 대상이면 증빙서류 (다자녀 · 장애인 · 국가유공자 등)', '등록 대행 위임장 (대행 시)'],
+      steps: ['계약 · 가계약금 납부', '서류 확인 · 잔금 납부', '명의이전 등록 (취득세 신고)', '보험 가입 · 인도']
+    },
+    '공동명의': {
+      docs: ['공동명의자 전원 신분증', '공동명의자 전원 도장 또는 자필 서명', '공동명의 합의 확인 (지분 비율)', '주민등록등본 (공동명의 확인)', '잔금 (계좌이체 영수증)', '자동차보험 가입 확인', '취득세 감면 대상이면 증빙서류'],
+      steps: ['공동명의자 전원 동의 · 계약', '전원 서류 확인 · 잔금 납부', '공동명의 명의이전 등록', '보험 가입 · 인도']
+    },
+    '개인사업자': {
+      docs: ['사업자등록증 사본', '대표자 신분증 · 도장 (개인 인감)', '사업자 계좌 입금 내역 · 잔금', '매입세액공제용 세금계산서 발행 정보', '자동차보험 가입 확인', '등록 대행 위임장 (대행 시)'],
+      steps: ['계약 · 가계약금 납부', '사업자 서류 확인 · 잔금 납부', '사업자 명의 이전 등록 · 세금계산서', '보험 가입 · 인도']
+    },
+    '법인': {
+      docs: ['사업자등록증 사본', '법인등기부등본 (최근 발급분)', '법인인감증명서 · 법인 인감도장', '대표자 신분증', '법인 결재 서류 (품의 · 계약 승인)', '매입세액공제용 세금계산서 발행 정보', '법인 계좌 입금 내역 · 잔금', '자동차보험 가입 확인'],
+      steps: ['법인 결재 · 계약', '법인 서류 확인 · 법인계좌 입금', '법인 명의 이전 등록', '보험 가입 · 인도']
+    }
+  };
+
+  var S = { tab: 'stock', viewMode: 'manager', st: '전체', brand: '전체', series: '전체', ext: '전체', price: '전체', sort: 'default', promo: false, longOnly: false, lease: false, src: '전체', myKind: '전체', sq: '', svq: '', svf: '전체', pendingDel: null };
   var booting = true;
   var settings = Object.assign({}, DEFAULT_SETTINGS, get('bpss:settings', {}) || {});
+  if (!settings.mgrName || settings.mgrName === '매니저명') settings.mgrName = '전영진';
+  if (!settings.mgrPhone) settings.mgrPhone = '010-4083-3205';
+  if (!settings.mgrBranch) settings.mgrBranch = '인천 BPS';
   var q = null;
   var savedCache = [];
   var UPL = {}; // in-memory uploads: { vid: { photo:[], insp:[], doc:[] } }
@@ -1675,6 +1865,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     if (!REGIONS.some(function (r) { return r.id === out.region; })) out.region = '인천';
     if (['included', 'ew6', 'ew12'].indexOf(out.ew) < 0) out.ew = 'included';
     if (['cash', 'install', 'lease'].indexOf(out.finance) < 0) out.finance = 'cash';
+    if (!CUST_TYPES[out.custType]) out.custType = '개인';
     if (!RELIEF_LIST.some(function (r) { return r.key === out.reliefType; })) out.reliefType = 'none';
     if (SAVE_STATUS.indexOf(out.status) < 0) out.status = '상담중';
     out.hp.downPct = clampNum(out.hp.downPct, 20, 0, 90); out.hp.months = clampNum(out.hp.months, 60, 12, 84); out.hp.rate = clampNum(out.hp.rate, 5.9, 0, 30);
@@ -2032,6 +2223,13 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     L.push('');
     L.push('※ 취득세 감면·공채율은 등록 지자체와 등록일 기준에 따라 달라질 수 있어요.');
     L.push('※ 할부·리스는 참고 계산이며 금융사 심사 조건에 따라 달라집니다.');
+    var ct = CUST_TYPES[q.custType] || CUST_TYPES['개인'];
+    L.push('');
+    L.push('[고객 유형] ' + (q.custType || '개인') + (q.customer ? ' · ' + q.customer + ' 님' : ''));
+    L.push('[필요 서류 · ' + (q.custType || '개인') + ']');
+    ct.docs.forEach(function (d, i) { L.push((i + 1) + '. ' + d); });
+    L.push('[이전 · 계약 절차]');
+    ct.steps.forEach(function (st2, i) { L.push((i + 1) + ') ' + st2); });
     L.push('담당: ' + signLine());
     return L.join('\n');
   }
@@ -2077,6 +2275,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       '.doc-veh .box{padding:6px 10px;margin-bottom:5px}.doc-veh .box h2{font-size:9pt;margin:0 0 3px}' +
       '.doc-veh table{font-size:8.4pt}.doc-veh td{padding:1.6px 0;line-height:1.32}.doc-veh td.k{width:36%}' +
       '.doc-veh .veh b{font-size:11pt}.doc-veh .note{font-size:7.5pt;margin-top:2px;line-height:1.4}.doc-veh .sign{margin-top:7px;padding-top:5px;font-size:8.4pt}' +
+      '.box.ctd{padding:6px 10px;margin-bottom:6px}.box.ctd h2{margin-bottom:3px;font-size:9pt}.ctline{margin:1px 0;font-size:8pt;line-height:1.42;color:#334155}.ctline b{color:#0B1F3A;font-weight:800;margin-right:4px}' +
       '.prtbar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;background:#F2F4F6;border-bottom:1px solid #DDE2E8;padding:10px 12px}' +
       '.prt{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;padding:11px 22px;min-height:44px;cursor:pointer;font-family:inherit}' +
       '.prt:active{transform:scale(.97)}.prttip{font-size:11px;color:#4E5A68}' +
@@ -2088,9 +2287,17 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       '<div class="page">' + body + '</div></body></html>';
   }
   function docTop(sub, date) {
-    return '<div class="top"><div class="brand">BMW BPS<small>바바리안 모터스 인증중고</small></div><div class="meta">' + esc(sub) + '<br>' + esc(date) + '</div></div>';
+    var mgr = [settings.mgrName, settings.mgrPhone].filter(Boolean).join(' · ');
+    return '<div class="top"><div class="brand">BMW BPS<small>바바리안 모터스 인증중고</small></div><div class="meta">' + esc(sub) + '<br>' + esc(date) + (mgr ? '<br>' + esc(mgr) : '') + '</div></div>';
   }
 
+  function custBoxHtml() {
+    var ct = q.custType && CUST_TYPES[q.custType] ? q.custType : '개인';
+    var d = CUST_TYPES[ct];
+    return '<div class="box ctd"><h2>고객 유형 — ' + esc(ct) + (q.customer ? ' · ' + esc(q.customer) + ' 님' : '') + '</h2>'
+      + '<p class="ctline"><b>필요 서류</b> ' + d.docs.map(function (x) { return esc(x); }).join(' · ') + '</p>'
+      + '<p class="ctline"><b>이전 · 계약 절차</b> ' + d.steps.map(function (x, i) { return (i + 1) + ') ' + esc(x); }).join(' → ') + '</p></div>';
+  }
   function buildQuoteA4() {
     var c = calcQuote(), v = c.v;
     var stats = (v.kind === 'incoming' ? '검수중 · 매입예정' : v.status);
@@ -2110,11 +2317,12 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       ['운용리스 · 보증금 ' + q.ls.depositPct + '% · 잔존 ' + q.ls.residPct + '% · ' + q.ls.months + '개월 · 연 ' + q.ls.rate + '%', '월 ' + won(c.ls.monthly) + ' (보증금 ' + won(c.ls.deposit) + ' 별도 · 취득세·부대비 별도)']
     ].map(function (r) { return '<tr class="sep"><td class="k">' + r[0] + '</td><td class="v" style="white-space:normal">' + r[1] + '</td></tr>'; }).join('');
     var body = docTop('BPS 판매 견적서', ymd()) +
-      '<h1>BPS 인증중고 판매 견적서</h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' <span class="badge">연동 예시</span></p>' +
+      '<h1>BPS 인증중고 판매 견적서</h1><p class="lead">' + esc(v.brand) + ' ' + esc(v.name) + ' · ' + esc(v.plate) + ' <span class="badge">연동 예시</span>' + (q.customer ? ' · 고객 ' + esc(q.customer) + ' 님 (' + esc(q.custType || '개인') + ')' : ' · 고객 유형 ' + esc(q.custType || '개인')) + '</p>' +
       '<div class="box veh"><h2>' + esc(stats) + ' · ' + esc(v.group) + '</h2><b>' + esc(v.brand) + ' ' + esc(v.name) + '</b><span>' + v.year + '년 ' + pad2(v.month) + '월식 · ' + fmt(v.mileage) + 'km · ' + esc(colorText(v)) + ' · ' + esc(v.fuel) + (v.cc ? ' ' + fmt(v.cc) + 'cc' : '') + ' · ' + esc(v.grade || v.trim) + '</span><br><span>성능·이력: ' + esc(perfLine(v)) + '</span><br><span>' + esc(keyFactsLine(v)) + ' · 보증 ' + esc(warrantyInfo(v).text) + '</span></div>' +
       '<div class="box"><h2>총 구입 비용 (현금 기준 · ' + esc(c.region.id) + ' 등록)</h2><table>' + rows +
       '<tr class="total"><td class="k">총 결제금액</td><td class="v">' + won(c.cash) + '</td></tr></table></div>' +
       '<div class="box"><h2>결제 방법 비교</h2><table>' + fin + '</table><p class="note">할부·운용리스는 참고 계산이며 금융사 심사 조건(신용등급, 차량 연식·주행거리 등)에 따라 달라질 수 있어요. 운용리스는 보증금·취득세·등록 부대비가 별도입니다.</p></div>' +
+      custBoxHtml() +
       '<p class="note">※ 본 견적서는 [연동 예시] 차량 기준 참고 견적입니다. 취득세 감면(간이 계산·지자체/조건별 최종 확인 필요)과 공채 매입률은 등록 지자체·등록일 고시에 따라 달라질 수 있으며, 최종 금액은 등록 시 확정됩니다.<br>※ BPS 인증중고는 BPS 기준에 따라 상품화된 차량으로 12개월 책임 보증 수리를 제공합니다. (위탁 차량 제외)</p>' +
       '<div class="sign"><b>' + esc(settings.mgrName || '매니저명') + '</b>' + (settings.mgrBranch ? ' · ' + esc(settings.mgrBranch) : '') + '<br>' + esc([settings.mgrPhone, settings.mgrEmail].filter(Boolean).join(' · ')) + '</div>';
     return docShell('BPS 판매 견적서 · ' + v.plate, body, true);
@@ -2188,6 +2396,25 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       return true;
     } catch (e) { toast('다운로드가 안 됐어요'); return false; }
   }
+  /* ───────── A4 인앱 미리보기 — 아이폰 Safari(window.print 무반응) 대응 ───────── */
+  function openA4Preview(title, html) {
+    var f = $('#apvFrame'), apv = $('#sheetAPreview');
+    if (!f || !apv) { openDocPrint(String(title || 'A4') + '.html', html); return; }
+    var t = $('#apvTitle'); if (t) t.textContent = title || 'A4 문서 미리보기';
+    var h2 = String(html || '').replace('</head>', '<style>.prtbar{display:none !important}</style></head>');
+    try { f.srcdoc = h2; } catch (e) {
+      try { var d = f.contentWindow.document; d.open(); d.write(h2); d.close(); } catch (e2) { }
+    }
+    apv.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { apv.querySelector('.apv-top .iconbtn').focus(); } catch (e) { }
+  }
+  function closeA4Preview() {
+    var apv = $('#sheetAPreview'); if (!apv) return;
+    apv.hidden = true;
+    document.body.style.overflow = '';
+    var f = $('#apvFrame'); if (f) { try { f.srcdoc = ''; } catch (e) { } }
+  }
   function openDocPrint(name, html) {
     /* 웹(GitHub Pages): 새 탭에 A4 문서를 띄워 「인쇄 / PDF 저장」 버튼(window.print)으로 인쇄·PDF 저장.
        팝업이 막히면 기존처럼 HTML 파일 다운로드로 대체한다. */
@@ -2221,7 +2448,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   /* ---------- 뒤로가기(마우스 뒤로가기 · 모바일 뒤로 스와이프) 지원 (build 20261229-stripe01) ----------
      탭 전환·시트(모달) 열기 때 history state push → 뒤로가기 시 앱 밖으로 튕기지 않고 직전 탭/재고 목록으로 복귀 */
   var HIST = { ready: false, pop: false, backPending: false, pendingTab: null, suppress: null };
-  var SHEET_IDS = ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy', 'sheetDocPrev'];
+  var SHEET_IDS = ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy', 'sheetDocPrev', 'sheetFilter'];
   var TAB_KEYS = ['stock', 'quote', 'saved', 'set'];
   function normSalesTab(t) { return TAB_KEYS.indexOf(t) >= 0 ? t : 'stock'; }
   function histUrlFor(tab) { try { return location.pathname + location.search + '#' + tab; } catch (e) { return '#' + tab; } }
@@ -2385,6 +2612,13 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       + '<span class="ms-i">일일 리스료 합계 <b>−' + fmt(st.dailySum) + '원</b></span>';
     var adEl = $('#myAdSummary');
     if (adEl) adEl.innerHTML = adSummaryHtml();
+    var adSt = adSummaryStats();
+    var mqH = $('#mqHold'), mqL = $('#mqLong'), mqN = $('#mqNotDown');
+    if (mqH) mqH.textContent = st.total;
+    if (mqL) mqL.textContent = st.n60;
+    if (mqN) mqN.textContent = adSt.pending;
+    if ($('#mqLongWrap')) $('#mqLongWrap').classList.toggle('has', st.n60 > 0);
+    if ($('#mqNotDownWrap')) $('#mqNotDownWrap').classList.toggle('has', adSt.pending > 0);
     var chips = $('#chipMyKind');
     if (chips) chips.innerHTML = MY_KINDS.map(function (k) {
       var n = VEHICLES.filter(function (v) { return matchMyKind(v, k); }).length;
@@ -2584,7 +2818,9 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     var list = VEHICLES.filter(function (v) { return pass(v, null) && matchMgr(v); });
     if (S.sort === 'margin') list = list.slice().sort(function (a, b) { return (Number(b.estMargin) || 0) - (Number(a.estMargin) || 0); });
     var inc = list.filter(function (v) { return v.kind === 'incoming'; }).length;
-    $('#stockCount').innerHTML = '총 <b>' + list.length + '대</b> · 정식 재고 <b>' + (list.length - inc) + '</b> · 매입예정·검수중 <b>' + inc + '</b>' + (S.sort === 'margin' ? ' · <b>마진 높은 순</b>' : '') + ' <span class="badge ex">연동 예시</span>';
+    var fcnt = [S.brand !== '전체', S.series !== '전체', S.ext !== '전체', S.price !== '전체', S.st !== '전체', S.sort === 'margin', S.promo, S.longOnly, S.lease, S.src !== '전체', S.myKind !== '전체'].filter(Boolean).length;
+    var fd = $('#filterDot'); if (fd) fd.hidden = fcnt === 0;
+    $('#stockCount').innerHTML = '총 <b>' + list.length + '대</b> · 정식 재고 <b>' + (list.length - inc) + '</b> · 매입예정·검수중 <b>' + inc + '</b>' + (fcnt ? ' · 필터 <b>' + fcnt + '</b>개' : '') + ' <span class="badge ex">연동 예시</span>';
     if (!list.length) {
       $('#vehGrid').innerHTML = '<div class="card empty">조건에 맞는 예시 차량이 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
       return;
@@ -2617,7 +2853,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
   var sheetVid = null;
   function openSheet(id) { var el = $('#' + id); if (el) { el.hidden = false; document.body.style.overflow = 'hidden'; } }
   function closeSheets(silent) {
-    ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy', 'sheetDocPrev'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
+    ['sheetVeh', 'sheetPick', 'sheetSave', 'sheetCopy', 'sheetDocPrev', 'sheetFilter'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
     document.body.style.overflow = '';
     if (!silent) histBackIfSheet();
   }
@@ -2735,6 +2971,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     var vMgr = Number(v.estMargin) || 0;
     var heroPrice = incm ? (manStr(v.priceMin * 10000) + '~' + manStr(v.priceMax * 10000)) : fmt(v.price);
     h.push('<div class="vd-hero" id="vdHero">' +
+      '<img class="vh-thumb-m" src="../assets/branch-incheon.webp" alt="인천 BPS 전시장 쇼룸" width="92" height="64" decoding="async">' +
       '<div class="vh-top">' +
         '<span class="vh-chip">' + esc(v.group || '차량') + '</span>' +
         '<span class="vh-chip vh-cert">BPS 인증</span>' +
@@ -2938,6 +3175,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     $('#qAdminFee').value = q.adminFee;
     $('#qTrade').value = q.trade;
     $('#qTradeMemo').value = q.tradeMemo || '';
+    if ($('#qCustName')) $('#qCustName').value = q.customer || '';
     $('#qCost').value = q.cost;
     $('#qMgrMemo').value = q.mgrMemo || '';
     touchEwOptions(v);
@@ -3004,9 +3242,21 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     if (pn && v) pn.textContent = (v.plate || '') + ' · ' + (BUILD_STEPS[buildStepOf(v)] || '');
   }
 
+  function renderCustDocs() {
+    var box = $('#qCustDocs'); if (!box) return;
+    var ct = (q.custType && CUST_TYPES[q.custType]) ? q.custType : '개인';
+    var d = CUST_TYPES[ct];
+    box.innerHTML = '<div class="ctd-col"><b>필요 서류 · ' + esc(ct) + '</b><ul>' + d.docs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+      + '<div class="ctd-col"><b>이전 · 계약 절차</b><ol>' + d.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+    $$('#qCustType button').forEach(function (b) {
+      var on = b.getAttribute('data-ct') === ct;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   function updateQuoteOutputs() {
     var c = calcQuote(), v = c.v;
     var incm = v.kind === 'incoming';
+    try { renderCustDocs(); } catch (e) {}
     try { renderSalesConsult(v); } catch (e) {}
 
     // vehicle box
@@ -3334,7 +3584,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       }
       case 'doc-a4': {
         var vda = findVeh(vid), dak = el.getAttribute('data-doc');
-        docToast(openDocPrint('BPS-' + DOC_META[dak].name + '-' + safeName(vda.plate) + '-' + ymdCompact() + '.html', buildDocA4(vda, dak)), DOC_META[dak].name + ' A4');
+        openA4Preview(DOC_META[dak].name + ' A4 · ' + vda.plate, buildDocA4(vda, dak));
         break;
       }
       case 'req-copy': copyText(reqCopyText(), '필요서류 안내를 복사했어요', '고객용 필요서류 안내'); break;
@@ -3434,9 +3684,10 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       case 'copy-sheet-copy': copyText(copyBuf || ($('#copyText') ? $('#copyText').value : ''), '복사했어요', '보낼 문구'); break;
       case 'dl-quote': {
         var cq = calcQuote();
-        docToast(openDocPrint('BPS-견적서-' + safeName(cq.v.plate) + '-' + ymdCompact() + '.html', buildQuoteA4()), 'A4 견적서');
+        openA4Preview('A4 견적서 · ' + cq.v.brand + ' ' + cq.v.name + ' (' + cq.v.plate + ')', buildQuoteA4());
         break;
       }
+      case 'close-a4': closeA4Preview(); break;
       case 'save-quote': {
         var vq = findVeh(q.vid);
         $('#saveVehBox').innerHTML = '<img src="' + phThumb(vq.photos[0], vq.brand + ' ' + vq.name) + '" alt=""><div class="qi"><b>' + esc(vq.brand) + ' ' + esc(vq.name) + '</b><span>' + esc(vq.plate) + ' · ' + manStr(calcQuote().cash) + '만원 · ' + esc(q.region) + ' 등록</span></div>';
@@ -3511,6 +3762,12 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
         toast(S.viewMode === 'manager' ? '매니저 화면 — 내부 마진·수당·원가가 보여요' : '고객 화면 — 내부 정보를 숨겼어요');
         return;
       }
+      var ctb = e.target.closest ? e.target.closest('#qCustType button') : null;
+      if (ctb) {
+        q.custType = ctb.getAttribute('data-ct') || '개인';
+        renderCustDocs(); updateQuoteOutputs(); saveDraft();
+        return;
+      }
       var ft = e.target.closest ? e.target.closest('#qFinTabs .fin-tab') : null;
       if (ft) {
         q.finance = ft.getAttribute('data-fin');
@@ -3525,7 +3782,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeSheets(); return; }
+      if (e.key === 'Escape') { var _a = $('#sheetAPreview'); if (_a && !_a.hidden) { closeA4Preview(); return; } closeSheets(); return; }
       if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-act') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
         e.preventDefault(); act(e.target.getAttribute('data-act'), e.target);
       }
@@ -3560,6 +3817,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
       if (el.id === 'qTradeMemo') { q.tradeMemo = el.value || ''; updateQuoteOutputs(); return; }
       if (el.id === 'qCost') { q.cost = clampNum(el.value, 0, 0, 99999); updateQuoteOutputs(); return; }
       if (el.id === 'qMgrMemo') { q.mgrMemo = el.value || ''; saveDraft(); return; }
+      if (el.id === 'qCustName') { q.customer = el.value.slice(0, 30); updateQuoteOutputs(); saveDraft(); return; }
       if (el.id === 'fdHpDown') { q.hp.downPct = clampNum(el.value, 20, 0, 90); updateQuoteOutputs(); return; }
       if (el.id === 'fdHpRate') { q.hp.rate = clampNum(el.value, 5.9, 0, 30); updateQuoteOutputs(); return; }
       if (el.id === 'fdLsDep') { q.ls.depositPct = clampNum(el.value, 20, 0, 90); updateQuoteOutputs(); return; }
@@ -3570,12 +3828,39 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 
     var clr = $('#stockClr');
     if (clr) clr.addEventListener('click', function () { S.sq = ''; $('#stockSearch').value = ''; clr.hidden = true; renderStock(); });
+
+    /* 필터 시트 · 요약 바 상세 · 헤더 동기화 · A4 미리보기 인쇄 */
+    var fbtn = $('#filterBtn');
+    if (fbtn) fbtn.addEventListener('click', function () { renderChips(); openSheet('sheetFilter'); });
+    var frs = $('#filterReset');
+    if (frs) frs.addEventListener('click', function () {
+      S.st = '전체'; S.brand = '전체'; S.series = '전체'; S.ext = '전체'; S.price = '전체'; S.sort = 'default';
+      S.promo = false; S.longOnly = false; S.lease = false; S.src = '전체'; S.myKind = '전체';
+      renderStock(); toast('필터를 초기화했어요');
+    });
+    var mq = $('#miniQ');
+    if (mq) mq.addEventListener('click', function () {
+      var d = $('#srfAuto'); if (!d) return;
+      d.open = true; mq.setAttribute('aria-expanded', 'true');
+      try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { d.scrollIntoView(); } catch (e2) { } }
+    });
+    var sb = $('#syncBtn');
+    if (sb) sb.addEventListener('click', function () {
+      toast('최신 재고 동기화를 요청했어요');
+      try { var a = document.createElement('a'); a.href = 'prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.'; a.style.display = 'none'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 600); } catch (e) { }
+    });
+    var apvP = $('#apvPrint');
+    if (apvP) apvP.addEventListener('click', function () {
+      var f = $('#apvFrame');
+      try { if (f && f.contentWindow) { f.contentWindow.focus(); f.contentWindow.print(); return; } } catch (e) { }
+      try { window.print(); } catch (e2) { }
+    });
   }
 
   /* ============================== init ============================== */
   function init() {
     q = normalizeQuote(get('bpss:quote:draft', null));
-    S.viewMode = get('bpss:viewMode', 'customer') === 'manager' ? 'manager' : 'customer';
+    S.viewMode = 'manager';
     S.tab = ssGet('bpss:tab', 'stock');
     if (TAB_KEYS.indexOf(S.tab) < 0) S.tab = 'stock';
     var hashTab = String(location.hash || '').replace('#', '');
@@ -3627,7 +3912,7 @@ details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-bundle01';
+  var BUILD = '20261229-final01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

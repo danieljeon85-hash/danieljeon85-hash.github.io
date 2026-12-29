@@ -250,6 +250,26 @@
     { name: '제주', fee: 350000 }
   ];
 
+  /* ───────── 고객 유형별 필요서류 · 이전·계약 절차 (공유 스펙) ───────── */
+  const CUST_TYPES = {
+    '개인': {
+      docs: ['매수인 신분증 (본인 확인)', '도장 — 개인 인감 또는 자필 서명', '잔금 (계좌이체 영수증)', '자동차보험 가입 확인', '취득세 감면 대상이면 증빙서류 (다자녀 · 장애인 · 국가유공자 등)', '등록 대행 위임장 (대행 시)'],
+      steps: ['계약 · 가계약금 납부', '서류 확인 · 잔금 납부', '명의이전 등록 (취득세 신고)', '보험 가입 · 인도']
+    },
+    '공동명의': {
+      docs: ['공동명의자 전원 신분증', '공동명의자 전원 도장 또는 자필 서명', '공동명의 합의 확인 (지분 비율)', '주민등록등본 (공동명의 확인)', '잔금 (계좌이체 영수증)', '자동차보험 가입 확인', '취득세 감면 대상이면 증빙서류'],
+      steps: ['공동명의자 전원 동의 · 계약', '전원 서류 확인 · 잔금 납부', '공동명의 명의이전 등록', '보험 가입 · 인도']
+    },
+    '개인사업자': {
+      docs: ['사업자등록증 사본', '대표자 신분증 · 도장 (개인 인감)', '사업자 계좌 입금 내역 · 잔금', '매입세액공제용 세금계산서 발행 정보', '자동차보험 가입 확인', '등록 대행 위임장 (대행 시)'],
+      steps: ['계약 · 가계약금 납부', '사업자 서류 확인 · 잔금 납부', '사업자 명의 이전 등록 · 세금계산서', '보험 가입 · 인도']
+    },
+    '법인': {
+      docs: ['사업자등록증 사본', '법인등기부등본 (최근 발급분)', '법인인감증명서 · 법인 인감도장', '대표자 신분증', '법인 결재 서류 (품의 · 계약 승인)', '매입세액공제용 세금계산서 발행 정보', '법인 계좌 입금 내역 · 잔금', '자동차보험 가입 확인'],
+      steps: ['법인 결재 · 계약', '법인 서류 확인 · 법인계좌 입금', '법인 명의 이전 등록', '보험 가입 · 인도']
+    }
+  };
+
   const TERM_MIN = 24;
   const TERM_MAX = 60;
   /* 잔존가치 기준점(24·36·48·60개월) — 사이 개월은 구간별 선형 보간 · 간이 예시 */
@@ -301,7 +321,7 @@
     manualName: '',
     priceMan: 5980,
     year: 2024,
-    region: '서울',
+    region: '인천',
     mode: 'lease',
     deposit: null,
     depositMan: null,
@@ -309,6 +329,9 @@
     memo: '',
     customerName: '',
     customerPhone: '',
+    custType: '개인',
+    managerName: '전영진',
+    managerPhone: '010-4083-3205',
     savedQuotes: [],
     crmCustomers: [],
     margin: { purchase: '', sale: '', recondition: '', transport: '', transfer: '', ad: '', fee: '' },
@@ -401,6 +424,20 @@
     printMemo: $('printMemo'),
     custName: $('custName'),
     custPhone: $('custPhone'),
+    custType: $('custType'),
+    custDocs: $('custDocs'),
+    mgrName: $('mgrName'),
+    mgrPhone: $('mgrPhone'),
+    printManager: $('printManager'),
+    printCustType: $('printCustType'),
+    printCustDocs: $('printCustDocs'),
+    printCustSteps: $('printCustSteps'),
+    copyQuoteBtn: $('copyQuoteBtn'),
+    a4Preview: $('a4Preview'),
+    a4PreviewFrame: $('a4PreviewFrame'),
+    a4PreviewPrint: $('a4PreviewPrint'),
+    a4PreviewClose: $('a4PreviewClose'),
+    a4PreviewClose2: $('a4PreviewClose2'),
     saveQuoteBtn: $('saveQuoteBtn'),
     savedQuoteToggle: $('savedQuoteToggle'),
     savedQuoteCount: $('savedQuoteCount'),
@@ -618,7 +655,7 @@
     const vehicleLabel = String(it.vehicleLabel || '').trim().slice(0, 80);
     if (!vehicleLabel) return null;
     const mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
-    const region = REGIONS.some((r) => r.name === it.region) ? it.region : '서울';
+    const region = REGIONS.some((r) => r.name === it.region) ? it.region : '인천';
     const vehicleId = it.vehicleId === 'manual' || VEHICLES.some((v) => v.id === it.vehicleId) ? it.vehicleId : 'manual';
     return {
       id: String(it.id || ('sq-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36))).slice(0, 40),
@@ -690,6 +727,9 @@
     if (typeof raw.memo === 'string') base.memo = raw.memo.slice(0, 500);
     if (typeof raw.customerName === 'string') base.customerName = raw.customerName.slice(0, 30);
     if (typeof raw.customerPhone === 'string') base.customerPhone = raw.customerPhone.slice(0, 20);
+    if (typeof raw.custType === 'string' && CUST_TYPES[raw.custType]) base.custType = raw.custType;
+    if (typeof raw.managerName === 'string') base.managerName = raw.managerName.slice(0, 20);
+    if (typeof raw.managerPhone === 'string') base.managerPhone = raw.managerPhone.slice(0, 20);
     if (Array.isArray(raw.savedQuotes)) {
       base.savedQuotes = raw.savedQuotes.map(cleanSavedQuote).filter(Boolean).slice(0, 30);
     }
@@ -1383,11 +1423,71 @@
     els.printTableLeft.querySelector('tbody').innerHTML = printTableBodyHtml(leftRows);
     els.printTableRight.querySelector('tbody').innerHTML = printTableBodyHtml(rightRows);
     els.printMemo.textContent = state.memo.trim() || '—';
+
+    /* 고객 유형 · 필요서류 · 절차 + 담당자 */
+    const ct = custTypeOf(), cd = CUST_TYPES[ct];
+    if (els.printCustType) els.printCustType.textContent = '고객 유형 — ' + ct + (custName ? ' · ' + custName + ' 님' : '');
+    if (els.printCustDocs) els.printCustDocs.textContent = cd.docs.join(' · ');
+    if (els.printCustSteps) els.printCustSteps.textContent = cd.steps.map((x, i) => (i + 1) + ') ' + x).join(' → ');
+    if (els.printManager) els.printManager.textContent = '담당 ' + (managerText() || '—');
   }
 
   function refreshPrint() {
     const q = calcQuote();
     renderPrintSheet(q, getQuoteRows(q), q.price > 0);
+  }
+
+  /* ───────── A4 인앱 미리보기 — 아이폰 Safari(window.print 무반응) 대응 ───────── */
+  function buildPreviewDoc() {
+    const sheet = document.getElementById('printSheet');
+    let styles = '';
+    Array.prototype.forEach.call(document.querySelectorAll('head style'), (st) => {
+      styles += '<style>' + st.textContent + '</style>';
+    });
+    const fitScript = '<' + 'script>window.addEventListener("load",function(){'
+      + 'try{Array.prototype.forEach.call(document.styleSheets,function(ss){try{Array.prototype.forEach.call(ss.cssRules||[],function(r){if(r.type===4&&/print/i.test((r.conditionText||(r.media&&r.media.mediaText)||""))){r.media.mediaText="all";}});}catch(e){}});}catch(e){}'
+      + 'try{var w=document.documentElement.clientWidth;var s=Math.min(1,w / 760);if(s<0.999){document.body.style.zoom=s;}}catch(e){}'
+      + '});<' + '/script>';
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<link rel="stylesheet" href="styles.css">' + styles
+      + '<style>html,body{margin:0;padding:0;background:#E9EEF4}body{padding:12px 10px}</style>'
+      + '</head><body>' + (sheet ? sheet.outerHTML : '') + fitScript + '</body></html>';
+  }
+  function openA4Preview() {
+    if (!els.a4Preview || !els.a4PreviewFrame) { window.print(); return; }
+    els.a4PreviewFrame.srcdoc = buildPreviewDoc();
+    els.a4Preview.hidden = false;
+    document.body.classList.add('no-scroll');
+  }
+  function closeA4Preview() {
+    if (!els.a4Preview) return;
+    els.a4Preview.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if (els.a4PreviewFrame) els.a4PreviewFrame.srcdoc = '';
+  }
+  function buildQuoteText() {
+    const q = calcQuote();
+    const vehicle = getSelectedVehicle();
+    const name = vehicle ? vehicle.name : (state.manualName.trim() || '직접 입력 차량');
+    const isCash = q.mode.id === 'cash';
+    const ct = custTypeOf(), cd = CUST_TYPES[ct];
+    const L = [];
+    L.push('[인천 BPS 간이 견적] ' + name + ' ' + state.year + '년식');
+    if (String(state.customerName || '').trim()) L.push('고객: ' + String(state.customerName).trim() + ' 님 (' + ct + ')');
+    if (isCash) L.push('· 현금 일시 납부: ' + formatWon(q.totalCost));
+    else L.push('· ' + q.mode.label + ' ' + q.months + '개월 · 월 ' + formatWon(q.monthly) + ' (선납금 ' + formatWon(q.deposit) + (q.residual > 0 ? ' · 만기 잔가 ' + formatWon(q.residual) : '') + ')');
+    L.push('· 차량가 ' + formatWon(q.price) + ' · 취득세 ' + formatWon(q.tax) + ' · 등록 실비(' + q.region.name + ') ' + formatWon(q.reg));
+    if (!isCash) L.push('· ' + q.mode.label + ' 조건: 연 ' + (q.mode.rate * 100).toFixed(1) + '%' + (q.residual > 0 ? ' · 만기 잔가 차량가의 ' + pctText(q.residualRate * 100) + '%' : ''));
+    L.push('');
+    L.push('[고객 유형] ' + ct);
+    L.push('[필요 서류 · ' + ct + ']');
+    cd.docs.forEach((d, i) => L.push((i + 1) + '. ' + d));
+    L.push('[이전 · 계약 절차]');
+    cd.steps.forEach((st, i) => L.push((i + 1) + ') ' + st));
+    L.push('');
+    L.push('※ 간이 예시 · 실제 취득세·등록 비용·금리·잔가는 심사와 지자체 기준에 따라 달라집니다.');
+    L.push('담당: ' + (managerText() || '인천 BPS'));
+    return L.join('\n');
   }
 
   function syncQuickControls(q) {
@@ -1405,6 +1505,19 @@
     if (document.activeElement !== els.termInput) els.termInput.value = String(q.months);
   }
 
+  function custTypeOf() { return CUST_TYPES[state.custType] ? state.custType : '개인'; }
+  function renderCustDocs() {
+    const box = els.custDocs; if (!box) return;
+    const ct = custTypeOf(), d = CUST_TYPES[ct];
+    box.innerHTML = '<div class="ctd-col"><b>필요 서류 · ' + escapeHtml(ct) + '</b><ul>' + d.docs.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul></div>'
+      + '<div class="ctd-col"><b>이전 · 계약 절차</b><ol>' + d.steps.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ol></div>';
+    if (els.custType && els.custType.value !== ct) els.custType.value = ct;
+  }
+  function managerText() {
+    const nm = String(state.managerName || '').trim();
+    const ph = String(state.managerPhone || '').trim();
+    return [nm, ph].filter(Boolean).join(' · ');
+  }
   function syncQuoteControls() {
     els.vehicleSelect.value = state.vehicleId;
     const isManual = state.vehicleId === 'manual';
@@ -1416,6 +1529,10 @@
     els.quoteMemo.value = state.memo ?? '';
     if (els.custName) els.custName.value = state.customerName ?? '';
     if (els.custPhone) els.custPhone.value = state.customerPhone ?? '';
+    if (els.custType) els.custType.value = custTypeOf();
+    if (els.mgrName) els.mgrName.value = state.managerName ?? '';
+    if (els.mgrPhone) els.mgrPhone.value = state.managerPhone ?? '';
+    renderCustDocs();
     els.modeBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
     });
@@ -2439,7 +2556,7 @@
     state.manualName = it.manualName || '';
     state.priceMan = it.priceMan;
     state.year = it.year;
-    state.region = REGIONS.some((r) => r.name === it.region) ? it.region : '서울';
+    state.region = REGIONS.some((r) => r.name === it.region) ? it.region : '인천';
     state.mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
     state.depositMan = it.depositMan;
     state.term = Math.min(TERM_MAX, Math.max(TERM_MIN, it.term || 48));
@@ -2687,7 +2804,40 @@
     });
 
     els.printQuoteBtn.addEventListener('click', () => {
-      window.print();
+      openA4Preview();
+    });
+    if (els.a4PreviewPrint) els.a4PreviewPrint.addEventListener('click', () => {
+      try { const f = els.a4PreviewFrame; if (f && f.contentWindow) { f.contentWindow.focus(); f.contentWindow.print(); return; } } catch (e) {}
+      try { window.print(); } catch (e) {}
+    });
+    if (els.a4PreviewClose) els.a4PreviewClose.addEventListener('click', closeA4Preview);
+    if (els.a4PreviewClose2) els.a4PreviewClose2.addEventListener('click', closeA4Preview);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.a4Preview && !els.a4Preview.hidden) closeA4Preview();
+    });
+    if (els.copyQuoteBtn) els.copyQuoteBtn.addEventListener('click', () => {
+      copyToClipboard(buildQuoteText()).then((ok) => {
+        showToast(ok ? '견적 문자 문구를 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요');
+      });
+    });
+    if (els.custType) els.custType.addEventListener('change', () => {
+      state.custType = CUST_TYPES[els.custType.value] ? els.custType.value : '개인';
+      renderCustDocs();
+      refreshPrint();
+      saveState();
+      markSaved();
+    });
+    if (els.mgrName) els.mgrName.addEventListener('input', () => {
+      state.managerName = els.mgrName.value.slice(0, 20);
+      refreshPrint();
+      saveState();
+      markSaved();
+    });
+    if (els.mgrPhone) els.mgrPhone.addEventListener('input', () => {
+      state.managerPhone = els.mgrPhone.value.slice(0, 20);
+      refreshPrint();
+      saveState();
+      markSaved();
     });
 
     /* ── 고객 이름 · 연락처 + 견적 저장/불러오기 ── */

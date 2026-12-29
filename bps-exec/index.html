@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-bundle01" data-scope="all" data-role="exec">
+<html lang="ko" data-build="20261229-final01" data-scope="inc" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -58,10 +58,10 @@ body.modal-open{overflow:hidden}
 .kpis{order:4}
 .queue{order:5}
 .branch{order:6}
-.interview{order:7}
-.board{order:8}
+.board{order:7}
+.ads{order:8}
 .field-pair{order:9}
-.ads{order:10}
+.interview{order:10}
 .ev{order:11}
 .foot{order:12}
 
@@ -111,6 +111,30 @@ body.modal-open{overflow:hidden}
 .hbtn.deck{background:#0B1220;color:#fff;border:1px solid rgba(251,146,60,.72);box-shadow:0 6px 14px -10px rgba(0,0,0,.85)}
 .hbtn.deck:hover{background:#131d31}
 .hbtn.deck svg{color:#FB923C}
+/* 센터 예약 · 대차 요청: 딥 옵시디언 + 뮤트 오렌지 테두리 */
+.hbtn.obsidian{background:#0B1526;color:#fff;border:1px solid #EA580C;box-shadow:0 6px 14px -10px rgba(0,0,0,.85)}
+.hbtn.obsidian:hover{background:#111E33}
+.hbtn.obsidian svg{color:#F97316}
+/* 광고 현황 바로 아래 · 4대장 브랜드 카드 (동일 크기 · 데스크톱 4열 / 모바일 2×2) */
+.brandcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:2px 0 11px}
+.bcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:86px;
+  padding:11px 13px 10px;border-radius:13px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 22px -20px rgba(15,23,42,.3)}
+.bcard::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--bc)}
+.bcard .bc-top{display:flex;align-items:center;gap:6px;margin-top:2px}
+.bcard .bc-dot{width:8px;height:8px;border-radius:50%;background:var(--bc);flex:none}
+.bcard .bc-nm{font-size:17px;font-weight:850;letter-spacing:-.03em;line-height:1.15;color:#0F172A}
+.bcard .bc-ratio{margin-top:auto;font-size:19px;font-weight:860;letter-spacing:-.03em;line-height:1.1;color:#0F172A}
+.bcard .bc-ratio small{font-size:11px;font-weight:700;color:var(--sub);margin-left:2px;letter-spacing:0}
+.bcard .bc-sub{font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.3}
+.bcard .bc-sub.warn{color:#B91C1C;font-weight:800}
+.bcard .bc-sub.ok{color:#047857}
+.bcard.en{--bc:#DC2626}
+.bcard.bm{--bc:#0B1F3A}
+.bcard.kc{--bc:#475569}
+.bcard.kc::before{background:linear-gradient(90deg,#475569 0 58%,#DC2626 58% 100%)}
+.bcard.kc .bc-dot{background:linear-gradient(90deg,#475569 0 50%,#DC2626 50% 100%)}
+.bcard.bv{--bc:#64748B}
 
 /* ── KPI cards ── */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -1260,6 +1284,13 @@ html[data-role="lead"] .foot{order:12}
   .ads-chans{margin-top:2px !important;gap:2px !important}
   .ads-ch{font-size:5.2pt !important;padding:0 4px !important;gap:2px !important}
   .ads-ch em{font-size:4.8pt !important}
+  .brandcards{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:2px !important;margin:1px 0 2px !important}
+  .bcard{min-height:0 !important;padding:2px 3px 1px !important;border-radius:3px !important;gap:1px !important}
+  .bcard::before{height:2px !important}
+  .bcard .bc-nm{font-size:6.2pt !important}
+  .bcard .bc-ratio{font-size:7pt !important}
+  .bcard .bc-ratio small{font-size:4.6pt !important}
+  .bcard .bc-sub{font-size:4.8pt !important}
   .ads-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:2px !important;margin-top:3px !important}
   .ads-row{padding:2px 4px !important;border-radius:4px !important;gap:1px !important}
   .ads-row .av{width:10px !important;height:10px !important;font-size:4.6pt !important}
@@ -1317,7 +1348,7 @@ html[data-role="lead"] .foot{order:12}
   .hero-fl .mnav{grid-column:1 / -1;justify-content:space-between;height:38px;width:100%}
   .hero-fl .mnav b{min-width:0}
   .hero-fl .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;flex:0 0 auto}
-  .hero-fl .seg.role{width:100%;min-width:0;max-width:none;justify-self:stretch}
+  .hero-fl .seg.scope{grid-column:1 / -1}
   .hero-fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
   .hero-fr .hbtn{width:100%;height:36px;padding:0 8px;font-size:11.5px}
   .hero-foot .mnav button{width:34px;height:30px}
@@ -1345,6 +1376,7 @@ html[data-role="lead"] .foot{order:12}
   .kpi-tint{margin-top:3px;padding:2px 6px;font-size:10px}
 }
 @media (max-width:640px){
+  .brandcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   /* ③ 지점별 토탈 현황 — 카드형 행 · 큰 글씨 · 또렷한 구분선 */
   #branchRows{gap:10px}
   .b-row.data,.b-row.b-total{
@@ -1446,40 +1478,20 @@ html[data-role="lead"] .foot{order:12}
           </span>
           <button type="button" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
-        <div class="seg role" role="group" aria-label="화면 역할">
-          <button type="button" data-role="exec" id="roleExec" aria-pressed="true">대표님</button>
-          <button type="button" data-role="lead" id="roleLead" aria-pressed="false">팀장</button>
-        </div>
         <div class="seg scope" role="group" aria-label="조회 범위">
-          <button type="button" data-scope="all" id="scopeAll" aria-pressed="true">전체 지점 토탈</button>
-          <button type="button" data-scope="inc" id="scopeInc" aria-pressed="false">인천 BPS</button>
+          <button type="button" data-scope="inc" id="scopeInc" aria-pressed="true">인천 BPS</button>
+          <button type="button" data-scope="all" id="scopeAll" aria-pressed="false">전체 BPS</button>
         </div>
       </div>
       <div class="hero-fr">
-        <button type="button" class="hbtn deck" id="deckBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8.4 4 2.1-4 2.1z" fill="currentColor" stroke="none"/></svg>발표 슬라이드</button>
         <button type="button" class="hbtn light" id="reportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>월간 회의 보고서</button>
-        <button type="button" class="hbtn ghost" id="pdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>A4 1장 보고서 PDF</button>
-        <button type="button" class="hbtn ghost" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
+        <button type="button" class="hbtn obsidian" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
       </div>
     </div>
   </section>
 
   <!-- ② 핵심 KPI 4카드 -->
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
-
-  <!-- ③-1 4대장 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 팀별·개인별 -->
-  <section class="card ads" id="adsCard" aria-labelledby="adsH">
-    <div class="card-head">
-      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-      <h2 id="adsH">4대장 광고 현황</h2>
-      <span class="ev-rule">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
-      <span class="card-note" id="adsNote">인천 BPS · 2026년 12월</span>
-    </div>
-    <div class="ads-kpis" id="adsKpis"></div>
-    <div class="ads-chans" id="adsChans"></div>
-    <div class="ads-grid" id="adsGrid"></div>
-    <p class="ads-fine" id="adsFine">등록률 = 4대장 모두 등록 완료 차량 ÷ 보유 대수 · 담당자별 행이 곧 개인 광고 현황 · <b>1월 입사 후 4대장 연동 시 판매완료 자동 내림</b></p>
-  </section>
 
   <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 보드 -->
   <section class="card leadboard" id="leadBoard" aria-labelledby="lbH">
@@ -1492,7 +1504,7 @@ html[data-role="lead"] .foot{order:12}
     <p class="lb-fine">가격 조정 권고 = 보유 60일 초과 또는 손익분기 D-15 이내 · 일할 비용은 리스료·재고이자 기준(샘플)</p>
   </section>
 
-  <!-- ④ 지점별 토탈 현황 (전체 지점 토탈 모드에서 상단 · 인천 BPS 모드에선 하단 참고) -->
+  <!-- ④ 지점별 토탈 현황 (전체 BPS 모드에서 상단 · 인천 BPS 모드에선 하단 참고) -->
   <section class="card branch" id="branchCard" aria-labelledby="branchH">
     <div class="card-head">
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
@@ -1536,6 +1548,21 @@ html[data-role="lead"] .foot{order:12}
     </section>
   </div>
 
+  <!-- ⑥-1 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 팀별·개인별 -->
+  <section class="card ads" id="adsCard" aria-labelledby="adsH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+      <h2 id="adsH">광고 현황</h2>
+      <span class="ev-rule">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
+      <span class="card-note" id="adsNote">인천 BPS · 2026년 12월</span>
+    </div>
+    <div class="brandcards" id="brandCards" aria-label="4대장 브랜드별 등록 현황"></div>
+    <div class="ads-kpis" id="adsKpis"></div>
+    <div class="ads-chans" id="adsChans"></div>
+    <div class="ads-grid" id="adsGrid"></div>
+    <p class="ads-fine" id="adsFine">등록률 = 4대장 모두 등록 완료 차량 ÷ 보유 대수 · 담당자별 행이 곧 개인 광고 현황 · <b>1월 입사 후 4대장 연동 시 판매완료 자동 내림</b></p>
+  </section>
+
   <!-- ⑥ 관리자 현장 관리 신호등 2종 -->
   <div class="field-pair">
     <section class="card bn" aria-labelledby="bnH">
@@ -1555,6 +1582,23 @@ html[data-role="lead"] .foot{order:12}
       <div class="rk-grid" id="rkGrid"></div>
     </section>
   </div>
+
+  <!-- ⑦-2 영업 활동 · 파이프라인 · 1:1 면담 현황 -->
+  <section class="card interview" id="interviewCard" aria-labelledby="ivH">
+    <div class="card-head">
+      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
+      <h2 id="ivH">영업 활동 · 파이프라인 · 1:1 면담 현황</h2>
+      <span class="ev-rule">주간·월간 보고</span>
+      <div class="seg iv-freq no-print" role="group" aria-label="활동 집계 기간">
+        <button type="button" data-freq="week" id="ivWeek" aria-pressed="false">주간</button>
+        <button type="button" data-freq="month" id="ivMonth" aria-pressed="true">월간</button>
+      </div>
+      <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
+    </div>
+    <p class="iv-guide no-print"><span class="iv-orgb">조직도 연동 · 퇴사 자동 제외</span><span>신차직원 파트너는 조직도에서 퇴사 처리되면 자동으로 개인 파트너 명단에서 빠집니다.</span><b>이번 달 퇴사 제외 1명</b><span class="iv-link-guide">링크 등록 시 자동 집계 — 직원이 블로그·SNS 주소만 입력해 두면 업로드 수·최근 업로드일이 자동으로 반영됩니다.</span></p>
+    <div id="ivBody"></div>
+    <p class="iv-print" id="ivPrint"></p>
+  </section>
 
   <!-- ⑦ 모객행사 · 센터예약 연동 -->
   <section class="card ev" id="evCard" aria-labelledby="evH">
@@ -1600,23 +1644,6 @@ html[data-role="lead"] .foot{order:12}
     </div>
     <div class="ev-res" id="evRes" hidden></div>
     <p class="ev-note">실제 입사 후 토요일 센터예약 엑셀·CSV를 업로드하면 미달 담당자에게 자동 매칭·취합됩니다.</p>
-  </section>
-
-  <!-- ⑦-2 영업 활동 · 파이프라인 · 1:1 면담 현황 -->
-  <section class="card interview" id="interviewCard" aria-labelledby="ivH">
-    <div class="card-head">
-      <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
-      <h2 id="ivH">영업 활동 · 파이프라인 · 1:1 면담 현황</h2>
-      <span class="ev-rule">주간·월간 보고</span>
-      <div class="seg iv-freq no-print" role="group" aria-label="활동 집계 기간">
-        <button type="button" data-freq="week" id="ivWeek" aria-pressed="false">주간</button>
-        <button type="button" data-freq="month" id="ivMonth" aria-pressed="true">월간</button>
-      </div>
-      <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
-    </div>
-    <p class="iv-guide no-print"><span class="iv-orgb">조직도 연동 · 퇴사 자동 제외</span><span>신차직원 파트너는 조직도에서 퇴사 처리되면 자동으로 개인 파트너 명단에서 빠집니다.</span><b>이번 달 퇴사 제외 1명</b><span class="iv-link-guide">링크 등록 시 자동 집계 — 직원이 블로그·SNS 주소만 입력해 두면 업로드 수·최근 업로드일이 자동으로 반영됩니다.</span></p>
-    <div id="ivBody"></div>
-    <p class="iv-print" id="ivPrint"></p>
   </section>
 
   <!-- ⑦-3 팀장 모드: 팀원 주간 보고 취합 → 대표님 상신 (시연) -->
@@ -1694,7 +1721,7 @@ html[data-role="lead"] .foot{order:12}
       <span class="rp-ic" aria-hidden="true">📊</span>
       <div>
         <h3 id="rpTitle">월간 회의 보고서 자동 생성</h3>
-        <p id="rpSub">2026년 12월 · 전체 지점 토탈</p>
+        <p id="rpSub">2026년 12월 · 전체 BPS</p>
       </div>
       <span class="demo-badge">샘플 데이터</span>
       <button type="button" class="m-x" id="rpClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -1709,7 +1736,7 @@ html[data-role="lead"] .foot{order:12}
       <div class="rp-btns">
         <button type="button" class="m-btn ghost" id="rpCopy">발표 요약 복사</button>
         <button type="button" class="m-btn ghost" id="rpPdf">A4 1장 보고서 PDF</button>
-        <button type="button" class="m-btn deck" id="rpDeck">발표용 슬라이드 (6장) →</button>
+        <button type="button" class="m-btn deck" id="rpDeck">발표 슬라이드 (6장) →</button>
       </div>
     </div>
   </div>
@@ -1824,7 +1851,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-bundle01';
+var BUILD = '20261229-final01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -1856,9 +1883,9 @@ var D = {
       },
       aging:{normal:29, warn:13, over:7},
       over:[
-        {br:'C 지점(샘플)', name:'BMW 520d xDrive', meta:'2022년 · 담당 이OO 대리', days:92, adv:'판매가 250만 원 조정 후 재노출', daily:4.2, margin:38},
+        {br:'김포', name:'BMW 520d xDrive', meta:'2022년 · 담당 이OO 대리', days:92, adv:'판매가 250만 원 조정 후 재노출', daily:4.2, margin:38},
         {br:'인천 BPS', name:'BMW X3 20i xDrive', meta:'2022년 · 담당 이OO 대리', days:84, adv:'판매가 200만 원 조정 후 재노출', daily:3.8, margin:152},
-        {br:'A 지점(샘플)', name:'MINI 쿠퍼 S 5도어', meta:'2023년 · 담당 박OO 과장', days:78, adv:'사진 재촬영 + 인증 배지 적용', daily:2.6, margin:-18}
+        {br:'송도', name:'MINI 쿠퍼 S 5도어', meta:'2023년 · 담당 박OO 과장', days:78, adv:'사진 재촬영 + 인증 배지 적용', daily:2.6, margin:-18}
       ],
       overMore:4,
       bottleneck:[ {k:'입고',n:7,d:1}, {k:'점검',n:11,d:2}, {k:'도장/판금',n:6,d:2}, {k:'광택',n:4,d:1}, {k:'촬영/광고',n:9,d:3} ],
@@ -1895,9 +1922,9 @@ var D = {
       },
       aging:{normal:26, warn:12, over:6},
       over:[
-        {br:'B 지점(샘플)', name:'BMW X1 18d xDrive', meta:'2022년 · 담당 김OO 주임', days:74, adv:'판매가 150만 원 조정 검토', daily:3.0, margin:33},
+        {br:'일산', name:'BMW X1 18d xDrive', meta:'2022년 · 담당 김OO 주임', days:74, adv:'판매가 150만 원 조정 검토', daily:3.0, margin:33},
         {br:'인천 BPS', name:'BMW 530i xDrive', meta:'2022년 · 담당 이OO 대리', days:68, adv:'사진 재촬영 + 가격 재검토', daily:4.0, margin:96},
-        {br:'A 지점(샘플)', name:'MINI 쿠퍼 S 5도어', meta:'2022년 · 담당 박OO 과장', days:64, adv:'온라인 노출 상단 고정', daily:2.4, margin:21}
+        {br:'송도', name:'MINI 쿠퍼 S 5도어', meta:'2022년 · 담당 박OO 과장', days:64, adv:'온라인 노출 상단 고정', daily:2.4, margin:21}
       ],
       overMore:3,
       bottleneck:[ {k:'입고',n:5,d:0}, {k:'점검',n:9,d:1}, {k:'도장/판금',n:5,d:1}, {k:'광택',n:3,d:1}, {k:'촬영/광고',n:7,d:2} ],
@@ -1942,13 +1969,13 @@ var BRANCHES = [
   {key:'inc', name:'인천 BPS', current:true,
    '2026-12':{buy:12, sell:9,  stock:16, over:3, rate:'9.2', goal:90},
    '2026-11':{buy:10, sell:11, stock:14, over:2, rate:'8.3', goal:110}},
-  {key:'a', name:'A 지점(샘플)',
+  {key:'a', name:'송도',
    '2026-12':{buy:9, sell:10, stock:13, over:2, rate:'8.6', goal:100},
    '2026-11':{buy:8, sell:9,  stock:12, over:1, rate:'8.3', goal:90}},
-  {key:'b', name:'B 지점(샘플)',
+  {key:'b', name:'일산',
    '2026-12':{buy:7, sell:8,  stock:11, over:1, rate:'8.9', goal:89},
    '2026-11':{buy:7, sell:7,  stock:10, over:2, rate:'8.3', goal:78}},
-  {key:'c', name:'C 지점(샘플)',
+  {key:'c', name:'김포',
    '2026-12':{buy:6, sell:5,  stock:9,  over:1, rate:'7.8', goal:71},
    '2026-11':{buy:5, sell:6,  stock:8,  over:1, rate:'7.5', goal:86}}
 ];
@@ -2079,7 +2106,7 @@ var TMEM = {
 };
 
 /* ═══════════ state ═══════════ */
-var state = { month:'2026-12', scope:'all', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), moek:loadMoek(), aud:'branch', center:loadCenter(), ivFreq:'month' };
+var state = { month:'2026-12', scope:'inc', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), moek:loadMoek(), aud:'branch', center:loadCenter(), ivFreq:'month' };
 var openId = null, lastFocus = null, lastFocusReport = null, lastFocusCenter = null;
 var evDetail = {};   /* '2026-12|0' → true : 담당자별 상세보기 펼침 */
 var evFormOpen = false;
@@ -2861,6 +2888,21 @@ function renderAds(month){
       '<span class="ads-kpi blue">광고 등록률 <b>' + rate + '%</b><small>' + a.done + '/' + a.stock + '대</small></span>'
     + '<span class="ads-kpi ' + (a.missing ? 'amb' : 'ok') + '">미등록 <b>' + a.missing + '대</b></span>'
     + '<span class="ads-kpi ' + (a.notDown ? 'red' : 'ok') + '">판매완료 미내림 <b>' + a.notDown + '대</b>' + (a.notDown ? ' ⚠' : '') + '</span>';
+  var BCARDS = [
+    {key:'SK엔카', cls:'en', nm:'엔카'},
+    {key:'BMW BPS', cls:'bm', nm:'BMW KR'},
+    {key:'K Car', cls:'kc', nm:'케이카'},
+    {key:'바바리안 BPS', cls:'bv', nm:'바바리안'}
+  ];
+  if($('brandCards')) $('brandCards').innerHTML = BCARDS.map(function(bc){
+    var c = a.chans.filter(function(x){ return x.k === bc.key; })[0] || {n:0, miss:0};
+    var sub = c.miss ? ('미등록 ' + c.miss + '대') : '전체 등록 완료';
+    return '<div class="bcard ' + bc.cls + '" data-brand-card="' + esc(bc.nm) + '">'
+      + '<span class="bc-top"><i class="bc-dot"></i><b class="bc-nm">' + esc(bc.nm) + '</b></span>'
+      + '<span class="bc-ratio">' + c.n + '<small>/' + a.stock + '대</small></span>'
+      + '<span class="bc-sub ' + (c.miss ? 'warn' : 'ok') + '">' + (c.miss ? '⚠ ' : '✓ ') + sub + '</span>'
+      + '</div>';
+  }).join('');
   $('adsChans').innerHTML = a.chans.map(function(c){
     return '<span class="ads-ch' + (c.miss ? ' amb' : '') + '">' + esc(c.k) + ' <b>' + c.n + '/' + a.stock + '</b>' + (c.miss ? '<em>미등록 ' + c.miss + '</em>' : '') + '</span>';
   }).join('');
@@ -2888,8 +2930,6 @@ function renderAll(animate){
   document.documentElement.setAttribute('data-role', role);
   $('scopeAll').setAttribute('aria-pressed', state.scope === 'all' ? 'true' : 'false');
   $('scopeInc').setAttribute('aria-pressed', state.scope === 'inc' ? 'true' : 'false');
-  $('roleExec').setAttribute('aria-pressed', role === 'exec' ? 'true' : 'false');
-  $('roleLead').setAttribute('aria-pressed', role === 'lead' ? 'true' : 'false');
   var mNum = parseInt(month.slice(5, 7), 10);
   $('monthLbl').textContent = mNum + '월';
   if ($('yearSel')) $('yearSel').value = month.slice(0, 4);
@@ -3156,7 +3196,7 @@ function pctSigned(cur, prev){
 function buildReport(month, scope, aud){
   var d = D[month][scope], m = d.m, mLabel = D[month].label;
   var pm = prevOf(month), pd = pm ? D[pm][scope] : null, p = pd ? pd.m : null;
-  var scopeName = scope === 'all' ? '전체 지점 토탈' : '인천 BPS';
+  var scopeName = scope === 'all' ? '전체 BPS' : '인천 BPS';
   var scopePhrase = scope === 'all' ? '전체 4개 지점' : '인천 BPS';
   var audName = aud === 'exec' ? '사업부·회장님 보고용' : '지점장 회의용';
   var secs = [], textLines = [];
@@ -3302,7 +3342,7 @@ function renderReport(){
   var r = buildReport(state.month, sc, state.aud);
   $('rpSheet').innerHTML = r.html;
   reportTextCache = r.text;
-  $('rpSub').textContent = D[state.month].label + ' · ' + (state.role === 'lead' ? '인천 BPS 팀 (팀장)' : (state.scope === 'all' ? '전체 지점 토탈' : '인천 BPS'));
+  $('rpSub').textContent = D[state.month].label + ' · ' + (state.role === 'lead' ? '인천 BPS 팀 (팀장)' : (state.scope === 'all' ? '전체 BPS' : '인천 BPS'));
   Array.prototype.forEach.call(document.querySelectorAll('.rp-aud button'), function(b){
     b.setAttribute('aria-pressed', b.getAttribute('data-aud') === state.aud ? 'true' : 'false');
   });
@@ -3402,7 +3442,7 @@ window.addEventListener('afterprint', function(){ document.body.classList.remove
 
 /* ═══════════ history (뒤로가기 · 홈 복귀) ═══════════ */
 var isPopState = false;
-function baseSnap(){ return {exec:1, role:'exec', scope:'all', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0, center:0, deck:0}; }
+function baseSnap(){ return {exec:1, role:'exec', scope:'inc', month:MONTHS[MONTHS.length-1], aud:'branch', modal:null, report:0, center:0, deck:0}; }
 function currentSnap(){
   return {
     exec:1,
@@ -3421,7 +3461,7 @@ function replaceSnap(){ if(isPopState) return; try{ history.replaceState(current
 function applySnap(sn){
   if(!sn || !sn.exec) sn = baseSnap();
   var rl = sn.role === 'lead' ? 'lead' : 'exec';
-  var sc = sn.scope === 'inc' ? 'inc' : 'all';
+  var sc = sn.scope === 'all' ? 'all' : 'inc';
   var mn = MONTHS.indexOf(sn.month) >= 0 ? sn.month : MONTHS[MONTHS.length - 1];
   var au = sn.aud === 'exec' ? 'exec' : 'branch';
   var needRender = (sc !== state.scope) || (mn !== state.month) || (rl !== state.role);
@@ -3489,7 +3529,6 @@ Array.prototype.forEach.call(document.querySelectorAll('.seg.iv-freq button'), f
     if(f !== state.ivFreq){ state.ivFreq = f; renderInterview(state.month); pulse($('interviewCard')); }
   });
 });
-$('pdfBtn').addEventListener('click', function(){ window.print(); });
 $('centerBtn').addEventListener('click', openCenter);
 $('ctClose').addEventListener('click', function(){ closeCenter(); });
 $('ctClose2').addEventListener('click', function(){ closeCenter(); });
@@ -3526,7 +3565,6 @@ $('ctQList').addEventListener('click', function(e){
   showToast('접수 대기에서 삭제했어요');
 });
 $('reportBtn').addEventListener('click', openReport);
-$('deckBtn').addEventListener('click', openDeck);
 $('deckClose').addEventListener('click', function(){ closeDeck(); });
 $('rpDeck').addEventListener('click', function(){ openDeck(); });
 $('rpClose').addEventListener('click', function(){ closeReport(); });

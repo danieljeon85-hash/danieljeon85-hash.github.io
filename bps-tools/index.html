@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-bundle01">
+<html lang="ko" data-build="20261229-final01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -327,6 +327,91 @@ html{ overscroll-behavior-y:contain; }
 #view-home .my-stock .ms-stat.cost{ background:#7C2D12; border-color:#7C2D12; color:#FDE2CC; }
 #view-home .my-stock .ms-stat.cost strong{ color:#fff; }
 </style>
+
+<style id="final01-20261229">
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-29 final01 · bps-tools (인천 BPS 업무 툴)
+   ① 모바일(<768px) 홈 히어로 = 솔리드 딥 네이비 + 좌측 카피 + 우측 선명 쇼룸 썸네일
+   ② 고객 유형 · 필요서류/절차 · 담당자 정보 · 견적 문자 문구 복사
+   ③ A4 인앱 미리보기 (인쇄 · PDF 저장) + 월 납입금 화이트/샴페인 골드
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── ① 모바일 홈 히어로 ───────── */
+.hero-thumb-m{ display:none; }
+@media (min-width:768px){ .hero .hero-thumb-m{ display:none !important; } }
+@media (max-width:767px){
+  .hero{ min-height:0 !important; height:auto !important; flex:none; border-radius:20px; background:linear-gradient(145deg,#0B1628 0%,#11223D 100%); }
+  .hero > img:not(.hero-thumb-m){ display:none !important; }
+  .hero-shade{ display:none !important; }
+  .hero-content{ min-height:0 !important; height:auto !important; max-width:none; display:flex !important; flex-direction:column; justify-content:flex-start;
+    padding:16px 132px 15px 16px; }
+  .hero-kicker{ font-size:10.5px; letter-spacing:.12em; }
+  .hero h1{ margin-top:8px; font-size:30px; line-height:1.08; white-space:normal; }
+  .hero-sub{ margin-top:6px; max-width:230px; font-size:12px; line-height:1.45; }
+  .hero-sub br{ display:none; }
+  .hero-tags{ margin-top:10px; gap:4px; }
+  .hero-tags span{ font-size:10px; padding:4px 7px; }
+  .hero .hero-thumb-m{ display:block; position:absolute; inset:auto; top:16px; right:16px; width:112px; height:76px; border-radius:12px;
+    object-fit:cover; object-position:55% 62%; border:1px solid rgba(255,255,255,.24);
+    box-shadow:0 10px 22px -14px rgba(0,0,0,.6); background:#0B1F3A; z-index:2; }
+}
+
+/* ───────── ② 고객 유형 · 필요서류 · 담당자 ───────── */
+.cust-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ct-docs{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:560px){ .ct-docs{ grid-template-columns:1fr 1fr; } }
+.ctd-col{ background:var(--surface,#F8FAFC); border:1px solid var(--line,#E2E8F0); border-radius:12px; padding:10px 11px; min-width:0; }
+.ctd-col b{ display:block; font-size:11.5px; font-weight:800; color:#0B1F3A; margin-bottom:5px; }
+.ctd-col ul, .ctd-col ol{ margin:0; padding-left:16px; display:flex; flex-direction:column; gap:3px; }
+.ctd-col li{ font-size:11.5px; font-weight:600; line-height:1.45; color:#334155; }
+.ctd-col ol li::marker{ font-weight:800; color:#1D4ED8; }
+.mgr-fields{ margin-top:14px; padding-top:12px; border-top:1px solid var(--line,#E2E8F0); }
+.mgr-fields-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.mgr-fields-h b{ font-size:12.5px; font-weight:800; color:#0B1F3A; }
+.mgr-fields-h span{ font-size:10.5px; font-weight:600; color:#64748B; }
+.mgr-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.quote-copy-btn{ width:100%; margin-top:8px; height:46px; font-size:13px; font-weight:800; }
+.quote-copy-btn .ico{ width:16px; height:16px; }
+
+/* ───────── ③ A4 인앱 미리보기 ───────── */
+.apv{ position:fixed; inset:0; z-index:300; background:#E9EEF4; display:flex; flex-direction:column; }
+.apv-top{ flex:none; display:flex; align-items:center; gap:8px; padding:calc(env(safe-area-inset-top) + 8px) 12px 8px; background:#fff; border-bottom:1px solid #E2E8F0; }
+.apv-t{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.apv-t b{ font-size:14px; font-weight:800; letter-spacing:-.02em; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.apv-t small{ font-size:10.5px; font-weight:600; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.apv-body{ flex:1; min-height:0; padding:8px; }
+.apv-body iframe{ width:100%; height:100%; border:0; border-radius:12px; background:#fff; box-shadow:0 10px 30px -18px rgba(15,23,42,.4); display:block; }
+.apv-foot{ flex:none; display:grid; grid-template-columns:1fr 1.6fr; gap:8px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #E2E8F0; }
+.apv-foot button{ min-height:48px; font-size:14px; }
+.apv-foot .primary-btn{ height:48px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; white-space:nowrap; }
+.apv-foot .primary-btn .ico{ width:16px; height:16px; flex:none; }
+.apv-foot .ghost-btn{ width:100%; }
+@media (min-width:720px){ .apv-body{ padding:14px 24px; } .apv-top, .apv-foot{ padding-left:24px; padding-right:24px; } .apv-foot{ grid-template-columns:1fr 1fr; max-width:640px; margin:0 auto; width:100%; } }
+
+/* ───────── ④ 인쇄 시트: 월 납입금 화이트 + 샴페인 골드 라벨 · 고객 유형 박스 · 담당자 ───────── */
+@media print{
+  .print-sheet .ps-hero-amount{ color:#FFFFFF !important; }
+  .print-sheet .ps-hero-label{ color:#EBD29E !important; }
+  .print-sheet .ps-ctd{ margin-top:6pt; padding:6pt 10pt; border-radius:8pt; background:#F8FAFC; border:.8pt solid #E2E8F0; }
+  .print-sheet .ps-ctd-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8pt; }
+  .print-sheet .ps-ctd-h b{ font-size:8.6pt; font-weight:800; color:#0B1F3A; }
+  .print-sheet .ps-ctd-h span{ font-size:6.8pt; font-weight:700; letter-spacing:.06em; color:#94A3B8; }
+  .print-sheet .ps-ctd-l{ margin:2pt 0 0; font-size:7.4pt; line-height:1.42; font-weight:600; color:#334155; }
+  .print-sheet .ps-ctd-l em{ font-style:normal; font-weight:800; color:#0B1F3A; margin-right:5pt; }
+  .print-sheet .print-foot{ margin-top:5pt; padding-top:4pt; }
+  .print-sheet .print-foot span{ font-size:7.2pt; font-weight:700; color:#475569; }
+  /* 1장 유지 압축 */
+  .print-sheet .ps-memo{ min-height:38pt !important; margin-top:7pt !important; padding:7pt 10pt !important; }
+  .print-sheet .print-disclaimer{ margin-top:6pt !important; }
+  .print-sheet .ps-hero{ margin-top:8pt !important; padding:12pt 16pt 11pt !important; }
+  .print-sheet .ps-car{ margin-top:8pt !important; padding:10pt !important; }
+  .print-sheet .ps-tables{ margin-top:8pt !important; }
+  .print-sheet .ps-head{ padding:15pt 18pt 12pt !important; }
+  .print-sheet .ps-table td{ padding:6pt 10pt !important; }
+}
+@media print{ .apv{ display:none !important; } }
+</style>
+
 </head>
 <body>
 
@@ -414,6 +499,7 @@ html{ overscroll-behavior-y:contain; }
           </div>
         </div>
         <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
+        <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
       </div>
 
       <div class="home-grid" aria-label="업무 선택">
@@ -607,10 +693,20 @@ html{ overscroll-behavior-y:contain; }
                 <input id="custName" type="text" maxlength="30" placeholder="예: 김민준" autocomplete="off">
               </label>
               <label class="field">
+                <span>고객 유형</span>
+                <span class="sel-wrap"><select id="custType" aria-label="고객 유형">
+                  <option value="개인">개인</option>
+                  <option value="공동명의">공동명의</option>
+                  <option value="개인사업자">개인사업자</option>
+                  <option value="법인">법인</option>
+                </select></span>
+              </label>
+              <label class="field full">
                 <span>연락처</span>
                 <input id="custPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off" spellcheck="false">
               </label>
             </div>
+            <div class="ct-docs" id="custDocs" aria-live="polite"></div>
             <div class="qs-bar">
               <button class="qs-save" id="saveQuoteBtn" type="button">
                 <svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg>
@@ -657,7 +753,7 @@ html{ overscroll-behavior-y:contain; }
                 <strong id="taxPreview">4,186,000원</strong>
               </div>
               <div class="tax-item second">
-                <span class="k">등록 실비 예시 · <span id="regionLabel">서울</span></span>
+                <span class="k">등록 실비 예시 · <span id="regionLabel">인천</span></span>
                 <strong id="regPreview">약 400,000원</strong>
               </div>
             </div>
@@ -733,6 +829,10 @@ html{ overscroll-behavior-y:contain; }
               <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
               A4 견적서 인쇄 · PDF 저장
             </button>
+            <button class="ghost-btn quote-copy-btn" id="copyQuoteBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+              견적 문자 · 카카오톡 문구 복사
+            </button>
             <p class="local-note">
               <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
               상담 메모와 입력값은 이 기기에만 저장됩니다.
@@ -750,6 +850,19 @@ html{ overscroll-behavior-y:contain; }
               <textarea id="quoteMemo" rows="4" maxlength="500" placeholder="고객 조건, 확인할 사항 등을 자유롭게 적어 두세요."></textarea>
             </label>
             <p class="fine">메모는 이 브라우저에만 저장되며 다른 사람과 공유되지 않습니다.</p>
+            <div class="mgr-fields">
+              <div class="mgr-fields-h"><b>담당자 정보</b><span>견적서 · 문자 문구에 자동 표시 · 이 기기에 저장</span></div>
+              <div class="mgr-grid">
+                <label class="field">
+                  <span>담당자 이름</span>
+                  <input id="mgrName" type="text" maxlength="20" placeholder="예: 전영진" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span>담당자 연락처</span>
+                  <input id="mgrPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-4083-3205" autocomplete="off" spellcheck="false">
+                </label>
+              </div>
+            </div>
           </section>
         </div>
       </div>
@@ -1330,12 +1443,31 @@ html{ overscroll-behavior-y:contain; }
     <p id="printMemo">—</p>
   </section>
 
+  <section class="ps-ctd" id="printCtd" aria-label="고객 유형 · 필요서류 · 절차">
+    <div class="ps-ctd-h"><b id="printCustType">고객 유형 — 개인</b><span>필요 서류 · 이전·계약 절차</span></div>
+    <p class="ps-ctd-l"><em>서류</em><span id="printCustDocs">—</span></p>
+    <p class="ps-ctd-l"><em>절차</em><span id="printCustSteps">—</span></p>
+  </section>
+
   <p class="print-disclaimer" id="printDisclaimer">본 견적 제안서는 간이 예시입니다 (예시 · 심사 후 확정). 실제 취득세·등록 비용·금리·잔가·월 납입액은 지자체 고시와 심사 조건에 따라 달라질 수 있습니다.</p>
   <footer class="print-foot">
     <span>인천 BPS · INCHEON BPS</span>
-    <span>상담 참고용 · 입력 정보는 이 기기에만 저장</span>
+    <span id="printManager">담당 전영진 · 010-4083-3205</span>
   </footer>
 </section>
+
+<!-- A4 견적서 인앱 미리보기 -->
+<div class="apv" id="a4Preview" hidden role="dialog" aria-modal="true" aria-labelledby="a4PreviewTitle">
+  <div class="apv-top">
+    <div class="apv-t"><b id="a4PreviewTitle">A4 견적서 미리보기</b><small>인쇄 대화상자에서 ‘PDF로 저장’ · 아이폰은 인쇄 → PDF 저장</small></div>
+    <button type="button" class="modal-close" id="a4PreviewClose" aria-label="닫기">×</button>
+  </div>
+  <div class="apv-body"><iframe id="a4PreviewFrame" title="A4 견적서 미리보기"></iframe></div>
+  <div class="apv-foot">
+    <button type="button" class="ghost-btn" id="a4PreviewClose2">닫기</button>
+    <button type="button" class="primary-btn" id="a4PreviewPrint"><svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>인쇄 · PDF 저장</button>
+  </div>
+</div>
 
 <script src="app.js"></script>
 <script id="region-default-20261229-bundle01">
@@ -1376,7 +1508,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-bundle01';
+  var BUILD = '20261229-final01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
