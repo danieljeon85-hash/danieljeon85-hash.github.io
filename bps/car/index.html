@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261228-ab01">
+<html lang="ko" data-build="20261229-back01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1325,6 +1325,55 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     lbIndex: 0
   };
 
+  /* ═════════════════════════════════════════════════════════
+     History back (마우스 뒤로가기 · 폰 스와이프 → 시트/사진 닫기)
+     ═════════════════════════════════════════════════════════ */
+  var HIST_KEY = 'fdp-car', isPopState = false, histSilent = 0;
+
+  function histState() {
+    return {
+      fdp: HIST_KEY, d: 0,
+      sheet: !$('reviewSheet').hidden ? 'review' : (!$('addSheet').hidden ? 'add' : null),
+      lb: !$('lightbox').hidden
+    };
+  }
+  function histDepth() {
+    var s = window.history.state;
+    return s && s.fdp === HIST_KEY && typeof s.d === 'number' ? s.d : 0;
+  }
+  function pushHist() {
+    if (isPopState || histSilent) return;
+    try {
+      var st = histState(), prev = window.history.state;
+      if (prev && prev.fdp === HIST_KEY && (prev.sheet || null) === (st.sheet || null) && !!prev.lb === !!st.lb) return;
+      st.d = histDepth() + 1;
+      window.history.pushState(st, '');
+    } catch (e) { /* noop */ }
+  }
+  function replaceHistUrl() {
+    try {
+      var st = histState(), prev = window.history.state;
+      st.d = prev && prev.fdp === HIST_KEY && typeof prev.d === 'number' ? prev.d : 0;
+      window.history.replaceState(st, '', location.pathname + carQuery(car()));
+    } catch (e) { /* noop */ }
+  }
+  function applyHist(st) {
+    var s = st && st.fdp === HIST_KEY ? st : { sheet: null, lb: false };
+    var wantSheet = (s.sheet === 'review' || s.sheet === 'add') ? s.sheet : null;
+    var wantLb = !!s.lb;
+    if (!wantLb && !$('lightbox').hidden) closeLightbox(true);
+    if (wantSheet !== 'review' && !$('reviewSheet').hidden) closeReview(true);
+    if (wantSheet !== 'add' && !$('addSheet').hidden) closeAddSheet(true);
+    if (wantLb && $('lightbox').hidden) openLightbox(state.galIndex, true);
+    if (wantSheet === 'review' && $('reviewSheet').hidden) openReview(true);
+    if (wantSheet === 'add' && $('addSheet').hidden) openAddSheet(true);
+    document.body.style.overflow = (wantLb || wantSheet) ? 'hidden' : '';
+  }
+  window.addEventListener('popstate', function (e) {
+    isPopState = true;
+    try { applyHist(e.state); } finally { isPopState = false; }
+  });
+
   function $(id) { return document.getElementById(id); }
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function man(n) { return (n / 10000).toLocaleString('ko-KR') + '만 원'; }
@@ -1720,14 +1769,14 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     state.mode = 'lease_op';
     state.down = defaultDown(car().price, 'lease_op');
     state.months = 48;
-    closeLightbox();
+    closeLightbox(true);
     renderCar();
     renderModeTabs();
     renderModeInfo();
     renderQuote();
     renderDocs();
     if (updateUrl) {
-      try { history.replaceState(null, '', location.pathname + carQuery(car())); } catch (e) { }
+      replaceHistUrl();
     }
   }
 
@@ -1811,8 +1860,13 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     renderLbThumbs();
     $('lightbox').hidden = false;
     document.body.style.overflow = 'hidden';
+    pushHist();
   }
-  function closeLightbox() {
+  function closeLightbox(fromHistory) {
+    if (fromHistory !== true && !isPopState && !histSilent) {
+      var hs = window.history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.lb) { window.history.back(); return; }
+    }
     $('lightbox').hidden = true;
     document.body.style.overflow = '';
   }
@@ -1971,8 +2025,13 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     renderReviewStatus();
     $('reviewSheet').hidden = false;
     document.body.style.overflow = 'hidden';
+    pushHist();
   }
-  function closeReview() {
+  function closeReview(fromHistory) {
+    if (fromHistory !== true && !isPopState && !histSilent) {
+      var hs = window.history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.sheet === 'review') { window.history.back(); return; }
+    }
     $('reviewSheet').hidden = true;
     document.body.style.overflow = '';
   }
@@ -2120,9 +2179,14 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
     updateAddPriceHint();
     $('addSheet').hidden = false;
     document.body.style.overflow = 'hidden';
+    pushHist();
     setTimeout(function () { try { $('acName').focus(); } catch (e) { } }, 80);
   }
-  function closeAddSheet() {
+  function closeAddSheet(fromHistory) {
+    if (fromHistory !== true && !isPopState && !histSilent) {
+      var hs = window.history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.sheet === 'add') { window.history.back(); return; }
+    }
     $('addSheet').hidden = true;
     document.body.style.overflow = '';
   }
@@ -2519,6 +2583,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
   renderDocs();
   renderResvSummary();
   setDocsOpen(false);
+  try { window.history.replaceState({ fdp: HIST_KEY, d: 0, sheet: null, lb: false }, ''); } catch (e) { /* noop */ }
 })();
 </script>
 
@@ -2527,7 +2592,7 @@ input[type=range].rng{ -webkit-appearance:none; appearance:none; width:100%; hei
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261228-ab01';
+  var BUILD = '20261229-back01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

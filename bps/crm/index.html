@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261228-2300">
+<html lang="ko" data-build="20261229-back01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -953,7 +953,7 @@ svg.ic.lg{width:18px; height:18px}
   'use strict';
 
   var KEY = 'fdp:crm:v1';
-  var BUILD = '20261228-2300';
+  var BUILD = '20261229-back01';
   var SEED_YM = '20261228';
   var STAGES = ['신규', '상담', '시승·견적', '계약·정산', '출고·케어'];
   var STAGE_COLOR = ['#7C93B3', '#1C69D4', '#1450A8', '#0B7A55', '#0B1F3A'];
@@ -976,6 +976,85 @@ svg.ic.lg{width:18px; height:18px}
   var detailOpen = false, modalOpen = false, editingId = null, modalKind = '판매';
   var dupOverride = false, delArmed = false, resetArmed = 0, dragId = null;
   var memoDirty = false, memoTimer = null, toastTimer = null;
+
+  /* ---------------- History back (마우스 뒤로가기 · 폰 스와이프 → 목록) ---------------- */
+  var HIST_KEY = 'fdp-crm';
+  var isPopState = false, histSilent = 0;
+
+  function histState() {
+    var dOpen = !!(detailOpen && (isMobile() || ui.view === 'board'));
+    return {
+      fdp: HIST_KEY, d: 0, view: ui.view === 'board' ? 'board' : 'list',
+      detail: dOpen, id: dOpen ? (ui.selId || null) : null,
+      modal: !!modalOpen, mid: modalOpen ? (editingId || null) : null
+    };
+  }
+  function histDepth() {
+    var s = history.state;
+    return s && s.fdp === HIST_KEY && typeof s.d === 'number' ? s.d : 0;
+  }
+  function sameHist(a, b) {
+    return !!a && !!b && a.fdp === HIST_KEY && b.fdp === HIST_KEY &&
+      a.view === b.view && !!a.detail === !!b.detail && (a.id || null) === (b.id || null) &&
+      !!a.modal === !!b.modal && (a.mid || null) === (b.mid || null);
+  }
+  function withoutHist(fn) {
+    histSilent += 1;
+    try { return fn(); } finally { histSilent -= 1; }
+  }
+  function pushHist() {
+    if (isPopState || histSilent) return;
+    try {
+      var st = histState(), prev = history.state;
+      if (sameHist(prev, st)) return;
+      st.d = histDepth() + 1;
+      if (st.modal) st.from = prev && prev.fdp === HIST_KEY
+        ? { view: prev.view, detail: !!prev.detail, id: prev.id || null }
+        : { view: 'list', detail: false, id: null };
+      history.pushState(st, '');
+    } catch (e) { /* noop */ }
+  }
+  function replaceHist() {
+    if (isPopState || histSilent) return;
+    try {
+      var st = histState(), prev = history.state;
+      if (prev && prev.fdp === HIST_KEY && typeof prev.d === 'number') st.d = prev.d;
+      history.replaceState(st, '');
+    } catch (e) { /* noop */ }
+  }
+  function settleModalHist() {
+    if (isPopState || histSilent) return;
+    try {
+      var hs = history.state;
+      if (!hs || hs.fdp !== HIST_KEY || !hs.modal) { replaceHist(); return; }
+      var cur = histState(), f = hs.from || { view: 'list', detail: false, id: null };
+      if (f.view === cur.view && !!f.detail === !!cur.detail && (f.id || null) === (cur.id || null)) {
+        history.back();
+      } else {
+        cur.d = hs.d; history.replaceState(cur, '');
+      }
+    } catch (e) { replaceHist(); }
+  }
+  function applyHist(st) {
+    var s = st && st.fdp === HIST_KEY ? st : null;
+    var view = s && s.view === 'board' ? 'board' : 'list';
+    var wantModal = !!(s && s.modal);
+    var wantMid = s && s.mid ? s.mid : null;
+    var wantDetail = !!(s && s.detail);
+    var wantId = s && s.id ? s.id : null;
+
+    if (!wantModal && modalOpen) closeModalDirect();
+    if (wantModal && (!modalOpen || (editingId || null) !== wantMid)) openModal(wantMid);
+
+    if (ui.view !== view) { ui.view = view; saveUi(); }
+    if (wantDetail && wantId && find(wantId)) ui.selId = wantId;
+    detailOpen = wantDetail && (!wantId || !!find(wantId)) && (isMobile() || view === 'board') && !!(ui.selId && find(ui.selId));
+    renderToolbar(); renderList(); renderBoard(); renderDetail(); syncLock();
+  }
+  window.addEventListener('popstate', function (e) {
+    isPopState = true;
+    try { applyHist(e.state); } finally { isPopState = false; }
+  });
 
   /* ---------------- helpers ---------------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -1725,13 +1804,24 @@ svg.ic.lg{width:18px; height:18px}
   }
   function selectCustomer(id) {
     if (!find(id)) return;
+    var wasOpen = detailOpen;
     ui.selId = id;
     if (isMobile() || ui.view === 'board') detailOpen = true;
     saveUi();
     renderList(); renderBoard(); renderDetail(); syncLock();
     var d = $('#detail'); if (d && isMobile()) { var b = $('#dbody'); if (b) b.scrollTop = 0; }
+    if (!isPopState && !histSilent) {
+      if (detailOpen && !wasOpen) pushHist();
+      else if (detailOpen && wasOpen) replaceHist();
+    }
   }
-  function closeDetail() { detailOpen = false; renderDetail(); renderBoard(); syncLock(); }
+  function closeDetail() {
+    if (!isPopState && !histSilent) {
+      var hs = history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.detail) { history.back(); return; }
+    }
+    detailOpen = false; renderDetail(); renderBoard(); syncLock();
+  }
 
   function setStage(id, stage) {
     var c = find(id); if (!c) return;
@@ -1784,8 +1874,9 @@ svg.ic.lg{width:18px; height:18px}
     if (ui.view === v) return;
     flushMemo();
     ui.view = v; saveUi();
-    if (v === 'list') { /* desktop list keeps detail visible */ }
+    if (v === 'list' && !isMobile()) detailOpen = false;
     renderToolbar(); renderList(); renderBoard(); renderDetail(); syncLock();
+    pushHist();
   }
   function onSearch(v, from) {
     flushMemo();
@@ -1835,12 +1926,20 @@ svg.ic.lg{width:18px; height:18px}
     modalOpen = true;
     $('#custModal').classList.add('on'); $('#mask').classList.add('on');
     syncLock();
+    pushHist();
     setTimeout(function () { try { $('#fName').focus(); } catch (e) {} }, 60);
   }
-  function closeModal() {
+  function closeModalDirect() {
     modalOpen = false; editingId = null; delArmed = false; dupOverride = false;
     $('#custModal').classList.remove('on'); $('#mask').classList.remove('on');
     syncLock();
+  }
+  function closeModal() {
+    if (!isPopState && !histSilent) {
+      var hs = history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.modal) { history.back(); return; }
+    }
+    closeModalDirect();
   }
   function findDups(phone, plate, excludeId) {
     var dp = digits(phone), dl = norm(plate), out = [];
@@ -1897,7 +1996,7 @@ svg.ic.lg{width:18px; height:18px}
     if (editingId) {
       var c = find(editingId); if (!c) { closeModal(); return; }
       Object.keys(fields).forEach(function (k) { c[k] = fields[k]; });
-      save(); closeModal(); renderAll();
+      save(); closeModalDirect(); renderAll(); settleModalHist();
       toast(c.name + ' 고객 정보를 저장했어요', 'ok');
     } else {
       var nc = {
@@ -1910,7 +2009,7 @@ svg.ic.lg{width:18px; height:18px}
       ui.selId = nc.id;
       if (!inPeriod(nc)) { var nNow = new Date(); ui.py = String(nNow.getFullYear()); ui.pm = nNow.getMonth() + 1; }
       if (isMobile() || ui.view === 'board') detailOpen = true;
-      save(); closeModal(); renderAll();
+      save(); closeModalDirect(); renderAll(); settleModalHist();
       toast(nc.name + ' 고객을 추가했어요 · ' + STAGES[nc.stage], 'ok');
     }
   }
@@ -1921,7 +2020,7 @@ svg.ic.lg{width:18px; height:18px}
       ui.selId = (db.customers[0] || {}).id || null;
       detailOpen = false;
     }
-    save(); closeModal(); renderAll();
+    save(); closeModalDirect(); renderAll(); settleModalHist();
     toast(c.name + ' 고객을 삭제했어요', 'ok');
   }
   function doReset() {
@@ -1930,6 +2029,7 @@ svg.ic.lg{width:18px; height:18px}
       resetArmed = 0;
       db = seedDb(); ui = db.ui; detailOpen = false;
       save(); syncLock(); renderAll();
+      try { history.replaceState({ fdp: HIST_KEY, d: 0, view: ui.view === 'board' ? 'board' : 'list', detail: false, id: null, modal: false }, ''); } catch (e) {}
       toast('예시 데이터로 되돌렸어요', 'ok');
     } else {
       resetArmed = now;
@@ -2290,6 +2390,7 @@ svg.ic.lg{width:18px; height:18px}
     }
 
     renderAll();
+    try { history.replaceState({ fdp: HIST_KEY, d: 0, view: ui.view === 'board' ? 'board' : 'list', detail: false, id: null, modal: false }, ''); } catch (e) { /* noop */ }
     setTimeout(checkBuild, 800);
   }
 

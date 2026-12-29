@@ -194,6 +194,54 @@
   let toastTimer = null;
   let savedTimer = null;
 
+  /* ───────── History back (마우스 뒤로가기 · 폰 스와이프 → 홈) ───────── */
+  const HIST_KEY = 'fdp-tools';
+  let isPopState = false;
+  let histSilent = 0;
+
+  function histState() {
+    return { fdp: HIST_KEY, d: 0, view: currentView, sub: currentView === 'sell' ? currentSub : 'inventory' };
+  }
+  function histDepth() {
+    const s = window.history.state;
+    return s && s.fdp === HIST_KEY && typeof s.d === 'number' ? s.d : 0;
+  }
+  function withoutHist(fn) {
+    histSilent += 1;
+    try { return fn(); } finally { histSilent -= 1; }
+  }
+  function pushHist() {
+    if (isPopState || histSilent) return;
+    try {
+      const st = histState();
+      const prev = window.history.state;
+      if (prev && prev.fdp === HIST_KEY && prev.view === st.view && prev.sub === st.sub) return;
+      st.d = histDepth() + 1;
+      window.history.pushState(st, '');
+    } catch (e) { /* noop */ }
+  }
+  function replaceHist() {
+    if (isPopState || histSilent) return;
+    try {
+      const st = histState();
+      st.d = histDepth();
+      window.history.replaceState(st, '');
+    } catch (e) { /* noop */ }
+  }
+  function applyHist(st) {
+    const src = st && st.fdp === HIST_KEY ? st : { view: 'home', sub: 'inventory' };
+    const view = ['home', 'sell', 'buy'].includes(src.view) ? src.view : 'home';
+    const sub = view === 'sell' && src.sub === 'quote' ? 'quote' : 'inventory';
+    withoutHist(() => {
+      setView(view, { scroll: false });
+      setSub(sub, { scroll: false });
+    });
+  }
+  window.addEventListener('popstate', (event) => {
+    isPopState = true;
+    try { applyHist(event.state); } finally { isPopState = false; }
+  });
+
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
@@ -320,6 +368,7 @@
   function setView(view, options = {}) {
     const { scroll = true } = options;
     if (!['home', 'sell', 'buy'].includes(view)) view = 'home';
+    const viewChanged = currentView !== view;
     currentView = view;
 
     els.viewHome.hidden = view !== 'home';
@@ -340,11 +389,13 @@
       updateMargin();
     }
     if (scroll) scrollTopSmooth();
+    if (viewChanged) pushHist();
   }
 
   function setSub(sub, options = {}) {
     const { scroll = true } = options;
     if (!['inventory', 'quote'].includes(sub)) sub = 'inventory';
+    const subChanged = currentSub !== sub;
     currentSub = sub;
 
     els.subTabs.forEach((btn) => {
@@ -358,6 +409,7 @@
       updateQuoteOutputs();
     }
     if (scroll) scrollTopSmooth();
+    if (subChanged) pushHist();
   }
 
   /* ───────── Inventory ───────── */
@@ -458,8 +510,11 @@
     state.manualName = '';
     saveState();
 
-    setView('sell', { scroll: false });
-    setSub('quote', { scroll: false });
+    withoutHist(() => {
+      setView('sell', { scroll: false });
+      setSub('quote', { scroll: false });
+    });
+    pushHist();
     syncQuoteControls();
     updateQuoteOutputs();
     scrollTopSmooth();
@@ -739,8 +794,14 @@
     els.viewBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const view = btn.dataset.view;
-        if (btn.dataset.portal === 'sell') setSub('inventory', { scroll: false });
-        setView(view);
+        if (view === 'home' && histDepth() > 0) {
+          try { window.history.go(-histDepth()); return; } catch (e) { /* fall through */ }
+        }
+        withoutHist(() => {
+          if (btn.dataset.portal === 'sell' && currentSub !== 'inventory') setSub('inventory', { scroll: false });
+          setView(view);
+        });
+        pushHist();
       });
     });
 
@@ -748,7 +809,15 @@
       btn.addEventListener('click', () => setSub(btn.dataset.sub));
     });
 
-    els.backToInventory.addEventListener('click', () => setSub('inventory'));
+    els.backToInventory.addEventListener('click', () => {
+      const hs = window.history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.view === 'sell' && hs.sub === 'quote') {
+        window.history.back();
+        return;
+      }
+      withoutHist(() => setSub('inventory'));
+      replaceHist();
+    });
 
     els.inventorySearch.addEventListener('input', () => {
       searchQuery = els.inventorySearch.value;
@@ -950,8 +1019,11 @@
     updateQuoteOutputs();
     syncMarginInputs();
     updateMargin();
-    setView('home', { scroll: false });
-    setSub('inventory', { scroll: false });
+    try { window.history.replaceState({ fdp: HIST_KEY, d: 0, view: 'home', sub: 'inventory' }, ''); } catch (e) { /* noop */ }
+    withoutHist(() => {
+      setView('home', { scroll: false });
+      setSub('inventory', { scroll: false });
+    });
   }
 
   init();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261228-ab01">
+<html lang="ko" data-build="20261229-back01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1059,7 +1059,39 @@ input[type=date].inp, input[type=month].inp{ min-width:0; }
   var activeSheet = null;
   var lastTrigger = null;
 
-  function openSheet(id, trigger) {
+  /* ── History back (마우스 뒤로가기 · 폰 스와이프 → 시트 닫고 홈) ── */
+  var HIST_KEY = 'fdp-concierge', isPopState = false;
+
+  function histDepth() {
+    var s = window.history.state;
+    return s && s.fdp === HIST_KEY && typeof s.d === 'number' ? s.d : 0;
+  }
+  function pushSheetHist(id) {
+    if (isPopState) return;
+    try {
+      var prev = window.history.state;
+      if (prev && prev.fdp === HIST_KEY && prev.sheet) {
+        window.history.replaceState({ fdp: HIST_KEY, d: prev.d, sheet: id }, '');
+      } else {
+        window.history.pushState({ fdp: HIST_KEY, d: histDepth() + 1, sheet: id }, '');
+      }
+    } catch (e) { /* noop */ }
+  }
+  function applySheetHist(st) {
+    var s = st && st.fdp === HIST_KEY ? st : null;
+    var want = s && s.sheet ? s.sheet : null;
+    if (!want) {
+      if (activeSheet) closeSheet(false, true);
+    } else if (!activeSheet || activeSheet.id !== want) {
+      openSheet(want, null, true);
+    }
+  }
+  window.addEventListener('popstate', function (e) {
+    isPopState = true;
+    try { applySheetHist(e.state); } finally { isPopState = false; }
+  });
+
+  function openSheet(id, trigger, fromHistory) {
     var s = document.getElementById(id);
     if (!s) return;
     if (activeSheet) closeSheet(true);
@@ -1075,6 +1107,7 @@ input[type=date].inp, input[type=month].inp{ min-width:0; }
     scrim.classList.add('on');
     document.body.classList.add('lock');
     activeSheet = s;
+    if (!fromHistory && !isPopState) pushSheetHist(id);
     setTimeout(function () {
       if (activeSheet === s) {
         try { s.focus({ preventScroll: true }); } catch (e) { s.focus(); }
@@ -1082,8 +1115,12 @@ input[type=date].inp, input[type=month].inp{ min-width:0; }
     }, 60);
   }
 
-  function closeSheet(instant) {
+  function closeSheet(instant, fromHistory) {
     if (!activeSheet) return;
+    if (!instant && !fromHistory && !isPopState) {
+      var hs = window.history.state;
+      if (hs && hs.fdp === HIST_KEY && hs.sheet) { window.history.back(); return; }
+    }
     var s = activeSheet;
     activeSheet = null;
     s.classList.remove('on');
@@ -1457,6 +1494,7 @@ input[type=date].inp, input[type=month].inp{ min-width:0; }
 
   /* ── Init ── */
   prefill();
+  try { window.history.replaceState({ fdp: HIST_KEY, d: 0, sheet: null }, ''); } catch (e) { /* noop */ }
   (function () {
     var d = $('#rsDate');
     if (d) {
@@ -1473,7 +1511,7 @@ input[type=date].inp, input[type=month].inp{ min-width:0; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261228-ab01';
+  var BUILD = '20261229-back01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
