@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec05" data-scope="all" data-role="exec">
+<html lang="ko" data-build="20261229-exec06" data-scope="all" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261229exec">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229exec">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229exec">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229exec">
+<link rel="manifest" href="manifest.webmanifest?v=20261229exec2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229exec2">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229exec2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229exec2">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -66,25 +66,31 @@ body.modal-open{overflow:hidden}
 .foot{order:12}
 
 /* ── hero ── */
-.hero{position:relative;overflow:hidden;border-radius:20px;background:var(--hero-bg);color:#fff;
-  padding:20px 26px;display:flex;align-items:center;gap:18px;
+.hero{position:relative;overflow:hidden;border-radius:20px;background:#0B1F3A;color:#fff;
+  padding:20px 26px;display:flex;align-items:center;gap:18px;min-height:172px;
   box-shadow:0 18px 40px -28px rgba(11,31,58,.6)}
+/* 인천 BPS 전시장 외관 사진 배경 (deck 표지와 같은 branch-incheon.webp) + 딥 네이비 스크림 */
+.hero::before{content:'';position:absolute;inset:0;z-index:0;
+  background:url('assets/branch-incheon.webp') center 46%/cover no-repeat}
+.hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(5,15,30,.93) 0%, rgba(5,15,30,.87) 17%, rgba(5,15,30,.66) 28%, rgba(5,15,30,.22) 40%, rgba(5,15,30,.1) 58%, rgba(5,15,30,.16) 80%, rgba(5,15,30,.32) 100%),
+    linear-gradient(180deg, rgba(5,15,30,.16) 0%, rgba(5,15,30,0) 32%, rgba(5,15,30,.04) 64%, rgba(5,15,30,.36) 100%)}
+.hero>*{position:relative;z-index:1}
 .hero-copy{flex:1;min-width:0}
 .hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#B7CBE3;letter-spacing:.01em;white-space:nowrap}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#D3E0F0;letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .hero-kicker i{width:6px;height:6px;border-radius:50%;background:#60A5FA;flex:none}
-.hero-brand{font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(147,180,217,.6);white-space:nowrap}
-.hero h1{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.22}
-.hero-sub{margin-top:4px;font-size:12.5px;font-weight:500;color:#93AAC6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-thumb{flex:none;width:120px;height:74px;border-radius:12px;border:1px solid rgba(147,180,217,.32);
-  background:url('assets/branch-incheon.webp') center 62%/cover no-repeat;
-  box-shadow:0 12px 26px -14px rgba(0,0,0,.65)}
+.hero-brand{font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(203,222,246,.82);white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.hero h1{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero-sub{margin-top:4px;font-size:12.5px;font-weight:600;color:#DCE8F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero-thumb{display:none}
 .hero-ctrl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.seg{display:inline-flex;padding:3px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(147,180,217,.32)}
-.seg button{height:30px;padding:0 14px;border-radius:8px;font-size:12.5px;font-weight:700;color:#B7CBE3;white-space:nowrap;transition:background .15s,color .15s}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.36);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.seg button{height:30px;padding:0 14px;border-radius:8px;font-size:12.5px;font-weight:700;color:#CFDDEF;white-space:nowrap;transition:background .15s,color .15s}
 .seg button[aria-pressed="true"]{background:#FFFFFF;color:#0B1F3A;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .hero-row2{display:flex;align-items:center;gap:8px}
-.mnav{display:inline-flex;align-items:center;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(147,180,217,.32);padding:0 3px}
+.mnav{display:inline-flex;align-items:center;height:38px;border-radius:10px;background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.34);padding:0 3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .mnav button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}
 .mnav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
 .mnav button:disabled{opacity:.25;cursor:default}
@@ -95,8 +101,8 @@ body.modal-open{overflow:hidden}
 .hbtn svg{width:14px;height:14px}
 .hbtn.light{background:#FFFFFF;color:#0B1F3A;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
 .hbtn.light:hover{background:#F1F5F9}
-.hbtn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(147,180,217,.36);color:#fff}
-.hbtn.ghost:hover{background:rgba(255,255,255,.13)}
+.hbtn.ghost{background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.38);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hbtn.ghost:hover{background:rgba(14,30,54,.72)}
 /* 관리자 전용 아이콘과 같은 딥 옵시디언 + 시그널 오렌지 (발표 슬라이드 진입) */
 .hbtn.deck{background:#0B1220;color:#fff;border:1px solid rgba(234,88,12,.62);box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
 .hbtn.deck:hover{background:#131d31}
@@ -806,6 +812,11 @@ html[data-role="lead"] .foot{order:12}
 }
 @media (max-width:900px){
   .hero{flex-direction:column;align-items:stretch;gap:12px;padding:17px 18px 16px}
+  .hero{min-height:0}
+  .hero::before{background-position:50% 52%}
+  .hero::after{background:
+    linear-gradient(180deg, rgba(5,15,30,.88) 0%, rgba(5,15,30,.78) 21%, rgba(5,15,30,.34) 30%, rgba(5,15,30,.1) 44%, rgba(5,15,30,.2) 70%, rgba(5,15,30,.5) 100%),
+    linear-gradient(90deg, rgba(5,15,30,.22) 0%, rgba(5,15,30,0) 60%)}
   .hero-ctrl{align-items:stretch}
   .seg{display:grid;grid-template-columns:1fr 1fr}
   .hero-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1659,7 +1670,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-exec05';
+var BUILD = '20261229-exec06';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
