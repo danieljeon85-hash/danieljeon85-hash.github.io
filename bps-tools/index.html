@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-toolsref01">
+<html lang="ko" data-build="20261229-bundle01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -299,6 +299,33 @@ html{ overscroll-behavior-y:contain; }
   #view-buy .mr-inst .ls-cell.dday{ grid-column:1/-1; }
   #view-buy .plate-go{ padding:0 18px; }
 }
+</style>
+<style id="accents-20261229-bundle01">
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-29 · 홈 3색 시맨틱 액센트 띠 (build 20261229-bundle01)
+   · 01 판매 = 다크 네이비 (#1E3A5F / #0F2042) · 02 매입 = 다크 그린 (#1E5631 / #2D6A4F)
+   · 내 재고 관리 = 톤다운 주황 (#C2410C / #D97736)
+   ═══════════════════════════════════════════════════════════════════════ */
+.portal-card.sell{
+  --acc:#1E3A5F; --tint:#EDF1F7; --acc-ink:#0F2042;
+  --chip-bg:#EDF1F7; --chip-bd:#D3DCE8; --chip-fg:#1E3A5F;
+}
+.portal-card.sell::before{ background:#1E3A5F; }
+.portal-card.sell .portal-title{ color:#0F2042; }
+.portal-card.sell .portal-go{ color:#0F2042; }
+.portal-card.buy{
+  --acc:#1E5631; --tint:#E7F0EA; --acc-ink:#1E5631;
+  --chip-bg:#E7F0EA; --chip-bd:#C9DED0; --chip-fg:#1E5631;
+}
+.portal-card.buy::before{ background:#1E5631; }
+.portal-card.buy .portal-title{ color:#1B4027; }
+.portal-card.buy .portal-go{ color:#1E5631; }
+#view-home .my-stock{
+  --acc:#C2410C; --tint:#FDF0E6; --acc-ink:#C2410C;
+}
+#view-home .my-stock .my-stock-title .card-ic{ background:#FDF0E6; color:#C2410C; }
+#view-home .my-stock .ms-stat.cost{ background:#7C2D12; border-color:#7C2D12; color:#FDE2CC; }
+#view-home .my-stock .ms-stat.cost strong{ color:#fff; }
 </style>
 </head>
 <body>
@@ -1311,13 +1338,45 @@ html{ overscroll-behavior-y:contain; }
 </section>
 
 <script src="app.js"></script>
+<script id="region-default-20261229-bundle01">
+/* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
+(function(){
+  var ORDER = ['인천','경기','서울','충남','세종','충북','대전','강원','전북','대구','경북','전남','광주','경남','울산','부산','제주'];
+  function reorder(){
+    var sel = document.getElementById('regionSelect');
+    if (!sel || sel.dataset.reordered === '1' || !sel.options.length) return false;
+    var opts = Array.prototype.slice.call(sel.options);
+    opts.sort(function(a, b){
+      var ia = ORDER.indexOf(a.value), ib = ORDER.indexOf(b.value);
+      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+      return ia - ib;
+    });
+    opts.forEach(function(o){ sel.appendChild(o); });
+    sel.dataset.reordered = '1';
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('incheon-bps-tools-v1') || 'null'); } catch (e) {}
+    var cur = sel.value;
+    if (!cur || cur === '서울' || !saved || !saved.region || saved.region === '서울') {
+      sel.value = '인천';
+      try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    }
+    return true;
+  }
+  function boot(){
+    if (reorder()) return;
+    var sel = document.getElementById('regionSelect');
+    if (sel) new MutationObserver(function(){ reorder(); }).observe(sel, { childList: true });
+  }
+  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+})();
+</script>
 
 <!-- ===== Pull-to-Refresh ===== -->
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-toolsref01';
+  var BUILD = '20261229-bundle01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

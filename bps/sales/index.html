@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-build="20261229-hero01">
+<html lang="ko" data-wide data-build="20261229-bundle01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -707,6 +707,37 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 .vd-keycard .row .v{ display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
 .vd-keycard .row .kf{ min-height:24px; font-size:11px; }
 .vd-warline{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:8px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-29 bundle01 · 판매 상담 흐름 (상담 필수 3단계 펼침 + 접힘 3줄)
+   ═══════════════════════════════════════════════════════════════════════ */
+#p-stock[data-view="customer"] .mgr-only{ display:none !important; }
+.consult{ gap:16px; }
+.cstep{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.cstep-head{ display:flex; align-items:center; gap:9px; padding:2px 2px 0; }
+.cnum{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:28px; border-radius:9px; font-family:'Inter Tight','Pretendard'; font-size:12.5px; font-weight:800; letter-spacing:.02em; flex:none; }
+.cnum.c1{ background:#E3EEFF; color:#1D4ED8; border:1px solid #CBDFFF; }
+.cnum.c2{ background:#E7EDF5; color:#0B1F3A; border:1px solid #D3DDEA; }
+.cnum.c3{ background:#DCFCE7; color:#047857; border:1px solid #BFEFD1; }
+.ceyebrow{ display:block; font-size:9.5px; font-weight:800; letter-spacing:.13em; color:#64748B; line-height:1.2; }
+.cstep-head h2{ margin-top:1px; font-size:16px; font-weight:800; letter-spacing:-.028em; color:#0F172A; line-height:1.22; }
+.foldhead{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 4px 0; font-size:12px; font-weight:800; color:#64748B; letter-spacing:.02em; }
+.foldhead span:last-child{ font-size:11px; font-weight:600; color:#94A3B8; letter-spacing:0; }
+details.rfold{ background:#fff; border:1px solid #E4EAF2; border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); overflow:hidden; }
+details.rfold > summary{ list-style:none; display:flex; align-items:center; gap:9px; min-height:52px; padding:10px 12px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+details.rfold > summary::-webkit-details-marker{ display:none; }
+.rfic{ width:28px; height:28px; border-radius:9px; background:#F1F5F9; color:#475569; display:grid; place-items:center; flex:none; }
+.rfic svg{ width:15px; height:15px; }
+.rfk{ font-size:13.5px; font-weight:800; color:#0F172A; flex:none; letter-spacing:-.02em; white-space:nowrap; }
+.rfd{ font-size:11.5px; font-weight:600; color:#64748B; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em; }
+.rfchev{ width:7px; height:7px; border-right:1.7px solid #94A3B8; border-top:1.7px solid #94A3B8; transform:rotate(45deg); flex:none; margin-left:auto; transition:transform .15s; }
+details.rfold[open] > summary .rfchev{ transform:rotate(135deg); }
+details.rfold[open] > summary .rfic{ background:#E3EEFF; color:#1D4ED8; }
+.rfbody{ padding:4px 10px 12px; display:flex; flex-direction:column; gap:12px; border-top:1px solid #EEF2F6; min-width:0; }
+#salesDocCard .docact{ margin-top:0; }
+#salesProgress .tl-box{ padding:0 0 10px; }
+#salesProgress .sd-loc{ display:flex; align-items:center; gap:8px; margin-top:6px; font-size:12px; font-weight:600; color:var(--sub); }
+@media (max-width:400px){ .rfd{ font-size:10.5px; } }
 </style>
 </head>
 <body>
@@ -750,283 +781,347 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 </header>
 
 <div class="wrap">
-  <!-- ================= ① 재고 ================= -->
-  <section class="panel" id="p-stock" aria-label="재고">
-    <div class="syncbar">
-      <span class="sdot"></span>
-      <div class="sync-txt">
-        <b>재고 동기화</b>
-        <span>이직 후 회사 사이트 연동 예정 · 지금은 [연동 예시]</span>
-      </div>
-      <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
-    </div>
+  <!-- ═══════════════════════════════════════════════════════════════
+       판매 상담 흐름 — 상담 필수 3단계는 위에 펼침, 자동 관리·진행·서류 안내는 아래 접힘 3줄
+       (2026-12-29 bundle01 · 모든 기존 기능·ID·계산·A4 인쇄 그대로 유지)
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="panel consult" id="p-stock" data-view="customer" aria-label="판매 상담 흐름">
 
-    <div class="fbar" id="stockFbar">
-      <div class="fbar-top">
-        <div class="searchbar">
-          <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
-          <input type="search" id="stockSearch" placeholder="번호·모델·고객·담당자" autocomplete="off" aria-label="재고 통합 검색 — 차량번호·모델명·등급·색상·옵션·위치·고객명·전화번호·담당 신차직원">
-          <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+    <!-- 01 재고 검색 · 차량 선택 -->
+    <div class="cstep" id="scstep1">
+      <div class="cstep-head">
+        <span class="cnum c1">01</span>
+        <div class="ct"><span class="ceyebrow">STOCK LOOKUP</span><h2>재고 검색 · 차량 선택</h2></div>
+      </div>
+      <div class="syncbar">
+        <span class="sdot"></span>
+        <div class="sync-txt">
+          <b>재고 동기화</b>
+          <span>이직 후 회사 사이트 연동 예정 · 지금은 [연동 예시]</span>
         </div>
-        <div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div>
+        <a class="btn primary sm" href="prompt:BPS 판매·재고 데스크 미니앱의 재고를 회사 재고 사이트 최신 재고로 동기화해 줘.">내 피클에 최신 재고 동기화 요청</a>
       </div>
-      <div class="frow" id="chipSeries" role="group" aria-label="시리즈 필터"></div>
-      <div class="frow" id="chipQuick" role="group" aria-label="외장색 · 가격대 필터">
-        <span class="fl">외장색</span>
-        <div class="chips" id="chipExt"></div>
-        <span class="fdiv"></span>
-        <span class="fl">가격</span>
-        <div class="chips" id="chipPrice"></div>
+      <div class="fbar" id="stockFbar">
+        <div class="fbar-top">
+          <div class="searchbar">
+            <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+            <input type="search" id="stockSearch" placeholder="번호·모델·고객·담당자" autocomplete="off" aria-label="재고 통합 검색 — 차량번호·모델명·등급·색상·옵션·위치·고객명·전화번호·담당 신차직원">
+            <button type="button" class="clr" id="stockClr" aria-label="검색어 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+          </div>
+          <div class="brandpills" id="chipBrand" role="group" aria-label="브랜드 필터"></div>
+        </div>
+        <div class="frow" id="chipSeries" role="group" aria-label="시리즈 필터"></div>
+        <div class="frow" id="chipQuick" role="group" aria-label="외장색 · 가격대 필터">
+          <span class="fl">외장색</span>
+          <div class="chips" id="chipExt"></div>
+          <span class="fdiv"></span>
+          <span class="fl">가격</span>
+          <div class="chips" id="chipPrice"></div>
+        </div>
       </div>
+      <div class="card" style="padding:8px 14px">
+        <div class="frow"><span class="fl">상태</span><div class="chips" id="chipStatus"></div></div>
+        <div class="frow mt6"><span class="fl">수익</span><div class="chips" id="chipMgr"></div></div>
+        <div class="mgr-cap">예시 데이터 · 1월 실재고표 자동 연동 예정 · 고객 견적 인쇄 시 마진·입고구분 자동 숨김</div>
+      </div>
+      <div class="countline" id="stockCount"></div>
+      <div class="veh-grid" id="vehGrid"></div>
+      <p class="hint" style="text-align:center">예시 차량·성능 요약·수익 배지는 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.<br><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · <b>고객 견적 인쇄 시 마진·입고구분 자동 숨김</b></p>
     </div>
 
-    <div class="card" style="padding:8px 14px">
-      <div class="frow"><span class="fl">상태</span><div class="chips" id="chipStatus"></div></div>
-      <div class="frow mt6"><span class="fl">수익</span><div class="chips" id="chipMgr"></div></div>
-      <div class="mgr-cap">예시 데이터 · 1월 실재고표 자동 연동 예정 · 고객 견적 인쇄 시 마진·입고구분 자동 숨김</div>
-    </div>
-
-    <!-- ===== 내 재고 관리 (build 20261229-carry01) ===== -->
-    <section class="card mystock-card" id="myStockCard" aria-labelledby="h-mystock">
-      <div class="card-head">
-        <h2 id="h-mystock">내 재고 관리</h2>
-        <span class="sec-note">보유일 · 일할 비용 · 가격 조정 권고</span>
+    <!-- 02 가격 · 할부 / 리스 견적 -->
+    <div class="cstep" id="scstep2">
+      <div class="cstep-head">
+        <span class="cnum c2">02</span>
+        <div class="ct"><span class="ceyebrow">QUOTE</span><h2>가격 · 할부 / 리스 견적</h2></div>
       </div>
-      <div class="ms-sum" id="myStockSummary" aria-live="polite"></div>
-      <div class="ms-ads" id="myAdSummary" aria-live="polite"></div>
-      <div class="ms-kinds" id="chipMyKind" role="group" aria-label="재고 종류 필터"></div>
-      <div class="ms-list" id="myStockList"></div>
-      <div class="ms-foot">
-        <span class="hint" id="myStockFoot">보유 60일 이상이거나 손익분기 D-15 이내면 가격 조정을 권고합니다.</span>
-        <button type="button" class="btn sm" id="myStockCopy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>주간 재고 보고 복사</button>
+      <div class="viewbar">
+        <div class="seg" id="viewbar" role="group" aria-label="화면 모드">
+          <button type="button" data-view="customer" class="on" aria-pressed="true">고객 화면</button>
+          <button type="button" data-view="manager" aria-pressed="false">매니저 화면</button>
+        </div>
       </div>
-    </section>
-
-    <div class="countline" id="stockCount"></div>
-    <div class="veh-grid" id="vehGrid"></div>
-    <p class="hint" style="text-align:center">예시 차량·성능 요약·수익 배지는 모두 <b>[연동 예시]</b>예요. 이직 후 회사 재고 사이트가 연동되면 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.<br><b>예시 데이터 · 1월 실재고표 자동 연동 예정</b> · <b>고객 견적 인쇄 시 마진·입고구분 자동 숨김</b></p>
-  </section>
-
-  <!-- ================= ② 견적 ================= -->
-  <section class="panel" id="p-quote" data-view="customer" aria-label="견적" hidden>
-    <div class="viewbar">
-      <div class="seg" id="viewbar" role="group" aria-label="화면 모드">
-        <button type="button" data-view="customer" class="on" aria-pressed="true">고객 화면</button>
-        <button type="button" data-view="manager" aria-pressed="false">매니저 화면</button>
-      </div>
-    </div>
-
-    <div class="quote-grid">
-      <div class="qcol main">
-        <!-- 선택 차량 -->
-        <section class="card">
-          <div class="card-head">
-            <h2>선택 차량</h2>
-            <button type="button" class="linkbtn" data-act="open-picker">차량 변경</button>
-          </div>
-          <div class="qveh" id="qVehBox"></div>
-          <details class="adv qspec" id="qSpecBox">
-            <summary id="qSpecSummary">차량 주요 스펙 · 등급 · 옵션</summary>
-            <div id="qSpecBody"></div>
-          </details>
-          <div class="grid2">
-            <label class="fld"><span>차량가 (만원)</span><input type="number" id="qPrice" class="ctl" inputmode="numeric" step="10" min="0"></label>
-            <label class="fld"><span>등록 지역 (사용본거지)</span>
-              <span class="sel-wrap"><select id="qRegion" class="ctl" aria-label="등록 지역"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
-            </label>
-          </div>
-          <label class="chk"><input type="checkbox" id="qPlate"><span>번호판 교체 (2줄 번호판 15,000원)</span></label>
-        </section>
-
-        <!-- 부대비용 -->
-        <section class="card">
-          <div class="card-head">
-            <h2>취득·등록 부대비용</h2>
-            <span class="sec-note">2026년 기준 · 자동 계산</span>
-          </div>
-          <div class="rows" id="qBreak"></div>
-          <p class="hint" id="qTaxHint"></p>
-
-          <details class="adv relief-adv" id="reliefBox">
-            <summary>세금 감면 선택 · <b id="reliefSum">해당 없음</b></summary>
-            <div class="chips relief-pills" id="qRelief" role="group" aria-label="취득세 감면 선택"></div>
-            <p class="hint" id="qReliefHint"></p>
-          </details>
-
-          <details class="adv">
-            <summary>공채 매입률 · 할인율 직접 조정</summary>
-            <div class="grid2">
-              <label class="fld"><span>공채 매입률 (%)</span><input type="number" id="qBondRate" class="ctl" inputmode="decimal" step="0.1" min="0" max="30" placeholder="지역 참고율 자동"></label>
-              <label class="fld"><span>즉시매도 할인율 (%)</span><input type="number" id="qBondDisc" class="ctl" inputmode="decimal" step="0.1" min="0" max="30"></label>
+      <div class="quote-grid">
+        <div class="qcol main">
+          <!-- 선택 차량 -->
+          <section class="card">
+            <div class="card-head">
+              <h2>선택 차량</h2>
+              <button type="button" class="linkbtn" data-act="open-picker">차량 변경</button>
             </div>
-            <button type="button" class="btn subtle mt" data-act="bond-auto" style="width:100%">지역 참고율로 되돌리기</button>
-          </details>
+            <div class="qveh" id="qVehBox"></div>
+            <details class="adv qspec" id="qSpecBox">
+              <summary id="qSpecSummary">차량 주요 스펙 · 등급 · 옵션</summary>
+              <div id="qSpecBody"></div>
+            </details>
+            <div class="grid2">
+              <label class="fld"><span>차량가 (만원)</span><input type="number" id="qPrice" class="ctl" inputmode="numeric" step="10" min="0"></label>
+              <label class="fld"><span>등록 지역 (사용본거지)</span>
+                <span class="sel-wrap"><select id="qRegion" class="ctl" aria-label="등록 지역"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+              </label>
+            </div>
+            <label class="chk"><input type="checkbox" id="qPlate"><span>번호판 교체 (2줄 번호판 15,000원)</span></label>
+          </section>
 
-          <div class="grid2">
-            <label class="fld"><span>관리비용 · 등록대행 (원)</span><input type="number" id="qAdminFee" class="ctl" inputmode="numeric" step="1000" min="0"></label>
-            <label class="fld"><span>BPS 보증(EW) 옵션</span>
-              <span class="sel-wrap"><select id="qEw" class="ctl" aria-label="BPS 보증 옵션"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
-            </label>
-          </div>
-          <div class="grid2">
-            <label class="fld"><span>트레이드인 차감 (만원)</span><input type="number" id="qTrade" class="ctl" inputmode="numeric" step="10" min="0"></label>
-            <label class="fld"><span>트레이드인 메모 (선택)</span><input type="text" id="qTradeMemo" class="ctl" placeholder="예: 2020년 320i · 시세 확인 후" maxlength="60"></label>
-          </div>
-        </section>
+          <!-- 부대비용 -->
+          <section class="card">
+            <div class="card-head">
+              <h2>취득·등록 부대비용</h2>
+              <span class="sec-note">2026년 기준 · 자동 계산</span>
+            </div>
+            <div class="rows" id="qBreak"></div>
+            <p class="hint" id="qTaxHint"></p>
 
-        <!-- 결제 방식 -->
-        <section class="card">
-          <div class="card-head">
-            <h2>결제 방식 비교</h2>
-            <span class="sec-note">참고 계산 · 금융사 심사 조건 반영 시 달라짐</span>
-          </div>
-          <div class="fin-tabs" id="qFinTabs" role="tablist" aria-label="결제 방식">
-            <button type="button" class="fin-tab on" data-fin="cash" role="tab" aria-selected="true"><b>현금</b><span id="ftCash">—</span></button>
-            <button type="button" class="fin-tab" data-fin="install" role="tab" aria-selected="false"><b>할부</b><span id="ftHp">—</span></button>
-            <button type="button" class="fin-tab" data-fin="lease" role="tab" aria-selected="false"><b>운용리스</b><span id="ftLs">—</span></button>
-          </div>
-          <div class="fin-detail" id="qFinDetail"></div>
-        </section>
+            <details class="adv relief-adv" id="reliefBox">
+              <summary>세금 감면 선택 · <b id="reliefSum">해당 없음</b></summary>
+              <div class="chips relief-pills" id="qRelief" role="group" aria-label="취득세 감면 선택"></div>
+              <p class="hint" id="qReliefHint"></p>
+            </details>
 
-        <!-- 필요서류 원탭 복사 매트릭스 -->
-        <section class="card req-card" id="reqCard" aria-label="필요서류 안내">
-          <div class="card-head">
-            <h2>필요서류 원탭 복사</h2>
-            <span class="sec-note">고객 유형 × 결제 방식</span>
-          </div>
-          <div class="req-block">
-            <p class="req-lbl">고객 유형</p>
-            <div class="req-pills" id="reqWho" role="group" aria-label="고객 유형"></div>
-          </div>
-          <div class="req-block">
-            <p class="req-lbl">결제 방식</p>
-            <div class="req-pills" id="reqFin" role="group" aria-label="결제 방식"></div>
-          </div>
-          <div class="req-out">
-            <h4 id="reqTitle">—</h4>
-            <div class="req-list" id="reqList"></div>
-            <p class="req-note" id="reqNote"></p>
-          </div>
-          <button type="button" class="btn primary" data-act="req-copy" style="width:100%;margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>카톡/문자 원탭 복사</button>
-        </section>
+            <details class="adv">
+              <summary>공채 매입률 · 할인율 직접 조정</summary>
+              <div class="grid2">
+                <label class="fld"><span>공채 매입률 (%)</span><input type="number" id="qBondRate" class="ctl" inputmode="decimal" step="0.1" min="0" max="30" placeholder="지역 참고율 자동"></label>
+                <label class="fld"><span>즉시매도 할인율 (%)</span><input type="number" id="qBondDisc" class="ctl" inputmode="decimal" step="0.1" min="0" max="30"></label>
+              </div>
+              <button type="button" class="btn subtle mt" data-act="bond-auto" style="width:100%">지역 참고율로 되돌리기</button>
+            </details>
 
-        <!-- 매니저 전용 -->
-        <section class="card mgr-card mgr-only" aria-label="내부 관리">
-          <div class="card-head">
-            <h2>내부 관리 <span class="badge mgr">매니저 전용</span></h2>
-            <span class="sec-note">고객 화면·문구·A4에서 숨김</span>
-          </div>
-          <label class="fld" style="margin-top:0"><span>매입원가 (만원)</span><input type="number" id="qCost" class="ctl" inputmode="numeric" step="10" min="0"></label>
-          <div class="rows mt" id="qMgrOut"></div>
-          <label class="fld"><span>내부 메모 (고객에게 절대 표시 안 됨)</span><textarea id="qMgrMemo" class="ctl" maxlength="400" placeholder="예: 경쟁 재고 2대 · 금요일까지 계약 유도"></textarea></label>
-          <p class="hint">이 카드의 원가·예상 마진·판매수당·메모는 <b>고객 화면</b>, 카톡 문구, A4 견적서, 저장 견적 고객 안내에 모두 빠집니다.</p>
-        </section>
-      </div>
+            <div class="grid2">
+              <label class="fld"><span>관리비용 · 등록대행 (원)</span><input type="number" id="qAdminFee" class="ctl" inputmode="numeric" step="1000" min="0"></label>
+              <label class="fld"><span>BPS 보증(EW) 옵션</span>
+                <span class="sel-wrap"><select id="qEw" class="ctl" aria-label="BPS 보증 옵션"></select><svg class="ic sel-ico" aria-hidden="true"><use href="#ic-chev"></use></svg></span>
+              </label>
+            </div>
+            <div class="grid2">
+              <label class="fld"><span>트레이드인 차감 (만원)</span><input type="number" id="qTrade" class="ctl" inputmode="numeric" step="10" min="0"></label>
+              <label class="fld"><span>트레이드인 메모 (선택)</span><input type="text" id="qTradeMemo" class="ctl" placeholder="예: 2020년 320i · 시세 확인 후" maxlength="60"></label>
+            </div>
+          </section>
 
-      <div class="qcol side">
-        <section class="card hero-card" aria-label="견적 요약">
-          <div class="hero-top">
-            <span class="hero-label">현금 기준 총 결제금액</span>
-            <span class="badge ex">연동 예시</span>
-          </div>
-          <div class="hero-value" id="qCashTotal">—</div>
-          <div class="hero-sub" id="qHeroSub"></div>
-          <div class="hero-alts">
-            <div class="altbox"><span>할부 월 납입금</span><b id="qAltHp">—</b></div>
-            <div class="altbox"><span>운용리스 월 리스료</span><b id="qAltLs">—</b></div>
-          </div>
-          <div class="rows" id="qSumRows"></div>
-          <div class="mgr-note mgr-only" id="qMgrStrip"></div>
-          <div class="action-grid">
-            <button type="button" class="btn" data-act="copy-quote"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>견적 문구 복사</button>
-            <button type="button" class="btn" id="qSms" data-act="sms-quote"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 문구 복사</button>
-            <button type="button" class="btn" data-act="dl-quote"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 견적서 저장</button>
-            <button type="button" class="btn primary" data-act="save-quote"><svg class="ic" aria-hidden="true"><use href="#ic-saved"></use></svg>고객 견적 저장</button>
-          </div>
-          <p class="hint" id="qHeroHint">고객 화면에서는 내부 마진·수당·원가·메모가 숨겨진 채로 문구·A4 견적서가 만들어져요.</p>
-        </section>
+          <!-- 결제 방식 -->
+          <section class="card">
+            <div class="card-head">
+              <h2>결제 방식 비교</h2>
+              <span class="sec-note">참고 계산 · 금융사 심사 조건 반영 시 달라짐</span>
+            </div>
+            <div class="fin-tabs" id="qFinTabs" role="tablist" aria-label="결제 방식">
+              <button type="button" class="fin-tab on" data-fin="cash" role="tab" aria-selected="true"><b>현금</b><span id="ftCash">—</span></button>
+              <button type="button" class="fin-tab" data-fin="install" role="tab" aria-selected="false"><b>할부</b><span id="ftHp">—</span></button>
+              <button type="button" class="fin-tab" data-fin="lease" role="tab" aria-selected="false"><b>운용리스</b><span id="ftLs">—</span></button>
+            </div>
+            <div class="fin-detail" id="qFinDetail"></div>
+          </section>
+
+          <!-- 필요서류 원탭 복사 매트릭스 -->
+    
+
+          <!-- 매니저 전용 -->
+          <section class="card mgr-card mgr-only" aria-label="내부 관리">
+            <div class="card-head">
+              <h2>내부 관리 <span class="badge mgr">매니저 전용</span></h2>
+              <span class="sec-note">고객 화면·문구·A4에서 숨김</span>
+            </div>
+            <label class="fld" style="margin-top:0"><span>매입원가 (만원)</span><input type="number" id="qCost" class="ctl" inputmode="numeric" step="10" min="0"></label>
+            <div class="rows mt" id="qMgrOut"></div>
+            <label class="fld"><span>내부 메모 (고객에게 절대 표시 안 됨)</span><textarea id="qMgrMemo" class="ctl" maxlength="400" placeholder="예: 경쟁 재고 2대 · 금요일까지 계약 유도"></textarea></label>
+            <p class="hint">이 카드의 원가·예상 마진·판매수당·메모는 <b>고객 화면</b>, 카톡 문구, A4 견적서, 저장 견적 고객 안내에 모두 빠집니다.</p>
+          </section>
+        </div>
+
+        <div class="qcol side">
+          <section class="card hero-card" aria-label="견적 요약">
+            <div class="hero-top">
+              <span class="hero-label">현금 기준 총 결제금액</span>
+              <span class="badge ex">연동 예시</span>
+            </div>
+            <div class="hero-value" id="qCashTotal">—</div>
+            <div class="hero-sub" id="qHeroSub"></div>
+            <div class="hero-alts">
+              <div class="altbox"><span>할부 월 납입금</span><b id="qAltHp">—</b></div>
+              <div class="altbox"><span>운용리스 월 리스료</span><b id="qAltLs">—</b></div>
+            </div>
+            <div class="rows" id="qSumRows"></div>
+            <div class="mgr-note mgr-only" id="qMgrStrip"></div>
+            <div class="action-grid">
+              <button type="button" class="btn" data-act="copy-quote"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>견적 문구 복사</button>
+              <button type="button" class="btn" id="qSms" data-act="sms-quote"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>문자 문구 복사</button>
+              <button type="button" class="btn" data-act="dl-quote"><svg class="ic" aria-hidden="true"><use href="#ic-download"></use></svg>A4 견적서 저장</button>
+              <button type="button" class="btn primary" data-act="save-quote"><svg class="ic" aria-hidden="true"><use href="#ic-saved"></use></svg>고객 견적 저장</button>
+            </div>
+            <p class="hint" id="qHeroHint">고객 화면에서는 내부 마진·수당·원가·메모가 숨겨진 채로 문구·A4 견적서가 만들어져요.</p>
+          </section>
+        </div>
       </div>
     </div>
 
-    <section class="card faq-card" id="faqCard" aria-label="자주 묻는 질문">
-      <details class="faq-wrap" id="faqWrap">
-        <summary class="faq-top"><span><b>자주 묻는 질문(FAQ) 한 줄 치트시트</b><em>보증 · 인증 기준 · 리스/할부 · 성능지 · 취득세 감면 · 부대비 · 출고 · 계약금</em></span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></summary>
-        <div class="faq-list" id="faqList"></div>
-      </details>
-    </section>
+    <!-- 03 성능점검기록부 · 보험이력지 -->
+    <div class="cstep" id="scstep3">
+      <div class="cstep-head">
+        <span class="cnum c3">03</span>
+        <div class="ct"><span class="ceyebrow">DOCS</span><h2>성능점검기록부 · 보험이력지</h2></div>
+      </div>
+      <section class="card" id="salesDocCard" aria-label="성능점검기록부 · 보험이력지">
+        <div class="card-head"><h2>성능점검기록부 · 보험이력지</h2><span class="sec-note" id="salesDocNote">선택 차량 기준</span></div>
+        <div class="docact" id="salesDocActions"></div>
+        <p class="hint" style="font-size:11.5px">미리보기 · 고객 문구 복사(전송) · A4 1장 인쇄 — 02에서 고른 차량 기준으로 바로 동작합니다.</p>
+      </section>
+    </div>
+
+    <div class="foldhead"><span>자동 관리 · 진행 · 서류 안내</span><span>기본 접힘 · 누르면 펼침</span></div>
+
+    <details class="rfold" id="srfAuto">
+      <summary>
+        <span class="rfic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+        <span class="rfk">자동 관리</span>
+        <span class="rfd">· 내 광고 현황 · 4대장 등록 · 판매완료 미내림</span>
+        <i class="rfchev" aria-hidden="true"></i>
+      </summary>
+      <div class="rfbody">
+      <section class="card mystock-card" id="myStockCard" aria-labelledby="h-mystock">
+        <div class="card-head">
+          <h2 id="h-mystock">내 재고 관리</h2>
+          <span class="sec-note">보유일 · 일할 비용 · 가격 조정 권고</span>
+        </div>
+        <div class="ms-sum" id="myStockSummary" aria-live="polite"></div>
+        <div class="ms-ads" id="myAdSummary" aria-live="polite"></div>
+        <div class="ms-kinds" id="chipMyKind" role="group" aria-label="재고 종류 필터"></div>
+        <div class="ms-list" id="myStockList"></div>
+        <div class="ms-foot">
+          <span class="hint" id="myStockFoot">보유 60일 이상이거나 손익분기 D-15 이내면 가격 조정을 권고합니다.</span>
+          <button type="button" class="btn sm" id="myStockCopy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>주간 재고 보고 복사</button>
+        </div>
+      </section>
+      </div>
+    </details>
+
+    <details class="rfold" id="srfProg">
+      <summary>
+        <span class="rfic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="rfk">진행</span>
+        <span class="rfd">· 6단계 상품화 타임라인 · 차량 위치</span>
+        <i class="rfchev" aria-hidden="true"></i>
+      </summary>
+      <div class="rfbody">
+      <section class="card" id="salesProgressCard" aria-label="상품화 진행 · 차량 위치">
+        <div class="card-head"><h2>상품화 진행 타임라인 · 차량 위치</h2><span class="sec-note" id="salesProgressNote">선택 차량 기준</span></div>
+        <div id="salesProgress"></div>
+      </section>
+      </div>
+    </details>
+
+    <details class="rfold" id="srfDocs">
+      <summary>
+        <span class="rfic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span>
+        <span class="rfk">서류·안내</span>
+        <span class="rfd">· 판매 필요서류 12조합 · 보증연장 요금 · FAQ</span>
+        <i class="rfchev" aria-hidden="true"></i>
+      </summary>
+      <div class="rfbody">
+      <section class="card req-card" id="reqCard" aria-label="필요서류 안내">
+            <div class="card-head">
+              <h2>필요서류 원탭 복사</h2>
+              <span class="sec-note">고객 유형 × 결제 방식</span>
+            </div>
+            <div class="req-block">
+              <p class="req-lbl">고객 유형</p>
+              <div class="req-pills" id="reqWho" role="group" aria-label="고객 유형"></div>
+            </div>
+            <div class="req-block">
+              <p class="req-lbl">결제 방식</p>
+              <div class="req-pills" id="reqFin" role="group" aria-label="결제 방식"></div>
+            </div>
+            <div class="req-out">
+              <h4 id="reqTitle">—</h4>
+              <div class="req-list" id="reqList"></div>
+              <p class="req-note" id="reqNote"></p>
+            </div>
+            <button type="button" class="btn primary" data-act="req-copy" style="width:100%;margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#ic-sms"></use></svg>카톡/문자 원탭 복사</button>
+          </section>
+      <section class="card faq-card" id="faqCard" aria-label="자주 묻는 질문">
+        <details class="faq-wrap" id="faqWrap">
+          <summary class="faq-top"><span><b>자주 묻는 질문(FAQ) 한 줄 치트시트</b><em>보증 · 인증 기준 · 리스/할부 · 성능지 · 취득세 감면 · 부대비 · 출고 · 계약금</em></span><svg class="ic" aria-hidden="true"><use href="#ic-chev"></use></svg></summary>
+          <div class="faq-list" id="faqList"></div>
+        </details>
+      </section>
+      </div>
+    </details>
+
   </section>
 
-  <!-- ================= ③ 저장 견적 ================= -->
+  <!-- 기존 탭 패널 자리 (JS 호환용 빈 껍데기 — 견적 내용은 위 상담 흐름으로 이동) -->
+  <section class="panel" id="p-quote" data-view="customer" aria-label="견적" hidden></section>
+
   <section class="panel" id="p-saved" aria-label="저장 견적" hidden>
-    <section class="card" style="padding:13px 14px">
-      <div class="card-head" style="margin-bottom:8px">
-        <h2>저장 견적</h2>
-        <span class="sec-note" id="savedCount"></span>
-      </div>
-      <div class="searchbar" style="box-shadow:none;background:var(--fill);padding-left:10px">
-        <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
-        <input type="search" id="savedSearch" placeholder="차량번호 · 모델 · 고객명 검색" autocomplete="off" aria-label="저장 견적 검색">
-      </div>
-      <div class="chips mt" id="savedFilters" role="group" aria-label="상태 필터"></div>
-    </section>
-    <div id="savedList"></div>
+  <section class="card" style="padding:13px 14px">
+    <div class="card-head" style="margin-bottom:8px">
+      <h2>저장 견적</h2>
+      <span class="sec-note" id="savedCount"></span>
+    </div>
+    <div class="searchbar" style="box-shadow:none;background:var(--fill);padding-left:10px">
+      <svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+      <input type="search" id="savedSearch" placeholder="차량번호 · 모델 · 고객명 검색" autocomplete="off" aria-label="저장 견적 검색">
+    </div>
+    <div class="chips mt" id="savedFilters" role="group" aria-label="상태 필터"></div>
   </section>
+  <div id="savedList"></div>
+    </section>
 
-  <!-- ================= ④ 연동 설정 ================= -->
   <section class="panel" id="p-set" aria-label="연동 설정" hidden>
-    <section class="card">
-      <div class="card-head">
-        <h2>회사 재고 사이트</h2>
-        <span class="sec-note">연동 설정</span>
-      </div>
-      <div class="set-status" id="coStatus"><i></i>미연동 · 이직 후 자동 동기화 예정</div>
-      <label class="fld"><span>회사 재고 사이트 URL</span><input type="url" id="sCoUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://stock.company.co.kr" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>동기화 메모 (로그인 방식·메뉴 위치 등 · 비밀번호는 적지 마세요)</span><input type="text" id="sCoMemo" class="ctl" maxlength="120" placeholder="예: 정회원 로그인 후 BPS 재고 메뉴" autocomplete="off"></label>
-      <div class="warnbox mt">비밀번호는 여기에 적지 않아요. 나중에 <b>볼트 보안 카드</b>로 안전하게 연동할게요.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <a class="btn primary" href="prompt:BPS 판매·재고 데스크 미니앱에 회사 재고 사이트 연동을 설정해 줘. bpss:settings에 저장한 회사 재고 사이트 URL을 사용해.">내 피클에 회사 재고 사이트 연동 요청</a>
-      </div>
-      <p class="hint">연동되면 <b>① 재고</b> 탭의 [연동 예시] 차량이 회사 재고 사이트의 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.</p>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>상품화팀 검수 게시판</h2>
-        <span class="sec-note">검수 자료 슬롯</span>
-      </div>
-      <div class="set-status" id="boardStatus"><i></i>미설정 · 이직 후 회사 사이트 연동 예정</div>
-      <label class="fld"><span>상품화팀 검수 게시판 URL</span><input type="url" id="sBoardUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://board.company.co.kr/bps" autocomplete="off" spellcheck="false"></label>
-      <p class="hint">차량 상세의 <b>상품화팀 검수 자료</b>(검수사진·특이사항·상품화 체크리스트)가 이 게시판에서 자동으로 채워질 슬롯이에요. 지금은 직접 첨부로 확인할 수 있어요.</p>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>광고 사이트 4곳 기본 URL</h2>
-        <span class="sec-note">차량 상세 광고 링크에 사용</span>
-      </div>
-      <label class="fld"><span>SK엔카</span><input type="url" id="sAdEnka" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>케이카</span><input type="url" id="sAdKcar" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>회사 사이트 A · 바바리안 BPS 인증중고</span><input type="url" id="sAdA" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
-      <label class="fld"><span>회사 사이트 B · 바바리안 모터스</span><input type="url" id="sAdB" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
-      <p class="hint">차량별 실제 광고 URL은 <b>차량 상세 → 광고 링크 카드</b>에서 입력·수정할 수 있어요. URL이 없는 곳은 <b>미등록</b>으로 표시됩니다.</p>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>매니저 명함 정보</h2>
-        <span class="sec-note">문구·A4 견적서 하단에 표시</span>
-      </div>
-      <div class="grid2">
-        <label class="fld"><span>이름</span><input type="text" id="sMgrName" class="ctl" maxlength="30" placeholder="매니저명" autocomplete="off"></label>
-        <label class="fld"><span>지점</span><input type="text" id="sMgrBranch" class="ctl" maxlength="40" placeholder="예: 인천 BPS" autocomplete="off"></label>
-        <label class="fld"><span>연락처</span><input type="tel" id="sMgrPhone" class="ctl" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off"></label>
-        <label class="fld"><span>이메일</span><input type="email" id="sMgrEmail" class="ctl" inputmode="email" maxlength="60" placeholder="예: name@company.co.kr" autocomplete="off" spellcheck="false"></label>
-      </div>
-      <p class="hint">비워 두면 문구에 <b>매니저명</b>이 그대로 표시돼요. 채팅이나 오프라인 이름을 넣어 두면 카톡·문자·A4 견적서에 자동으로 붙습니다.</p>
-    </section>
-
-    <p class="hint" style="text-align:center">이 앱은 영진님 전용 미니앱이에요 · 저장값은 모두 <b>bpss:</b> 네임스페이스에 저장되며 기존 앱 저장값은 건드리지 않아요. <span class="savedflash" id="setSaved">저장됨</span></p>
+  <section class="card">
+    <div class="card-head">
+      <h2>회사 재고 사이트</h2>
+      <span class="sec-note">연동 설정</span>
+    </div>
+    <div class="set-status" id="coStatus"><i></i>미연동 · 이직 후 자동 동기화 예정</div>
+    <label class="fld"><span>회사 재고 사이트 URL</span><input type="url" id="sCoUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://stock.company.co.kr" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>동기화 메모 (로그인 방식·메뉴 위치 등 · 비밀번호는 적지 마세요)</span><input type="text" id="sCoMemo" class="ctl" maxlength="120" placeholder="예: 정회원 로그인 후 BPS 재고 메뉴" autocomplete="off"></label>
+    <div class="warnbox mt">비밀번호는 여기에 적지 않아요. 나중에 <b>볼트 보안 카드</b>로 안전하게 연동할게요.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn primary" href="prompt:BPS 판매·재고 데스크 미니앱에 회사 재고 사이트 연동을 설정해 줘. bpss:settings에 저장한 회사 재고 사이트 URL을 사용해.">내 피클에 회사 재고 사이트 연동 요청</a>
+    </div>
+    <p class="hint">연동되면 <b>① 재고</b> 탭의 [연동 예시] 차량이 회사 재고 사이트의 실제 재고·사진·성능지·광고 링크로 자동 교체됩니다.</p>
   </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>상품화팀 검수 게시판</h2>
+      <span class="sec-note">검수 자료 슬롯</span>
+    </div>
+    <div class="set-status" id="boardStatus"><i></i>미설정 · 이직 후 회사 사이트 연동 예정</div>
+    <label class="fld"><span>상품화팀 검수 게시판 URL</span><input type="url" id="sBoardUrl" class="ctl" inputmode="url" placeholder="이직 후 입력 · 예: https://board.company.co.kr/bps" autocomplete="off" spellcheck="false"></label>
+    <p class="hint">차량 상세의 <b>상품화팀 검수 자료</b>(검수사진·특이사항·상품화 체크리스트)가 이 게시판에서 자동으로 채워질 슬롯이에요. 지금은 직접 첨부로 확인할 수 있어요.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>광고 사이트 4곳 기본 URL</h2>
+      <span class="sec-note">차량 상세 광고 링크에 사용</span>
+    </div>
+    <label class="fld"><span>SK엔카</span><input type="url" id="sAdEnka" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>케이카</span><input type="url" id="sAdKcar" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>회사 사이트 A · 바바리안 BPS 인증중고</span><input type="url" id="sAdA" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>회사 사이트 B · 바바리안 모터스</span><input type="url" id="sAdB" class="ctl" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <p class="hint">차량별 실제 광고 URL은 <b>차량 상세 → 광고 링크 카드</b>에서 입력·수정할 수 있어요. URL이 없는 곳은 <b>미등록</b>으로 표시됩니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>매니저 명함 정보</h2>
+      <span class="sec-note">문구·A4 견적서 하단에 표시</span>
+    </div>
+    <div class="grid2">
+      <label class="fld"><span>이름</span><input type="text" id="sMgrName" class="ctl" maxlength="30" placeholder="매니저명" autocomplete="off"></label>
+      <label class="fld"><span>지점</span><input type="text" id="sMgrBranch" class="ctl" maxlength="40" placeholder="예: 인천 BPS" autocomplete="off"></label>
+      <label class="fld"><span>연락처</span><input type="tel" id="sMgrPhone" class="ctl" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off"></label>
+      <label class="fld"><span>이메일</span><input type="email" id="sMgrEmail" class="ctl" inputmode="email" maxlength="60" placeholder="예: name@company.co.kr" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="hint">비워 두면 문구에 <b>매니저명</b>이 그대로 표시돼요. 채팅이나 오프라인 이름을 넣어 두면 카톡·문자·A4 견적서에 자동으로 붙습니다.</p>
+  </section>
+
+  <p class="hint" style="text-align:center">이 앱은 영진님 전용 미니앱이에요 · 저장값은 모두 <b>bpss:</b> 네임스페이스에 저장되며 기존 앱 저장값은 건드리지 않아요. <span class="savedflash" id="setSaved">저장됨</span></p>
+    </section>
+
 </div>
 
 <!-- ================= 탭바 ================= -->
@@ -1218,22 +1313,22 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   };
 
   var REGIONS = [
-    { id: '서울', bond: '도시철도채권', r16: 6, r20: 6, evRate: 6, evRelief: 2500000, hyRelief: 1400000, note: '1,600cc 미만 면제 · 7인승 이상 13만원 · 전기 250만·하이브리드 140만원 감면(~2026)' },
-    { id: '부산', bond: '도시철도채권', r16: 4, r20: 4, evRate: 0, evRelief: 0, note: '1,600cc 미만 면제 · 친환경차 면제(~2026)' },
-    { id: '대구', bond: '도시철도채권', r16: 0, r20: 0, evRate: 0, evRelief: 0, note: '이전등록 전면 면제(~2029)' },
     { id: '인천', bond: '지역개발채권', r16: 3, r20: 5, evRate: 5, evRelief: 2500000, note: '중형 3% · 대형 5% · 전기 250만원 감면' },
-    { id: '광주', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
-    { id: '대전', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
-    { id: '울산', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
-    { id: '세종', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
     { id: '경기', bond: '지역개발채권', r16: 4, r20: 6, over1600: true, evRate: 0, evRelief: 0, note: '1,600cc 초과 4% · 2,000cc 초과 6% · 전기 면제' },
-    { id: '강원', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
-    { id: '충북', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '이전등록 4% / 6%' },
+    { id: '서울', bond: '도시철도채권', r16: 6, r20: 6, evRate: 6, evRelief: 2500000, hyRelief: 1400000, note: '1,600cc 미만 면제 · 7인승 이상 13만원 · 전기 250만·하이브리드 140만원 감면(~2026)' },
     { id: '충남', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '이전등록 3% / 4%' },
+    { id: '세종', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '충북', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '이전등록 4% / 6%' },
+    { id: '대전', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '강원', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
     { id: '전북', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
-    { id: '전남', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '대구', bond: '도시철도채권', r16: 0, r20: 0, evRate: 0, evRelief: 0, note: '이전등록 전면 면제(~2029)' },
     { id: '경북', bond: '지역개발채권', r16: 2, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '전남', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '광주', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' },
     { id: '경남', bond: '지역개발채권', r16: 0, r20: 0, evRate: 0, evRelief: 0, note: '조례상 자동차 항목 없음(확인 필요)' },
+    { id: '울산', bond: '지역개발채권', r16: 4, r20: 6, evRate: 6, evRelief: 0, note: '참고율 · 등록관청 확인' },
+    { id: '부산', bond: '도시철도채권', r16: 4, r20: 4, evRate: 0, evRelief: 0, note: '1,600cc 미만 면제 · 친환경차 면제(~2026)' },
     { id: '제주', bond: '지역개발채권', r16: 3, r20: 4, evRate: 4, evRelief: 0, note: '참고율 · 등록관청 확인' }
   ];
 
@@ -2185,19 +2280,30 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
     } catch (e) {}
   }
   function switchTab(tab, fromHistory) {
+    /* 2026-12-29 bundle01 — 재고·견적은 한 상담 흐름(#p-stock): 재고=맨 위, 견적=02 위치로 스크롤. saved·set 만 별도 패널 */
+    if (['stock', 'quote', 'saved', 'set'].indexOf(tab) < 0) tab = 'stock';
     S.tab = tab; ssSet('bpss:tab', tab);
-    ['stock', 'quote', 'saved', 'set'].forEach(function (t) {
+    var flow = (tab === 'stock' || tab === 'quote');
+    var ps = $('#p-stock'); if (ps) ps.hidden = !flow;
+    ['saved', 'set'].forEach(function (t) {
       var p = $('#p-' + t); if (p) p.hidden = (t !== tab);
     });
+    var pq = $('#p-quote'); if (pq) pq.hidden = true;
     $$('.tb').forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('on', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (tab === 'saved') renderSaved();
-    if (tab === 'quote') updateQuoteOutputs();
+    if (flow) updateQuoteOutputs();
     if (tab === 'set') applySettingsStatus();
-    window.scrollTo(0, 0);
+    if (flow && tab === 'quote') {
+      var _s2 = document.getElementById('scstep2');
+      window.scrollTo(0, 0);
+      if (_s2) setTimeout(function () { try { _s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { _s2.scrollIntoView(); } }, 40);
+    } else {
+      window.scrollTo(0, 0);
+    }
     if (!fromHistory) pushTabState(tab);
   }
 
@@ -2799,6 +2905,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
   function applyViewMode() {
     var mode = S.viewMode === 'manager' ? 'manager' : 'customer';
     $('#p-quote').setAttribute('data-view', mode);
+    var _ps = $('#p-stock'); if (_ps) _ps.setAttribute('data-view', mode);
     $$('#viewbar button').forEach(function (b) {
       var on = b.getAttribute('data-view') === mode;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -2882,9 +2989,25 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 
   function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
 
+  function renderSalesConsult(v) {
+    var bar = document.getElementById('salesDocActions');
+    if (bar && v) bar.innerHTML = docActionBar(v, 'perf') + docActionBar(v, 'ins');
+    var prog = document.getElementById('salesProgress');
+    if (prog && v) {
+      prog.innerHTML = buildTimelineHtml(v) +
+        '<div class="sd-loc"><span>차량 위치</span>' + (locBadge(v) || '<b style="color:#0F172A">—</b>') +
+        '<span style="margin-left:auto">' + esc(v.plate || '') + ' · ' + esc(v.brand || '') + ' ' + esc(v.name || '') + '</span></div>';
+    }
+    var note = document.getElementById('salesDocNote');
+    if (note && v) note.textContent = (v.brand || '') + ' ' + (v.name || '') + ' · ' + (v.plate || '') + ' 기준';
+    var pn = document.getElementById('salesProgressNote');
+    if (pn && v) pn.textContent = (v.plate || '') + ' · ' + (BUILD_STEPS[buildStepOf(v)] || '');
+  }
+
   function updateQuoteOutputs() {
     var c = calcQuote(), v = c.v;
     var incm = v.kind === 'incoming';
+    try { renderSalesConsult(v); } catch (e) {}
 
     // vehicle box
     $('#qVehBox').innerHTML = '<img src="' + phThumb(v.photos[0], v.brand + ' ' + v.name) + '" alt="' + esc(v.brand + ' ' + v.name) + ' 예시 이미지">' +
@@ -3504,7 +3627,7 @@ details.faq-item[open] summary .ic{ transform:rotate(180deg); }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-hero01';
+  var BUILD = '20261229-bundle01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

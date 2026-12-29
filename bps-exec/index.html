@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec08" data-scope="all" data-role="exec">
+<html lang="ko" data-build="20261229-bundle01" data-scope="all" data-role="exec">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -65,46 +65,50 @@ body.modal-open{overflow:hidden}
 .ev{order:11}
 .foot{order:12}
 
-/* ── hero ── */
+/* ── hero · 안 3: 2층 일체형 다크 카드 (상단 사진·제목 / 하단 56px 컨트롤 띠) ── */
 .hero{position:relative;overflow:hidden;border-radius:20px;background:#0B1F3A;color:#fff;
-  padding:20px 26px;display:flex;align-items:center;gap:18px;min-height:172px;
+  display:flex;flex-direction:column;
   box-shadow:0 18px 40px -28px rgba(11,31,58,.6)}
-/* 인천 BPS 전시장 외관 사진 배경 (deck 표지와 같은 branch-incheon.webp) + 딥 네이비 스크림 */
-.hero::before{content:'';position:absolute;inset:0;z-index:0;
+.hero-topwrap{position:relative;height:176px;color:#fff;display:flex;align-items:center}
+.hero-topwrap::before{content:'';position:absolute;inset:0;z-index:0;
   background:url('assets/branch-incheon.webp') center 65%/cover no-repeat}
-.hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+.hero-topwrap::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    linear-gradient(90deg, rgba(5,15,30,.93) 0%, rgba(5,15,30,.87) 17%, rgba(5,15,30,.66) 28%, rgba(5,15,30,.22) 40%, rgba(5,15,30,.1) 58%, rgba(5,15,30,.16) 80%, rgba(5,15,30,.32) 100%),
-    linear-gradient(180deg, rgba(5,15,30,.16) 0%, rgba(5,15,30,0) 32%, rgba(5,15,30,.04) 64%, rgba(5,15,30,.36) 100%)}
-.hero>*{position:relative;z-index:1}
-.hero-copy{flex:1;min-width:0}
+    linear-gradient(90deg, rgba(5,15,30,.95) 0%, rgba(5,15,30,.9) 17%, rgba(5,15,30,.72) 24%, rgba(5,15,30,.34) 31%, rgba(5,15,30,.06) 38%, rgba(5,15,30,0) 46%),
+    linear-gradient(180deg, rgba(5,15,30,.2) 0%, rgba(5,15,30,0) 30%, rgba(15,27,46,.12) 72%, rgba(15,27,46,.72) 100%)}
+.hero-copy{position:relative;z-index:1;width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px}
 .hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#D3E0F0;letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .hero-kicker i{width:6px;height:6px;border-radius:50%;background:#60A5FA;flex:none}
 .hero-brand{font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(203,222,246,.82);white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.hero h1{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.22;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.hero-sub{margin-top:4px;font-size:12.5px;font-weight:600;color:#DCE8F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero h1{margin-top:5px;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.5);white-space:nowrap}
+.hero-sub{margin-top:4px;font-size:12px;font-weight:600;color:#DCE8F6;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-thumb{display:none}
-.hero-ctrl{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.seg{display:inline-flex;padding:3px;border-radius:11px;background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.36);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.seg button{height:30px;padding:0 14px;border-radius:8px;font-size:12.5px;font-weight:700;color:#CFDDEF;white-space:nowrap;transition:background .15s,color .15s}
-.seg button[aria-pressed="true"]{background:#FFFFFF;color:#0B1F3A;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.hero-row2{display:flex;align-items:center;gap:8px}
-.mnav{display:inline-flex;align-items:center;height:38px;border-radius:10px;background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.34);padding:0 3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.mnav button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}
-.mnav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
-.mnav button:disabled{opacity:.25;cursor:default}
-.mnav svg{width:15px;height:15px}
-.mnav b{min-width:98px;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;
-  font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;transition:background .15s}
-.hbtn svg{width:14px;height:14px}
-.hbtn.light{background:#FFFFFF;color:#0B1F3A;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+
+.hero-foot{height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;
+  background:#0F1B2E;border-top:1px solid rgba(148,163,184,.18)}
+.hero-fl{display:flex;align-items:center;gap:7px;min-width:0}
+.hero-fr{display:flex;align-items:center;gap:7px;min-width:0}
+.seg{display:inline-flex;padding:3px;border-radius:11px}
+.hero-foot .seg{flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(190,214,245,.26)}
+.hero-foot .seg button{height:28px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:700;color:#CFDDEF;white-space:nowrap;transition:background .15s,color .15s}
+.hero-foot .seg button[aria-pressed="true"]{background:#fff;color:#0B1F3A;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.hero-foot .mnav{display:inline-flex;align-items:center;height:34px;border-radius:10px;padding:0 3px;flex:none;
+  background:rgba(255,255,255,.07);border:1px solid rgba(190,214,245,.26)}
+.hero-foot .mnav button{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff}
+.hero-foot .mnav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.hero-foot .mnav button:disabled{opacity:.25;cursor:default}
+.hero-foot .mnav svg{width:15px;height:15px}
+.hero-foot .mnav b{min-width:88px;text-align:center;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:#fff}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;flex:none;transition:background .15s}
+.hbtn svg{width:14px;height:14px;flex:none}
+.hbtn.light{background:#fff;color:#0B1F3A}
 .hbtn.light:hover{background:#F1F5F9}
-.hbtn.ghost{background:rgba(6,17,34,.68);border:1px solid rgba(190,214,245,.38);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hbtn.ghost:hover{background:rgba(14,30,54,.72)}
-/* 관리자 전용 아이콘과 같은 딥 옵시디언 + 시그널 오렌지 (발표 슬라이드 진입) */
-.hbtn.deck{background:#0B1220;color:#fff;border:1px solid rgba(234,88,12,.62);box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
+.hbtn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(190,214,245,.26);color:#fff}
+.hbtn.ghost:hover{background:rgba(255,255,255,.13)}
+/* 발표 슬라이드: 딥 옵시디언 + 시그널 오렌지 */
+.hbtn.deck{background:#0B1220;color:#fff;border:1px solid rgba(251,146,60,.72);box-shadow:0 6px 14px -10px rgba(0,0,0,.85)}
 .hbtn.deck:hover{background:#131d31}
 .hbtn.deck svg{color:#FB923C}
 
@@ -810,18 +814,20 @@ html[data-role="lead"] .foot{order:12}
 @media (max-width:1020px){
   .board{grid-template-columns:1fr}
 }
+@media (max-width:1080px){
+  .hero-foot{flex-wrap:wrap;height:auto;padding:8px 12px;gap:7px 10px}
+  .hero-fl,.hero-fr{flex-wrap:wrap}
+}
 @media (max-width:900px){
-  .hero{flex-direction:column;align-items:stretch;gap:12px;padding:17px 18px 16px}
-  .hero{min-height:0}
-  .hero::before{background-position:center 65%}
-  .hero::after{background:
-    linear-gradient(180deg, rgba(5,15,30,.88) 0%, rgba(5,15,30,.78) 21%, rgba(5,15,30,.34) 30%, rgba(5,15,30,.1) 44%, rgba(5,15,30,.2) 70%, rgba(5,15,30,.5) 100%),
-    linear-gradient(90deg, rgba(5,15,30,.22) 0%, rgba(5,15,30,0) 60%)}
-  .hero-ctrl{align-items:stretch}
-  .seg{display:grid;grid-template-columns:1fr 1fr}
-  .hero-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .hero-row2 .mnav{grid-column:1 / -1;justify-content:space-between}
-  .hbtn{width:100%}
+  .hero-topwrap{height:auto;min-height:140px;padding:17px 18px 16px}
+  .hero-copy{padding:0}
+  .hero-foot{flex-direction:column;align-items:stretch;height:auto;padding:10px 12px 12px;gap:8px}
+  .hero-fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .hero-fl .mnav{grid-column:1 / -1;justify-content:space-between;height:36px;width:100%}
+  .hero-fl .mnav b{min-width:0}
+  .hero-fl .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .hero-fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .hero-fr .hbtn{width:100%}
   .hero-sub{white-space:normal}
   .field-pair{grid-template-columns:1fr}
   .b-row{grid-template-columns:1.3fr .6fr .6fr .8fr .56fr .86fr 1.05fr}
@@ -830,12 +836,14 @@ html[data-role="lead"] .foot{order:12}
 @media (max-width:640px){
   .wrap{padding:12px 16px 28px;gap:12px}
   .sample-note{font-size:11px}
-  .hero{padding:15px 15px 14px;border-radius:16px}
+  .hero{border-radius:16px}
+  .hero-topwrap{padding:15px 15px 14px;min-height:132px}
   .hero h1{font-size:21px}
   .hero-sub{font-size:11.5px}
   .hero-brand{display:none}
-  .mnav{height:36px}
-  .mnav b{min-width:0;font-size:13px}
+  .hero-foot{padding:9px 10px 10px}
+  .hero-foot .mnav{height:36px}
+  .hero-foot .mnav b{font-size:13px}
   .hbtn{height:36px;padding:0 8px;font-size:11.5px}
   .kpis{gap:10px}
   .kpi{padding:13px 13px 12px;border-radius:14px}
@@ -970,21 +978,28 @@ html[data-role="lead"] .foot{order:12}
   .wrap{max-width:none !important;padding:0 !important;display:flex !important;flex-direction:column !important;gap:0 !important}
   .wrap>*{margin-top:6px !important}
   .sample-note{padding:0 0 2px !important;margin-top:0 !important;font-size:8pt !important}
-  .hero{padding:8px 12px !important;border-radius:9px !important;gap:10px !important;box-shadow:none !important;align-items:center !important}
+  .hero{flex-direction:row !important;align-items:center !important;border-radius:9px !important;gap:5px !important;box-shadow:none !important;padding:0 !important}
   .hero-thumb{display:none !important}
+  .hero-topwrap{flex:1 1 auto !important;height:auto !important;min-height:0 !important;padding:7px 12px !important;display:block !important}
+  .hero-copy{padding:0 !important;display:block !important}
   .hero h1{font-size:16.5pt !important;margin-top:1px !important}
   .hero-sub{font-size:8.2pt !important;margin-top:1px !important}
   .hero-kicker{font-size:8.2pt !important}
   .hero-brand{font-size:6.6pt !important}
-  .hero-ctrl{flex-direction:row !important;align-items:center !important;gap:5px !important;flex:none !important}
+  .hero-foot{height:auto !important;flex:none !important;flex-direction:row !important;align-items:center !important;gap:5px !important;padding:3px 8px !important;background:transparent !important;border-top:0 !important;flex-wrap:nowrap !important}
+  .hero-fl{display:flex !important;gap:5px !important;align-items:center !important;flex-wrap:nowrap !important}
+  .hero-fr{display:none !important}
   .seg{padding:2px !important;border-radius:6px !important;background:rgba(255,255,255,.12) !important;border:1px solid rgba(147,180,217,.35) !important}
   .seg button{height:18px !important;padding:0 7px !important;font-size:6.6pt !important;border-radius:4px !important}
   .seg button[aria-pressed="false"]{display:none !important}
   .seg button[aria-pressed="true"]{background:transparent !important;color:#fff !important;box-shadow:none !important}
-  .hero-row2{display:flex !important;gap:5px !important}
-  .mnav{height:20px !important;border-radius:5px !important;padding:0 !important}
-  .mnav button{display:none !important}
-  .mnav b{font-size:7.6pt !important;min-width:0 !important;padding:0 7px !important}
+  .hero-foot .mnav{height:20px !important;border-radius:5px !important;padding:0 !important}
+  .hero-foot .mnav button{display:none !important}
+  .hero-foot .mnav b{font-size:7.6pt !important;min-width:0 !important;padding:0 7px !important}
+  .hero-foot .mnav .year-sel{display:none !important}
+  .hero-foot .mnav .year-print{display:inline !important;font-size:7.6pt !important;font-weight:700 !important;color:#fff !important}
+  .hero-foot .mnav .mnav-mid{gap:2px !important;min-width:0 !important}
+  .hero-thumb-m{display:none !important}
   .hbtn{display:none !important}
   .kpis{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:5px !important}
   .kpi{padding:5px 8px 5px !important;border-radius:7px !important;box-shadow:none !important}
@@ -1264,6 +1279,134 @@ html[data-role="lead"] .foot{order:12}
   .ev-top{gap:5px !important}
   .foot{margin-top:1px !important;padding-top:1px !important}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-29 bundle01 · 연도 선택 + 모바일·태블릿(<1024px) 전용 폴리시
+   ① 히어로 = 솔리드 네이비 + 전시장 썸네일 ② KPI 4카드 컴팩트
+   ③ 지점별 토탈 가독성 ④ 담당자별 실적 가독성
+   ═══════════════════════════════════════════════════════════════════════ */
+.hero-thumb-m{display:none}
+.hero-sub .hs-short{display:none}
+.kpi-lbl .kl-short{display:none}
+.year-print{display:none}
+/* 연도 선택 (mnav 안 인라인 네이티브 select) */
+.mnav-mid{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:112px}
+.year-sel{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  padding:3px 17px 3px 6px;border-radius:8px;cursor:pointer;line-height:1.2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23CBD5E1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;background-size:9px 6px}
+.year-sel:hover{background-color:rgba(255,255,255,.1)}
+.year-sel:focus-visible{outline:2px solid #60A5FA;outline-offset:1px}
+.year-sel option{color:#0F172A;background:#fff}
+.hero-foot .mnav b{min-width:0}
+
+@media (max-width:1023px){
+  /* ① 모바일·태블릿 히어로: 솔리드 딥 네이비 그라디언트 + 전시장 썸네일 */
+  .hero{background:linear-gradient(145deg,#0B1628 0%,#11223D 100%)}
+  .hero-topwrap{height:auto;min-height:0;padding:16px 16px 11px;display:flex;align-items:center;gap:12px}
+  .hero-topwrap::before,.hero-topwrap::after{display:none}
+  .hero-copy{padding:0;flex:1 1 auto;min-width:0}
+  .hero h1{font-size:22px;margin-top:4px}
+  .hero-sub{font-size:11.5px;line-height:1.42;white-space:normal}
+  .hero-sub .hs-long{display:none}
+  .hero-sub .hs-short{display:inline}
+  .hero-thumb-m{display:block;flex:none;width:112px;height:76px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+    object-fit:cover;object-position:55% 62%;box-shadow:0 10px 22px -14px rgba(0,0,0,.55);background:#0B1F3A}
+  .hero-foot{flex-direction:column;align-items:stretch;height:auto;padding:4px 14px 14px;gap:8px;background:transparent;border-top:0}
+  .hero-fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .hero-fl .mnav{grid-column:1 / -1;justify-content:space-between;height:38px;width:100%}
+  .hero-fl .mnav b{min-width:0}
+  .hero-fl .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;flex:0 0 auto}
+  .hero-fl .seg.role{width:100%;min-width:0;max-width:none;justify-self:stretch}
+  .hero-fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .hero-fr .hbtn{width:100%;height:36px;padding:0 8px;font-size:11.5px}
+  .hero-foot .mnav button{width:34px;height:30px}
+  .hero-foot .seg button{height:30px;font-size:12px;padding:0 8px}
+  .year-sel{font-size:16px;padding:3px 20px 3px 6px;background-position:right 5px center;background-size:10px 7px}
+  .mnav-mid{min-width:0;flex:1 1 auto;gap:5px}
+
+  /* ② KPI 4카드 컴팩트 */
+  .kpis{gap:8px}
+  .kpi{padding:10px 11px 9px;border-radius:14px}
+  .kpi-head{gap:6px}
+  .kpi-ic{width:24px;height:24px;border-radius:7px}
+  .kpi-ic svg{width:12px;height:12px}
+  .kpi-lbl{font-size:11.5px;line-height:1.25}
+  .kpi-lbl .kl-long{display:none}
+  .kpi-lbl .kl-short{display:inline}
+  .kpi-state{display:none}
+  .kpi-vbox{margin-top:4px;padding:4px 7px 5px;border-radius:9px}
+  .kpi-valrow{margin-top:4px;gap:2px 5px}
+  .kpi-vbox .kpi-valrow{margin-top:0}
+  .kpi-val{font-size:20px}
+  .kpi-val small{font-size:11px}
+  .kpi-badge{font-size:9.5px;padding:1px 5px}
+  .kpi-sub{margin-top:2px;font-size:10.5px;line-height:1.3}
+  .kpi-tint{margin-top:3px;padding:2px 6px;font-size:10px}
+}
+@media (max-width:640px){
+  /* ③ 지점별 토탈 현황 — 카드형 행 · 큰 글씨 · 또렷한 구분선 */
+  #branchRows{gap:10px}
+  .b-row.data,.b-row.b-total{
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:12px 14px 13px;
+    border:1px solid #DCE4EE;border-radius:14px;background:#fff;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 20px -18px rgba(15,23,42,.25);
+    border-left:4px solid #CBD5E1;
+  }
+  .b-row.data:nth-child(even){background:#F8FAFC}
+  .b-row.data.b-cur-row,.b-row.cur{background:#F2F7FF;border-color:#BFDBFE;border-left-color:#2563EB}
+  .b-row.b-total{background:#EEF2F7;border-color:#CBD5E1;border-left-color:#0B1F3A;box-shadow:none}
+  .b-name{grid-column:1 / -1;font-size:16px;font-weight:800;gap:8px;padding-bottom:9px;border-bottom:1px solid #E8EEF5}
+  .b-dot{width:9px;height:9px}
+  .b-cur{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:800}
+  .bc{gap:2px}
+  .bc::before{font-size:11.5px;font-weight:700;color:#64748B;letter-spacing:-.005em}
+  .bc b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .bc small{font-size:11.5px;font-weight:700}
+  .bc.rate .rv{font-size:17px}
+  .b-bar{height:6px}
+  .b-fine{font-size:11px;line-height:1.5;margin-top:10px}
+
+  /* ④ 담당자별 실적 — 카드형 행 · 큰 글씨 · 또렷한 구분선 */
+  #teamRows{gap:10px}
+  .team-row{
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:12px 14px 13px;
+    border:1px solid #DCE4EE;border-radius:14px;background:#fff;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 20px -18px rgba(15,23,42,.25);
+    border-left:4px solid #CBD5E1;
+  }
+  .team-row:nth-child(even){background:#F8FAFC}
+  .team-row:first-child{border-top:1px solid #DCE4EE}
+  .who{grid-column:1 / -1;gap:9px;padding-bottom:9px;border-bottom:1px solid #E8EEF5}
+  .who .av{width:30px;height:30px;font-size:12px}
+  .who .nm{font-size:16px;font-weight:800}
+  .team-row .num,.team-row .mgn,.team-row .rec{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px}
+  .team-row .num::before,.team-row .mgn::before,.team-row .rec::before{font-size:11.5px;font-weight:700;color:#64748B;letter-spacing:-.005em}
+  .team-row .mgn{grid-column:span 2;grid-row:3}
+  .team-row .rec{grid-row:3;justify-self:end;align-items:flex-end;text-align:right}
+  .team-row .v b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .team-row .v small{font-size:11.5px;font-weight:700}
+  .mbar{max-width:none;width:100%;height:6px;margin-top:4px}
+  .team-row .rec-b{font-size:12.5px;padding:3px 10px}
+  .team-total{margin-top:10px;font-size:12.5px;padding:10px 12px;border-radius:12px;line-height:1.55}
+}
+@media (min-width:641px) and (max-width:1023px){
+  /* 태블릿: 표 글씨 확대 + 구분선·줄무늬 강화 */
+  .b-row{padding:10px 12px}
+  .b-head{font-size:12px}
+  .b-name{font-size:14px}
+  .bc b{font-size:14.5px}
+  .bc small{font-size:11px}
+  .b-row.data{border-top:1px solid #DCE4EE}
+  .b-row.data:nth-child(even){background:#FAFBFD}
+  .team-head{font-size:12px}
+  .team-row{padding:10px 10px}
+  .team-row + .team-row{border-top:1px solid #DCE4EE}
+  .team-row:nth-child(even){background:#FAFBFD}
+  .who .nm{font-size:14px}
+  .v b{font-size:14.5px}
+  .v small{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1276,17 +1419,33 @@ html[data-role="lead"] .foot{order:12}
 
   <!-- ① 히어로 -->
   <section class="hero" aria-label="인천 BPS 운영 현황">
-    <div class="hero-copy">
-      <div class="hero-top">
-        <span class="hero-kicker"><i></i>월간 운영 현황</span>
-        <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
+    <div class="hero-topwrap">
+      <div class="hero-copy">
+        <div class="hero-top">
+          <span class="hero-kicker"><i></i>월간 운영 현황</span>
+          <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
+        </div>
+        <h1>인천 BPS 운영 현황</h1>
+        <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</span><span class="hs-short">2026년 12월 · 4개 지점 · 매입·판매·결재</span></p>
       </div>
-      <h1>인천 BPS 운영 현황</h1>
-      <p class="hero-sub" id="heroSub">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</p>
+      <img class="hero-thumb-m" src="assets/branch-incheon.webp" alt="" aria-hidden="true" decoding="async">
     </div>
-    <div class="hero-thumb" aria-hidden="true"></div>
-    <div class="hero-ctrl">
-      <div class="seg-row">
+    <div class="hero-foot">
+      <div class="hero-fl">
+        <div class="mnav" role="group" aria-label="조회 월">
+          <button type="button" id="prevM" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <span class="mnav-mid">
+            <select id="yearSel" class="year-sel" aria-label="연도 선택">
+              <option value="2024">2024년</option>
+              <option value="2025">2025년</option>
+              <option value="2026" selected>2026년</option>
+              <option value="2027">2027년</option>
+            </select>
+            <span class="year-print" id="yearPrint" aria-hidden="true">2026년</span>
+            <b id="monthLbl">12월</b>
+          </span>
+          <button type="button" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
         <div class="seg role" role="group" aria-label="화면 역할">
           <button type="button" data-role="exec" id="roleExec" aria-pressed="true">대표님</button>
           <button type="button" data-role="lead" id="roleLead" aria-pressed="false">팀장</button>
@@ -1296,16 +1455,11 @@ html[data-role="lead"] .foot{order:12}
           <button type="button" data-scope="inc" id="scopeInc" aria-pressed="false">인천 BPS</button>
         </div>
       </div>
-      <div class="hero-row2">
-        <div class="mnav" role="group" aria-label="조회 월">
-          <button type="button" id="prevM" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
-          <b id="monthLbl">2026년 12월</b>
-          <button type="button" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-        </div>
+      <div class="hero-fr">
         <button type="button" class="hbtn deck" id="deckBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8.4 4 2.1-4 2.1z" fill="currentColor" stroke="none"/></svg>발표 슬라이드</button>
-        <button type="button" class="hbtn light" id="reportBtn">📊 월간 회의 보고서</button>
+        <button type="button" class="hbtn light" id="reportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>월간 회의 보고서</button>
         <button type="button" class="hbtn ghost" id="pdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>A4 1장 보고서 PDF</button>
-        <button type="button" class="hbtn light" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
+        <button type="button" class="hbtn ghost" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
       </div>
     </div>
   </section>
@@ -1670,7 +1824,7 @@ html[data-role="lead"] .foot{order:12}
 (function(){
 'use strict';
 
-var BUILD = '20261229-exec08';
+var BUILD = '20261229-bundle01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -2040,7 +2194,7 @@ function kpiCard(tone, icon, label, x, mod){
   var row = '<div class="kpi-valrow"><span class="kpi-val'+(mod.valCls ? ' '+mod.valCls : '')+'">'+esc(x.val)+'<small>'+esc(x.unit)+'</small></span>'
     + '<span class="kpi-badge '+x.bcls+'">'+esc(x.badge)+'</span></div>';
   return '<article class="kpi '+tone+(mod.cls ? ' '+mod.cls : '')+'">'
-    + '<div class="kpi-head"><span class="kpi-ic">'+icon+'</span><span class="kpi-lbl">'+esc(label)+'</span>'
+    + '<div class="kpi-head"><span class="kpi-ic">'+icon+'</span><span class="kpi-lbl">'+(mod.labelHtml ? label : esc(label))+'</span>'
     + (mod.state ? '<span class="kpi-state '+mod.stateCls+'">'+esc(mod.state)+'</span>' : '') + '</div>'
     + (mod.box ? '<div class="kpi-vbox '+(mod.boxCls || '')+'">' + row + '</div>' : row)
     + '<p class="kpi-sub">'+esc(x.sub)+'</p>'
@@ -2055,7 +2209,7 @@ function renderKpis(d, scope){
   var marLabel = pos ? '흑자' : '적자';
   var km = {val:k.margin.val, unit:k.margin.unit, sub:k.margin.sub, badge:k.margin.badge, bcls:(pos ? 'orange' : 'warn')};
   $('kpis').innerHTML =
-      kpiCard(marTone, IC.trend, '예상 순마진 · 평균 마진율', km, {cls:'lead', valCls:marCls, state:marLabel, stateCls:marCls, box:true, boxCls:(pos ? 'orange' : 'neg')})
+      kpiCard(marTone, IC.trend, '<span class="kl-long">예상 순마진 · 평균 마진율</span><span class="kl-short">예상 평균 마진율</span>', km, {cls:'lead', valCls:marCls, state:marLabel, stateCls:marCls, box:true, boxCls:(pos ? 'orange' : 'neg'), labelHtml:true})
     + kpiCard('em', IC.sell, '월간 판매', k.sell)
     + kpiCard('blue', IC.buy, '월간 매입', k.buy)
     + kpiCard('navy', IC.car, scope==='all' ? '전체 보유 재고' : '지점 보유 재고', k.stock);
@@ -2736,7 +2890,10 @@ function renderAll(animate){
   $('scopeInc').setAttribute('aria-pressed', state.scope === 'inc' ? 'true' : 'false');
   $('roleExec').setAttribute('aria-pressed', role === 'exec' ? 'true' : 'false');
   $('roleLead').setAttribute('aria-pressed', role === 'lead' ? 'true' : 'false');
-  $('monthLbl').textContent = mLabel;
+  var mNum = parseInt(month.slice(5, 7), 10);
+  $('monthLbl').textContent = mNum + '월';
+  if ($('yearSel')) $('yearSel').value = month.slice(0, 4);
+  if ($('yearPrint')) $('yearPrint').textContent = month.slice(0, 4) + '년';
   $('prevM').disabled = MONTHS.indexOf(month) === 0;
   $('nextM').disabled = MONTHS.indexOf(month) === MONTHS.length - 1;
   $('invNote').textContent = (scope === 'all' ? '전체 ' : '인천 BPS ') + (d.aging.normal + d.aging.warn + d.aging.over) + '대 기준';
@@ -2750,7 +2907,8 @@ function renderAll(animate){
   renderQueue();
   if(role === 'lead'){
     $('heroBrand').textContent = 'INCHEON BPS · TEAM LEAD VIEW';
-    $('heroSub').textContent = mLabel + ' 기준 · 인천 BPS 팀 · 재고 · 가격 조정 권고 · 주간 보고';
+    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · 인천 BPS 팀 · 재고 · 가격 조정 권고 · 주간 보고') + '</span>'
+      + '<span class="hs-short">' + esc(mLabel + ' · 인천 BPS 팀 · 재고·가격조정·주간 보고') + '</span>';
     $('evH').textContent = '우리 팀 월간 모객행사 진척';
     $('bnH').textContent = '상품화 병목 · 우리 팀 담당 차량';
     renderLeadKpis(month);
@@ -2758,7 +2916,8 @@ function renderAll(animate){
     renderWeekly(month);
   } else {
     $('heroBrand').textContent = 'INCHEON BPS · BRANCH OVERVIEW';
-    $('heroSub').textContent = mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 · 결재 대기';
+    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 · 결재 대기') + '</span>'
+      + '<span class="hs-short">' + esc(mLabel + ' · ' + (scope === 'all' ? '4개 지점' : '인천 BPS') + ' · 매입·판매·결재') + '</span>';
     $('evH').textContent = '모객행사 · 센터예약 연동';
     $('bnH').textContent = '상품화 병목 현황';
     renderKpis(d, scope);
@@ -3305,6 +3464,13 @@ window.addEventListener('popstate', function(e){
 /* ═══════════ 이벤트 ═══════════ */
 $('prevM').addEventListener('click', function(){ var i = MONTHS.indexOf(state.month); if(i > 0){ state.month = MONTHS[i-1]; renderAll(true); pushSnap(); } });
 $('nextM').addEventListener('click', function(){ var i = MONTHS.indexOf(state.month); if(i < MONTHS.length - 1){ state.month = MONTHS[i+1]; renderAll(true); pushSnap(); } });
+/* 연도 선택: 그 달의 샘플 데이터가 있으면 이동, 없으면 솔직하게 안내하고 현재 샘플 월을 유지 */
+if($('yearSel')) $('yearSel').addEventListener('change', function(){
+  var y = this.value, cand = y + '-' + state.month.slice(5, 7);
+  if(D[cand]){ state.month = cand; renderAll(true); pushSnap(); return; }
+  this.value = state.month.slice(0, 4);
+  showToast('해당 기간 데이터 없음 (샘플) — ' + D[state.month].label + ' 샘플로 표시합니다');
+});
 Array.prototype.forEach.call(document.querySelectorAll('.seg.scope button'), function(b){
   b.addEventListener('click', function(){
     var s = b.getAttribute('data-scope');

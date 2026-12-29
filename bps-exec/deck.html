@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-exec06" data-mode="branch">
+<html lang="ko" data-build="20261229-bundle01" data-mode="branch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,9 +34,34 @@
   --orange:#EA580C; --orange-d:#C2410C; --orange-t:#FFF7ED; --orange-b:#FDBA74;
   --navy-t:#EEF2F7;
 }
+/* ═══ 사계절 테마 — 월 선택에 따라 강조색·표지 톤·본문 라이트 톤이 조용히 바뀐다 (12·1·2월 겨울 = 기존 테마 그대로) ═══ */
+:root, html[data-season="winter"]{
+  --season-accent:#EA580C; --season-accent-d:#C2410C; --season-accent-rgb:234,88,12;
+  --season-accent-t:#FFF7ED; --season-accent-b:#FDBA74;
+  --season-secondary:#D97736; --season-small:#BFDBFE;
+  --season-base:#07162B; --season-ov:5,15,30; --season-bg:#F5F7FA; --season-tint:#E7EEF9;
+}
+html[data-season="spring"]{
+  --season-accent:#2F6F5E; --season-accent-d:#234F43; --season-accent-rgb:47,111,94;
+  --season-accent-t:#EEF4F1; --season-accent-b:#A7C7BA;
+  --season-secondary:#A7C7BA; --season-small:#BFD8CC;
+  --season-base:#0B1D19; --season-ov:8,23,19; --season-bg:#F6F5EF; --season-tint:#E3EADF;
+}
+html[data-season="summer"]{
+  --season-accent:#1D5B9B; --season-accent-d:#164672; --season-accent-rgb:29,91,155;
+  --season-accent-t:#E8F1F9; --season-accent-b:#B7D3EC;
+  --season-secondary:#0B1F3A; --season-small:#B7D3EC;
+  --season-base:#061B30; --season-ov:4,17,32; --season-bg:#F3F8FC; --season-tint:#DCE9F6;
+}
+html[data-season="autumn"]{
+  --season-accent:#B4532A; --season-accent-d:#8A3F1E; --season-accent-rgb:180,83,42;
+  --season-accent-t:#F6EDE6; --season-accent-b:#E3C5B1;
+  --season-secondary:#C08552; --season-small:#E3C5B1;
+  --season-base:#1B1613; --season-ov:24,18,14; --season-bg:#F4F1EC; --season-tint:#EFE3D9;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none !important}
-html,body{height:100%;overflow:hidden;background:#07162B}
+html,body{height:100%;overflow:hidden;background:var(--season-base)}
 body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   color:var(--ink);line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -72,15 +97,15 @@ html.embed .ctrl{top:6px}
 
 /* ── 16:9 stage (1280×720 캔버스 · 뷰포트에 맞춰 스케일) ── */
 .stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;z-index:1;transform:translate(-50%,-50%)}
-.slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);
+.slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;background:var(--season-bg);
   opacity:0;visibility:hidden;transition:opacity .28s ease;pointer-events:none}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
 .slide .sc{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;
-  background:radial-gradient(760px 360px at 100% 0%, #E7EEF9 0%, rgba(245,247,250,0) 72%), var(--bg)}
+  background:radial-gradient(760px 360px at 100% 0%, var(--season-tint) 0%, rgba(255,255,255,0) 72%), var(--season-bg)}
 
 /* ── 공통 헤더 · 푸터 ── */
 .sh{position:absolute;left:56px;right:56px;top:68px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.kick{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.17em;color:var(--blue-d)}
+.kick{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.17em;color:var(--season-accent-d)}
 .kick b{display:inline-grid;place-items:center;width:24px;height:21px;border-radius:7px;background:var(--navy);color:#fff;font-size:11px;letter-spacing:0}
 .sh h2{margin-top:5px;font-size:30px;line-height:1.16;font-weight:830;letter-spacing:-.035em;color:#0F172A;white-space:nowrap}
 .sh-r{display:flex;align-items:center;gap:7px;padding-bottom:4px}
@@ -100,11 +125,12 @@ html.embed .ctrl{top:6px}
 .card-h .r{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--sub)}
 
 /* ── Slide 1 · 표지 ── */
-.cover{background:#07162B}
+.cover{background:var(--season-base)}
 .cover .bg{position:absolute;inset:0;background:url('assets/branch-incheon.webp') center 58%/cover no-repeat}
 .cover .ov{position:absolute;inset:0;background:
-  linear-gradient(180deg, rgba(5,15,30,.66) 0%, rgba(5,15,30,.12) 34%, rgba(5,15,30,.26) 56%, rgba(5,15,30,.93) 100%),
-  linear-gradient(90deg, rgba(5,15,30,.94) 0%, rgba(5,15,30,.66) 40%, rgba(5,15,30,.08) 80%)}
+  radial-gradient(560px 420px at 4% 104%, rgba(var(--season-accent-rgb),.34) 0%, rgba(var(--season-accent-rgb),0) 72%),
+  linear-gradient(180deg, rgba(var(--season-ov),.66) 0%, rgba(var(--season-ov),.12) 34%, rgba(var(--season-ov),.26) 56%, rgba(var(--season-ov),.93) 100%),
+  linear-gradient(90deg, rgba(var(--season-ov),.94) 0%, rgba(var(--season-ov),.66) 40%, rgba(var(--season-ov),.08) 80%)}
 .cv-corner{position:absolute;top:22px;font-size:10.5px;font-weight:750;letter-spacing:.16em;color:rgba(255,255,255,.82)}
 .cv-corner.l{left:56px}
 .cv-corner.r{right:56px}
@@ -113,8 +139,8 @@ html.embed .ctrl{top:6px}
 .cv-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:10.5px;font-weight:750;letter-spacing:.06em}
 .cv-badge.demo{background:#fff;color:#0B1F3A;border-color:#fff;font-weight:800;letter-spacing:.02em}
 .cover h1{font-size:62px;line-height:1.06;font-weight:840;letter-spacing:-.045em;text-shadow:0 4px 30px rgba(0,0,0,.4);word-break:keep-all}
-.cover h1 small{display:block;font-size:25px;font-weight:650;letter-spacing:-.02em;color:#BFDBFE;margin-bottom:6px;text-shadow:none}
-.cv-aud{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:36px;padding:0 15px;border-radius:999px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;box-shadow:0 14px 26px -14px rgba(234,88,12,.9)}
+.cover h1 small{display:block;font-size:25px;font-weight:650;letter-spacing:-.02em;color:var(--season-small);margin-bottom:6px;text-shadow:none}
+.cv-aud{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:36px;padding:0 15px;border-radius:999px;background:var(--season-accent);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;box-shadow:0 14px 26px -14px rgba(var(--season-accent-rgb),.9)}
 .cv-aud i{width:6px;height:6px;border-radius:50%;background:#fff}
 .cv-brand{margin-top:18px;font-size:11.5px;font-weight:750;letter-spacing:.19em;color:#CBD5E1}
 .cv-head{margin-top:12px;max-width:680px;font-size:14.5px;font-weight:600;line-height:1.55;color:#E2E8F0;word-break:keep-all}
@@ -130,21 +156,21 @@ html.embed .ctrl{top:6px}
 .kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--blue)}
 .kpi.k-sell::before{background:var(--em)}
 .kpi.k-stock::before{background:var(--navy)}
-.kpi.lead{border-color:#FDBA74;background:linear-gradient(180deg,#FFF7ED 0%,#FFFFFF 64%);box-shadow:0 1px 2px rgba(234,88,12,.08),0 18px 34px -22px rgba(234,88,12,.5)}
-.kpi.lead::before{background:var(--orange);height:5px}
+.kpi.lead{border-color:var(--season-accent-b);background:linear-gradient(180deg,var(--season-accent-t) 0%,#FFFFFF 64%);box-shadow:0 1px 2px rgba(var(--season-accent-rgb),.08),0 18px 34px -22px rgba(var(--season-accent-rgb),.5)}
+.kpi.lead::before{background:var(--season-accent);height:5px}
 .kpi-top{display:flex;align-items:center;gap:6px}
 .kpi-no{font-size:9.5px;font-weight:800;color:#94A3B8;letter-spacing:.06em}
-.kpi.lead .kpi-no{color:var(--orange)}
+.kpi.lead .kpi-no{color:var(--season-accent)}
 .kpi-lbl{font-size:12.5px;font-weight:760;color:#334155}
-.kpi.lead .kpi-lbl{color:var(--orange-d)}
+.kpi.lead .kpi-lbl{color:var(--season-accent-d)}
 .kpi-badge{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .kpi-badge.up{background:var(--em-t);color:var(--em-d)}
 .kpi-badge.down{background:var(--red-t);color:var(--red-d)}
 .kpi-badge.warn{background:var(--amb-t);color:var(--amb-d);border:1px solid var(--amb-b)}
-.kpi-badge.orange{background:var(--orange-t);color:var(--orange-d);border:1px solid var(--orange-b)}
+.kpi-badge.orange{background:var(--season-accent-t);color:var(--season-accent-d);border:1px solid var(--season-accent-b)}
 .kpi-val{margin-top:8px;font-size:39px;line-height:1;font-weight:840;letter-spacing:-.045em;color:#0F172A;white-space:nowrap}
 .kpi-val small{font-size:15px;font-weight:750;margin-left:4px;letter-spacing:-.02em;color:#475569}
-.kpi.lead .kpi-val{color:var(--orange);font-size:42px}
+.kpi.lead .kpi-val{color:var(--season-accent);font-size:42px}
 .kpi-sub{margin-top:7px;font-size:11px;font-weight:600;color:var(--sub);white-space:nowrap}
 .kpi-foot{margin-top:3px;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .kpi-foot b{color:var(--em-d);font-weight:800}
@@ -175,7 +201,7 @@ html.embed .ctrl{top:6px}
 .rank3 div{text-align:center;min-width:64px}
 .rank3 span{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
 .rank3 b{display:block;font-size:19px;font-weight:840;color:var(--navy);line-height:1.15}
-.rank3 b.r1{color:var(--orange)}
+.rank3 b.r1{color:var(--season-accent)}
 .rank3 small{display:block;font-size:10px;font-weight:700;color:var(--sub)}
 
 /* ── Slide 4 · 재고 회전 ── */
@@ -188,17 +214,17 @@ html.embed .ctrl{top:6px}
 .lg-row i{width:9px;height:9px;border-radius:3px;flex:none}
 .lg-row b{margin-left:auto;font-size:13px;font-weight:820;color:#0F172A}
 .lg-row small{width:36px;text-align:right;font-size:11px;font-weight:700;color:var(--sub)}
-.lease{margin-top:auto;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--orange-t);border:1px solid var(--orange-b)}
-.lease span{font-size:10.5px;font-weight:750;color:#9A3412}
-.lease b{font-size:20px;font-weight:840;color:var(--orange);letter-spacing:-.02em}
-.lease small{font-size:10px;font-weight:600;color:#9A3412}
+.lease{margin-top:auto;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:var(--season-accent-t);border:1px solid var(--season-accent-b)}
+.lease span{font-size:10.5px;font-weight:750;color:var(--season-accent-d)}
+.lease b{font-size:20px;font-weight:840;color:var(--season-accent);letter-spacing:-.02em}
+.lease small{font-size:10px;font-weight:600;color:var(--season-accent-d)}
 .tbl-card{padding:16px 20px 14px;display:flex;flex-direction:column;min-height:0;min-width:0}
 .ov-table{margin-top:8px;display:flex;flex-direction:column;flex:1;min-height:0}
 .ov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .ov-stat{background:#F8FAFC;border:1px solid #EEF2F7;border-radius:12px;padding:8px 12px}
 .ov-stat span{display:block;font-size:10px;font-weight:700;color:var(--sub)}
 .ov-stat b{display:block;font-size:19px;font-weight:840;color:#0F172A;margin-top:2px;letter-spacing:-.02em;white-space:nowrap}
-.ov-stat b.c-orange{color:var(--orange)}
+.ov-stat b.c-orange{color:var(--season-accent)}
 .ov-stat b.c-red{color:var(--red-d)}
 .ov-stat em{display:block;font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:1px;white-space:nowrap}
 .ov-hd,.ov-row{display:grid;grid-template-columns:1.75fr 52px 98px 88px 122px 1.25fr;gap:8px;align-items:center} .ov-row{flex:1;min-height:64px}
@@ -213,7 +239,7 @@ html.embed .ctrl{top:6px}
 .ov-car small{display:block;font-size:10px;color:var(--sub);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ov-days{font-size:15px;font-weight:830;color:#0F172A;text-align:right;white-space:nowrap}
 .ov-days small{font-size:10px;font-weight:700;margin-left:1px}
-.ov-daily{font-size:13px;font-weight:820;color:var(--orange);text-align:right;white-space:nowrap}
+.ov-daily{font-size:13px;font-weight:820;color:var(--season-accent);text-align:right;white-space:nowrap}
 .ov-margin{font-size:13px;font-weight:820;text-align:right;white-space:nowrap}
 .ov-margin.pos{color:var(--em-d)}
 .ov-margin.neg{color:var(--red-d)}
@@ -328,7 +354,7 @@ html.embed .ctrl{top:6px}
 .edge.prev{left:10px}
 .edge.next{right:10px}
 @media (max-width:820px),(pointer:coarse){.edge{display:grid}}
-.prog{position:fixed;left:0;bottom:0;height:3px;background:var(--orange);z-index:90;transition:width .25s ease;width:16.66%}
+.prog{position:fixed;left:0;bottom:0;height:3px;background:var(--season-accent);z-index:90;transition:width .25s ease;width:16.66%}
 .cur-sh{display:block}
 .hint{position:fixed;z-index:80;left:50%;bottom:10px;transform:translateX(-50%);padding:5px 11px;border-radius:999px;
   background:rgba(11,31,58,.78);color:#E2E8F0;font-size:10.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .4s ease;opacity:1}
@@ -377,8 +403,18 @@ html.embed .ctrl{top:6px}
   <span class="sp" aria-hidden="true"></span>
   <div class="cgrp acts" role="group" aria-label="보고 월 · 화면 · 저장">
     <select id="monthSel" aria-label="보고 월">
-      <option value="2026-12">2026년 12월</option>
+      <option value="2026-01">2026년 1월</option>
+      <option value="2026-02">2026년 2월</option>
+      <option value="2026-03">2026년 3월</option>
+      <option value="2026-04">2026년 4월</option>
+      <option value="2026-05">2026년 5월</option>
+      <option value="2026-06">2026년 6월</option>
+      <option value="2026-07">2026년 7월</option>
+      <option value="2026-08">2026년 8월</option>
+      <option value="2026-09">2026년 9월</option>
+      <option value="2026-10">2026년 10월</option>
       <option value="2026-11">2026년 11월</option>
+      <option value="2026-12">2026년 12월</option>
     </select>
     <button type="button" id="fsB" aria-label="전체화면 발표">전체화면 발표</button>
     <button type="button" id="pdfB" aria-label="16:9 PDF 저장">16:9 PDF 저장</button>
@@ -524,8 +560,40 @@ var TMEM = {
   ]
 };
 
+/* ═══ 사계절 테마 매핑 (월 정수 1~12 → 계절) ═══ */
+var SEASON_THEME = {
+  spring: { key:'spring', name:'봄',   months:[3,4,5],     base:'#0B1D19', ov:'8,23,19',   accent:'#2F6F5E', secondary:'#A7C7BA', bg:'#F6F5EF' },
+  summer: { key:'summer', name:'여름', months:[6,7,8],     base:'#061B30', ov:'4,17,32',   accent:'#1D5B9B', secondary:'#0B1F3A', bg:'#F3F8FC' },
+  autumn: { key:'autumn', name:'가을', months:[9,10,11],   base:'#1B1613', ov:'24,18,14',  accent:'#B4532A', secondary:'#C08552', bg:'#F4F1EC' },
+  winter: { key:'winter', name:'겨울', months:[12,1,2],    base:'#07162B', ov:'5,15,30',   accent:'#EA580C', secondary:'#D97736', bg:'#F5F7FA' }
+};
+function seasonOf(mo){
+  var m = parseInt(String(mo || '2026-12').slice(5, 7), 10) || 12;
+  for(var k in SEASON_THEME){ if(SEASON_THEME[k].months.indexOf(m) >= 0) return SEASON_THEME[k]; }
+  return SEASON_THEME.winter;
+}
+function monthNumOf(mo){ return parseInt(String(mo || '2026-12').slice(5, 7), 10) || 12; }
+
 var S = { idx:0, mode:'branch', month:'2026-12' };
 var TOTAL = 6;
+
+/* 데이터가 아직 없는 달(예: ?month=2026-03)은 2026-12 샘플 데이터를 그대로 빌려 쓰고 라벨만 그 달로 바꾼다 — 계절 테마 확인·월 선택용 */
+function ensureMonth(mo){
+  if(!mo || D[mo]) return;
+  var mnum = monthNumOf(mo);
+  if(mnum < 1 || mnum > 12) return;
+  var base = JSON.parse(JSON.stringify(D['2026-12']));
+  base.label = '2026년 ' + mnum + '월';
+  if(base.all && base.all.over){
+    base.all.over.forEach(function(o){ if(o && o.br === '인천 BPS') o.br = '인천 BPS'; });
+  }
+  D[mo] = base;
+  ADS[mo] = JSON.parse(JSON.stringify(ADS['2026-12']));
+  EV[mo] = JSON.parse(JSON.stringify(EV['2026-12']));
+  TMEM[mo] = JSON.parse(JSON.stringify(TMEM['2026-12']));
+  BRANCHES.forEach(function(b){ b[mo] = JSON.parse(JSON.stringify(b['2026-12'])); });
+  if(MONTHS.indexOf(mo) < 0){ MONTHS.push(mo); MONTHS.sort(function(a,b){ return a < b ? -1 : a > b ? 1 : 0; }); }
+}
 
 /* ═══════════ 헬퍼 ═══════════ */
 function $(id){ return document.getElementById(id); }
@@ -579,7 +647,7 @@ function ivTotals(mo){
 function svgBars(mo){
   var m = D[mo].all.m, pm = prevOf(mo), p = pm ? D[pm].all.m : null;
   var items = [
-    {t:'예상 순마진', u:'만 원', cur:m.margin, prev:p ? p.margin : null, f:function(v){ return v.toLocaleString('ko-KR'); }, c:'#EA580C'},
+    {t:'예상 순마진', u:'만 원', cur:m.margin, prev:p ? p.margin : null, f:function(v){ return v.toLocaleString('ko-KR'); }, c:seasonOf(mo).accent},
     {t:'월간 매입액', u:'억 원', cur:m.buyAmt, prev:p ? p.buyAmt : null, f:eokShort, c:'#2563EB'},
     {t:'월간 판매액', u:'억 원', cur:m.sellAmt, prev:p ? p.sellAmt : null, f:eokShort, c:'#10B981'},
     {t:'보유 재고', u:'대', cur:m.stock, prev:p ? p.stock : null, f:function(v){ return v.toLocaleString('ko-KR'); }, c:'#0B1F3A'}
@@ -738,7 +806,7 @@ function tplCover(){
       + (p ? ' · 전월 대비 마진 '+pctStr(pctDiff(m.margin, p.margin)) + (pctDiff(m.margin, p.margin) >= 0 ? ' 개선' : '') : '')
       + ' · 목표 달성률 '+m.goal+'%.</p>';
   } else {
-    head = '<p class="cv-brief">12월 실적 점검 · 60일 초과 재고 · 4대장 광고 현황 · 다음 달 실행 과제 3선</p>';
+    head = '<p class="cv-brief">' + monthNumOf(mo) + '월 실적 점검 · 60일 초과 재고 · 4대장 광고 현황 · 다음 달 실행 과제 3선</p>';
   }
   return '<div class="sc cover">'
     + '<div class="bg" aria-hidden="true"></div><div class="ov" aria-hidden="true"></div>'
@@ -802,12 +870,12 @@ function tplSlide2(){
   var ads = ADS[mo];
   var takeTxt = S.mode === 'exec'
     ? esc(D[mo].label)+' 전체 4개 지점 — 판매 '+m.sellN+'건 · 매출 '+fmtEok(m.sellAmt)+' · 예상 순마진 '+fmtMan(m.margin)+'('+m.rate+'%)'+(marginD != null ? ' · 전월 대비 '+pctStr(marginD) : '')+' · 목표 '+m.goal+'%'
-    : '12월 목표 달성률 '+m.goal+'% · 60일 초과 '+m.over+'대 · 4대장 판매완료 미내림 '+ads.notDown+'대 — 이번 주 가격 조정·미내림 정리로 마감';
+    : monthNumOf(mo)+'월 목표 달성률 '+m.goal+'% · 60일 초과 '+m.over+'대 · 4대장 판매완료 미내림 '+ads.notDown+'대 — 이번 주 가격 조정·미내림 정리로 마감';
   var take = '<div class="take"><span class="tk">'+(S.mode === 'exec' ? '핵심 메시지' : '이번 달 액션')+'</span><span>'+takeTxt+'</span></div>';
 
   var chart = '<div class="card chart-card">'
     + '<div class="cc-head"><h3>전월 대비 증감 비교</h3><span class="cc-sub">'+(pm ? esc(D[pm].label)+' → '+esc(D[mo].label) : '샘플 기준월')+'</span>'
-    +   '<span class="legend"><span><i style="background:#CBD5E1"></i>전월</span><span><i style="background:#2563EB"></i>이번 달</span><span><i style="background:#EA580C"></i>예상 순마진</span></span></div>'
+    +   '<span class="legend"><span><i style="background:#CBD5E1"></i>전월</span><span><i style="background:#2563EB"></i>이번 달</span><span><i style="background:var(--season-accent)"></i>예상 순마진</span></span></div>'
     + '<div class="chart-wrap">'+svgBars(mo)+'</div>'
     + '</div>';
 
@@ -1039,6 +1107,8 @@ function tplSlide6(){
 var slides = [];
 function render(){
   document.documentElement.setAttribute('data-mode', S.mode);
+  var sea = seasonOf(S.month);
+  document.documentElement.setAttribute('data-season', sea.key);
   document.title = '인천 BPS · ' + D[S.month].label + ' 월간 운영 보고 (' + modeLabel() + ')';
   slides[0].innerHTML = tplCover();
   slides[1].innerHTML = tplSlide2();
@@ -1119,7 +1189,7 @@ document.querySelectorAll('#ctrl .seg-t button').forEach(function(b){
     if(m !== S.mode){ S.mode = m; render(); replaceUrl(); }
   });
 });
-$('monthSel').addEventListener('change', function(){ S.month = this.value; render(); replaceUrl(); });
+$('monthSel').addEventListener('change', function(){ S.month = this.value; ensureMonth(S.month); render(); replaceUrl(); });
 $('prevB').addEventListener('click', prev);
 $('nextB').addEventListener('click', next);
 $('edgePrev').addEventListener('click', prev);
@@ -1165,7 +1235,9 @@ try{ EMBED = window.self !== window.top || /[?&]embed=1(?:&|$)/.test(location.se
   try{
     var qs = new URLSearchParams(location.search);
     if(qs.get('mode') === 'exec' || qs.get('mode') === 'branch') S.mode = qs.get('mode');
-    if(MONTHS.indexOf(qs.get('month')) >= 0) S.month = qs.get('month');
+    var qm = qs.get('month');
+    if(qm && /^2026-(0[1-9]|1[0-2])$/.test(qm)){ ensureMonth(qm); S.month = qm; }
+    else if(MONTHS.indexOf(qm) >= 0) S.month = qm;
     var sl = parseInt(qs.get('slide') || '1', 10);
     if(sl >= 1 && sl <= TOTAL) S.idx = sl - 1;
   }catch(e){}

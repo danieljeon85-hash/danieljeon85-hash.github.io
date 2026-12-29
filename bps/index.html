@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-hero01">
+<html lang="ko" data-build="20261229-bundle01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,42 +94,83 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 
 .wrap{ max-width:1120px; margin:0 auto; padding:14px 16px 24px; display:flex; flex-direction:column; gap:12px; }
 
-/* ───────── 3 pillars ───────── */
+/* ───────── 3 pillars — 01 매입(선명 전시장+네이비 스크림) · 02 판매(화이트 갤러리) · 03 현황·케어(연한 살구 주황) ───────── */
 .pillars{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
 .pillar{ position:relative; display:flex; flex-direction:column; min-width:0; border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; }
-.pillar.p-navy{ background:linear-gradient(155deg,#17325A 0%, #122B4F 42%, #0B1F3A 100%); border:1px solid #0B1F3A; color:#fff; }
-/* 인천 BPS 전시장 외관 사진(블러) + 딥 네이비 스크림 — bps-exec 히어로와 통일 (01 매입 타일) */
-.pillar.p-navy::before{ content:''; position:absolute; inset:-14px; z-index:0; pointer-events:none;
-  background:url('assets/branch-incheon.webp') center 44%/cover no-repeat; filter:blur(4px); transform:scale(1.05); }
-.pillar.p-navy::after{ content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+/* 사진 레이어 + 스크림 레이어 (장식 · 클릭 통과) */
+.p-bg, .p-veil{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+.p-lines{ position:absolute; left:0; right:0; top:0; height:3px; z-index:2; pointer-events:none; }
+.pillar > .p-main, .pillar > .p-chips{ position:relative; z-index:1; }
+
+/* ── 01 매입 · 선명한 전시장 사진 + 좌→우 딥 네이비 스크림 (블러 0) ── */
+.pillar.p-buy{ background:#0B1F3A; border:1px solid #0B1F3A; color:#fff;
+  box-shadow:var(--shadow), 0 22px 36px -28px rgba(11,31,58,.62); }
+.p-buy .p-bg{
+  background-image:url('assets/branch-incheon.webp');
+  background-position:center 62%; background-size:cover; background-repeat:no-repeat;
+}
+.p-buy .p-veil{
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(37,99,235,.26) 0%, rgba(37,99,235,0) 55%),
-    linear-gradient(160deg, rgba(5,15,30,.62) 0%, rgba(5,15,30,.78) 60%, rgba(5,15,30,.88) 100%); }
-.pillar.p-navy>*{ position:relative; z-index:1; }
-.pillar.p-blue{ background:linear-gradient(155deg,#2D7AE6 0%, #1C69D4 55%, #1559BC 100%); border:1px solid #1C69D4; color:#fff; }
-.pillar.p-white{ background:var(--white); border:1px solid #C7D2E1; color:var(--ink); }
+    radial-gradient(150% 78% at 0% 0%, rgba(9,19,38,.58) 0%, rgba(9,19,38,.46) 46%, rgba(9,19,38,.28) 70%, rgba(9,19,38,0) 90%),
+    linear-gradient(0deg, rgba(9,19,38,.46) 0%, rgba(9,19,38,.26) 12%, rgba(9,19,38,0) 30%),
+    linear-gradient(90deg, rgba(9,19,38,.86) 0%, rgba(9,19,38,.86) 34%, rgba(9,19,38,.78) 52%, rgba(9,19,38,.64) 68%, rgba(9,19,38,.50) 80%, rgba(9,19,38,.42) 90%, rgba(9,19,38,.38) 100%);
+}
+.p-buy .p-num{ background:rgba(9,19,38,.46); border:1px solid rgba(255,255,255,.30); color:#fff; }
+.p-buy .p-sub{ color:#FFFFFF; text-shadow:0 1px 6px rgba(5,12,24,.45); }
+.p-buy .p-title{ text-shadow:0 1px 8px rgba(5,12,24,.40); }
+.p-buy .p-go{ background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); color:#fff; }
+.p-buy .chip{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24); color:#fff;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.p-buy .chip:active{ background:rgba(255,255,255,.24); }
+
+/* ── 02 판매 · 화이트 갤러리 미니멀 + 선명한 전시장 사진 + 밝은 흰 스크림 ── */
+.pillar.p-sale{ background:#FFFFFF; border:1px solid #C7D2E1; color:var(--ink);
+  box-shadow:var(--shadow), 0 20px 34px -28px rgba(11,31,58,.38); }
+.p-sale .p-bg{
+  background-image:url('assets/branch-incheon.webp');
+  background-position:center 62%; background-size:cover; background-repeat:no-repeat;
+}
+.p-sale .p-veil{
+  background:
+    radial-gradient(145% 86% at 0% 0%, rgba(255,255,255,.42) 0%, rgba(255,255,255,.30) 50%, rgba(255,255,255,.12) 74%, rgba(255,255,255,0) 92%),
+    linear-gradient(0deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.20) 12%, rgba(255,255,255,0) 30%),
+    linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.92) 36%, rgba(255,255,255,.86) 56%, rgba(255,255,255,.76) 72%, rgba(255,255,255,.66) 86%, rgba(255,255,255,.62) 100%);
+}
+.p-sale .p-lines{ background:#1E3A5F; }
+.p-sale .p-num{ background:var(--navy); border:1px solid var(--navy); color:#fff; }
+.p-sale .p-sub{ color:#24354F; }
+.p-sale .p-go{ background:rgba(255,255,255,.82); border:1px solid #D3DCE8; color:var(--ink); }
+.p-sale .chip{ background:rgba(255,255,255,.88); border:1px solid #D3DCE8; color:var(--ink); }
+.p-sale .chip:active{ background:#E2E9F2; }
+.p-sale .chip.chip-crm{ background:var(--navy); border-color:var(--navy); color:#fff; font-weight:800; }
+
+/* ── 03 현황·케어 · 흐리고 연한 살구 주황 ── */
+.pillar.p-care{
+  background:linear-gradient(155deg,#FFF8F3 0%,#FDF0E6 100%);
+  border:1px solid #E8C9B0; color:var(--ink);
+  box-shadow:var(--shadow), 0 18px 32px -28px rgba(180,110,60,.34);
+}
+.p-care .p-lines{ background:#D97736; }
+.p-care .p-num{ background:#FBE3D1; border:1px solid #E6C0A0; color:#7A3A12; }
+.p-care .p-sub{ color:#5C4A3C; }
+.p-care .p-go{ background:#FBE3D1; border:1px solid #E6C0A0; color:#7A3A12; }
+.p-care .chip{ background:rgba(255,255,255,.80); border:1px solid #EBCDB5; color:#5A3A22; }
+.p-care .chip:active{ background:#F7E4D3; }
+.p-care .chip.chip-crm{ background:#F6D3B8; border-color:#E0B08B; color:#6C3110; font-weight:800; }
+
+/* ── 공통 타이포 ── */
 .p-main{ display:flex; align-items:center; gap:12px; padding:14px 14px 10px; min-height:78px; flex:1; color:inherit; transition:transform .12s ease-out; }
 .p-main:active{ transform:scale(.99); }
 .p-num{ flex:none; min-width:38px; height:30px; padding:0 8px; border-radius:99px; display:grid; place-items:center; font-size:12px; font-weight:800; letter-spacing:.05em; font-variant-numeric:tabular-nums; }
-.p-navy .p-num, .p-blue .p-num{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); color:#fff; }
-.p-white .p-num{ background:var(--navy); border:1px solid var(--navy); color:#fff; }
 .p-text{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
 .p-title{ font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.2; }
-.p-sub{ font-size:12.5px; font-weight:600; letter-spacing:-.01em; line-height:1.35; color:rgba(255,255,255,.78); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.p-white .p-sub{ color:var(--sub); }
+.p-sub{ font-size:12.5px; font-weight:600; letter-spacing:-.01em; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .p-go{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1; }
-.p-navy .p-go, .p-blue .p-go{ background:rgba(255,255,255,.14); color:#fff; }
-.p-white .p-go{ background:var(--fill); color:var(--ink); }
 .p-chips{ display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 12px; }
 .chip{ display:inline-flex; align-items:center; height:34px; padding:0 12px; border-radius:99px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; transition:transform .12s ease-out, background .12s ease-out; }
-.p-navy .chip, .p-blue .chip{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-.p-navy .chip:active, .p-blue .chip:active{ background:rgba(255,255,255,.24); transform:scale(.97); }
-.p-white .chip{ background:var(--fill); border:1px solid var(--line); color:var(--ink); }
-.p-white .chip.chip-crm{ background:var(--navy); border-color:var(--navy); color:#fff; font-weight:800; }
-.p-white .chip.chip-crm:active{ background:#142D52; }
-.p-white .chip:active{ background:#E2E9F2; transform:scale(.97); }
+.chip:active{ transform:scale(.97); }
 .p-main:focus-visible, .chip:focus-visible, .cbtn:focus-visible, .fold summary:focus-visible, .copy-links a:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
-.p-navy .p-main:focus-visible, .p-blue .p-main:focus-visible, .p-navy .chip:focus-visible, .p-blue .chip:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
+.p-buy .p-main:focus-visible, .p-buy .chip:focus-visible{ outline:2px solid #fff; outline-offset:-2px; }
 
 /* ───────── ultra-slim 1-row 원탭 복사 bar (≤58px) ───────── */
 .copywrap{ display:flex; flex-direction:column; gap:5px; }
@@ -137,9 +178,9 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .copy-btns{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .cbtn{ height:44px; min-height:44px; border-radius:99px; font-size:12.8px; font-weight:750; letter-spacing:-.02em; white-space:nowrap; display:flex; align-items:center; justify-content:center; transition:transform .12s ease-out, opacity .12s; }
 .cbtn:active{ transform:scale(.965); opacity:.92; }
-.cbtn.blue{ background:var(--cobalt); color:#fff; }
-.cbtn.navy{ background:var(--navy); color:#fff; }
-.cbtn.soft{ background:var(--fill); color:var(--navy); border:1px solid var(--line); }
+.cbtn.c-new{ background:#FFFFFF; color:var(--navy); border:1.5px solid #C7D2E1; box-shadow:0 1px 2px rgba(11,31,58,.05); }
+.cbtn.c-mgr{ background:#0B1F3A; color:#fff; }
+.cbtn.c-cust{ background:#64748B; color:#fff; }
 .copy-links{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.3; }
 .copy-links a{ color:var(--muted); padding:3px 2px; }
 .copy-links a:active{ color:var(--navy); }
@@ -237,7 +278,9 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   <!-- ① 오늘의 3개 기둥 — 매입 · 판매 · 현황·케어 -->
   <section class="pillars" aria-label="오늘의 3개 기둥">
 
-    <article class="pillar p-navy">
+    <article class="pillar p-buy">
+      <span class="p-bg" aria-hidden="true"></span>
+      <span class="p-veil" aria-hidden="true"></span>
       <a class="p-main" href="./purchase/">
         <span class="p-num">01</span>
         <span class="p-text">
@@ -253,7 +296,10 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
       </div>
     </article>
 
-    <article class="pillar p-blue">
+    <article class="pillar p-sale">
+      <span class="p-bg" aria-hidden="true"></span>
+      <span class="p-veil" aria-hidden="true"></span>
+      <span class="p-lines" aria-hidden="true"></span>
       <a class="p-main" href="./sales/">
         <span class="p-num">02</span>
         <span class="p-text">
@@ -268,7 +314,8 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
       </div>
     </article>
 
-    <article class="pillar p-white">
+    <article class="pillar p-care">
+      <span class="p-lines" aria-hidden="true"></span>
       <a class="p-main" href="./pipeline/">
         <span class="p-num">03</span>
         <span class="p-text">
@@ -290,9 +337,9 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   <section class="copywrap" aria-label="파트너 포털 원탭 링크 복사">
     <div class="copybar" id="copybar">
       <div class="copy-btns">
-        <button type="button" class="cbtn blue" data-copy="newCar">신차직원 복사</button>
-        <button type="button" class="cbtn navy" data-copy="dealer">상사용 복사</button>
-        <button type="button" class="cbtn soft" data-copy="ask">고객문의 복사</button>
+        <button type="button" class="cbtn c-new" data-copy="newCar">신차직원 복사</button>
+        <button type="button" class="cbtn c-mgr" data-copy="dealer">상사용 복사</button>
+        <button type="button" class="cbtn c-cust" data-copy="ask">고객문의 복사</button>
       </div>
     </div>
     <nav class="copy-links" aria-label="화면 미리 열기">
@@ -492,7 +539,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-hero01';
+  var BUILD = '20261229-bundle01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
