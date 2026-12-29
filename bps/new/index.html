@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-regmail01">
+<html lang="ko" data-build="20261229-stripe01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#08111F">
+<meta name="theme-color" content="#F5F7FA">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Partners">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
@@ -38,16 +38,16 @@
   font-display:swap;
 }
 :root{
-  /* 시안 A · BMW Showroom Minimal — obsidian / cobalt / hairline */
-  --obsidian:#08111F; --obsidian-2:#0A1424; --cobalt:#1C69D4; --cobalt-ink:#1453AD; --cobalt-weak:#E9F1FC;
-  --surface:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
-  --ink:#08111F; --sub:#5C6B80; --muted:#7E8DA1; --faint:#A4B0C0;
-  --navy:#08111F; --navy2:#0E1A2E; --blue:#1C69D4; --blue-ink:#1453AD; --blue-weak:#E9F1FC;
-  --bg:#F3F5F8; --text:#08111F;
-  --green:#0E7A55; --green-ink:#0A6A49; --green-bg:#E8F5EF; --green-line:#B4DDCB;
-  --red:#C2271B; --red-ink:#B42318; --red-bg:#FDECEB; --red-line:#F4BCB6;
-  --r:12px; --r-md:10px; --r-sm:10px;
-  --shadow:0 1px 2px rgba(8,17,31,.05), 0 24px 44px -20px rgba(8,17,31,.30);
+  /* A · Stripe / Mercury — canvas #F5F7FA · white card · 3px accent line (build 20261229-stripe01) */
+  --obsidian:#0B1F3A; --obsidian-2:#12294A; --cobalt:#1D4ED8; --cobalt-ink:#1D4ED8; --cobalt-weak:#EFF6FF;
+  --surface:#F5F7FA; --card:#FFFFFF; --line:#E2E8F0; --line-soft:#EEF2F6; --fill:#F8FAFC;
+  --ink:#0F172A; --sub:#64748B; --muted:#64748B; --faint:#94A3B8;
+  --navy:#0B1F3A; --navy2:#12294A; --blue:#1D4ED8; --blue-ink:#1D4ED8; --blue-weak:#EFF6FF;
+  --bg:#F5F7FA; --text:#0F172A;
+  --green:#047857; --green-ink:#047857; --green-bg:#ECFDF5; --green-line:#D1FAE5;
+  --red:#DC2626; --red-ink:#B91C1C; --red-bg:#FEF2F2; --red-line:#FECACA;
+  --r:16px; --r-md:12px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.22);
   color-scheme:light;
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -696,7 +696,7 @@ details.ab-emerald > summary{ list-style:none; display:flex; align-items:center;
 details.ab-emerald > summary::-webkit-details-marker{ display:none; }
 details.ab-emerald > summary::after{ content:""; width:7px; height:7px; border-right:1.8px solid #fff; border-bottom:1.8px solid #fff; transform:rotate(45deg); opacity:.85; transition:transform .15s; flex:none; margin:0 3px 4px 0; }
 details.ab-emerald[open] > summary::after{ transform:rotate(225deg); margin:4px 3px 0 0; }
-details.ab-emerald .ab-body{ padding-bottom:0; }
+details.ab-emerald .ab-body{ padding:10px 0 0; }
 .ab-emerald .td-fields{ display:flex; flex-direction:column; gap:8px; }
 .ab-td-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .ab-emerald .calc-field label{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,.9); display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-height:0; }
@@ -849,6 +849,328 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   .tiny-link{ font-size:12px; }
 }
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
+
+/* ═══════════════════════════════════════════════════════════════════
+   A · Stripe / Mercury 통일 리디자인 (build 20261229-stripe01)
+   — 캔버스 #F5F7FA · 화이트 카드(18px · 1px #E2E8F0 · soft shadow · 16~18px radius)
+   — 컬러는 카드 상단 3px solid 라인 + 연한 틴트 아이콘/배지에만 절제 적용
+     · 블루 #1D4ED8 / #EFF6FF  = 차량 정보 · 희망가/입찰
+     · 에메랄드 #047857 / #ECFDF5 = 트레이드인 신차 정보 · 입찰 완료/무사고
+     · 앰버 #B45309 / #FFFBEB    = 마감 임박 · 주의/특이사항
+     · 바이올렛 #6D28D9 / #F5F3FF = 작성자 · 블라인드 안내
+   — 딥 네이비 #0B1F3A 는 1순위 핵심 히어로 카드 1개 + 메인 CTA 버튼에만 사용
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── 상단 앱바 — 슬림 · 라이트 (첫 화면은 폼이 바로 보이게) ───────── */
+.hero{ padding:calc(env(safe-area-inset-top) + 18px) 0 6px; color:var(--ink); background:transparent; }
+.hero::after{ display:none; }
+.hero-badge{ display:none; }
+.hero-in{ max-width:560px; margin:0 auto; padding:0 18px; }
+.hero h1{ margin-top:0; font-size:20px; line-height:1.25; font-weight:800; letter-spacing:-.025em; color:#0B1F3A; }
+.hero h1 br{ display:none; }
+.hero h1 .soft{ display:inline; font-weight:500; color:#64748B; margin-left:6px; }
+.hero-sub{ margin-top:3px; font-size:11.5px; line-height:1.5; font-weight:500; color:#64748B; letter-spacing:-.005em; }
+
+.wrap{ max-width:560px; margin:0 auto; padding:8px 16px 0; }
+.maincard{
+  background:#FFFFFF; border:1px solid #E2E8F0; border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.2);
+  padding:22px 18px 20px;
+}
+/* 2단계는 캔버스 위에 카드들이 직접 놓임 (히어로 1개 + 화이트 카드 3개) */
+body[data-step="2"] .maincard{ background:transparent; border:0; box-shadow:none; padding:0; }
+
+/* ───────── 스텝퍼 — 3px 톤 · 딥 네이비 활성 ───────── */
+.stepper{ margin:0 0 14px; gap:6px; }
+.stp .num{ width:24px; height:24px; font-size:11.5px; font-weight:700; background:#EEF2F6; color:#94A3B8; }
+.stp .lbl{ font-size:11.5px; font-weight:600; color:#94A3B8; }
+.stp.done .num{ background:#0B1F3A; color:#fff; }
+.stp.done .lbl{ color:#0F172A; }
+.stp.active .num{ background:#FFFFFF; color:#0B1F3A; box-shadow:inset 0 0 0 2px #0B1F3A; }
+.stp.active .lbl{ color:#0F172A; font-weight:700; }
+.stp.conn{ background:#CBD5E1; height:1px; }
+
+/* ───────── 1단계 — 차량번호 → 시세 확인 → 접수 (3초) ───────── */
+.field-label{ margin:0 0 7px 2px; font-size:12px; font-weight:600; color:#475569; }
+.field-label + .hero-input + .field-label{ margin-top:14px; }
+.hero-input{
+  height:54px !important; min-height:54px !important; padding:0 16px !important;
+  border:1px solid #CBD5E1 !important; border-radius:10px !important; background:#FFFFFF !important;
+  font-size:20px !important; font-weight:700 !important; letter-spacing:.04em !important;
+}
+.hero-input.km{ font-size:19px !important; letter-spacing:.01em !important; }
+.hero-input:focus{ border-color:#1D4ED8 !important; box-shadow:0 0 0 3px rgba(29,78,216,.12) !important; }
+.step-err{ margin-top:8px; font-size:12px; font-weight:600; color:var(--red-ink); }
+
+.btn.primary{ background:#0B1F3A; color:#FFFFFF; }
+.btn.primary:hover{ background:#12294A; }
+.btn.primary.big{ min-height:54px; margin-top:16px; font-size:16px; border-radius:12px; letter-spacing:-.02em; box-shadow:0 14px 24px -16px rgba(11,31,58,.5); }
+.btn.primary:focus-visible{ outline:2px solid #1D4ED8; outline-offset:3px; }
+.btn.ghost{ color:#64748B; }
+.btn.soft{ background:#FFFFFF; border:1px solid #CBD5E1; color:#475569; }
+
+.quicklinks{ margin-top:13px; gap:6px; }
+.tiny-link{ color:#64748B; border-bottom-color:rgba(100,116,139,.3); font-size:12px; }
+.quicklinks .sep{ color:#CBD5E1; }
+/* 1줄 캡션 — 박스·테두리 없이 담백하게 */
+.welcome-hint{
+  margin-top:12px; padding:0; border:0; background:transparent; border-radius:0;
+  font-size:10.5px; line-height:1.5; color:#94A3B8; font-weight:500; text-align:center;
+}
+.welcome-hint b{ color:#64748B; font-weight:700; }
+
+/* ───────── 2단계 ① 1순위 — 딥 네이비 히어로 (화면에 1개뿐인 히어로) ───────── */
+.ab-hero{
+  border-radius:22px; padding:18px 18px 16px; gap:10px; border:1px solid #0B1F3A;
+  background:radial-gradient(130% 120% at 100% 0%, #1C3D69 0%, #0B1F3A 58%);
+  box-shadow:0 20px 38px -26px rgba(11,31,58,.65), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hv-kicker{ font-size:11px; font-weight:700; letter-spacing:.02em; color:#B7CBE3; }
+.hv-kicker i{ width:6px; height:6px; background:#60A5FA; box-shadow:none; }
+.hv-brand{ font-size:9px; font-weight:700; letter-spacing:.14em; color:rgba(147,180,217,.55); }
+.hv-plate .k{ font-size:10.5px; font-weight:600; color:#93AAC6; }
+.hv-plate b{ font-size:28px; font-weight:800; letter-spacing:.03em; }
+.hv-change{ min-height:34px; padding:0 13px; border-radius:10px; background:rgba(255,255,255,.07); border:1px solid rgba(147,180,217,.36); font-size:12px; font-weight:700; }
+.hv-model{ font-size:12.5px; font-weight:500; color:#93AAC6; }
+.hv-model b{ color:#FFFFFF; font-weight:700; }
+.hv-model .vs-sep{ color:rgba(147,180,217,.55); }
+.hv-model .vs-cls.bps{ color:#7FB3FF; }
+.hv-model .vs-cls.b2b{ color:#6EE7B7; }
+.hv-model .vs-cls.no{ color:#FCA5A5; }
+.hv-msg{ color:#93AAC6; font-weight:500; }
+.hv-kmrow label{ font-size:11.5px; font-weight:600; color:#B7CBE3; }
+.hv-kmrow label small{ color:#93AAC6; }
+.hv-kmrow .req{ background:#FFFFFF; color:#0B1F3A; }
+.hv-kmrow input{
+  height:42px !important; min-height:42px !important; border-radius:10px !important;
+  border:1px solid rgba(147,180,217,.32) !important; background:rgba(255,255,255,.07) !important;
+  font-size:18px !important; font-weight:800 !important;
+}
+.hv-kmrow input:focus{ border-color:#60A5FA !important; background:rgba(255,255,255,.1) !important; box-shadow:0 0 0 3px rgba(96,165,250,.25) !important; }
+.hv-price{ border-top:1px solid rgba(147,180,217,.22); padding-top:12px; gap:6px; }
+.hv-pk{ font-size:11px; font-weight:700; letter-spacing:.02em; color:#B7CBE3; }
+.hv-badge{ font-size:10px; font-weight:600; color:#9FB8D4; background:transparent; border:1px solid rgba(147,180,217,.26); padding:2px 9px; }
+.hv-pill .cls-tag{ min-height:24px; padding:0 10px; font-size:11px; }
+.hv-price .cls-tag.bps{ background:#1D4ED8; color:#FFFFFF; box-shadow:none; }
+.hv-price .cls-tag.b2b{ background:rgba(16,185,129,.2); color:#A7F3D0; border:1px solid rgba(110,231,183,.32); }
+.hv-price .cls-tag.check{ background:rgba(248,113,113,.2); color:#FCA5A5; border:1px solid rgba(248,113,113,.35); }
+.hv-price .cls-tag.none{ background:rgba(255,255,255,.1); color:#B7CBE3; border:1px solid rgba(147,180,217,.24); }
+.hv-big{ font-size:clamp(26px, 7.8vw, 32px); font-weight:800; letter-spacing:-.035em; line-height:1.12; }
+.hv-big i{ opacity:.4; font-weight:600; }
+.hv-big small{ font-size:.44em; font-weight:600; opacity:.85; }
+.hv-psub{ font-size:11px; font-weight:500; color:#93AAC6; }
+.hv-psub em{ font-size:10px; font-weight:700; color:#C7D8EC; background:rgba(255,255,255,.09); padding:2px 8px; }
+.hv-warn{ color:#FCD34D; }
+.hv-pempty{ color:#93AAC6; font-weight:500; }
+.hv-pempty b{ color:#FFFFFF; }
+
+/* ───────── 2단계 ② 2순위 — 화이트 카드 + 상단 3px 컬러 라인 + 연한 틴트 아이콘 ───────── */
+.ab-card{
+  background:#FFFFFF; color:#0F172A; border:1px solid #E2E8F0; border-radius:18px;
+  padding:20px 16px 16px; gap:12px; margin-top:12px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.2);
+}
+.ab-card::after{ display:none; }
+.ab-blue{ --acc:#1D4ED8; --tint:#EFF6FF; background:#FFFFFF; }
+.ab-emerald{ --acc:#047857; --tint:#ECFDF5; background:#FFFFFF; }
+.ab-violet{ --acc:#6D28D9; --tint:#F5F3FF; background:#FFFFFF; }
+.ab-card::before{ content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:3px; background:var(--acc); }
+
+.c-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.c-title{ display:flex; align-items:center; gap:9px; min-width:0; }
+.ic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; background:var(--tint); color:var(--acc); }
+.ic svg{ width:18px; height:18px; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.c-title h3{ margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:#0F172A; white-space:nowrap; }
+.c-note{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; font-size:11px; font-weight:500; color:#64748B; white-space:nowrap; }
+
+/* 블루 — 차량 정보 */
+.ab-field label, .ab-card .field label{ font-size:11.5px; font-weight:600; color:#475569; }
+.ab-field .req, .ab-card .req{ background:#EFF6FF; color:#1D4ED8; }
+.ab-violet .req{ background:#F5F3FF; color:#6D28D9; }
+.ab-field .opt, .ab-card .opt{ background:#F1F5F9; color:#64748B; }
+.ab-card input, .ab-card select{ background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important; border-radius:10px !important; }
+.ab-card input::placeholder{ color:#94A3B8 !important; }
+.ab-card input:focus, .ab-card select:focus{ border-color:#1D4ED8 !important; box-shadow:0 0 0 3px rgba(29,78,216,.12) !important; }
+.ab-help-row{ font-size:10.5px; font-weight:500; color:#64748B; }
+.ab-inline-btn{ min-height:30px; padding:0 10px; border-radius:999px; background:#EFF6FF; border:1px solid #DBEAFE; color:#1D4ED8; font-size:11px; font-weight:700; }
+.ab-inline-btn:active{ background:#DBEAFE; }
+
+/* 에메랄드 — 트레이드인 신차 정보 (details · 기본 펼침) */
+details.ab-emerald{ display:block; padding:20px 16px 16px; }
+details.ab-emerald > summary{ list-style:none; display:flex; align-items:center; justify-content:flex-start; gap:8px; min-height:34px; cursor:pointer; }
+details.ab-emerald > summary::-webkit-details-marker{ display:none; }
+details.ab-emerald > summary::after{
+  content:""; flex:none; width:7px; height:7px; margin:0 4px 3px 2px; opacity:1;
+  border-right:1.8px solid #64748B; border-bottom:1.8px solid #64748B; transform:rotate(45deg); transition:transform .15s;
+}
+details.ab-emerald[open] > summary::after{ transform:rotate(225deg); margin:3px 4px 0 2px; }
+details.ab-emerald .ab-body{ padding:10px 0 0; }
+.ab-emerald .calc-field label{ font-size:11.5px; font-weight:600; color:#475569; }
+.ab-emerald .calc-field label small{ font-size:10px; font-weight:500; color:#94A3B8; }
+.ab-emerald .calc-field input{ text-align:right; font-size:16px !important; font-weight:700 !important; }
+.ab-emerald .calc-out{ margin-top:2px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0 12px; display:flex; flex-direction:column; gap:0; overflow:hidden; }
+.ab-emerald .calc-out > div{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:9px 0; border-top:1px solid #E2E8F0; }
+.ab-emerald .calc-out > div:first-child{ border-top:0; }
+.ab-emerald .calc-out span{ font-size:11.5px; font-weight:600; color:#64748B; }
+.ab-emerald .calc-out b{ font-size:15px; font-weight:800; color:#0F172A; letter-spacing:-.01em; }
+.ab-emerald .calc-out .hl{ background:#ECFDF5; margin:0 -12px; padding:10px 12px; border-top:1px solid #D1FAE5; border-bottom:1px solid #D1FAE5; border-radius:0; }
+.ab-emerald .calc-out .hl span{ color:#065F46; font-size:11.5px; font-weight:700; }
+.ab-emerald .calc-out .hl b{ color:#047857; font-size:20px; font-weight:800; }
+.ab-emerald .fineprint{ margin-top:0; font-size:10.5px; line-height:1.5; color:#64748B; }
+.ab-emerald .fineprint b{ color:#0F172A; font-weight:700; }
+
+/* 바이올렛 — 작성자 · 고객 접수 + 다음 CTA */
+.ab-violet .profile-box{ margin:0; padding:0; border:0; }
+.ab-violet .profile-saved{ margin-top:0; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.ab-violet .profile-saved b{ color:#0F172A; }
+.ab-violet .profile-saved span{ color:#475569; }
+.ab-violet .profile-saved small{ color:#047857; background:#ECFDF5; border:1px solid #D1FAE5; }
+.ab-violet .mini-link{ background:#FFFFFF; border:1px solid #CBD5E1; color:#475569; border-radius:8px; }
+.ab-violet .field-grid{ margin-top:0; }
+.ab-more{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.ab-more > summary{ color:#0F172A; font-size:12px; font-weight:700; }
+.ab-more > summary::after{ border-color:#64748B; opacity:1; }
+.ab-more .ab-more-sub{ color:#94A3B8; font-size:10.5px; }
+.ab-violet .cust-help{ color:#64748B; }
+.ab-violet .cust-help b{ color:#0F172A; }
+.ab-violet .step-nav{ margin-top:2px; gap:6px; }
+.ab-violet .ab-cta{ min-height:52px; border-radius:12px; background:#0B1F3A; color:#FFFFFF; font-size:15.5px; font-weight:800; letter-spacing:-.02em; box-shadow:0 14px 24px -16px rgba(11,31,58,.5); }
+.ab-violet .ab-cta:hover{ background:#12294A; }
+.ab-violet .ab-cta:active{ transform:scale(.985); }
+.ab-violet .ab-ghost{ background:transparent; color:#64748B; font-weight:600; min-height:40px; font-size:12.5px; }
+.ab-violet .ab-ghost:hover{ background:#F1F5F9; }
+
+/* ───────── 2단계 ③ 3순위 — 보조 정보 (전부 기본 접힘 · 화이트 컴팩트 카드) ───────── */
+.s2-folds{ margin-top:12px; }
+.s2-fold{ background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:0 14px; margin-top:8px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.s2-fold > summary{ min-height:48px; }
+.fold-t{ color:#0F172A; font-weight:700; font-size:12px; }
+.fold-sub{ color:#94A3B8; font-size:10.5px; }
+.fold-badge{ color:#1D4ED8; background:#EFF6FF; border:1px solid #DBEAFE; }
+.s2-folds .more-body{ padding-bottom:12px; }
+
+/* ───────── 하단 도크 — 화이트 + 헤어라인 · 활성 딥 네이비/블루 ───────── */
+.bottomnav{
+  background:#FFFFFF; border:1px solid #E2E8F0; border-bottom:0; border-radius:16px 16px 0 0;
+  box-shadow:0 -10px 30px -20px rgba(15,23,42,.28);
+}
+.bottomnav button{ color:#94A3B8; font-weight:600; }
+.bottomnav button svg{ color:#94A3B8; }
+.bottomnav button.on{ color:#0B1F3A; font-weight:700; }
+.bottomnav button.on svg{ color:#1D4ED8; }
+.bottomnav button.on::before{ background:#1D4ED8; box-shadow:none; }
+.bottomnav button:hover{ color:#475569; }
+.bottomnav button.on:hover{ color:#0B1F3A; }
+
+/* ───────── 3단계 · 완료 · 명함·안내 · 내 접수 — 같은 토큰으로 정리 ───────── */
+.sum-bar{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.note-box{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.chip{ border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; }
+.chip.on{ background:#0B1F3A; border-color:#0B1F3A; color:#FFFFFF; }
+.seg{ background:#EEF2F6; border-radius:12px; }
+.seg button{ border-radius:8px; color:#64748B; }
+.seg button.on{ background:#FFFFFF; color:#0B1F3A; box-shadow:0 1px 2px rgba(15,23,42,.08); }
+.up-card{ border:1px dashed #CBD5E1; border-radius:12px; background:#F8FAFC; }
+.up-card.has{ border-style:solid; border-color:#94A3B8; background:#FFFFFF; }
+.up-card.reco{ border-style:solid; border-color:#1D4ED8; background:#FFFFFF; box-shadow:0 0 0 3px rgba(29,78,216,.1); }
+.up-reco{ color:#1D4ED8; background:#EFF6FF; border:1px solid #DBEAFE; }
+.callout{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.notice-box{ background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; }
+.notice-box b{ color:#92400E; }
+.notice-box p{ color:#92400E; }
+.notice-box .fineprint{ color:#A16207; }
+.formerr{ background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA; border-radius:12px; }
+.done-ico{ background:#ECFDF5; border:1px solid #D1FAE5; color:#047857; }
+.rec{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.rec-id code{ background:#FFFFFF; border:1px solid #E2E8F0; }
+
+.guide-link{ border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.guide-link .ar{ color:#1D4ED8; }
+.view-head h2{ font-size:22px; font-weight:800; letter-spacing:-.03em; }
+.empty{ border:1px solid #E2E8F0; border-radius:18px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.empty-ico{ background:#EFF6FF; color:#1D4ED8; }
+.case-card{ border:1px solid #E2E8F0; border-radius:16px; }
+.cc-st.st-done{ background:#ECFDF5; color:#047857; }
+
+/* 명함·안내 — 개인 명함만 딥 네이비 1장 */
+.namecard{
+  border:0; border-radius:18px;
+  background:radial-gradient(130% 120% at 100% 0%, #1C3D69 0%, #0B1F3A 58%);
+  box-shadow:0 20px 38px -24px rgba(11,31,58,.6);
+}
+.infocard{ border:1px solid #E2E8F0; border-radius:16px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.jbox{ border-radius:12px; }
+.jbox.bps{ background:#EFF6FF; border-color:#DBEAFE; color:#1D4ED8; box-shadow:inset 3px 0 0 #1D4ED8; }
+.jbox.b2b{ background:#ECFDF5; border-color:#D1FAE5; color:#047857; box-shadow:inset 3px 0 0 #047857; }
+.jbox.no{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; box-shadow:inset 3px 0 0 #DC2626; }
+.calc-out{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.calc-out .hl b{ color:#047857; }
+.calc-out .hl span{ color:#065F46; }
+.fin-card{ border:1px solid #E2E8F0; border-radius:12px; background:#F8FAFC; }
+.combo-builder{ border:1px solid #E2E8F0; border-radius:12px; background:#F8FAFC; }
+.combo-summary{ background:#EFF6FF; border:1px solid #DBEAFE; color:#1D4ED8; }
+.combo-summary .cs-sep{ color:#93B4EE; }
+.combo-k i{ background:#0B1F3A; }
+.pilltabs button{ border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; }
+.pilltabs button.on{ background:#0B1F3A; border-color:#0B1F3A; color:#FFFFFF; }
+.doclist{ border:1px solid #E2E8F0; border-radius:12px; }
+.doc-num{ background:#EFF6FF; border:1px solid #DBEAFE; color:#1D4ED8; }
+.doc-tag.t-owner{ background:#EFF6FF; border-color:#DBEAFE; color:#1D4ED8; }
+.doc-tag.t-ev{ background:#ECFDF5; border-color:#D1FAE5; color:#047857; }
+.doc-tag.t-fin{ background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+.regmail{ background:#F8FAFF; border:1px solid #DBEAFE; border-radius:12px; }
+.regmail-h span{ color:#1D4ED8; }
+.regmail-pills button{ border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; }
+.regmail-pills button[aria-pressed="true"]{ background:#0B1F3A; border-color:#0B1F3A; color:#FFFFFF; }
+.regmail-prev summary{ color:#1D4ED8; }
+.regmail-btns .btn.soft{ border-radius:10px; }
+.faq-q i{ color:#1D4ED8; }
+.modebar{ background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; border-radius:12px; }
+.modebar .mdot{ background:#D97706; }
+.more summary::after{ color:#94A3B8; }
+.mchip{ border:1px solid #E2E8F0; background:#F8FAFC; color:#334155; border-radius:12px; }
+.mchip .mchip-t{ color:#0F172A; }
+.mchip.on{ background:#FFFFFF; border-color:#1D4ED8; box-shadow:0 0 0 3px rgba(29,78,216,.1); }
+.bfchip{ border:1px solid #E2E8F0; background:#FFFFFF; color:#475569; }
+.bfchip.on{ background:#0B1F3A; border-color:#0B1F3A; color:#FFFFFF; }
+.achip{ border:1px solid #E2E8F0; background:#FFFFFF; color:#334155; }
+.achip.on{ background:#EFF6FF; border-color:#1D4ED8; color:#1D4ED8; box-shadow:0 0 0 2px rgba(29,78,216,.08); }
+.auto-hint{ color:#1D4ED8; background:#EFF6FF; border:1px solid #DBEAFE; }
+.profile-saved{ background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; }
+.profile-saved small{ color:#047857; background:#ECFDF5; }
+.ext-chip{ border:1px solid #E2E8F0; border-radius:12px; }
+.ext-chip:hover{ border-color:#CBD5E1; }
+.welcome-hint b{ color:#64748B; }
+input[type=text], input[type=tel], select, textarea{ border:1px solid #CBD5E1; border-radius:10px; }
+input:focus, select:focus, textarea:focus{ border-color:#1D4ED8; box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+
+/* ───────── 반응형 (기존 브레이크포인트 유지) ───────── */
+@media (min-width:680px){
+  .hero-in, .wrap{ max-width:720px; }
+  .hero-in{ padding:0 24px; }
+  .hero h1{ font-size:22px; }
+  .maincard{ padding:28px 32px 26px; }
+  body[data-step="2"] .maincard{ padding:0; }
+  .s1-form{ max-width:460px; margin:0 auto; }
+  .ab-card{ padding:22px 20px 18px; }
+  details.ab-emerald{ padding:22px 20px 18px; }
+  .hv-plate b{ font-size:30px; }
+  .hv-big{ font-size:34px; }
+  .ab-emerald .calc-out{ display:grid; grid-template-columns:1fr 1.35fr 1fr; padding:0; }
+  .ab-emerald .calc-out > div{ flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; padding:12px 14px; border-top:0; border-left:1px solid #E2E8F0; }
+  .ab-emerald .calc-out > div:first-child{ border-left:0; }
+  .ab-emerald .calc-out .hl{ margin:0; padding:12px 14px; border:0; border-left:1px solid #D1FAE5; border-right:1px solid #D1FAE5; }
+  .ab-emerald .calc-out .hl b{ font-size:22px; }
+}
+@media (min-width:960px){
+  .hero-in, .wrap{ max-width:960px; }
+}
+@media (min-width:1200px){
+  .hero-in, .wrap{ max-width:1040px; }
+  .maincard{ padding:32px 36px 30px; }
+  body[data-step="2"] .maincard{ padding:0; }
+}
+
 </style>
 </head>
 <body data-view="lookup" data-step="1">
@@ -903,7 +1225,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
               <span class="sep" aria-hidden="true">·</span>
               <button type="button" class="tiny-link" id="goCasesBtn">내 접수 현황</button>
             </div>
-            <p class="welcome-hint">BMW · MINI 5년 이내·10만km 미만은 <b>BPS 직접</b>, 그 외 차량도 협력 상사 최고가 입찰로 연결합니다.</p>
+            <p class="welcome-hint">BMW·MINI 5년 이내·10만km 미만 <b>BPS 직접</b> · 그 외 차종도 상사 입찰 연결</p>
           </div>
         </div>
 
@@ -932,11 +1254,14 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             <div class="hv-price" id="priceCard" aria-live="polite"></div>
           </section>
 
-          <!-- ② 2순위 · 블루 — 차량/시세 -->
+          <!-- ② 2순위 · 블루 — 차량/시세 (화이트 카드 + 상단 3px 블루 라인 + 틴트 아이콘) -->
           <section class="ab-card ab-blue" id="s2Blue" aria-label="차량 정보">
-            <div class="ab-c-head">
-              <span class="ab-k"><i></i>차량 정보</span>
-              <span class="ab-note">자동 채움 · 수정 가능</span>
+            <div class="c-head">
+              <div class="c-title">
+                <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2v-5a2 2 0 0 0-1.4-1.9L17 9l-1.6-3.3A2 2 0 0 0 13.6 4.6h-3.2a2 2 0 0 0-1.8 1.1L7 9l-2.6 1.1A2 2 0 0 0 3 12v5h2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></span>
+                <h3>차량 정보</h3>
+              </div>
+              <span class="c-note">자동 채움 · 수정 가능</span>
             </div>
             <div class="ab-field">
               <label for="fModel">차종 <span class="req">필수</span></label>
@@ -966,11 +1291,14 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </div>
           </section>
 
-          <!-- ② 2순위 · 에메랄드 — 트레이드인 지원금·혜택 (기본 펼침 유지) -->
+          <!-- ② 2순위 · 에메랄드 — 트레이드인 지원금·혜택 (기본 펼침 유지 · 화이트 카드 + 3px 에메랄드 라인) -->
           <details class="ab-card ab-emerald" id="tradeinCard" open>
             <summary>
-              <span class="ab-k"><i></i>트레이드인 신차 정보</span>
-              <span class="ab-note">선택 · 비워도 접수 가능</span>
+              <div class="c-title">
+                <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4-4 4 4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></span>
+                <h3>트레이드인 신차 정보</h3>
+              </div>
+              <span class="c-note">선택 · 비워도 접수 가능</span>
             </summary>
             <div class="more-body ab-body">
               <div class="td-fields">
@@ -1011,15 +1339,18 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
                 <div class="hl"><span>지원금 포함 실체감 매입가</span><b id="tdTotal">—</b></div>
                 <div><span>신차 실부담 차액</span><b id="tdNet">—</b></div>
               </div>
-              <p class="fineprint">기존차 예상 매입가 <b id="tdTrade">—</b> 기준 · 정액을 입력하면 정액이 우선 적용돼요. '명함·안내'의 체감가 계산기와 같은 값으로 연동되고, 입력한 값은 접수와 함께 담당자에게 전달돼요.</p>
+              <p class="fineprint">기존차 예상 매입가 <b id="tdTrade">—</b> 기준 · 정액 입력 시 정액 우선</p>
             </div>
           </details>
 
-          <!-- ② 2순위 · 바이올렛 — 작성자·고객 접수 + 다음 CTA -->
+          <!-- ② 2순위 · 바이올렛 — 작성자·고객 접수 + 다음 CTA (화이트 카드 + 3px 바이올렛 라인) -->
           <section class="ab-card ab-violet" id="s2Violet" aria-label="작성자·고객 접수">
-            <div class="ab-c-head">
-              <span class="ab-k"><i></i>작성자</span>
-              <span class="ab-note">한 번 입력하면 자동 기억</span>
+            <div class="c-head">
+              <div class="c-title">
+                <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <h3>작성자</h3>
+              </div>
+              <span class="c-note">한 번 입력하면 자동 기억</span>
             </div>
             <div class="profile-box">
               <div id="profileSaved" class="profile-saved" hidden>
@@ -1069,7 +1400,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           <!-- ③ 3순위 · 보조 정보 — 전부 기본 접힘 -->
           <div class="s2-folds" aria-label="보조 정보">
             <details class="more s2-fold" id="modelPick">
-              <summary><span class="fold-l"><span class="fold-t">차종 빠른 선택 · 간편 시세표 29종</span></span></summary>
+              <summary><span class="fold-l"><span class="fold-t">차종 빠른 선택</span><span class="fold-sub">간편 시세표 29종</span></span></summary>
               <div class="more-body">
                 <div class="bfchips" id="brandFilter" role="group" aria-label="브랜드 필터"></div>
                 <div class="mchips" id="modelChips"></div>
@@ -1078,7 +1409,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </details>
 
             <details class="more s2-fold" id="detailOpt">
-              <summary><span class="fold-l"><span class="fold-t">상세 옵션 · 색상 · 이전 주행거리 · 보험이력</span><span class="fold-badge" id="detailOptBadge" hidden>입력됨</span></span></summary>
+              <summary><span class="fold-l"><span class="fold-t">상세 옵션 · 색상 · 보험 이력</span><span class="fold-badge" id="detailOptBadge" hidden>입력됨</span></span></summary>
               <div class="more-body">
                 <div class="field-grid">
                   <div class="field col2 attr-field">
@@ -1133,7 +1464,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
             </details>
 
             <details class="more s2-fold basis-more" id="basisMore">
-              <summary><span class="fold-l"><span class="fold-t">산정 기준 · 기본 기준 안내</span></span></summary>
+              <summary><span class="fold-l"><span class="fold-t">산정 기준 안내</span></span></summary>
               <div class="more-body">
                 <p class="bm-line" id="clsBasis">차종을 입력하면 BPS 직접 / 기타 차종 상사 입찰로 자동 분류돼요.</p>
                 <p class="bm-line" id="pcTierNote" hidden></p>
@@ -2029,7 +2360,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var c = evalClass(info);
     if (!e) {
       var hasModel = !!info.model;
-      pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">보수적 참고 범위 · 29차종</span></div>'
+      pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">시세표 29차종</span></div>'
         + (hasModel
           ? '<p class="hv-pempty"><b>' + FDP.esc(info.model) + '</b> — 간편 시세표에 없어도 <b>국산·수입 전 차종 접수 가능</b>해요. 실시간 시세·입찰로 회신드려요.</p>'
           : '<p class="hv-pempty">차종을 입력하면 보수적 매입 참고 범위를 바로 보여드려요. 시세표 외 <b>국산·수입 전 차종</b>도 그대로 접수됩니다.</p>');
@@ -2037,10 +2368,10 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     }
     var r = priceRange(e);
     var warn = info.km >= 100000 ? '<p class="hv-warn">주행거리 10만km 이상은 매입 시세를 더 낮춰 잡아야 해요.</p>' : '';
-    pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">보수적 참고 범위 · 시세표 2026-12-27</span></div>'
+    pc.innerHTML = '<div class="hv-phead"><span class="hv-pk">간편 매입 참고 시세</span><span class="hv-badge">시세표 2026-12-27</span></div>'
       + '<div class="hv-pill">' + clsPillHtml(c) + '</div>'
       + '<div class="hv-big">약 ' + cm(r.lo) + ' <i>~</i> ' + cm(r.hi) + '<small>만 원대</small></div>'
-      + '<div class="hv-psub"><em>' + FDP.esc(e.tierLabel || '') + '</em> 매입 참고 범위 · ' + FDP.esc(e.label) + '</div>'
+      + '<div class="hv-psub"><em>' + FDP.esc(e.tierLabel || '') + '</em> 보수적 참고 범위</div>'
       + warn;
     // highlight matched quick chip
     $$('#modelChips .mchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-id') === e.id); });
@@ -2221,7 +2552,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   }
 
   /* ───────── 단계 이동 ───────── */
-  function goStep(n) {
+  function goStep(n, fromHist) {
     state.step = n;
     document.body.setAttribute('data-step', n);
     if (n > state.maxStep) state.maxStep = n;
@@ -2242,6 +2573,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
       var y = card.getBoundingClientRect().top + window.pageYOffset - 10;
       window.scrollTo(0, Math.max(0, y));
     }
+    if (!fromHist) pushHistory(state.view, n);
   }
 
   /* ───────── 칩 (사고·데미지) ───────── */
@@ -2917,7 +3249,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   }
 
   /* ───────── 뷰 전환 ───────── */
-  function switchView(v) {
+  function switchView(v, fromHist) {
     state.view = v;
     document.body.setAttribute('data-view', v);
     $('#viewLookup').hidden = v !== 'lookup';
@@ -2931,7 +3263,54 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     if (v === 'cases') renderCases();
     if (v === 'card') { syncComboFromSession(); renderDocCombo(); updateCalc(); }
     window.scrollTo(0, 0);
+    if (!fromHist) pushHistory(v, state.step);
   }
+
+  /* ───────── 마우스 뒤로가기 · 모바일 뒤로 스와이프 (build 20261229-stripe01)
+     · Step 전환(1→2→3) · 탭 전환(내 접수 · 명함·안내)마다 history state를 push한다.
+     · 뒤로가기 → 앱 밖으로 나가지 않고 직전 단계/탭으로, 맨 처음(홈=차량 조회 1단계)에서는
+       base 항목을 감지해 홈을 유지하고 가드 항목을 다시 세운다(앱 이탈 방지). 반복 무한 루프는 isPop으로 차단. ───────── */
+  var HIST = { ready: false, pop: false };
+  function pushHistory(v, s) {
+    if (!HIST.ready || HIST.pop) return;
+    try {
+      var cur = history.state;
+      if (cur && cur.fdp === 'new' && cur.v === v && cur.s === s && !cur.base) return;
+      history.pushState({ fdp: 'new', v: v, s: s }, '', location.href);
+    } catch (e) { }
+  }
+  function applyHistory(v, s) {
+    if (v && v !== state.view) switchView(v, true);
+    if (!v || v === 'lookup') {
+      var target = (s >= 1 && s <= Math.max(1, state.maxStep)) ? s : 1;
+      if (state.step !== target || !$('#done').hidden) {
+        if (!$('#done').hidden) { $('#done').hidden = true; $('#mainFlow').hidden = false; }
+        goStep(target, true);
+      }
+    }
+  }
+  function initHistory() {
+    try {
+      if (!history.state || history.state.fdp !== 'new') {
+        history.replaceState({ fdp: 'new', v: 'lookup', s: 1, base: true }, '', location.href);
+        history.pushState({ fdp: 'new', v: 'lookup', s: 1, guard: true }, '', location.href);
+      }
+    } catch (e) { }
+    HIST.ready = true;
+  }
+  window.addEventListener('popstate', function (e) {
+    HIST.pop = true;
+    try {
+      var st = e.state;
+      if (st && st.fdp === 'new' && !st.base) {
+        applyHistory(st.v || 'lookup', st.s || 1);
+      } else {
+        // base(홈) 또는 앱 밖 항목 → 초기 차량 조회 홈으로 복귀 + 가드 재설치
+        applyHistory('lookup', 1);
+        try { history.pushState({ fdp: 'new', v: 'lookup', s: 1, guard: true }, '', location.href); } catch (er) { }
+      }
+    } finally { HIST.pop = false; }
+  });
 
   /* ───────── 이벤트 바인딩 ───────── */
   // Step 1
@@ -3241,7 +3620,8 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   applyProfile();
   updateChips();
   refreshEval();
-  goStep(1);
+  goStep(1, true);
+  initHistory();
   window.scrollTo(0, 0);
 })();
 </script>
@@ -3251,7 +3631,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-regmail01';
+  var BUILD = '20261229-stripe01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

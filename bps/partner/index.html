@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-ptnab01">
+<html lang="ko" data-build="20261229-stripe01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#F5F7FA">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Partners">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
@@ -38,19 +38,19 @@
   font-display:swap;
 }
 :root{
-  /* A+B 시스템 (2026-12-29) — 딥 네이비 히어로 + 4색 컬러 코딩
-     시세·입찰가 블루 #2563EB/#1D4ED8 · 입찰완료·낙찰 에메랄드 #059669/#047857
-     마감임박·사고·주의 앰버 #D97706/#B45309 · 매물규칙·서류·정산 바이올렛 #7C3AED/#6D28D9 */
-  --navy:#0B1F3A; --navy-2:#142D52; --navy-3:#17325A;
-  --blue:#2563EB; --blue-2:#1D4ED8; --blue-weak:#EAF2FE; --blue-ink:#1D4ED8; --blue-line:#BFD4FB;
-  --emerald:#059669; --emerald-2:#047857; --emerald-weak:#E6F6F0; --emerald-ink:#047857; --emerald-line:#A7DFC8;
-  --amber:#D97706; --amber-2:#B45309; --amber-weak:#FFF4E0; --amber-ink:#92400E; --amber-line:#F3D19C;
-  --violet:#7C3AED; --violet-2:#6D28D9; --violet-weak:#F1ECFE; --violet-ink:#5B21B6; --violet-line:#D6C8F8;
-  --red:#DC2626; --red-2:#B91C1C; --red-weak:#FDECEC; --red-ink:#B91C1C; --red-line:#F4BCB6;
-  --surface:#F3F5F8; --card:#FFFFFF; --line:#DCE3ED; --line-soft:#E8EDF4; --fill:#F4F6FA;
-  --ink:#08111F; --sub:#5C6B80; --muted:#7E8DA1; --faint:#A4B0C0;
+  /* A · Stripe / Mercury (2026-12-29) — canvas #F5F7FA · white card · 3px accent line
+     시세·입찰가 블루 #1D4ED8/#EFF6FF · 입찰완료·낙찰 에메랄드 #047857/#ECFDF5
+     마감임박·사고·주의 앰버 #B45309/#FFFBEB · 매물규칙·서류·정산 바이올렛 #6D28D9/#F5F3FF */
+  --navy:#0B1F3A; --navy-2:#12294A; --navy-3:#1C3D69;
+  --blue:#1D4ED8; --blue-2:#1D4ED8; --blue-weak:#EFF6FF; --blue-ink:#1D4ED8; --blue-line:#DBEAFE;
+  --emerald:#047857; --emerald-2:#047857; --emerald-weak:#ECFDF5; --emerald-ink:#047857; --emerald-line:#D1FAE5;
+  --amber:#B45309; --amber-2:#B45309; --amber-weak:#FFFBEB; --amber-ink:#92400E; --amber-line:#FDE68A;
+  --violet:#6D28D9; --violet-2:#6D28D9; --violet-weak:#F5F3FF; --violet-ink:#6D28D9; --violet-line:#EDE9FE;
+  --red:#DC2626; --red-2:#B91C1C; --red-weak:#FEF2F2; --red-ink:#B91C1C; --red-line:#FECACA;
+  --surface:#F5F7FA; --card:#FFFFFF; --line:#E2E8F0; --line-soft:#EEF2F6; --fill:#F8FAFC;
+  --ink:#0F172A; --sub:#64748B; --muted:#64748B; --faint:#94A3B8;
   --r:16px; --r-sm:12px;
-  --shadow:0 1px 2px rgba(8,17,31,.05), 0 24px 44px -20px rgba(8,17,31,.34);
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.22);
   color-scheme:light;
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -435,6 +435,231 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
   .ct-t span{ font-size:11px; }
 }
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
+
+/* ═══════════════════════════════════════════════════════════════════
+   A · Stripe / Mercury 통일 리디자인 (build 20261229-stripe01)
+   — 캔버스 #F5F7FA · 화이트 카드(18px · 1px #E2E8F0 · soft shadow)
+   — 카드 상단 3px solid 컬러 라인 + 연한 틴트 아이콘/배지에만 컬러 절제
+     · 블루 #1D4ED8 / #EFF6FF  = 입찰가 · 차량
+     · 에메랄드 #047857 / #ECFDF5 = 입찰 완료 · 무사고 · 낙찰
+     · 앰버 #B45309 / #FFFBEB    = 마감 임박 · 주의
+     · 바이올렛 #6D28D9 / #F5F3FF = 블라인드 · 안내
+   — 딥 네이비 #0B1F3A 는 1순위 히어로(room 요약 + 슬림 매물 히어로) + 메인 CTA
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────── 상단 앱바 — 슬림 · 라이트 ───────── */
+.hero{ padding:calc(env(safe-area-inset-top) + 18px) 0 6px; color:var(--ink); background:transparent; }
+.hero::after{ display:none; }
+.hero-badge{ display:none; }
+.hero-in{ max-width:560px; margin:0 auto; padding:0 18px; }
+.hero h1{ margin-top:0; font-size:20px; line-height:1.25; font-weight:800; letter-spacing:-.025em; color:#0B1F3A; }
+.hero h1 br{ display:none; }
+.hero h1 .soft{ display:inline; font-weight:500; color:#64748B; margin-left:6px; }
+.hero-sub{ margin-top:3px; font-size:11.5px; line-height:1.5; font-weight:500; color:#64748B; letter-spacing:-.005em; }
+body[data-view="gate"] .hero-top{ display:none; }
+body[data-view="room"] .hero-top{ top:calc(env(safe-area-inset-top) + 12px); }
+
+.wrap{ max-width:560px; margin:0 auto; padding:8px 16px 0; gap:12px; }
+body[data-view="room"] .wrap{ margin-top:0; padding:6px 16px 0; gap:12px; }
+
+/* ───────── 1단계 · 파트너 번호 입장 ───────── */
+.maincard{
+  background:#FFFFFF; border:1px solid #E2E8F0; border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.2);
+  padding:24px 20px 22px;
+}
+.bigtitle{ font-size:22px; font-weight:800; letter-spacing:-.03em; }
+.step-sub{ margin-top:5px; font-size:12.5px; color:#64748B; }
+.field-label{ margin:16px 0 7px 2px; font-size:12px; font-weight:600; color:#475569; }
+.hero-input{
+  height:58px; border:1px solid #CBD5E1; border-radius:12px; background:#FFFFFF; color:var(--ink);
+  font-size:26px; font-weight:800; letter-spacing:.34em;
+}
+.hero-input::placeholder{ color:#CBD5E1; }
+.hero-input:focus{ border-color:#1D4ED8; background:#FFFFFF; box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+.gate-hint{ margin-top:8px; font-size:11.5px; color:#64748B; font-weight:500; }
+.gate-hint b{ color:#475569; font-weight:700; }
+.btn.primary{ background:#0B1F3A; color:#FFFFFF; }
+.btn.primary:hover{ filter:none; background:#12294A; }
+.btn.primary.big{ min-height:54px; margin-top:14px; border-radius:12px; font-size:16px; letter-spacing:-.02em; box-shadow:0 14px 24px -16px rgba(11,31,58,.5); }
+.btn.primary:focus-visible{ outline:2px solid #1D4ED8; outline-offset:3px; }
+.hero-note{ margin-top:12px; font-size:11px; color:#94A3B8; }
+
+/* ───────── 2단계 · room 요약 히어로 (화면에 1개뿐인 딥 네이비 히어로) ───────── */
+.roomhero{
+  border-radius:18px; padding:14px 14px 14px; gap:11px; border:1px solid #0B1F3A;
+  background:radial-gradient(130% 120% at 100% 0%, #1C3D69 0%, #0B1F3A 58%);
+  box-shadow:0 20px 38px -26px rgba(11,31,58,.65), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.rh-dot{ background:#60A5FA; box-shadow:none; }
+.rh-name b{ font-size:15px; }
+.rh-name > span{ font-size:11px; color:rgba(147,180,217,.78); }
+.rh-refresh{ min-height:36px; padding:0 12px; border-radius:10px; background:rgba(255,255,255,.07); border:1px solid rgba(147,180,217,.36); color:#EAF2FE; font-size:11.5px; font-weight:700; }
+.rh-refresh:active{ background:rgba(255,255,255,.14); }
+.rh-num{ background:rgba(255,255,255,.07); border:1px solid rgba(147,180,217,.22); border-radius:12px; padding:9px 10px 9px; }
+.rh-num > span{ font-size:10px; font-weight:600; color:#93AAC6; }
+.rh-num b{ font-size:23px; font-weight:800; letter-spacing:-.035em; }
+.rh-num b small{ font-size:11px; font-weight:600; opacity:.75; }
+.rh-num.urgent{ background:rgba(255,255,255,.07); border-color:rgba(251,191,36,.6); box-shadow:inset 3px 0 0 #F59E0B; }
+.rh-num.urgent > span{ color:#FCD34D; }
+.rh-num.urgent b{ color:#FEF3C7; font-size:18px; }
+
+/* 패널 헤더 */
+.panel-head{ padding:2px 2px 8px; }
+.panel-head h2{ font-size:17px; font-weight:800; letter-spacing:-.025em; }
+.count{ background:#EFF6FF; color:#1D4ED8; }
+.blindpill{ color:#6D28D9; background:#F5F3FF; border:1px solid #EDE9FE; font-weight:600; }
+
+/* ───────── 매물 카드 — 슬림 딥 네이비 히어로 + 화이트 입찰 영역(상단 3px 블루 라인) ───────── */
+.lcard{
+  background:#FFFFFF; border:1px solid #E2E8F0; border-radius:18px; overflow:hidden;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -24px rgba(15,23,42,.2);
+}
+.lcard.demo{ border-color:#FDE68A; }
+.lc-hero{
+  padding:11px 14px 12px; gap:4px;
+  background:radial-gradient(130% 120% at 100% 0%, #1C3D69 0%, #0B1F3A 58%);
+}
+.lcard.closed .lc-hero{ background:linear-gradient(155deg,#334155 0%,#1E293B 100%); }
+.lc-src{ font-size:10px; font-weight:600; padding:2px 8px; background:rgba(255,255,255,.08); border:1px solid rgba(147,180,217,.28); color:#B7CBE3; }
+.lc-demo{ font-size:10px; font-weight:700; padding:2px 8px; background:rgba(245,158,11,.2); border:1px solid rgba(251,191,36,.5); color:#FDE68A; }
+.lc-time{ font-size:10px; font-weight:500; color:#93AAC6; }
+.lc-model{ font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.26; }
+.lc-line{ font-size:11.5px; font-weight:500; color:#93AAC6; line-height:1.45; }
+.lc-line i{ color:rgba(147,180,217,.45); margin:0 3px; }
+.lc-keynums{ gap:8px; margin-top:5px; }
+.lc-kn{ background:rgba(255,255,255,.07); border:1px solid rgba(147,180,217,.22); border-radius:10px; padding:7px 10px 8px; gap:1px; }
+.lc-kn > span{ font-size:10px; font-weight:600; color:#93AAC6; }
+.lc-kn b{ font-size:17px; font-weight:800; letter-spacing:-.02em; }
+.lc-kn.kn-due.urgent{ background:rgba(255,255,255,.07); border-color:rgba(251,191,36,.6); box-shadow:inset 3px 0 0 #F59E0B; }
+.lc-kn.kn-due.urgent > span{ color:#FCD34D; }
+.lc-kn.kn-due.urgent b{ color:#FEF3C7; }
+
+.lc-body{ position:relative; background:#FFFFFF; padding:14px 14px 12px; gap:10px; }
+.lc-body::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; background:#1D4ED8; }
+.lc-tags{ gap:6px; }
+.tag{ min-height:24px; font-size:11px; font-weight:600; background:#F8FAFC; color:#475569; border:1px solid #E2E8F0; }
+.tag.ok{ background:#ECFDF5; border-color:#D1FAE5; color:#047857; }
+.tag.ok::before{ background:#047857; }
+.tag.warn{ background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+.tag.warn::before{ background:#D97706; }
+
+/* ✓ 입찰 완료 — 연한 에메랄드 틴트 배너 (절제) */
+.mybid{
+  background:#ECFDF5; border:1px solid #D1FAE5; border-radius:12px; padding:10px 12px; min-height:52px;
+  color:#065F46; box-shadow:none;
+}
+.mybid .k{ color:#065F46; font-size:11px; font-weight:800; }
+.mybid .t{ color:#047857; font-size:10.5px; font-weight:600; opacity:.85; }
+.mybid .v{ color:#047857; font-size:22px; font-weight:800; letter-spacing:-.025em; }
+.mybid.none{ justify-content:center; background:#F8FAFC; border:1px solid #E2E8F0; box-shadow:none; color:#64748B; }
+
+/* 입찰가 입력 · 제출 */
+.pricerow{ gap:6px; }
+.plabel .pl-k{ color:#1D4ED8; font-size:12px; font-weight:800; }
+.plabel .pl-k em{ color:#94A3B8; font-weight:600; }
+.pprev{ color:#1D4ED8; font-size:11.5px; font-weight:700; }
+.pricebox{ background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; height:54px; }
+.pricebox:focus-within{ border-color:#1D4ED8; background:#FFFFFF; box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+.pricebox input{ font-size:28px; font-weight:800; color:#0F172A; }
+.pricebox input::placeholder{ color:#94A3B8; font-weight:600; }
+.pricebox .unit{ color:#64748B; font-size:12.5px; font-weight:700; }
+.bid-memo{ border:1px solid #CBD5E1; border-radius:10px; height:44px; font-size:13px; }
+.bid-memo::placeholder{ color:#94A3B8; }
+.bid-memo:focus{ border-color:#1D4ED8; box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+.biderr{ background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA; border-radius:10px; }
+.bidbtn{
+  border-radius:12px; min-height:52px; font-size:15.5px; font-weight:800; letter-spacing:-.02em;
+  background:#0B1F3A; color:#FFFFFF; box-shadow:0 14px 24px -16px rgba(11,31,58,.5);
+}
+.bidbtn:hover{ background:#12294A; filter:none; }
+.bidbtn.has{ background:#0B1F3A; box-shadow:0 14px 24px -16px rgba(11,31,58,.5); }
+.bidbtn.has:hover{ background:#12294A; filter:none; }
+
+/* 접힘 상세 */
+.lc-more{ border-top:1px solid #EEF2F6; }
+.lc-more > summary{ min-height:40px; color:#64748B; font-size:11.5px; font-weight:700; }
+.lc-more > summary::after{ color:#94A3B8; }
+.lc-morepv{ color:#94A3B8; font-weight:500; }
+.lc-morebody{ color:#475569; }
+.lc-morebody b{ color:#0F172A; }
+
+/* 마감·낙찰 카드 배지 (딥 네이비 히어로 위 — 틴트로 절제) */
+.resbadge{ min-height:24px; font-size:11px; font-weight:700; }
+.resbadge.won{ background:rgba(16,185,129,.2); border:1px solid rgba(110,231,183,.4); color:#A7F3D0; }
+.resbadge.off{ background:rgba(255,255,255,.08); border:1px solid rgba(147,180,217,.28); color:#C7D8EC; }
+.lc-memo{ color:#475569; }
+.closednote{ color:#64748B; }
+
+/* 빈 상태 · 예시 */
+.empty{ border:1px solid #E2E8F0; border-radius:18px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.empty-ico{ background:#EFF6FF; color:#1D4ED8; }
+.demo-toggle{ border:1px solid #CBD5E1; border-radius:12px; color:#475569; }
+.demo-tiny{ color:#94A3B8; }
+.demobar{ background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:12px; }
+.demobar .x{ border:1px solid #FDE68A; color:#92400E; border-radius:8px; }
+.modebar{ background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:12px; }
+.modebar .mdot{ background:#D97706; }
+
+/* 3순위 안내 (기본 접힘) — 화이트 카드 + 바이올렛 틴트 배지 */
+.guide{ background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.guide > summary{ min-height:50px; padding:0 14px; color:#0F172A; font-size:12.5px; font-weight:700; }
+.guide .g-badge{ background:#F5F3FF; border:1px solid #EDE9FE; color:#6D28D9; border-radius:8px; font-weight:800; }
+.guide > summary::after{ color:#64748B; }
+.guide-body > div{ background:#F8FAFC; border:1px solid #EEF2F6; color:#475569; border-radius:10px; }
+.guide-body b{ color:#0F172A; }
+
+/* 담당자 연락처 */
+.contact{ border:1px solid #E2E8F0; border-radius:16px; box-shadow:0 1px 2px rgba(15,23,42,.03); }
+.ct-ava{ background:#EFF6FF; border:1px solid #E2E8F0; box-shadow:none; }
+.ct-btn{ border:1px solid #CBD5E1; border-radius:10px; }
+.ct-btn.primary{ background:#0B1F3A; border-color:#0B1F3A; color:#FFFFFF; }
+
+/* ───────── 하단 도크 — 화이트 + 헤어라인 · 활성 딥 네이비/블루 ───────── */
+.bottomnav{
+  background:#FFFFFF; border-top:1px solid #E2E8F0;
+  box-shadow:0 -10px 30px -20px rgba(15,23,42,.25);
+}
+.bottomnav button{ color:#94A3B8; font-weight:600; }
+.bottomnav button svg{ color:#94A3B8; }
+.bottomnav button.on{ color:#0B1F3A; font-weight:700; }
+.bottomnav button.on svg{ color:#1D4ED8; }
+.bottomnav button.on::before{ background:#1D4ED8; }
+.bottomnav button:hover{ color:#475569; }
+.bottomnav button.on:hover{ color:#0B1F3A; }
+.tbadge{ background:#1D4ED8; }
+
+/* ───────── 반응형 (기존 브레이크포인트 유지) ───────── */
+@media (min-width:680px){
+  .hero-in, .wrap{ max-width:720px; }
+  .hero-in{ padding:0 24px; }
+  .hero h1{ font-size:22px; }
+  .maincard{ padding:28px 32px 26px; }
+  body[data-view="room"] .hero-in{ max-width:680px; padding:0 24px; }
+  body[data-view="room"] .hero-top{ right:24px; }
+  body[data-view="room"] .hero h1{ font-size:20px; }
+  body[data-view="room"] .wrap{ max-width:680px; padding:6px 24px 0; }
+  .rh-nums{ gap:10px; }
+  .rh-num b{ font-size:25px; }
+  .rh-num.urgent b{ font-size:19px; }
+}
+@media (min-width:720px){
+  .listings{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; align-items:start; }
+  .listings > .empty, .listings > .demobar{ grid-column:1 / -1; }
+  .roomhero{ padding:16px 18px 16px; }
+}
+@media (min-width:960px){
+  .hero-in, .wrap, body[data-view="room"] .hero-in, body[data-view="room"] .wrap{ max-width:960px; }
+  .roomhero{ flex-direction:row; align-items:center; gap:16px; padding:14px 18px; }
+  .rh-top{ flex:0 0 260px; }
+  .rh-nums{ flex:1; }
+  .rh-num.urgent b{ font-size:20px; }
+}
+@media (min-width:1200px){
+  .hero-in, .wrap, body[data-view="room"] .hero-in, body[data-view="room"] .wrap{ max-width:1040px; }
+  .maincard{ padding:32px 40px 30px; }
+}
+
 </style>
 </head>
 <body data-view="gate">
@@ -464,13 +689,13 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
   <section id="gateWrap">
     <div class="maincard gatecard">
       <h2 class="bigtitle">파트너 번호로 입장</h2>
-      <p class="step-sub">안내받은 <b>파트너 번호 4자리</b>를 입력하면 입찰 중인 매물이 열려요. 입찰가는 <b>다른 상사에게 보이지 않습니다.</b></p>
+      <p class="step-sub">안내받은 <b>파트너 번호 4자리</b>만 입력하면 입찰 매물이 바로 열려요.</p>
       <label class="field-label" for="codeInput">파트너 번호 (4자리)</label>
       <input id="codeInput" class="hero-input" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" autocorrect="off" spellcheck="false">
-      <p class="gate-hint">문자로 받으신 <b>전용 링크</b>를 누르시면 입력 없이 바로 입장됩니다.</p>
+      <p class="gate-hint">문자로 받으신 <b>전용 링크</b>를 누르면 입력 없이 바로 입장</p>
       <p class="step-err" id="gateErr" hidden></p>
       <button type="button" class="btn primary big" id="gateBtn"><span>입장하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-      <p class="hero-note">한 번 입장한 기기에서는 다음부터 바로 열려요 · 번호를 모르시면 담당자에게 문의해 주세요.</p>
+      <p class="hero-note">한 번 입장한 기기에서는 다음부터 바로 열려요</p>
     </div>
   </section>
 
@@ -508,7 +733,7 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
     <section class="panel" id="panelMine" data-panel="mine" role="tabpanel" aria-label="내 입찰" hidden>
       <div class="panel-head">
         <h2>내 입찰 <span class="count" id="cntMine">0</span></h2>
-        <span class="blindpill">입찰가를 바꾸려면 카드에서 바로 수정</span>
+        <span class="blindpill">카드에서 바로 입찰가 수정</span>
       </div>
       <div class="listings" id="listMine"></div>
     </section>
@@ -1051,7 +1276,50 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
     state.tab = tab;
     applyTab();
     window.scrollTo(0, 0);
+    pushHistory(tab);
   }
+
+  /* ───────── 마우스 뒤로가기 · 모바일 뒤로 스와이프 (build 20261229-stripe01)
+     · 탭 전환(입찰 중 · 내 입찰 · 낙찰 결과)마다 history state를 push한다.
+     · 뒤로가기 → 앱 밖으로 나가지 않고 '입찰 중' 기본 화면으로 복귀.
+     · base 항목을 감지하면 입찰 중으로 복귀하고 가드 항목을 다시 세운다(앱 이탈 방지). 반복 무한 루프는 isPop으로 차단. ───────── */
+  var HIST = { ready: false, pop: false };
+  function pushHistory(tab) {
+    if (!HIST.ready || HIST.pop) return;
+    try {
+      var cur = history.state;
+      if (cur && cur.fdp === 'partner' && cur.v === 'room' && cur.t === tab) return;
+      history.pushState({ fdp: 'partner', v: 'room', t: tab }, '', location.href);
+    } catch (e) { }
+  }
+  function goHome() {
+    if (document.body.getAttribute('data-view') === 'room') {
+      if (state.tab !== 'open') setTab('open');
+      window.scrollTo(0, 0);
+    }
+  }
+  function initHistory() {
+    try {
+      if (!history.state || history.state.fdp !== 'partner') {
+        history.replaceState({ fdp: 'partner', v: 'gate', t: 'open', base: true }, '', location.href);
+        history.pushState({ fdp: 'partner', v: 'gate', t: 'open', guard: true }, '', location.href);
+      }
+    } catch (e) { }
+    HIST.ready = true;
+  }
+  window.addEventListener('popstate', function (e) {
+    HIST.pop = true;
+    try {
+      var st = e.state;
+      if (st && st.fdp === 'partner' && st.v === 'room' && !st.guard && !st.base) {
+        if (document.body.getAttribute('data-view') === 'room' && state.tab !== st.t) setTab(st.t);
+      } else {
+        // base(홈) 또는 앱 밖 항목 → '입찰 중' 기본 화면으로 복귀 + 가드 재설치
+        goHome();
+        try { history.pushState({ fdp: 'partner', v: 'gate', t: 'open', guard: true }, '', location.href); } catch (er) { }
+      }
+    } finally { HIST.pop = false; }
+  });
 
   /* ───────── 카드 바인딩 ───────── */
 
@@ -1214,6 +1482,7 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
       codeInput.classList.remove('bad');
       showRoom();
       renderRoom();
+      pushHistory('open');
     }).catch(function (err) {
       var msg = ((err && err.message) || '입장에 실패했어요.').replace(/상사 코드/g, '파트너 번호');
       if (opts.auto) {
@@ -1292,6 +1561,7 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
   });
 
   /* ───────── 시작: 링크의 ?code= 또는 저장된 코드가 있으면 바로 입장 ───────── */
+  initHistory();
   var urlCode = '';
   try {
     var m = String(location.search || '').match(/[?&]code=([0-9]{4})(?:&|$)/);
@@ -1312,7 +1582,7 @@ body[data-view="room"] .toast{ bottom:calc(92px + env(safe-area-inset-bottom)); 
 <script>
 /* ===== Pull-to-Refresh + 조용한 버전 체크 (공통 엔진 · build 20261229-ptnab01) ===== */
 (function ptrRefresh(){
-  var BUILD = '20261229-ptnab01';
+  var BUILD = '20261229-stripe01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
