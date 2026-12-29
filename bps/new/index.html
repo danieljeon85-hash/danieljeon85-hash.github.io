@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-newab01">
+<html lang="ko" data-build="20261229-regmail01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,6 +450,24 @@ body[data-step="1"] .stepper{ display:none; }
 .combo-summary .cs-sep{ color:#7FA3D8; }
 .doc-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
 .doc-actions .btn{ margin-top:0; width:100%; }
+/* ---------- 📮 빠른등기 서류 요청 (build 20261229-regmail01) ---------- */
+.regmail{ margin-top:10px; border:1px solid #C5DAF8; background:linear-gradient(180deg,#F7FAFF,#EEF4FD); border-radius:10px; padding:11px 12px; }
+.regmail-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.regmail-h b{ font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.regmail-h span{ font-size:10.5px; font-weight:700; color:var(--cobalt-ink); }
+.regmail-pills{ display:flex; flex-wrap:wrap; gap:5px; }
+.regmail-pills button{ min-height:34px; padding:0 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:#41536B; font-size:11.5px; font-weight:600; }
+.regmail-pills button[aria-pressed="true"]{ background:var(--obsidian); border-color:var(--obsidian); color:#fff; }
+.regmail-btns{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:8px; }
+.regmail-btns .btn{ margin-top:0; width:100%; min-height:44px; padding:0 6px; font-size:12px; line-height:1.2; white-space:normal; }
+.regmail-btns .btn.soft{ border-radius:10px; }
+.regmail-prev{ margin-top:8px; border-top:1px dashed var(--line); padding-top:7px; }
+.regmail-prev summary{ font-size:11.5px; font-weight:800; color:var(--cobalt-ink); cursor:pointer; list-style:none; }
+.regmail-prev summary::-webkit-details-marker{ display:none; }
+.regmail-prev summary::after{ content:' ▾'; }
+.regmail-prev[open] summary::after{ content:' ▴'; }
+.regmail-prev pre{ margin:7px 0 0; white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--ink); background:#fff; border:1px solid var(--line-soft); border-radius:8px; padding:9px 10px; }
+.regmail-hint{ margin:6px 0 0; font-size:10.5px; font-weight:500; color:var(--muted); line-height:1.5; }
 .faq-item{ border-top:1px solid var(--line-soft); padding:10px 0; }
 .faq-item:first-child{ border-top:0; }
 .faq-q{ font-size:13px; font-weight:700; color:var(--ink); display:flex; gap:6px; }
@@ -1392,9 +1410,18 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
           </div>
           <div class="combo-summary" id="comboSummary" aria-live="polite"></div>
           <div class="doclist" id="ownerDocs" role="list"></div>
-          <div class="doc-actions">
-            <button type="button" class="btn soft" id="docsCopyBtn">서류 목록 문자 복사</button>
-            <a class="btn soft" id="docsSmsBtn" href="sms:?body=">문자 발송 준비</a>
+          <div class="regmail" id="regmailBox" aria-label="빠른등기 서류 요청">
+            <div class="regmail-h"><b>📮 빠른등기 서류 요청</b><span id="regmailWho">개인 명의 · 고객에게 바로 발송</span></div>
+            <div class="regmail-pills" id="regmailPills" role="group" aria-label="빠른등기 문구 대상">
+              <button type="button" data-regmail-target="cust" aria-pressed="true">고객에게 바로 발송</button>
+              <button type="button" data-regmail-target="yj" aria-pressed="false">전영진 과장 안내 그대로</button>
+            </div>
+            <div class="regmail-btns">
+              <button type="button" class="btn primary" id="regmailCopy">빠른등기 문자 복사</button>
+              <a class="btn soft" id="regmailSms" href="sms:?&amp;body=">문자 발송 준비 (sms:)</a>
+            </div>
+            <details class="regmail-prev"><summary>문구 미리보기</summary><pre id="regmailPreview"></pre></details>
+            <p class="regmail-hint">'고객에게 바로 발송'은 작성자(신차직원) 이름으로, '전영진 과장 안내 그대로'는 전영진 과장 명의로 문구가 만들어져요. 고객 연락처를 입력하면 문자 앱 수신 번호도 자동으로 채워집니다.</p>
           </div>
           <p class="fineprint">등록증·정산서 사진 자동 판독(AI OCR)은 추후 연동 예정입니다.</p>
           <p class="fineprint">명의·연료·금융이 겹치는 서류는 자동으로 한 번만 표시됩니다.</p>
@@ -2601,6 +2628,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var sum = $('#comboSummary');
     if (sum) sum.innerHTML = '<span>총 <b>' + items.length + '</b>가지</span><span class="cs-sep" aria-hidden="true">·</span><span class="cs-lead">예상 소요 ' + FDP.esc(f.lead) + '</span>';
     updateDocsSmsHref();
+    try { renderRegmail(); } catch (e) { }
   }
   function docsSmsText() {
     var items = buildDocCombo();
@@ -2623,6 +2651,115 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
   function updateDocsSmsHref() {
     var a = $('#docsSmsBtn'); if (!a) return;
     a.setAttribute('href', docsSmsHref());
+  }
+
+  /* ───────── 📮 빠른등기 서류 요청 (2026-12-29 · build 20261229-regmail01) ─────────
+     · 고객에게 바로 발송(신차직원 대리 안내, 기본) / 전영진 과장 안내 그대로
+     · 소유자 명의(state.combo.owner) 자동 반영 · sms: 수신번호는 고객 연락처(#fCustPhone) 자동 채움 */
+  var REGMAIL_ADDR = '[22332] 인천광역시 제물포구 서해대로 400, 1층 (바바리안모터스 인천 BPS 전시장)';
+  var REGMAIL_TO = 'BMW 인천 BPS 전영진 과장 / 010-4083-3205';
+  var REGMAIL_TARGETS = { cust: '고객에게 바로 발송', yj: '전영진 과장 안내 그대로' };
+  var REGMAIL_BUYER_NOTE = '※ 매도용 인감증명서 매수인 정보: 별도 안내드림';
+  var REGMAIL_DOCS = {
+    '개인': [
+      ['자동차등록증 원본', '차량에 비치된 원본'],
+      ['인감증명서(자동차 매도용) 1부', '주민센터 방문 발급 · 무인발급기 불가 · 매수인 정보 기재 필수'],
+      ['신분증 사본', '앞면 사진'],
+      ['통장사본', '차량 대금 입금용 · 본인 명의']
+    ],
+    '공동명의': [
+      ['자동차등록증 원본', '차량에 비치된 원본'],
+      ['인감증명서(자동차 매도용) 1부 — 명의자 2인 각각', '주민센터 방문 발급 · 무인발급기 불가 · 매수인 정보 기재 필수'],
+      ['신분증 사본 — 명의자 2인 각각', '앞면 사진'],
+      ['통장사본', '차량 대금 입금용 · 대표 1인 명의']
+    ],
+    '개인사업자': [
+      ['자동차등록증 원본', '차량에 비치된 원본'],
+      ['인감증명서(자동차 매도용) 1부', '주민센터 방문 발급 · 무인발급기 불가 · 매수인 정보 기재 필수'],
+      ['일반 인감증명서 1부', '주민센터 방문 발급 · 최근 3개월 이내'],
+      ['사업자등록증 사본', '홈택스 또는 국세청 출력'],
+      ['사실증명원 또는 폐업사실증명 1부', '홈택스 발급 · 폐업 사업자인 경우'],
+      ['신분증 사본', '대표자 앞면 사진'],
+      ['통장사본', '차량 대금 입금용 · 사업자(본인) 명의']
+    ],
+    '법인': [
+      ['자동차등록증 원본', '차량에 비치된 원본'],
+      ['법인등기부등본 1부', '인터넷등기소(iros.go.kr) · 말소사항 포함'],
+      ['법인인감증명서(자동차 매도용) 1부', '등기소 또는 무인발급기 발급 · 매수인 정보 기재 필수'],
+      ['사업자등록증 사본', '홈택스 또는 국세청 출력'],
+      ['법인인감 날인', '매도용 인감증명서·양도증명서에 법인 인감도장 날인'],
+      ['신분증 사본', '대표자 앞면 사진'],
+      ['통장사본', '차량 대금 입금용 · 법인 명의']
+    ]
+  };
+  var REGMAIL_EXTRA_HINTS = {
+    'ev-subsidy': '지자체·국고 보조금 담당 확인', 'ev-duty': '지자체 보조금 담당 확인',
+    'ev-return': '지자체 보조금 담당 확인', 'ev-card': '본인 확인용',
+    'fin-payoff': '금융사 앱·콜센터 발급', 'fin-release': '금융사 발급', 'fin-schedule': '금융사 앱·콜센터 발급',
+    'lease-settle': '리스사 콜센터·앱 발급', 'lease-warrant': '리스사 제공 양식', 'lease-id': '리스사 안내 기준', 'lease-contract': '리스사·본인 보관분',
+    'rent-return': '렌트사 콜센터 확인', 'rent-penalty': '렌트사 콜센터 발급'
+  };
+  var regmailTarget = 'cust';
+  function regmailOwner() { return (state.combo && state.combo.owner) || '개인'; }
+  function regmailDocs() { return REGMAIL_DOCS[regmailOwner()] || REGMAIL_DOCS['개인']; }
+  function regmailExtraDocs() {
+    var c = state.combo || {}, out = [];
+    if (c.fuel === '전기차') {
+      (FUEL_DOC_GROUPS['전기차'] || []).forEach(function (d) { out.push([d.t, REGMAIL_EXTRA_HINTS[d.id] || '지자체·국고 보조금 담당 확인']); });
+    }
+    var f = FIN_COMBO[c.finance || '현금(완납)'];
+    if (f && f.docs && f.docs.length) {
+      f.docs.forEach(function (d) { out.push([d.t, REGMAIL_EXTRA_HINTS[d.id] || '금융사 앱·콜센터 발급']); });
+    }
+    return out;
+  }
+  function regmailCarLabel() {
+    var model = (($('#fModel') && $('#fModel').value) || '').trim();
+    var trim = (($('#fTrim') && $('#fTrim').value) || '').trim();
+    var plate = (($('#plateInput') && $('#plateInput').value) || '').trim();
+    var name = model ? (model + (trim ? ' ' + trim : '')) : '';
+    return [name, plate].filter(Boolean).join(' · ');
+  }
+  function regmailText() {
+    var owner = regmailOwner();
+    var car = regmailCarLabel();
+    var carTxt = car ? ('차량(' + car + ')') : '차량';
+    var L = [];
+    if (regmailTarget === 'yj') {
+      L.push('안녕하세요, BMW 인천 BPS 전영진 과장입니다. 진행 중인 ' + carTxt + ' 서류 안내드립니다.');
+    } else {
+      var nm = (($('#fName') && $('#fName').value) || '').trim();
+      var org = (($('#fOrg') && $('#fOrg').value) || '').trim();
+      var who = nm ? ('BMW 신차 담당 ' + nm + (org ? '(' + org + ')' : '') + '입니다.') : 'BMW 신차 담당자입니다.';
+      L.push('안녕하세요, ' + who + ' 진행 중인 ' + carTxt + ' 매입 서류 안내드립니다. 아래 서류를 준비해 담당 부서(BMW 인천 BPS 전영진 과장)로 빠른등기 발송 부탁드립니다.');
+    }
+    L.push('');
+    L.push('■ ① 필요 서류 & 발급 방법 (' + owner + ' 명의)');
+    regmailDocs().forEach(function (d, i) { L.push((i + 1) + '. ' + d[0] + ' — ' + d[1]); });
+    var extra = regmailExtraDocs();
+    if (extra.length) {
+      L.push('');
+      L.push('※ 해당 시 추가 서류');
+      extra.forEach(function (d) { L.push('· ' + d[0] + ' — ' + d[1]); });
+    }
+    L.push(REGMAIL_BUYER_NOTE);
+    L.push('');
+    L.push('■ ② 꼭 빠른등기(익일특급)로 발송 부탁드립니다');
+    L.push('보내실 곳: ' + REGMAIL_ADDR);
+    L.push('받는 분: ' + REGMAIL_TO);
+    L.push('※ 일반우편 분실 위험이 있으니 반드시 우체국 \'빠른등기(익일특급)\'로 발송 후 등기번호(영수증 사진) 회신 부탁드립니다.');
+    return L.join('\n');
+  }
+  function regmailSmsHref() {
+    var tel = String(($('#fCustPhone') && $('#fCustPhone').value) || '').replace(/[^0-9+]/g, '');
+    return 'sms:' + tel + '?&body=' + encodeURIComponent(regmailText());
+  }
+  function renderRegmail() {
+    var box = $('#regmailBox'); if (!box) return;
+    $$('#regmailBox [data-regmail-target]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-regmail-target') === regmailTarget ? 'true' : 'false'); });
+    var w = $('#regmailWho'); if (w) w.textContent = regmailOwner() + ' 명의 · ' + (REGMAIL_TARGETS[regmailTarget] || '');
+    var pv = $('#regmailPreview'); if (pv) pv.textContent = regmailText();
+    var a = $('#regmailSms'); if (a) a.setAttribute('href', regmailSmsHref());
   }
   function fuelComboFromStep2() { return ($('#fFuel') && $('#fFuel').value === '전기') ? '전기차' : '일반'; }
   function finComboFromStep3() {
@@ -3011,12 +3148,20 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
     var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     $('#smsCardBtn').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(CARD_SMS_TEXT));
   })();
-  // 서류 목록 문자 복사 — 현재 3초 조합 기준
-  $('#docsCopyBtn').addEventListener('click', function () {
-    var txt = docsSmsText();
+  // 📮 빠른등기 서류 요청 — 복사 · 대상 전환 (build 20261229-regmail01)
+  $('#regmailCopy').addEventListener('click', function () {
+    var txt = regmailText();
     FDP.copyText(txt).then(function (ok) {
-      FDP.toast(ok ? '서류 목록 문자 복사됨 · ' + comboLabel() + ' 기준' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+      FDP.toast(ok ? '빠른등기 서류 요청 문자 복사됨 · ' + regmailOwner() + ' 명의' : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
     });
+  });
+  $('#regmailPills').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-regmail-target]'); if (!b) return;
+    regmailTarget = b.getAttribute('data-regmail-target');
+    renderRegmail();
+  });
+  ['#fName', '#fOrg', '#fCustPhone', '#fCustName', '#fModel', '#fTrim', '#plateInput'].forEach(function (s) {
+    var el = $(s); if (el) el.addEventListener('input', function () { try { renderRegmail(); } catch (e) { } });
   });
 
   // 명함·안내 — 3초 서류 조합 (명의 · 연료 · 금융·저당)
@@ -3106,7 +3251,7 @@ body[data-view="card"] .view-head, body[data-view="cases"] .view-head{ padding-t
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-newab01';
+  var BUILD = '20261229-regmail01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
