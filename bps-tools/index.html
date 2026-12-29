@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-ptr01">
+<html lang="ko" data-build="20261229-stripe01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -55,6 +55,9 @@ html{ overscroll-behavior-y:contain; }
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 15h12v6H6z"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5h15M4 16.5l1.2-4.6A2.2 2.2 0 0 1 7.3 10h9.4a2.2 2.2 0 0 1 2.1 1.6l1.2 4.9v3.5h-2v-2h-12v2H4z"/><path d="M7.5 14.5h.01M16.5 14.5h.01"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.2-8.2L4 10"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5"/><path d="M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -126,7 +129,7 @@ html{ overscroll-behavior-y:contain; }
             <span class="portal-icon"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg></span>
           </span>
           <span class="portal-title">판매</span>
-          <span class="portal-desc">데일리 재고 조회 · 간이 취득세·리스/할부 견적서<br>기본 A4 인쇄 / PDF</span>
+          <span class="portal-desc">재고 조회 · 간이 견적서<br>A4 인쇄 · PDF</span>
           <span class="portal-foot">
             <span class="portal-meta">샘플 재고 2대</span>
             <span class="portal-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
@@ -138,7 +141,7 @@ html{ overscroll-behavior-y:contain; }
             <span class="portal-icon"><svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg></span>
           </span>
           <span class="portal-title">매입</span>
-          <span class="portal-desc">매입 마진 계산기<br>총 원가 · 예상 순마진 금액 / %</span>
+          <span class="portal-desc">매입 마진 계산기<br>총 원가 · 예상 순마진</span>
           <span class="portal-foot">
             <span class="portal-meta">기본 계산 · 간단 명료</span>
             <span class="portal-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
@@ -207,9 +210,9 @@ html{ overscroll-behavior-y:contain; }
         </div>
 
         <div class="quote-grid">
-          <section class="card q-vehicle" aria-labelledby="qVehicleTitle">
+          <section class="card q-vehicle tone-blue" aria-labelledby="qVehicleTitle">
             <div class="card-head">
-              <span class="card-idx">01</span>
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-car"></use></svg></span>
               <h3 id="qVehicleTitle">차량 선택</h3>
               <span class="right-note">샘플 또는 직접 입력</span>
             </div>
@@ -255,9 +258,9 @@ html{ overscroll-behavior-y:contain; }
             <p class="fine">간이 취득세 7% 기준 · 실제 취득세와 등록 비용은 지자체 고시 및 차량 조건에 따라 달라질 수 있습니다.</p>
           </section>
 
-          <section class="card q-mode" aria-labelledby="qModeTitle">
+          <section class="card q-mode tone-violet" aria-labelledby="qModeTitle">
             <div class="card-head">
-              <span class="card-idx">02</span>
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></span>
               <h3 id="qModeTitle">구매 방식</h3>
               <span class="right-note" id="modeNote">운용리스</span>
             </div>
@@ -311,7 +314,7 @@ html{ overscroll-behavior-y:contain; }
             <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정</p>
           </section>
 
-          <aside class="card summary-card q-summary" aria-labelledby="summaryTitle">
+          <aside class="card summary-card q-summary tone-emerald" aria-labelledby="summaryTitle">
             <div class="summary-head">
               <div>
                 <span class="eyebrow">QUOTE SUMMARY</span>
@@ -336,9 +339,9 @@ html{ overscroll-behavior-y:contain; }
             </p>
           </aside>
 
-          <section class="card q-memo" aria-labelledby="qMemoTitle">
+          <section class="card q-memo tone-slate" aria-labelledby="qMemoTitle">
             <div class="card-head">
-              <span class="card-idx">03</span>
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-note"></use></svg></span>
               <h3 id="qMemoTitle">상담 메모</h3>
               <span class="save-state" id="quoteSaveState">기기에 저장됨</span>
             </div>
@@ -367,9 +370,9 @@ html{ overscroll-behavior-y:contain; }
       </div>
 
       <div class="margin-grid">
-        <section class="card margin-form" aria-labelledby="marginFormTitle">
+        <section class="card margin-form tone-blue" aria-labelledby="marginFormTitle">
           <div class="card-head">
-            <span class="card-idx">01</span>
+            <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg></span>
             <h3 id="marginFormTitle">매입·판매 금액</h3>
             <span class="right-note">단위: 만 원</span>
           </div>
@@ -424,11 +427,14 @@ html{ overscroll-behavior-y:contain; }
           </div>
         </section>
 
-        <aside class="card margin-result" id="marginResult" data-tone="even" aria-labelledby="marginResultTitle" aria-live="polite">
+        <aside class="card margin-result tone-slate" id="marginResult" data-tone="even" aria-labelledby="marginResultTitle" aria-live="polite">
           <div class="margin-result-head">
-            <div>
-              <span class="eyebrow">ESTIMATED MARGIN</span>
-              <h3 id="marginResultTitle">예상 손익</h3>
+            <div class="margin-result-title">
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-trend"></use></svg></span>
+              <div>
+                <span class="eyebrow">ESTIMATED MARGIN</span>
+                <h3 id="marginResultTitle">예상 손익</h3>
+              </div>
             </div>
             <span class="tone-pill" id="marginTonePill"><span class="dot" aria-hidden="true"></span><span id="marginStatus">손익분기</span></span>
           </div>
@@ -523,7 +529,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-ptr01';
+  var BUILD = '20261229-stripe01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
