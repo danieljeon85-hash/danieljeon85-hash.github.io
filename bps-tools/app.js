@@ -3,6 +3,14 @@
 
   const STORAGE_KEY = 'incheon-bps-tools-v1';
 
+  const STOCK_TYPES = [
+    { key: 'general', label: '일반매입' },
+    { key: 'demo', label: '데모' },
+    { key: 'landing', label: '랜딩' },
+    { key: 'bidding', label: '비딩' },
+    { key: 'lease', label: '리스승계' }
+  ];
+
   const VEHICLES = [
     {
       id: 'bmw-520i',
@@ -16,6 +24,10 @@
       statusKey: 'immediate',
       plate: '12가 3456',
       purchase: '리스 전용',
+      stockType: 'general',
+      intakeDate: '2026-12-18',
+      dailyCost: 33000,
+      estMargin: 3200000,
       image: 'assets/vehicles/bmw-520i.webp',
       alt: 'BMW 520i M 스포츠 스튜디오 이미지'
     },
@@ -31,8 +43,50 @@
       statusKey: 'prep',
       plate: '34나 5678',
       purchase: '리스·할부·현금 가능',
+      stockType: 'demo',
+      intakeDate: '2026-11-20',
+      dailyCost: 28000,
+      estMargin: 2600000,
       image: 'assets/vehicles/mini-countryman.webp',
       alt: 'MINI 컨트리맨 S 브리티시 그린 스튜디오 이미지'
+    },
+    {
+      id: 'bmw-530i',
+      brand: 'BMW',
+      name: 'BMW 530i M 스포츠',
+      year: 2024,
+      mileage: '28,600 km',
+      priceMan: 6480,
+      color: '미드나잇 네이비',
+      statusLabel: '즉시 출고',
+      statusKey: 'immediate',
+      plate: '56다 9012',
+      purchase: '할부·현금 가능',
+      stockType: 'landing',
+      intakeDate: '2026-10-26',
+      dailyCost: 55000,
+      estMargin: 4200000,
+      image: 'assets/vehicles/bmw-530i-rear.webp',
+      alt: 'BMW 530i M 스포츠 리어 스튜디오 이미지'
+    },
+    {
+      id: 'mini-countryman-grey',
+      brand: 'MINI',
+      name: 'MINI 컨트리맨 S (그레이)',
+      year: 2025,
+      mileage: '12,300 km',
+      priceMan: 4590,
+      color: '멜팅 실버',
+      statusLabel: '상품화 D+1',
+      statusKey: 'prep',
+      plate: '78라 3456',
+      purchase: '리스승계 · 현금 가능',
+      stockType: 'lease',
+      intakeDate: '2026-12-22',
+      dailyCost: 40000,
+      estMargin: 1900000,
+      image: 'assets/vehicles/mini-countryman-grey.webp',
+      alt: 'MINI 컨트리맨 S 멜팅 실버 스튜디오 이미지'
     }
   ];
 
@@ -95,6 +149,7 @@
     sale: 'mSale',
     recondition: 'mRecondition',
     transport: 'mTransport',
+    transfer: 'mTransfer',
     ad: 'mAd',
     fee: 'mFee'
   };
@@ -112,7 +167,10 @@
     depositMan: null,
     term: 48,
     memo: '',
-    margin: { purchase: '', sale: '', recondition: '', transport: '', ad: '', fee: '' }
+    margin: { purchase: '', sale: '', recondition: '', transport: '', transfer: '', ad: '', fee: '' },
+    marginMode: 'cash',
+    monthlyLease: '',
+    holdDays: '30'
   };
 
   const $ = (id) => document.getElementById(id);
@@ -134,7 +192,16 @@
     inventoryGrid: $('inventoryGrid'),
     inventoryCount: $('inventoryCount'),
     subInventoryCount: $('subInventoryCount'),
-    filterBtns: Array.from(document.querySelectorAll('.filter-pill')),
+    filterBtns: Array.from(document.querySelectorAll('.filter-pill:not(.type-pill)')),
+    stockTypeBtns: Array.from(document.querySelectorAll('.type-pill')),
+    myStockBar: $('myStockBar'),
+    msHold: $('msHold'),
+    msOver60: $('msOver60'),
+    msAdjust: $('msAdjust'),
+    msDaily: $('msDaily'),
+    msOver60Wrap: $('msOver60Wrap'),
+    msAdjustWrap: $('msAdjustWrap'),
+    inventoryReportBtn: $('inventoryReportBtn'),
     vehicleSelect: $('vehicleSelect'),
     vehiclePreview: $('vehiclePreview'),
     manualNameField: $('manualNameField'),
@@ -184,12 +251,29 @@
     marginPctValue: $('marginPctValue'),
     marginHint: $('marginHint'),
     marginBreakdown: $('marginBreakdown'),
-    marginReset: $('marginReset')
+    marginReset: $('marginReset'),
+    marginModeBtns: Array.from(document.querySelectorAll('.seg-btn')),
+    leaseBlock: $('leaseBlock'),
+    mMonthlyLease: $('mMonthlyLease'),
+    mHoldDays: $('mHoldDays'),
+    leaseDaily: $('leaseDaily'),
+    leaseCum: $('leaseCum'),
+    leaseHoldLabel: $('leaseHoldLabel'),
+    leaseDdayCell: $('leaseDdayCell'),
+    leaseDday: $('leaseDday'),
+    leaseStrip: $('leaseStrip'),
+    stripDaily: $('stripDaily'),
+    stripCum: $('stripCum'),
+    stripDays: $('stripDays'),
+    stripDdayCell: $('stripDdayCell'),
+    stripDday: $('stripDday'),
+    taxList: $('taxList')
   };
 
   let currentView = 'home';
   let currentSub = 'inventory';
   let inventoryFilter = 'all';
+  let stockTypeFilter = 'all';
   let searchQuery = '';
   let toastTimer = null;
   let savedTimer = null;
@@ -328,6 +412,15 @@
         if (typeof value === 'string' || typeof value === 'number') base.margin[key] = String(value).slice(0, 14);
       });
     }
+
+    if (raw.marginMode === 'lease' || raw.marginMode === 'cash') base.marginMode = raw.marginMode;
+    if (typeof raw.monthlyLease === 'string' || typeof raw.monthlyLease === 'number') {
+      base.monthlyLease = String(raw.monthlyLease).replace(/[^0-9]/g, '').slice(0, 12);
+    }
+    if (raw.holdDays !== undefined && raw.holdDays !== null && raw.holdDays !== '') {
+      const rawHoldDays = Number(raw.holdDays);
+      if (Number.isFinite(rawHoldDays) && rawHoldDays >= 0) base.holdDays = String(Math.min(365, Math.round(rawHoldDays)));
+    }
     return base;
   }
 
@@ -427,6 +520,134 @@
     return String(value || '').toLowerCase().replace(/\s+/g, '');
   }
 
+  /* ── 내 재고 관리: 입고일 → 보유일 · 일할 비용 · D-Day · 가격 조정 권고 ── */
+  function kstTodayYmd() {
+    try {
+      const parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach((part) => { map[part.type] = part.value; });
+      return `${map.year}-${map.month}-${map.day}`;
+    } catch (e) {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+  }
+
+  function ymdToUtc(ymd) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function holdingDaysOf(v) {
+    const today = ymdToUtc(kstTodayYmd());
+    const intake = ymdToUtc(v.intakeDate);
+    if (today == null || intake == null) return 0;
+    return Math.max(0, Math.round((today - intake) / 86400000));
+  }
+
+  function stockTypeLabel(key) {
+    const found = STOCK_TYPES.find((t) => t.key === key);
+    return found ? found.label : '일반매입';
+  }
+
+  function inventoryMetrics(v) {
+    const held = holdingDaysOf(v);
+    const daily = Math.max(0, Math.round(Number(v.dailyCost) || 0));
+    const est = Math.max(0, Number(v.estMargin) || 0);
+    const breakEven = daily > 0 ? Math.floor(est / daily) : null;
+    const remain = breakEven != null ? breakEven - held : null;
+    let tier = 'ok';
+    if (held >= 60 || (remain != null && remain <= 15)) tier = 'adjust';
+    else if (held >= 31) tier = 'check';
+    return { held, daily, est, breakEven, remain, tier, isLease: v.stockType === 'lease' };
+  }
+
+  function adviceLabel(tier) {
+    if (tier === 'adjust') return '⚠ 가격 조정 필요';
+    if (tier === 'check') return '노출·가격 점검';
+    return '정상';
+  }
+
+  function ddayShort(m) {
+    if (m.remain == null) return '';
+    if (m.remain < 0) return `적자 D+${-m.remain}`;
+    return `D-${m.remain}`;
+  }
+
+  function ddayCardText(m) {
+    const d = ddayShort(m);
+    if (!d) return '';
+    if (d.indexOf('적자') === 0) return d;
+    return `손익분기 ${d}`;
+  }
+
+  function summarizeStock() {
+    const rows = VEHICLES.map((v) => ({ v, m: inventoryMetrics(v) }));
+    const over60 = rows.filter((r) => r.m.held >= 60).length;
+    const adjust = rows.filter((r) => r.m.tier === 'adjust').length;
+    const daily = rows.reduce((sum, r) => sum + r.m.daily, 0);
+    return { rows, total: rows.length, over60, adjust, daily };
+  }
+
+  function renderMyStock() {
+    const s = summarizeStock();
+    if (els.msHold) els.msHold.textContent = String(s.total);
+    if (els.msOver60) els.msOver60.textContent = String(s.over60);
+    if (els.msAdjust) els.msAdjust.textContent = String(s.adjust);
+    if (els.msDaily) els.msDaily.textContent = s.daily > 0 ? `-${formatWon(s.daily)}` : '0원';
+    if (els.msOver60Wrap) els.msOver60Wrap.classList.toggle('hot', s.over60 > 0);
+    if (els.msAdjustWrap) els.msAdjustWrap.classList.toggle('bad', s.adjust > 0);
+    document.querySelectorAll('[data-type-count]').forEach((el) => {
+      const key = el.getAttribute('data-type-count');
+      el.textContent = String(VEHICLES.filter((v) => v.stockType === key).length);
+    });
+  }
+
+  function buildWeeklyReport() {
+    const today = getToday();
+    const s = summarizeStock();
+    const lines = [];
+    lines.push(`[인천 BPS] 내 재고 주간 보고 (${today} 기준)`);
+    lines.push(`보유 ${s.total}대 · 60일↑ ${s.over60}대 · 조정 권고 ${s.adjust}대 · 일일 비용 합계 -${formatWon(s.daily)}`);
+    s.rows.forEach(({ v, m }, i) => {
+      const dday = ddayCardText(m);
+      lines.push(`${i + 1}. ${v.name} (${v.plate}) · ${stockTypeLabel(v.stockType)} · 입고 ${v.intakeDate} · 보유 ${m.held}일 · ${adviceLabel(m.tier)}`);
+      lines.push(`   예상 판매가 ${formatManValue(v.priceMan)} · 예상 순마진 ${formatManValue(m.est / 10000)} · ${m.isLease ? '일 리스료' : '재고이자'} -${formatWon(m.daily)}/일${dday ? ` · ${dday}` : ''}`);
+    });
+    lines.push('※ 샘플 재고 기준 자동 생성 · 인천 BPS 업무 툴');
+    return lines.join('\n');
+  }
+
+  function copyToClipboard(text) {
+    return new Promise((resolve) => {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) {
+          resolve(false);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => resolve(true)).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
   function getFilteredVehicles() {
     const query = normalizeSearch(searchQuery);
     return VEHICLES.filter((v) => {
@@ -434,12 +655,13 @@
       if (inventoryFilter === 'mini' && v.brand !== 'MINI') return false;
       if (inventoryFilter === 'immediate' && v.statusKey !== 'immediate') return false;
       if (inventoryFilter === 'prep' && v.statusKey !== 'prep') return false;
+      if (stockTypeFilter !== 'all' && v.stockType !== stockTypeFilter) return false;
 
       if (!query) return true;
       const statusKeyword = v.statusKey === 'prep' ? '상품화중' : '즉시출고';
       const haystack = normalizeSearch([
         v.plate, v.name, v.brand, v.color, v.statusLabel, statusKeyword,
-        `${v.year}년식`, v.purchase, v.id
+        `${v.year}년식`, v.purchase, v.id, stockTypeLabel(v.stockType), v.intakeDate
       ].join(' '));
       return haystack.includes(query);
     });
@@ -463,8 +685,13 @@
 
     els.inventoryGrid.innerHTML = list.map((v) => {
       const statusClass = v.statusKey === 'immediate' ? 'immediate' : 'prep';
+      const m = inventoryMetrics(v);
+      const typeLabel = stockTypeLabel(v.stockType);
+      const costLabel = m.isLease ? '일 리스료' : '재고이자';
+      const barPct = Math.min(100, Math.round((m.held / 60) * 100));
+      const dday = ddayCardText(m);
       return `
-        <button class="car-card" type="button" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(v.statusLabel)} 간이 견적서 열기">
+        <button class="car-card" type="button" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(v.statusLabel)} ${escapeHtml(typeLabel)} 보유 ${m.held}일 ${escapeHtml(adviceLabel(m.tier))} 간이 견적서 열기">
           <span class="car-media">
             <img src="${v.image}" alt="${escapeHtml(v.alt)}" width="1152" height="864" loading="lazy" decoding="async">
             <span class="car-badge brand">${escapeHtml(v.brand)}</span>
@@ -476,6 +703,15 @@
               <span class="car-plate">${escapeHtml(v.plate)}</span>
             </span>
             <span class="car-meta">${v.year}년식 · ${escapeHtml(v.mileage)} · ${escapeHtml(v.color)}</span>
+            <span class="car-stock-row">
+              <span class="stock-chip">${escapeHtml(typeLabel)}</span>
+              <span class="hold-info">입고 ${escapeHtml(v.intakeDate)} · <b>보유 ${m.held}일</b>${dday ? ` · ${escapeHtml(dday)}` : ''}</span>
+            </span>
+            <span class="hold-track" data-tier="${m.tier}" aria-hidden="true"><i style="width:${barPct}%"></i></span>
+            <span class="car-advice">
+              <span class="reco-badge ${m.tier}">${escapeHtml(adviceLabel(m.tier))}</span>
+              <span class="car-daily">${costLabel} <b>-${escapeHtml(formatWon(m.daily))}/일</b></span>
+            </span>
             <span class="car-foot">
               <span class="car-price">${escapeHtml(formatManValue(v.priceMan))}</span>
               <span class="car-terms">${escapeHtml(v.purchase)}</span>
@@ -491,11 +727,15 @@
 
   function resetInventoryFilters() {
     inventoryFilter = 'all';
+    stockTypeFilter = 'all';
     searchQuery = '';
     els.inventorySearch.value = '';
     els.searchClear.hidden = true;
     els.filterBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.filter === 'all' ? 'true' : 'false');
+    });
+    els.stockTypeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.stockType === 'all' ? 'true' : 'false');
     });
     renderInventory();
   }
@@ -736,6 +976,18 @@
     MARGIN_KEYS.forEach((key) => {
       getMarginInput(key).value = state.margin[key] ?? '';
     });
+    const isLease = state.marginMode === 'lease';
+    els.marginModeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.marginMode === (isLease ? 'lease' : 'cash') ? 'true' : 'false');
+    });
+    els.leaseBlock.hidden = !isLease;
+    els.leaseStrip.hidden = !isLease;
+    if (document.activeElement !== els.mMonthlyLease) {
+      els.mMonthlyLease.value = state.monthlyLease ? Number(state.monthlyLease).toLocaleString('ko-KR') : '';
+    }
+    if (document.activeElement !== els.mHoldDays) {
+      els.mHoldDays.value = state.holdDays === '' || state.holdDays == null ? '' : String(state.holdDays);
+    }
   }
 
   function getMarginValues() {
@@ -743,50 +995,192 @@
     const sale = parsePositive(state.margin.sale);
     const recondition = parsePositive(state.margin.recondition);
     const transport = parsePositive(state.margin.transport);
+    const transfer = parsePositive(state.margin.transfer);
     const ad = parsePositive(state.margin.ad);
     const fee = parsePositive(state.margin.fee);
-    const totalCost = purchase + recondition + transport + ad + fee;
-    return { purchase, sale, recondition, transport, ad, fee, totalCost };
+    const baseCost = purchase + recondition + transport + transfer + ad + fee;
+    const isLease = state.marginMode === 'lease';
+    const monthlyLease = isLease ? Math.round(parsePositive(state.monthlyLease)) : 0;
+    const holdRaw = Number(String(state.holdDays ?? '').replace(/,/g, ''));
+    const holdDays = isLease ? Math.max(0, Math.min(365, Number.isFinite(holdRaw) ? Math.round(holdRaw) : 0)) : 0;
+    const dailyLease = isLease ? Math.round(monthlyLease / 30) : 0;
+    const leaseCostWon = isLease ? dailyLease * holdDays : 0;
+    const saleWon = sale * 10000;
+    const baseCostWon = baseCost * 10000;
+    const preLeaseMarginWon = saleWon - baseCostWon;
+    const totalCostWon = baseCostWon + leaseCostWon;
+    const netMarginWon = saleWon - totalCostWon;
+    return {
+      purchase, sale, recondition, transport, transfer, ad, fee,
+      baseCost, isLease, monthlyLease, holdDays, dailyLease, leaseCostWon,
+      preLeaseMarginWon, totalCostWon, netMarginWon
+    };
+  }
+
+  /* 손익분기 보유일 (D-Day) = (누적 리스료 차감 전 순마진) ÷ 일 리스료 */
+  function calcLeaseDday(v) {
+    const out = { tone: 'none', text: '—', breakEvenDays: null, remain: null };
+    if (!v.isLease) return out;
+    if (v.dailyLease <= 0) { out.text = '월 리스료 입력'; return out; }
+    if (v.preLeaseMarginWon <= 0) {
+      out.tone = 'bad';
+      out.text = '적자 전환 D+0';
+      out.breakEvenDays = 0;
+      out.remain = -v.holdDays;
+      return out;
+    }
+    const be = Math.floor(v.preLeaseMarginWon / v.dailyLease);
+    out.breakEvenDays = be;
+    const remain = be - v.holdDays;
+    out.remain = remain;
+    if (remain < 0) { out.tone = 'bad'; out.text = `적자 전환 D+${-remain}`; }
+    else if (be > 30) { out.tone = 'ok'; out.text = `D-${be} 적자 전환`; }
+    else { out.tone = 'warn'; out.text = `D-${be} 적자 전환`; }
+    return out;
+  }
+
+  function taxRowHtml(kind, icon, title, desc) {
+    return `<li class="tax-row${kind ? ` ${kind}` : ''}">
+      <svg class="ico tax-ic" aria-hidden="true"><use href="#${icon}"></use></svg>
+      <div><strong>${escapeHtml(title)}</strong>${desc ? `<span>${escapeHtml(desc)}</span>` : ''}</div>
+    </li>`;
+  }
+
+  function renderTaxCheck(v) {
+    if (!els.taxList) return;
+    const rows = [];
+    const hasAnyInput = MARGIN_KEYS.some((key) => String(state.margin[key] ?? '').trim() !== '');
+
+    /* 1) 일반 마진 부가세 — (예상 판매가 − 매입가) ÷ 11 */
+    if (v.sale > 0 && v.purchase > 0) {
+      const diffWon = (v.sale - v.purchase) * 10000;
+      if (diffWon > 0) {
+        const vatWon = Math.round(diffWon / 11);
+        rows.push(taxRowHtml('info', 'i-note', `마진 부가세 (예상) ${formatWon(vatWon)}`, '(예상 판매가 − 매입가) ÷ 11 · 판매·매입가 모두 부가세 포함일 때 차액 기준 · 별도 정산이면 실수익에서 차감 확인'));
+      } else {
+        rows.push(taxRowHtml('ok', 'i-note', '과세 마진 없음', '예상 판매가가 매입가 이하라 (차액) ÷ 11 부가세가 0원입니다.'));
+      }
+    } else {
+      rows.push(taxRowHtml('', 'i-note', '마진 부가세 자동 계산 대기', '예상 판매가·매입가를 입력하면 (예상 판매가 − 매입가) ÷ 11을 자동 계산합니다.'));
+    }
+
+    /* 2) 리스 선택 시 — 리스 정산서·미회수원금·잔존가치 부가세/감액패널티 확인 */
+    if (v.isLease) {
+      rows.push(taxRowHtml('warn', 'i-alert', '리스 정산서 확인 필요', '미회수원금 · 잔존가치 부가세 · 감액패널티를 리스사 정산서로 꼭 확인하세요.'));
+    }
+
+    /* 3) 상품화·탁송·이전·매도비 0원 누락 점검 */
+    if (!hasAnyInput) {
+      rows.push(taxRowHtml('', 'i-alert', '비용 누락 자동 점검 대기', '금액을 입력하면 상품화·탁송·이전·매도비 0원 누락을 바로 알려드립니다.'));
+    } else {
+      const checks = [
+        ['상품화비', v.recondition],
+        ['탁송비', v.transport],
+        ['이전비', v.transfer],
+        ['매도비/수수료', v.fee]
+      ];
+      const missing = checks.filter(([, amount]) => amount <= 0).map(([label]) => label);
+      if (missing.length) {
+        rows.push(taxRowHtml('warn', 'i-alert', `0원 누락 확인: ${missing.join(' · ')}`, '상품화·탁송·이전·매도비가 0원이면 실제 마진이 줄어듭니다. 빠진 비용이 없는지 확인하세요.'));
+      } else {
+        rows.push(taxRowHtml('ok', 'i-alert', '주요 비용 4항목 입력 확인', '상품화비 · 탁송비 · 이전비 · 매도비/수수료가 모두 입력되었습니다.'));
+      }
+    }
+
+    els.taxList.innerHTML = rows.join('');
   }
 
   function updateMargin() {
-    const values = getMarginValues();
-    const margin = values.sale - values.totalCost;
-    const percent = values.sale > 0 ? (margin / values.sale) * 100 : 0;
-    const epsilon = 0.000001;
-    const tone = margin > epsilon ? 'profit' : margin < -epsilon ? 'loss' : 'even';
+    const v = getMarginValues();
+    const dday = calcLeaseDday(v);
+    const net = v.netMarginWon;
+    const rate = v.sale > 0 ? (net / (v.sale * 10000)) * 100 : 0;
+    const epsilon = 1;
+    const hasAny = MARGIN_KEYS.some((key) => String(state.margin[key] ?? '').trim() !== '')
+      || (v.isLease && v.monthlyLease > 0);
+
+    const lowRate = v.sale > 0 && net > epsilon && rate < 3;
+    const nearDday = v.isLease && v.dailyLease > 0 && dday.remain != null && dday.remain <= 15;
+    const shortBreak = v.isLease && v.dailyLease > 0 && dday.breakEvenDays != null && dday.breakEvenDays <= 30;
+
+    let tone;
+    if (!hasAny) tone = 'even';
+    else if (net < -epsilon) tone = 'loss';
+    else if (net <= epsilon) tone = 'even';
+    else tone = (lowRate || nearDday || shortBreak) ? 'warn' : 'profit';
 
     els.marginResult.dataset.tone = tone;
-    els.marginStatus.textContent = tone === 'profit' ? '흑자' : tone === 'loss' ? '적자' : '손익분기';
-    els.marginTotalCost.textContent = formatManValue(values.totalCost);
+    els.marginStatus.textContent = tone === 'profit' ? '흑자' : tone === 'warn' ? '주의' : tone === 'loss' ? '적자' : '손익분기';
+    els.marginTotalCost.textContent = formatManValue(v.totalCostWon / 10000);
 
-    const profitPrefix = margin > epsilon ? '+' : margin < -epsilon ? '−' : '';
-    els.marginProfit.textContent = `${profitPrefix}${formatManValue(Math.abs(margin))}`;
+    const profitPrefix = net > epsilon ? '+' : net < -epsilon ? '−' : '';
+    els.marginProfit.textContent = `${profitPrefix}${formatManValue(Math.abs(net) / 10000)}`;
 
-    const percentPrefix = margin > epsilon ? '+' : margin < -epsilon ? '−' : '';
-    els.marginPctValue.textContent = `${percentPrefix}${Math.abs(percent).toFixed(1)}%`;
+    const percentPrefix = net > epsilon ? '+' : net < -epsilon ? '−' : '';
+    els.marginPctValue.textContent = `${percentPrefix}${Math.abs(rate).toFixed(1)}%`;
 
-    const hasAny = MARGIN_KEYS.some((key) => String(state.margin[key] ?? '').trim() !== '');
-    els.marginHint.textContent = !hasAny
-      ? '금액을 입력하면 즉시 계산됩니다.'
-      : tone === 'profit'
-        ? '예상 판매가에서 총 원가를 뺀 흑자 구간입니다.'
-        : tone === 'loss'
-          ? '총 원가가 예상 판매가를 넘어 적자 구간입니다.'
-          : '총 원가와 예상 판매가가 같습니다.';
+    if (!hasAny) {
+      els.marginHint.textContent = '금액을 입력하면 즉시 계산됩니다.';
+    } else if (tone === 'loss') {
+      els.marginHint.textContent = v.isLease && v.leaseCostWon > 0
+        ? '총 원가(누적 리스료 포함)가 예상 판매가를 넘어 적자 구간입니다. 보유일이 늘수록 적자가 커집니다.'
+        : '총 원가가 예상 판매가를 넘어 적자 구간입니다.';
+    } else if (tone === 'warn') {
+      const reasons = [];
+      if (lowRate) reasons.push('마진율 3% 미만');
+      if (nearDday) reasons.push('손익분기 15일 이내');
+      if (shortBreak) reasons.push('손익분기 30일 이내');
+      els.marginHint.textContent = `${reasons.join(' · ')} — 주의 구간입니다. 비용·보유일을 다시 점검하세요.`;
+    } else if (tone === 'profit') {
+      els.marginHint.textContent = '예상 판매가에서 총 원가를 뺀 흑자 구간입니다.';
+    } else {
+      els.marginHint.textContent = '총 원가와 예상 판매가가 같습니다.';
+    }
 
     const breakdown = [
-      ['매입가', values.purchase],
-      ['상품화비', values.recondition],
-      ['탁송비', values.transport],
-      ['광고/기타 비용', values.ad],
-      ['매도비/수수료', values.fee]
+      ['매입가', v.purchase],
+      ['상품화비', v.recondition],
+      ['탁송비', v.transport],
+      ['이전비', v.transfer],
+      ['광고/기타 비용', v.ad],
+      ['매도비/수수료', v.fee]
     ];
-    els.marginBreakdown.innerHTML = breakdown.map(([label, amount]) => `
+    let breakdownHtml = breakdown.map(([label, amount]) => `
       <div class="summary-row">
         <dt class="k">${label}</dt>
         <dd class="v">${formatManValue(amount)}</dd>
       </div>`).join('');
+    if (v.isLease) {
+      breakdownHtml += `
+      <div class="summary-row lease-row">
+        <dt class="k">누적 리스료 <small>예상 보유 ${v.holdDays}일 · ${v.dailyLease > 0 ? `-${formatWon(v.dailyLease)}/일` : '월 리스료 미입력'}</small></dt>
+        <dd class="v">${formatManValue(v.leaseCostWon / 10000)}</dd>
+      </div>`;
+    }
+    els.marginBreakdown.innerHTML = breakdownHtml;
+
+    /* 리스 자동 계산 표시 (일 리스료 · 누적 리스료 · 손익분기 D-Day) */
+    els.marginModeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.marginMode === (v.isLease ? 'lease' : 'cash') ? 'true' : 'false');
+    });
+    els.leaseBlock.hidden = !v.isLease;
+    els.leaseStrip.hidden = !v.isLease;
+    if (v.isLease) {
+      const dailyText = v.dailyLease > 0 ? `-${formatWon(v.dailyLease)}/일` : '-0원/일';
+      const cumText = v.leaseCostWon > 0 ? `-${formatWon(v.leaseCostWon)}` : '-0원';
+      els.leaseDaily.textContent = dailyText;
+      els.leaseCum.textContent = cumText;
+      els.leaseHoldLabel.textContent = `${v.holdDays}일`;
+      els.leaseDdayCell.dataset.tone = dday.tone;
+      els.leaseDday.textContent = dday.text;
+      els.stripDaily.textContent = dailyText;
+      els.stripCum.textContent = cumText;
+      els.stripDays.textContent = `${v.holdDays}일`;
+      els.stripDdayCell.dataset.tone = dday.tone;
+      els.stripDday.textContent = dday.text;
+    }
+
+    renderTaxCheck(v);
   }
 
   /* ───────── Event bindings ───────── */
@@ -842,6 +1236,24 @@
         renderInventory();
       });
     });
+
+    els.stockTypeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stockTypeFilter = btn.dataset.stockType || 'all';
+        els.stockTypeBtns.forEach((other) => {
+          other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+        });
+        renderInventory();
+      });
+    });
+
+    if (els.inventoryReportBtn) {
+      els.inventoryReportBtn.addEventListener('click', () => {
+        copyToClipboard(buildWeeklyReport()).then((ok) => {
+          showToast(ok ? '주간 재고 보고를 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요');
+        });
+      });
+    }
 
     els.inventoryGrid.addEventListener('click', (event) => {
       const resetBtn = event.target.closest('[data-reset-inventory]');
@@ -1000,11 +1412,57 @@
       });
     });
 
+    els.marginModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.marginMode = btn.dataset.marginMode === 'lease' ? 'lease' : 'cash';
+        syncMarginInputs();
+        updateMargin();
+        saveState();
+      });
+    });
+
+    els.mMonthlyLease.addEventListener('input', () => {
+      const digits = els.mMonthlyLease.value.replace(/[^0-9]/g, '').slice(0, 12);
+      state.monthlyLease = digits;
+      const formatted = digits ? Number(digits).toLocaleString('ko-KR') : '';
+      if (els.mMonthlyLease.value !== formatted) els.mMonthlyLease.value = formatted;
+      updateMargin();
+      saveState();
+    });
+    els.mMonthlyLease.addEventListener('blur', () => {
+      els.mMonthlyLease.value = state.monthlyLease ? Number(state.monthlyLease).toLocaleString('ko-KR') : '';
+      updateMargin();
+    });
+
+    els.mHoldDays.addEventListener('input', () => {
+      const digits = els.mHoldDays.value.replace(/[^0-9]/g, '');
+      if (digits === '') {
+        state.holdDays = '';
+        updateMargin();
+        return;
+      }
+      const n = Math.min(365, Number(digits));
+      state.holdDays = String(n);
+      if (Number(digits) > 365) els.mHoldDays.value = '365';
+      updateMargin();
+      saveState();
+    });
+    els.mHoldDays.addEventListener('blur', () => {
+      if (state.holdDays === '' || state.holdDays == null) state.holdDays = '30';
+      els.mHoldDays.value = String(state.holdDays);
+      updateMargin();
+      saveState();
+    });
+
     els.marginReset.addEventListener('click', () => {
       MARGIN_KEYS.forEach((key) => {
         state.margin[key] = '';
         getMarginInput(key).value = '';
       });
+      state.marginMode = 'cash';
+      state.monthlyLease = '';
+      state.holdDays = '30';
+      syncMarginInputs();
       updateMargin();
       saveState();
       showToast('매입 계산기를 초기화했어요');
@@ -1014,6 +1472,7 @@
   function init() {
     populateStaticControls();
     bindEvents();
+    renderMyStock();
     renderInventory();
     syncQuoteControls();
     updateQuoteOutputs();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-back01">
+<html lang="ko" data-build="20261229-toolscarry01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 업무 툴</title>
-<meta name="description" content="인천 BPS 데일리 재고표, 간이 취득세·리스/할부 견적서, 매입 마진 계산기. 입력한 정보는 본인 기기에만 저장됩니다.">
+<meta name="description" content="인천 BPS 내 재고 관리·데일리 재고표, 간이 취득세·리스/할부 견적서, 리스 일할 비용·부가세 체크 매입 마진 계산기. 입력한 정보는 본인 기기에만 저장됩니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -58,6 +58,9 @@ html{ overscroll-behavior-y:contain; }
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5"/><path d="M8 13h8M8 17h5"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 10v4.5M12 17.6h.01"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -114,7 +117,7 @@ html{ overscroll-behavior-y:contain; }
           <h1 id="homeTitle">인천 BPS<br>업무 툴</h1>
           <p class="hero-sub">재고 확인부터 견적·매입 계산까지,<br>오늘의 업무를 한 화면에서.</p>
           <div class="hero-tags" aria-label="도구 요약">
-            <span>샘플 재고 2대</span>
+            <span>샘플 재고 4대</span>
             <span>간이 견적</span>
             <span>A4 인쇄</span>
           </div>
@@ -129,9 +132,9 @@ html{ overscroll-behavior-y:contain; }
             <span class="portal-icon"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg></span>
           </span>
           <span class="portal-title">판매</span>
-          <span class="portal-desc">재고 조회 · 간이 견적서<br>A4 인쇄 · PDF</span>
+          <span class="portal-desc">내 재고 관리 · 간이 견적서<br>A4 인쇄 · PDF</span>
           <span class="portal-foot">
-            <span class="portal-meta">샘플 재고 2대</span>
+            <span class="portal-meta">샘플 재고 4대</span>
             <span class="portal-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
           </span>
         </button>
@@ -141,7 +144,7 @@ html{ overscroll-behavior-y:contain; }
             <span class="portal-icon"><svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg></span>
           </span>
           <span class="portal-title">매입</span>
-          <span class="portal-desc">매입 마진 계산기<br>총 원가 · 예상 순마진</span>
+          <span class="portal-desc">매입 마진 계산기<br>리스 일할 · 부가세 체크</span>
           <span class="portal-foot">
             <span class="portal-meta">기본 계산 · 간단 명료</span>
             <span class="portal-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
@@ -165,7 +168,7 @@ html{ overscroll-behavior-y:contain; }
         </div>
         <div class="sub-tabs" role="group" aria-label="판매 도구">
           <button class="sub-tab" type="button" data-sub="inventory" aria-pressed="true">
-            <span>재고표</span><span class="count" id="subInventoryCount">2</span>
+            <span>재고표</span><span class="count" id="subInventoryCount">4</span>
           </button>
           <button class="sub-tab" type="button" data-sub="quote" aria-pressed="false">
             <span>간이 견적서</span>
@@ -175,6 +178,28 @@ html{ overscroll-behavior-y:contain; }
 
       <!-- 재고표 -->
       <div class="subpanel" id="panel-inventory">
+        <section class="my-stock" id="myStockBar" aria-labelledby="myStockTitle">
+          <div class="my-stock-head">
+            <div class="my-stock-title">
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg></span>
+              <div>
+                <span class="eyebrow">MY STOCK</span>
+                <h3 id="myStockTitle">내 재고 관리</h3>
+              </div>
+            </div>
+            <button class="ghost-btn copy-btn" id="inventoryReportBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+              주간 재고 보고 복사
+            </button>
+          </div>
+          <ul class="my-stock-stats" id="myStockStats" aria-label="내 재고 요약">
+            <li class="ms-stat"><span>보유</span> <strong id="msHold">4</strong><em>대</em></li>
+            <li class="ms-stat" id="msOver60Wrap"><span>60일↑</span> <strong id="msOver60">1</strong><em>대</em></li>
+            <li class="ms-stat" id="msAdjustWrap"><span>조정 권고</span> <strong id="msAdjust">1</strong><em>대</em></li>
+            <li class="ms-stat cost"><span>일일 비용 합계</span> <strong id="msDaily">-156,000원</strong></li>
+          </ul>
+          <p class="my-stock-note">입고일 기준 보유일을 자동 계산하고, 보유 60일 이상 또는 손익분기 15일 이내 차량을 가격 조정 권고로 표시합니다.</p>
+        </section>
         <div class="inv-toolbar">
           <div class="search-box">
             <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -188,12 +213,21 @@ html{ overscroll-behavior-y:contain; }
             <button class="filter-pill" type="button" data-filter="immediate" aria-pressed="false">즉시출고</button>
             <button class="filter-pill" type="button" data-filter="prep" aria-pressed="false">상품화중</button>
           </div>
+          <div class="filter-row stock-type-row" role="group" aria-label="재고 종류 필터">
+            <span class="filter-label">재고 종류</span>
+            <button class="filter-pill type-pill" type="button" data-stock-type="all" aria-pressed="true">전체</button>
+            <button class="filter-pill type-pill" type="button" data-stock-type="general" aria-pressed="false">일반매입<small class="pill-count" data-type-count="general">1</small></button>
+            <button class="filter-pill type-pill" type="button" data-stock-type="demo" aria-pressed="false">데모<small class="pill-count" data-type-count="demo">1</small></button>
+            <button class="filter-pill type-pill" type="button" data-stock-type="landing" aria-pressed="false">랜딩<small class="pill-count" data-type-count="landing">1</small></button>
+            <button class="filter-pill type-pill" type="button" data-stock-type="bidding" aria-pressed="false">비딩<small class="pill-count" data-type-count="bidding">0</small></button>
+            <button class="filter-pill type-pill" type="button" data-stock-type="lease" aria-pressed="false">리스승계<small class="pill-count" data-type-count="lease">1</small></button>
+          </div>
           <div class="inv-meta-row">
             <span class="sample-badge">
               <span class="dot" aria-hidden="true"></span>
               <span>샘플 재고 (1월 입사 후 실재고표 자동 연동)</span>
             </span>
-            <span class="result-count" id="inventoryCount">2대</span>
+            <span class="result-count" id="inventoryCount">4대</span>
           </div>
         </div>
         <div class="inventory-grid" id="inventoryGrid" aria-live="polite"></div>
@@ -361,7 +395,7 @@ html{ overscroll-behavior-y:contain; }
         <div>
           <span class="eyebrow">BUYING DESK</span>
           <h2 id="buyTitle">매입 마진 계산기</h2>
-          <p class="view-sub">매입가와 비용을 넣으면 예상 순마진을 바로 계산합니다.</p>
+          <p class="view-sub">리스 일할 비용·부가세까지 넣어, 신입도 놓치지 않게 예상 순마진을 계산합니다.</p>
         </div>
         <button class="ghost-btn" id="marginReset" type="button">
           <svg class="ico" aria-hidden="true" style="width:14px;height:14px;margin-right:5px"><use href="#i-reset"></use></svg>
@@ -406,13 +440,20 @@ html{ overscroll-behavior-y:contain; }
               </span>
             </label>
             <label class="field">
+              <span>이전비</span>
+              <span class="input-wrap">
+                <input id="mTransfer" type="number" inputmode="decimal" min="0" step="10" placeholder="예: 20">
+                <span class="unit">만 원</span>
+              </span>
+            </label>
+            <label class="field">
               <span>광고/기타 비용</span>
               <span class="input-wrap">
                 <input id="mAd" type="number" inputmode="decimal" min="0" step="10" placeholder="예: 50">
                 <span class="unit">만 원</span>
               </span>
             </label>
-            <label class="field">
+            <label class="field full">
               <span>매도비/수수료</span>
               <span class="input-wrap">
                 <input id="mFee" type="number" inputmode="decimal" min="0" step="10" placeholder="예: 40">
@@ -420,9 +461,53 @@ html{ overscroll-behavior-y:contain; }
               </span>
             </label>
           </div>
+
+          <div class="finance-block">
+            <div class="finance-head">
+              <span class="finance-label">금융 유형</span>
+              <div class="seg" role="group" aria-label="금융 유형 선택">
+                <button class="seg-btn" type="button" data-margin-mode="cash" aria-pressed="true">현금/할부</button>
+                <button class="seg-btn" type="button" data-margin-mode="lease" aria-pressed="false">리스</button>
+              </div>
+            </div>
+            <div class="lease-block" id="leaseBlock" hidden>
+              <div class="margin-fields lease-fields">
+                <label class="field">
+                  <span>월 리스료</span>
+                  <span class="input-wrap">
+                    <input id="mMonthlyLease" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,200,000">
+                    <span class="unit">원</span>
+                  </span>
+                </label>
+                <label class="field">
+                  <span>예상 보유일수</span>
+                  <span class="input-wrap">
+                    <input id="mHoldDays" type="number" inputmode="numeric" min="0" max="365" step="1" placeholder="30">
+                    <span class="unit">일</span>
+                  </span>
+                </label>
+              </div>
+              <dl class="lease-live" id="leaseLive">
+                <div class="lease-cell">
+                  <dt>일 리스료</dt>
+                  <dd id="leaseDaily">-0원/일</dd>
+                </div>
+                <div class="lease-cell">
+                  <dt>누적 리스료 · <span id="leaseHoldLabel">30일</span></dt>
+                  <dd id="leaseCum">-0원</dd>
+                </div>
+                <div class="lease-cell dday" id="leaseDdayCell" data-tone="none">
+                  <dt>손익분기 보유일 (D-Day)</dt>
+                  <dd id="leaseDday">—</dd>
+                </div>
+              </dl>
+              <p class="fine">일 리스료 = 월 리스료 ÷ 30 · 누적 리스료는 예상 순마진에서 자동 차감 · D-Day = (누적 리스료 차감 전 순마진) ÷ 일 리스료</p>
+            </div>
+          </div>
+
           <div class="formula-box">
             <span class="formula-title">계산 방식</span>
-            <p>총 원가 = 매입가 + 상품화비 + 탁송비 + 광고/기타 비용 + 매도비/수수료</p>
+            <p>총 원가 = 매입가 + 상품화비 + 탁송비 + 이전비 + 광고/기타 비용 + 매도비/수수료 (+ 리스 누적 리스료)</p>
             <p>예상 순마진 = 예상 판매가 − 총 원가 (마진율은 판매가 대비)</p>
           </div>
         </section>
@@ -448,6 +533,20 @@ html{ overscroll-behavior-y:contain; }
             <strong id="marginProfit">0만 원</strong>
             <span class="margin-pct"><span id="marginPctValue">0.0%</span><em>판매가 대비</em></span>
           </div>
+          <div class="lease-strip" id="leaseStrip" hidden>
+            <div class="ls-cell">
+              <span>일 리스료</span>
+              <strong id="stripDaily">-0원/일</strong>
+            </div>
+            <div class="ls-cell">
+              <span>누적 리스료 · <em id="stripDays">30일</em></span>
+              <strong id="stripCum">-0원</strong>
+            </div>
+            <div class="ls-cell dday" id="stripDdayCell" data-tone="none">
+              <span>손익분기 D-Day</span>
+              <strong id="stripDday">—</strong>
+            </div>
+          </div>
           <p class="margin-hint" id="marginHint">금액을 입력하면 즉시 계산됩니다.</p>
           <dl class="summary-rows" id="marginBreakdown"></dl>
           <p class="local-note">
@@ -455,8 +554,17 @@ html{ overscroll-behavior-y:contain; }
             입력값은 이 기기에만 저장됩니다.
           </p>
         </aside>
+
+        <section class="card margin-tax tone-amber" id="taxCard" aria-labelledby="taxCardTitle">
+          <div class="card-head">
+            <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+            <h3 id="taxCardTitle">놓치기 쉬운 세금 · 부가세 체크</h3>
+            <span class="right-note">자동 판정</span>
+          </div>
+          <ul class="tax-list" id="taxList" aria-live="polite"></ul>
+        </section>
       </div>
-      <p class="view-footnote">단순 참고용 계산기입니다. 세금·보험·정산 조건 등 실제 비용은 차량과 거래 조건에 따라 달라질 수 있습니다.</p>
+      <p class="view-footnote">단순 참고용 계산기입니다. 리스 정산·부가세·세금·보험은 실제 정산서·세금계산서 기준과 다를 수 있습니다.</p>
     </section>
 
     <footer class="site-foot no-print">
@@ -529,7 +637,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-back01';
+  var BUILD = '20261229-toolscarry01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
