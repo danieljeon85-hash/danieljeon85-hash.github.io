@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-bpspolish02" data-scope="inc" data-role="exec" data-theme="classic">
+<html lang="ko" data-build="20261231-bpsatelier01" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#F8FAFC">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 운영 현황</title>
-<script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='soft'?'soft':'classic');}catch(e){document.documentElement.setAttribute('data-theme','classic');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='classic'?'classic':'atelier');}catch(e){document.documentElement.setAttribute('data-theme','atelier');}})();</script>
 <meta name="description" content="매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 운영 현황 (샘플 데이터).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp02">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp02">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp02">
+<link rel="manifest" href="manifest.webmanifest?v=20261231bpsatelier01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpsatelier01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpsatelier01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpsatelier01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -2020,6 +2020,242 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
 /* 20261230-bpspolish02 · master 전용 요소는 공개 화면에서 완전 숨김 (대표님·지점장 공유용) */
 [data-role-only="master"][hidden]{ display:none !important; }
 </style>
+<style id="atelier-20261231-common">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsatelier01 · 공통 폴리시 (bps-tools + bps-exec 양쪽 동일 주입)
+   ① iOS Safari 자동 확대 차단 — 모든 입력칸 16px !important (#53327)
+   ② 프로필·로그인 모달 좌측 잘림 수정 — 중앙 정렬 + 좌우 12px 안전 여백 (#53327)
+   ③ 실크한 iOS 관성 스크롤 — 스크롤 컨테이너 터치 최적화 (#53260)
+   ═══════════════════════════════════════════════════════════════════════════ */
+input, textarea, select{ font-size:16px !important; }
+
+.ps-back{ padding-left:12px; padding-right:12px; }
+.ps-sheet{ box-sizing:border-box; width:100%; max-width:min(460px, calc(100vw - 24px)); margin:0 auto; }
+@media(min-width:640px){
+  .ps-back{ padding:20px 12px; }
+}
+.ps-sheet .lg-f input{ box-sizing:border-box; }
+
+html, body{ -webkit-overflow-scrolling:touch; }
+body{ touch-action:pan-y; overscroll-behavior-y:contain; }
+.ps-sheet, .modal-scroll, .modal-sheet, .modal, .apv-body, .gs-res, .report-mask, .center-modal,
+.acc-body, .stock-body, .cmp-table-wrap, .ms-filters{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+.ps-sheet, .modal-scroll, .modal-sheet, .apv-body, .gs-res, .report-mask, .center-modal, .acc-body, .stock-body{
+  touch-action:pan-y;
+}
+.cmp-table-wrap, .ms-filters{ touch-action:pan-x pan-y; }
+</style>
+<style id="atelier-20261231-exec">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsatelier01 · B안 · My BMW Atelier — 인천 BPS 운영 (bps-exec)
+   실사 전시장 외관이 펄 화이트(#F8FAFC)로 페이드되는 풀블리드 히어로 ·
+   무테두리 흰 쇼룸 타일 · 잉크 대형 KPI 숫자 · BMW 아주르(#1D4ED8) 마이크로 라인
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="atelier"]{
+  --bg:#F8FAFC; --card:#FFFFFF; --ink:#0A1424; --sub:#4E5D72; --muted:#7B8798; --line:#E7EDF6;
+  --blue:#1D4ED8; --blue-d:#163AA8; --blue-t:#EEF3FD; --blue-b:#CFDCFA;
+  --navy:#0A1424; --navy-t:#EDF2FB;
+  --r:22px;
+  --shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+  --hero-bg:none;
+}
+html[data-theme="atelier"], html[data-theme="atelier"] body{ background:#F8FAFC; }
+html[data-theme="atelier"] body{
+  background:
+    radial-gradient(900px 420px at 84% -170px, #EDF4FF 0%, rgba(237,244,255,0) 64%),
+    radial-gradient(760px 380px at 4% -210px, #F1F7FF 0%, rgba(241,247,255,0) 60%),
+    #F8FAFC;
+}
+html[data-theme="atelier"] .sample-note{ color:#7B8798; }
+
+/* ── 상단 슬림 바 ─────────────────────────────────────────────────── */
+html[data-theme="atelier"] .xbar{
+  top:8px; background:rgba(255,255,255,.86); border:1px solid rgba(226,234,245,.9); border-radius:16px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 12px 26px -22px rgba(10,20,36,.28);
+}
+html[data-theme="atelier"] .xb-logo{ border-radius:9px; box-shadow:0 6px 13px -7px rgba(22,58,168,.55); }
+html[data-theme="atelier"] .xb-name{ font-weight:800; letter-spacing:-.03em; }
+html[data-theme="atelier"] .xb-pill{ background:#fff; border-color:#E1E9F4; }
+html[data-theme="atelier"] .xb-install{ background:#0A1424; border-color:#0A1424; }
+html[data-theme="atelier"] .xb-install:hover{ background:#15253D; }
+html[data-theme="atelier"] .xb-prof{ background:#fff; border-color:#E1E9F4; }
+html[data-theme="atelier"] .xb-av{ background:linear-gradient(150deg,#5B86EE 0%, #163AA8 100%); }
+html[data-theme="atelier"] .xbar .gs-btn{ background:#fff; border-color:#E1E9F4; color:#0A1424; }
+
+/* ── 히어로 — 전시장 실사 풀블리드 → 펄 화이트 페이드 ──────────────── */
+html[data-theme="atelier"] .hero{
+  background:#fff; color:#0A1424; border-radius:24px; overflow:hidden;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 30px 60px -44px rgba(10,20,36,.45);
+}
+html[data-theme="atelier"] .hero-topwrap{
+  height:auto; min-height:214px; padding:0; display:flex; align-items:flex-end; color:#0A1424;
+}
+html[data-theme="atelier"] .hero-topwrap::before{
+  display:block; inset:0; z-index:0; opacity:1;
+  background:url('assets/branch-incheon.webp') center 74%/cover no-repeat;
+  filter:saturate(1.02) contrast(1.03) brightness(1.04);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 36%, rgba(0,0,0,0) 82%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 36%, rgba(0,0,0,0) 82%);
+}
+html[data-theme="atelier"] .hero-topwrap::after{
+  display:block;
+  background:
+    linear-gradient(180deg, rgba(248,250,252,0) 0%, rgba(248,250,252,.04) 40%, rgba(248,250,252,.68) 66%, #FFFFFF 84%),
+    linear-gradient(90deg, rgba(248,250,252,.96) 0%, rgba(248,250,252,.82) 30%, rgba(248,250,252,.24) 54%, rgba(248,250,252,0) 72%);
+}
+html[data-theme="atelier"] .hero-copy{ padding:122px 26px 14px; justify-content:flex-end; }
+html[data-theme="atelier"] .hero-kicker{ color:#1D4ED8; text-shadow:none; }
+html[data-theme="atelier"] .hero-kicker i{ background:#1D4ED8; }
+html[data-theme="atelier"] .hero-brand{ color:#94A3B8; text-shadow:none; }
+html[data-theme="atelier"] .hero h1{ margin-top:5px; color:#0A1424; text-shadow:none; font-size:33px; font-weight:800; letter-spacing:-.045em; }
+html[data-theme="atelier"] .hero-sub{ margin-top:5px; color:#3F4F63; text-shadow:none; font-weight:600; }
+html[data-theme="atelier"] .hero-thumb-m{ display:none !important; }
+
+/* 히어로 컨트롤 띠 — 흰 타일 위 조용한 컨트롤 */
+html[data-theme="atelier"] .hero-foot{
+  height:auto; background:#fff; border-top:1px solid #E9EFF7; padding:11px 16px 12px;
+}
+html[data-theme="atelier"] .hero-foot .mnav{
+  background:#F2F6FC; border:1px solid #DDE6F5; border-radius:999px;
+}
+html[data-theme="atelier"] .hero-foot .mnav button{ color:#0A1424; border-radius:999px; }
+html[data-theme="atelier"] .hero-foot .mnav button:hover:not(:disabled){ background:#E6EEFA; }
+html[data-theme="atelier"] .hero-foot .mnav b{ color:#0A1424; }
+html[data-theme="atelier"] .year-sel{ color:#0A1424; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234E5D72' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html[data-theme="atelier"] .year-sel:hover{ background-color:#E6EEFA; }
+html[data-theme="atelier"] .year-sel:focus-visible{ outline-color:#1D4ED8; }
+
+/* 인천 BPS / 전체 BPS — 은은한 세그먼트 필 바 (선택 탭) */
+html[data-theme="atelier"] .hero-foot .seg.scope{
+  background:#EDF2FB; border:1px solid #DCE4F4; border-radius:999px; padding:3px;
+}
+html[data-theme="atelier"] .hero-foot .seg.scope button{
+  height:30px; padding:0 16px; border-radius:999px; background:transparent; color:#5B6878; font-weight:700;
+  box-shadow:none;
+}
+html[data-theme="atelier"] .hero-foot .seg.scope button[aria-pressed="true"]{
+  background:#163AA8; color:#fff; box-shadow:0 8px 16px -10px rgba(22,58,168,.65);
+}
+/* 월간 회의 보고서(주요 액션 = 잉크 솔리드) · 센터 예약·대차 요청(보조 = 소프트 보더) */
+html[data-theme="atelier"] .hero-fr .hbtn.light{
+  background:#0A1424; color:#fff; border:1px solid #0A1424;
+  box-shadow:0 12px 22px -14px rgba(10,20,36,.7);
+}
+html[data-theme="atelier"] .hero-fr .hbtn.light:hover{ background:#15253D; }
+html[data-theme="atelier"] .hero-fr .hbtn.light svg{ color:#8FB6FF; }
+html[data-theme="atelier"] .hero-fr .hbtn.obsidian{
+  background:#fff; color:#0A1424; border:1px solid #D6E0EE;
+  box-shadow:0 1px 2px rgba(10,20,36,.04); font-weight:700;
+}
+html[data-theme="atelier"] .hero-fr .hbtn.obsidian:hover{ background:#F6F9FE; border-color:#C9D7EA; }
+html[data-theme="atelier"] .hero-fr .hbtn.obsidian svg{ color:#1D4ED8; }
+
+@media (max-width:1023px){
+  html[data-theme="atelier"] .hero{ background:#fff; }
+  html[data-theme="atelier"] .hero-topwrap{
+    display:block; min-height:206px; padding:0;
+  }
+  html[data-theme="atelier"] .hero-topwrap::before{ display:block; }
+  html[data-theme="atelier"] .hero-topwrap::after{ display:block; }
+  html[data-theme="atelier"] .hero-topwrap{ min-height:250px; }
+  html[data-theme="atelier"] .hero-topwrap::before{
+    bottom:auto; height:72%; background-position:center 76%;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.92) 55%, rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.92) 55%, rgba(0,0,0,0) 100%);
+  }
+  html[data-theme="atelier"] .hero-copy{ padding:188px 18px 12px; }
+  html[data-theme="atelier"] .hero h1{ font-size:27px; }
+  html[data-theme="atelier"] .hero-sub{ font-size:12.5px; }
+  html[data-theme="atelier"] .hero-foot{ padding:10px 14px 14px; }
+}
+@media (max-width:640px){
+  html[data-theme="atelier"] .hero{ border-radius:22px; }
+  html[data-theme="atelier"] .hero-copy{ padding:186px 16px 12px; }
+  html[data-theme="atelier"] .hero h1{ font-size:26px; }
+  html[data-theme="atelier"] .hero-fr .hbtn{ height:38px; font-size:12px; }
+}
+
+/* ── KPI 4카드 — 무테두리 흰 타일 · 잉크 대형 숫자 · 아주르 마이크로 라인 ── */
+html[data-theme="atelier"] .kpi{
+  border:0; border-radius:22px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+}
+html[data-theme="atelier"] .kpi::before{
+  left:17px; right:auto; top:0; width:40px; height:3px; border-radius:0 0 3px 3px; background:#1D4ED8;
+}
+html[data-theme="atelier"] .kpi.blue, html[data-theme="atelier"] .kpi.em, html[data-theme="atelier"] .kpi.navy,
+html[data-theme="atelier"] .kpi.orange, html[data-theme="atelier"] .kpi.amb, html[data-theme="atelier"] .kpi.red{
+  --acc:#1D4ED8; --tint:#EEF3FD; --accd:#1D4ED8;
+}
+html[data-theme="atelier"] .kpi-ic{ background:#EEF3FD; color:#1D4ED8; }
+html[data-theme="atelier"] .kpi-lbl{ color:#516075; }
+html[data-theme="atelier"] .kpi-val{ font-family:'Inter Tight','Pretendard'; font-size:31px; font-weight:800; letter-spacing:-.04em; color:#0A1424; }
+html[data-theme="atelier"] .kpi-val small{ color:#5B6878; font-weight:700; }
+html[data-theme="atelier"] .kpi-val.orange, html[data-theme="atelier"] .kpi-val.orange small,
+html[data-theme="atelier"] .kpi-val.amb, html[data-theme="atelier"] .kpi-val.amb small{ color:#0A1424; }
+html[data-theme="atelier"] .kpi-vbox.orange, html[data-theme="atelier"] .kpi-vbox.neg{
+  background:transparent; border:0; padding:0;
+}
+html[data-theme="atelier"] .kpi-state.orange, html[data-theme="atelier"] .kpi-badge.orange,
+html[data-theme="atelier"] .kpi-badge.info{ background:#EEF3FD; color:#1D4ED8; border:0; }
+html[data-theme="atelier"] .kpi-badge.up{ background:#ECFDF5; color:#047857; }
+html[data-theme="atelier"] .kpi-sub{ color:#7B8798; }
+
+/* ── 카드 · 아코디언 — 무테두리 쇼룸 타일 ─────────────────────────── */
+html[data-theme="atelier"] .card{
+  border:0; border-radius:22px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+}
+html[data-theme="atelier"] .card::before{
+  left:20px; right:auto; top:0; width:40px; height:3px; border-radius:0 0 3px 3px; background:#1D4ED8;
+}
+html[data-theme="atelier"] .card.inv, html[data-theme="atelier"] .card.team, html[data-theme="atelier"] .card.bn,
+html[data-theme="atelier"] .card.rk, html[data-theme="atelier"] .card.queue, html[data-theme="atelier"] .card.branch,
+html[data-theme="atelier"] .card.ev, html[data-theme="atelier"] .card.auto, html[data-theme="atelier"] .card.ads{
+  --acc:#1D4ED8; --tint:#EEF3FD; --accd:#1D4ED8;
+}
+html[data-theme="atelier"] .card-ic{ border-radius:10px; }
+html[data-theme="atelier"] details.acc > summary{
+  border:0; border-radius:18px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 20px 36px -30px rgba(10,20,36,.32);
+}
+html[data-theme="atelier"] details.acc > summary:hover{ border-color:transparent; box-shadow:0 2px 4px rgba(10,20,36,.04), 0 24px 40px -30px rgba(10,20,36,.36); }
+html[data-theme="atelier"] details.acc > summary .acc-ic{ background:#EEF3FD; color:#1D4ED8; border-radius:10px; }
+html[data-theme="atelier"] .q-item{ border-color:#EEF3F9; border-radius:14px; }
+html[data-theme="atelier"] .q-item:hover{ background:#FAFBFD; border-color:#DCE5F1; }
+html[data-theme="atelier"] .acc-body{ padding-top:4px; }
+
+/* 푸터 · 미세 텍스트 */
+html[data-theme="atelier"] .foot, html[data-theme="atelier"] .lb-fine{ color:#8A96A6; }
+
+@media print{
+  html[data-theme="atelier"] body{ background:#fff !important; }
+}
+
+/* KPI 숫자 반응형 — 모바일 2열에서도 '원' 단위까지 한 줄에 */
+@media (max-width:1023px){
+  html[data-theme="atelier"] .kpi-val{ font-size:26px; }
+  html[data-theme="atelier"] .kpi-val small{ font-size:13px; }
+}
+@media (max-width:640px){
+  html[data-theme="atelier"] .kpi-val{ font-size:21px; letter-spacing:-.045em; }
+  html[data-theme="atelier"] .kpi-val small{ font-size:11.5px; }
+}
+
+/* ── 공용 시트(홈 화면 추가 · 프로필/로그인) — 로열 사파이어 포인트 ── */
+html[data-theme="atelier"] .ps-eyebrow{ color:#163AA8; }
+html[data-theme="atelier"] .ps-eyebrow i{ background:#1D4ED8; }
+html[data-theme="atelier"] .ps-step b i{ background:#163AA8; }
+html[data-theme="atelier"] .ps-step em{ background:#EEF3FD; color:#0A1424; }
+html[data-theme="atelier"] .ps-ok{ background:#0A1424; }
+html[data-theme="atelier"] .lg-prof{ background:linear-gradient(135deg,#F1F5FE 0%,#F7F9FC 100%); border-color:#D6E0F5; }
+html[data-theme="atelier"] .lg-av{ background:linear-gradient(150deg,#5B86EE,#163AA8); box-shadow:0 6px 14px -8px rgba(22,58,168,.7); }
+html[data-theme="atelier"] .lg-m.magic .lg-mi{ background:#EEF3FD; color:#163AA8; }
+html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-color:#1D4ED8; }
+</style>
 </head>
 <body>
 
@@ -2030,14 +2266,14 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
   <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
   <header class="xbar" id="xbar" aria-label="상단 도구모음">
     <div class="xb-l">
-      <img class="xb-logo" src="apple-touch-icon.png?v=20261230bpsp02" alt="" width="28" height="28" decoding="async">
+      <img class="xb-logo" src="apple-touch-icon.png?v=20261231bpsatelier01" alt="" width="28" height="28" decoding="async">
       <span class="xb-name">인천 BPS 운영</span>
     </div>
     <div class="xb-r">
       <!-- 20261230-bpspolish02 · [내 자동화 ●] = master 전용 (기본 숨김 · 2027-01-12 Supabase role==="master" 시 자동 표시) -->
       <a class="xb-pill xb-auto" href="#automationCard" id="autoPill" data-role-only="master" hidden aria-label="내 자동화 신호등 보기"><span>내 자동화</span><i aria-hidden="true"></i></a>
       <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
-      <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (클래식 BPS ↔ 소프트 라이트)"><span id="themeShort">클래식</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">클래식 BPS</span></button>
+      <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (아틀리에 ↔ 클래식)"><span id="themeShort">아틀리에</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">아틀리에</span></button>
       <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
       <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
     </div>
@@ -2704,7 +2940,7 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
 (function(){
 'use strict';
 
-var BUILD = '20261230-bpspolish02';
+var BUILD = '20261231-bpsatelier01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -4564,15 +4800,23 @@ try{ history.replaceState(baseSnap(), ''); }catch(e){}
       location.replace(u.toString());
     }catch(e){ location.reload(); }
   }
+  function atTop(){
+    var se = document.scrollingElement || document.documentElement;
+    return (window.scrollY || window.pageYOffset || (se ? se.scrollTop : 0) || 0) <= 0;
+  }
+  function innerScrollTop(t){
+    var el = (t && t.closest) ? t.closest('.ps-sheet, .modal-scroll, .modal-sheet, .modal, .stock-body, .gs-res, .report-mask, .acc-body') : null;
+    return el ? el.scrollTop : 0;
+  }
   document.addEventListener('touchstart', function(e){
     if(loading || e.touches.length !== 1) return;
-    if(window.scrollY > 0) return;
+    if(!atTop()) return;
     if(isBlocked(e)) return;
     pulling = true; startY = e.touches[0].clientY; armed = false;
   }, {passive:true});
   document.addEventListener('touchmove', function(e){
     if(!pulling || loading) return;
-    if(window.scrollY > 0){ reset(); return; }
+    if(!atTop() || innerScrollTop(e.target) > 0){ reset(); return; }
     var dy = e.touches[0].clientY - startY;
     if(dy <= 4){ setState(false); armed = false; return; }
     var over = dy >= TH;
@@ -5056,29 +5300,30 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
   function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 
-  /* ── 테마 2종: 클래식 BPS(default · 딥네이비+코퍼) ↔ 소프트 라이트(#F7F8FA+화이트+코퍼) ── */
-  function normalizeTheme(t){ return t === 'soft' ? 'soft' : 'classic'; }
+  /* ── 테마 2종: 아틀리에(default · 인천 전시장 실사 + 블루 패밀리) ↔ 클래식(딥네이비+코퍼) ── */
+  function normalizeTheme(t){ return t === 'classic' ? 'classic' : 'atelier'; }
   function applyTheme(t, persist){
     t = normalizeTheme(t);
     root.setAttribute('data-theme', t);
     if (persist) store(THEME_KEY, t);
+    var isA = (t === 'atelier');
     var s = $('themeShort'), l = $('themeLong');
-    if (s) s.textContent = (t === 'soft') ? '라이트' : '클래식';
-    if (l) l.textContent = (t === 'soft') ? '소프트 라이트' : '클래식 BPS';
+    if (s) s.textContent = isA ? '아틀리에' : '클래식';
+    if (l) l.textContent = isA ? '아틀리에' : '클래식';
     var btn = $('themeBtn');
     if (btn){
-      btn.setAttribute('aria-label', (t === 'soft') ? '테마: 소프트 라이트 (누르면 클래식 BPS)' : '테마: 클래식 BPS (누르면 소프트 라이트)');
-      btn.setAttribute('aria-pressed', t === 'soft' ? 'true' : 'false');
+      btn.setAttribute('aria-label', isA ? '테마: 아틀리에 (누르면 클래식)' : '테마: 클래식 (누르면 아틀리에)');
+      btn.setAttribute('aria-pressed', isA ? 'true' : 'false');
     }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'soft' ? '#F7F8FA' : '#0B1F3A');
+    if (m) m.setAttribute('content', isA ? '#F8FAFC' : '#0B1F3A');
   }
   applyTheme(read(THEME_KEY), false);
   var themeBtn = $('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function(){
-    var next = normalizeTheme(read(THEME_KEY)) === 'soft' ? 'classic' : 'soft';
+    var next = normalizeTheme(read(THEME_KEY)) === 'atelier' ? 'classic' : 'atelier';
     applyTheme(next, true);
-    toast(next === 'soft' ? '소프트 라이트 테마로 바꿨어요' : '클래식 BPS 테마로 바꿨어요');
+    toast(next === 'atelier' ? '아틀리에 테마로 바꿨어요' : '클래식 테마로 바꿨어요');
   });
 
   /* ── 미니 토스트 ── */
@@ -5094,14 +5339,18 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   }
 
   /* ── 바텀시트 open/close ── */
+  function blurActive(){ try { if (document.activeElement && document.activeElement.blur && document.activeElement !== document.body) document.activeElement.blur(); } catch(e){} }
   function openSheet(el){
     if (!el) return;
+    blurActive();
     el.hidden = false;
     root.classList.add('ps-lock');
+    el.scrollTop = 0;
     requestAnimationFrame(function(){ el.classList.add('on'); });
   }
   function closeSheet(el){
     if (!el || el.hidden) return;
+    blurActive();
     el.classList.remove('on');
     root.classList.remove('ps-lock');
     setTimeout(function(){ el.hidden = true; }, 190);
