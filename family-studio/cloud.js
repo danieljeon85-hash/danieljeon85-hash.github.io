@@ -10,7 +10,7 @@
   var CLOUD_CONFIG = {
     url: 'https://bifbwpthwshxiozkxqkm.supabase.co',
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpZmJ3cHRod3NoeGlvemt4cWttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MTY3NTMsImV4cCI6MjExNDE5Mjc1M30.e4021uEVmgxGYxnGhqIWgktIbYnavjk2tPOareUOGK0',
-    googleOAuth: false  /* Supabase ▸ Authentication ▸ Providers ▸ Google 활성화 후 true 로 바꾸면 실제 구글 로그인으로 연결 */
+    googleOAuth: true  /* Google Cloud(Clipko 프로젝트) OAuth + Supabase Providers ▸ Google 활성화 완료 (2026-12-30) */
   };
 
   var LS_SESSION = 'clipko.cloud.session.v1';
