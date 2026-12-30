@@ -579,6 +579,10 @@
   let savedTimer = null;
   let crmFilter = 'all';
   let crmFormOpen = false;
+  let crmEditingMemoId = null;
+  let crmEditId = null;
+  let crmMemoFlashId = null;
+  let crmMemoFlashTimer = null;
 
   /* ───────── History back (마우스 뒤로가기 · 폰 스와이프 → 홈) ───────── */
   const HIST_KEY = 'fdp-tools';
@@ -3074,21 +3078,80 @@
       <button class="crm-chip ${s.key}" type="button" data-crm-filter="${s.key}" aria-pressed="${crmFilter === s.key ? 'true' : 'false'}">${escapeHtml(s.label)}<span class="crm-chip-count">${counts[s.key]}</span></button>`).join('');
   }
 
-  function renderCrmList() {
-    if (!els.crmList) return;
-    const all = state.crmCustomers || [];
-    const shown = crmFilter === 'all' ? all.slice() : all.filter((c) => c.stage === crmFilter);
-    if (els.crmListTitle) els.crmListTitle.textContent = crmFilter === 'all' ? '전체 고객' : `${crmStageMeta(crmFilter).label} 고객`;
-    if (els.crmListCount) els.crmListCount.textContent = `${shown.length}명`;
-    if (!shown.length) {
-      els.crmList.innerHTML = '<div class="crm-empty">이 단계의 고객이 없습니다. + 고객 추가로 등록해 보세요.</div>';
-      return;
+  function crmMemoLabel(c) {
+    return c.stage === 'lost' ? '해약·이탈 사유' : '메모';
+  }
+
+  function crmCardEditHtml(c) {
+    const id = escapeHtml(c.id);
+    const chanceOpts = ['high', 'mid', 'low'].map((k) => `<option value="${k}"${c.chance === k ? ' selected' : ''}>${CRM_CHANCE_LABEL[k]}</option>`).join('');
+    return `
+        <form class="crm-card crm-card-edit" data-crm-edit-form="${id}" data-crm-stage="${escapeHtml(c.stage)}" novalidate>
+          <div class="crm-edit-head">
+            <strong>고객 정보 수정${c.sample ? ' <span class="crm-sample">샘플</span>' : ''}</strong>
+            <span class="crm-edit-sub">이 기기에 저장</span>
+          </div>
+          <div class="field-grid crm-fields">
+            <label class="field">
+              <span>이름</span>
+              <input type="text" data-crm-edit-field="name" maxlength="30" value="${escapeHtml(c.name)}" placeholder="예: 김민준" autocomplete="off" enterkeyhint="next">
+            </label>
+            <label class="field">
+              <span>전화번호</span>
+              <input type="tel" inputmode="tel" data-crm-edit-field="phone" maxlength="20" value="${escapeHtml(c.phone || '')}" placeholder="예: 010-0000-0000" autocomplete="off">
+            </label>
+            <label class="field full">
+              <span>관심 차종</span>
+              <input type="text" data-crm-edit-field="model" maxlength="60" value="${escapeHtml(c.model || '')}" placeholder="예: BMW 520i M 스포츠" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>가능성</span>
+              <select data-crm-edit-field="chance">${chanceOpts}</select>
+            </label>
+            <label class="field crm-edit-date">
+              <span>최근 연락일</span>
+              <input type="date" data-crm-edit-field="lastContact" value="${escapeHtml(c.lastContact || '')}">
+            </label>
+            <label class="field full">
+              <span>메모 · 해약·이탈 사유</span>
+              <textarea data-crm-edit-field="memo" rows="2" maxlength="300" placeholder="예: 주말 시승 예약 · 해약 시 사유">${escapeHtml(c.memo || '')}</textarea>
+            </label>
+          </div>
+          <div class="crm-form-actions">
+            <button class="ghost-btn" type="button" data-crm-edit-cancel="${id}">취소</button>
+            <button class="primary-btn" type="submit">저장</button>
+          </div>
+        </form>`;
+  }
+
+  function crmCardHtml(c) {
+    const meta = crmStageMeta(c.stage);
+    const chanceLabel = CRM_CHANCE_LABEL[c.chance] || '중';
+    const id = escapeHtml(c.id);
+    const label = crmMemoLabel(c);
+    const memoClass = c.stage === 'lost' ? ' reason' : '';
+    let memoHtml;
+    if (crmEditingMemoId === c.id) {
+      memoHtml = `
+          <div class="crm-memo-edit${memoClass}" data-crm-memo-editor="${id}">
+            <label class="crm-memo-edit-label" for="crmMemoInline-${id}">${label}<em>✎ 메모 수정 중</em></label>
+            <textarea class="crm-memo-input" id="crmMemoInline-${id}" data-crm-memo-input="${id}" rows="2" maxlength="300" placeholder="메모를 입력하세요 (예: 주말 시승 예약 · 배우자와 재방문)">${escapeHtml(c.memo || '')}</textarea>
+            <div class="crm-memo-actions">
+              <span class="crm-memo-tip">고친 뒤 저장을 눌러 주세요</span>
+              <button class="crm-memo-cancel" type="button" data-crm-memo-cancel="${id}">취소</button>
+              <button class="crm-memo-save" type="button" data-crm-memo-save="${id}">저장</button>
+            </div>
+          </div>`;
+    } else {
+      const saved = crmMemoFlashId === c.id;
+      memoHtml = `
+          <button class="crm-memo crm-memo-tap${memoClass}${c.memo ? '' : ' is-empty'}${saved ? ' is-saved' : ''}" type="button" data-crm-memo-edit="${id}" aria-label="${escapeHtml(c.name)} ${label} 수정">
+            <span class="crm-memo-head">${label}<em class="crm-memo-hint">${saved ? '저장됨 ✓' : '✎ 메모 수정'}</em></span>
+            <span class="crm-memo-text">${c.memo ? escapeHtml(c.memo) : '탭해서 메모를 입력하세요'}</span>
+          </button>`;
     }
-    els.crmList.innerHTML = shown.map((c) => {
-      const meta = crmStageMeta(c.stage);
-      const chanceLabel = CRM_CHANCE_LABEL[c.chance] || '중';
-      return `
-        <article class="crm-card" data-crm-id="${escapeHtml(c.id)}" data-crm-stage="${escapeHtml(c.stage)}">
+    return `
+        <article class="crm-card" data-crm-id="${id}" data-crm-stage="${escapeHtml(c.stage)}">
           <div class="crm-card-top">
             <div class="crm-id">
               <strong class="crm-name">${escapeHtml(c.name)}${c.sample ? ' <span class="crm-sample">샘플</span>' : ''}</strong>
@@ -3101,18 +3164,125 @@
             <div><dt>가능성</dt><dd><span class="crm-chance ${escapeHtml(c.chance)}">${escapeHtml(chanceLabel)}</span></dd></div>
             <div><dt>최근 연락</dt><dd>${escapeHtml(c.lastContact || '—')}</dd></div>
           </dl>
-          ${c.memo ? `<p class="crm-memo${c.stage === 'lost' ? ' reason' : ''}"><span>${c.stage === 'lost' ? '해약·이탈 사유' : '메모'}</span>${escapeHtml(c.memo)}</p>` : ''}
+          ${memoHtml}
           <div class="crm-card-foot">
             <label class="crm-stage-edit">
               <span>단계 변경</span>
-              <select data-crm-stage-set="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)} 단계 변경">
+              <select data-crm-stage-set="${id}" aria-label="${escapeHtml(c.name)} 단계 변경">
                 ${CRM_STAGES.map((s) => `<option value="${s.key}"${s.key === c.stage ? ' selected' : ''}>${escapeHtml(s.label)}</option>`).join('')}
               </select>
             </label>
-            <button class="crm-del" type="button" data-crm-del="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)} 삭제">삭제</button>
+            <div class="crm-card-actions">
+              <button class="crm-edit-btn" type="button" data-crm-edit="${id}" aria-label="${escapeHtml(c.name)} 정보 수정">✎ 수정</button>
+              <button class="crm-del" type="button" data-crm-del="${id}" aria-label="${escapeHtml(c.name)} 삭제">삭제</button>
+            </div>
           </div>
         </article>`;
-    }).join('');
+  }
+
+  function renderCrmList() {
+    if (!els.crmList) return;
+    const all = state.crmCustomers || [];
+    const shown = crmFilter === 'all' ? all.slice() : all.filter((c) => c.stage === crmFilter);
+    if (els.crmListTitle) els.crmListTitle.textContent = crmFilter === 'all' ? '전체 고객' : `${crmStageMeta(crmFilter).label} 고객`;
+    if (els.crmListCount) els.crmListCount.textContent = `${shown.length}명`;
+    if (!shown.length) {
+      els.crmList.innerHTML = '<div class="crm-empty">이 단계의 고객이 없습니다. + 고객 추가로 등록해 보세요.</div>';
+      return;
+    }
+    els.crmList.innerHTML = shown.map((c) => c.id === crmEditId ? crmCardEditHtml(c) : crmCardHtml(c)).join('');
+  }
+
+  function flashCrmMemoSaved(id) {
+    crmMemoFlashId = id;
+    if (crmMemoFlashTimer) window.clearTimeout(crmMemoFlashTimer);
+    crmMemoFlashTimer = window.setTimeout(() => {
+      crmMemoFlashTimer = null;
+      if (crmMemoFlashId === id) {
+        crmMemoFlashId = null;
+        renderCrmList();
+      }
+    }, 1900);
+  }
+
+  function startCrmMemoEdit(id) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    if (!c) return;
+    crmEditId = null;
+    crmMemoFlashId = null;
+    if (crmMemoFlashTimer) { window.clearTimeout(crmMemoFlashTimer); crmMemoFlashTimer = null; }
+    crmEditingMemoId = id;
+    renderCrmList();
+    const ta = els.crmList ? els.crmList.querySelector('[data-crm-memo-input]') : null;
+    if (ta) {
+      try {
+        ta.focus({ preventScroll: true });
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      } catch (e) { /* noop */ }
+      try { ta.scrollIntoView({ block: 'nearest' }); } catch (e) { /* noop */ }
+    }
+  }
+
+  function cancelCrmMemoEdit() {
+    if (crmEditingMemoId == null) return;
+    crmEditingMemoId = null;
+    renderCrmList();
+  }
+
+  function saveCrmMemoInline(id) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    const ta = els.crmList ? els.crmList.querySelector('[data-crm-memo-input]') : null;
+    crmEditingMemoId = null;
+    if (!c || !ta) { renderCrmList(); return; }
+    const next = String(ta.value || '').replace(/\r/g, '').trim().slice(0, 300);
+    if (next !== (c.memo || '')) {
+      c.memo = next;
+      saveState();
+    }
+    flashCrmMemoSaved(id);
+    renderCrmList();
+  }
+
+  function startCrmEdit(id) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    if (!c) return;
+    crmEditingMemoId = null;
+    crmMemoFlashId = null;
+    if (crmMemoFlashTimer) { window.clearTimeout(crmMemoFlashTimer); crmMemoFlashTimer = null; }
+    crmFormOpen = false;
+    crmEditId = id;
+    renderCrm();
+    const form = els.crmList ? els.crmList.querySelector('[data-crm-edit-form]') : null;
+    if (form) { try { form.scrollIntoView({ block: 'nearest' }); } catch (e) { /* noop */ } }
+  }
+
+  function saveCrmEdit(id) {
+    const c = (state.crmCustomers || []).find((it) => it.id === id);
+    const form = els.crmList ? els.crmList.querySelector('[data-crm-edit-form]') : null;
+    if (!c || !form) { crmEditId = null; renderCrmList(); return; }
+    const fieldVal = (k) => { const el = form.querySelector(`[data-crm-edit-field="${k}"]`); return el ? el.value : ''; };
+    const name = String(fieldVal('name') || '').trim().slice(0, 30);
+    if (!name) {
+      showToast('고객 이름을 입력해 주세요');
+      const nameEl = form.querySelector('[data-crm-edit-field="name"]');
+      if (nameEl) nameEl.focus();
+      return;
+    }
+    const updated = cleanCrmCustomer({
+      ...c,
+      name,
+      phone: fieldVal('phone'),
+      model: fieldVal('model'),
+      chance: fieldVal('chance'),
+      lastContact: fieldVal('lastContact'),
+      memo: String(fieldVal('memo') || '').replace(/\r/g, '')
+    });
+    if (!updated) return;
+    state.crmCustomers = (state.crmCustomers || []).map((it) => (it.id === id ? updated : it));
+    saveState();
+    crmEditId = null;
+    renderCrm();
+    showToast(`${updated.name} 고객 정보를 수정했어요`);
   }
 
   function renderCrm() {
@@ -3126,6 +3296,10 @@
   function openCrmModal() {
     if (currentModal === 'crm') return;
     crmFormOpen = false;
+    crmEditingMemoId = null;
+    crmEditId = null;
+    crmMemoFlashId = null;
+    if (crmMemoFlashTimer) { window.clearTimeout(crmMemoFlashTimer); crmMemoFlashTimer = null; }
     withoutHist(() => setModal('crm'));
     pushHist();
   }
@@ -3137,12 +3311,19 @@
       return;
     }
     crmFormOpen = false;
+    crmEditingMemoId = null;
+    crmEditId = null;
     withoutHist(() => setModal(null));
     replaceHist();
   }
 
   function setCrmFormOpen(open) {
     crmFormOpen = !!open;
+    if (crmFormOpen) {
+      crmEditingMemoId = null;
+      crmEditId = null;
+      renderCrmList();
+    }
     if (els.crmForm) els.crmForm.hidden = !crmFormOpen;
     if (els.crmAddToggle) els.crmAddToggle.setAttribute('aria-expanded', crmFormOpen ? 'true' : 'false');
     if (crmFormOpen) {
@@ -3195,6 +3376,8 @@
   function deleteCrmCustomer(id) {
     const c = (state.crmCustomers || []).find((it) => it.id === id);
     state.crmCustomers = (state.crmCustomers || []).filter((it) => it.id !== id);
+    if (crmEditingMemoId === id) crmEditingMemoId = null;
+    if (crmEditId === id) crmEditId = null;
     saveState();
     renderCrm();
     showToast(c ? `${c.name} 고객을 삭제했어요` : '고객을 삭제했어요');
@@ -3880,18 +4063,47 @@
         if (!chip) return;
         const key = chip.dataset.crmFilter;
         crmFilter = crmFilter === key ? 'all' : key;
+        crmEditingMemoId = null;
+        crmEditId = null;
         renderCrmChips();
         renderCrmList();
       });
     }
     if (els.crmList) {
       els.crmList.addEventListener('click', (event) => {
+        const memoEdit = event.target.closest('[data-crm-memo-edit]');
+        if (memoEdit) { startCrmMemoEdit(memoEdit.dataset.crmMemoEdit); return; }
+        const memoSave = event.target.closest('[data-crm-memo-save]');
+        if (memoSave) { saveCrmMemoInline(memoSave.dataset.crmMemoSave); return; }
+        const memoCancel = event.target.closest('[data-crm-memo-cancel]');
+        if (memoCancel) { cancelCrmMemoEdit(); return; }
+        const editBtn = event.target.closest('[data-crm-edit]');
+        if (editBtn) { startCrmEdit(editBtn.dataset.crmEdit); return; }
+        const editCancel = event.target.closest('[data-crm-edit-cancel]');
+        if (editCancel) { crmEditId = null; renderCrmList(); return; }
         const del = event.target.closest('[data-crm-del]');
         if (del) deleteCrmCustomer(del.dataset.crmDel);
       });
       els.crmList.addEventListener('change', (event) => {
         const sel = event.target.closest('[data-crm-stage-set]');
         if (sel) updateCrmStage(sel.dataset.crmStageSet, sel.value);
+      });
+      els.crmList.addEventListener('submit', (event) => {
+        const form = event.target.closest('[data-crm-edit-form]');
+        if (!form) return;
+        event.preventDefault();
+        saveCrmEdit(form.dataset.crmEditForm);
+      });
+      els.crmList.addEventListener('keydown', (event) => {
+        const ta = event.target && event.target.closest ? event.target.closest('[data-crm-memo-input]') : null;
+        if (!ta) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          cancelCrmMemoEdit();
+        } else if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+          event.preventDefault();
+          saveCrmMemoInline(ta.dataset.crmMemoInput);
+        }
       });
     }
     if (els.crmAddToggle) {

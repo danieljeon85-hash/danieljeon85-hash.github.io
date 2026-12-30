@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsatelier01" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsatelier02" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231bpsatelier01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpsatelier01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpsatelier01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpsatelier01">
+<link rel="manifest" href="manifest.webmanifest?v=20261231bpsatelier02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpsatelier02">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpsatelier02">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpsatelier02">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231bpsatelier01">
+<link rel="stylesheet" href="styles.css?v=20261231bpsatelier02">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -1140,7 +1140,7 @@ html[data-theme="soft"] .ugx-card{ border-top-color:#C0763F; }
 
 <style id="atelier-20261231-common">
 /* ═══════════════════════════════════════════════════════════════════════════
-   20261231-bpsatelier01 · 공통 폴리시 (bps-tools + bps-exec 양쪽 동일 주입)
+   20261231-bpsatelier02 · 공통 폴리시 (bps-tools + bps-exec 양쪽 동일 주입)
    ① iOS Safari 자동 확대 차단 — 모든 입력칸 16px !important (#53327)
    ② 프로필·로그인 모달 좌측 잘림 수정 — 중앙 정렬 + 좌우 12px 안전 여백 (#53327)
    ③ 실크한 iOS 관성 스크롤 — 스크롤 컨테이너 터치 최적화 (#53260)
@@ -1168,7 +1168,7 @@ body{ touch-action:pan-y; overscroll-behavior-y:contain; }
 </style>
 <style id="atelier-20261231-tools">
 /* ═══════════════════════════════════════════════════════════════════════════
-   20261231-bpsatelier01 · B안 · My BMW Atelier — 인천 BPS 데스크 (bps-tools)
+   20261231-bpsatelier02 · B안 · My BMW Atelier — 인천 BPS 데스크 (bps-tools)
    실사 전시장 외관이 펄 화이트(#F8FAFC)로 페이드되는 풀블리드 히어로 ·
    무테두리 쇼룸 타일 + 소프트 앰비언트 섀도 · 잉크 대형 숫자 · BMW 아주르(#2563EB)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1502,7 +1502,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
     <header class="appbar">
       <div class="appbar-in">
         <button class="brand" type="button" data-view="home" aria-label="홈으로 이동">
-          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=20261231bpsatelier01" alt="" width="33" height="33" decoding="async"></span>
+          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=20261231bpsatelier02" alt="" width="33" height="33" decoding="async"></span>
           <span class="brand-copy">
             <span class="brand-name">인천 BPS 데스크</span>
             <span class="brand-sub">INCHEON BPS</span>
@@ -1570,6 +1570,34 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
           <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
         </button>
       </div>
+
+      <!-- 20261231 · master 전용 원탭 바로가기 (전영진 · 과장 로그인에서만 노출 · 기본 hidden · 일반 직원 0%) -->
+      <section class="mstrip" id="masterStrip" data-role-only="master" hidden aria-labelledby="mstripTitle">
+        <div class="mstrip-head">
+          <span class="mstrip-badge" aria-hidden="true">M</span>
+          <div class="mstrip-ht">
+            <span class="eyebrow">MASTER ONLY · 전영진 과장</span>
+            <h2 id="mstripTitle">마스터 바로가기</h2>
+          </div>
+        </div>
+        <nav class="mstrip-links" aria-label="마스터 원탭 바로가기">
+          <a class="mstrip-link is-new" href="https://danieljeon85-hash.github.io/bps/new/" target="_blank" rel="noopener">
+            <span class="mstrip-top"><span class="mstrip-no">01</span><span class="mstrip-go" aria-hidden="true">→</span></span>
+            <span class="mstrip-name">신차직원용</span>
+            <span class="mstrip-sub">신차 접수 · 트레이드인</span>
+          </a>
+          <a class="mstrip-link is-exec" href="https://danieljeon85-hash.github.io/bps-exec/" target="_blank" rel="noopener">
+            <span class="mstrip-top"><span class="mstrip-no">02</span><span class="mstrip-go" aria-hidden="true">→</span></span>
+            <span class="mstrip-name">운영 현황</span>
+            <span class="mstrip-sub">관리자용 대시보드</span>
+          </a>
+          <a class="mstrip-link is-portal" href="https://danieljeon85-hash.github.io/bps-exec/#portal" target="_blank" rel="noopener">
+            <span class="mstrip-top"><span class="mstrip-no">03</span><span class="mstrip-go" aria-hidden="true">→</span></span>
+            <span class="mstrip-name">파트너 포털</span>
+            <span class="mstrip-sub">매입 · 판매 · 케어 3기둥</span>
+          </a>
+        </nav>
+      </section>
 
       <!-- 20261230-bpspolish02 · 사용 가이드 — 히어로 배너 [열기 →] 인라인 펼침 (배너 바로 아래 · 기본 접힘) -->
       <div class="ugx" id="userGuide" aria-hidden="true" hidden>
@@ -2696,10 +2724,19 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
       </div>
       <button type="button" class="lg-save" id="profSave">프로필 저장</button>
     </div>
+    <!-- 20261231 · master(전영진 · 과장) 전용 바로가기 · 기본 hidden -->
+    <div class="lg-master" id="authMasterLinks" data-role-only="master" hidden>
+      <div class="lg-edit-h">마스터 바로가기 (전영진 · 과장 전용)</div>
+      <div class="lg-master-links">
+        <a class="lg-m-link" href="https://danieljeon85-hash.github.io/bps/new/" target="_blank" rel="noopener">신차직원용 <b aria-hidden="true">→</b></a>
+        <a class="lg-m-link" href="https://danieljeon85-hash.github.io/bps-exec/" target="_blank" rel="noopener">운영 현황 <b aria-hidden="true">→</b></a>
+        <a class="lg-m-link" href="https://danieljeon85-hash.github.io/bps-exec/#portal" target="_blank" rel="noopener">파트너 포털 <b aria-hidden="true">→</b></a>
+      </div>
+    </div>
   </div>
 </div>
 
-<script src="app.js?v=20261231bpsatelier01"></script>
+<script src="app.js?v=20261231bpsatelier02"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -2738,7 +2775,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpsatelier01';
+  var BUILD = '20261231-bpsatelier02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -3334,6 +3371,64 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
     if (e.key === 'Escape' && isOpen) collapse();
   });
   paint(false);
+})();
+</script>
+
+<script id="bps-master-gate-20261231">
+/* ═══════════════════════════════════════════════════════════════════
+   20261231 · master 전용 UI 게이트 (인천 BPS 데스크)
+   · [data-role-only="master"] 요소(마스터 바로가기 · 프로필 시트 내 바로가기)는
+     기본 public → hidden. 일반 직원·로그아웃 화면에서는 100% 보이지 않는다.
+   · master 판정(이 기기 저장 프로필 기준):
+       - localStorage 'fdp:profile:v1' = { name:'전영진', role:'과장' }  (또는 role 'master' / '마스터')
+       - 또는 localStorage 'fdp:access:v1' === 'master' (2027-01-12 Supabase role 저장 자리)
+       - 또는 window.BPS_ROLE_GATE.applyRole('master') 직접 호출
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var PROF_KEY = 'fdp:profile:v1';
+  var ACCESS_KEY = 'fdp:access:v1';
+  var MASTER_NAME = '전영진';
+  var forced = null;
+  function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function isMasterStorage(){
+    try {
+      if (read(ACCESS_KEY) === 'master') return true;
+      var p = JSON.parse(read(PROF_KEY) || 'null');
+      if (!p || typeof p !== 'object') return false;
+      var name = String(p.name || '').trim();
+      var role = String(p.role || '').trim();
+      var rl = role.toLowerCase();
+      if (rl === 'master' || role === '마스터') return true;
+      return name === MASTER_NAME && role === '과장';
+    } catch(e){ return false; }
+  }
+  function isMaster(){ return forced !== null ? forced : isMasterStorage(); }
+  function paint(isM){
+    var nodes = document.querySelectorAll('[data-role-only="master"]');
+    Array.prototype.forEach.call(nodes, function(el){
+      if (isM) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+    });
+    document.documentElement.setAttribute('data-access', isM ? 'master' : 'public');
+    window.BPS_ROLE_GATE.role = isM ? 'master' : 'public';
+  }
+  function refresh(){ var m = isMaster(); paint(m); return m; }
+  window.BPS_ROLE_GATE = {
+    role: 'public',
+    isMaster: isMaster,
+    refresh: refresh,
+    applyRole: function(role){ forced = (role === 'master'); paint(forced); }
+  };
+  refresh();
+  /* 프로필 저장 직후 · 프로필 시트 열릴 때 다시 판정 */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('#profSave, #profBtn')) setTimeout(refresh, 0);
+  }, true);
+  window.addEventListener('storage', function(e){
+    if (!e.key || e.key === PROF_KEY || e.key === ACCESS_KEY) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
 })();
 </script>
 
