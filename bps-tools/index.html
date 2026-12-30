@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clean03">
+<html lang="ko" data-build="20261230-clean04">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -617,6 +617,59 @@ html{ overscroll-behavior-y:contain; }
 }
 </style>
 
+<style id="lcbar-copper-20261230clean04">
+/* ══════ lcBar 3안 · 코퍼 포인트 (20261230 clean04) ══════ */
+#lcBar.lc-bar{
+  height:58px; padding:0 22px; gap:0; border-top:0; border-radius:0;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  letter-spacing:-.02em;
+}
+#lcBar .lc-dot, #lcBar .lc-sep{ display:none; }
+#lcBar .lc-badge{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  white-space:nowrap; line-height:1; letter-spacing:-.01em;
+}
+#lcBar .lc-title{
+  flex:none; margin-left:10px; font-size:16px; font-weight:800;
+  letter-spacing:-.025em; white-space:nowrap; line-height:1;
+}
+#lcBar .lc-desc{
+  min-width:0; margin-left:12px; font-size:12.5px; font-weight:600;
+  letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#lcBar .lc-desc-short{ display:none; }
+#lcBar .lc-go{
+  margin-left:auto; flex:none; display:inline-flex; align-items:center; justify-content:center;
+  gap:5px; height:36px; padding:0 16px; border-radius:999px;
+  font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; line-height:1;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+#lcBar .lc-go .ico{ width:14px; height:14px; transition:transform .16s; }
+#lcBar:hover .lc-go .ico{ transform:translateX(2px); }
+#lcBar:focus-visible{ outline:2px solid #fff; outline-offset:-4px; }
+@media (min-width:1024px){ #lcBar.lc-bar{ padding:0 26px; } }
+@media (max-width:767px){
+  #lcBar.lc-bar{ height:56px; padding:0 12px 0 14px; }
+  #lcBar .lc-badge{ font-size:10.5px; padding:4px 8px; }
+  #lcBar .lc-title{ margin-left:8px; font-size:15px; letter-spacing:-.03em; }
+  #lcBar .lc-desc{ display:none; }
+  #lcBar .lc-desc-short{ display:none; }
+  #lcBar .lc-go{ height:34px; padding:0 13px; font-size:12.5px; gap:4px; }
+  #lcBar .lc-go .ico{ width:13px; height:13px; }
+}
+
+/* ── 3안 · 코퍼/앰버 포인트 (MY STOCK 톤 연동 · 프리미엄 딜러 무드) ── */
+#lcBar.lc-bar{
+  background:#0F1B2E;
+  border-top:2px solid #E88B4D;
+}
+#lcBar.lc-bar:hover{ background:#15263F; }
+#lcBar .lc-badge{ background:#E88B4D; color:#1B1207; font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; }
+#lcBar .lc-title{ color:#fff; }
+#lcBar .lc-desc{ color:#B8C4D6; }
+#lcBar .lc-go{ background:#E88B4D; color:#1B1207; box-shadow:0 8px 18px -8px rgba(0,0,0,.60); }
+</style>
+
 </head>
 <body>
 
@@ -706,9 +759,8 @@ html{ overscroll-behavior-y:contain; }
         <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
         <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
         <a class="lc-bar lc-a-bar" id="lcBar" href="../bps/lifecycle/" aria-label="10단계 라이프사이클 — 계약·출고·성향 태그·CR·사고·FAQ 데스크 열기">
-          <span class="lc-dot" aria-hidden="true"></span>
+          <span class="lc-badge" aria-hidden="true">실무 가이드</span>
           <span class="lc-title">10단계 라이프사이클</span>
-          <span class="lc-sep" aria-hidden="true"></span>
           <span class="lc-desc lc-desc-full">계약 · 출고 · 성향 태그 · CR · 사고 · FAQ</span>
           <span class="lc-desc-short">계약·출고·CR·사고·FAQ</span>
           <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
@@ -1758,7 +1810,7 @@ html{ overscroll-behavior-y:contain; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261230-clean03';
+  var BUILD = '20261230-clean04';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
