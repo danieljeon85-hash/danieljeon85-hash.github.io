@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz11" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz12" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz11">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz11">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz12">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz12">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -31,9 +31,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz11">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz11">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz11">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz12">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz12">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz12">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -508,6 +508,54 @@ input,select{font-family:inherit;}
 .price-cta{margin-top:38px;text-align:center;}
 .pnote{margin:26px auto 0;max-width:920px;text-align:center;font-size:12px;color:var(--faint);line-height:1.8;letter-spacing:-.005em;}
 
+/* ══════════ PRICING · 모바일 B안 (≤760px 전용 · 1탭 세그먼트 + 연한 슬레이트 네이비 Pro 카드) ══════════ */
+.mplan{display:none;}
+.mp-seg{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:999px;background:#EEE9E2;border:1px solid #E6DFD6;}
+.mp-tab{height:40px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;font-size:13px;font-weight:700;color:#857C72;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:background .22s,color .22s,box-shadow .22s;}
+.mp-tab .st{font-size:11px;color:var(--apricot);line-height:1;}
+.mp-tab.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 6px 14px -6px rgba(70,45,25,.38),0 1px 2px rgba(70,45,25,.08);}
+.mp-card{position:relative;margin-top:14px;border-radius:28px;padding:18px 20px 20px;overflow:hidden;text-align:left;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 22px 40px -30px rgba(70,45,25,.32),0 2px 6px rgba(70,45,25,.05);}
+.mp-card.pro{background:linear-gradient(155deg,#243247 0%,#2D3E55 55%,#1E2B3E 100%);border:0;color:#fff;box-shadow:0 30px 54px -30px rgba(30,43,62,.6),0 12px 22px -16px rgba(30,43,62,.34);}
+.mp-card.pro::before{content:'';position:absolute;inset:0;background:radial-gradient(78% 62% at 100% -4%,rgba(150,178,222,.18) 0%,rgba(150,178,222,0) 68%);pointer-events:none;}
+.mp-card.pro::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none;}
+.mp-card > *{position:relative;z-index:1;}
+@keyframes mpIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+.mp-card:not([hidden]){animation:mpIn .22s cubic-bezier(.2,.75,.3,1);}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;}
+.mp-rec{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 10px;border-radius:999px;background:var(--apricot);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
+.mp-found{font-size:10.5px;font-weight:600;letter-spacing:-.005em;color:var(--faint);white-space:nowrap;}
+.pro .mp-found{color:rgba(255,255,255,.72);}
+.mp-nm{margin-top:14px;display:flex;align-items:center;gap:7px;}
+.mp-dot{width:7px;height:7px;border-radius:50%;background:var(--apricot);flex:none;}
+.mp-nm b{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.1;}
+.mp-nm span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:-.01em;margin-left:2px;}
+.pro .mp-nm span{color:rgba(255,255,255,.72);}
+.mp-was{margin-top:9px;font-size:13px;font-weight:500;color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px;letter-spacing:-.01em;line-height:1.1;}
+.pro .mp-was{color:rgba(255,255,255,.6);}
+.mp-price{display:flex;align-items:baseline;gap:5px;white-space:nowrap;}
+.mp-price b{font-size:50px;font-weight:800;letter-spacing:-.055em;line-height:1.02;color:var(--ink);font-variant-numeric:tabular-nums;}
+.mp-price i{font-style:normal;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:-.01em;}
+.pro .mp-price b{color:#fff;}
+.pro .mp-price i{color:rgba(255,255,255,.74);}
+.mp-desc{margin-top:9px;font-size:13px;line-height:1.45;color:var(--ink2);letter-spacing:-.015em;font-weight:500;}
+.pro .mp-desc{color:rgba(255,255,255,.88);}
+.mp-feat{list-style:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:9px 8px;}
+.pro .mp-feat{border-top-color:rgba(255,255,255,.15);}
+.mp-feat li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.015em;white-space:nowrap;}
+.mp-feat li svg{width:13px;height:13px;flex:none;color:var(--apricot);}
+.pro .mp-feat li{color:rgba(255,255,255,.94);}
+.mp-cta{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:9px;height:54px;border-radius:999px;background:var(--ink);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;transition:background .15s,transform .15s;}
+.mp-cta span{color:var(--apricot);font-weight:600;font-size:16px;transition:transform .2s;}
+.mp-cta:hover{background:#000;}
+.mp-cta:hover span{transform:translateX(3px);}
+.mp-cta:active{transform:scale(.98);}
+.pro .mp-cta{background:linear-gradient(180deg,#FF8255 0%,#EF6031 100%);box-shadow:0 10px 20px -12px rgba(255,122,77,.45),inset 0 1px 0 rgba(255,255,255,.28);}
+.pro .mp-cta:hover{background:linear-gradient(180deg,#FF8A5F 0%,#F06638 100%);}
+.pro .mp-cta span{color:#fff;}
+.mp-bline{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.015em;white-space:nowrap;}
+.mp-bline i{width:3px;height:3px;border-radius:50%;background:var(--apricot);display:inline-block;flex:none;}
+.mp-note{margin-top:10px;text-align:center;font-size:11px;color:var(--faint);line-height:1.65;letter-spacing:-.005em;}
+
 /* ══════════ GUIDE (collapsible) ══════════ */
 .guide-wrap{padding:84px var(--pad) 0;}
 .guide{max-width:1200px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:84px;}
@@ -665,18 +713,12 @@ input,select{font-family:inherit;}
   .stat b small{font-size:11px;}
   .stat span{font-size:10.5px;line-height:1.4;}
   .fn{font-size:11px;}
-  .price{padding:72px var(--pad) 0;}
+  .after{padding-bottom:52px;}
+  .price{padding:20px var(--pad) 0;}
   .price h2{font-size:27px;}
   .price .psub{font-size:13.5px;}
-  .cols{grid-template-columns:1fr;margin-top:30px;}
-  .col{padding:26px 2px 28px;}
-  .col + .col{border-left:0;border-top:1px solid var(--line);}
-  .nm{font-size:22px;}
-  .pprice b{font-size:42px;}
-  .pdesc{font-size:14px;}
-  .pfeats li{font-size:13.5px;}
-  .price-cta{margin-top:28px;}
-  .pnote{font-size:11px;text-align:left;}
+  .cols,.price-cta,.pnote{display:none;}
+  .mplan{display:block;}
   .guide-wrap{padding:64px var(--pad) 0;}
   .g-t{font-size:16px;}
   .g-t small{font-size:12px;}
@@ -724,7 +766,7 @@ input,select{font-family:inherit;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz11" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz12" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -889,7 +931,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz11" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz12" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -996,6 +1038,58 @@ input,select{font-family:inherit;}
   <p class="eyebrow">Pricing — founding member</p>
   <h2>세 가지 요금. 약정 없음.</h2>
   <p class="psub">초기 100명 창립 멤버 평생 특별가.</p>
+  <!-- 모바일 B안 · 1탭 세그먼트 + 연한 슬레이트 네이비 Pro 카드 (≤760px 전용 · PC는 아래 3열 .cols 그대로) -->
+  <div class="mplan" id="mPlan">
+    <div class="mp-seg" role="tablist" aria-label="요금제 선택">
+      <button class="mp-tab" type="button" role="tab" id="mpTabStarter" aria-controls="mpStarter" aria-selected="false" tabindex="-1">Starter</button>
+      <button class="mp-tab on" type="button" role="tab" id="mpTabPro" aria-controls="mpPro" aria-selected="true" tabindex="0"><span class="st" aria-hidden="true">★</span>Pro</button>
+      <button class="mp-tab" type="button" role="tab" id="mpTabBiz" aria-controls="mpBiz" aria-selected="false" tabindex="-1">Business</button>
+    </div>
+    <article class="mp-card" id="mpStarter" role="tabpanel" aria-labelledby="mpTabStarter" hidden>
+      <div class="mp-top"><span class="mp-found">창립 멤버 · 초기 100명</span></div>
+      <div class="mp-nm"><i class="mp-dot"></i><b>Starter</b><span>3채널 라이트</span></div>
+      <p class="mp-was">월 39,000</p>
+      <div class="mp-price"><b>29,000</b><i>원 / 월</i></div>
+      <p class="mp-desc">월 12세트 · 주 3회 리듬 · 3채널</p>
+      <ul class="mp-feat">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3채널 선택 발행</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI 문구·해시태그</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>자동 프라이버시 쉴드</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3개월 약정 없음</li>
+      </ul>
+      <a class="mp-cta" href="#demo" data-goto-demo>무료 데모 시작하기 <span>→</span></a>
+    </article>
+    <article class="mp-card pro" id="mpPro" role="tabpanel" aria-labelledby="mpTabPro">
+      <div class="mp-top"><span class="mp-rec">★ 추천</span><span class="mp-found">창립 멤버 · 초기 100명</span></div>
+      <div class="mp-nm"><i class="mp-dot"></i><b>Pro</b><span>5채널 풀세트</span></div>
+      <p class="mp-was">월 79,000</p>
+      <div class="mp-price"><b>59,000</b><i>원 / 월</i></div>
+      <p class="mp-desc">월 30세트 · 하루 1세트 · 5채널 풀세트</p>
+      <ul class="mp-feat">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5채널 풀세트</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>블로그 1분 컷</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>브랜드 키트·AI 3컷</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Starter 기능 포함</li>
+      </ul>
+      <a class="mp-cta" href="#demo" data-goto-demo>무료 데모 시작하기 <span>→</span></a>
+    </article>
+    <article class="mp-card" id="mpBiz" role="tabpanel" aria-labelledby="mpTabBiz" hidden>
+      <div class="mp-top"><span class="mp-found">창립 멤버 · 초기 100명</span></div>
+      <div class="mp-nm"><i class="mp-dot"></i><b>Business</b><span>다매장·팀</span></div>
+      <p class="mp-was">월 149,000</p>
+      <div class="mp-price"><b>119,000</b><i>원 / 월</i></div>
+      <p class="mp-desc">월 90세트 · 다매장·팀 · 우선 지원</p>
+      <ul class="mp-feat">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>다매장·팀 관리</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>브랜드 키트 다중</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>우선 지원</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pro 기능 포함</li>
+      </ul>
+      <a class="mp-cta" href="#demo" data-goto-demo>무료 데모 시작하기 <span>→</span></a>
+    </article>
+    <p class="mp-bline">약정 없음<i></i>초기 100명 평생가</p>
+    <p class="mp-note">VAT 포함 · 7일 무료 (카드 등록 X) · 추가 크레딧 +5세트 12,900 / +15세트 32,900 / +40세트 79,000 (자동 과금 0)</p>
+  </div>
   <div class="cols">
     <article class="col">
       <div class="col-top"><b class="nm">Starter</b></div>
@@ -2118,6 +2212,32 @@ input,select{font-family:inherit;}
     });
   });
 
+  /* ───────── 모바일 요금제 B안 · 1탭 세그먼트(Starter·Pro·Business) ───────── */
+  var planTabs = $$('.mp-tab');
+  if (planTabs.length) {
+    var planPanels = $$('.mp-card');
+    var selectPlan = function (idx, focus) {
+      planTabs.forEach(function (t, k) {
+        var on = k === idx;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        if (focus && on) t.focus();
+      });
+      planPanels.forEach(function (pn, k) { pn.hidden = k !== idx; });
+    };
+    planTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { selectPlan(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        selectPlan((i + d + planTabs.length) % planTabs.length, true);
+      });
+    });
+    selectPlan(1, false);
+  }
+
   /* ───────── PWA install ───────── */
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -2317,7 +2437,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz11').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz12').catch(function () {});
     });
   }
 })();
