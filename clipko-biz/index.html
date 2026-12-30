@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz20" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz21" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz20">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz20">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz21">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz21">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -31,9 +31,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz20">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz20">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz20">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz21">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz21">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz21">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1426,6 +1426,42 @@ input,textarea,select{font-size:16px !important;}
   .inst-ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#F3F4F6;margin-right:4px;vertical-align:-4px;color:#374151;}
 }
 </style>
+<style id="v21">
+/* ══════════ clipkobiz21 · 토스트 상단 고정 · 9:16 미디어 박스 안쪽 자막·로고 정렬 · 새로고침 방지 · 자동 임시저장 (#52849 · #52836 · #52861) ══════════ */
+.toast{top:calc(16px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px);}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+@media (min-width:1024px){ .toast{top:calc(76px + env(safe-area-inset-top));bottom:auto;} }
+@media (max-width:1023px){
+  .toast{top:calc(92px + env(safe-area-inset-top));bottom:auto;}
+  body[data-view="studio"][data-step="2"] .toast{top:calc(54px + env(safe-area-inset-top));}
+  /* 9:16 세로 영상 — 실제로 그려지는 미디어 박스(--mb-*) 안쪽에 자막·브랜드 로고 고정 */
+  body[data-view="studio"][data-step="2"] #preview .pv-sub{
+    left:calc(var(--mb-l,0px) + 12px); right:calc(var(--mb-r,0px) + 12px);
+    bottom:calc(var(--mb-b,0px) + 14px); max-width:92%;
+  }
+  body[data-view="studio"][data-step="2"] #preview .pv-brand{max-width:calc(var(--mb-w,100%) - 20px);}
+  body[data-view="studio"][data-step="2"] #preview .pv-brand[data-pos="tl"]{left:calc(var(--mb-l,0px) + 10px);top:max(calc(var(--mb-t,0px) + 92px), 92px);}
+  body[data-view="studio"][data-step="2"] #preview .pv-brand[data-pos="tr"]{right:calc(var(--mb-r,0px) + 10px);top:max(calc(var(--mb-t,0px) + 92px), 92px);}
+  body[data-view="studio"][data-step="2"] #preview .pv-brand[data-pos="bl"]{left:calc(var(--mb-l,0px) + 10px);bottom:calc(var(--mb-b,0px) + 82px);}
+  body[data-view="studio"][data-step="2"] #preview .pv-brand[data-pos="br"]{right:calc(var(--mb-r,0px) + 10px);bottom:calc(var(--mb-b,0px) + 82px);}
+}
+/* 새로고침 방지 · 편집 중(Step 2) / AI 제작 중 당겨서 새로고침 잠금 (#52836 · #52925) */
+body[data-view="studio"][data-step="2"],body[data-tab="ai"]{overscroll-behavior-y:none !important;}
+body[data-view="studio"][data-step="2"] .hero,body[data-view="studio"][data-step="2"] .rp-pane,body[data-view="studio"][data-step="2"] #bzStep2,
+body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzStep1{overscroll-behavior-y:none;}
+
+/* 자동 임시저장 복원 바 */
+.adraft{position:fixed;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translate(-50%,-14px);z-index:340;display:flex;align-items:center;gap:8px;width:min(calc(100vw - 20px),430px);padding:8px 8px 8px 12px;border-radius:16px;background:rgba(15,23,42,.94);color:#fff;box-shadow:0 18px 38px -16px rgba(15,23,42,.65);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-sizing:border-box;}
+.adraft.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.adraft[hidden]{display:none !important;}
+.adraft-ic{width:26px;height:26px;border-radius:9px;background:rgba(255,122,77,.22);color:#FFB08E;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none;}
+.adraft-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;}
+.adraft-tx b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-tx small{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-go{flex:none;height:34px;padding:0 12px;border-radius:10px;border:0;background:#FF7A4D;color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;}
+.adraft-new{flex:none;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.86);font-size:11.5px;font-weight:750;white-space:nowrap;}
+@media (min-width:1024px){ .adraft{top:calc(76px + env(safe-area-inset-top));} }
+</style>
 </head>
 <body style="background:#FFFBF8" data-view="land" data-step="1">
 
@@ -1440,7 +1476,7 @@ input,textarea,select{font-size:16px !important;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz20" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz21" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -1498,7 +1534,7 @@ input,textarea,select{font-size:16px !important;}
     <!-- LEFT · 무베젤 라운드 라이브 미리보기 카드 -->
     <div class="video-card" id="preview">
       <img id="pvMedia" src="assets/hero-winter-latte.jpg" alt="겨울 아침 햇살 드는 미니멀 카페 테이블 위 따뜻한 라떼 한 잔" width="1152" height="864" hidden>
-      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz20" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz20" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
+      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz21" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz21" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
       <video id="pvVideo" hidden playsinline muted loop preload="metadata"></video>
       <div class="vc-shade"></div>
       <span class="pv-brand" id="pvBrand" data-pos="br" hidden><i></i><span id="pvBrandTx"></span></span>
@@ -1828,7 +1864,7 @@ input,textarea,select{font-size:16px !important;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz20" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz21" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -2252,9 +2288,17 @@ input,textarea,select{font-size:16px !important;}
   <p class="bz-powered">Powered by <b>Daniel's Studio</b></p>
 </div>
 
+<!-- clipkobiz21 · 자동 임시저장 복원 바 (#52836) -->
+<div class="adraft" id="autoDraftBar" hidden role="status" aria-live="polite">
+  <span class="adraft-ic" aria-hidden="true">↺</span>
+  <span class="adraft-tx"><b>이전 작업이 남아 있어요</b><small id="autoDraftWhen"></small></span>
+  <button class="adraft-go" id="autoDraftGo" type="button">이전 작업 이어서 하기</button>
+  <button class="adraft-new" id="autoDraftNew" type="button">새로 시작</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230biz20"></script>
+<script src="cloud.js?v=20261230biz21"></script>
 <script>
 (function () {
   'use strict';
@@ -2852,7 +2896,7 @@ input,textarea,select{font-size:16px !important;}
   function bzDepth(k) { return BZ_DEPTH[k] == null ? 0 : BZ_DEPTH[k]; }
   function bzHistoryInit() {
     if (layoutMode === 'pc') return;
-    try { if (!history.state || !history.state.clipkoBiz) history.replaceState(Object.assign({}, history.state || {}, { clipkoBiz: bzKey() }), ''); } catch (e) {}
+    try { history.replaceState(Object.assign({}, history.state || {}, { clipkoBiz: bzKey() }), ''); } catch (e) {}
   }
   function bzHistoryPush(key) {
     if (bzNavApplying || bzBackPending || layoutMode === 'pc') return;
@@ -2876,6 +2920,8 @@ input,textarea,select{font-size:16px !important;}
       document.body.dataset.step = String(state.step);
       renderStudio();
       scrollTopClean();
+      syncOverscrollBz();
+      updateUnloadGuardBz();
     } finally { bzNavApplying = false; }
   }
   function bzGo(key) {
@@ -2888,13 +2934,19 @@ input,textarea,select{font-size:16px !important;}
       document.body.dataset.view = state.view;
       document.body.dataset.step = String(state.step);
       renderStudio();
+      syncOverscrollBz();
+      updateUnloadGuardBz();
       return;
     }
     var cur = bzCurHistKey();
     if (key === cur) { if (bzKey() !== key) bzApplyKey(key); return; }
     var d = bzDepth(key) - bzDepth(cur);
-    if (d > 0) { bzApplyKey(key); bzHistoryPush(key); }
-    else if (!bzHistoryGo(d, function () { bzApplyKey(key); })) bzApplyKey(key);
+    /* clipko biz21 · #52861 · 내부 뒤로가기는 history.go(-1) 금지 → replaceState만 (페이지 이탈·업로드/편집 리셋 0) */
+    bzApplyKey(key);
+    try {
+      var st = Object.assign({}, history.state || {}, { clipkoBiz: key });
+      if (d > 0) history.pushState(st, ''); else history.replaceState(st, '');
+    } catch (e) {}
   }
   window.addEventListener('popstate', function (e) {
     bzBackPending = false;
@@ -3094,6 +3146,30 @@ input,textarea,select{font-size:16px !important;}
     if (objectUrl) { try { URL.revokeObjectURL(objectUrl); } catch (e) {} objectUrl = null; }
   }
   /* 미리보기 갱신 — 화면비(data-ratio) · 화질/톤 필터 */
+  function layoutPvBox() {
+    /* clipkobiz21 · 실제로 그려지는 미디어 박스(contain) 계산 → 9:16 자막·브랜드 로고를 영상 안쪽에 정렬 (#52849) */
+    var card = pv; if (!card) return;
+    var fw = card.clientWidth, fh = card.clientHeight;
+    if (!fw || !fh) return;
+    var m = state.media, sw = 0, sh = 0;
+    if (m.kind === 'video' || m.kind === 'image') {
+      sw = m.w || (m.kind === 'video' ? (pvVideo.videoWidth || 0) : (pvImg.naturalWidth || 0));
+      sh = m.h || (m.kind === 'video' ? (pvVideo.videoHeight || 0) : (pvImg.naturalHeight || 0));
+    } else if (m.kind === 'demo') {
+      sw = (pvDemo && pvDemo.videoWidth) || 1080; sh = (pvDemo && pvDemo.videoHeight) || 810;
+    } else { sw = 1152; sh = 864; }
+    if (!sw || !sh) { sw = 16; sh = 9; }
+    var x = 0, y = 0, w = fw, h = fh;
+    var step2 = document.body.dataset.view === 'studio' && document.body.dataset.step === '2' && layoutMode !== 'pc';
+    if (step2) {
+      var s = Math.min(fw / sw, fh / sh);
+      w = sw * s; h = sh * s;
+      x = (fw - w) / 2; y = (fh - h) / 2;
+    }
+    var set = function (k, v) { card.style.setProperty(k, v.toFixed(1) + 'px'); };
+    set('--mb-l', x); set('--mb-t', y); set('--mb-w', w); set('--mb-h', h);
+    set('--mb-r', Math.max(0, fw - x - w)); set('--mb-b', Math.max(0, fh - y - h));
+  }
   function applyPreviewStyle() {
     var m = state.media;
     var data = state.ratio;
@@ -3119,6 +3195,7 @@ input,textarea,select{font-size:16px !important;}
     var pvSubEl = $('#pvSub');
     if (pvSubEl) { pvSubEl.dataset.sf = state.subFont; pvSubEl.dataset.ss = state.subStyle; pvSubEl.dataset.sp = state.subPos; }
     syncPresetChips();
+    layoutPvBox();
   }
   function bindViewControls() {
     var rs = $('#pvRatioSeg');
@@ -3132,13 +3209,11 @@ input,textarea,select{font-size:16px !important;}
       var b = e.target.closest('.hv-btn'); if (!b) return;
       state.tone = b.dataset.tone;
       applyPreviewStyle();
-      toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
     });
     var sb = $('#pvSharpBtn');
     if (sb) sb.addEventListener('click', function () {
       state.sharp = !state.sharp;
       applyPreviewStyle();
-      toast(state.sharp ? '화질 선명 복원 ON' : '화질 선명 복원 OFF');
     });
   }
 
@@ -3269,6 +3344,7 @@ input,textarea,select{font-size:16px !important;}
         applyPreviewStyle();
         applyPrivacy();
         onRealUpload(f);
+        dirtyEdits = true; scheduleAutoDraftBz();
         toast('내 영상을 브라우저에서만 미리 보는 중 · 서버로 전송되지 않아요');
       };
       pvVideo.onloadedmetadata = function () {
@@ -3302,6 +3378,7 @@ input,textarea,select{font-size:16px !important;}
         applyPreviewStyle();
         applyPrivacy();
         onRealUpload(f);
+        dirtyEdits = true; scheduleAutoDraftBz();
         toast('내 사진을 브라우저에서만 미리 보는 중 · 서버로 전송되지 않아요');
       };
       probe.onload = function () { finI(true); };
@@ -3701,6 +3778,7 @@ input,textarea,select{font-size:16px !important;}
   /* ───────── tabs ───────── */
   function setTab(tab) {
     state.tab = tab;
+    document.body.dataset.tab = tab;
     $$('.mtab').forEach(function (t) {
       var on = t.dataset.tab === tab;
       t.classList.toggle('on', on);
@@ -3717,6 +3795,8 @@ input,textarea,select{font-size:16px !important;}
       renderPreviewCaption();
     }
     renderStudio();
+    if (typeof syncOverscrollBz === 'function') syncOverscrollBz();
+    if (typeof updateUnloadGuardBz === 'function') updateUnloadGuardBz();
   }
   $$('.mtab').forEach(function (t) {
     t.addEventListener('click', function () { setTab(t.dataset.tab); });
@@ -3741,7 +3821,6 @@ input,textarea,select{font-size:16px !important;}
     state.privacy.on = !state.privacy.on;
     if (state.privacy.on && state.privacy.mode === 'original') state.privacy.mode = 'blur';
     applyPrivacy(true);
-    toast(state.privacy.on ? '프라이버시 실드 ON · 자동 가림을 켰어요' : '프라이버시 실드 OFF · 발행 전 얼굴 노출을 꼭 확인하세요');
   });
   $$('.mode-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -3749,7 +3828,6 @@ input,textarea,select{font-size:16px !important;}
       if (md === 'original') { state.privacy.mode = 'original'; state.privacy.on = false; }
       else { state.privacy.mode = md; state.privacy.on = true; }
       applyPrivacy(true);
-      toast(md === 'original' ? '실드 OFF · 원본 그대로 보여요' : PRIV_LABEL[md] + ' 모드로 켰어요');
     });
   });
 
@@ -3859,7 +3937,7 @@ input,textarea,select{font-size:16px !important;}
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) handleFile(f);
   });
-  $('#btnSample').addEventListener('click', function () { useDemo(true); });
+  $('#btnSample').addEventListener('click', function () { useDemo(true); dirtyEdits = true; scheduleAutoDraftBz(); });
 
   /* ───────── smooth-scroll CTA + flash ───────── */
   $$('[data-goto-demo]').forEach(function (a) {
@@ -3951,10 +4029,10 @@ input,textarea,select{font-size:16px !important;}
     if (g === 'subFont') { state.subFont = v; applyPreviewStyle(); }
     else if (g === 'subStyle') { state.subStyle = v; applyPreviewStyle(); }
     else if (g === 'subPos') { state.subPos = v; applyPreviewStyle(); }
-    else if (g === 'tpl') { state.design.tpl = (state.design.tpl === v) ? '' : v; saveDesign(); renderContent(); toast(state.design.tpl ? '게시물 템플릿 · ' + btn.textContent.trim() : '기본 문구로 돌아갔어요'); }
-    else if (g === 'brandColor') { state.design.color = v; saveDesign(); applyBrand(); toast('시그니처 컬러 저장 · 5채널 미리보기에 반영했어요'); }
-    else if (g === 'brandFont') { state.design.font = v; saveDesign(); applyBrand(); applyPreviewStyle(); toast('대표 폰트 저장 · 캡션 미리보기에 반영했어요'); }
-    else if (g === 'brandLogo') { state.design.logo = v; saveDesign(); applyBrand(); toast(v === 'none' ? '로고 표시를 껐어요' : '로고 위치 저장 · 영상에 반영했어요'); }
+    else if (g === 'tpl') { state.design.tpl = (state.design.tpl === v) ? '' : v; saveDesign(); renderContent(); }
+    else if (g === 'brandColor') { state.design.color = v; saveDesign(); applyBrand(); }
+    else if (g === 'brandFont') { state.design.font = v; saveDesign(); applyBrand(); applyPreviewStyle(); }
+    else if (g === 'brandLogo') { state.design.logo = v; saveDesign(); applyBrand(); }
     syncPresetChips();
   });
 
@@ -4110,6 +4188,7 @@ input,textarea,select{font-size:16px !important;}
   }
   document.addEventListener('touchstart', function (e) {
     if (ptr.busy || !ptrEl) return;
+    if (state.view === 'studio' && state.step === 2 || state.tab === 'ai') { ptr.active = false; return; } /* clipko biz21 · 편집 중(Step 2)·AI 제작 중에는 당겨서 새로고침 잠금 (#52836 · #52925) */
     if (document.body.classList.contains('locked')) return;
     if ($$('.modal-back').some(function (m) { return !m.hidden; })) return;
     if (e.touches.length !== 1 || window.scrollY > 0) return;
@@ -4553,10 +4632,13 @@ input,textarea,select{font-size:16px !important;}
     if (!t || !t.closest) return false;
     if (t.closest('input, textarea, select, [contenteditable="true"], [data-no-swipe], input[type="range"], [role="slider"], .slider')) return true;
     if (t.closest('#bzTabs, #bzPager, #bzCap')) return true; /* Step 2 5채널 탭 좌우 스와이프 영역은 스텝 이동에서 제외 */
-    var el = t;
-    while (el && el !== document.body && el.nodeType === 1) {
+    /* #52861 · 가로 스크롤 스트립(툴바·템플릿·브랜드 칩·채널 탭) 안에서는 스와이프 내비게이션을 완전히 무시 */
+    if (t.closest('#rpRail, .rp-rail, .bz-tabs, [data-group], #bzTitleSlot, .bz-presets')) return true;
+    var el = t.nodeType === 1 ? t : t.parentElement;
+    while (el && el !== document.body && el !== document.documentElement && el.nodeType === 1) {
       var cs = getComputedStyle(el);
-      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 4) return true;
+      if (el.scrollWidth > el.clientWidth + 1) return true;
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth) return true;
       el = el.parentElement;
     }
     return false;
@@ -4577,12 +4659,14 @@ input,textarea,select{font-size:16px !important;}
     if (state.step === 1) bzGo('studio2');
   }
   (function initBizSwipe() {
-    var sx = 0, sy = 0, tracking = false;
+    var sx = 0, sy = 0, tracking = false, edge = false;
     document.addEventListener('touchstart', function (e) {
-      tracking = false;
+      tracking = false; edge = false;
       if (layoutMode === 'pc') return;
       if (!e.touches || e.touches.length !== 1) return;
       if (bzSwipeExcluded(e.target)) return;
+      /* #52861 · 뒤로가기용 왼→오른 스와이프는 진짜 iOS 엣지(좌측 24px)에서 시작했을 때만 */
+      edge = e.touches[0].clientX <= 24;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
     }, { passive: true });
     document.addEventListener('touchend', function (e) {
@@ -4592,10 +4676,232 @@ input,textarea,select{font-size:16px !important;}
       var dx = e.changedTouches[0].clientX - sx;
       var dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dy) >= 48 || Math.abs(dx) < 60) return;
-      if (dx > 0) bzSwipeBack(); else bzSwipeForward();
+      if (dx > 0) { if (edge) bzSwipeBack(); }
+      else bzSwipeForward();
     }, { passive: true });
-    document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+    document.addEventListener('touchcancel', function () { tracking = false; edge = false; }, { passive: true });
   })();
+
+  /* ───────── clipko biz21 · 3중 새로고침 방지 + 자동 임시저장 (#52836 · #52861) ───────── */
+  var BZ_AD_KEY = 'clipkoBiz.autodraft.v1', BZ_AD_ID = '__autodraft__';
+  var bzAdTimer = null, dirtyEdits = false, shownAutoDraft = null;
+  var BZ_AD_DEFAULT = {
+    kit: JSON.parse(JSON.stringify(state.kit)),
+    topic: state.topic, tab: state.tab, channelTab: state.channelTab,
+    subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
+    tone: state.tone, ratio: state.ratio, sharp: state.sharp,
+    privacy: { on: false, mode: 'original' },
+    design: JSON.parse(JSON.stringify(state.design)),
+    rpTab: state.rpTab
+  };
+  function hasRealMediaBz() { return state.media.kind === 'video' || state.media.kind === 'image'; }
+  function onBeforeUnloadGuardBz(e) { e.preventDefault(); e.returnValue = ''; return ''; }
+  function updateUnloadGuardBz() {
+    var guard = hasRealMediaBz() || (((state.view === 'studio' && state.step === 2) || state.tab === 'ai') && dirtyEdits);
+    window.onbeforeunload = guard ? onBeforeUnloadGuardBz : null;
+  }
+  function syncOverscrollBz() {
+    var lock = layoutMode !== 'pc' && ((state.view === 'studio' && state.step === 2) || state.tab === 'ai');
+    try { document.documentElement.style.overscrollBehaviorY = lock ? 'none' : 'contain'; } catch (e) {}
+  }
+  function snapshotDraftBz() {
+    var m = state.media;
+    return {
+      v: 1, ts: Date.now(), view: state.view, step: state.step, tab: state.tab, channelTab: state.channelTab,
+      kit: state.kit, topic: state.topic,
+      subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
+      tone: state.tone, ratio: state.ratio, sharp: state.sharp,
+      privacy: { on: state.privacy.on, mode: state.privacy.mode }, blurAck: !!state.blurAck,
+      design: state.design, rpTab: state.rpTab, detailOpen: state.detailOpen,
+      media: (m.kind === 'video' || m.kind === 'image')
+        ? { kind: m.kind, name: m.name || '', dur: m.dur || null, w: m.w || null, h: m.h || null, size: m.size || null }
+        : { kind: m.kind }
+    };
+  }
+  function bzIdbDeleteDraft() {
+    try {
+      idbOpen().then(function (db) {
+        try { var tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).delete(BZ_AD_ID); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function saveAutoDraftNowBz() {
+    var snap = snapshotDraftBz();
+    safeStorageSet(BZ_AD_KEY, snap);
+    var m = state.media;
+    if ((m.kind === 'video' || m.kind === 'image') && m.file) {
+      idbPut({ id: BZ_AD_ID, kind: 'autodraft', name: m.name || 'media', type: m.file.type || '', size: m.file.size || 0, blob: m.file });
+    } else {
+      bzIdbDeleteDraft();
+    }
+    updateUnloadGuardBz();
+  }
+  function scheduleAutoDraftBz() {
+    dirtyEdits = true;
+    updateUnloadGuardBz();
+    clearTimeout(bzAdTimer);
+    bzAdTimer = setTimeout(saveAutoDraftNowBz, 400);
+  }
+  function hideBzAdBar() {
+    var bar = $('#autoDraftBar'); if (!bar) return;
+    bar.classList.remove('on');
+    setTimeout(function () { bar.hidden = true; }, 200);
+  }
+  function loadAutoDraftBz() {
+    var d = safeStorageGet(BZ_AD_KEY);
+    return (d && d.v) ? d : null;
+  }
+  function fmtStampBz(d) { return pad2b(d.getMonth() + 1) + '. ' + pad2b(d.getDate()) + '. ' + pad2b(d.getHours()) + ':' + pad2b(d.getMinutes()); }
+  function initAutoDraftRestoreBz() {
+    var d = loadAutoDraftBz();
+    var bar = $('#autoDraftBar');
+    if (!d || !bar) return;
+    shownAutoDraft = d;
+    var when = d.ts ? fmtStampBz(new Date(d.ts)) + ' 저장' : '';
+    var real = d.media && (d.media.kind === 'video' || d.media.kind === 'image');
+    var w = $('#autoDraftWhen');
+    if (w) w.textContent = (real && d.media.name ? shortName(d.media.name, 18) + ' · ' : '') + when;
+    bar.hidden = false;
+    requestAnimationFrame(function () { bar.classList.add('on'); });
+  }
+  function resetToFreshBz() {
+    try { localStorage.removeItem(BZ_AD_KEY); } catch (e) {}
+    bzIdbDeleteDraft();
+    shownAutoDraft = null;
+    state.kit = JSON.parse(JSON.stringify(BZ_AD_DEFAULT.kit));
+    state.topic = BZ_AD_DEFAULT.topic;
+    state.tab = BZ_AD_DEFAULT.tab;
+    document.body.dataset.tab = state.tab;
+    state.channelTab = BZ_AD_DEFAULT.channelTab;
+    state.subFont = BZ_AD_DEFAULT.subFont; state.subStyle = BZ_AD_DEFAULT.subStyle; state.subPos = BZ_AD_DEFAULT.subPos;
+    state.tone = BZ_AD_DEFAULT.tone; state.ratio = BZ_AD_DEFAULT.ratio; state.sharp = BZ_AD_DEFAULT.sharp;
+    state.privacy = { on: false, mode: 'original' };
+    state.blurAck = false;
+    state.design = JSON.parse(JSON.stringify(BZ_AD_DEFAULT.design));
+    state.rpTab = BZ_AD_DEFAULT.rpTab;
+    state.aiPlan = null;
+    state.media = { kind: 'demo' };
+    clearTimeout(bzAdTimer); bzAdTimer = null;
+    dirtyEdits = false;
+    releaseUrl();
+    stopPlayState();
+    try { pvVideo.pause(); } catch (e) {}
+    pvVideo.hidden = true; pvVideo.removeAttribute('src');
+    pvImg.hidden = true; pvImg.onload = null;
+    if (pvDemo) { pvDemo.hidden = false; resetDemoLoop(); try { pvDemo.currentTime = 0; } catch (e) {} startDemoPlayback(); }
+    fillKitForm(state.kit);
+    var at = $('#aiTopic'); if (at) at.value = state.topic;
+    safeStorageSet(LS_KIT, state.kit);
+    saveDesign();
+    $('#mediaInfo').textContent = '예시 쇼릴 · 0:11 · 1080×810';
+    $('#btnSample').hidden = true;
+    if (state.tab !== 'ai') $('#pvTitle').textContent = '예시 쇼릴 · 0:11';
+    renderContent();
+    renderPreviewCaption();
+    applyBrand();
+    applyPreviewStyle();
+    applyPrivacy();
+    renderStudio();
+    bzGo('studio1');
+    updateUnloadGuardBz();
+  }
+  function applyAutoDraftBz(d) {
+    hideBzAdBar();
+    if (!d) return;
+    var k = d.kit || {};
+    state.kit = { store: k.store || '', phone: k.phone || '', tone: TONE_LABEL[k.tone] ? k.tone : 'warm', topic: k.topic || '', tags: k.tags || '', customTone: k.customTone || '' };
+    state.topic = d.topic || state.kit.topic || '';
+    state.tab = d.tab === 'ai' ? 'ai' : 'upload';
+    state.channelTab = d.channelTab || 'ig';
+    state.subFont = d.subFont || BZ_AD_DEFAULT.subFont; state.subStyle = d.subStyle || BZ_AD_DEFAULT.subStyle; state.subPos = d.subPos || BZ_AD_DEFAULT.subPos;
+    state.tone = d.tone || BZ_AD_DEFAULT.tone; state.ratio = d.ratio || BZ_AD_DEFAULT.ratio; state.sharp = d.sharp !== false;
+    state.privacy = { on: !!(d.privacy && d.privacy.on), mode: (d.privacy && d.privacy.mode) || 'original' };
+    state.blurAck = !!d.blurAck;
+    state.design = d.design ? Object.assign({}, DEFAULT_DESIGN, d.design) : Object.assign({}, DEFAULT_DESIGN);
+    state.rpTab = d.rpTab || BZ_AD_DEFAULT.rpTab;
+    fillKitForm(state.kit);
+    var at = $('#aiTopic'); if (at) at.value = state.topic;
+    safeStorageSet(LS_KIT, state.kit);
+    saveDesign();
+
+    var key = d.view === 'studio' ? (d.step === 2 ? 'studio2' : 'studio1') : 'land';
+    var done = function () {
+      dirtyEdits = false;
+      document.body.dataset.tab = state.tab;
+      $$('.mtab').forEach(function (t) { var on = t.dataset.tab === state.tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      var ap = $('#panelAI'); if (ap) ap.hidden = state.tab !== 'ai';
+      renderContent();
+      if (state.tab === 'ai' && !state.aiPlan) { try { buildAiPlan(); } catch (e) {} }
+      renderPreviewCaption();
+      applyBrand();
+      applyPreviewStyle();
+      applyPrivacy();
+      updateBrandUi();
+      renderStudio();
+      setRpTab(state.rpTab || 'cap');
+      bzGo(key);
+      updateUnloadGuardBz();
+    };
+    var dm = d.media || { kind: 'demo' };
+    if (dm.kind === 'video' || dm.kind === 'image') {
+      idbAll().then(function (rows) {
+        var row = null;
+        (rows || []).forEach(function (r) { if (r && r.id === BZ_AD_ID) row = r; });
+        if (row && row.blob) {
+          releaseUrl();
+          objectUrl = URL.createObjectURL(row.blob);
+          state.media = { kind: dm.kind, name: dm.name || row.name || '내 영상', dur: dm.dur || null, w: dm.w || null, h: dm.h || null, size: dm.size || row.size || 0, file: row.blob };
+          stopPlayState();
+          if (dm.kind === 'video') {
+            if (pvDemo) { try { pvDemo.pause(); } catch (e) {} pvDemo.hidden = true; }
+            pvImg.hidden = true; pvImg.onload = null;
+            pvVideo.hidden = false; pvVideo.muted = true;
+            pvVideo.src = objectUrl;
+            try { pvVideo.load(); } catch (e) {}
+          } else {
+            if (pvDemo) { try { pvDemo.pause(); } catch (e) {} pvDemo.hidden = true; }
+            try { pvVideo.pause(); } catch (e) {}
+            pvVideo.hidden = true; pvVideo.removeAttribute('src');
+            pvImg.hidden = false; pvImg.src = objectUrl;
+          }
+          $('#mediaInfo').textContent = shortName(state.media.name, 22) + (state.media.dur ? ' · ' + fmtDur(state.media.dur) : '') + (state.media.w ? ' · ' + state.media.w + '×' + state.media.h : '');
+          $('#btnSample').hidden = false;
+          if (state.tab !== 'ai') $('#pvTitle').textContent = (dm.kind === 'image' ? '내 사진 · 로컬 미리보기' : '내 영상' + (state.media.dur ? ' · ' + fmtDur(state.media.dur) : ''));
+          done();
+        } else {
+          state.media = { kind: 'demo' };
+          pvVideo.hidden = true; pvImg.hidden = true;
+          if (pvDemo) { pvDemo.hidden = false; resetDemoLoop(); startDemoPlayback(); }
+          toast('편집 설정은 불러왔어요 · 영상 파일은 다시 올려 주세요');
+          done();
+        }
+      }).catch(function () { done(); });
+    } else {
+      state.media = { kind: 'demo' };
+      pvVideo.hidden = true; pvImg.hidden = true;
+      if (pvDemo) { pvDemo.hidden = false; resetDemoLoop(); startDemoPlayback(); }
+      done();
+    }
+  }
+  var bzAdGo = $('#autoDraftGo'), bzAdNew = $('#autoDraftNew');
+  if (bzAdGo) bzAdGo.addEventListener('click', function () { applyAutoDraftBz(shownAutoDraft || loadAutoDraftBz()); });
+  if (bzAdNew) bzAdNew.addEventListener('click', function () { hideBzAdBar(); resetToFreshBz(); });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.rp-tab, #bzHome, #bzDraftBtn, #autoDraftBar, #btnSample, .ch, .mtab, #bzTabs, #rpRail')) return;
+    if (t.closest('#bzStep1, #bzStep2, #rpRail, #panelAI, #preview, .hero-card, #bzDetails, #bzDock, #bzAiSlot')) scheduleAutoDraftBz();
+  }, true);
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || t.id === 'fileInput') return;
+    scheduleAutoDraftBz();
+  }, true);
+  window.addEventListener('resize', function () { layoutPvBox(); });
+  if (window.ResizeObserver && pv) {
+    try { new ResizeObserver(function () { layoutPvBox(); }).observe(pv); } catch (e) {}
+  }
+  if (pvImg) pvImg.addEventListener('load', function () { layoutPvBox(); });
 
   /* ───────── init ───────── */
   try { if (window.ClipkoCloud) ClipkoCloud.handleRedirect(); } catch (e) {}
@@ -4623,6 +4929,9 @@ input,textarea,select{font-size:16px !important;}
   renderHistory();
   hydrateHistoryThumbs();
   updateInstallUi();
+  initAutoDraftRestoreBz();
+  syncOverscrollBz();
+  updateUnloadGuardBz();
   var hsImg = $('#hsDemoImg');
   if (hsImg) {
     if (hsImg.complete && hsImg.naturalWidth) drawShieldDemo();
@@ -4631,7 +4940,7 @@ input,textarea,select{font-size:16px !important;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz20').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz21').catch(function () {});
     });
   }
 })();

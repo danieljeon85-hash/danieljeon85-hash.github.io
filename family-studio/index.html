@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko15" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko16" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko15">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko15">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko16">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko16">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko15">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko15">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko15">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko16">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko16">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko16">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -368,7 +368,7 @@ body.locked{overflow:hidden;}
 .clear-all.armed{color:var(--coral-d);}
 
 /* ───────── toast ───────── */
-.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:120;max-width:calc(100vw - 36px);padding:12px 18px;border-radius:999px;background:rgba(31,26,22,.94);color:#fff;font-size:13px;font-weight:650;letter-spacing:-.01em;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;box-shadow:0 16px 34px -14px rgba(31,26,22,.5);}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px);z-index:120;max-width:calc(100vw - 36px);padding:12px 18px;border-radius:999px;background:rgba(31,26,22,.94);color:#fff;font-size:13px;font-weight:650;letter-spacing:-.01em;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;box-shadow:0 16px 34px -14px rgba(31,26,22,.5);}
 .toast.on{opacity:1;transform:translate(-50%,0);}
 
 /* ══════════ PULL-TO-REFRESH · 당겨서 새로고침 (홈 화면 PWA) ══════════ */
@@ -848,7 +848,7 @@ body.locked{overflow:hidden;}
   #editPanel > *{display:none !important;}
   body[data-mode="ai"] #editPanel > #aiPanel{display:block !important;}
   body[data-mode="ai"] #wzDock{display:none !important;}
-  .toast{bottom:calc(126px + env(safe-area-inset-bottom));}
+  .toast{top:calc(92px + env(safe-area-inset-top));bottom:auto;}
 
   /* ① 컴팩트 헤더 */
   .wz-top{position:sticky;top:0;z-index:70;margin:0 -16px;padding:0 12px;height:50px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,248,250,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
@@ -1229,6 +1229,72 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   .inst-ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#F3F4F6;margin-right:4px;vertical-align:-4px;color:#374151;}
 }
 </style>
+<style id="v16">
+/* ══════════ clipko16 · 토스트 상단 고정 · 9:16 배지/자막 미디어 박스 정렬 · 라운드 카드 다크 스테이지 · 실드 OFF 칩 숨김 · 새로고침 방지 · 자동 임시저장 (#52849 · #52836 · #52861) ══════════ */
+.toast{top:calc(18px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px);}
+.toast.on{transform:translate(-50%,0);}
+@media (min-width:1024px){ .toast{top:calc(78px + env(safe-area-inset-top));bottom:auto;} }
+@media (max-width:1023px){
+  .toast{top:calc(92px + env(safe-area-inset-top));bottom:auto;}
+  body[data-step="2"] .toast{top:calc(54px + env(safe-area-inset-top));}
+
+  /* 9:16 세로 영상 — 실제로 그려지는 미디어 박스(--mb-*) 안쪽에 배지·자막 고정 */
+  body[data-step="2"] #stageEdit > .frame #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame #mediaImg{
+    left:var(--mb-l,0px) !important; top:var(--mb-t,0px) !important;
+    width:var(--mb-w,100%) !important; height:var(--mb-h,100%) !important;
+    object-fit:cover !important; object-position:50% 50% !important;
+  }
+  /* 라운드 카드 — 흰 여백 대신 슬릭한 다크 스테이지 + 영상만 라운딩 */
+  body[data-step="2"] #stageEdit > .frame.fs-round{background:radial-gradient(120% 118% at 50% 0%, #1C2942 0%, #0A0F1E 74%) !important;}
+  body[data-step="2"] #stageEdit > .frame.fs-round #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame.fs-round #mediaImg{
+    left:var(--mb-l,0px) !important; top:var(--mb-t,0px) !important;
+    width:var(--mb-w,100%) !important; height:var(--mb-h,100%) !important;
+    object-fit:cover !important; border-radius:16px !important; background:#0A0F1E !important;
+    box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 18px 40px -16px rgba(0,0,0,.65) !important;
+  }
+  body[data-step="2"] #stageEdit > .frame.fs-polaroid #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame.fs-polaroid #mediaImg{
+    left:var(--mb-l,0px) !important; top:var(--mb-t,0px) !important;
+    width:var(--mb-w,100%) !important; height:var(--mb-h,100%) !important;
+    object-fit:cover !important; border-radius:3px !important; background:#0A0F1E !important;
+  }
+
+  body[data-step="2"] #stageEdit > .frame .fx-badge{
+    top:max(calc(var(--mb-t,0px) + 10px), 92px);
+    left:calc(var(--mb-l,0px) + 10px); bottom:auto;
+    max-width:calc(var(--mb-w,100%) - 20px);
+  }
+  body[data-step="2"] #stageEdit > .frame#frame > #subOv{
+    left:calc(var(--mb-l,0px) + 10px);
+    right:calc(var(--mb-r,0px) + 10px);
+    bottom:calc(var(--mb-b,0px) + 14px);
+    max-width:92%;
+  }
+  body[data-step="2"] #stageEdit .frame .ps-demo-badge{
+    top:auto; left:calc(var(--mb-l,0px) + 10px); right:auto;
+    bottom:calc(var(--mb-b,0px) + 74px);
+    max-width:calc(var(--mb-w,100%) - 20px);
+  }
+}
+/* 새로고침 방지 · 편집 중(Step 2) / AI 제작 중 당겨서 새로고침 잠금 (#52836 · #52925) */
+body[data-step="2"],body[data-mode="ai"]{overscroll-behavior-y:none !important;}
+body[data-step="2"] #stageEdit,body[data-step="2"] #wzStep2,body[data-step="2"] .rp-pane,
+body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"] #editPanel{overscroll-behavior-y:none;}
+
+/* 자동 임시저장 복원 바 */
+.adraft{position:fixed;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translate(-50%,-14px);z-index:135;display:flex;align-items:center;gap:8px;width:min(calc(100vw - 20px),430px);padding:8px 8px 8px 12px;border-radius:16px;background:rgba(15,23,42,.94);color:#fff;box-shadow:0 18px 38px -16px rgba(15,23,42,.65);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-sizing:border-box;}
+.adraft.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.adraft[hidden]{display:none !important;}
+.adraft-ic{width:26px;height:26px;border-radius:9px;background:rgba(255,122,77,.22);color:#FFB08E;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none;}
+.adraft-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;}
+.adraft-tx b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-tx small{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-go{flex:none;height:34px;padding:0 12px;border-radius:10px;border:0;background:#FF7A4D;color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;}
+.adraft-new{flex:none;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.86);font-size:11.5px;font-weight:750;white-space:nowrap;}
+@media (min-width:1024px){ .adraft{top:calc(76px + env(safe-area-inset-top));} }
+</style>
 </head>
 <body data-mode="edit" data-step="1" data-layout="mobile" style="background:#FFFBF8">
 
@@ -1244,7 +1310,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko15" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko16" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -1789,7 +1855,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko15" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko16" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -1934,9 +2000,17 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   <p class="wz-powered">Powered by <b>Daniel's Studio</b></p>
 </div>
 
+<!-- clipko16 · 자동 임시저장 복원 바 (#52836) -->
+<div class="adraft" id="autoDraftBar" hidden role="status" aria-live="polite">
+  <span class="adraft-ic" aria-hidden="true">↺</span>
+  <span class="adraft-tx"><b>이전 작업이 남아 있어요</b><small id="autoDraftWhen"></small></span>
+  <button class="adraft-go" id="autoDraftGo" type="button">이전 작업 이어서 하기</button>
+  <button class="adraft-new" id="autoDraftNew" type="button">새로 시작</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko15"></script>
+<script src="cloud.js?v=20261230clipko16"></script>
 <script>
 (function(){
 'use strict';
@@ -2151,7 +2225,7 @@ const state = {
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
-const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko15';
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko16';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -2291,6 +2365,7 @@ const els = {
   modalBack: $('#modalBack'), modalOk: $('#modalOk'), modalCancel: $('#modalCancel'),
   drawerBack: $('#drawerBack'), drawerList: $('#drawerList'), drawerClose: $('#drawerClose'), drawerCount: $('#drawerCount'), clearAll: $('#clearAll'),
   logBtn: $('#logBtn'), logCount: $('#logCount'), toast: $('#toast'),
+  autoDraftBar: $('#autoDraftBar'), autoDraftWhen: $('#autoDraftWhen'), autoDraftGo: $('#autoDraftGo'), autoDraftNew: $('#autoDraftNew'),
   wzTop: $('#wzTop'), wzBack: $('#wzBack'), wzMid: $('#wzMid'), wzRight: $('#wzRight'), wzSteps: $('#wzSteps'),
   wzStep1: $('#wzStep1'), wzStep2: $('#wzStep2'), wzMoods: $('#wzMoods'), wzDetailsBtn: $('#wzDetailsBtn'), wzDetails: $('#wzDetails'),
   wzNext: $('#wzNext'), wzCopyBtn: $('#wzCopyBtn'), wzFamBtn: $('#wzFamBtn'), wzShareBtn: $('#wzShareBtn'),
@@ -2645,6 +2720,34 @@ function applyPreviewStyle() {
   applyFrameFx();
 }
 
+/* clipko16 · 실제로 그려지는 미디어 박스(contain) 계산 → 배지·자럵을 영상 안쪽에 정렬 (#52849) */
+function layoutFx() {
+  const fr = els.frame; if (!fr) return;
+  const fw = fr.clientWidth, fh = fr.clientHeight;
+  if (!fw || !fh) return;
+  const m = state.media;
+  let sw = 0, sh = 0;
+  if (m.kind === 'video') { sw = els.video.videoWidth || 0; sh = els.video.videoHeight || 0; }
+  else if (m.kind === 'image') { sw = els.img.naturalWidth || 0; sh = els.img.naturalHeight || 0; }
+  else if (m.kind === 'demo') { sw = els.video.videoWidth || 1280; sh = els.video.videoHeight || 720; }
+  else { sw = 1200; sh = 675; }
+  if (!sw || !sh) { sw = 16; sh = 9; }
+  const step2 = document.body.dataset.step === '2' && layoutMode !== 'pc';
+  let x = 0, y = 0, w = fw, h = fh;
+  if (step2) {
+    let edge = 0, bot = 0;
+    if (state.frameStyle === 'round') { edge = 8; bot = 8; }
+    else if (state.frameStyle === 'polaroid') { edge = 8; bot = 44; }
+    const aw = Math.max(1, fw - edge * 2), ah = Math.max(1, fh - edge - bot);
+    const s = Math.min(aw / sw, ah / sh);
+    w = sw * s; h = sh * s;
+    x = edge + (aw - w) / 2; y = edge + (ah - h) / 2;
+  }
+  const set = (k, v) => fr.style.setProperty(k, v.toFixed(1) + 'px');
+  set('--mb-l', x); set('--mb-t', y); set('--mb-w', w); set('--mb-h', h);
+  set('--mb-r', Math.max(0, fw - x - w)); set('--mb-b', Math.max(0, fh - y - h));
+}
+
 /* clipko15 · 프레임 스타일 4종 + 배지 4종 라이브 반영 */
 function applyFrameFx() {
   const fr = els.frame; if (!fr) return;
@@ -2668,6 +2771,7 @@ function applyFrameFx() {
     const cur = grp.dataset.fgroup === 'frameStyle' ? state.frameStyle : state.badge;
     $$('.rp-chip', grp).forEach((c) => { const on = c.dataset.fv === cur; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
   });
+  layoutFx();
 }
 
 /* clipko15 · Step 2 가로 편집 툴바 탭 */
@@ -2688,10 +2792,8 @@ if (els.rpFrame) els.rpFrame.addEventListener('click', (e) => {
   const grp = b.closest('[data-fgroup]'); if (!grp) return;
   if (grp.dataset.fgroup === 'frameStyle') {
     state.frameStyle = b.dataset.fv;
-    toast('프레임 · ' + b.textContent.trim());
   } else {
     state.badge = b.dataset.fv;
-    toast('배지 · ' + b.textContent.trim());
   }
   applyFrameFx();
 });
@@ -2714,7 +2816,6 @@ if (els.subPresets) els.subPresets.addEventListener('click', (e) => {
   else if (g === 'tone') state.tone = v;
   else return;
   applyPreviewStyle();
-  if (g === 'tone') toast('화면 톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
 });
 els.ratioSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.vb-btn'); if (!b) return;
@@ -2726,17 +2827,14 @@ els.toneSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.vb-btn'); if (!b) return;
   state.tone = b.dataset.tone;
   applyPreviewStyle();
-  toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
 });
 els.sharpBtn.addEventListener('click', () => {
   state.sharp = !state.sharp;
   applyPreviewStyle();
-  toast(state.sharp ? '화질 선명 복원 ON' : '화질 선명 복원 OFF');
 });
 els.onlyMeBtn.addEventListener('click', () => {
   state.onlyMe = !state.onlyMe;
   applyPreviewStyle();
-  toast(state.onlyMe ? '나만 나오게 · 중앙 1.6× 줌 미리보기' : '나만 나오게 꺼짐 · 원래 화면');
 });
 
 /* ───────────────────────── edit : events ───────────────────────── */
@@ -2948,7 +3046,7 @@ function applyPriv(flash) {
   if (els.psDemoBadge) {
     const real = kind === 'video' || kind === 'image';
     let tx = '';
-    if (real) tx = '실드: 실제 얼굴 추적은 2단계';
+    if (real) tx = active ? '실드: 실제 얼굴 추적은 2단계' : '';
     else if (showDots) tx = '시연 · ' + PRIV_SHORT[mode] + ' 적용';
     els.psDemoBadge.hidden = !tx;
     els.psDemoBadge.classList.toggle('custom', false);
@@ -2967,7 +3065,6 @@ els.psToggle.addEventListener('click', () => {
   if (state.priv.on && state.priv.mode === 'original') state.priv.mode = 'blur';
   applyPriv(true);
   renderWizChips();
-  toast(state.priv.on ? '프라이버시 실드 ON · 동의 없는 타인 얼굴 자동 가림을 켰어요' : '프라이버시 실드 OFF · 발행 전 타인 얼굴 노출을 꼭 확인하세요');
 });
 els.psSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.ps-btn'); if (!b) return;
@@ -2976,14 +3073,13 @@ els.psSeg.addEventListener('click', (e) => {
   else { state.priv.mode = pm; state.priv.on = true; }
   applyPriv(true);
   renderWizChips();
-  toast(pm === 'original' ? '실드 OFF · 원본 그대로 보여요' : PRIV_SHORT[pm] + ' 모드로 켰어요');
 });
 if (els.img) {
-  els.img.addEventListener('load', () => { drawShieldMosaic(); layoutShield(); applyPreviewStyle(); });
+  els.img.addEventListener('load', () => { drawShieldMosaic(); layoutShield(); layoutFx(); applyPreviewStyle(); });
 }
-window.addEventListener('resize', layoutShield);
+window.addEventListener('resize', () => { layoutFx(); layoutShield(); });
 if (window.ResizeObserver && els.frame) {
-  try { new ResizeObserver(layoutShield).observe(els.frame); } catch (e) {}
+  try { new ResizeObserver(() => { layoutFx(); layoutShield(); }).observe(els.frame); } catch (e) {}
 }
 els.pickBtn.addEventListener('click', () => els.fileInput.click());
 els.modalOk.addEventListener('click', () => { state.vis = 'public'; closeModal(); renderStageEdit(); toast('모두 공개로 바꿨어요. 언제든 가족만 보기로 되돌릴 수 있어요.'); });
@@ -3013,6 +3109,8 @@ function setMedia(m) {
   renderEdit();
   if (real && state.step !== 1) goStep(1, { scroll: false });
   renderWizard();
+  dirtyEdits = true;
+  scheduleAutoDraft();
 }
 function setPlayIcon(playing) {
   els.playBtn.classList.toggle('playing', !!playing);
@@ -3221,6 +3319,7 @@ els.fileInput.addEventListener('change', () => {
         w: v.videoWidth || null, h: v.videoHeight || null
       };
       els.loadSub.textContent = (f.size ? fmtMB(f.size) + ' · ' : '') + (meta.dur != null ? fmtDur(meta.dur) + ' · ' : '') + (meta.w ? meta.w + '×' + meta.h : '영상 정보 확인 중');
+      layoutFx();
     };
     v.onloadeddata = () => { if (meta) finish(true); };
     v.oncanplay = () => { if (meta || v.readyState >= 1) finish(true); };
@@ -3647,9 +3746,7 @@ els.aiSaveBtn.addEventListener('click', () => {
 function setMode(mode) {
   blurActive();
   const prevMode = state.mode;
-  if (!fsNavApplying && layoutMode !== 'pc' && prevMode !== mode && mode !== 'ai' && prevMode === 'ai' && history.state && history.state.clipkoFamily === 'ai') {
-    if (fsHistoryBack(function () { fsApplyNavKey('s' + state.step); })) return;
-  }
+  /* clipko16 · #52861 · AI → 편집 되돌아가기에서도 history.back() 금지 → replaceState만 (페이지 이탈 0) */
   state.mode = mode;
   document.body.dataset.mode = mode;
   const edit = mode === 'edit';
@@ -3662,7 +3759,15 @@ function setMode(mode) {
   els.tabEdit.setAttribute('aria-selected', String(edit));
   els.tabAi.setAttribute('aria-selected', String(!edit));
   if (!edit) { renderStageAi(); }
-  if (!fsNavApplying && layoutMode !== 'pc' && prevMode !== mode && mode === 'ai') fsHistoryPush('ai');
+  if (!fsNavApplying && layoutMode !== 'pc' && prevMode !== mode) {
+    try {
+      const key = mode === 'ai' ? 'ai' : ('s' + state.step);
+      const st = Object.assign({}, history.state || {}, { clipkoFamily: key });
+      if (mode === 'ai') history.pushState(st, ''); else history.replaceState(st, '');
+    } catch (e) {}
+  }
+  syncOverscroll();
+  updateUnloadGuard();
 }
 els.tabEdit.addEventListener('click', () => setMode('edit'));
 els.tabAi.addEventListener('click', () => setMode('ai'));
@@ -3728,6 +3833,7 @@ function ptrRefresh() {
 }
 document.addEventListener('touchstart', function (e) {
   if (ptr.busy || !ptrEl) return;
+  if (document.body.dataset.step === '2' || document.body.dataset.mode === 'ai') { ptr.active = false; return; } /* clipko16 · 편집 중(Step 2)·AI 제작 중에는 당겨서 새로고침 잠금 (#52836 · #52925) */
   if (document.body.classList.contains('locked')) return;
   if ($$('.modal-back, .drawer-back').some(function (m) { return !m.hidden; })) return;
   if (e.touches.length !== 1 || window.scrollY > 0) return;
@@ -3965,9 +4071,7 @@ let fsNavApplying = false, fsBackPending = false;
 function fsNavKey() { return state.mode === 'ai' ? 'ai' : ('s' + state.step); }
 function fsHistoryInit() {
   if (layoutMode === 'pc') return;
-  try {
-    if (!history.state || !history.state.clipkoFamily) history.replaceState(Object.assign({}, history.state || {}, { clipkoFamily: fsNavKey() }), '');
-  } catch (e) {}
+  try { history.replaceState(Object.assign({}, history.state || {}, { clipkoFamily: fsNavKey() }), ''); } catch (e) {}
 }
 function fsHistoryPush(key) {
   if (fsNavApplying || fsBackPending || layoutMode === 'pc') return;
@@ -4004,19 +4108,27 @@ function goStep(n, opts) {
   opts = opts || {};
   blurActive();
   const prev = state.step;
-  if (!fsNavApplying && layoutMode !== 'pc' && n < prev && history.state && history.state.clipkoFamily === ('s' + prev)) {
-    if (fsHistoryBack(function () { fsApplyNavKey('s' + n); })) return;
-  }
+  /* clipko16 · #52861 · 내부 뒤로가기(Step2→Step1)는 history.back()을 쓰지 않고 replaceState만 → 페이지 이탈·업로드/편집 리셋 0 */
   state.step = n;
   document.body.dataset.step = String(n);
   renderWizard();
   if (n === 2) setRpTab(state.rpTab || 'mood');
   updateDemoSoundUi();
   if (opts.scroll !== false) scrollTopClean();
-  if (!fsNavApplying && n > prev && layoutMode !== 'pc') fsHistoryPush('s' + n);
+  if (!fsNavApplying && layoutMode !== 'pc') {
+    try {
+      const key = 's' + n;
+      const st = Object.assign({}, history.state || {}, { clipkoFamily: key });
+      if (n > prev) history.pushState(st, '');
+      else history.replaceState(st, '');
+    } catch (e) {}
+  }
 }
 function renderWizard() {
   const step = state.step;
+  syncOverscroll();
+  updateUnloadGuard();
+  layoutFx();
   const real = state.media.kind === 'video' || state.media.kind === 'image';
   if (els.wzMid) els.wzMid.innerHTML = step === 1 ? '1 <i>/</i> 2' : '2 <i>/</i> 2 <i>·</i> 완성!';
   if (els.wzUploadTx) els.wzUploadTx.textContent = real ? '다른 영상' : '내 영상 올리기';
@@ -4208,6 +4320,7 @@ if (els.wzDraftBtn) els.wzDraftBtn.addEventListener('click', () => {
     dur: m.dur, w: m.w || null, h: m.h || null, size: m.size || null, thumb: captureThumb()
   });
   toast('임시 저장됨!');
+  clearTimeout(autoDraftTimer); saveAutoDraftNow(); dirtyEdits = false; updateUnloadGuard();
 });
 if (els.wzFamBtn) els.wzFamBtn.addEventListener('click', () => {
   if (state.vis !== 'family') { state.vis = 'family'; renderStageEdit(); }
@@ -4224,10 +4337,13 @@ if (els.wzAiBack) els.wzAiBack.addEventListener('click', () => { setMode('edit')
 function fsSwipeExcluded(t) {
   if (!t || !t.closest) return false;
   if (t.closest('input, textarea, select, [contenteditable="true"], [data-no-swipe], input[type="range"], [role="slider"], .slider')) return true;
-  let el = t;
-  while (el && el !== document.body && el.nodeType === 1) {
+  /* #52861 · 가로 스크롤 스트립(제목 추천·툴바·드로어) 안에서는 스와이프 내비게이션을 완전히 무시 */
+  if (t.closest('#rpRail, .rp-rail, #wzTitleSlot .title-list, #wzShotBar')) return true;
+  let el = t.nodeType === 1 ? t : t.parentElement;
+  while (el && el !== document.body && el !== document.documentElement && el.nodeType === 1) {
     const cs = getComputedStyle(el);
-    if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 4) return true;
+    if (el.scrollWidth > el.clientWidth + 1) return true;
+    if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth) return true;
     el = el.parentElement;
   }
   return false;
@@ -4245,12 +4361,14 @@ function fsSwipeForward() {
   if (state.step === 1) goStep(2);
 }
 (function initWizardSwipe() {
-  let sx = 0, sy = 0, tracking = false;
+  let sx = 0, sy = 0, tracking = false, edge = false;
   document.addEventListener('touchstart', (e) => {
-    tracking = false;
+    tracking = false; edge = false;
     if (layoutMode === 'pc') return;
     if (!e.touches || e.touches.length !== 1) return;
     if (fsSwipeExcluded(e.target)) return;
+    /* #52861 · 뒤로가기용 왼→오른 스와이프는 진짜 iOS 엣지(좌측 24px)에서 시작했을 때만 */
+    edge = e.touches[0].clientX <= 24;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
   }, { passive: true });
   document.addEventListener('touchend', (e) => {
@@ -4260,9 +4378,10 @@ function fsSwipeForward() {
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dy) >= 48 || Math.abs(dx) < 60) return;
-    if (dx > 0) fsSwipeBack(); else fsSwipeForward();
+    if (dx > 0) { if (edge) fsSwipeBack(); }
+    else fsSwipeForward();
   }, { passive: true });
-  document.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+  document.addEventListener('touchcancel', () => { tracking = false; edge = false; }, { passive: true });
 })();
 
 /* ───────────────────────── clipko14 · PWA 미니 앱 설치 버튼 (상단 우측) ───────────────────────── */
@@ -4327,6 +4446,192 @@ if (els.pcQuick) els.pcQuick.addEventListener('click', (e) => {
   toast('빠른 시작 · ' + t.label + ' 템플릿을 채웠어요');
 });
 
+/* ───────────────────────── clipko16 · 3중 새로고침 방지 + 자동 임시저장 (#52836 · #52861) ───────────────────────── */
+const AUTODRAFT_KEY = 'clipko.autodraft.v1';
+const AUTODRAFT_ID = '__autodraft__';
+const AD_DEFAULT = { memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, vis: state.vis, channel: state.channel, music: state.music, priv: { on: state.priv.on, mode: state.priv.mode }, rpTab: state.rpTab };
+let autoDraftTimer = null, dirtyEdits = false, shownAutoDraft = null;
+
+function hasRealMedia() { return state.media.kind === 'video' || state.media.kind === 'image'; }
+function onBeforeUnloadGuard(e) { e.preventDefault(); e.returnValue = ''; return ''; }
+function updateUnloadGuard() {
+  const guard = hasRealMedia() || ((state.step === 2 || state.mode === 'ai') && dirtyEdits);
+  window.onbeforeunload = guard ? onBeforeUnloadGuard : null;
+}
+function syncOverscroll() {
+  const lock = layoutMode !== 'pc' && (document.body.dataset.step === '2' || document.body.dataset.mode === 'ai');
+  try { document.documentElement.style.overscrollBehaviorY = lock ? 'none' : 'contain'; } catch (e) {}
+}
+function snapshotDraft() {
+  const m = state.media;
+  return {
+    v: 1, ts: Date.now(), step: state.step, mode: state.mode,
+    memo: state.memo, mood: state.mood, moodCustom: state.moodCustom,
+    custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen,
+    subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
+    ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe,
+    frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, rpTab: state.rpTab,
+    vis: state.vis, channel: state.channel, music: state.music, detailOpen: state.detailOpen,
+    priv: { on: state.priv.on, mode: state.priv.mode },
+    aiTopic: els.aiTopic ? els.aiTopic.value : '',
+    ai: { topic: state.ai.topic, mood: state.ai.mood, len: state.ai.len, plan: state.ai.plan, seen: state.ai.seen },
+    media: (m.kind === 'video' || m.kind === 'image')
+      ? { kind: m.kind, name: m.name || '', dur: m.dur || null, w: m.w || null, h: m.h || null, size: m.size || null }
+      : { kind: m.kind }
+  };
+}
+function saveAutoDraftNow() {
+  const snap = snapshotDraft();
+  try { localStorage.setItem(AUTODRAFT_KEY, JSON.stringify(snap)); } catch (e) {}
+  const m = state.media;
+  if ((m.kind === 'video' || m.kind === 'image') && m.file) {
+    idbPut({ id: AUTODRAFT_ID, kind: 'autodraft', name: m.name || 'media', type: m.file.type || '', size: m.file.size || 0, blob: m.file });
+  } else {
+    idbDelete(AUTODRAFT_ID);
+  }
+  updateUnloadGuard();
+}
+function scheduleAutoDraft() {
+  dirtyEdits = true;
+  updateUnloadGuard();
+  clearTimeout(autoDraftTimer);
+  autoDraftTimer = setTimeout(saveAutoDraftNow, 400);
+}
+function hideAutoDraftBar() {
+  if (!els.autoDraftBar) return;
+  els.autoDraftBar.classList.remove('on');
+  setTimeout(() => { if (els.autoDraftBar) els.autoDraftBar.hidden = true; }, 200);
+}
+function loadAutoDraft() {
+  try {
+    const raw = localStorage.getItem(AUTODRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || !d.v) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function initAutoDraftRestore() {
+  const d = loadAutoDraft();
+  if (!d || !els.autoDraftBar) return;
+  shownAutoDraft = d;
+  const when = d.ts ? fmtStamp(new Date(d.ts)) + ' 저장' : '';
+  const real = d.media && (d.media.kind === 'video' || d.media.kind === 'image');
+  if (els.autoDraftWhen) els.autoDraftWhen.textContent = (real && d.media.name ? shortName(d.media.name, 18) + ' · ' : '') + when;
+  els.autoDraftBar.hidden = false;
+  requestAnimationFrame(() => els.autoDraftBar.classList.add('on'));
+}
+async function applyAutoDraft(d) {
+  hideAutoDraftBar();
+  if (!d) return;
+  state.memo = d.memo || '';
+  state.mood = MOODS[d.mood] ? d.mood : AD_DEFAULT.mood;
+  state.moodCustom = d.moodCustom || '';
+  state.custom = !!d.custom;
+  state.customTitle = d.customTitle || '';
+  state.sel = d.sel || 0;
+  state.seen = d.seen || 0;
+  state.subFont = d.subFont || AD_DEFAULT.subFont;
+  state.subStyle = d.subStyle || AD_DEFAULT.subStyle;
+  state.subPos = d.subPos || AD_DEFAULT.subPos;
+  state.ratio = d.ratio || AD_DEFAULT.ratio;
+  state.tone = d.tone || AD_DEFAULT.tone;
+  state.sharp = d.sharp !== false;
+  state.onlyMe = !!d.onlyMe;
+  state.frameStyle = d.frameStyle || AD_DEFAULT.frameStyle;
+  state.badge = d.badge || AD_DEFAULT.badge;
+  state.badgeText = d.badgeText || '';
+  state.rpTab = d.rpTab || AD_DEFAULT.rpTab;
+  state.vis = d.vis || AD_DEFAULT.vis;
+  state.channel = d.channel || AD_DEFAULT.channel;
+  state.music = d.music || AD_DEFAULT.music;
+  state.detailOpen = !!d.detailOpen;
+  state.priv = { on: !!(d.priv && d.priv.on), mode: (d.priv && d.priv.mode) || 'original' };
+  if (d.ai && typeof d.ai === 'object') {
+    state.ai = Object.assign({}, state.ai, { topic: d.ai.topic || '', mood: d.ai.mood || '따뜻하게', len: d.ai.len || 30, plan: d.ai.plan || null, seen: d.ai.seen || 0 });
+  }
+  if (els.aiTopic && d.aiTopic != null) els.aiTopic.value = d.aiTopic;
+  if (els.aiMoodPills) $$('.pill', els.aiMoodPills).forEach((x) => { const on = x.dataset.mood === state.ai.mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  if (els.aiLenPills) $$('.pill', els.aiLenPills).forEach((x) => { const on = Number(x.dataset.len) === state.ai.len; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  if (els.memoInput) els.memoInput.value = state.memo;
+  if (els.customTitle) els.customTitle.value = state.customTitle;
+  if (els.memoClear) els.memoClear.hidden = !state.memo;
+
+  const dm = d.media || { kind: 'demo' };
+  if (dm.kind === 'video' || dm.kind === 'image') {
+    let row = null;
+    try { const rows = await idbAll(); row = (rows || []).find((r) => r && r.id === AUTODRAFT_ID); } catch (e) {}
+    if (row && row.blob) {
+      const url = URL.createObjectURL(row.blob);
+      if (lastObjectUrl) { try { URL.revokeObjectURL(lastObjectUrl); } catch (e) {} }
+      lastObjectUrl = url;
+      state.media = { kind: dm.kind, name: dm.name || row.name || '내 영상', dur: dm.dur || null, w: dm.w || null, h: dm.h || null, size: dm.size || row.size || 0, url: url, file: row.blob };
+      resetDemoLoop();
+      if (dm.kind === 'video') { try { els.video.src = url; els.video.load(); els.video.loop = true; els.video.muted = true; } catch (e) {} }
+      try { els.fileHint.textContent = '이전 작업을 이어서 불러왔어요 · 파일은 이 기기 밖으로 나가지 않아요.'; } catch (e) {}
+    } else {
+      state.media = { kind: 'demo', name: 'demo-showreel', dur: 11, url: null };
+      resetDemoLoop();
+      toast('편집 설정은 불러왔어요 · 영상 파일은 다시 올려 주세요');
+    }
+  } else {
+    state.media = { kind: 'demo', name: 'demo-showreel', dur: 11, url: null };
+    resetDemoLoop();
+  }
+  dirtyEdits = false;
+  syncMoodUi();
+  renderEdit({ keepSelection: true });
+  renderAiPlan();
+  renderStageAi();
+  setMode(d.mode === 'ai' ? 'ai' : 'edit');
+  renderWizard();
+  setRpTab(state.rpTab || 'mood');
+  applyFrameFx();
+  applyPreviewStyle();
+  applyPriv();
+  layoutShield();
+  if (d.step === 2) goStep(2, { scroll: false }); else goStep(1, { scroll: false });
+  updateUnloadGuard();
+}
+function resetToFresh() {
+  try { localStorage.removeItem(AUTODRAFT_KEY); } catch (e) {}
+  idbDelete(AUTODRAFT_ID);
+  shownAutoDraft = null;
+  Object.assign(state, JSON.parse(JSON.stringify(AD_DEFAULT)));
+  if (lastObjectUrl) { try { URL.revokeObjectURL(lastObjectUrl); } catch (e) {} lastObjectUrl = null; }
+  state.media = { kind: 'demo', name: 'demo-showreel', dur: 11, url: null };
+  state.ai = { topic: '', mood: '따뜻하게', len: 30, plan: null, seen: 0 };
+  if (els.aiTopic) els.aiTopic.value = '';
+  if (els.aiMoodPills) $$('.pill', els.aiMoodPills).forEach((x) => { const on = x.dataset.mood === state.ai.mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  if (els.aiLenPills) $$('.pill', els.aiLenPills).forEach((x) => { const on = Number(x.dataset.len) === state.ai.len; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  renderAiPlan(); renderStageAi();
+  clearTimeout(autoDraftTimer); autoDraftTimer = null;
+  dirtyEdits = false;
+  if (els.memoInput) els.memoInput.value = state.memo;
+  if (els.customTitle) els.customTitle.value = '';
+  resetDemoLoop();
+  syncMoodUi();
+  renderEdit();
+  renderWizard();
+  setRpTab('mood');
+  applyFrameFx(); applyPreviewStyle(); applyPriv(); layoutShield();
+  goStep(1, { scroll: false });
+  updateUnloadGuard();
+}
+if (els.autoDraftGo) els.autoDraftGo.addEventListener('click', () => { applyAutoDraft(shownAutoDraft || loadAutoDraft()); });
+if (els.autoDraftNew) els.autoDraftNew.addEventListener('click', () => { hideAutoDraftBar(); resetToFresh(); });
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('.rp-tab, #wzBack, #cmpBtn, #playBtn, .demo-replay, #autoDraftBar, #resetSample')) return;
+  if (t.closest('#wzStep2, #rpRail, #wzDock, #stageEdit, #stageAi, #editPanel, #aiPanel, #wzStep1, .stage')) scheduleAutoDraft();
+}, true);
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || t.id === 'fileInput') return;
+  scheduleAutoDraft();
+}, true);
+
 /* ───────────────────────── init ───────────────────────── */
 const today = new Date();
 els.hlDate.textContent = fmtDate(today);
@@ -4346,10 +4651,11 @@ renderWizard();
 setRpTab(state.rpTab || 'mood');
 applyFrameFx();
 applyCloudState();
+initAutoDraftRestore();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko15').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko16').catch(() => {});
   });
 }
 })();
