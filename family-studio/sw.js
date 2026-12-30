@@ -1,6 +1,6 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261231-clipko18';
-const Q = '?v=20261231clipko18';
+const V = 'clipko-20261231-clipko19';
+const Q = '?v=20261231clipko19';
 const CORE = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const CORE = [
   'splash/splash-icon.png',
   'assets/fonts/PretendardVariable.woff2',
   'assets/fonts/Gaegu-Bold.woff2',
+  '../clipko-biz/assets/fonts/InstrumentSerif-Italic.woff2', /* clipko19 · 랜딩 「one moment.」 에디토리얼 세리프 (sibling 공유 폰트) */
   'icons/icon-192.png' + Q,
   'icons/icon-512.png' + Q,
   'icons/apple-touch-icon.png' + Q,
