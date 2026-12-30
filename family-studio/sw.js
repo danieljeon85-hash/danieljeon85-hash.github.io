@@ -1,6 +1,6 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261230-clipko05';
-const Q = '?v=20261230clipko05';
+const V = 'clipko-20261230-clipko06';
+const Q = '?v=20261230clipko06';
 const CORE = [
   './',
   'index.html',

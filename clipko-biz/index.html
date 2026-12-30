@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz09">
+<html lang="ko" data-build="20261230-clipkobiz10" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFBF8">
 <title>Clipko Biz — One Clip, five places.</title>
 <meta name="description" content="Clipko Biz — One Clip, five places. 버튼 하나로 끝내는 5채널 마케팅. 카드 없이 무료로 먼저 써보세요. 매장 영상 한 편으로 인스타 릴스·유튜브 쇼츠·틱톡·네이버 블로그·당근까지 — 대행사 월 44만 원의 1/7 가격, 하루 1분.">
 <meta property="og:title" content="Clipko Biz — One Clip, five places.">
@@ -15,10 +15,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz09">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz09">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz09">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz09">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz10">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz10">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz10">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz10">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz10">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -359,17 +360,17 @@ input,select{font-family:inherit;}
 .ls-terms.err .ls-check input:not(:checked) + i{border-color:#E0713B;background:#FFF1E8;}
 .ls-note{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--faint);font-weight:400;letter-spacing:-.01em;text-align:center;word-break:keep-all;}
 
-/* ───────── 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회) ───────── */
-/* 0.00–0.28s 페이드인 · 0.28–0.95s 머묾 · 0.95–1.38s 페이드아웃 (총 1.38s, 이징 cubic-bezier(.22,1,.36,1)) */
-.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,251,248,.72);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);cursor:pointer;opacity:0;animation:splashGlass 1.38s cubic-bezier(.22,1,.36,1) both;}
-@keyframes splashGlass{0%{opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1);}20.29%{opacity:1;animation-timing-function:linear;}68.84%{opacity:1;animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;}}
-.splash-core{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:splashCore 1.38s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform;}
-@keyframes splashCore{0%{opacity:0;transform:scale(.93) translateY(8px);animation-timing-function:cubic-bezier(.22,1,.36,1);}20.29%{opacity:1;transform:scale(1) translateY(0);animation-timing-function:linear;}68.84%{opacity:1;transform:scale(1) translateY(0);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;transform:scale(1.03);}}
-/* 클릭/탭 즉시 스킵 — 지금 opacity에서 바로 0.43s 페이드아웃 */
-.splash.out{pointer-events:none;animation:splashSkipOut .43s cubic-bezier(.22,1,.36,1) both;}
-.splash.out .splash-core{animation:splashCoreSkipOut .43s cubic-bezier(.22,1,.36,1) both;}
-@keyframes splashSkipOut{from{opacity:var(--skip-op,1);}to{opacity:0;}}
-@keyframes splashCoreSkipOut{from{opacity:var(--skip-op,1);transform:scale(1);}to{opacity:0;transform:scale(1.03);}}
+/* ───────── 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회) ───────── */
+/* 0.00–1.00s 서서히 등장(opacity 0→1 · blur 0→24px) · 1.00–1.40s 머묾 · 1.40–2.40s 서서히 페이드아웃 (총 2.40s, 이징 cubic-bezier(.22,1,.36,1)) */
+.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,251,248,.72);-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);cursor:pointer;opacity:0;animation:splashGlass 2.4s cubic-bezier(.22,1,.36,1) both;}
+@keyframes splashGlass{0%{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);animation-timing-function:cubic-bezier(.22,1,.36,1);}41.67%{opacity:1;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);animation-timing-function:linear;}58.33%{opacity:1;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);}}
+.splash-core{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:splashCore 2.4s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform;}
+@keyframes splashCore{0%{opacity:0;transform:scale(.95);animation-timing-function:cubic-bezier(.22,1,.36,1);}41.67%{opacity:1;transform:scale(1);animation-timing-function:linear;}58.33%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;transform:scale(1.02);}}
+/* 클릭/탭 스킵 — 지금 opacity에서 0.6s 부드럽게 페이드아웃 */
+.splash.out{pointer-events:none;animation:splashSkipOut .6s cubic-bezier(.22,1,.36,1) both;}
+.splash.out .splash-core{animation:splashCoreSkipOut .6s cubic-bezier(.22,1,.36,1) both;}
+@keyframes splashSkipOut{from{opacity:var(--skip-op,1);-webkit-backdrop-filter:blur(var(--skip-blur,24px)) saturate(160%);backdrop-filter:blur(var(--skip-blur,24px)) saturate(160%);}to{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);}}
+@keyframes splashCoreSkipOut{from{opacity:var(--skip-op,1);transform:scale(1);}to{opacity:0;transform:scale(1.02);}}
 .splash-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);}
 .splash-mark img{display:block;width:100%;height:100%;object-fit:cover;}
 .splash-name{display:inline-flex;align-items:baseline;font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);}
@@ -386,9 +387,9 @@ input,select{font-family:inherit;}
 .h-grid{margin-top:3px;display:grid;grid-template-columns:1fr 1.15fr;gap:5px 6px;}
 .btile{position:relative;height:52px;border-radius:14px;border:1.5px solid var(--c);background:var(--t);display:flex;align-items:center;gap:4px;padding:0 6px 0 7px;box-shadow:0 1px 1px rgba(20,27,45,.03);min-width:0;}
 .btile.full{grid-column:1 / -1;}
-.ig{--c:#EE4A9A;--t:#FDF1F7;--cb:linear-gradient(135deg,#F9CE34 0%,#EE2A7B 52%,#6228D7 100%);--cg:#C22F80;}
-.yt{--c:#FF4255;--t:#FFF2F3;--cb:#FF0033;--cg:#E6192E;}
-.tt{--c:#2A374D;--t:#F2F5F9;--cb:#0B1220;--cg:#0B1220;}
+.ig{--c:#EE4A9A;--t:#FDF1F7;--cb:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);--cg:#C22F80;}
+.yt{--c:#FF4255;--t:#FFF2F3;--cb:#FF0000;--cg:#E6192E;}
+.tt{--c:#2A374D;--t:#F2F5F9;--cb:#000000;--cg:#0B1220;}
 .nv{--c:#0FC160;--t:#F0FCF5;--cb:#03C75A;--cg:#039E48;}
 .dg{--c:#FF7A1F;--t:#FFF4EB;--cb:#FF6F0F;--cg:#E2600C;}
 .ch-wrap.hl{animation:hlpulse 1.9s ease forwards;}
@@ -396,9 +397,13 @@ input,select{font-family:inherit;}
 .cbx{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:10px;}
 .ch-wrap.off .cbx{opacity:.42;}
 .ch-wrap.off .hcopy{opacity:.55;}
-.bchip{position:relative;width:26px;height:26px;border-radius:8px;background:#fff;color:var(--cg);display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(20,27,45,.12),inset 0 0 0 1px rgba(20,27,45,.05);}
-.bchip > svg{width:14px;height:14px;}
-.bchip .let{font-size:13px;font-weight:800;letter-spacing:-.04em;line-height:1;font-style:normal;}
+.bchip{position:relative;width:26px;height:26px;border-radius:8px;background:#141B2D;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(20,27,45,.12),inset 0 0 0 1px rgba(20,27,45,.05);}
+.btile.ig .bchip{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
+.btile.yt .bchip{background:#FF0000;}
+.btile.tt .bchip{background:#000000;}
+.btile.nv .bchip{background:#03C75A;}
+.btile.dg .bchip{background:#FF6F0F;}
+.bchip > svg{width:15px;height:15px;}
 .bdg{position:absolute;top:-5px;left:-5px;width:15px;height:15px;border-radius:50%;background:#fff;color:transparent;display:grid;place-items:center;box-shadow:0 0 0 1.5px #C9D1DE;transition:background .15s,color .15s,box-shadow .15s;}
 .bdg svg{width:8px;height:8px;}
 .cbx.on .bdg{background:var(--cb);color:#fff;box-shadow:0 0 0 1.5px var(--t);}
@@ -420,9 +425,9 @@ input,select{font-family:inherit;}
 .demo-honest{font-size:11.5px;color:var(--faint);line-height:1.6;margin-top:9px;text-align:center;letter-spacing:-.01em;}
 
 .pic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;font-size:11px;font-weight:700;font-style:normal;letter-spacing:-.04em;}
-.pic.ig{background:linear-gradient(135deg,#F9CE34 0%,#EE2A7B 52%,#6228D7 100%);}
-.pic.yt{background:#FF0033;}
-.pic.tt{background:#0B1220;}
+.pic.ig{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
+.pic.yt{background:#FF0000;}
+.pic.tt{background:#000000;}
 .pic.nv{background:#03C75A;}
 .pic.dg{background:#FF6F0F;}
 .r-go{font-size:12px;font-weight:600;color:var(--ink);border:0;background:none;border-radius:999px;height:30px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s;}
@@ -444,9 +449,9 @@ input,select{font-family:inherit;}
 .hist-meta{display:flex;align-items:center;gap:5px;flex:none;}
 .hist-meta em{font-style:normal;font-size:11.5px;color:var(--faint);margin-left:5px;white-space:nowrap;}
 .mini-pill{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;color:#fff;font-size:8.5px;font-weight:700;font-style:normal;letter-spacing:-.02em;}
-.mini-pill.ig{background:linear-gradient(135deg,#F9CE34 0%,#EE2A7B 52%,#6228D7 100%);}
-.mini-pill.yt{background:#FF0033;}
-.mini-pill.tt{background:#0B1220;}
+.mini-pill.ig{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
+.mini-pill.yt{background:#FF0000;}
+.mini-pill.tt{background:#000000;}
 .mini-pill.nv{background:#03C75A;}
 .mini-pill.dg{background:#FF6F0F;}
 
@@ -688,12 +693,12 @@ input,select{font-family:inherit;}
 }
 </style>
 </head>
-<body>
+<body style="background:#FFFBF8">
 
-<!-- ══════════ 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ══════════ -->
+<!-- ══════════ 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 0.6초 스킵) ══════════ -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-core">
-    <span class="splash-mark"><img src="assets/brand-b1-icon.png?v=20261230biz09" alt="" width="64" height="64"></span>
+    <span class="splash-mark"><img src="assets/brand-b1-icon.png?v=20261230biz10" alt="" width="64" height="64"></span>
     <span class="splash-name">Clipko<i>.</i><small>BIZ</small></span>
   </div>
 </div>
@@ -701,7 +706,7 @@ input,select{font-family:inherit;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz09" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz10" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -768,23 +773,23 @@ input,select{font-family:inherit;}
       </div>
       <div class="chips" role="group" aria-label="채널별 데모 타일로 바로가기">
         <button class="ch" type="button" data-jump="ig" aria-label="Instagram Reels 데모 타일로 이동">
-          <i class="pic ig" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.15" fill="#fff" stroke="none"/></svg></i>
+          <i class="pic ig" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i>
           <span>인스타</span>
         </button>
         <button class="ch" type="button" data-jump="yt" aria-label="YouTube Shorts 데모 타일로 이동">
-          <i class="pic yt" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M9.6 7.9v8.2l7-4.1-7-4.1z"/></svg></i>
+          <i class="pic yt" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>
           <span>유튜브</span>
         </button>
         <button class="ch" type="button" data-jump="tt" aria-label="TikTok 데모 타일로 이동">
-          <i class="pic tt" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 3.2c.4 2.3 1.9 3.8 4.1 4.1v2.9c-1.6.1-2.9-.4-4.2-1.3v6.3c0 3.4-2.4 5.6-5.4 5.6-2.8 0-5-1.9-5-4.7 0-2.9 2.4-4.9 5.6-4.6v3c-1.5-.2-2.6.5-2.6 1.7 0 1 .8 1.7 1.9 1.7 1.4 0 2.2-.9 2.2-2.6V3.2h3.4z"/></svg></i>
+          <i class="pic tt" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i>
           <span>틱톡</span>
         </button>
         <button class="ch" type="button" data-jump="nv" aria-label="네이버 블로그 데모 타일로 이동">
-          <i class="pic nv" aria-hidden="true"><span class="let">N</span></i>
+          <i class="pic nv" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></i>
           <span>네이버</span>
         </button>
         <button class="ch" type="button" data-jump="dg" aria-label="당근 동네소식 데모 타일로 이동">
-          <i class="pic dg" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/></svg></i>
+          <i class="pic dg" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><g transform="translate(5.03 0) scale(0.2383)"><path d="M29.234 36.895C13.09 36.895 0 49.695 0 65.855c0 22.327 29.318 34.175 29.234 34.143-.08.032 29.234-11.816 29.234-34.143 0-16.148-13.089-28.96-29.234-28.96Zm0 40.684A11.069 11.069 0 0 1 18.386 64.34a11.073 11.073 0 0 1 8.702-8.693A11.068 11.068 0 0 1 40.312 66.51a11.07 11.07 0 0 1-11.078 11.088v-.02Z"/><path d="M35.817 0c-6.823 0-11.574 4.768-12.322 10.4-9.094-2.512-16.22 4.4-16.22 12 0 5.82 3.999 10.52 9.33 12.047 4.299 1.228 12.041.312 12.041.312-.04-1.88 1.692-3.944 4.364-5.824 7.598-5.343 13.54-7.863 14.457-15.151C48.427 6.16 42.767 0 35.817 0Z"/></g></svg></i>
           <span>당근</span>
         </button>
       </div>
@@ -866,7 +871,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz09" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz10" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -896,7 +901,7 @@ input,select{font-family:inherit;}
       <!-- Instagram -->
       <div class="ch-wrap btile ig" data-ch="ig">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="Instagram Reels 선택">
-          <span class="bchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>Instagram</b><em>릴스 자막·커버</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="ig">복사</button>
@@ -905,7 +910,7 @@ input,select{font-family:inherit;}
       <!-- YouTube -->
       <div class="ch-wrap btile yt" data-ch="yt">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="YouTube Shorts 선택">
-          <span class="bchip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 7.2v9.6l8-4.8L9 7.2z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>YouTube</b><em>제목·태그 자동</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="yt">복사</button>
@@ -914,7 +919,7 @@ input,select{font-family:inherit;}
       <!-- TikTok -->
       <div class="ch-wrap btile tt" data-ch="tt">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="TikTok 선택">
-          <span class="bchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 4c.4 2.4 1.9 3.9 4.3 4.2"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>TikTok</b><em>해시태그 자동</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="tt">복사</button>
@@ -923,7 +928,7 @@ input,select{font-family:inherit;}
       <!-- Naver blog -->
       <div class="ch-wrap btile nv" data-ch="nv">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="네이버 블로그 선택">
-          <span class="bchip"><span class="let">N</span><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>네이버 블로그</b><em>원고·사진 자동</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="nv">복사</button><a class="hcopy" href="https://blog.naver.com/PostWriteForm.naver" target="_blank" rel="noopener" data-copy="nv" aria-label="네이버 블로그 글쓰기 열기">열기</a>
@@ -932,7 +937,7 @@ input,select{font-family:inherit;}
       <!-- Danggeun -->
       <div class="ch-wrap btile dg full" data-ch="dg">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="당근 동네소식 / 맘카페 문구 선택">
-          <span class="bchip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><g transform="translate(5.03 0) scale(0.2383)"><path d="M29.234 36.895C13.09 36.895 0 49.695 0 65.855c0 22.327 29.318 34.175 29.234 34.143-.08.032 29.234-11.816 29.234-34.143 0-16.148-13.089-28.96-29.234-28.96Zm0 40.684A11.069 11.069 0 0 1 18.386 64.34a11.073 11.073 0 0 1 8.702-8.693A11.068 11.068 0 0 1 40.312 66.51a11.07 11.07 0 0 1-11.078 11.088v-.02Z"/><path d="M35.817 0c-6.823 0-11.574 4.768-12.322 10.4-9.094-2.512-16.22 4.4-16.22 12 0 5.82 3.999 10.52 9.33 12.047 4.299 1.228 12.041.312 12.041.312-.04-1.88 1.692-3.944 4.364-5.824 7.598-5.343 13.54-7.863 14.457-15.151C48.427 6.16 42.767 0 35.817 0Z"/></g></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>당근 동네소식 / 맘카페</b><em>동네 이웃 말투로 자동 작성</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="dg">복사</button>
@@ -1229,15 +1234,21 @@ input,select{font-family:inherit;}
     bright: '발랄한 20대 말투',
     expert: '신뢰감 있는 전문가 말투'
   };
-  /* 당근 — 상표 복제 아닌 미니멀 기하학 백색 당근 실루엣 (몸통 + 잎 2장) */
-  var CARROT_PATHS = '<path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/>';
-  var carrotSvg = function (sz) { return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + CARROT_PATHS + '</svg>'; };
+  /* SNS 공식 브랜드 벡터 — Simple Icons(CC0) 정품 path · 당근은 daangn.com 공식 심볼(당근 몸통 + 잎) */
+  var SNS_ICON = {
+    ig: '<path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>',
+    yt: '<path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+    tt: '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
+    nv: '<path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/>',
+    dg: '<g transform="translate(5.03 0) scale(0.2383)"><path d="M29.234 36.895C13.09 36.895 0 49.695 0 65.855c0 22.327 29.318 34.175 29.234 34.143-.08.032 29.234-11.816 29.234-34.143 0-16.148-13.089-28.96-29.234-28.96Zm0 40.684A11.069 11.069 0 0 1 18.386 64.34a11.073 11.073 0 0 1 8.702-8.693A11.068 11.068 0 0 1 40.312 66.51a11.07 11.07 0 0 1-11.078 11.088v-.02Z"/><path d="M35.817 0c-6.823 0-11.574 4.768-12.322 10.4-9.094-2.512-16.22 4.4-16.22 12 0 5.82 3.999 10.52 9.33 12.047 4.299 1.228 12.041.312 12.041.312-.04-1.88 1.692-3.944 4.364-5.824 7.598-5.343 13.54-7.863 14.457-15.151C48.427 6.16 42.767 0 35.817 0Z"/></g>'
+  };
+  var snsSvg = function (id, sz) { return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">' + (SNS_ICON[id] || '') + '</svg>'; };
   var CH_META = [
-    { id: 'ig', name: 'Instagram Reels', short: 'IG', pillClass: 'ig' },
-    { id: 'yt', name: 'YouTube Shorts', short: 'YT', pillClass: 'yt' },
-    { id: 'tt', name: 'TikTok', short: 'TT', pillClass: 'tt' },
-    { id: 'nv', name: '네이버 블로그', short: 'N', pillClass: 'nv' },
-    { id: 'dg', name: '당근 동네소식 / 맘카페', short: carrotSvg(12), pillClass: 'dg' }
+    { id: 'ig', name: 'Instagram Reels', short: snsSvg('ig', 12), pillClass: 'ig' },
+    { id: 'yt', name: 'YouTube Shorts', short: snsSvg('yt', 12), pillClass: 'yt' },
+    { id: 'tt', name: 'TikTok', short: snsSvg('tt', 12), pillClass: 'tt' },
+    { id: 'nv', name: '네이버 블로그', short: snsSvg('nv', 12), pillClass: 'nv' },
+    { id: 'dg', name: '당근 동네소식 / 맘카페', short: snsSvg('dg', 11), pillClass: 'dg' }
   ];
   var PRIV_LABEL = { blur: '블러', sticker: '캐릭터 스티커', mosaic: '모자이크', original: '원본 그대로', off: '실드 OFF' };
 
@@ -1825,7 +1836,7 @@ input,select{font-family:inherit;}
       var li = document.createElement('li');
       li.className = 'prep-item';
       li.innerHTML =
-        '<i class="pic ' + meta.pillClass + '">' + (c.id === 'nv' ? 'N' : (c.id === 'dg' ? carrotSvg(16) : (c.id === 'yt' ? '▶' : (c.id === 'tt' ? 'TT' : 'IG')))) + '</i>' +
+        '<i class="pic ' + meta.pillClass + '">' + snsSvg(c.id, c.id === 'dg' ? 16 : 17) + '</i>' +
         '<div class="prep-item-mid"><b>' + esc(c.name) + '</b><span>' + esc(snippet) + '</span></div>' +
         '<button class="r-go prep-copy" type="button" data-prep-copy="' + c.id + '">복사</button>';
       ul.appendChild(li);
@@ -2187,7 +2198,7 @@ input,select{font-family:inherit;}
     if (ptr.active && !ptr.busy) ptrReset();
   }, { passive: true });
 
-  /* ───────── 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ───────── */
+  /* ───────── 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회 · 1.0s 등장 → 0.4s 머묾 → 1.0s 페이드아웃 · 클릭 시 0.6s 스킵) ───────── */
   (function initSplash() {
     var sp = $('#splash');
     if (!sp) return;
@@ -2196,7 +2207,7 @@ input,select{font-family:inherit;}
     try { seen = sessionStorage.getItem('clipkoBiz.splash.v1') === '1'; } catch (e) {}
     if (seen || reduce) { if (sp.parentNode) sp.parentNode.removeChild(sp); return; }
     try { sessionStorage.setItem('clipkoBiz.splash.v1', '1'); } catch (e) {}
-    var OUT_MS = 430;
+    var OUT_MS = 600;
     var done = false, removed = false;
     var remove = function () { if (removed) return; removed = true; if (sp.parentNode) sp.parentNode.removeChild(sp); };
     var hide = function () {
@@ -2205,10 +2216,10 @@ input,select{font-family:inherit;}
       sp.classList.add('out');
       setTimeout(remove, OUT_MS + 50);
     };
-    /* 1.38s 단일 타임라인 애니메이션 종료 시 DOM 제거 (렌더 지연과도 어긋나지 않게 animationend 기준) */
+    /* 2.40s 단일 타임라인 애니메이션 종료 시 DOM 제거 (렌더 지연과도 어긋나지 않게 animationend 기준) */
     var core = sp.querySelector('.splash-core');
     if (core) core.addEventListener('animationend', function (e) { if (e.animationName === 'splashCore') remove(); }, { once: true });
-    setTimeout(remove, 1900); /* 안전망 */
+    setTimeout(remove, 2900); /* 안전망 */
     sp.addEventListener('click', hide);
   })();
 
@@ -2287,7 +2298,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz09').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz10').catch(function () {});
     });
   }
 })();
