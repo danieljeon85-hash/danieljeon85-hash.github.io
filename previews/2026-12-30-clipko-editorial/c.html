@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clipko Biz — C안 · Teenage Engineering × Kinfolk Modern</title>
+<style>
+@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap;}
+@font-face{font-family:'Space Grotesk';src:url('assets/fonts/SpaceGrotesk-Variable.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;}
+
+:root{
+  --bg:#F7F7F5; --ink:#111111; --sub:#4F4F4C; --faint:#777772; --line:rgba(17,17,17,.16); --line2:rgba(17,17,17,.085);
+  --accent:#FF5C2B;
+  --sg:'Space Grotesk','Pretendard',ui-sans-serif,sans-serif;
+  --pad:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  letter-spacing:-.015em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all;
+}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.page{position:relative;min-height:100vh;overflow:hidden;}
+.gbg{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(to right, var(--line2) 1px, transparent 1px);
+  background-size:calc(100% / 12) 100%;
+  border-right:1px solid var(--line2);
+}
+.page > *:not(.gbg){position:relative;z-index:1;}
+.g{display:grid;grid-template-columns:repeat(12,1fr);}
+.lbl{font-family:var(--sg);font-size:10.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#6C6C68;}
+
+/* ── header ── */
+.hd{height:56px;align-items:center;border-bottom:1px solid var(--line);}
+.hd .brand{grid-column:1/5;padding-left:var(--pad);font-size:15px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:baseline;gap:6px;}
+.hd .brand sup{font-size:8px;font-weight:700;transform:translateY(-5px);display:inline-block;}
+.hd .brand span{font-family:var(--sg);font-size:10.5px;font-weight:500;letter-spacing:.16em;color:#6C6C68;margin-left:4px;}
+.hd .h1c{grid-column:5/9;padding-left:var(--pad);}
+.hd .h2c{grid-column:9/11;padding-left:var(--pad);}
+.hd .h3c{grid-column:11/13;padding-right:var(--pad);justify-self:end;font-size:12.5px;font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:6px;}
+.hd .h3c i{font-style:normal;color:var(--accent);}
+
+/* ── numbers ── */
+.num{font-family:var(--sg);font-weight:300;font-size:clamp(84px,9.6vw,138px);line-height:.78;letter-spacing:-.075em;font-variant-numeric:tabular-nums;}
+.numrow{display:flex;align-items:flex-end;gap:18px;}
+.numrow .lbl{padding-bottom:10px;}
+.sq{width:9px;height:9px;background:var(--accent);display:inline-block;flex:none;}
+
+/* ── 01 hero ── */
+.hero{min-height:calc(100vh - 57px);}
+.hero-l{grid-column:1/9;padding:52px var(--pad) 60px;display:flex;flex-direction:column;}
+.hero-body{margin-top:auto;padding-top:64px;}
+.hero h1{font-family:'Pretendard',sans-serif;font-size:clamp(48px,5.55vw,80px);font-weight:800;line-height:1.07;letter-spacing:-.055em;}
+.hero h1 i{font-style:normal;color:var(--accent);}
+.lead{margin-top:28px;max-width:400px;font-size:16.5px;line-height:1.66;color:var(--sub);letter-spacing:-.02em;}
+.btn{margin-top:36px;display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 26px;background:var(--ink);color:#F7F7F5;font-size:14.5px;font-weight:600;letter-spacing:-.01em;border-radius:0;transition:background .2s;}
+.btn span{font-family:var(--sg);color:var(--accent);transition:transform .2s;}
+.btn:hover span{transform:translateX(4px);}
+.hero-r{grid-column:9/13;border-left:1px solid var(--line);padding:52px var(--pad) 60px;display:flex;flex-direction:column;justify-content:center;}
+.spec{display:grid;grid-template-columns:1fr auto;row-gap:4px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line2);}
+.spec:first-child{border-top:0;}
+.spec dt{font-family:var(--sg);font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#6C6C68;}
+.spec dd{font-family:var(--sg);font-size:17px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;justify-self:end;}
+.spec dd i{font-style:normal;color:var(--accent);}
+.spec p{grid-column:1/3;font-size:12.5px;color:#777772;letter-spacing:-.01em;}
+.spec dd small{font-size:12px;font-weight:500;color:#6C6C68;letter-spacing:0;margin-left:4px;}
+
+/* ── 02 look ── */
+.sec{border-top:1px solid var(--line);}
+.look-l{grid-column:1/5;padding:48px var(--pad) 56px;display:flex;flex-direction:column;}
+.look-l h2{margin-top:44px;font-size:clamp(26px,2.3vw,34px);font-weight:800;line-height:1.24;letter-spacing:-.045em;}
+.look-l p{margin-top:18px;font-size:14.5px;line-height:1.65;color:var(--sub);letter-spacing:-.015em;}
+.mini{margin-top:auto;padding-top:40px;list-style:none;display:flex;gap:8px;flex-wrap:wrap;}
+.mini li{font-family:var(--sg);font-size:10.5px;font-weight:500;letter-spacing:.1em;border:1px solid var(--line);padding:6px 9px;color:#3a3a38;}
+.look-r{grid-column:5/13;border-left:1px solid var(--line);display:flex;flex-direction:column;}
+.look-r figure{margin:0;flex:1;display:flex;flex-direction:column;}
+.look-r img{width:100%;height:470px;object-fit:cover;flex:1;}
+.look-r figcaption{display:flex;justify-content:space-between;padding:13px 0 14px var(--pad);border-top:1px solid var(--line2);}
+
+/* ── 03 pricing ── */
+.phead{align-items:flex-end;padding:48px var(--pad) 38px 0;}
+.phead .num{font-size:clamp(64px,6.4vw,92px);}
+.phead .numrow{grid-column:1/5;padding-left:var(--pad);}
+.phead h2{grid-column:5/12;font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.045em;line-height:1.25;}
+.tr{display:grid;grid-template-columns:repeat(12,1fr);align-items:baseline;border-top:1px solid var(--line);}
+.tr.th .c{font-family:var(--sg);font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#6C6C68;padding-top:11px;padding-bottom:11px;}
+.tr .c1{grid-column:1/5;padding-left:var(--pad);}
+.tr .c2{grid-column:5/8;}
+.tr .c3{grid-column:8/11;padding-right:16px;}
+.tr .c4{grid-column:11/13;padding-right:var(--pad);text-align:right;}
+.tr .pl{grid-column:1/5;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;padding:26px 16px 26px var(--pad);}
+.tr .pl em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em;border:1px solid var(--ink);padding:3px 6px 2px;}
+.tr .pr{grid-column:5/8;font-family:var(--sg);font-size:clamp(28px,2.6vw,38px);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;padding:22px 0;}
+.tr .pr i{font-style:normal;font-size:10px;font-weight:500;letter-spacing:.12em;color:#6C6C68;margin-left:7px;}
+.tr .sc{grid-column:8/11;font-size:14px;color:#3a3a38;padding:22px 16px 22px 0;letter-spacing:-.015em;}
+.tr .nt{grid-column:11/13;font-size:12.5px;color:#777772;padding:22px var(--pad) 22px 0;letter-spacing:-.01em;}
+.tr:last-child{border-bottom:1px solid var(--line);}
+.pcta{min-height:78px;align-items:center;}
+.pcta .c1{grid-column:1/8;padding-left:var(--pad);}
+.pcta .c2{grid-column:8/13;justify-self:end;padding-right:var(--pad);}
+.pcta .btn{margin-top:0;height:50px;}
+
+/* ── footer ── */
+.ft{min-height:56px;align-items:center;border-top:1px solid var(--line);}
+.ft .c1{grid-column:1/5;padding-left:var(--pad);font-weight:800;font-size:12.5px;letter-spacing:.02em;}
+.ft .c2{grid-column:5/9;padding-left:var(--pad);}
+.ft .c3{grid-column:9/11;}
+.ft .c4{grid-column:11/13;padding-right:var(--pad);text-align:right;}
+
+@media (max-width:860px){
+  .gbg{background-size:calc(100% / 6) 100%;}
+  .hd{height:auto;padding:14px 0;row-gap:8px;}
+  .hd .brand{grid-column:1/9;}
+  .hd .h3c{grid-column:9/13;}
+  .hd .h1c,.hd .h2c{display:none;}
+  .hero{min-height:0;}
+  .hero-l,.hero-r,.look-l,.look-r,.phead h2,.phead .numrow,.ft .c1,.ft .c2,.ft .c3,.ft .c4,.pcta .c1,.pcta .c2{grid-column:1/-1;}
+  .hero-l{padding:40px var(--pad) 44px;}
+  .hero-body{padding-top:40px;}
+  .hero h1{font-size:clamp(38px,10vw,54px);}
+  .hero-r{border-left:0;border-top:1px solid var(--line);padding:20px var(--pad) 36px;}
+  .look-l{padding:36px var(--pad) 32px;}
+  .look-l h2{margin-top:28px;}
+  .mini{padding-top:28px;}
+  .look-r{border-left:0;border-top:1px solid var(--line);}
+  .look-r img{height:260px;}
+  .phead{padding:36px var(--pad) 26px;}
+  .phead .numrow{padding-left:var(--pad);}
+  .tr{grid-template-columns:1fr 1fr;row-gap:0;}
+  .tr.th{display:none;}
+  .tr .c1,.tr .c2,.tr .c3,.tr .c4{grid-column:auto;padding:0;}
+  .tr .pl{grid-column:1/3;grid-row:1;padding:22px var(--pad) 2px;}
+  .tr .pr{grid-column:1/2;grid-row:2;padding:8px var(--pad) 2px;}
+  .tr .sc{grid-column:1/3;grid-row:3;padding:2px var(--pad) 22px;}
+  .tr .nt{grid-column:2/3;grid-row:2;padding:0 var(--pad) 6px 0;text-align:right;align-self:baseline;}
+  .pcta{padding:18px 0 20px;row-gap:16px;}
+  .pcta .c1{padding-left:var(--pad);}
+  .pcta .c2{justify-self:start;padding-right:0;padding-left:var(--pad);}
+  .ft{padding:16px 0;row-gap:8px;}
+  .ft .c2,.ft .c3,.ft .c4{padding-left:var(--pad);text-align:left;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="gbg" aria-hidden="true"></div>
+
+<header class="hd g">
+  <a class="brand" href="#"><span>CLIPKO<sup>®</sup></span><span>BIZ</span></a>
+  <div class="h1c lbl">5-channel studio — 하루 1분</div>
+  <div class="h2c lbl">Demo · Pricing</div>
+  <a class="h3c" href="#pricing">무료 데모 <i>→</i></a>
+</header>
+
+<section class="hero g">
+  <div class="hero-l">
+    <div class="numrow"><span class="num">01</span><span class="lbl">One clip — five channels</span></div>
+    <div class="hero-body">
+      <h1>하나의 영상,<br>다섯 개의 채널<i>.</i></h1>
+      <p class="lead">매장에서 찍은 영상 한 편. 브랜드 키트가 가게의 말투를 입히고, 손님 얼굴과 번호판은 알아서 가립니다.</p>
+      <a class="btn" href="#pricing">무료 데모 시작하기 <span>→</span></a>
+    </div>
+  </div>
+  <aside class="hero-r">
+    <dl class="spec">
+      <dt>Channels</dt><dd>05</dd>
+      <p>릴스 · 쇼츠 · 틱톡 · 네이버 블로그 · 당근</p>
+    </dl>
+    <dl class="spec">
+      <dt>Time / day</dt><dd>1 MIN</dd>
+      <p>하루 한 번, 1분이면 끝</p>
+    </dl>
+    <dl class="spec">
+      <dt>Agency / month</dt><dd>440,000 <i>→</i> 59,000</dd>
+      <p>통합 패키지 중간값 대비 · 월 대행비</p>
+    </dl>
+    <dl class="spec">
+      <dt>Privacy</dt><dd>AUTO BLUR</dd>
+      <p>손님 얼굴 · 차량 번호판 자동 처리</p>
+    </dl>
+    <dl class="spec">
+      <dt>Contract</dt><dd>NONE</dd>
+      <p>3개월 약정 없음 · 언제든 해지</p>
+    </dl>
+  </aside>
+</section>
+
+<section class="look sec g">
+  <div class="look-l">
+    <div class="numrow"><span class="num">02</span><span class="lbl">The look</span></div>
+    <h2>촬영은 가게에서,<br>편집은 여기서.</h2>
+    <p>12초 3컷 세로형 — 매장 영상 한 편이면 충분합니다.</p>
+    <ul class="mini"><li>9:16</li><li>4K</li><li>0:42</li><li>3 CUTS</li></ul>
+  </div>
+  <div class="look-r">
+    <figure>
+      <img src="assets/img/cafe.jpg" alt="온도커피 송도점의 아이스 아메리카노와 크루아상" width="1344" height="557">
+      <figcaption class="lbl"><span>Fig. 02 — 온도커피 · 송도점</span><span>1344 × 557</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pricing sec" id="pricing">
+  <div class="g phead">
+    <div class="numrow"><span class="num">03</span><span class="lbl">Pricing — monthly, KRW</span></div>
+    <h2>세 가지 요금.<br>약정도, 숨은 조건도 없음.</h2>
+  </div>
+  <div class="tbl">
+    <div class="tr th"><span class="c c1">Plan</span><span class="c c2">Price / mo</span><span class="c c3">Scope</span><span class="c c4">Note</span></div>
+    <div class="tr">
+      <span class="pl">Starter</span>
+      <span class="pr">29,000<i>KRW</i></span>
+      <span class="sc">한 채널로 가볍게 시작</span>
+      <span class="nt">카드 등록 없이</span>
+    </div>
+    <div class="tr">
+      <span class="pl"><i class="sq"></i>Pro<em>추천</em></span>
+      <span class="pr">59,000<i>KRW</i></span>
+      <span class="sc">5채널 풀세트 · 브랜드 키트</span>
+      <span class="nt">대행사 44만의 1/7</span>
+    </div>
+    <div class="tr">
+      <span class="pl">Biz</span>
+      <span class="pr">119,000<i>KRW</i></span>
+      <span class="sc">팀 · 다매장 · 브랜드 키트 다중</span>
+      <span class="nt">3개월 약정 없음</span>
+    </div>
+  </div>
+  <div class="g pcta">
+    <div class="c1 lbl">무료 데모 · 카드 등록 없이 1분</div>
+    <div class="c2"><a class="btn" href="#">무료 데모 시작하기 <span>→</span></a></div>
+  </div>
+</section>
+
+<footer class="ft g">
+  <div class="c1">CLIPKO® BIZ</div>
+  <div class="c2 lbl">Seoul — 2026</div>
+  <div class="c3 lbl">하루 1분, 다섯 곳.</div>
+  <div class="c4 lbl">© 2026</div>
+</footer>
+
+</div>
+</body>
+</html>

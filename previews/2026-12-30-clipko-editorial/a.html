@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clipko Biz — A안 · 29CM × Studio Minimal</title>
+<style>
+@font-face{font-family:'SUIT';src:url('assets/fonts/SUIT-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Instrument Serif';src:url('assets/fonts/InstrumentSerif-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'Instrument Serif';src:url('assets/fonts/InstrumentSerif-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+
+:root{
+  --bg:#FFFFFF; --ink:#141414; --muted:#6E6E6E; --faint:#A9A9A9; --line:#ECECEC; --apricot:#FF7A4D;
+  --pad:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'SUIT',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  letter-spacing:-.02em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all;
+}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* ── header ── */
+.hd{height:88px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.05em;display:inline-flex;align-items:baseline;}
+.logo i{font-style:normal;color:var(--apricot);}
+.logo small{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--faint);margin-left:10px;}
+.hd-link{font-size:14px;font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:7px;}
+.hd-link span{color:var(--apricot);transition:transform .2s;}
+.hd-link:hover span{transform:translateX(3px);}
+
+/* ── 01 hero ── */
+.hero{min-height:calc(100vh - 88px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px var(--pad) 120px;position:relative;}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;}
+.hero h1{margin-top:32px;font-size:clamp(48px,6.2vw,90px);font-weight:700;line-height:1.16;letter-spacing:-.045em;}
+.hero h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.012em;line-height:.9;}
+.hero h1 i{font-style:normal;font-family:'Instrument Serif',Georgia,serif;color:var(--apricot);font-weight:400;}
+.lede{margin-top:38px;font-size:18px;line-height:1.82;font-weight:400;color:var(--muted);letter-spacing:-.012em;}
+.cta{margin-top:46px;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 34px;border-radius:999px;background:var(--ink);color:#fff;font-size:15.5px;font-weight:600;letter-spacing:-.01em;transition:background .2s,transform .2s;}
+.cta span{color:var(--apricot);transition:transform .2s;}
+.cta:hover{background:#000;}
+.cta:hover span{transform:translateX(3px);}
+.fine{margin-top:18px;font-size:12px;color:var(--faint);letter-spacing:.01em;}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#C6C6C6;}
+
+/* ── 02 film ── */
+.film{padding-top:118px;}
+.film .meta{max-width:1440px;margin:0 auto;padding:0 var(--pad) 18px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);letter-spacing:0;}
+.film .meta span:last-child{font-variant-numeric:tabular-nums;}
+.film figure{width:100%;}
+.film img{width:100%;height:auto;}
+.after{padding:128px var(--pad) 136px;text-align:center;}
+.after h2{font-size:clamp(26px,2.55vw,36px);font-weight:500;line-height:1.56;letter-spacing:-.035em;}
+.after p{margin-top:24px;font-size:15.5px;color:var(--muted);line-height:1.75;letter-spacing:-.01em;}
+
+/* ── 03 price ── */
+.price{padding:20px var(--pad) 0;}
+.price .eyebrow{display:block;text-align:center;}
+.rows{max-width:860px;margin:54px auto 0;}
+.row{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:33px 4px;border-top:1px solid var(--line);}
+.row:last-child{border-bottom:1px solid var(--line);}
+.nm{display:flex;align-items:baseline;gap:16px;}
+.nm b{font-size:23px;font-weight:600;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:10px;}
+.nm b .dot{width:6px;height:6px;border-radius:50%;background:var(--apricot);display:inline-block;flex:none;}
+.nm span{font-size:14.5px;color:var(--faint);letter-spacing:-.01em;}
+.pv{display:flex;align-items:baseline;gap:8px;}
+.pv b{font-size:42px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;}
+.pv span{font-size:12.5px;color:var(--faint);letter-spacing:0;}
+.note{margin-top:34px;text-align:center;font-size:13px;color:var(--faint);letter-spacing:-.005em;}
+.cta-wrap{text-align:center;margin-top:38px;}
+
+/* ── footer ── */
+.ft{padding:110px var(--pad) 54px;display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#B5B5B5;letter-spacing:0;}
+.ft b{font-weight:700;color:var(--ink);font-size:13px;letter-spacing:-.03em;}
+
+@media (max-width:760px){
+  :root{--pad:24px;}
+  .hd{height:64px;}
+  .logo{font-size:18px;}
+  .hero{min-height:calc(100vh - 64px);padding:40px var(--pad) 96px;}
+  .eyebrow{font-size:9.5px;letter-spacing:.18em;}
+  .hero h1{font-size:clamp(38px,10.4vw,54px);margin-top:24px;}
+  .lede{font-size:15px;margin-top:28px;line-height:1.75;}
+  .cta{margin-top:34px;height:54px;padding:0 28px;font-size:14.5px;}
+  .fine{font-size:11px;}
+  .film{padding-top:78px;}
+  .film .meta{font-size:11px;padding-bottom:12px;}
+  .after{padding:76px var(--pad) 84px;}
+  .after h2{font-size:22px;}
+  .after p{font-size:14px;margin-top:18px;}
+  .rows{margin-top:36px;}
+  .row{padding:24px 2px;}
+  .nm{flex-direction:column;gap:5px;}
+  .nm b{font-size:19px;}
+  .nm span{font-size:12.5px;}
+  .pv b{font-size:28px;}
+  .note{font-size:12px;padding:0 8px;}
+  .ft{flex-direction:column;gap:8px;padding:70px var(--pad) 40px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="#">Clipko<i>.</i><small>BIZ</small></a>
+  <a class="hd-link" href="#pricing">무료 데모 <span>→</span></a>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Clipko Biz — 5-channel studio for small shops</p>
+  <h1>한 편의 영상으로,<br><em>five places</em><i>.</i></h1>
+  <p class="lede">인스타 릴스 · 유튜브 쇼츠 · 틱톡 · 네이버 블로그 · 당근 동네소식.<br>브랜드 키트가 가게의 말투를 입히고, 손님 얼굴과 번호판은 알아서 가립니다.</p>
+  <a class="cta" href="#pricing">무료 데모 시작하기 <span>→</span></a>
+  <p class="fine">카드 등록 없이 · 3개월 약정 없음 · 하루 1분</p>
+  <span class="cue">SCROLL</span>
+</section>
+
+<section class="film">
+  <div class="meta"><span>온도커피 · 송도점</span><span>촬영 0번 · AI 3컷 · 0:42 · 9:16 → 5채널</span></div>
+  <figure><img src="assets/img/cafe.jpg" alt="온도커피 송도점의 아이스 아메리카노와 크루아상" width="1344" height="557"></figure>
+  <div class="after">
+    <h2>사진 한 장, 영상 한 편이면<br>다섯 곳의 글과 자막은 알아서 쓰입니다.</h2>
+    <p>릴스 · 쇼츠 · 틱톡 · 네이버 블로그 · 당근까지 — 한 번 올리면, 나머지는 Clipko가.</p>
+  </div>
+</section>
+
+<section class="price" id="pricing">
+  <p class="eyebrow">Price — monthly</p>
+  <div class="rows">
+    <div class="row">
+      <div class="nm"><b>Starter</b><span>한 채널, 가볍게 시작</span></div>
+      <div class="pv"><b>2.9만</b><span>원 / 월</span></div>
+    </div>
+    <div class="row">
+      <div class="nm"><b><i class="dot"></i>Pro</b><span>5채널 풀세트 · 대행사 44만 원의 1/7</span></div>
+      <div class="pv"><b>5.9만</b><span>원 / 월</span></div>
+    </div>
+    <div class="row">
+      <div class="nm"><b>Biz</b><span>팀 · 다매장 · 브랜드 키트 다중 저장</span></div>
+      <div class="pv"><b>11.9만</b><span>원 / 월</span></div>
+    </div>
+  </div>
+  <p class="note">3개월 약정 없음 · 언제든 해지 · 카드 등록 없이 1분 데모</p>
+  <div class="cta-wrap"><a class="cta" href="#">무료 데모 시작하기 <span>→</span></a></div>
+</section>
+
+<footer class="ft">
+  <b>Clipko — 하루 한 편, 다섯 곳.</b>
+  <span>© 2026 Clipko Biz</span>
+</footer>
+
+</body>
+</html>
