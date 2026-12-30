@@ -1,6 +1,6 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261229-clipko01';
-const Q = '?v=20261229clipko01';
+const V = 'clipko-20261230-clipko02';
+const Q = '?v=20261230clipko02';
 const CORE = [
   './',
   'index.html',
@@ -42,21 +42,23 @@ self.addEventListener('fetch', (e) => {
           caches.open(V).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./')))
     );
     return;
   }
 
   e.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(V).then((c) => c.put(req, copy));
-        }
-        return res;
-      });
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(V).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
     })
   );
 });
