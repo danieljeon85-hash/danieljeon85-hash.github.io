@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko08" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko09" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko08">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko08">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko09">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko09">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko08">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko08">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko08">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko09">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko09">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko09">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -734,6 +734,92 @@ body.locked{overflow:hidden;}
   .pc-panel{padding:16px 14px 14px;}
 }
 </style>
+<style id="engine1">
+/* ══════════ 엔진 1단계 — 로딩 오버레이 · 라이브 자막 · 미리보기 설정 · BGM 미리듣기 · 기록 썸네일 ══════════ */
+.step-ico{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--apricot-soft);color:var(--apricot-deep);}
+#secPriv{margin-top:18px;}
+.icloud-hint{margin-top:6px;color:var(--muted);}
+.frame #mediaImg,.frame #mediaVideo{transition:transform .28s ease, filter .22s ease;}
+.ps-overlay{transition:transform .28s ease;}
+.ps-shots{transition:transform .28s ease;}
+#frame.onlyme #mediaImg,#frame.onlyme #mediaVideo,#frame.onlyme .ps-overlay{transform:scale(1.6);transform-origin:50% 40%;}
+
+/* 화면비·화질·색감 미리보기 바 */
+.viewbar{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:9px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 16px -14px rgba(31,26,22,.35);}
+.vb-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;}
+.vb-lb{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--faint);margin-right:2px;white-space:nowrap;}
+.vb-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:#F5EDE7;}
+.vb-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s;}
+.vb-btn.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 2px 6px -3px rgba(31,26,22,.35),inset 0 0 0 1px var(--apricot-line);}
+.vb-sharp{background:#F5EDE7;color:var(--muted);}
+.vb-sharp i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C9BDB3;transition:background .15s;}
+.vb-sharp.on{background:#F5EDE7;color:var(--ink);box-shadow:none;}
+.vb-sharp.on i{background:var(--apricot);}
+.vb-onlyme{background:#F5EDE7;color:var(--muted);}
+.vb-onlyme.on{background:#141B2D;color:#fff;font-weight:800;box-shadow:none;}
+
+/* 라이브 자막 오버레이 */
+.sub-ov{position:absolute;left:12px;right:12px;bottom:46px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center;}
+.sub-eyebrow{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;line-height:1;padding:4px 8px 3px;border-radius:999px;background:rgba(20,27,45,.46);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;}
+.sub-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5);word-break:keep-all;}
+.sub-ov.mood-warm .sub-text{font-weight:700;letter-spacing:-.01em;}
+.sub-ov.mood-warm .sub-eyebrow{background:rgba(180,74,36,.74);}
+.sub-ov.mood-cute .sub-text{display:inline-block;width:auto;background:rgba(255,255,255,.94);color:#B44A24;text-shadow:none;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.22);}
+.sub-ov.mood-cute .sub-eyebrow{background:rgba(255,122,77,.86);}
+.sub-ov.mood-calm .sub-text{font-weight:500;letter-spacing:.01em;font-size:14px;}
+.sub-ov.mood-calm .sub-eyebrow{background:rgba(20,27,45,.32);}
+.sub-ov.mood-happy .sub-eyebrow{background:rgba(255,122,77,.9);}
+
+/* 영상 불러오기 진행 오버레이 */
+.load-ov{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:rgba(20,16,14,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.load-card{width:min(300px,100%);padding:14px 14px 12px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;}
+.load-spin{width:22px;height:22px;border-radius:50%;border:2.5px solid #FFD9C8;border-top-color:var(--apricot);animation:clipSpin .8s linear infinite;}
+@keyframes clipSpin{to{transform:rotate(360deg);}}
+.load-info{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.load-info b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.load-info span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.load-pct{font-size:12px;font-weight:800;color:var(--apricot-deep);font-variant-numeric:tabular-nums;}
+.load-bar{grid-column:1/-1;height:6px;border-radius:999px;background:#F1E4DB;overflow:hidden;}
+.load-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#FF7A4D,#FFB088);transition:width .12s linear;}
+
+/* BGM 미리듣기 버튼 */
+.bgm-btn{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:1px solid #FFD3BE;background:#fff;color:#B44A24;font-size:10.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;}
+.bgm-eq{display:inline-flex;align-items:flex-end;gap:1.5px;height:9px;}
+.bgm-eq i{display:block;width:2px;height:4px;border-radius:1px;background:#E85E32;opacity:.45;}
+.bgm-btn.on .bgm-eq i{animation:bgmEq .7s ease-in-out infinite alternate;opacity:1;}
+.bgm-btn.on .bgm-eq i:nth-child(2){animation-delay:.18s;}
+.bgm-btn.on .bgm-eq i:nth-child(3){animation-delay:.36s;}
+@keyframes bgmEq{from{height:3px;}to{height:9px;}}
+
+/* 요청 기록 썸네일 */
+.log-row{display:flex;gap:10px;align-items:flex-start;}
+.log-thumb{width:54px;height:56px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--line);background:#F4EDE6;display:block;}
+.log-col{flex:1;min-width:0;}
+.log-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+@media (min-width:980px) and (max-width:1023px){
+  #editPanel #secPriv{display:none;}
+}
+@media (min-width:1024px){
+  #editPanel #secPriv{display:none;}
+  #icloudHint{display:none;}
+  #stageEdit .frame[data-orient="portrait"]{height:min(60vh,540px);width:auto;margin-left:auto;margin-right:auto;align-self:center;}
+  .viewbar{order:3;margin-top:0;padding:6px 10px;border-radius:10px;box-shadow:none;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 14px;}
+  .vb-row{gap:4px;flex-wrap:nowrap;}
+  .vb-btn{height:26px;padding:0 9px;font-size:10.5px;}
+  .vb-lb{font-size:10px;}
+  .cbar{order:4;}
+  .sharebar{order:5;}
+  .music-block{order:6;}
+  .bgm-btn{height:22px;padding:0 8px;font-size:10px;}
+  .sub-ov{bottom:48px;}
+  .sub-text{font-size:15px;}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .viewbar{flex-wrap:wrap;justify-content:flex-start;row-gap:5px;}
+  .vb-row{flex-wrap:wrap;}
+}
+</style>
 </head>
 <body data-mode="edit" style="background:#FFFBF8">
 
@@ -749,7 +835,7 @@ body.locked{overflow:hidden;}
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko08" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko09" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -815,9 +901,9 @@ body.locked{overflow:hidden;}
           <p class="hl-sub" id="hlSub">어제 눈 온 날, 마당에서 눈싸움 했어요</p>
         </div>
 
-        <div class="step"><span class="num">01</span><span class="st">영상</span><span class="line"></span><span class="meta" id="mediaMeta">샘플</span></div>
+        <div class="step" id="secMedia"><span class="step-ico" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.5"/><path d="M7.6 8.9L12 4.5l4.4 4.4"/><path d="M5 19.5h14"/></svg></span><span class="st">영상 올리기</span><span class="line"></span><span class="meta" id="mediaMeta">샘플</span></div>
 
-        <div class="frame" id="frame">
+        <div class="frame" id="frame" data-ratio="orig" data-orient="landscape">
           <img id="mediaImg" src="assets/sample-snow.webp" alt="눈 내린 마당에서 눈싸움하는 두 아이" decoding="async" fetchpriority="high">
           <video id="mediaVideo" playsinline muted loop preload="metadata" hidden></video>
           <!-- 프라이버시 실드 · 실시간 시연 오버레이 (sample-snow 두 아이 머리 영역 · JS가 cover 좌표로 정렬) -->
@@ -845,6 +931,37 @@ body.locked{overflow:hidden;}
           <button class="play-btn" id="playBtn" type="button" aria-label="영상 재생" hidden>
             <svg id="playIco" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M6.8 4.4v11.2c0 .5.6.8 1 .5l7.6-5.6c.4-.3.4-.8 0-1.1L7.8 3.9c-.4-.3-1 0-1 .5Z"/></svg>
           </button>
+          <!-- 라이브 자막 오버레이 · 분위기 스타일 -->
+          <div class="sub-ov" id="subOv" aria-hidden="true"><span class="sub-eyebrow" id="subEyebrow">신나게 · 한 줄 자막</span><span class="sub-text" id="subText">어제 눈 온 날, 온 가족이 제대로 놀았다</span></div>
+          <!-- 영상 불러오기 진행 오버레이 (change 즉시 표시 → loadedmetadata/canplay 후 닫힘) -->
+          <div class="load-ov" id="loadOv" hidden role="status" aria-live="polite">
+            <div class="load-card">
+              <span class="load-spin" aria-hidden="true"></span>
+              <div class="load-info"><b id="loadTitle">영상을 불러오는 중…</b><span id="loadSub"></span></div>
+              <div class="load-bar"><i id="loadFill"></i></div>
+              <span class="load-pct" id="loadPct">0%</span>
+            </div>
+          </div>
+        </div>
+        <!-- 미리보기 설정 · 화면비 / 화질 선명 복원 / 색감·톤 / 나만 나오게 -->
+        <div class="viewbar" id="viewBar" role="group" aria-label="미리보기 설정">
+          <div class="vb-row">
+            <span class="vb-lb">화면비</span>
+            <div class="vb-seg" id="ratioSeg" role="group" aria-label="화면비">
+              <button type="button" class="vb-btn" data-ratio="16:9" aria-pressed="false">16:9 가로</button>
+              <button type="button" class="vb-btn" data-ratio="9:16" aria-pressed="false">9:16 세로</button>
+              <button type="button" class="vb-btn on" data-ratio="orig" aria-pressed="true">원본</button>
+            </div>
+          </div>
+          <div class="vb-row">
+            <button type="button" class="vb-btn vb-sharp on" id="sharpBtn" aria-pressed="true"><i aria-hidden="true"></i>화질 선명 복원</button>
+            <div class="vb-seg" id="toneSeg" role="group" aria-label="색감·톤">
+              <button type="button" class="vb-btn on" data-tone="orig" aria-pressed="true">원본 유지</button>
+              <button type="button" class="vb-btn" data-tone="clear" aria-pressed="false">자연 맑은 톤</button>
+              <button type="button" class="vb-btn" data-tone="film" aria-pressed="false">필름 무드</button>
+            </div>
+            <button type="button" class="vb-btn vb-onlyme" id="onlyMeBtn" aria-pressed="false"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg>나만 나오게 · 1.6×</button>
+          </div>
         </div>
         <!-- 슬림 통합 바 · 샘플/파일 정보 + 영상 올리기 -->
         <div class="cbar" id="cbar">
@@ -859,57 +976,9 @@ body.locked{overflow:hidden;}
           </button>
           <input type="file" id="fileInput" accept="video/*,image/*" hidden>
         </div>
+        <p class="hint icloud-hint" id="icloudHint">iCloud 영상은 불러오는 데 몇 초 걸릴 수 있어요</p>
         <p class="hint" id="fileHint">고른 파일은 이 기기 밖으로 나가지 않아요.</p>
 
-        <!-- 4아이콘 공유 미니 바 · 1개 올리면 → 원하는 곳에 바로 공유 (아이콘 클릭 → 03 공개로 스크롤) -->
-        <div class="sharebar" id="shareBar" role="group" aria-label="공유할 곳 바로가기">
-          <p class="sb-line">1개 올리면 <i>→</i> <b>원하는 곳에 바로 공유</b></p>
-          <div class="sb-chips">
-            <button class="sb-ch" type="button" data-goto="publish" aria-label="인스타그램 공개 설정으로 이동">
-              <i class="sb-pic ig" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i>
-              <span>인스타</span>
-            </button>
-            <button class="sb-ch" type="button" data-goto="publish" aria-label="유튜브 공개 설정으로 이동">
-              <i class="sb-pic yt" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>
-              <span>유튜브</span>
-            </button>
-            <button class="sb-ch" type="button" data-goto="publish" aria-label="틱톡 공개 설정으로 이동">
-              <i class="sb-pic tt" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i>
-              <span>틱톡</span>
-            </button>
-            <button class="sb-ch" type="button" data-goto="publish" aria-label="가족 공유 설정으로 이동">
-              <i class="sb-pic fam" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 15.8V7.2a2.7 2.7 0 0 1 2.7-2.7h8.2a2.7 2.7 0 0 1 2.7 2.7v6.2a2.7 2.7 0 0 1-2.7 2.7H8.4l-2 2.8z"/><path d="M12 13.4c-1.9-1.2-3.4-2.5-3.4-4 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.8 0 1.5-1.5 2.8-3.4 4z" fill="#fff" stroke="none"/></svg></i>
-              <span>가족공유</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 프라이버시 실드 · 가족은 그대로, 동의 없는 타인만 자동 가림 (프론트 체험 토글) -->
-        <div class="pshield" id="pshieldCard">
-          <div class="ps-top">
-            <span class="ps-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.2-2.8 7.8-7 9.3-4.2-1.5-7-5.1-7-9.3V5.8L12 3z"/><path d="M8.7 12.1l2.4 2.4 4.2-4.7"/></svg></span>
-            <span class="ps-name">프라이버시 실드</span>
-            <span class="ps-on" id="psBadge">ON</span>
-            <button class="ps-tgl on" type="button" id="psToggle" role="switch" aria-checked="true" aria-label="자동 프라이버시 실드"><i></i></button>
-          </div>
-          <div class="ps-seg" id="psSeg" role="group" aria-label="가림 방식">
-            <button class="ps-btn on" type="button" data-pmode="blur" aria-pressed="true">블러</button>
-            <button class="ps-btn" type="button" data-pmode="sticker" aria-pressed="false">스티커</button>
-            <button class="ps-btn" type="button" data-pmode="mosaic" aria-pressed="false">모자이크</button>
-            <button class="ps-btn" type="button" data-pmode="original" aria-pressed="false">원본</button>
-          </div>
-          <p class="ps-hint" id="psHint">동의 없는 다른 사람 얼굴만 자동 블러 · 가족은 그대로</p>
-        </div>
-
-        <div class="music-block">
-          <div class="music-head"><span class="mini-label">배경음악</span></div>
-          <div class="music-seg" id="musicPills" role="group" aria-label="배경음악">
-            <button class="pill on" type="button" data-music="auto" aria-pressed="true">AI 자동 음악</button>
-            <button class="pill" type="button" data-music="suno" aria-pressed="false">Suno 연동</button>
-            <button class="pill" type="button" data-music="original" aria-pressed="false">원본 소리</button>
-          </div>
-          <p class="hint" id="musicHint">장면에 맞춰 잔잔한 피아노 BGM을 자동으로 깔아요.</p>
-        </div>
       </div>
 
       <!-- ai stage -->
@@ -948,7 +1017,7 @@ body.locked{overflow:hidden;}
 
       <!-- edit panel -->
       <div id="editPanel">
-        <div class="step"><span class="num">02</span><span class="st">제목</span><span class="line"></span></div>
+        <div class="step" id="secConcept"><span class="num"><span class="m-only">01</span><span class="pc-only">02</span></span><span class="st"><span class="m-only">한 줄 메모 · 분위기</span><span class="pc-only">제목</span></span><span class="line"></span></div>
 
         <div class="card">
           <label class="mini-label" for="memoInput">한 줄 메모</label>
@@ -964,6 +1033,16 @@ body.locked{overflow:hidden;}
             <button class="pill" type="button" data-mood="귀엽게" aria-pressed="false">귀엽게</button>
             <button class="pill" type="button" data-mood="잔잔하게" aria-pressed="false">잔잔하게</button>
           </div>
+        </div>
+
+        <div class="music-block">
+          <div class="music-head"><span class="mini-label">배경음악</span><button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 미리듣기"><span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="bgmBtnTx">미리듣기</span></button></div>
+          <div class="music-seg" id="musicPills" role="group" aria-label="배경음악">
+            <button class="pill on" type="button" data-music="auto" aria-pressed="true">AI 자동 음악</button>
+            <button class="pill" type="button" data-music="suno" aria-pressed="false">Suno 연동</button>
+            <button class="pill" type="button" data-music="original" aria-pressed="false">원본 소리</button>
+          </div>
+          <p class="hint" id="musicHint">장면에 맞춰 잔잔한 피아노 BGM을 자동으로 깔아요.</p>
         </div>
 
         <div class="card">
@@ -985,7 +1064,26 @@ body.locked{overflow:hidden;}
           </div>
         </div>
 
-        <div class="step" id="secPublish"><span class="num">03</span><span class="st">공개</span><span class="line"></span></div>
+        <div class="step" id="secPriv"><span class="num">02</span><span class="st">프라이버시 실드</span><span class="line"></span></div>
+
+                <!-- 프라이버시 실드 · 가족은 그대로, 동의 없는 타인만 자동 가림 (프론트 체험 토글) -->
+        <div class="pshield" id="pshieldCard">
+          <div class="ps-top">
+            <span class="ps-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.2-2.8 7.8-7 9.3-4.2-1.5-7-5.1-7-9.3V5.8L12 3z"/><path d="M8.7 12.1l2.4 2.4 4.2-4.7"/></svg></span>
+            <span class="ps-name">프라이버시 실드</span>
+            <span class="ps-on" id="psBadge">ON</span>
+            <button class="ps-tgl on" type="button" id="psToggle" role="switch" aria-checked="true" aria-label="자동 프라이버시 실드"><i></i></button>
+          </div>
+          <div class="ps-seg" id="psSeg" role="group" aria-label="가림 방식">
+            <button class="ps-btn on" type="button" data-pmode="blur" aria-pressed="true">블러</button>
+            <button class="ps-btn" type="button" data-pmode="sticker" aria-pressed="false">스티커</button>
+            <button class="ps-btn" type="button" data-pmode="mosaic" aria-pressed="false">모자이크</button>
+            <button class="ps-btn" type="button" data-pmode="original" aria-pressed="false">원본</button>
+          </div>
+          <p class="ps-hint" id="psHint">동의 없는 다른 사람 얼굴만 자동 블러 · 가족은 그대로</p>
+        </div>
+
+        <div class="step" id="secPublish"><span class="num">03</span><span class="st"><span class="m-only">공개 · 올릴 곳 · 공유/발행</span><span class="pc-only">공개</span></span><span class="line"></span></div>
 
         <div class="card" id="publishCard">
           <div class="vseg" role="group" aria-label="공개 범위">
@@ -1010,6 +1108,29 @@ body.locked{overflow:hidden;}
             <button class="pill" type="button" data-channel="reels" aria-pressed="false" aria-label="인스타그램 릴스 (1분 하이라이트)">인스타그램 릴스 (1분 하이라이트)<span class="pc-only pc-insta-short">인스타그램 릴스</span></button>
           </div>
           <p class="hint" id="channelHint"></p>
+        </div>
+
+                <!-- 4아이콘 공유 미니 바 · 1개 올리면 → 원하는 곳에 바로 공유 (아이콘 클릭 → 03 공개로 스크롤) -->
+        <div class="sharebar" id="shareBar" role="group" aria-label="공유할 곳 바로가기">
+          <p class="sb-line">1개 올리면 <i>→</i> <b>원하는 곳에 바로 공유</b></p>
+          <div class="sb-chips">
+            <button class="sb-ch" type="button" data-goto="publish" aria-label="인스타그램 공개 설정으로 이동">
+              <i class="sb-pic ig" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i>
+              <span>인스타</span>
+            </button>
+            <button class="sb-ch" type="button" data-goto="publish" aria-label="유튜브 공개 설정으로 이동">
+              <i class="sb-pic yt" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>
+              <span>유튜브</span>
+            </button>
+            <button class="sb-ch" type="button" data-goto="publish" aria-label="틱톡 공개 설정으로 이동">
+              <i class="sb-pic tt" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i>
+              <span>틱톡</span>
+            </button>
+            <button class="sb-ch" type="button" data-goto="publish" aria-label="가족 공유 설정으로 이동">
+              <i class="sb-pic fam" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 15.8V7.2a2.7 2.7 0 0 1 2.7-2.7h8.2a2.7 2.7 0 0 1 2.7 2.7v6.2a2.7 2.7 0 0 1-2.7 2.7H8.4l-2 2.8z"/><path d="M12 13.4c-1.9-1.2-3.4-2.5-3.4-4 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.8 0 1.5-1.5 2.8-3.4 4z" fill="#fff" stroke="none"/></svg></i>
+              <span>가족공유</span>
+            </button>
+          </div>
         </div>
 
         <div class="actions">
@@ -1117,7 +1238,7 @@ body.locked{overflow:hidden;}
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko08" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko09" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -1223,6 +1344,7 @@ body.locked{overflow:hidden;}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="cloud.js?v=20261230clipko09"></script>
 <script>
 (function(){
 'use strict';
@@ -1425,6 +1547,7 @@ const state = {
   custom: false,
   customTitle: '',
   media: { kind: 'sample', name: 'sample-snow', dur: 24, url: null },
+  ratio: 'orig', tone: 'orig', sharp: true, onlyMe: false,
   ai: { topic: '', mood: '따뜻하게', len: 30, plan: null, seen: 0 },
   log: []
 };
@@ -1531,6 +1654,10 @@ const els = {
   visFamily: $('#visFamily'), visPublic: $('#visPublic'), visExcept: $('#visExcept'), visHint: $('#visHint'), channelPills: $('#channelPills'), channelHint: $('#channelHint'),
   pickBtn: $('#pickBtn'), pshieldCard: $('#pshieldCard'), psBadge: $('#psBadge'), psToggle: $('#psToggle'), psSeg: $('#psSeg'), psHint: $('#psHint'),
   frame: $('#frame'), psOverlay: $('#psOverlay'), psShots: $('#psShots'), psDemoBadge: $('#psDemoBadge'), psDemoBadgeTx: $('#psDemoBadgeTx'),
+  loadOv: $('#loadOv'), loadTitle: $('#loadTitle'), loadSub: $('#loadSub'), loadFill: $('#loadFill'), loadPct: $('#loadPct'),
+  subOv: $('#subOv'), subText: $('#subText'), subEyebrow: $('#subEyebrow'),
+  ratioSeg: $('#ratioSeg'), toneSeg: $('#toneSeg'), sharpBtn: $('#sharpBtn'), onlyMeBtn: $('#onlyMeBtn'),
+  shareBar: $('#shareBar'), musicBlock: $('.music-block'), bgmBtn: $('#bgmBtn'), bgmBtnTx: $('#bgmBtnTx'),
   loginBtn: $('#loginBtn'), loginBack: $('#loginBack'), loginClose: $('#loginClose'), lsTerms: $('#lsTerms'), lsAll: $('#lsAll'),
   saveBtn: $('#saveBtn'), copyBtn: $('#copyBtn'), shareBtn: $('#shareBtn'),
   stageEdit: $('#stageEdit'), stageAi: $('#stageAi'), editPanel: $('#editPanel'), aiPanel: $('#aiPanel'),
@@ -1544,45 +1671,59 @@ const els = {
   logBtn: $('#logBtn'), logCount: $('#logCount'), toast: $('#toast')
 };
 
-/* ───────────────────────── PC(≥1024px) B안 · 3분할 레이아웃 노드 이동 ───────────────────────── */
+/* ───────────────────────── 반응형 레이아웃 노드 이동 (모바일 홈 DOM → 태블릿 2컬럼 · PC 3분할) ───────────────────────── */
 const PC_MQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : null;
-const pcMoved = [];
-let pcOn = null;
-function pcMove(el, dest, before) {
-  if (!el || !dest || dest.contains(el)) return;
-  if (!el._pcHome) el._pcHome = { parent: el.parentNode, next: el.nextSibling };
-  pcMoved.push(el);
+const DESK_MQ = window.matchMedia ? window.matchMedia('(min-width:980px)') : null;
+const movedNodes = [];
+let layoutMode = null;
+function moveNode(el, dest, before) {
+  if (!el || !dest || el === before) return;
+  if (el.parentNode === dest && (before ? el.nextSibling === before : !el.nextSibling)) return;
+  if (!el._homePos) el._homePos = { parent: el.parentNode, next: el.nextSibling };
+  if (movedNodes.indexOf(el) === -1) movedNodes.push(el);
   if (before) dest.insertBefore(el, before); else dest.appendChild(el);
 }
+function restoreNodes() {
+  for (let i = movedNodes.length - 1; i >= 0; i--) {
+    const el = movedNodes[i], h = el._homePos;
+    if (h && h.parent) h.parent.insertBefore(el, h.next);
+    el._homePos = null;
+  }
+  movedNodes.length = 0;
+}
 function applyPcLayout() {
-  const on = !!(PC_MQ && PC_MQ.matches);
-  if (on === pcOn) return;
-  pcOn = on;
-  if (on) {
-    const actions = els.editPanel && els.editPanel.querySelector('.actions');
-    pcMove(els.hlDate, $('#pcSlotDate'));
-    pcMove(els.hlBadge, $('#pcSlotBadge'));
-    pcMove(els.tabEdit, $('#pcSlotEdit'));
-    pcMove(els.logBtn, $('#pcSlotLog'));
-    pcMove(els.tabAi, $('#pcSlotAiPill'));
-    pcMove(els.loginBtn, $('#pcSlotLogin'));
-    pcMove(els.fileHint, $('#cbar'), els.resetSample);
-    pcMove(els.pshieldCard, els.editPanel, actions);
-    pcMove(els.editPanel, $('#pcPbody'));
-    pcMove(els.aiPanel, $('#pcPbody'));
-  } else {
-    for (let i = pcMoved.length - 1; i >= 0; i--) {
-      const el = pcMoved[i], h = el._pcHome;
-      if (h && h.parent) h.parent.insertBefore(el, h.next);
-    }
-    pcMoved.length = 0;
+  const mode = (PC_MQ && PC_MQ.matches) ? 'pc' : ((DESK_MQ && DESK_MQ.matches) ? 'desk' : 'mobile');
+  if (mode === layoutMode) return;
+  restoreNodes();
+  layoutMode = mode;
+  const stageEdit = els.stageEdit;
+  const actions = els.editPanel && els.editPanel.querySelector('.actions');
+  if (mode === 'pc') {
+    moveNode(els.hlDate, $('#pcSlotDate'));
+    moveNode(els.hlBadge, $('#pcSlotBadge'));
+    moveNode(els.tabEdit, $('#pcSlotEdit'));
+    moveNode(els.logBtn, $('#pcSlotLog'));
+    moveNode(els.tabAi, $('#pcSlotAiPill'));
+    moveNode(els.loginBtn, $('#pcSlotLogin'));
+    moveNode(els.fileHint, $('#cbar'), els.resetSample);
+    moveNode(els.shareBar, stageEdit);
+    moveNode(els.musicBlock, stageEdit);
+    moveNode(els.pshieldCard, els.editPanel, actions);
+    moveNode(els.editPanel, $('#pcPbody'));
+    moveNode(els.aiPanel, $('#pcPbody'));
+  } else if (mode === 'desk') {
+    /* 980~1023px 2컬럼: 원래처럼 왼쪽 스테이지에 공유바·실드·음악을 모은다 */
+    moveNode(els.shareBar, stageEdit);
+    moveNode(els.pshieldCard, stageEdit);
+    moveNode(els.musicBlock, stageEdit);
   }
   requestAnimationFrame(function () { layoutShield(); });
 }
-if (PC_MQ) {
-  if (PC_MQ.addEventListener) PC_MQ.addEventListener('change', applyPcLayout);
-  else if (PC_MQ.addListener) PC_MQ.addListener(applyPcLayout);
-}
+[PC_MQ, DESK_MQ].forEach(function (mq) {
+  if (!mq) return;
+  if (mq.addEventListener) mq.addEventListener('change', applyPcLayout);
+  else if (mq.addListener) mq.addListener(applyPcLayout);
+});
 const pcNewBtn = $('#pcNewBtn');
 if (pcNewBtn) pcNewBtn.addEventListener('click', function () { setMode('edit'); els.fileInput.click(); });
 
@@ -1613,13 +1754,36 @@ async function doCopy(text, okMsg) {
   const ok = await copyText(text);
   toast(ok ? okMsg : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
 }
-async function doShare(title, text) {
+function mediaShareFile() {
+  const m = state.media;
+  if (m && m.file && (m.kind === 'video' || m.kind === 'image')) return m.file;
+  return null;
+}
+function downloadFile(file, name) {
+  try {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url; a.download = name || file.name || 'clipko-file';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    return true;
+  } catch (e) { return false; }
+}
+async function doShare(title, text, opts) {
+  const file = (opts && opts.textOnly) ? null : mediaShareFile();
   if (navigator.share) {
-    try { await navigator.share({ title: title, text: text }); return; }
-    catch (e) { if (e && e.name === 'AbortError') return; }
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: title, text: text, files: [file] });
+        return;
+      }
+      await navigator.share({ title: title, text: text });
+      return;
+    } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   const ok = await copyText(text);
-  toast(ok ? '공유 창을 열 수 없어서 문구를 복사했어요' : '공유가 안 됐어요.');
+  const saved = file ? downloadFile(file, file.name || ('clipko-' + (state.media.kind === 'video' ? 'video.mp4' : 'photo.jpg'))) : false;
+  toast(ok ? (saved ? '문구를 복사하고 파일도 저장했어요' : '공유 창을 열 수 없어서 문구를 복사했어요') : '공유가 안 됐어요.');
 }
 
 /* ───────────────────────── edit : render ───────────────────────── */
@@ -1691,7 +1855,10 @@ function renderStageEdit() {
   els.durChip.textContent = m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '영상');
   els.mediaMeta.textContent = m.kind === 'sample' ? '샘플' : (m.kind === 'video' ? '내 영상' : '내 사진');
   els.fileName.textContent = (m.kind === 'sample' ? 'sample-snow · 샘플' : shortName(m.name, 24));
-  els.frameMeta.textContent = (m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '길이 확인 중')) + ' · ' + VIS_LABEL[state.vis];
+  let subMeta = (m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '길이 확인 중'));
+  if (m.kind !== 'sample' && m.w && m.h) subMeta += ' · ' + m.w + '×' + m.h;
+  if (m.kind !== 'sample' && m.size) subMeta += ' · ' + fmtMB(m.size);
+  els.frameMeta.textContent = subMeta + ' · ' + VIS_LABEL[state.vis];
   els.resetSample.hidden = m.kind === 'sample';
   els.playBtn.hidden = m.kind !== 'video';
   setPlayIcon(false);
@@ -1726,10 +1893,10 @@ function renderStageEdit() {
   els.channelHint.textContent = ch.text;
   els.channelHint.classList.toggle('warn', ch.warn);
 
-  // 프라이버시 실드 · 실시간 시연 오버레이 (sample-snow 위 · 업로드 파일이면 자동 인식 안내)
+  // 미리보기 설정(화면비·화질·톤·자막) + 프라이버시 실드 실시간 미리보기
+  applyPreviewStyle();
   applyPriv();
   layoutShield();
-  if (state.media.kind === 'sample') drawShieldMosaic();
 }
 
 function renderEdit(opts) {
@@ -1745,6 +1912,64 @@ function renderEdit(opts) {
   renderCaption();
   renderStageEdit();
 }
+
+/* ───────────────────────── 미리보기 설정 · 화면비 · 화질/톤 · 나만 나오게 · 라이브 자막 ───────────────────────── */
+const MOOD_CLASS = { '신나게': 'mood-happy', '따뜻하게': 'mood-warm', '귀엽게': 'mood-cute', '잔잔하게': 'mood-calm' };
+function applyPreviewStyle() {
+  const m = state.media;
+  let ar = '1200 / 675';
+  if (state.ratio === '16:9') ar = '16 / 9';
+  else if (state.ratio === '9:16') ar = '9 / 16';
+  else if (m.kind === 'video' && m.w && m.h) ar = m.w + ' / ' + m.h;
+  else if (m.kind === 'image') { const w = els.img.naturalWidth, h = els.img.naturalHeight; if (w && h) ar = w + ' / ' + h; }
+  const parts = ar.split('/').map((x) => parseFloat(x));
+  const orient = parts[0] < parts[1] ? 'portrait' : (parts[0] > parts[1] ? 'landscape' : 'square');
+  els.frame.style.aspectRatio = ar;
+  els.frame.dataset.ratio = state.ratio;
+  els.frame.dataset.orient = orient;
+
+  const f = [];
+  if (state.sharp) f.push('contrast(1.05)', 'saturate(1.07)', 'brightness(1.02)');
+  if (state.tone === 'clear') f.push('brightness(1.05)', 'saturate(1.16)', 'hue-rotate(-4deg)');
+  else if (state.tone === 'film') f.push('sepia(.2)', 'saturate(.86)', 'contrast(1.06)', 'brightness(.97)');
+  const filter = f.length ? f.join(' ') : 'none';
+  els.img.style.filter = filter;
+  els.video.style.filter = filter;
+  els.frame.classList.toggle('onlyme', !!state.onlyMe);
+
+  $$('.vb-btn', els.ratioSeg).forEach((b) => { const on = b.dataset.ratio === state.ratio; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  $$('.vb-btn', els.toneSeg).forEach((b) => { const on = b.dataset.tone === state.tone; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  els.sharpBtn.classList.toggle('on', !!state.sharp);
+  els.sharpBtn.setAttribute('aria-pressed', String(!!state.sharp));
+  els.onlyMeBtn.classList.toggle('on', !!state.onlyMe);
+  els.onlyMeBtn.setAttribute('aria-pressed', String(!!state.onlyMe));
+
+  els.subOv.className = 'sub-ov ' + (MOOD_CLASS[state.mood] || 'mood-warm');
+  els.subText.textContent = currentTitle();
+  els.subEyebrow.textContent = state.mood + ' · 한 줄 자막';
+}
+els.ratioSeg.addEventListener('click', (e) => {
+  const b = e.target.closest('.vb-btn'); if (!b) return;
+  state.ratio = b.dataset.ratio;
+  applyPreviewStyle();
+  layoutShield();
+});
+els.toneSeg.addEventListener('click', (e) => {
+  const b = e.target.closest('.vb-btn'); if (!b) return;
+  state.tone = b.dataset.tone;
+  applyPreviewStyle();
+  toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드' }[state.tone]));
+});
+els.sharpBtn.addEventListener('click', () => {
+  state.sharp = !state.sharp;
+  applyPreviewStyle();
+  toast(state.sharp ? '화질 선명 복원 ON' : '화질 선명 복원 OFF');
+});
+els.onlyMeBtn.addEventListener('click', () => {
+  state.onlyMe = !state.onlyMe;
+  applyPreviewStyle();
+  toast(state.onlyMe ? '나만 나오게 · 중앙 1.6× 줌 미리보기' : '나만 나오게 꺼짐 · 원래 화면');
+});
 
 /* ───────────────────────── edit : events ───────────────────────── */
 let memoDebounce = null;
@@ -1770,6 +1995,8 @@ els.moodPills.addEventListener('click', (e) => {
   $$('.pill', els.moodPills).forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
   state.seen = 0;
   renderEdit();
+  if (BGM.isPlaying()) { BGM.stop(); if (state.music !== 'original') BGM.play(state.mood); }
+  updateBgmUi();
 });
 els.titleList.addEventListener('click', (e) => {
   const row = e.target.closest('.title-row'); if (!row) return;
@@ -1810,6 +2037,11 @@ els.musicPills.addEventListener('click', (e) => {
   const b = e.target.closest('.pill'); if (!b) return;
   state.music = b.dataset.music;
   renderStageEdit();
+  if (BGM.isPlaying()) {
+    BGM.stop();
+    if (state.music !== 'original') BGM.play(state.mood);
+  }
+  updateBgmUi();
 });
 
 /* visibility */
@@ -1840,40 +2072,84 @@ const SHIELD_FACES = [
   { x: 508, y: 217, w: 86, h: 86 },
   { x: 702, y: 283, w: 88, h: 88 }
 ];
-function placeShieldFaces() {
+/* 업로드한 내 영상·사진용 실시간 실드 박스 — 프레임 기준 위치(x·y 비율)와 정사각 크기(프레임 폭 대비 s) */
+const UPLOAD_FACES = [
+  { x: 0.30, y: 0.24, s: 0.16 },
+  { x: 0.54, y: 0.24, s: 0.16 }
+];
+function placeShieldFaces(faces, W, H) {
   if (!els.psOverlay) return;
+  const fw = els.frame.clientWidth || 1, fh = els.frame.clientHeight || 1;
   $$('.ps-face', els.psOverlay).forEach((el, i) => {
-    const f = SHIELD_FACES[i]; if (!f) return;
-    el.style.left = (f.x / SHIELD_SRC.w * 100) + '%';
-    el.style.top = (f.y / SHIELD_SRC.h * 100) + '%';
-    el.style.width = (f.w / SHIELD_SRC.w * 100) + '%';
-    el.style.height = (f.h / SHIELD_SRC.h * 100) + '%';
+    const f = faces[i]; if (!f) return;
+    if (f.s != null) {
+      /* 정사각 박스 — 세로 영상에서도 동그랗게 */
+      el.style.left = (f.x * 100) + '%';
+      el.style.top = (f.y * 100) + '%';
+      el.style.width = (f.s * 100) + '%';
+      el.style.height = (f.s * fw / fh * 100) + '%';
+    } else {
+      el.style.left = (f.x / W * 100) + '%';
+      el.style.top = (f.y / H * 100) + '%';
+      el.style.width = (f.w / W * 100) + '%';
+      el.style.height = (f.h / H * 100) + '%';
+    }
   });
 }
-/* frame img 는 object-fit:cover(중앙 정렬) — 같은 cover 배율로 .ps-shots 레이어를 덮어 % 좌표를 일치시킨다 */
+/* 샘플은 object-fit:cover 배율의 ps-shots 레이어, 업로드 파일은 프레임 100% 레이어에 실드 박스를 얹는다 */
 function layoutShield() {
   if (!els.psShots || !els.frame) return;
   const fw = els.frame.clientWidth, fh = els.frame.clientHeight;
   if (!fw || !fh) return;
-  const s = Math.max(fw / SHIELD_SRC.w, fh / SHIELD_SRC.h);
-  const w = SHIELD_SRC.w * s, h = SHIELD_SRC.h * s;
-  els.psShots.style.width = w + 'px';
-  els.psShots.style.height = h + 'px';
-  els.psShots.style.left = ((fw - w) / 2) + 'px';
-  els.psShots.style.top = ((fh - h) / 2) + 'px';
+  if (state.media.kind === 'sample') {
+    const s = Math.max(fw / SHIELD_SRC.w, fh / SHIELD_SRC.h);
+    const w = SHIELD_SRC.w * s, h = SHIELD_SRC.h * s;
+    els.psShots.style.width = w + 'px';
+    els.psShots.style.height = h + 'px';
+    els.psShots.style.left = ((fw - w) / 2) + 'px';
+    els.psShots.style.top = ((fh - h) / 2) + 'px';
+    placeShieldFaces(SHIELD_FACES, SHIELD_SRC.w, SHIELD_SRC.h);
+  } else {
+    els.psShots.style.width = '100%';
+    els.psShots.style.height = '100%';
+    els.psShots.style.left = '0px';
+    els.psShots.style.top = '0px';
+    placeShieldFaces(UPLOAD_FACES, 1, 1);
+  }
+  drawShieldMosaic();
 }
-/* 진짜 픽셀 모자이크 — 얼굴 크롭을 9×9 캔버스로 줄여 CSS pixelated 로 확대 */
+/* 진짜 픽셀 모자이크 — 샘플은 source px, 업로드 파일은 현재 프레임을 9×9 캔버스로 */
 function drawShieldMosaic() {
-  if (!els.psOverlay || state.media.kind !== 'sample') return;
-  const img = els.img;
-  if (!img || !img.complete || !img.naturalWidth) return;
+  if (!els.psOverlay || !els.frame) return;
+  const m = state.media;
+  let src = null, sw = 0, sh = 0;
+  if (m.kind === 'video') {
+    const v = els.video;
+    if (!v || !v.videoWidth || v.readyState < 2) return;
+    src = v; sw = v.videoWidth; sh = v.videoHeight;
+  } else {
+    const img = els.img;
+    if (!img || !img.complete || !img.naturalWidth) return;
+    src = img; sw = img.naturalWidth; sh = img.naturalHeight;
+  }
+  const fw = els.frame.clientWidth, fh = els.frame.clientHeight;
+  if (!fw || !fh) return;
+  const s = Math.max(fw / sw, fh / sh);
+  const ox = (fw - sw * s) / 2, oy = (fh - sh * s) / 2;
   $$('.ps-mosaic', els.psOverlay).forEach((cv, i) => {
-    const f = SHIELD_FACES[i]; if (!f) return;
     const ctx = cv.getContext('2d'); if (!ctx) return;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+    if (m.kind === 'sample') {
+      const f = SHIELD_FACES[i]; if (!f) return;
+      ctx.drawImage(src, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+    } else {
+      const f = UPLOAD_FACES[i]; if (!f) return;
+      const bx = f.x * fw, by = f.y * fh, bw = f.s * fw, bh = f.s * fw;
+      const sx = (bx - ox) / s, sy = (by - oy) / s;
+      ctx.drawImage(src, sx, sy, bw / s, bh / s, 0, 0, cv.width, cv.height);
+    }
   });
 }
 function applyPriv(flash) {
@@ -1892,19 +2168,17 @@ function applyPriv(flash) {
   els.psHint.textContent = on ? PRIV_HINT[mode] : PRIV_HINT_OFF;
   els.psHint.classList.toggle('warn', !on || mode === 'original');
 
-  // 실시간 시연 오버레이 — 샘플(sample-snow)에서만, 업로드 파일은 자동 인식 안내 배지로 전환
+  // 실시간 실드 미리보기 — 샘플·업로드 파일 모두 프레임 위에 바로 표시
   if (els.psOverlay && els.psDemoBadge) {
     const custom = state.media.kind !== 'sample';
     els.psOverlay.classList.remove('mode-blur', 'mode-sticker', 'mode-mosaic', 'mode-original', 'off', 'custom');
-    if (custom) els.psOverlay.classList.add('custom');
-    else if (!on) els.psOverlay.classList.add('off');
+    if (!on) els.psOverlay.classList.add('off');
     else els.psOverlay.classList.add('mode-' + mode);
 
-    els.psDemoBadge.classList.toggle('custom', custom);
-    els.psDemoBadge.classList.toggle('warn', !custom && (!on || mode === 'original'));
-    const tx = custom ? '실제 업로드 영상에서는 자동 인식 후 적용돼요'
-      : (!on || mode === 'original') ? '원본 표시'
-      : '시연 · ' + PRIV_SHORT[mode] + ' 적용';
+    els.psDemoBadge.classList.toggle('custom', false);
+    els.psDemoBadge.classList.toggle('warn', !on || mode === 'original');
+    const tx = (!on || mode === 'original') ? '원본 표시'
+      : (custom ? '실드 미리보기 · ' + PRIV_SHORT[mode] : '시연 · ' + PRIV_SHORT[mode] + ' 적용');
     if (els.psDemoBadgeTx && els.psDemoBadgeTx.textContent !== tx) els.psDemoBadgeTx.textContent = tx;
     if (flash) {
       els.psDemoBadge.classList.remove('flash');
@@ -1912,6 +2186,7 @@ function applyPriv(flash) {
       els.psDemoBadge.classList.add('flash');
     }
   }
+  layoutShield();
 }
 els.psToggle.addEventListener('click', () => {
   state.priv.on = !state.priv.on;
@@ -1926,7 +2201,7 @@ els.psSeg.addEventListener('click', (e) => {
   toast(PRIV_SHORT[state.priv.mode] + ' 모드로 바꿨어요');
 });
 if (els.img) {
-  els.img.addEventListener('load', () => { drawShieldMosaic(); layoutShield(); });
+  els.img.addEventListener('load', () => { drawShieldMosaic(); layoutShield(); applyPreviewStyle(); });
 }
 window.addEventListener('resize', layoutShield);
 if (window.ResizeObserver && els.frame) {
@@ -1943,8 +2218,13 @@ els.channelPills.addEventListener('click', (e) => {
   renderStageEdit();
 });
 
-/* ───────────────────────── media pick ───────────────────────── */
+/* ───────────────────────── media pick · 진행 오버레이 · BGM 미리듣기 ───────────────────────── */
 let lastObjectUrl = null;
+const fmtMB = (bytes) => {
+  if (bytes == null) return '';
+  const mb = bytes / 1048576;
+  return (mb >= 100 ? Math.round(mb) : mb.toFixed(1)) + ' MB';
+};
 function setMedia(m) {
   if (lastObjectUrl && lastObjectUrl !== m.url) { try { URL.revokeObjectURL(lastObjectUrl); } catch (e) {} lastObjectUrl = null; }
   state.media = m;
@@ -1956,6 +2236,136 @@ function setPlayIcon(playing) {
   els.playBtn.setAttribute('aria-label', playing ? '영상 일시정지' : '영상 재생');
   els.playBtn.innerHTML = playing ? IC_PAUSE : IC_PLAY;
 }
+
+/* 영상 불러오기 진행 오버레이 — change 즉시 표시, loadedmetadata·canplay 후 닫힘 */
+let loadSeq = 0, loadState = null;
+function beginLoading(title, sizeBytes) {
+  const id = ++loadSeq;
+  if (loadState) clearInterval(loadState.timer);
+  els.loadOv.hidden = false;
+  els.loadTitle.textContent = title || '영상을 불러오는 중…';
+  els.loadSub.textContent = (sizeBytes ? fmtMB(sizeBytes) + ' · ' : '') + '잠시만 기다려 주세요';
+  els.loadPct.textContent = '0%';
+  els.loadFill.style.width = '0%';
+  const started = performance.now();
+  const timer = setInterval(() => {
+    if (id !== loadSeq) return;
+    const t = (performance.now() - started) / 1000;
+    const pct = Math.min(92, 92 * (1 - Math.exp(-t / 1.05)));
+    els.loadFill.style.width = pct.toFixed(1) + '%';
+    els.loadPct.textContent = Math.round(pct) + '%';
+  }, 45);
+  loadState = { id, started, timer };
+  return id;
+}
+function endLoading(id, ok, failMsg) {
+  if (!loadState || loadState.id !== id) return;
+  const st = loadState; loadState = null;
+  clearInterval(st.timer);
+  els.loadFill.style.width = '100%';
+  els.loadPct.textContent = '100%';
+  const wait = Math.max(0, 560 - (performance.now() - st.started));
+  if (!ok) {
+    els.loadTitle.textContent = failMsg || '영상을 불러오지 못했어요';
+    els.loadSub.textContent = '다른 파일을 골라 주세요';
+    setTimeout(() => { if (loadSeq === id && loadState === null) els.loadOv.hidden = true; }, 1600);
+    return;
+  }
+  /* 최소 표시 시간 동안 '불러오는 중…' 유지 → '준비 완료!' 잠깐 → 닫힘 */
+  setTimeout(() => {
+    if (loadSeq !== id || loadState !== null) return;
+    els.loadTitle.textContent = '영상 준비 완료!';
+    els.loadSub.textContent = '미리보기에 바로 올라왔어요';
+    setTimeout(() => { if (loadSeq === id && loadState === null) els.loadOv.hidden = true; }, 300);
+  }, wait);
+}
+
+/* ───────── BGM 미리듣기 · Web Audio 경량 신스 (외부 음원 없이 깔끔하게) ───────── */
+const BGM = (function () {
+  let ctx = null, bus = null, timer = null, nextT = 0, idx = 0, playing = false, curMood = null;
+  const N = { C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0 };
+  const PRESETS = {
+    '신나게': { bpm: 116, wave: 'triangle', gain: 0.05, decay: 0.24, seq: ['C5','E5','G5','C6','G5','E5','G5','C6','A4','C5','E5','A5','G5','E5','C5','E5'], chords: [['C4','E4','G4'],['C4','E4','G4'],['A3','C4','E4'],['G3','B3','D4']] },
+    '따뜻하게': { bpm: 84, wave: 'sine', gain: 0.065, decay: 0.5, seq: ['F4','A4','C5','E5',null,'C5','A4',null,'C4','E4','G4','B4',null,'G4','E4',null], chords: [['F3','A3','C4'],['C4','E4','G4'],['G3','B3','D4'],['A3','C4','E4']] },
+    '귀엽게': { bpm: 104, wave: 'sine', gain: 0.055, decay: 0.18, seq: ['E6','G6','A6','G6','E6','C6','D6','E6','G6','A6','C6',null,'E6','D6','C6',null], chords: [['C4','E4','G4'],['F4','A4','C5'],['G4','B4','D5'],['C4','E4','G4']] },
+    '잔잔하게': { bpm: 70, wave: 'triangle', gain: 0.055, decay: 0.7, seq: ['C4','E4','G4','B4',null,null,'G4','E4','A3','C4','E4','G4',null,null,'E4','C4'], chords: [['C3','G3','E4'],['A3','E4','C4'],['F3','C4','A4'],['G3','D4','B4']] }
+  };
+  function ensure() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      bus = ctx.createGain();
+      bus.gain.value = 0.9;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 2600;
+      bus.connect(lp); lp.connect(ctx.destination);
+    } catch (e) { ctx = null; }
+    return ctx;
+  }
+  function tone(freq, t, dur, wave, vol) {
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = wave; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(bus);
+    o.start(t); o.stop(t + dur + 0.06);
+  }
+  function schedule() {
+    if (!ctx || !playing) return;
+    const p = PRESETS[curMood] || PRESETS['따뜻하게'];
+    const stepDur = 60 / p.bpm / 2;
+    while (nextT < ctx.currentTime + 0.28) {
+      const barLen = p.seq.length / p.chords.length;
+      const i = idx % p.seq.length;
+      if (i % barLen === 0) {
+        const ch = p.chords[Math.floor(idx / barLen) % p.chords.length];
+        ch.forEach((n) => tone(N[n], nextT, stepDur * barLen * 0.95, 'sine', p.gain * 0.55));
+      }
+      const n = p.seq[i];
+      if (n) tone(N[n], nextT, p.decay + stepDur, p.wave, p.gain);
+      nextT += stepDur;
+      idx++;
+    }
+  }
+  return {
+    play: function (mood) {
+      const c = ensure(); if (!c) return false;
+      curMood = mood || curMood || '따뜻하게';
+      if (c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} }
+      if (playing) return true;
+      playing = true; idx = 0;
+      nextT = c.currentTime + 0.08;
+      timer = setInterval(schedule, 55);
+      schedule();
+      return true;
+    },
+    stop: function () { playing = false; if (timer) { clearInterval(timer); timer = null; } },
+    isPlaying: function () { return playing; }
+  };
+})();
+function updateBgmUi() {
+  if (!els.bgmBtn) return;
+  const on = BGM.isPlaying();
+  els.bgmBtn.classList.toggle('on', on);
+  els.bgmBtn.setAttribute('aria-pressed', String(on));
+  if (els.bgmBtnTx) els.bgmBtnTx.textContent = on ? '재생 중' : '미리듣기';
+}
+if (els.bgmBtn) {
+  els.bgmBtn.addEventListener('click', () => {
+    if (BGM.isPlaying()) { BGM.stop(); }
+    else if (state.music === 'original') {
+      toast('원본 소리 모드예요 · 영상을 재생하면 현장 소리가 그대로 나와요');
+      if (state.media.kind === 'video' && els.video.paused) toggleVideo();
+      return;
+    } else { BGM.play(state.mood); }
+    updateBgmUi();
+  });
+}
+
 function toggleVideo() {
   if (state.media.kind !== 'video') return;
   if (els.video.paused) { els.video.play().then(() => setPlayIcon(true)).catch(() => {}); }
@@ -1963,42 +2373,147 @@ function toggleVideo() {
 }
 els.playBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleVideo(); });
 els.video.addEventListener('click', toggleVideo);
-els.video.addEventListener('play', () => setPlayIcon(true));
-els.video.addEventListener('pause', () => setPlayIcon(false));
+els.video.addEventListener('play', () => {
+  setPlayIcon(true);
+  if (state.music !== 'original') { BGM.play(state.mood); }
+  updateBgmUi();
+});
+els.video.addEventListener('pause', () => {
+  setPlayIcon(false);
+  BGM.stop();
+  updateBgmUi();
+});
+els.video.addEventListener('timeupdate', () => {
+  if (state.priv.on && state.priv.mode === 'mosaic') drawShieldMosaic();
+});
+els.video.addEventListener('seeked', () => { if (state.priv.on && state.priv.mode === 'mosaic') drawShieldMosaic(); });
 
 els.fileInput.addEventListener('change', () => {
   const f = els.fileInput.files && els.fileInput.files[0];
   if (!f) return;
+  els.fileInput.value = '';
+  const isVideo = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|ogv)$/i.test(f.name);
+  const isImage = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
+  if (!isVideo && !isImage) { toast('영상이나 사진 파일만 올릴 수 있어요'); return; }
   const url = URL.createObjectURL(f);
-  if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|ogv)$/i.test(f.name)) {
+  if (isVideo) {
+    try { els.video.pause(); } catch (e) {}
+    BGM.stop(); updateBgmUi();
+    const id = beginLoading('영상을 불러오는 중…', f.size);
     const v = els.video;
-    let settled = false;
-    const finish = (dur) => {
+    let settled = false, meta = null;
+    const finish = (ok) => {
       if (settled) return; settled = true;
-      v.onloadedmetadata = null; v.onerror = null;
-      setMedia({ kind: 'video', name: f.name, dur: dur, url: url });
+      v.onloadedmetadata = null; v.onloadeddata = null; v.oncanplay = null; v.onerror = null;
+      if (!ok) {
+        endLoading(id, false, '영상을 불러오지 못했어요');
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        return;
+      }
+      endLoading(id, true);
+      setMedia({ kind: 'video', name: f.name, dur: meta ? meta.dur : null, w: meta ? meta.w : null, h: meta ? meta.h : null, size: f.size, url: url, file: f });
       v.muted = true;
+      v.playsInline = true;
       try { v.currentTime = 0.01; } catch (e) {}
-      v.play().then(() => setPlayIcon(true)).catch(() => {});
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+      els.fileHint.textContent = '내 영상이 미리보기에 올라왔어요 · 재생 버튼으로 바로 볼 수 있어요.';
     };
-    v.onloadedmetadata = () => finish(isFinite(v.duration) && v.duration > 0 ? v.duration : null);
-    v.onerror = () => finish(null);
+    v.onloadedmetadata = () => {
+      meta = {
+        dur: (isFinite(v.duration) && v.duration > 0) ? v.duration : null,
+        w: v.videoWidth || null, h: v.videoHeight || null
+      };
+      els.loadSub.textContent = (f.size ? fmtMB(f.size) + ' · ' : '') + (meta.dur != null ? fmtDur(meta.dur) + ' · ' : '') + (meta.w ? meta.w + '×' + meta.h : '영상 정보 확인 중');
+    };
+    v.onloadeddata = () => { if (meta) finish(true); };
+    v.oncanplay = () => { if (meta || v.readyState >= 1) finish(true); };
+    v.onerror = () => finish(false);
+    setTimeout(() => { if (!settled) finish(!!meta); }, 9000);
     v.src = url;
     v.load();
-    els.fileHint.textContent = '고른 영상이 미리보기로 올라왔어요 · 재생 버튼으로 바로 볼 수 있어요.';
   } else {
-    setMedia({ kind: 'image', name: f.name, dur: null, url: url });
-    els.fileHint.textContent = '고른 사진이 미리보기로 올라왔어요 · 영상으로 만들면 천천히 움직여요.';
+    BGM.stop(); updateBgmUi();
+    const id = beginLoading('사진을 불러오는 중…', f.size);
+    const probe = new Image();
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return; settled = true;
+      if (!ok) { endLoading(id, false, '사진을 불러오지 못했어요'); try { URL.revokeObjectURL(url); } catch (e) {} return; }
+      endLoading(id, true);
+      setMedia({ kind: 'image', name: f.name, dur: null, w: probe.naturalWidth || null, h: probe.naturalHeight || null, size: f.size, url: url, file: f });
+      els.fileHint.textContent = '고른 사진이 미리보기로 올라왔어요 · 영상으로 만들면 천천히 움직여요.';
+    };
+    probe.onload = () => finish(true);
+    probe.onerror = () => finish(false);
+    probe.src = url;
   }
-  els.fileInput.value = '';
 });
 
 els.resetSample.addEventListener('click', () => {
+  BGM.stop(); updateBgmUi();
   setMedia({ kind: 'sample', name: 'sample-snow', dur: 24, url: null });
   els.fileHint.textContent = '고른 파일은 이 기기 밖으로 나가지 않아요.';
 });
 
-/* ───────────────────────── log ───────────────────────── */
+function captureThumb() {
+  try {
+    const m = state.media;
+    let src = null, sw = 0, sh = 0;
+    if (m.kind === 'video') { const v = els.video; if (v.readyState < 2 || !v.videoWidth) return ''; src = v; sw = v.videoWidth; sh = v.videoHeight; }
+    else { const img = els.img; if (!img.complete || !img.naturalWidth) return ''; src = img; sw = img.naturalWidth; sh = img.naturalHeight; }
+    const c = document.createElement('canvas');
+    const W = 320, H = Math.max(1, Math.round(W * sh / sw));
+    c.width = W; c.height = Math.min(H, 640);
+    const ctx = c.getContext('2d'); if (!ctx) return '';
+    ctx.drawImage(src, 0, 0, sw, sh, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.72);
+  } catch (e) { return ''; }
+}
+
+/* ───────────────────────── log · IndexedDB + localStorage + Supabase(연결 시) ───────────────────────── */
+const IDB_NAME = 'clipko', IDB_STORE = 'jobs';
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('no-idb')); return; }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function idbPut(item) {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(item);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  })).catch(() => {});
+}
+function idbDelete(id) {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  })).catch(() => {});
+}
+function idbClear() {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).clear();
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  })).catch(() => {});
+}
+function idbAll() {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const rq = tx.objectStore(IDB_STORE).getAll();
+    rq.onsuccess = () => resolve(rq.result || []);
+    rq.onerror = () => reject(rq.error);
+  })).catch(() => []);
+}
+
 function loadLog() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
@@ -2007,13 +2522,33 @@ function loadLog() {
   } catch (e) { state.log = []; }
 }
 function persistLog() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state.log.slice(0, 100))); } catch (e) {}
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state.log.slice(0, 100)));
+  } catch (e) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state.log.slice(0, 100).map((it) => { const c = Object.assign({}, it); delete c.thumb; return c; })));
+    } catch (e2) {}
+  }
+}
+function hydrateThumbs() {
+  idbAll().then((rows) => {
+    if (!rows || !rows.length) return;
+    const map = {};
+    rows.forEach((r) => { if (r && r.id) map[r.id] = r; });
+    let changed = false;
+    state.log.forEach((it) => { const r = map[it.id]; if (r && !it.thumb && r.thumb) { it.thumb = r.thumb; changed = true; } });
+    if (changed) { persistLog(); renderLog(); }
+  });
 }
 function addLog(item) {
   state.log.unshift(item);
   if (state.log.length > 100) state.log.length = 100;
   persistLog();
   renderLog();
+  idbPut(item);
+  try {
+    if (window.ClipkoCloud) ClipkoCloud.saveJob(Object.assign({ app: 'clipko' }, item));
+  } catch (e) {}
 }
 function renderLog() {
   const n = state.log.length;
@@ -2030,13 +2565,26 @@ function renderLog() {
     const vis = it.vis === 'public' ? '모두 공개' : (it.vis === 'except' ? '가족 빼고' : '가족만 보기');
     const tags = '<span class="log-tag ' + (it.kind === 'ai' ? 'ai' : 'ch') + '">' + (it.kind === 'ai' ? 'AI 기획' : esc(CH_LABEL[it.channel] || it.channel)) + '</span>' +
       '<span class="log-tag vis' + (it.vis === 'public' ? ' pub' : (it.vis === 'except' ? ' ext' : '')) + '">' + vis + '</span>';
+    const metaBits = [];
+    if (it.mediaName) metaBits.push(shortName(it.mediaName, 18));
+    if (it.dur != null) metaBits.push(fmtDur(it.dur));
+    if (it.w && it.h) metaBits.push(it.w + '×' + it.h);
+    if (it.size) metaBits.push(fmtMB(it.size));
+    if (it.ratio && it.ratio !== 'orig') metaBits.push(it.ratio === '16:9' ? '16:9' : '9:16');
+    if (MUSIC_LABEL[it.music]) metaBits.push(MUSIC_LABEL[it.music]);
+    if (it.priv && it.priv !== 'off' && PRIV_SHORT[it.priv]) metaBits.push('타인 가림 ' + PRIV_SHORT[it.priv]);
+    if (it.onlyMe) metaBits.push('나만 나오게');
     const foot = it.kind === 'ai'
       ? ('AI 기획 · ' + (it.len || 30) + '초 · ' + (it.mood || ''))
-      : (shortName(it.mediaName || 'sample-snow', 18) + ' · ' + (it.dur != null ? fmtDur(it.dur) : '사진') + ' · ' + (MUSIC_LABEL[it.music] || '') + (it.priv && it.priv !== 'off' && PRIV_SHORT[it.priv] ? ' · 타인 가림 ' + PRIV_SHORT[it.priv] : ''));
+      : metaBits.join(' · ');
     return '<article class="log-item" data-id="' + esc(it.id) + '">' +
+      '<div class="log-row">' +
+      (it.thumb ? '<img class="log-thumb" src="' + it.thumb + '" alt="저장한 영상 썸네일" loading="lazy">' : '') +
+      '<div class="log-col">' +
       '<div class="log-top">' + tags + '<span class="log-time">' + fmtStamp(d) + '</span></div>' +
       '<div class="log-title">' + esc(it.title || '') + '</div>' +
       '<div class="log-cap">' + esc((it.caption || '').replace(/\n+/g, ' ')) + '</div>' +
+      '</div></div>' +
       '<div class="log-foot"><span>' + esc(foot) + '</span><button class="log-del" type="button" data-del="' + esc(it.id) + '">삭제</button></div>' +
       '</article>';
   }).join('');
@@ -2061,6 +2609,8 @@ els.drawerList.addEventListener('click', (e) => {
   const id = del.getAttribute('data-del');
   state.log = state.log.filter((it) => it.id !== id);
   persistLog(); renderLog();
+  idbDelete(id);
+  try { if (window.ClipkoCloud && ClipkoCloud.deleteJob) ClipkoCloud.deleteJob(id); } catch (e) {}
   toast('요청을 지웠어요');
 });
 let clearArm = false, clearTimer = null;
@@ -2074,7 +2624,7 @@ els.clearAll.addEventListener('click', () => {
     clearTimer = setTimeout(() => { clearArm = false; els.clearAll.classList.remove('armed'); els.clearAll.textContent = '전체 비우기'; }, 3200);
     return;
   }
-  state.log = []; persistLog(); renderLog();
+  state.log = []; persistLog(); renderLog(); idbClear();
   clearArm = false; els.clearAll.classList.remove('armed'); els.clearAll.textContent = '전체 비우기';
   toast('요청 기록을 모두 비웠어요');
 });
@@ -2086,15 +2636,18 @@ function buildEditText() {
 }
 els.saveBtn.addEventListener('click', () => {
   const cap = buildCaptionText();
+  const m = state.media;
   addLog({
     id: 'r' + Date.now() + Math.random().toString(36).slice(2, 6),
     kind: 'edit', ts: Date.now(),
     title: currentTitle(), caption: cap.full,
     vis: state.vis, channel: state.channel, music: state.music, mood: state.mood,
     priv: state.priv.on ? state.priv.mode : 'off',
+    onlyMe: !!state.onlyMe, ratio: state.ratio, tone: state.tone, sharp: !!state.sharp,
     memo: state.memo.trim(),
-    mediaName: state.media.kind === 'sample' ? 'sample-snow' : state.media.name,
-    dur: state.media.dur
+    mediaName: m.kind === 'sample' ? 'sample-snow' : m.name,
+    dur: m.dur, w: m.w || null, h: m.h || null, size: m.size || null,
+    thumb: captureThumb()
   });
   toast('올리기 요청을 저장했어요 · 오른쪽 위 요청 기록에서 확인할 수 있어요');
 });
@@ -2261,7 +2814,7 @@ els.aiTopic.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.prev
 els.genPlanBtn.addEventListener('click', () => generatePlan(false));
 els.regenPlan.addEventListener('click', () => generatePlan(true));
 els.aiCopyBtn.addEventListener('click', () => { if (state.ai.plan) doCopy(state.ai.plan.shareText, 'AI 기획안을 복사했어요'); });
-els.aiShareBtn.addEventListener('click', () => { if (state.ai.plan) doShare(state.ai.plan.titles[state.ai.plan.titleIdx] || state.ai.plan.titles[0], state.ai.plan.shareText); });
+els.aiShareBtn.addEventListener('click', () => { if (state.ai.plan) doShare(state.ai.plan.titles[state.ai.plan.titleIdx] || state.ai.plan.titles[0], state.ai.plan.shareText, { textOnly: true }); });
 els.aiSaveBtn.addEventListener('click', () => {
   const p = state.ai.plan;
   if (!p) { toast('먼저 AI 기획안을 만들어 주세요'); return; }
@@ -2447,8 +3000,29 @@ function closeLogin() {
   document.body.classList.remove('locked');
   setTimeout(() => { els.loginBack.hidden = true; }, 220);
 }
+function cloudUser() { try { return window.ClipkoCloud ? ClipkoCloud.getUser() : null; } catch (e) { return null; } }
+function applyCloudState() {
+  if (!els.loginBtn) return;
+  const u = cloudUser();
+  if (u) {
+    const nm = u.name || '로그인됨';
+    els.loginBtn.innerHTML = '<span class="m-only">' + esc(nm) + ' ✓</span><span class="pc-only">' + esc(nm) + ' 님 · 로그아웃</span>';
+    els.loginBtn.setAttribute('aria-label', '로그인됨 — 눌러서 로그아웃');
+  } else {
+    els.loginBtn.innerHTML = '<span class="m-only">로그인</span><span class="pc-only">로그인 · 1탭으로 시작</span>';
+    els.loginBtn.setAttribute('aria-label', '로그인');
+  }
+}
 if (els.loginBtn && els.loginBack) {
-  els.loginBtn.addEventListener('click', openLogin);
+  els.loginBtn.addEventListener('click', () => {
+    if (cloudUser()) {
+      if (window.ClipkoCloud) ClipkoCloud.signOut();
+      applyCloudState();
+      toast('로그아웃했어요 · 이 기기의 기록은 그대로 남아 있어요');
+      return;
+    }
+    openLogin();
+  });
   els.loginClose.addEventListener('click', closeLogin);
   els.loginBack.addEventListener('click', (e) => { if (e.target === els.loginBack) closeLogin(); });
   if (els.lsAll) els.lsAll.addEventListener('change', () => {
@@ -2473,7 +3047,17 @@ if (els.loginBtn && els.loginBack) {
         setTimeout(() => els.lsTerms.classList.remove('shake'), 460);
         return;
       }
-      toast(btn.dataset.provider + ' 1탭 로그인 체험 · 베타라 실제 계정 연동은 정식 출시 때 열려요');
+      const provider = btn.dataset.provider;
+      if (window.ClipkoCloud) {
+        Promise.resolve(ClipkoCloud.signInWithProvider(provider)).then((s) => {
+          if (s && s.redirecting) return;
+          closeLogin();
+          applyCloudState();
+          toast(provider + '로 로그인했어요 · 저장한 기록이 이 계정에 함께 보관돼요');
+        }).catch(() => toast('로그인이 막혔어요 · 잠시 후 다시 시도해 주세요'));
+        return;
+      }
+      toast(provider + ' 1탭 로그인 체험 · 베타라 실제 계정 연동은 정식 출시 때 열려요');
     });
   });
 }
@@ -2482,19 +3066,21 @@ if (els.loginBtn && els.loginBack) {
 const today = new Date();
 els.hlDate.textContent = fmtDate(today);
 els.aiDate.textContent = fmtDate(today);
+try { if (window.ClipkoCloud) ClipkoCloud.handleRedirect(); } catch (e) {}
 loadLog();
 renderLog();
-placeShieldFaces();
+hydrateThumbs();
 applyPriv();
 renderEdit();
 renderStageAi();
 setMode('edit');
 applyPcLayout();
 layoutShield();
+applyCloudState();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko08').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko09').catch(() => {});
   });
 }
 })();

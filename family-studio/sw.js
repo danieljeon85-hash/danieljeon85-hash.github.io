@@ -1,10 +1,11 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261230-clipko08';
-const Q = '?v=20261230clipko08';
+const V = 'clipko-20261230-clipko09';
+const Q = '?v=20261230clipko09';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'cloud.js',
   'assets/sample-snow.webp',
   'splash/splash-icon.png',
   'assets/fonts/PretendardVariable.woff2',
