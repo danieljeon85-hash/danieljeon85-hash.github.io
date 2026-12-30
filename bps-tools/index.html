@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-bpspolish01" data-theme="classic">
+<html lang="ko" data-build="20261230-bpspolish02" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp01">
+<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp02">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp02">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp02">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261230bpsp02">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -933,6 +933,209 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
 }
 
 </style>
+<style id="bpspolish02-tools-20261230">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261230-bpspolish02 · 인천 BPS 데스크 폴리시 2차
+   ① 내 재고 '보유' 대표 숫자 위계 강화 (가장 중요한 숫자를 크게·굵게·코퍼로)
+   ② 사용 가이드 — 히어로 배너 바로 아래 인라인 펼침 (#userGuide)
+   ③ 비교 견적 — 최대 4안 비교표 + 편집기 + A4 1장 인쇄표
+   ④ 필요서류 · 이전 · 계약절차 — 메모 아래 접힘 아코디언 (#custDocsAcc)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① MY STOCK · 보유(총 보유대수) 대표 숫자 ─────────────────────────── */
+.ms-strip .ms-cell.ms-total{ position:relative; isolation:isolate; }
+.ms-strip .ms-cell.ms-total::before{
+  content:''; position:absolute; z-index:-1; inset:-4px 1px -4px -1px; border-radius:11px;
+  background:linear-gradient(180deg, #FFF4E8 0%, #FFE9D6 100%);
+  box-shadow:inset 0 0 0 1px #F4CBA3;
+}
+.ms-strip .ms-cell.ms-total .ms-lb{ color:#B45309; font-weight:800; font-size:10px; letter-spacing:.03em; }
+.ms-strip .ms-cell.ms-total .ms-val{ gap:2px; align-items:baseline; }
+.ms-strip .ms-cell.ms-total .ms-val strong{
+  font-size:30px; font-weight:800; color:#D96E26; line-height:1;
+  letter-spacing:-.05em; text-shadow:0 1px 0 rgba(255,255,255,.65);
+}
+.ms-strip .ms-cell.ms-total .ms-val em{ font-size:11.5px; font-weight:800; color:#B45309; }
+/* 보조 숫자(장기·미등록·미내림)는 한 단계 낮춰 '보유'와 위계를 분명히 */
+.ms-strip .ms-cell:not(.ms-total) .ms-val strong{ font-size:15.5px; font-weight:800; letter-spacing:-.03em; }
+.ms-strip .ms-cell:not(.ms-total) .ms-lb{ font-size:9px; }
+@media (max-width:400px){
+  .ms-strip .ms-cell.ms-total .ms-val strong{ font-size:27px; }
+}
+
+/* ── ② 사용 가이드 인라인 펼침 — 히어로 배너 [열기 →] 바로 아래 ───────── */
+.ugx[hidden]{ display:none !important; }
+.ugx{ overflow:hidden; max-height:0; opacity:0;
+  transition:max-height .36s cubic-bezier(.2,.8,.2,1), opacity .26s ease; }
+.ugx.is-open{ max-height:1400px; opacity:1; }
+.ugx-card{ border:1px solid var(--line); border-radius:18px; background:var(--white,#fff); box-shadow:var(--shadow); overflow:hidden; border-top:3px solid #E88B4D; }
+.ugx-head{ display:flex; align-items:center; gap:8px; padding:10px 14px 9px; }
+.ugx-head .ug-q{ flex:none; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; background:#FBF1E8; color:#A2622F; font-size:12px; font-weight:800; }
+.ugx-close{ margin-left:auto; flex:none; height:32px; padding:0 12px; border-radius:999px; border:1px solid #CBD5E1; background:#fff; color:#475569; font-size:12px; font-weight:800; letter-spacing:-.01em; }
+.ugx-close:hover{ border-color:#94A3B8; color:#0B1F3A; }
+.ugx-card .ug-body{ border-top:1px solid var(--line-soft); }
+#lcBar .lc-go .lc-x{ font-size:12px; line-height:1; font-weight:800; }
+@media (max-width:640px){
+  .ugx-head{ padding:9px 12px 8px; }
+}
+html[data-theme="soft"] .ugx-card{ border-top-color:#C0763F; }
+
+/* ── ③ 비교 견적 (최대 4안) ───────────────────────────────────────────── */
+.quote-grid{ grid-template-areas:"vehicle summary" "mode summary" "compare summary" "memo summary"; }
+.q-compare{ grid-area:compare; }
+.cmp-count{ margin-left:0; }
+.cmp-add{ margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 13px; border-radius:999px;
+  background:#0B1F3A; color:#fff; font-size:12px; font-weight:800; letter-spacing:-.015em;
+  box-shadow:0 8px 16px -10px rgba(11,31,58,.6); transition:background .15s, transform .1s; }
+.cmp-add:hover{ background:#15263F; }
+.cmp-add:active{ transform:scale(.98); }
+.cmp-add:disabled{ background:#E2E8F0; color:#94A3B8; box-shadow:none; cursor:not-allowed; }
+.cmp-lead{ font-size:11.5px; font-weight:600; color:var(--sub); line-height:1.5; word-break:keep-all; }
+
+.cmp-table-wrap{ margin-top:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:13px; background:#fff; }
+.cmp-table{ width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+.cmp-table th, .cmp-table td{ padding:8px 7px; border-bottom:1px solid var(--line-soft); vertical-align:middle; text-align:center; }
+.cmp-table tr:last-child th, .cmp-table tr:last-child td{ border-bottom:0; }
+.cmp-table .cmp-k{ width:92px; text-align:left; font-size:10.5px; font-weight:750; line-height:1.35; color:var(--sub);
+  background:#F8FAFC; word-break:keep-all; letter-spacing:-.01em; }
+.cmp-table thead th{ vertical-align:bottom; padding:9px 7px 8px; }
+.cmp-table thead .cmp-k{ font-size:10.5px; font-weight:800; color:#64748B; letter-spacing:.02em; background:#F1F5F9; }
+.cmp-table thead .cmp-col{ background:#0B1F3A; color:#fff; text-align:left; }
+.cmp-table thead .cmp-col.is-base{ background:#132848; }
+.cmp-table thead .cmp-col.is-rec{ background:linear-gradient(135deg,#B45309 0%,#D96E26 100%); }
+.cmp-col-no{ display:inline-flex; align-items:center; height:17px; padding:0 6px; border-radius:6px; background:rgba(255,255,255,.16);
+  font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:800; letter-spacing:.02em; }
+.cmp-col-nm{ display:block; margin-top:4px; font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25; word-break:keep-all; }
+.cmp-col-s{ display:block; margin-top:1px; font-size:9.5px; font-weight:650; color:#A9BDD6; line-height:1.3; }
+.cmp-table thead .cmp-col.is-rec .cmp-col-s{ color:#FFE7CF; }
+.cmp-badge{ display:inline-flex; align-items:center; height:16px; margin-left:4px; padding:0 5px; border-radius:999px; background:#FFD9B5; color:#7C2D12;
+  font-size:9px; font-weight:800; letter-spacing:-.01em; vertical-align:1px; }
+.cmp-v b{ display:block; font-family:'Inter Tight','Pretendard'; font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3; white-space:nowrap; }
+.cmp-v small{ display:block; margin-top:1px; font-size:9.5px; font-weight:600; color:var(--muted); line-height:1.3; word-break:keep-all; }
+.cmp-row-monthly .cmp-v{ background:#F8FAFC; }
+.cmp-row-monthly .cmp-v b{ font-size:14.5px; font-weight:800; color:#0B1F3A; letter-spacing:-.035em; }
+.cmp-v.is-rec{ background:#FFF6EC; }
+.cmp-row-monthly .cmp-v.is-rec b{ color:#B45309; }
+.cmp-row-total .cmp-v{ background:#F1F5F9; }
+.cmp-row-total .cmp-v b{ color:#0B1F3A; }
+.cmp-row-total .cmp-v.is-rec{ background:#FFEEDC; }
+.cmp-table td.cmp-v{ font-variant-numeric:tabular-nums; }
+
+.cmp-editors{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.cmp-ed{ border:1px solid var(--line); border-radius:14px; background:var(--surface,#F8FAFC); padding:10px 11px 10px; }
+.cmp-ed.is-rec{ border-color:#E88B4D; background:#FFF8F1; box-shadow:inset 0 0 0 1px rgba(232,139,77,.28); }
+.cmp-ed-head{ display:flex; align-items:center; gap:6px; }
+.cmp-no{ display:inline-flex; align-items:center; justify-content:center; flex:none; min-width:36px; height:28px; padding:0 8px; border-radius:9px;
+  background:#0B1F3A; color:#fff; font-family:'Inter Tight','Pretendard'; font-size:11.5px; font-weight:800; letter-spacing:-.01em; }
+.cmp-ed.is-rec .cmp-no{ background:#D96E26; color:#1B1207; }
+.cmp-name{ flex:1; min-width:0; height:34px; border:1px solid #CBD5E1; border-radius:9px; padding:0 10px; background:#fff;
+  font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.015em; outline:0; }
+.cmp-name:focus{ border-color:#0B1F3A; box-shadow:0 0 0 3px rgba(11,31,58,.10); }
+.cmp-rec{ flex:none; height:30px; padding:0 10px; border-radius:999px; border:1px solid #CBD5E1; background:#fff; color:#64748B;
+  font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; }
+.cmp-rec[aria-pressed="true"]{ background:#E88B4D; border-color:#E88B4D; color:#1B1207; }
+.cmp-x{ flex:none; width:30px; height:30px; border-radius:50%; border:1px solid #E2E8F0; background:#fff; color:#64748B;
+  display:grid; place-items:center; font-size:17px; line-height:1; }
+.cmp-x:hover{ border-color:#FCA5A5; color:#B91C1C; background:#FEF2F2; }
+.cmp-presets{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.cmp-preset{ height:28px; padding:0 10px; border-radius:999px; border:1px dashed #CBD5E1; background:#fff; color:var(--sub);
+  font-size:11px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
+.cmp-preset:hover{ border-color:#94A3B8; color:#0B1F3A; }
+.cmp-preset[aria-pressed="true"]{ border-style:solid; border-color:#0B1F3A; color:#0B1F3A; font-weight:800; background:#EEF2F7; }
+.cmp-fields{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px 8px; margin-top:9px; }
+.cmp-f{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.cmp-f > span:first-child{ font-size:10px; font-weight:750; color:var(--sub); letter-spacing:-.01em; }
+.cmp-f select, .cmp-f input{ width:100%; height:36px; min-width:0; border:1px solid #CBD5E1; border-radius:9px; padding:0 9px;
+  background:#fff; color:var(--ink); font-size:12.5px; font-weight:750; outline:0; }
+.cmp-f select{ padding-right:26px; appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 8px center; }
+.cmp-f select:disabled, .cmp-f input:disabled{ background-color:#F1F5F9; color:#94A3B8; }
+.cmp-box{ position:relative; display:block; min-width:0; }
+.cmp-box input{ padding-right:34px; }
+.cmp-box em{ position:absolute; right:9px; top:50%; transform:translateY(-50%); font-style:normal; font-size:10px; font-weight:700; color:var(--muted); pointer-events:none; }
+.cmp-hint{ margin-top:7px; font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.45; word-break:keep-all; }
+.cmp-fine{ margin-top:9px; }
+@media (max-width:840px){
+  .quote-grid{ grid-template-areas:"vehicle" "mode" "summary" "compare" "memo"; }
+}
+@media (max-width:560px){
+  .cmp-fields{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cmp-table .cmp-k{ width:84px; }
+  .cmp-table{ min-width:460px; }
+}
+
+/* ── ④ 필요서류 · 이전 · 계약절차 — 메모 아래 접힘 아코디언 ─────────── */
+.ctd-acc{ margin-top:12px; border:1px solid var(--line); border-radius:13px; background:var(--surface,#F8FAFC); overflow:hidden; }
+.ctd-acc > summary{ list-style:none; display:flex; align-items:center; gap:6px; min-height:46px; padding:9px 12px; cursor:pointer; }
+.ctd-acc > summary::-webkit-details-marker{ display:none; }
+.ctd-acc > summary:hover{ background:#EEF2F6; }
+.ctd-acc > summary:focus-visible{ outline:2px solid #2563EB; outline-offset:-2px; }
+.ctd-acc-t{ font-size:12.5px; font-weight:800; letter-spacing:-.015em; color:var(--ink); white-space:nowrap; }
+.ctd-acc-chev{ display:inline-block; margin-left:3px; font-size:11px; color:var(--muted); transition:transform .2s ease; }
+.ctd-acc[open] .ctd-acc-chev{ transform:rotate(180deg); }
+.ctd-acc-sub{ margin-left:auto; font-size:10.5px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.ctd-acc[open] .ctd-acc-sub{ display:none; }
+.ctd-acc .ct-docs{ margin:0; padding:10px 12px 12px; border-top:1px solid var(--line-soft); background:#fff; }
+
+/* ── ③-b A4 인쇄 · 비교 견적 (최대 4안 → 1장 안에) ──────────────────── */
+.ps-cmp[hidden]{ display:none !important; }
+@media print{
+  .print-sheet .ps-cmp[hidden]{ display:none !important; }
+  .print-sheet .ps-cmp{ margin-top:6pt; }
+  .print-sheet .ps-cmp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8pt; margin-bottom:3.5pt; }
+  .print-sheet .ps-cmp-head b{ font-size:9.5pt; font-weight:800; color:#0B1F3A; letter-spacing:-.015em; }
+  .print-sheet .ps-cmp-head span{ font-size:6.9pt; font-weight:650; color:#64748B; text-align:right; }
+  .print-sheet .ps-cmp-table{ width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0;
+    border:.9pt solid #E2E8F0; border-radius:9pt; overflow:hidden; }
+  .print-sheet .ps-cmp-table th, .print-sheet .ps-cmp-table td{ border-bottom:.7pt solid #EEF2F6; border-left:.7pt solid #EEF2F6; padding:4.6pt 5pt; text-align:center; vertical-align:middle; }
+  .print-sheet .ps-cmp-table tr > :first-child{ border-left:0; }
+  .print-sheet .ps-cmp-table tr:last-child > *{ border-bottom:0; }
+  .print-sheet .ps-cmp-table th.pck{ width:74pt; text-align:left; background:#F1F5F9; color:#475569; font-size:7.6pt; font-weight:800; line-height:1.3; word-break:keep-all; }
+  .print-sheet .ps-cmp-table thead th.pcx{ padding:5pt 5pt 4.6pt; background:#0B1F3A; color:#fff; text-align:left; vertical-align:bottom; }
+  .print-sheet .ps-cmp-table thead th.pcx.rec{ background:#B45309; }
+  .print-sheet .ps-cmp-table thead th.pcx > span{ display:inline-block; padding:0 3.5pt; border-radius:4pt; background:rgba(255,255,255,.18); font-size:6.8pt; font-weight:800; }
+  .print-sheet .ps-cmp-table thead th.pcx > b{ display:block; margin-top:2pt; font-size:9.4pt; font-weight:800; letter-spacing:-.02em; line-height:1.2; }
+  .print-sheet .ps-cmp-table thead th.pcx > em{ display:block; margin-top:1pt; font-style:normal; font-size:6.6pt; font-weight:650; color:#A9BDD6; line-height:1.2; }
+  .print-sheet .ps-cmp-table thead th.pcx.rec > em{ color:#FFE7CF; }
+  .print-sheet .ps-cmp-table thead th.pcx > i{ display:inline-block; margin-left:3pt; padding:0 3.5pt; border-radius:99pt; background:#FFD9B5; color:#7C2D12; font-style:normal; font-size:6.4pt; font-weight:800; vertical-align:1pt; }
+  .print-sheet .ps-cmp-table td.pcv{ font-family:'Inter Tight','Pretendard'; font-size:8.3pt; font-weight:800; color:#0F172A; letter-spacing:-.02em; line-height:1.3; }
+  .print-sheet .ps-cmp-table td.pcv small{ display:block; font-family:'Pretendard',sans-serif; font-size:6.5pt; font-weight:650; color:#64748B; letter-spacing:0; margin-top:.6pt; }
+  .print-sheet .ps-cmp-table td.pcv.rec{ background:#FFF6EC; }
+  .print-sheet .ps-cmp-table tr.pc-monthly td.pcv{ font-size:10.4pt; color:#0B1F3A; letter-spacing:-.03em; background:#F8FAFC; }
+  .print-sheet .ps-cmp-table tr.pc-monthly td.pcv.rec{ color:#B45309; background:#FFF1E2; }
+  .print-sheet .ps-cmp-table tr.pc-total td.pcv{ background:#F1F5F9; color:#0B1F3A; }
+  .print-sheet .ps-cmp-table tr.pc-total td.pcv.rec{ background:#FFEEDC; }
+  /* 비교안이 있으면(has-cmp) A4 1장에 들어가도록 위쪽 카드·히어로를 압축하고 상세 2열 표는 비교표로 대체 */
+  .print-sheet.has-cmp .ps-head{ padding:11pt 15pt 9pt !important; }
+  .print-sheet.has-cmp .ps-cust{ margin-top:8pt; padding-top:7pt; }
+  .print-sheet.has-cmp .ps-car{ margin-top:6pt !important; padding:7pt !important; gap:10pt; }
+  .print-sheet.has-cmp .ps-car-media{ width:112pt; height:80pt; }
+  .print-sheet.has-cmp .ps-car h1{ font-size:15pt; }
+  .print-sheet.has-cmp .ps-car-meta{ margin-top:1.5pt; font-size:7.8pt; }
+  .print-sheet.has-cmp .ps-eyebrow{ font-size:6.4pt; }
+  .print-sheet.has-cmp .ps-specs{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4pt; margin-top:5pt; }
+  .print-sheet.has-cmp .ps-spec{ padding:2.2pt 4.5pt; font-size:7.2pt; border-radius:4.5pt; }
+  .print-sheet.has-cmp .ps-spec em{ font-size:6.2pt; }
+  .print-sheet.has-cmp .ps-car-foot{ padding-top:4pt; }
+  .print-sheet.has-cmp .ps-war{ font-size:7.2pt; padding:2pt 6pt; }
+  .print-sheet.has-cmp .ps-car-price strong{ font-size:11.5pt; }
+  .print-sheet.has-cmp .ps-hero{ margin-top:6pt !important; padding:8pt 13pt 8pt !important; }
+  .print-sheet.has-cmp .ps-hero-amount{ font-size:27pt; }
+  .print-sheet.has-cmp .ps-hero-label{ font-size:8pt; }
+  .print-sheet.has-cmp .ps-hero-note{ font-size:7.4pt; padding-bottom:2pt; }
+  .print-sheet.has-cmp .ps-grid4{ display:none; }
+  .print-sheet.has-cmp .ps-tables{ display:none; }
+  .print-sheet.has-cmp .ps-memo{ min-height:30pt !important; margin-top:6pt !important; padding:5pt 9pt !important; }
+  .print-sheet.has-cmp .ps-memo p{ font-size:8.2pt; line-height:1.42; -webkit-line-clamp:unset; max-height:calc(1.42em * 2); }
+  .print-sheet.has-cmp .ps-ctd{ margin-top:5pt !important; padding:4.5pt 9pt !important; }
+  .print-sheet.has-cmp .ps-ctd-l{ font-size:6.9pt; line-height:1.36; }
+  .print-sheet.has-cmp .print-disclaimer{ margin-top:5pt; font-size:6.8pt; line-height:1.4; }
+  .print-sheet.has-cmp .print-foot{ margin-top:4pt; padding-top:4pt; }
+  .print-sheet.has-cmp .print-wm{ display:none; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1034,6 +1237,57 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
         </button>
       </div>
 
+      <!-- 20261230-bpspolish02 · 사용 가이드 — 히어로 배너 [열기 →] 인라인 펼침 (배너 바로 아래 · 기본 접힘) -->
+      <div class="ugx" id="userGuide" aria-hidden="true" hidden>
+        <div class="ugx-card" role="region" aria-label="사용 가이드 — 5단계 흐름">
+          <div class="ugx-head">
+            <span class="ug-q" aria-hidden="true">?</span>
+            <span class="ug-t">사용 가이드</span>
+            <span class="ug-sub">문의부터 판매까지 5단계</span>
+            <button type="button" class="ugx-close" id="ugxClose" aria-label="사용 가이드 닫기">닫기 ✕</button>
+          </div>
+          <div class="ug-body">
+          <p class="ug-lead">문의가 들어오면 이 순서대로만 따라가면 돼요. 아래 5단계가 인천 BPS 데스크의 하루 흐름입니다.</p>
+          <ol class="ug-flow" aria-label="인천 BPS 데스크 5단계 사용 흐름">
+            <li class="ug-step">
+              <span class="ug-n">01</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-note"></use></svg></span>
+              <b>문의 접수</b>
+              <span class="ug-d">신차직원 · 고객 문의를 받고 내 재고부터 확인해요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">02</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-calc"></use></svg></span>
+              <b>시세·마진</b>
+              <span class="ug-d">매입 마진 계산기로 시세 · 일할 · 부가세 · 마진을 계산해요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">03</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-shield"></use></svg></span>
+              <b>결재상신</b>
+              <span class="ug-d">매입요청서를 만들어 <b>확인 후 결재상신</b> — 승인되면 다음 단계!</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">04</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-box"></use></svg></span>
+              <b>상품화/탁송·광고</b>
+              <span class="ug-d">상품화 진행 · 고객 탁송배차를 요청하고 4대장 광고를 올려요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">05</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-tag"></use></svg></span>
+              <b>판매 완료</b>
+              <span class="ug-d">판매 승인 후 4대장 광고를 내리고 후속 케어로 마무리해요.</span>
+            </li>
+          </ol>
+        </div>
+        </div>
+      </div>
+
       <div class="home-grid" aria-label="업무 선택">
         <button class="portal-card sell" type="button" data-view="sell" data-portal="sell">
           <span class="portal-top">
@@ -1077,7 +1331,7 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
           <span class="ms-head-sub">보유일 · 일할 비용 · 4대장 광고를 카드 한 장에</span>
         </div>
         <ul class="ms-strip" id="myStockStats" aria-label="내 재고 요약">
-          <li class="ms-cell"><span class="ms-lb">보유</span><span class="ms-val"><strong id="msHold">4</strong><em>대</em></span></li>
+          <li class="ms-cell ms-total"><span class="ms-lb">보유</span><span class="ms-val"><strong id="msHold">4</strong><em>대</em></span></li>
           <li class="ms-cell hot" id="msOver60Wrap"><span class="ms-lb">장기</span><span class="ms-val"><strong id="msOver60">1</strong><em>대</em></span></li>
           <li class="ms-cell hot" id="msUnregWrap"><span class="ms-lb">미등록</span><span class="ms-val"><strong id="adUnreg">1</strong><em>대</em></span></li>
           <li class="ms-cell bad" id="msSoldWrap"><span class="ms-lb">미내림</span><span class="ms-val"><strong id="adSold">1</strong><em>대</em></span></li>
@@ -1145,54 +1399,6 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
         각자 입력한 정보는 본인 기기에만 저장됩니다.
       </p>
 
-      <!-- 20261230 · 사용 가이드 (기본 접힘 · 5단계 비주얼 흐름) -->
-      <details class="ug" id="userGuide">
-        <summary>
-          <span class="ug-q" aria-hidden="true">?</span>
-          <span class="ug-t">사용 가이드</span>
-          <span class="ug-sub">문의부터 판매까지 5단계</span>
-          <svg class="ug-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="ug-body">
-          <p class="ug-lead">문의가 들어오면 이 순서대로만 따라가면 돼요. 아래 5단계가 인천 BPS 데스크의 하루 흐름입니다.</p>
-          <ol class="ug-flow" aria-label="인천 BPS 데스크 5단계 사용 흐름">
-            <li class="ug-step">
-              <span class="ug-n">01</span>
-              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-note"></use></svg></span>
-              <b>문의 접수</b>
-              <span class="ug-d">신차직원 · 고객 문의를 받고 내 재고부터 확인해요.</span>
-            </li>
-            <li class="ug-arrow" aria-hidden="true">→</li>
-            <li class="ug-step">
-              <span class="ug-n">02</span>
-              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-calc"></use></svg></span>
-              <b>시세·마진</b>
-              <span class="ug-d">매입 마진 계산기로 시세 · 일할 · 부가세 · 마진을 계산해요.</span>
-            </li>
-            <li class="ug-arrow" aria-hidden="true">→</li>
-            <li class="ug-step">
-              <span class="ug-n">03</span>
-              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-shield"></use></svg></span>
-              <b>결재상신</b>
-              <span class="ug-d">매입요청서를 만들어 <b>확인 후 결재상신</b> — 승인되면 다음 단계!</span>
-            </li>
-            <li class="ug-arrow" aria-hidden="true">→</li>
-            <li class="ug-step">
-              <span class="ug-n">04</span>
-              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-box"></use></svg></span>
-              <b>상품화/탁송·광고</b>
-              <span class="ug-d">상품화 진행 · 고객 탁송배차를 요청하고 4대장 광고를 올려요.</span>
-            </li>
-            <li class="ug-arrow" aria-hidden="true">→</li>
-            <li class="ug-step">
-              <span class="ug-n">05</span>
-              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-tag"></use></svg></span>
-              <b>판매 완료</b>
-              <span class="ug-d">판매 승인 후 4대장 광고를 내리고 후속 케어로 마무리해요.</span>
-            </li>
-          </ol>
-        </div>
-      </details>
     </section>
 
     <!-- 판매 -->
@@ -1297,7 +1503,6 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
                 <input id="custPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off" spellcheck="false">
               </label>
             </div>
-            <div class="ct-docs" id="custDocs" aria-live="polite"></div>
             <div class="qs-bar">
               <button class="qs-save" id="saveQuoteBtn" type="button">
                 <svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg>
@@ -1401,6 +1606,22 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
             <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정</p>
           </section>
 
+          <!-- 20261230-bpspolish02 · 비교 견적 — 최대 4안 (1안 기본 + 비교안 3개) -->
+          <section class="card q-compare tone-navy" id="cmpCard" aria-labelledby="cmpTitle">
+            <div class="card-head">
+              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-trend"></use></svg></span>
+              <h3 id="cmpTitle">비교 견적</h3>
+              <span class="pill-soft cmp-count" id="cmpCount">1 / 4안</span>
+              <button class="cmp-add" id="cmpAddBtn" type="button" aria-label="비교안 추가 (최대 4안)">+ 비교안 추가</button>
+            </div>
+            <p class="cmp-lead" id="cmpLead">같은 차량으로 무선납 · 선납 · 보증금 · 할부를 나란히 비교하세요. 1안은 위 기본 견적을 그대로 쓰고, 최대 4안까지 추가할 수 있어요.</p>
+            <div class="cmp-table-wrap">
+              <table class="cmp-table" id="cmpTable" aria-label="견적 비교표"></table>
+            </div>
+            <div class="cmp-editors" id="cmpEditors"></div>
+            <p class="fine cmp-fine">간이 예시 · 실제 금리·잔가·수수료는 심사 조건에 따라 달라집니다. 비교안도 1안과 같은 차량가 · 취득세 · 등록 실비 기준으로 계산합니다.</p>
+          </section>
+
           <aside class="card summary-card q-summary tone-emerald" aria-labelledby="summaryTitle">
             <div class="summary-head">
               <div>
@@ -1441,6 +1662,14 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
               <textarea id="quoteMemo" rows="4" maxlength="500" placeholder="고객 조건, 확인할 사항 등을 자유롭게 적어 두세요."></textarea>
             </label>
             <p class="fine">메모는 이 브라우저에만 저장되며 다른 사람과 공유되지 않습니다.</p>
+            <!-- 20261230-bpspolish02 · 필요서류 · 이전 · 계약절차 — 메모 아래 접힘 아코디언 (기본 접힘) -->
+            <details class="ctd-acc" id="custDocsAcc">
+              <summary>
+                <span class="ctd-acc-t">필요서류 · 이전 · 계약절차 보기 <span class="ctd-acc-chev" aria-hidden="true">▾</span></span>
+                <span class="ctd-acc-sub" id="custDocsAccSub">개인 고객 기준</span>
+              </summary>
+              <div class="ct-docs" id="custDocs" aria-live="polite"></div>
+            </details>
             <div class="mgr-fields">
               <div class="mgr-fields-h"><b>담당자 정보</b><span>견적서 · 문자 문구에 자동 표시 · 이 기기에 저장</span></div>
               <div class="mgr-grid">
@@ -2055,6 +2284,12 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
     </table>
   </div>
 
+  <!-- 20261230-bpspolish02 · A4 1장 비교 견적표 (비교안이 있을 때만 · 최대 4안) -->
+  <section class="ps-cmp" id="printCmp" aria-label="비교 견적" hidden>
+    <div class="ps-cmp-head"><b>비교 견적</b><span id="printCmpNote"></span></div>
+    <table class="ps-cmp-table" id="printCmpTable"></table>
+  </section>
+
   <section class="ps-memo">
     <span>상담 메모</span>
     <p id="printMemo">—</p>
@@ -2130,7 +2365,7 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261230bpsp02"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -2169,7 +2404,7 @@ html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:ho
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261230-bpspolish01';
+  var BUILD = '20261230-bpspolish02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -2704,19 +2939,54 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 </script>
 
 <script id="bpspolish-tools-20261230">
+/* 20261230-bpspolish02 · 히어로 배너 [사용 가이드 · 열기 →] → 배너 바로 아래 인라인 펼침 (스크롤 점프 없음) */
 (function(){
   'use strict';
   var bar = document.getElementById('lcBar');
   var ug = document.getElementById('userGuide');
-  if (bar && ug){
-    bar.addEventListener('click', function(){
-      ug.open = true;
-      bar.setAttribute('aria-expanded', 'true');
-      try { ug.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
-      ug.querySelector('summary').focus({ preventScroll:true });
-    });
-    ug.addEventListener('toggle', function(){ bar.setAttribute('aria-expanded', ug.open ? 'true' : 'false'); });
+  if (!bar || !ug) return;
+  var go = bar.querySelector('.lc-go');
+  var OPEN_HTML = '열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>';
+  var CLOSE_HTML = '닫기 <span class="lc-x" aria-hidden="true">✕</span>';
+  var isOpen = false;
+  var timer = null;
+
+  function paint(open){
+    isOpen = !!open;
+    bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    bar.setAttribute('aria-label', isOpen ? '사용 가이드 — 5단계 흐름 접기' : '사용 가이드 — 5단계 흐름 펼쳐 보기');
+    if (go) go.innerHTML = isOpen ? CLOSE_HTML : OPEN_HTML;
+    ug.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (isOpen) ug.removeAttribute('inert'); else ug.setAttribute('inert', '');
   }
+  function expand(){
+    if (timer) { clearTimeout(timer); timer = null; }
+    ug.hidden = false;
+    /* 두 프레임 뒤 is-open → max-height 0 → 1400px 전환 */
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ug.classList.add('is-open'); }); });
+    paint(true);
+  }
+  function collapse(){
+    if (timer) { clearTimeout(timer); timer = null; }
+    ug.classList.remove('is-open');
+    paint(false);
+    var done = function(e){
+      if (e && e.target !== ug) return;
+      ug.removeEventListener('transitionend', done);
+      if (!isOpen) ug.hidden = true;
+    };
+    ug.addEventListener('transitionend', done);
+    timer = setTimeout(function(){ if (!isOpen) ug.hidden = true; }, 420);
+  }
+  function toggle(){ if (isOpen) collapse(); else expand(); }
+
+  bar.addEventListener('click', toggle);
+  var x = document.getElementById('ugxClose');
+  if (x) x.addEventListener('click', function(){ collapse(); try { bar.focus({ preventScroll:true }); } catch(e){} });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && isOpen) collapse();
+  });
+  paint(false);
 })();
 </script>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-bpspolish01" data-scope="inc" data-role="exec" data-theme="classic">
+<html lang="ko" data-build="20261230-bpspolish02" data-scope="inc" data-role="exec" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp01">
+<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp02">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp02">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp02">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -2016,6 +2016,10 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
 }
 
 </style>
+<style id="bpspolish02-exec-20261230">
+/* 20261230-bpspolish02 · master 전용 요소는 공개 화면에서 완전 숨김 (대표님·지점장 공유용) */
+[data-role-only="master"][hidden]{ display:none !important; }
+</style>
 </head>
 <body>
 
@@ -2026,11 +2030,12 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
   <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
   <header class="xbar" id="xbar" aria-label="상단 도구모음">
     <div class="xb-l">
-      <img class="xb-logo" src="apple-touch-icon.png?v=20261230bpsp01" alt="" width="28" height="28" decoding="async">
+      <img class="xb-logo" src="apple-touch-icon.png?v=20261230bpsp02" alt="" width="28" height="28" decoding="async">
       <span class="xb-name">인천 BPS 운영</span>
     </div>
     <div class="xb-r">
-      <a class="xb-pill xb-auto" href="#automationCard" id="autoPill" aria-label="내 자동화 신호등 보기"><span>내 자동화</span><i aria-hidden="true"></i></a>
+      <!-- 20261230-bpspolish02 · [내 자동화 ●] = master 전용 (기본 숨김 · 2027-01-12 Supabase role==="master" 시 자동 표시) -->
+      <a class="xb-pill xb-auto" href="#automationCard" id="autoPill" data-role-only="master" hidden aria-label="내 자동화 신호등 보기"><span>내 자동화</span><i aria-hidden="true"></i></a>
       <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
       <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (클래식 BPS ↔ 소프트 라이트)"><span id="themeShort">클래식</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">클래식 BPS</span></button>
       <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
@@ -2081,8 +2086,10 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
     </div>
   </section>
 
-  <!-- ①-3 내 자동화 신호등 현황판 -->
-  <section class="card auto" id="automationCard" aria-labelledby="autoH">
+  <!-- ①-3 내 자동화 신호등 현황판 — 20261230-bpspolish02 · master 전용 (공개 화면 기본 숨김)
+       · 대표님·지점장 공유용 /bps-exec/ 에서는 절대 노출하지 않는다.
+       · 2027-01-12 Supabase 로그인 연동 후 role === 'master' 일 때만 hidden 해제: window.BPS_ROLE_GATE.applyRole('master') -->
+  <section class="card auto" id="automationCard" aria-labelledby="autoH" data-role-only="master" hidden>
     <div class="card-head">
       <span class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M5.6 5.6 7.7 7.7"/><path d="M2 12h3"/><circle cx="12" cy="13" r="6"/><path d="M12 13h.01"/><path d="M19 20H5"/></svg></span>
       <h2 id="autoH">내 자동화</h2>
@@ -2109,8 +2116,10 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
   </section>
 
 
-  <!-- ⑨ 파트너 포털 (맨 아래 · 기본 접힘) -->
-  <details class="acc acc-portal" id="accPortal">
+  <!-- ⑨ 파트너 포털 (20261230-bpspolish02 · master 전용 — 대표님 공유 화면 기본 숨김)
+       · 상단 [내 자동화 ●] 와 함께 [data-role-only="master"] 로 묶여 있다.
+       · 2027-01-12 Supabase 로그인 후 role === 'master' 일 때만 window.BPS_ROLE_GATE.applyRole('master') 로 노출 -->
+  <details class="acc acc-portal" id="accPortal" data-role-only="master" hidden>
     <summary>
       <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
       <span class="acc-t">파트너 포털 펼쳐 보기</span>
@@ -2457,8 +2466,8 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
     </div>
   </details>
 
-  <!-- ⑧ 결재 · 승인 대기 (접힘) -->
-  <details class="acc" id="accQueue">
+  <!-- ⑧ 결재 · 승인 대기 (기본 펼침 · 20261230-bpspolish02) -->
+  <details class="acc" id="accQueue" open>
     <summary>
       <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
       <span class="acc-t">결재 · 승인 대기</span>
@@ -2695,7 +2704,7 @@ html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
 (function(){
 'use strict';
 
-var BUILD = '20261230-bpspolish01';
+var BUILD = '20261230-bpspolish02';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -4772,15 +4781,21 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
     return out + esc(text.slice(pos));
   }
 
+  /* 20261230-bpspolish02 · 공개(대표님·지점장 공유) 화면 검색에서는 파트너 포털 링크를 숨긴다 — master 계정에서만 노출 */
+  function searchList(){
+    if (document.documentElement.getAttribute('data-access') === 'master') return INDEX;
+    return INDEX.filter(function(it){ return !(it && it.href && String(it.href).indexOf('../bps') === 0); });
+  }
   function search(q){
     var qq = norm(q).trim();
     var out = [];
+    var LIST = searchList();
     if (!qq){
-      INDEX.forEach(function(it, i){ if (it.hot) out.push({ it: it, i: i, sc: (it.hot === true ? 1 : it.hot) }); });
+      LIST.forEach(function(it, i){ if (it.hot) out.push({ it: it, i: i, sc: (it.hot === true ? 1 : it.hot) }); });
       out.sort(function(a, b){ return (b.sc - a.sc) || (a.i - b.i); });
       return out.slice(0, 12).map(function(x){ return x.it; });
     }
-    INDEX.forEach(function(it, i){
+    LIST.forEach(function(it, i){
       var sc = score(it, qq);
       if (sc >= 0) out.push({ it: it, sc: sc, i: i });
     });
@@ -5192,9 +5207,36 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 
 </script>
 
+<script id="bpspolish-role-20261230">
+/* ═══════════════════════════════════════════════════════════════════
+   20261230-bpspolish02 · 역할 게이트 (master 전용 UI)
+   · /bps-exec/ 는 대표님·지점장과 공유한다. '내 자동화 ●'(상단 버튼 + 카드)는
+     영진님 master 계정 전용이라 기본값(public)에서는 hidden 상태로만 존재한다.
+   · 2027-01-12 Supabase 로그인 연동 후: 세션 role 이 'master' 이면
+       window.BPS_ROLE_GATE.applyRole('master');
+     를 호출하면 [data-role-only="master"] 요소가 그대로 드러난다.
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  function applyRole(role){
+    var isMaster = role === 'master';
+    var nodes = document.querySelectorAll('[data-role-only="master"]');
+    Array.prototype.forEach.call(nodes, function(el){ el.hidden = !isMaster; });
+    /* 주의: <html data-role="exec"> 는 기존 레이아웃 역할(exec/lead) 전용이라 건드리지 않는다 */
+    document.documentElement.setAttribute('data-access', isMaster ? 'master' : 'public');
+  }
+  window.BPS_ROLE_GATE = { applyRole: applyRole, role: 'public' };
+  /* 기본은 public — Supabase 인증 붙기 전까지 master 전용 UI 는 보이지 않는다 */
+  applyRole('public');
+})();
+</script>
+
 <script id="bpspolish-acc-20261230">
 (function(){
   'use strict';
+  /* 20261230-bpspolish02 · 결재 · 승인 대기만 기본 펼침 (나머지 아코디언 + 파트너 포털은 접힘) */
+  var accQ0 = document.getElementById('accQueue');
+  if (accQ0) accQ0.open = true;
   function T(id){ var e = document.getElementById(id); return e ? (e.textContent || '').trim() : ''; }
   var MAP = {
     accQueue:  function(){ return [T('qCount'), T('qDelay')].filter(Boolean).join(' · '); },

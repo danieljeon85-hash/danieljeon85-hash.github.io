@@ -347,6 +347,7 @@
     managerName: '전영진',
     managerPhone: '010-4083-3205',
     savedQuotes: [],
+    compareOptions: [],
     crmCustomers: [],
     margin: { purchase: '', sale: '', recondition: '', transport: '', transfer: '', ad: '', fee: '' },
     marginAccidentMemo: '',
@@ -459,6 +460,17 @@
     printCustDocs: $('printCustDocs'),
     printCustSteps: $('printCustSteps'),
     copyQuoteBtn: $('copyQuoteBtn'),
+    cmpCard: $('cmpCard'),
+    cmpAddBtn: $('cmpAddBtn'),
+    cmpCount: $('cmpCount'),
+    cmpLead: $('cmpLead'),
+    cmpTable: $('cmpTable'),
+    cmpEditors: $('cmpEditors'),
+    printSheet: $('printSheet'),
+    printCmp: $('printCmp'),
+    printCmpTable: $('printCmpTable'),
+    printCmpNote: $('printCmpNote'),
+    custDocsAccSub: $('custDocsAccSub'),
     a4Preview: $('a4Preview'),
     a4PreviewFrame: $('a4PreviewFrame'),
     a4PreviewPrint: $('a4PreviewPrint'),
@@ -711,12 +723,502 @@
     };
   }
 
+  /* ───────── 비교 견적 — 최대 4안 (20261230-bpspolish02) ───────── */
+  const CMP_MAX = 4;                 /* 1안(기본 견적) + 추가 비교안 3개 = 최대 4안 */
+  const CMP_MAX_EXTRA = CMP_MAX - 1;
+  const CMP_PRESETS = [
+    { key: 'none',   label: '무선납',      name: '무선납',      mode: 'lease',       initType: '선납', initPct: 0,  term: 48, rate: 6.5, residualPct: null },
+    { key: 'pre30',  label: '선납 30%',    name: '선납 30%',    mode: 'lease',       initType: '선납', initPct: 30, term: 48, rate: 6.5, residualPct: null },
+    { key: 'guar30', label: '보증금 30%',  name: '보증금 30%',  mode: 'lease',       initType: '보증', initPct: 30, term: 48, rate: 6.5, residualPct: null },
+    { key: 'inst60', label: '할부 60개월', name: '할부 60개월', mode: 'installment', initType: '선납', initPct: 0,  term: 60, rate: 5.8, residualPct: 0 }
+  ];
+  const CMP_ROWS = [
+    ['init', '초기 비용(선납/보증)'],
+    ['monthly', '월 납입금'],
+    ['term', '기간/금리'],
+    ['maturity', '만기 인수/잔가'],
+    ['total', '총 납입액']
+  ];
+
+  function cmpManText(won) {
+    const man = Math.round((Number(won) || 0) / 10000);
+    return `${numberFormat.format(man)}만 원`;
+  }
+
+  function cmpCleanOption(it) {
+    if (!it || typeof it !== 'object') return null;
+    const mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
+    const md = MODES.find((m) => m.id === mode) || MODES[0];
+    const term = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(it.term) || 48)));
+    const name = String(it.name || md.label).trim().slice(0, 16) || md.label;
+    return {
+      id: String(it.id || ('cmp-' + Math.random().toString(36).slice(2, 9))).slice(0, 40),
+      preset: CMP_PRESETS.some((p) => p.key === it.preset) ? it.preset : '',
+      name,
+      mode,
+      initType: it.initType === '보증' ? '보증' : '선납',
+      initMan: Math.max(0, Math.round(Number(it.initMan) || 0)),
+      term,
+      rate: Math.max(0, Math.min(30, Math.round((Number(it.rate) || 0) * 100) / 100)),
+      residualPct: Math.max(0, Math.min(80, Math.round((Number(it.residualPct) || 0) * 10) / 10)),
+      recommended: !!it.recommended
+    };
+  }
+
+  function cmpOptionFromPreset(preset) {
+    const q0 = calcQuote();
+    const md = MODES.find((m) => m.id === preset.mode) || MODES[0];
+    const rr = residualRateFor(md, preset.term);
+    const capMan = Math.round(q0.priceMan * (md.maxDepositRate || 0));
+    const initMan = Math.min(capMan, Math.round(q0.priceMan * (preset.initPct || 0) / 100));
+    return {
+      id: 'cmp-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+      preset: preset.key,
+      name: preset.name,
+      mode: preset.mode,
+      initType: preset.initType,
+      initMan,
+      term: preset.term,
+      rate: preset.rate,
+      residualPct: preset.residualPct == null ? Math.round(rr * 1000) / 10 : preset.residualPct,
+      recommended: false
+    };
+  }
+
+  function calcCompareOption(opt, base) {
+    const mode = MODES.find((m) => m.id === opt.mode) || MODES[0];
+    const price = base.price;
+    const priceMan = base.priceMan;
+    const isCash = mode.id === 'cash';
+    const months = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(opt.term) || 48)));
+    const capMan = Math.max(0, Math.round(priceMan * (mode.maxDepositRate || 0)));
+    const initMan = Math.max(0, Math.min(capMan, Math.round(Number(opt.initMan) || 0)));
+    const init = Math.round(initMan * 10000);
+    const initPct = priceMan > 0 ? Math.round(initMan / priceMan * 1000) / 10 : 0;
+    const hasRes = !!mode.anchors;
+    const residualPct = hasRes ? Math.max(0, Math.min(80, Math.round((Number(opt.residualPct) || 0) * 10) / 10)) : 0;
+    const residual = hasRes && residualPct > 0 ? Math.round(price * residualPct / 100 / 10000) * 10000 : 0;
+    const ratePct = isCash ? 0 : Math.max(0, Math.min(30, Math.round((Number(opt.rate) || 0) * 100) / 100));
+    const rate = ratePct / 100;
+    const totalCost = base.totalCost;
+    let monthly = 0;
+    let totalPeriod = 0;
+    if (isCash) {
+      totalPeriod = totalCost;
+    } else {
+      const monthlyRate = rate / 12;
+      const residualPV = residual ? residual / Math.pow(1 + monthlyRate, months) : 0;
+      const principalPV = Math.max(0, totalCost - init - residualPV);
+      const factor = Math.pow(1 + monthlyRate, months);
+      const rawMonthly = monthlyRate === 0 ? principalPV / months : principalPV * monthlyRate * factor / (factor - 1);
+      monthly = Math.max(0, Math.round(rawMonthly / 1000) * 1000);
+      totalPeriod = init + monthly * months;
+    }
+    return {
+      isCash, mode, months, initMan, init, initPct,
+      initType: opt.initType === '보증' ? '보증' : '선납',
+      hasRes, residualPct, residual, ratePct, monthly, totalPeriod, totalCost
+    };
+  }
+
+  function baseCompareInfo(q) {
+    const isCash = q.mode.id === 'cash';
+    return {
+      isCash, mode: q.mode, months: q.months,
+      initMan: q.depositMan, init: q.deposit, initPct: q.depositPct, initType: '선납',
+      hasRes: !!q.residualRate, residualPct: Math.round(q.residualRate * 1000) / 10, residual: q.residual,
+      ratePct: Math.round(q.mode.rate * 1000) / 10, monthly: q.monthly, totalPeriod: q.totalPeriod, totalCost: q.totalCost
+    };
+  }
+
+  function cmpCells(c) {
+    const isCash = c.isCash;
+    const initMain = c.init > 0 ? `${c.initType} ${cmpManText(c.init)}` : (isCash ? '—' : '없음');
+    const initSub = c.init > 0
+      ? `${pctText(c.initPct)}%${c.initType === '보증' ? ' · 만기 반환' : ''}`
+      : (isCash ? '' : '0%');
+    const monthlyMain = isCash ? '일시 납부' : formatWon(c.monthly);
+    const monthlySub = isCash ? '' : (c.residual > 0 ? '만기 잔가 별도' : '');
+    const termMain = isCash ? '일시 납부' : `${c.months}개월 · 연 ${c.ratePct.toFixed(1)}%`;
+    const matMain = c.residual > 0 ? cmpManText(c.residual) : '—';
+    const matSub = c.residual > 0 ? `${pctText(c.residualPct)}%` : (isCash ? '' : (c.hasRes ? '잔가 없음' : '해당 없음'));
+    const totalMain = cmpManText(isCash ? c.totalCost : c.totalPeriod);
+    let totalSub = '';
+    if (isCash) totalSub = '취득세·등록 실비 포함';
+    else if (c.init > 0) totalSub = c.initType === '보증' ? '보증금 포함 · 만기 반환' : '선납금 포함';
+    return {
+      init: { main: initMain, sub: initSub },
+      monthly: { main: monthlyMain, sub: monthlySub },
+      term: { main: termMain, sub: '' },
+      maturity: { main: matMain, sub: matSub },
+      total: { main: totalMain, sub: totalSub }
+    };
+  }
+
+  function compareColumns() {
+    const q = calcQuote();
+    const base = baseCompareInfo(q);
+    const baseLabel = q.mode.label + (base.isCash ? '' : ` · ${q.months}개월`);
+    const cols = [{
+      isBase: true, no: 1, name: '기본안', modeLabel: baseLabel, recommended: false, cells: cmpCells(base)
+    }];
+    (Array.isArray(state.compareOptions) ? state.compareOptions : []).forEach((opt, i) => {
+      const c = calcCompareOption(opt, q);
+      cols.push({
+        isBase: false, no: i + 2, name: (opt.name || `${i + 2}안`).slice(0, 16),
+        modeLabel: c.mode.label + (c.isCash ? '' : ` · ${c.months}개월`),
+        recommended: !!opt.recommended, cells: cmpCells(c), opt, calc: c
+      });
+    });
+    return cols;
+  }
+
+  function cmpScreenTableHtml(cols) {
+    const head = '<thead><tr><th scope="col" class="cmp-k cmp-corner">구분</th>'
+      + cols.map((c) => {
+        const cls = 'cmp-col' + (c.isBase ? ' is-base' : '') + (c.recommended ? ' is-rec' : '');
+        return `<th scope="col" class="${cls}">`
+          + `<span class="cmp-col-no">${c.no}안</span>${c.recommended ? '<span class="cmp-badge">추천</span>' : ''}`
+          + `<b class="cmp-col-nm">${escapeHtml(c.name)}</b>`
+          + `<span class="cmp-col-s">${escapeHtml(c.modeLabel)}</span>`
+          + '</th>';
+      }).join('') + '</tr></thead>';
+    const body = '<tbody>' + CMP_ROWS.map(([k, label]) => {
+      const cells = cols.map((c) => {
+        const v = c.cells[k];
+        const cls = 'cmp-v' + (c.recommended ? ' is-rec' : '');
+        return `<td class="${cls}"><b>${escapeHtml(v.main)}</b>${v.sub ? `<small>${escapeHtml(v.sub)}</small>` : ''}</td>`;
+      }).join('');
+      return `<tr class="cmp-row cmp-row-${k}"><th scope="row" class="cmp-k">${label}</th>${cells}</tr>`;
+    }).join('') + '</tbody>';
+    return head + body;
+  }
+
+  function cmpPrintTableHtml(cols) {
+    const head = '<thead><tr><th class="pck">구분</th>'
+      + cols.map((c) => `<th class="pcx${c.recommended ? ' rec' : ''}"><span>${c.no}안</span>${c.recommended ? '<i>추천</i>' : ''}`
+        + `<b>${escapeHtml(c.name)}</b><em>${escapeHtml(c.modeLabel)}</em></th>`).join('') + '</tr></thead>';
+    const body = '<tbody>' + CMP_ROWS.map(([k, label]) => {
+      const cells = cols.map((c) => {
+        const v = c.cells[k];
+        return `<td class="pcv${c.recommended ? ' rec' : ''}">${escapeHtml(v.main)}${v.sub ? `<small>${escapeHtml(v.sub)}</small>` : ''}</td>`;
+      }).join('');
+      return `<tr class="pc-${k}"><th class="pck">${label}</th>${cells}</tr>`;
+    }).join('') + '</tbody>';
+    return head + body;
+  }
+
+  /* 프리셋(선납 30% 등)으로 만든 비교안은 차량가가 바뀌면 같은 비율로 자동 재계산 */
+  function cmpRescalePresets(q) {
+    const opts = state.compareOptions || [];
+    let changed = false;
+    opts.forEach((opt, i) => {
+      if (!opt.preset) return;
+      const preset = CMP_PRESETS.find((p) => p.key === opt.preset);
+      if (!preset || !preset.initPct) return;
+      const md = MODES.find((m) => m.id === opt.mode) || MODES[0];
+      if (!md.maxDepositRate) return;
+      const cap = Math.round(q.priceMan * md.maxDepositRate);
+      const want = Math.min(cap, Math.round(q.priceMan * preset.initPct / 100));
+      if (want === opt.initMan) return;
+      opt.initMan = want;
+      changed = true;
+      const ed = els.cmpEditors ? els.cmpEditors.querySelector(`[data-cmp-idx="${i}"]`) : null;
+      const inp = ed ? ed.querySelector('[data-cmp-k="initMan"]') : null;
+      if (inp && document.activeElement !== inp) inp.value = want.toLocaleString('ko-KR');
+      updateCmpHint(i);
+    });
+    if (changed) saveState();
+    return changed;
+  }
+
+  function renderCompareTable() {
+    if (!els.cmpTable) return;
+    const opts = Array.isArray(state.compareOptions) ? state.compareOptions : [];
+    const total = 1 + opts.length;
+    if (els.cmpCount) els.cmpCount.textContent = `${total} / ${CMP_MAX}안`;
+    if (els.cmpAddBtn) {
+      const full = total >= CMP_MAX;
+      els.cmpAddBtn.disabled = full;
+      els.cmpAddBtn.setAttribute('aria-disabled', full ? 'true' : 'false');
+      els.cmpAddBtn.textContent = full ? `최대 ${CMP_MAX}안 · 추가 완료` : '+ 비교안 추가';
+      els.cmpAddBtn.setAttribute('aria-label', full ? `비교안 최대 ${CMP_MAX}안에 도달했습니다` : `비교안 추가 (최대 ${CMP_MAX}안)`);
+    }
+    els.cmpTable.innerHTML = cmpScreenTableHtml(compareColumns());
+  }
+
+  function renderPrintCompare(q) {
+    const opts = Array.isArray(state.compareOptions) ? state.compareOptions : [];
+    const has = opts.length > 0;
+    if (els.printSheet) els.printSheet.classList.toggle('has-cmp', has);
+    if (els.printCmp) els.printCmp.hidden = !has;
+    if (!has) { if (els.printCmpTable) els.printCmpTable.innerHTML = ''; return; }
+    if (els.printCmpTable) els.printCmpTable.innerHTML = cmpPrintTableHtml(compareColumns());
+    if (els.printCmpNote) {
+      els.printCmpNote.textContent = `차량가 ${formatManValue(q.priceMan)} · 취득세 ${formatWon(q.tax)} · 등록 실비 ${formatWon(q.reg)} (${q.region.name}) · ${1 + opts.length}안 비교`;
+    }
+  }
+
+  function cmpHintText(opt, q) {
+    const md = MODES.find((m) => m.id === opt.mode) || MODES[0];
+    if (md.id === 'cash') return '현금 구매 · 일시 납부 (차량가 + 취득세 + 등록 실비)';
+    const cap = Math.round(q.priceMan * (md.maxDepositRate || 0));
+    const im = Math.min(cap, Math.max(0, Math.round(Number(opt.initMan) || 0)));
+    const pct = q.priceMan > 0 ? Math.round(im / q.priceMan * 1000) / 10 : 0;
+    const label = opt.initType === '보증' ? '보증금' : '선납금';
+    let txt = `${label} ${numberFormat.format(im)}만 원 (차량가의 ${pctText(pct)}% · 최대 ${numberFormat.format(cap)}만 원)`;
+    if (!md.anchors) txt += ' · 할부는 선납금만 가능';
+    return txt;
+  }
+
+  function cmpEditorHtml(opt, i) {
+    const q = calcQuote();
+    const md = MODES.find((m) => m.id === opt.mode) || MODES[0];
+    const isCash = md.id === 'cash';
+    const hasRes = !!md.anchors;
+    const capMan = Math.round(q.priceMan * (md.maxDepositRate || 0));
+    const presets = CMP_PRESETS.map((p) => `<button type="button" class="cmp-preset" data-cmp-preset="${p.key}" aria-pressed="${opt.preset === p.key ? 'true' : 'false'}">${p.label}</button>`).join('');
+    const modeOpts = MODES.map((m) => `<option value="${m.id}"${m.id === opt.mode ? ' selected' : ''}>${m.label}</option>`).join('');
+    const initVal = Number(opt.initMan) ? Number(opt.initMan).toLocaleString('ko-KR') : '0';
+    return `<div class="cmp-ed${opt.recommended ? ' is-rec' : ''}" data-cmp-idx="${i}">
+      <div class="cmp-ed-head">
+        <span class="cmp-no">${i + 2}안</span>
+        <input class="cmp-name" type="text" data-cmp-k="name" value="${escapeHtml(opt.name)}" maxlength="16" aria-label="${i + 2}안 이름" placeholder="비교안 이름" autocomplete="off">
+        <button type="button" class="cmp-rec" data-cmp-act="rec" aria-pressed="${opt.recommended ? 'true' : 'false'}" aria-label="${i + 2}안 추천 표시">★ 추천</button>
+        <button type="button" class="cmp-x" data-cmp-act="remove" aria-label="${i + 2}안 삭제">×</button>
+      </div>
+      <div class="cmp-presets" role="group" aria-label="${i + 2}안 빠른 프리셋">${presets}</div>
+      <div class="cmp-fields">
+        <label class="cmp-f"><span>방식</span><select data-cmp-k="mode" aria-label="${i + 2}안 구매 방식">${modeOpts}</select></label>
+        <label class="cmp-f"><span>초기 유형</span><select data-cmp-k="initType" aria-label="${i + 2}안 초기 납입 유형"${(!hasRes || isCash) ? ' disabled' : ''}>
+          <option value="선납"${opt.initType !== '보증' ? ' selected' : ''}>선납금</option>
+          <option value="보증"${opt.initType === '보증' ? ' selected' : ''}>보증금</option>
+        </select></label>
+        <label class="cmp-f"><span>초기 금액</span><span class="cmp-box"><input type="text" inputmode="numeric" data-cmp-k="initMan" value="${initVal}" aria-label="${i + 2}안 초기 납입 금액 (만 원)" autocomplete="off"${(isCash || capMan <= 0) ? ' disabled' : ''}><em>만 원</em></span></label>
+        <label class="cmp-f"><span>기간</span><span class="cmp-box"><input type="number" inputmode="numeric" data-cmp-k="term" value="${opt.term}" min="${TERM_MIN}" max="${TERM_MAX}" step="1" aria-label="${i + 2}안 기간 (개월)"${isCash ? ' disabled' : ''}><em>개월</em></span></label>
+        <label class="cmp-f"><span>금리 (연)</span><span class="cmp-box"><input type="number" inputmode="decimal" data-cmp-k="rate" value="${opt.rate}" min="0" max="30" step="0.1" aria-label="${i + 2}안 금리 (연 %)"${isCash ? ' disabled' : ''}><em>%</em></span></label>
+        <label class="cmp-f"><span>만기 잔가</span><span class="cmp-box"><input type="number" inputmode="decimal" data-cmp-k="residualPct" value="${opt.residualPct}" min="0" max="80" step="1" aria-label="${i + 2}안 만기 잔가율 (%)"${!hasRes ? ' disabled' : ''}><em>%</em></span></label>
+      </div>
+      <p class="cmp-hint" data-cmp-hint>${escapeHtml(cmpHintText(opt, q))}</p>
+    </div>`;
+  }
+
+  function renderCompareEditors() {
+    if (!els.cmpEditors) return;
+    const opts = Array.isArray(state.compareOptions) ? state.compareOptions : [];
+    els.cmpEditors.innerHTML = opts.map((opt, i) => cmpEditorHtml(opt, i)).join('');
+  }
+
+  function updateCmpHint(idx) {
+    if (!els.cmpEditors) return;
+    const ed = els.cmpEditors.querySelector(`[data-cmp-idx="${idx}"]`);
+    const opt = (state.compareOptions || [])[idx];
+    if (!ed || !opt) return;
+    const hint = ed.querySelector('[data-cmp-hint]');
+    if (hint) hint.textContent = cmpHintText(opt, calcQuote());
+  }
+
+  function cmpIndexOf(el) {
+    const ed = el && el.closest ? el.closest('[data-cmp-idx]') : null;
+    return ed ? Number(ed.dataset.cmpIdx) : -1;
+  }
+
+  function cmpRerenderAll() {
+    renderCompareEditors();
+    renderCompareTable();
+    refreshPrint();
+  }
+
+  function addCompareOption() {
+    const opts = (Array.isArray(state.compareOptions) ? state.compareOptions : []).slice();
+    if (opts.length >= CMP_MAX_EXTRA) {
+      showToast(`비교안은 최대 ${CMP_MAX}안까지예요 — 이미 ${CMP_MAX}안을 비교 중입니다`);
+      return;
+    }
+    const used = opts.map((o) => o.preset);
+    const preset = CMP_PRESETS.find((p) => !used.includes(p.key)) || CMP_PRESETS[Math.min(opts.length, CMP_PRESETS.length - 1)];
+    opts.push(cmpOptionFromPreset(preset));
+    state.compareOptions = opts;
+    cmpRerenderAll();
+    saveState();
+    markSaved();
+    showToast(`${opts.length + 1}안 · ${preset.name} 비교안을 추가했어요 (최대 ${CMP_MAX}안)`);
+  }
+
+  function removeCompareOption(idx) {
+    const opts = (Array.isArray(state.compareOptions) ? state.compareOptions : []).slice();
+    if (idx < 0 || idx >= opts.length) return;
+    opts.splice(idx, 1);
+    state.compareOptions = opts;
+    cmpRerenderAll();
+    saveState();
+    markSaved();
+    showToast('비교안을 삭제했어요');
+  }
+
+  function applyComparePreset(idx, key) {
+    const preset = CMP_PRESETS.find((p) => p.key === key);
+    const opts = (Array.isArray(state.compareOptions) ? state.compareOptions : []).slice();
+    if (!preset || !opts[idx]) return;
+    const fresh = cmpOptionFromPreset(preset);
+    fresh.id = opts[idx].id;
+    fresh.recommended = opts[idx].recommended;
+    opts[idx] = fresh;
+    state.compareOptions = opts;
+    cmpRerenderAll();
+    saveState();
+    markSaved();
+  }
+
+  function toggleCompareRecommended(idx) {
+    const opts = (Array.isArray(state.compareOptions) ? state.compareOptions : []).slice();
+    if (!opts[idx]) return;
+    const next = !opts[idx].recommended;
+    opts.forEach((o, i) => { o.recommended = next && i === idx; });
+    state.compareOptions = opts;
+    cmpRerenderAll();
+    saveState();
+    markSaved();
+    if (next) showToast(`${idx + 2}안을 추천안으로 표시했어요`);
+  }
+
+  function onCompareInput(e) {
+    const el = e.target;
+    const k = el && el.dataset ? el.dataset.cmpK : '';
+    if (!k) return;
+    const idx = cmpIndexOf(el);
+    const opt = (state.compareOptions || [])[idx];
+    if (!opt) return;
+    if (k === 'name') {
+      opt.name = el.value.slice(0, 16);
+      renderCompareTable();
+      refreshPrint();
+      saveState();
+      markSaved();
+      return;
+    }
+    if (k === 'initMan') {
+      const digits = String(el.value || '').replace(/[^0-9]/g, '');
+      const q = calcQuote();
+      const md = MODES.find((m) => m.id === opt.mode) || MODES[0];
+      const cap = Math.round(q.priceMan * (md.maxDepositRate || 0));
+      opt.initMan = Math.min(cap, digits ? Number(digits) : 0);
+      opt.preset = '';
+      updateCmpHint(idx);
+      renderCompareTable();
+      refreshPrint();
+      saveState();
+      markSaved();
+      return;
+    }
+    if (k === 'term') {
+      const v = Number(el.value);
+      if (Number.isFinite(v) && v >= TERM_MIN && v <= TERM_MAX) {
+        opt.term = Math.round(v);
+        opt.preset = '';
+        updateCmpHint(idx);
+        renderCompareTable();
+        refreshPrint();
+        saveState();
+        markSaved();
+      }
+      return;
+    }
+    if (k === 'rate') {
+      const v = Number(el.value);
+      if (Number.isFinite(v)) {
+        opt.rate = Math.max(0, Math.min(30, Math.round(v * 100) / 100));
+        opt.preset = '';
+        updateCmpHint(idx);
+        renderCompareTable();
+        refreshPrint();
+        saveState();
+        markSaved();
+      }
+      return;
+    }
+    if (k === 'residualPct') {
+      const v = Number(el.value);
+      if (Number.isFinite(v)) {
+        opt.residualPct = Math.max(0, Math.min(80, Math.round(v * 10) / 10));
+        opt.preset = '';
+        updateCmpHint(idx);
+        renderCompareTable();
+        refreshPrint();
+        saveState();
+        markSaved();
+      }
+    }
+  }
+
+  function onCompareChange(e) {
+    const el = e.target;
+    const k = el && el.dataset ? el.dataset.cmpK : '';
+    if (k !== 'mode' && k !== 'initType') return;
+    const idx = cmpIndexOf(el);
+    const opt = (state.compareOptions || [])[idx];
+    if (!opt) return;
+    if (k === 'initType') {
+      opt.initType = el.value === '보증' ? '보증' : '선납';
+      opt.preset = '';
+      cmpRerenderAll();
+      saveState();
+      markSaved();
+      return;
+    }
+    const newMode = MODES.some((m) => m.id === el.value) ? el.value : 'lease';
+    const md = MODES.find((m) => m.id === newMode) || MODES[0];
+    const q = calcQuote();
+    opt.mode = newMode;
+    opt.preset = '';
+    if (newMode === 'cash') {
+      opt.initMan = 0;
+      opt.rate = 0;
+      opt.residualPct = 0;
+      opt.initType = '선납';
+    } else {
+      opt.rate = Math.round(md.rate * 1000) / 10;
+      opt.residualPct = md.anchors ? Math.round(residualRateFor(md, opt.term) * 1000) / 10 : 0;
+      const cap = Math.round(q.priceMan * (md.maxDepositRate || 0));
+      opt.initMan = Math.min(cap, Math.max(0, Math.round(Number(opt.initMan) || 0)));
+      if (!md.anchors) opt.initType = '선납';
+    }
+    cmpRerenderAll();
+    saveState();
+    markSaved();
+  }
+
+  function onCompareClick(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const idx = cmpIndexOf(t);
+    if (idx < 0) return;
+    const presetBtn = t.closest('[data-cmp-preset]');
+    if (presetBtn) { applyComparePreset(idx, presetBtn.dataset.cmpPreset); return; }
+    const act = t.closest('[data-cmp-act]');
+    if (!act) return;
+    if (act.dataset.cmpAct === 'remove') removeCompareOption(idx);
+    else if (act.dataset.cmpAct === 'rec') toggleCompareRecommended(idx);
+  }
+
+  function onCompareFocusOut(e) {
+    const el = e.target;
+    const k = el && el.dataset ? el.dataset.cmpK : '';
+    if (k !== 'initMan' && k !== 'term') return;
+    const idx = cmpIndexOf(el);
+    const opt = (state.compareOptions || [])[idx];
+    if (!opt) return;
+    if (k === 'initMan') el.value = (Number(opt.initMan) || 0).toLocaleString('ko-KR');
+    if (k === 'term') el.value = String(opt.term);
+  }
+
   function loadState() {
     const base = {
       ...DEFAULT_STATE,
       margin: { ...DEFAULT_STATE.margin },
       sns: { ...DEFAULT_STATE.sns },
       savedQuotes: [],
+      compareOptions: [],
       crmCustomers: sampleCrmCustomers()
     };
     let raw = null;
@@ -765,6 +1267,11 @@
     if (typeof raw.managerPhone === 'string') base.managerPhone = raw.managerPhone.slice(0, 20);
     if (Array.isArray(raw.savedQuotes)) {
       base.savedQuotes = raw.savedQuotes.map(cleanSavedQuote).filter(Boolean).slice(0, 30);
+    }
+    if (Array.isArray(raw.compareOptions)) {
+      let recSeen = false;
+      base.compareOptions = raw.compareOptions.map(cmpCleanOption).filter(Boolean).slice(0, CMP_MAX_EXTRA);
+      base.compareOptions.forEach((o) => { if (o.recommended) { if (recSeen) o.recommended = false; recSeen = true; } });
     }
     if (Array.isArray(raw.crmCustomers)) {
       base.crmCustomers = raw.crmCustomers.map(cleanCrmCustomer).filter(Boolean).slice(0, 200);
@@ -1658,6 +2165,9 @@
     if (els.printCustDocs) els.printCustDocs.textContent = cd.docs.join(' · ');
     if (els.printCustSteps) els.printCustSteps.textContent = cd.steps.map((x, i) => (i + 1) + ') ' + x).join(' → ');
     if (els.printManager) els.printManager.textContent = '담당 ' + (managerText() || '—');
+
+    /* 비교 견적 (최대 4안 · 20261230-bpspolish02) */
+    renderPrintCompare(q);
   }
 
   function refreshPrint() {
@@ -1712,6 +2222,19 @@
     cd.docs.forEach((d, i) => L.push((i + 1) + '. ' + d));
     L.push('[이전 · 계약 절차]');
     cd.steps.forEach((st, i) => L.push((i + 1) + ') ' + st));
+    const cmpOpts = Array.isArray(state.compareOptions) ? state.compareOptions : [];
+    if (cmpOpts.length) {
+      L.push('');
+      L.push('[비교 견적 · 최대 4안]');
+      cmpOpts.forEach((opt, i) => {
+        const c = calcCompareOption(opt, q);
+        const tag = (i + 2) + '안 ' + opt.name + (opt.recommended ? ' (추천)' : '');
+        if (c.isCash) L.push('· ' + tag + ' — 현금 일시 납부 ' + formatWon(c.totalCost));
+        else L.push('· ' + tag + ' — ' + c.mode.label + ' ' + c.months + '개월 · 월 ' + formatWon(c.monthly)
+          + ' · 초기 ' + c.initType + ' ' + formatWon(c.init)
+          + (c.residual > 0 ? ' · 잔가 ' + formatWon(c.residual) : '') + ' · 총 ' + formatWon(c.totalPeriod));
+      });
+    }
     L.push('');
     L.push('※ 간이 예시 · 실제 취득세·등록 비용·금리·잔가는 심사와 지자체 기준에 따라 달라집니다.');
     L.push('담당: ' + (managerText() || '인천 BPS'));
@@ -1740,6 +2263,7 @@
     box.innerHTML = '<div class="ctd-col"><b>필요 서류 · ' + escapeHtml(ct) + '</b><ul>' + d.docs.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul></div>'
       + '<div class="ctd-col"><b>이전 · 계약 절차</b><ol>' + d.steps.map((x) => '<li>' + escapeHtml(x) + '</li>').join('') + '</ol></div>';
     if (els.custType && els.custType.value !== ct) els.custType.value = ct;
+    if (els.custDocsAccSub) els.custDocsAccSub.textContent = ct + ' 고객 기준';
   }
   function managerText() {
     const nm = String(state.managerName || '').trim();
@@ -1777,6 +2301,7 @@
     els.regPreview.textContent = `약 ${formatWon(q.reg)}`;
 
     syncQuickControls(q);
+    cmpRescalePresets(q);
 
     const rows = renderSummaryRows(q);
     const isCash = mode.id === 'cash';
@@ -1790,6 +2315,7 @@
         ? '차량가 + 취득세 + 등록 실비 예시'
         : '간이 예시 · 심사 후 확정';
 
+    renderCompareTable();
     renderPrintSheet(q, rows, valid);
   }
 
@@ -3041,6 +3567,15 @@
       });
     });
 
+    /* ── 비교 견적 (최대 4안 · 20261230-bpspolish02) ── */
+    if (els.cmpAddBtn) els.cmpAddBtn.addEventListener('click', addCompareOption);
+    if (els.cmpCard) {
+      els.cmpCard.addEventListener('click', onCompareClick);
+      els.cmpCard.addEventListener('input', onCompareInput);
+      els.cmpCard.addEventListener('change', onCompareChange);
+      els.cmpCard.addEventListener('focusout', onCompareFocusOut);
+    }
+
     els.depositInput.addEventListener('input', () => {
       const digits = els.depositInput.value.replace(/[^0-9]/g, '');
       if (digits === '') return;
@@ -3449,6 +3984,7 @@
     renderMyStock();
     renderInventory();
     syncQuoteControls();
+    renderCompareEditors();
     updateQuoteOutputs();
     syncMarginInputs();
     updateMargin();
