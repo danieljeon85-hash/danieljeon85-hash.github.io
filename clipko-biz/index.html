@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz08">
+<html lang="ko" data-build="20261230-clipkobiz09">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz08">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz08">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz08">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz08">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz09">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz09">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz09">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz09">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -359,16 +359,24 @@ input,select{font-family:inherit;}
 .ls-terms.err .ls-check input:not(:checked) + i{border-color:#E0713B;background:#FFF1E8;}
 .ls-note{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--faint);font-weight:400;letter-spacing:-.01em;text-align:center;word-break:keep-all;}
 
-/* ───────── 0.6초 네이티브 스플래시 (세션당 1회) ───────── */
-.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFFBF8;cursor:pointer;opacity:1;transition:opacity .26s ease,visibility .26s;}
-.splash.out{opacity:0;visibility:hidden;pointer-events:none;}
-.splash-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);animation:splashpop .42s ease;}
+/* ───────── 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회) ───────── */
+/* 0.00–0.28s 페이드인 · 0.28–0.95s 머묾 · 0.95–1.38s 페이드아웃 (총 1.38s, 이징 cubic-bezier(.22,1,.36,1)) */
+.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,251,248,.72);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);cursor:pointer;opacity:0;animation:splashGlass 1.38s cubic-bezier(.22,1,.36,1) both;}
+@keyframes splashGlass{0%{opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1);}20.29%{opacity:1;animation-timing-function:linear;}68.84%{opacity:1;animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;}}
+.splash-core{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:splashCore 1.38s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform;}
+@keyframes splashCore{0%{opacity:0;transform:scale(.93) translateY(8px);animation-timing-function:cubic-bezier(.22,1,.36,1);}20.29%{opacity:1;transform:scale(1) translateY(0);animation-timing-function:linear;}68.84%{opacity:1;transform:scale(1) translateY(0);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;transform:scale(1.03);}}
+/* 클릭/탭 즉시 스킵 — 지금 opacity에서 바로 0.43s 페이드아웃 */
+.splash.out{pointer-events:none;animation:splashSkipOut .43s cubic-bezier(.22,1,.36,1) both;}
+.splash.out .splash-core{animation:splashCoreSkipOut .43s cubic-bezier(.22,1,.36,1) both;}
+@keyframes splashSkipOut{from{opacity:var(--skip-op,1);}to{opacity:0;}}
+@keyframes splashCoreSkipOut{from{opacity:var(--skip-op,1);transform:scale(1);}to{opacity:0;transform:scale(1.03);}}
+.splash-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);}
 .splash-mark img{display:block;width:100%;height:100%;object-fit:cover;}
 .splash-name{display:inline-flex;align-items:baseline;font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);}
 .splash-name i{font-style:normal;color:var(--apricot);}
 .splash-name small{font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--faint);margin-left:8px;}
 .no-splash .splash{display:none !important;}
-@keyframes splashpop{from{transform:scale(.92);opacity:.5;}to{transform:none;opacity:1;}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.splash{background:#FFFBF8;}}
 
 /* ③ 5채널 · 2×2 + 풀폭 1개 벤토 타일 */
 .h-chhead{margin-top:4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 3px;height:16px;}
@@ -682,16 +690,18 @@ input,select{font-family:inherit;}
 </head>
 <body>
 
-<!-- ══════════ 0.6초 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ══════════ -->
+<!-- ══════════ 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ══════════ -->
 <div class="splash" id="splash" aria-hidden="true">
-  <span class="splash-mark"><img src="assets/brand-b1-icon.png?v=20261230biz08" alt="" width="64" height="64"></span>
-  <span class="splash-name">Clipko<i>.</i><small>BIZ</small></span>
+  <div class="splash-core">
+    <span class="splash-mark"><img src="assets/brand-b1-icon.png?v=20261230biz09" alt="" width="64" height="64"></span>
+    <span class="splash-name">Clipko<i>.</i><small>BIZ</small></span>
+  </div>
 </div>
 
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz08" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz09" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -774,7 +784,7 @@ input,select{font-family:inherit;}
           <span>네이버</span>
         </button>
         <button class="ch" type="button" data-jump="dg" aria-label="당근 동네소식 데모 타일로 이동">
-          <i class="pic dg" aria-hidden="true"><span class="let">당</span></i>
+          <i class="pic dg" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/></svg></i>
           <span>당근</span>
         </button>
       </div>
@@ -856,7 +866,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz08" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz09" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -922,7 +932,7 @@ input,select{font-family:inherit;}
       <!-- Danggeun -->
       <div class="ch-wrap btile dg full" data-ch="dg">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="당근 동네소식 / 맘카페 문구 선택">
-          <span class="bchip"><span class="let">당</span><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>당근 동네소식 / 맘카페</b><em>동네 이웃 말투로 자동 작성</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="dg">복사</button>
@@ -1219,12 +1229,15 @@ input,select{font-family:inherit;}
     bright: '발랄한 20대 말투',
     expert: '신뢰감 있는 전문가 말투'
   };
+  /* 당근 — 상표 복제 아닌 미니멀 기하학 백색 당근 실루엣 (몸통 + 잎 2장) */
+  var CARROT_PATHS = '<path d="M12 21.4c-.5 0-.9-.3-1.1-.8L7.1 12.3c-.5-1.1.3-2.4 1.5-2.4h6.8c1.2 0 2 1.3 1.5 2.4l-3.8 8.3c-.2.5-.6.8-1.1.8z"/><path d="M12 9.5C11.6 6.9 9.9 5.1 7.2 4.4 6.9 7.1 8.7 9 11.4 9.8Z"/><path d="M12 9.5c.4-2.6 2.1-4.4 4.8-5.1.3 2.7-1.5 4.6-4.2 5.4Z"/>';
+  var carrotSvg = function (sz) { return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + CARROT_PATHS + '</svg>'; };
   var CH_META = [
     { id: 'ig', name: 'Instagram Reels', short: 'IG', pillClass: 'ig' },
     { id: 'yt', name: 'YouTube Shorts', short: 'YT', pillClass: 'yt' },
     { id: 'tt', name: 'TikTok', short: 'TT', pillClass: 'tt' },
     { id: 'nv', name: '네이버 블로그', short: 'N', pillClass: 'nv' },
-    { id: 'dg', name: '당근 동네소식 / 맘카페', short: '당', pillClass: 'dg' }
+    { id: 'dg', name: '당근 동네소식 / 맘카페', short: carrotSvg(12), pillClass: 'dg' }
   ];
   var PRIV_LABEL = { blur: '블러', sticker: '캐릭터 스티커', mosaic: '모자이크', original: '원본 그대로', off: '실드 OFF' };
 
@@ -1812,7 +1825,7 @@ input,select{font-family:inherit;}
       var li = document.createElement('li');
       li.className = 'prep-item';
       li.innerHTML =
-        '<i class="pic ' + meta.pillClass + '">' + (c.id === 'nv' ? 'N' : (c.id === 'dg' ? '당' : (c.id === 'yt' ? '▶' : (c.id === 'tt' ? 'TT' : 'IG')))) + '</i>' +
+        '<i class="pic ' + meta.pillClass + '">' + (c.id === 'nv' ? 'N' : (c.id === 'dg' ? carrotSvg(16) : (c.id === 'yt' ? '▶' : (c.id === 'tt' ? 'TT' : 'IG')))) + '</i>' +
         '<div class="prep-item-mid"><b>' + esc(c.name) + '</b><span>' + esc(snippet) + '</span></div>' +
         '<button class="r-go prep-copy" type="button" data-prep-copy="' + c.id + '">복사</button>';
       ul.appendChild(li);
@@ -2174,7 +2187,7 @@ input,select{font-family:inherit;}
     if (ptr.active && !ptr.busy) ptrReset();
   }, { passive: true });
 
-  /* ───────── 0.6초 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ───────── */
+  /* ───────── 1.0초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ───────── */
   (function initSplash() {
     var sp = $('#splash');
     if (!sp) return;
@@ -2183,14 +2196,20 @@ input,select{font-family:inherit;}
     try { seen = sessionStorage.getItem('clipkoBiz.splash.v1') === '1'; } catch (e) {}
     if (seen || reduce) { if (sp.parentNode) sp.parentNode.removeChild(sp); return; }
     try { sessionStorage.setItem('clipkoBiz.splash.v1', '1'); } catch (e) {}
-    var done = false;
+    var OUT_MS = 430;
+    var done = false, removed = false;
+    var remove = function () { if (removed) return; removed = true; if (sp.parentNode) sp.parentNode.removeChild(sp); };
     var hide = function () {
       if (done) return; done = true;
+      try { sp.style.setProperty('--skip-op', getComputedStyle(sp).opacity); } catch (e) {}
       sp.classList.add('out');
-      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 300);
+      setTimeout(remove, OUT_MS + 50);
     };
-    var t = setTimeout(hide, 600);
-    sp.addEventListener('click', function () { clearTimeout(t); hide(); });
+    /* 1.38s 단일 타임라인 애니메이션 종료 시 DOM 제거 (렌더 지연과도 어긋나지 않게 animationend 기준) */
+    var core = sp.querySelector('.splash-core');
+    if (core) core.addEventListener('animationend', function (e) { if (e.animationName === 'splashCore') remove(); }, { once: true });
+    setTimeout(remove, 1900); /* 안전망 */
+    sp.addEventListener('click', hide);
   })();
 
   /* ───────── 1탭 로그인 & 법적 동의 바텀시트 (베타 체험) ───────── */
@@ -2268,7 +2287,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz08').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz09').catch(function () {});
     });
   }
 })();
