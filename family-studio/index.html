@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko14" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko15" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko14">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko14">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko15">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko15">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko14">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko14">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko14">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko15">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko15">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko15">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -1086,6 +1086,149 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   #stageEdit .frame[data-orient="square"] #subOv{left:12px;right:12px;}
 }
 </style>
+<style id="v15">
+/* ══════════ clipko15 · Reels/Shorts 스타일 Step 2 편집 셸 · 앱 설치 상시 노출 · 제목 정리 ══════════ */
+@media (min-width:1024px){ .title-custom{display:none !important;} }
+
+/* — 프레임 스타일 · 배지(Step 2 라이브 미리보기) — */
+.frame .fx-letterbox{position:absolute;inset:0;z-index:3;display:none;pointer-events:none;}
+.frame .fx-letterbox i{position:absolute;left:0;right:0;height:10%;background:#000;}
+.frame .fx-letterbox i:first-child{top:0;}
+.frame .fx-letterbox i:last-child{bottom:0;}
+.frame.fs-letterbox .fx-letterbox{display:block;}
+.frame .fx-badge{position:absolute;z-index:5;left:8px;bottom:8px;display:inline-flex;align-items:center;max-width:70%;height:22px;padding:0 9px;border-radius:999px;background:rgba(15,23,42,.55);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;}
+.frame .fx-badge[hidden]{display:none !important;}
+.frame .fx-polo-cap{position:absolute;z-index:4;left:0;right:0;bottom:0;height:36px;display:none;align-items:center;justify-content:center;background:#fff;color:#64748B;font-size:11px;font-weight:700;letter-spacing:-.01em;pointer-events:none;}
+.frame.fs-polaroid .fx-polo-cap{display:flex;}
+.frame.cmp-on #mediaVideo,.frame.cmp-on #mediaImg{filter:none !important;}
+.frame.cmp-on .sub-ov,.frame.cmp-on .fx-badge,.frame.cmp-on .fx-letterbox,.frame.cmp-on .fx-polo-cap,.frame.cmp-on .shot-safe{display:none !important;}
+
+@media (max-width:1023px){
+  /* 1) 상단 우측 앱 설치 필 — 모든 스텝·모든 미디어에서 표시 */
+  .pwa-install{margin-left:auto;}
+  .wz-top{gap:6px;}
+  .wz-top .pwa-btn{height:30px;padding:0 10px;font-size:11.5px;}
+  .wz-top .pwa-x{width:18px;height:18px;font-size:11px;}
+
+  /* 2) Step 2 — Reels/Shorts 스타일 풀스크린 편집 셸 */
+  body[data-step="2"]{overflow:hidden !important;height:100dvh !important;}
+  body[data-step="2"] .shell{padding:0 !important;}
+  body[data-step="2"] #stageEdit{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:0 0 calc(92px + env(safe-area-inset-bottom)) !important;box-sizing:border-box;}
+  body[data-step="2"] .wz-steps{display:none !important;}
+  body[data-step="2"] .wz-txt{display:none !important;}
+  body[data-step="2"] #wzStep2{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin:0;}
+
+  /* 상단 바 — 영상 위에 떠 있는 미니멀 오버레이 (← / 설치) */
+  body[data-step="2"] .wz-top{position:absolute;left:0;right:0;top:0;height:46px;z-index:75;margin:0;padding:8px 10px 0;background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border-bottom:0 !important;}
+  body[data-step="2"] .wz-ico{width:34px;height:34px;border-radius:50%;background:rgba(15,23,42,.42);border:0;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  body[data-step="2"] .wz-mid{display:none;}
+  body[data-step="2"] .pwa-btn{height:30px;padding:0 10px;background:rgba(15,23,42,.45);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  body[data-step="2"] .pwa-x{background:rgba(255,255,255,.22);color:#fff;}
+
+  /* 영상 스테이지 — 48vh 고정, 좌우 여백 0, 다크 스튜디오 프레임 */
+  body[data-step="2"] #stageEdit > .frame{flex:none;width:100% !important;height:48vh !important;max-height:48vh !important;aspect-ratio:auto !important;margin:0 !important;border-radius:0 0 24px 24px !important;background:#0A0F1E !important;box-shadow:none !important;}
+  body[data-step="2"] #stageEdit > .frame #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame #mediaImg{left:0 !important;top:0 !important;width:100% !important;height:100% !important;object-fit:contain !important;object-position:50% 50% !important;}
+  /* 프레임 스타일 */
+  body[data-step="2"] #stageEdit > .frame.fs-round{background:#fff !important;}
+  body[data-step="2"] #stageEdit > .frame.fs-round #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame.fs-round #mediaImg{left:8px !important;top:8px !important;width:calc(100% - 16px) !important;height:calc(100% - 16px) !important;border-radius:16px !important;}
+  body[data-step="2"] #stageEdit > .frame.fs-polaroid{background:#fff !important;}
+  body[data-step="2"] #stageEdit > .frame.fs-polaroid #mediaVideo,
+  body[data-step="2"] #stageEdit > .frame.fs-polaroid #mediaImg{left:8px !important;top:8px !important;width:calc(100% - 16px) !important;height:calc(100% - 44px) !important;border-radius:3px !important;background:#0A0F1E !important;}
+  /* 영상 안쪽 안전 칩 — 헤더/설치 필 아래 우측 코너 */
+  body[data-step="2"] .shot-safe{top:52px;right:8px;}
+  body[data-step="2"] .shot-safe .wz-chip{height:24px;}
+  body[data-step="2"] .shot-safe .sfx-toggle{width:34px;height:34px;padding:0;border-radius:50%;justify-content:center;font-size:14px;background:rgba(15,23,42,.5);}
+  body[data-step="2"] .shot-safe .sfx-toggle.on{background:rgba(255,122,77,.92);}
+  body[data-step="2"] .fx-badge{top:52px;left:8px;bottom:auto;}
+  body[data-step="2"] .sub-ov{bottom:14px;}
+  body[data-step="2"] .sub-text{font-size:22px;}
+
+  /* 1줄 가로 아이콘 툴바 — 아이콘 위 · 짧은 글자 아래 (얇은 하이라이트) */
+  .rp-rail{flex:none;display:flex;align-items:stretch;gap:2px;overflow-x:auto;flex-wrap:nowrap;padding:8px 8px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .rp-rail::-webkit-scrollbar{display:none;}
+  .rp-tab{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;height:50px;padding:0 10px;border:0;border-radius:14px;background:transparent;color:#6B7280;font-size:11px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;transition:background .15s,color .15s;}
+  .rp-tab svg{width:19px;height:19px;stroke:currentColor;}
+  .rp-tab.on{background:#FFF1EB;color:#E85E32;font-weight:850;}
+
+  /* 컴팩트 하단 드로어 (툴바 바로 아래 · 내부 스크롤) */
+  .rp-pane{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 14px 14px;}
+  .rp-panel{display:none;}
+  .rp-panel.on{display:flex;flex-direction:column;gap:10px;}
+  .rp-sec-h{display:flex;align-items:baseline;gap:8px;margin:4px 2px 0;}
+  .rp-sec-h b{font-size:15px;font-weight:800;letter-spacing:-.035em;color:#111827;}
+  .rp-sec-h small{margin-left:auto;font-size:10.5px;font-weight:600;color:#9CA3AF;white-space:nowrap;}
+  .rp-card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:12px;}
+  .rp-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .rp-chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;color:#4B5563;font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+  .rp-chip.on{background:#FFF1EB;border-color:#FF7A4D;color:#E85E32;font-weight:800;}
+  .rp-badge-edit{margin-top:8px;}
+  .rp-badge-edit[hidden]{display:none !important;}
+  .rp-badge-edit input{width:100%;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #E5E7EB;background:#fff;color:#111827;font-weight:650;}
+  .rp-cmp-btn{align-self:flex-start;border-style:dashed;color:#475569;}
+  .rp-card-h{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#111827;margin-bottom:8px;}
+  .rp-card-h2{margin-top:14px;}
+  .rp-cmp-row{margin-top:12px;}
+  .log-tag.draft{background:#EEF0F3;color:#475569;}
+
+  /* 분위기 패널 */
+  #rpMoodMount .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;}
+  #rpMoodMount .pill{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;font-size:14px;font-weight:750;}
+  #rpMoodMount .mood-custom{margin-top:8px;}
+  #rpMood .music-block{margin-top:0;}
+
+  /* 자막 패널 */
+  #rpSub .dp{margin:0;}
+  #rpSub .dp-row-tone{display:none;}
+
+  /* 톤 패널 — 화질 선명 복원 / 색감·톤 분리 */
+  #rpTone .viewbar{margin:0;padding:12px;background:#fff;border:1px solid #E5E7EB;border-radius:16px;box-shadow:none;display:flex;flex-direction:column;gap:9px;}
+  #rpTone .vb-row{flex-wrap:wrap;gap:7px;}
+  #rpTone #sharpBtn{flex:1 1 100%;height:44px;border-radius:12px;background:#F5EDE7;font-size:13px;justify-content:center;gap:6px;}
+  #rpTone #sharpBtn.on{background:#FFF1EB;box-shadow:inset 0 0 0 1px #FF7A4D;}
+  #rpTone #toneSeg{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);}
+  #rpTone #toneSeg .vb-btn{flex:1;height:34px;padding:0 4px;}
+  #rpTone #ratioSeg{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);}
+  #rpTone #ratioSeg .vb-btn{flex:1;height:34px;}
+  #rpTone #onlyMeBtn{flex:1 1 100%;height:40px;justify-content:center;background:#F5EDE7;}
+  #rpTone #onlyMeBtn.on{background:#141B2D;color:#fff;}
+
+  /* 실드 패널 */
+  #rpShield .pshield,#rpShield .card{margin:0;}
+  #rpShield .sharebar{margin-top:0;}
+
+  /* 제목 패널 — 1줄 가로 스와이프 제목 추천 스트립 */
+  #wzTitleSlot .card-head{margin-top:0;}
+  #wzTitleSlot .wz-thint{display:none;}
+  #wzTitleSlot .title-list{margin-top:6px;display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;scrollbar-width:none;}
+  #wzTitleSlot .title-list::-webkit-scrollbar{display:none;}
+  #wzTitleSlot .title-row{flex:0 0 auto;max-width:82vw;height:42px;padding:0 14px 0 10px;border-radius:999px;gap:7px;scroll-snap-align:start;background:#fff;}
+  #wzTitleSlot .title-row.title-custom{border-style:dashed;color:#475569;border-color:#CFD4DC;}
+  #wzTitleSlot .title-row.title-custom .tr-text{color:#475569;font-weight:750;}
+  #wzTitleSlot .title-row.title-custom .tr-radio{display:none;}
+  #wzTitleSlot .tr-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #wzTitleSlot .custom-row{margin-top:2px;text-align:right;display:none;}
+  #wzTitleSlot .caption-box{margin-top:8px;}
+  .rp-title-foot{display:flex;flex-direction:column;gap:8px;}
+  .rp-title-foot .wz-ai-btn{margin:0;height:42px;}
+  .rp-title-foot .wz-menu{margin-top:2px;}
+
+  /* 하단 고정 액션 바 — 문구 복사 · 임시 저장 · 가족공유(컴팩트) · 공유·올리기 */
+  .wz-dock{padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
+  .wz-dock-2{gap:6px;}
+  .wzd{height:48px;}
+  .wzd.soft{font-size:12px;padding:0 9px;gap:4px;}
+  .wzd.soft svg{width:13px;height:13px;}
+  .wzd.fam{width:44px;padding:0;font-size:0;gap:0;}
+  .wzd.fam svg{width:19px;height:19px;}
+  .wzd.pri{font-size:14px;gap:5px;}
+  .wz-powered{margin-top:5px;font-size:10px;}
+
+  /* 앱 설치 안내 시트 아이콘 */
+  .inst-ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#F3F4F6;margin-right:4px;vertical-align:-4px;color:#374151;}
+}
+</style>
 </head>
 <body data-mode="edit" data-step="1" data-layout="mobile" style="background:#FFFBF8">
 
@@ -1101,7 +1244,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko14" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko15" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -1160,7 +1303,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 6.2 10l5.8 5.8"/></svg>
           </button>
           <div class="wz-mid" id="wzMid">1 <i>/</i> 2</div>
-          <button class="wz-txt" id="wzRight" type="button">영상 올리기</button>
+          <button class="wz-txt" id="wzRight" type="button" hidden>다시</button>
           <div class="pwa-install" id="pwaInstallWrap" hidden>
             <button class="pwa-btn" id="pwaInstallBtn" type="button" aria-label="홈 화면에 앱 설치">📲 앱 설치</button>
             <button class="pwa-x" id="pwaInstallX" type="button" aria-label="설치 버튼 닫기">×</button>
@@ -1223,6 +1366,10 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
           </button>
           <!-- 라이브 자막 오버레이 · 분위기 스타일 -->
           <div class="sub-ov" id="subOv" aria-hidden="true"><span class="sub-eyebrow" id="subEyebrow">신나게 · 한 줄 자막</span><span class="sub-text" id="subText">어제 눈 온 날, 온 가족이 제대로 놀았다</span></div>
+          <!-- clipko15 · 프레임 스타일 · 배지 라이브 오버레이 -->
+          <div class="fx-polo-cap" aria-hidden="true">오늘의 한 장 · Clipko</div>
+          <div class="fx-letterbox" aria-hidden="true"><i></i><i></i></div>
+          <div class="fx-badge" id="fxBadge" hidden><span id="fxBadgeTx"></span></div>
           <!-- 쇼릴 2회 재생 후 엔딩 로고 프레임 정지 → 다시 보기 -->
           <button class="demo-replay" id="demoReplay" type="button" hidden aria-label="쇼릴 다시 보기"><span aria-hidden="true">↺</span> 다시 보기</button>
           <!-- clipko14 · 프레임 안쪽 안전 라인 (쇼릴 칩 + 소리 버튼 — 모바일에서 JS가 이 안으로 이동) -->
@@ -1257,41 +1404,85 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
           </div>
           <div class="wz-memo-slot" id="wzMemoSlot"></div>
         </section>
-        <section class="wz-step wz-only" id="wzStep2" aria-label="2단계 · 결과" hidden>
-          <div id="wzTitleSlot"></div>
-          <button class="wz-drawer" id="wzDetailsBtn" type="button" aria-expanded="false" aria-controls="wzDetails">
-            <b>세부 설정 더 보기</b><small>비율 · 화질 · 톤 · 실드 · BGM</small>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.6 10 12.6l5-5"/></svg>
-          </button>
-          <div class="wz-details" id="wzDetails" hidden>
-            <div class="dp" id="subPresets" role="group" aria-label="세부 디자인 프리셋">
-              <div class="dp-head"><b>세부 디자인</b><small>자막 · 톤이 미리보기에 바로 반영</small></div>
-              <div class="dp-row"><span class="dp-lb">자막 폰트</span><div class="dp-chips" data-group="subFont">
-                <button class="dp-chip on" type="button" data-v="sans" aria-pressed="true">고딕</button>
-                <button class="dp-chip" type="button" data-v="serif" aria-pressed="false">세리프</button>
-                <button class="dp-chip" type="button" data-v="bold" aria-pressed="false">볼드</button>
-                <button class="dp-chip" type="button" data-v="hand" aria-pressed="false">손글씨</button>
-              </div></div>
-              <div class="dp-row"><span class="dp-lb">자막 스타일</span><div class="dp-chips" data-group="subStyle">
-                <button class="dp-chip on" type="button" data-v="shadow" aria-pressed="true">흰 그림자</button>
-                <button class="dp-chip" type="button" data-v="box" aria-pressed="false">검정 배경</button>
-                <button class="dp-chip" type="button" data-v="coral" aria-pressed="false">코랄</button>
-                <button class="dp-chip" type="button" data-v="yellow" aria-pressed="false">노랑</button>
-              </div></div>
-              <div class="dp-row"><span class="dp-lb">자막 위치</span><div class="dp-chips" data-group="subPos">
-                <button class="dp-chip on" type="button" data-v="bottom" aria-pressed="true">하단</button>
-                <button class="dp-chip" type="button" data-v="center" aria-pressed="false">중앙</button>
-                <button class="dp-chip" type="button" data-v="top" aria-pressed="false">상단</button>
-              </div></div>
-              <div class="dp-row"><span class="dp-lb">화면 톤</span><div class="dp-chips" data-group="tone">
-                <button class="dp-chip on" type="button" data-v="orig" aria-pressed="true">원본</button>
-                <button class="dp-chip" type="button" data-v="clear" aria-pressed="false">맑은 톤</button>
-                <button class="dp-chip" type="button" data-v="film" aria-pressed="false">필름</button>
-                <button class="dp-chip" type="button" data-v="cinema" aria-pressed="false">시네마틱</button>
-              </div></div>
+        <section class="wz-step wz-only rp-step2" id="wzStep2" aria-label="2단계 · 결과" hidden>
+          <!-- 1줄 가로 편집 툴바 — 영상 스테이지 바로 아래 -->
+          <div class="rp-rail" id="rpRail" role="tablist" aria-label="편집 도구">
+            <button class="rp-tab on" type="button" role="tab" data-rtab="mood" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg><span>분위기</span></button>
+            <button class="rp-tab" type="button" role="tab" data-rtab="sub" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z"/><path d="M8 10h8M8 13h5"/></svg><span>자막</span></button>
+            <button class="rp-tab" type="button" role="tab" data-rtab="tone" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none"/></svg><span>톤</span></button>
+            <button class="rp-tab" type="button" role="tab" data-rtab="shield" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.2-2.8 7.8-7 9.3-4.2-1.5-7-5.1-7-9.3V5.8L12 3z"/><path d="M8.7 12.1l2.4 2.4 4.2-4.7"/></svg><span>실드</span></button>
+            <button class="rp-tab" type="button" role="tab" data-rtab="frame" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><rect x="7.5" y="9" width="9" height="6" rx="1.2"/></svg><span>프레임</span></button>
+            <button class="rp-tab" type="button" role="tab" data-rtab="title" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M8.5 19h7"/></svg><span>제목</span></button>
+          </div>
+          <div class="rp-pane" id="rpPane">
+            <div class="rp-panel on" data-rpanel="mood" id="rpMood" role="tabpanel">
+              <div class="rp-sec-h"><b>분위기</b><small>누르면 제목·자막·음악이 바로 바뀌어요</small></div>
+              <div class="rp-mood-mount" id="rpMoodMount"></div>
             </div>
-            <div class="wz-menu" id="wzMenu"></div>
-            <button class="wz-ai-btn" id="wzAiBtn" type="button"><i aria-hidden="true">✦</i> AI 영상 기획안 만들기</button>
+            <div class="rp-panel" data-rpanel="sub" id="rpSub" role="tabpanel">
+              <div class="rp-sec-h"><b>자막</b><small>폰트 · 스타일 · 위치</small></div>
+              <div class="dp" id="subPresets" role="group" aria-label="자막 프리셋">
+                <div class="dp-head"><b>자막 스타일</b><small>누르면 위 미리보기에 바로 반영</small></div>
+                <div class="dp-row"><span class="dp-lb">자막 폰트</span><div class="dp-chips" data-group="subFont">
+                  <button class="dp-chip on" type="button" data-v="sans" aria-pressed="true">고딕</button>
+                  <button class="dp-chip" type="button" data-v="serif" aria-pressed="false">세리프</button>
+                  <button class="dp-chip" type="button" data-v="bold" aria-pressed="false">볼드</button>
+                  <button class="dp-chip" type="button" data-v="hand" aria-pressed="false">손글씨</button>
+                </div></div>
+                <div class="dp-row"><span class="dp-lb">자막 스타일</span><div class="dp-chips" data-group="subStyle">
+                  <button class="dp-chip on" type="button" data-v="shadow" aria-pressed="true">흰 그림자</button>
+                  <button class="dp-chip" type="button" data-v="box" aria-pressed="false">검정 배경</button>
+                  <button class="dp-chip" type="button" data-v="coral" aria-pressed="false">코랄</button>
+                  <button class="dp-chip" type="button" data-v="yellow" aria-pressed="false">노랑</button>
+                </div></div>
+                <div class="dp-row"><span class="dp-lb">자막 위치</span><div class="dp-chips" data-group="subPos">
+                  <button class="dp-chip on" type="button" data-v="bottom" aria-pressed="true">하단</button>
+                  <button class="dp-chip" type="button" data-v="center" aria-pressed="false">중앙</button>
+                  <button class="dp-chip" type="button" data-v="top" aria-pressed="false">상단</button>
+                </div></div>
+                <div class="dp-row dp-row-tone"><span class="dp-lb">화면 톤</span><div class="dp-chips" data-group="tone">
+                  <button class="dp-chip on" type="button" data-v="orig" aria-pressed="true">원본</button>
+                  <button class="dp-chip" type="button" data-v="clear" aria-pressed="false">맑은 톤</button>
+                  <button class="dp-chip" type="button" data-v="film" aria-pressed="false">필름</button>
+                  <button class="dp-chip" type="button" data-v="cinema" aria-pressed="false">시네마틱</button>
+                </div></div>
+              </div>
+            </div>
+            <div class="rp-panel" data-rpanel="tone" id="rpTone" role="tabpanel">
+              <div class="rp-sec-h"><b>톤</b><small>화질 선명 복원 · 색감·톤 · 화면비</small></div>
+            </div>
+            <div class="rp-panel" data-rpanel="shield" id="rpShield" role="tabpanel">
+              <div class="rp-sec-h"><b>실드</b><small>프라이버시 실드 · 공개 범위</small></div>
+            </div>
+            <div class="rp-panel" data-rpanel="frame" id="rpFrame" role="tabpanel">
+              <div class="rp-sec-h"><b>프레임</b><small>테두리 · 모서리 배지</small></div>
+              <div class="rp-card">
+                <div class="rp-card-h">프레임 스타일 4종</div>
+                <div class="rp-chips" data-fgroup="frameStyle">
+                  <button class="rp-chip on" type="button" data-fv="orig" aria-pressed="true">원본</button>
+                  <button class="rp-chip" type="button" data-fv="letterbox" aria-pressed="false">필름 레터박스</button>
+                  <button class="rp-chip" type="button" data-fv="round" aria-pressed="false">라운드 카드</button>
+                  <button class="rp-chip" type="button" data-fv="polaroid" aria-pressed="false">화이트 폴라로이드</button>
+                </div>
+                <div class="rp-card-h rp-card-h2">배지 4종</div>
+                <div class="rp-chips" data-fgroup="badge">
+                  <button class="rp-chip on" type="button" data-fv="none" aria-pressed="true">없음</button>
+                  <button class="rp-chip" type="button" data-fv="date" aria-pressed="false">날짜</button>
+                  <button class="rp-chip" type="button" data-fv="place" aria-pressed="false">장소</button>
+                  <button class="rp-chip" type="button" data-fv="tag" aria-pressed="false">한 줄 태그</button>
+                </div>
+                <div class="rp-badge-edit" id="fxBadgeEdit" hidden><input id="fxBadgeInput" type="text" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="배지 문구 — 예: 송도 · 우리집"></div>
+                <div class="rp-cmp-row"><button class="rp-chip rp-cmp-btn" id="cmpBtn" type="button">원본 비교 · 길게 누르기</button></div>
+              </div>
+            </div>
+            <div class="rp-panel" data-rpanel="title" id="rpTitle" role="tabpanel">
+              <div class="rp-sec-h"><b>제목</b><small>좌우로 밀어 고르면 위 자막이 바로 바뀌어요</small></div>
+              <div id="wzTitleSlot"></div>
+              <div class="rp-title-foot">
+                <button class="wz-ai-btn" id="wzAiBtn" type="button"><i aria-hidden="true">✦</i> AI 영상 기획안 만들기</button>
+                <div class="wz-menu" id="wzMenu"></div>
+              </div>
+            </div>
           </div>
         </section>
         <!-- 미리보기 설정 · 화면비 / 화질 선명 복원 / 색감·톤 / 나만 나오게 -->
@@ -1598,7 +1789,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko14" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko15" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -1712,8 +1903,8 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
     <span class="ls-eyebrow">HOME SCREEN APP</span>
     <h2 class="ls-title" id="installTitle">홈 화면에 바로 추가</h2>
     <p class="ls-sub">주소창 없이 앱처럼 열려요. 오프라인에서도 열립니다.</p>
-    <div class="inst-step"><b>아이폰 (Safari)</b><span>하단 <em>공유</em> 버튼 → <em>홈 화면에 추가</em> → <em>추가</em></span></div>
-    <div class="inst-step"><b>안드로이드 (Chrome)</b><span>주소창 오른쪽 <em>⋮</em> 메뉴 → <em>홈 화면에 추가</em> 또는 <em>앱 설치</em></span></div>
+    <div class="inst-step"><b><span class="inst-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span>아이폰 (Safari)</b><span>하단 <em>공유</em> 버튼 → <em>홈 화면에 추가</em> → <em>추가</em></span></div>
+    <div class="inst-step"><b><span class="inst-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>안드로이드 (Chrome)</b><span>주소창 오른쪽 <em>⋮</em> 메뉴 → <em>홈 화면에 추가</em> 또는 <em>앱 설치</em></span></div>
     <div class="ls-inst-act"><button class="btn primary" id="installOk" type="button">확인</button></div>
   </div>
 </div>
@@ -1736,7 +1927,8 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
   </div>
   <div class="wz-dock-2" id="wzDock2">
     <button class="wzd soft" id="wzCopyBtn" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.4"/><path d="M13 7V5.8A2.3 2.3 0 0 0 10.7 3.5H5.8A2.3 2.3 0 0 0 3.5 5.8v4.9A2.3 2.3 0 0 0 5.8 13H7"/></svg>문구 복사</button>
-    <button class="wzd fam" id="wzFamBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 15.8V7.2a2.7 2.7 0 0 1 2.7-2.7h8.2a2.7 2.7 0 0 1 2.7 2.7v6.2a2.7 2.7 0 0 1-2.7 2.7H8.4l-2 2.8z"/><path d="M12 13.4c-1.9-1.2-3.4-2.5-3.4-4 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.8 0 1.5-1.5 2.8-3.4 4z" fill="currentColor" stroke="none"/></svg>가족공유</button>
+    <button class="wzd soft" id="wzDraftBtn" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.2h10v12.5l-5-3-5 3V4.2z"/></svg>임시 저장</button>
+    <button class="wzd fam" id="wzFamBtn" type="button" aria-label="가족공유" title="가족공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 15.8V7.2a2.7 2.7 0 0 1 2.7-2.7h8.2a2.7 2.7 0 0 1 2.7 2.7v6.2a2.7 2.7 0 0 1-2.7 2.7H8.4l-2 2.8z"/><path d="M12 13.4c-1.9-1.2-3.4-2.5-3.4-4 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.8 0 1.5-1.5 2.8-3.4 4z" fill="currentColor" stroke="none"/></svg>가족공유</button>
     <button class="wzd pri" id="wzShareBtn" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5V3.2M6.4 6.6 10 3l3.6 3.6"/><path d="M5 9.5H4.6A1.6 1.6 0 0 0 3 11.1v4.3A1.6 1.6 0 0 0 4.6 17h10.8a1.6 1.6 0 0 0 1.6-1.6v-4.3a1.6 1.6 0 0 0-1.6-1.6H15"/></svg>공유 · 올리기</button>
   </div>
   <p class="wz-powered">Powered by <b>Daniel's Studio</b></p>
@@ -1744,7 +1936,7 @@ body[data-step="2"] .frame.demo #subOv{z-index:2;}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko14"></script>
+<script src="cloud.js?v=20261230clipko15"></script>
 <script>
 (function(){
 'use strict';
@@ -1953,12 +2145,13 @@ const state = {
   moodCustom: '',
   subFont: 'sans', subStyle: 'shadow', subPos: 'bottom',
   ratio: 'orig', tone: 'orig', sharp: true, onlyMe: false,
+  rpTab: 'mood', frameStyle: 'orig', badge: 'none', badgeText: '',
   ai: { topic: '', mood: '따뜻하게', len: 30, plan: null, seen: 0 },
   log: []
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
-const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko14';
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko15';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -2009,15 +2202,30 @@ function deriveSubject(memo) {
   return { S: S, N: N, tags: kw ? kw.tags.slice() : [] };
 }
 
+function cleanTitle(s){
+  /* clipko15 · 제목 중복 단어 정리 — "우리집 꼬맹이들의 우리집 도전기" 같은 반복 제거 (#52424) */
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const toks = s.split(' ');
+  const seen = {};
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    const key = toks[i].replace(/[!?.,~—·…'"()\[\]]/g, '').trim();
+    if (key && key.length >= 2 && seen[key] != null && (i - seen[key]) <= 2) continue;
+    if (key && key.length >= 2) seen[key] = i;
+    out.push(toks[i]);
+  }
+  return out.join(' ').replace(/\s+([,.!?~—])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+
 function buildTitles(subj, mood, plain) {
   const tpl = TITLE_TPL[mood] || TITLE_TPL['따뜻하게'];
   const out = [];
   const ct = (!plain && state.moodCustom) ? String(state.moodCustom).trim() : '';
   if (ct) {
-    [subj.N + ' — ' + ct + ' 느낌', ct + ' · ' + subj.S, subj.S + ', ' + ct + ' 무드로'].forEach((s) => { if (out.indexOf(s) === -1) out.push(s); });
+    [subj.N + ' — ' + ct + ' 느낌', ct + ' · ' + subj.S, subj.S + ', ' + ct + ' 무드로'].forEach((s) => { s = cleanTitle(s); if (out.indexOf(s) === -1) out.push(s); });
   }
   tpl.forEach((t) => {
-    const s = t.replace(/\{S\}/g, subj.S).replace(/\{N\}/g, subj.N);
+    const s = cleanTitle(t.replace(/\{S\}/g, subj.S).replace(/\{N\}/g, subj.N));
     if (out.indexOf(s) === -1) out.push(s);
   });
   return out;
@@ -2090,6 +2298,10 @@ const els = {
   wzMemoSlot: $('#wzMemoSlot'), wzTitleSlot: $('#wzTitleSlot'), memoWrap: $('.memo-wrap'), viewBar: $('#viewBar'), publishCard: $('#publishCard'),
   memoCard: $('#memoCard'), titleCard: $('#titleCard'),
   shotSafe: $('#shotSafe'), subPresets: $('#subPresets'),
+  rpRail: $('#rpRail'), rpPane: $('#rpPane'), rpPanels: $$('.rp-panel'),
+  rpMood: $('#rpMood'), rpMoodMount: $('#rpMoodMount'), rpSub: $('#rpSub'), rpTone: $('#rpTone'), rpShield: $('#rpShield'), rpFrame: $('#rpFrame'), rpTitle: $('#rpTitle'),
+  fxBadge: $('#fxBadge'), fxBadgeTx: $('#fxBadgeTx'), fxBadgeEdit: $('#fxBadgeEdit'), fxBadgeInput: $('#fxBadgeInput'),
+  wzDraftBtn: $('#wzDraftBtn'), cmpBtn: $('#cmpBtn'),
   pwaInstallWrap: $('#pwaInstallWrap'), pwaInstallBtn: $('#pwaInstallBtn'), pwaInstallX: $('#pwaInstallX'),
   installBack: $('#installBack'), installClose: $('#installClose'), installOk: $('#installOk'),
   pcQuick: $('#pcQuick'),
@@ -2150,15 +2362,16 @@ function applyPcLayout() {
     /* <1024px · 모바일 B안 2스텝 마법사 — 기존 편집 노드를 마법사 슬롯으로 이동 (PC로 돌아가면 restoreNodes가 원위치) */
     moveNode(els.memoWrap, els.wzMemoSlot);
     moveNode(els.titleCard, els.wzTitleSlot);
-    if (els.wzDetails) {
-      moveNode(els.viewBar, els.wzDetails, els.wzMenu);
-      moveNode(els.pshieldCard, els.wzDetails, els.wzMenu);
-      moveNode(els.musicBlock, els.wzDetails, els.wzMenu);
-      moveNode(els.publishCard, els.wzDetails, els.wzMenu);
-      moveNode(els.shareBar, els.wzDetails, els.wzMenu);
-      moveNode(els.logBtn, els.wzMenu);
-      moveNode(els.loginBtn, els.wzMenu);
+    /* clipko15 · Reels 스타일 Step 2 — 탭 패널 안으로 이동 */
+    if (els.rpMoodMount) { moveNode(els.moodPills, els.rpMoodMount); moveNode($('#pcMoodCustom'), els.rpMoodMount); }
+    if (els.rpMood) moveNode(els.musicBlock, els.rpMood);
+    if (els.rpTone) moveNode(els.viewBar, els.rpTone);
+    if (els.rpShield) {
+      moveNode(els.pshieldCard, els.rpShield);
+      moveNode(els.publishCard, els.rpShield);
+      moveNode(els.shareBar, els.rpShield);
     }
+    if (els.wzMenu) { moveNode(els.logBtn, els.wzMenu); moveNode(els.loginBtn, els.wzMenu); }
     if (els.memoInput) els.memoInput.placeholder = '한 줄 메모 적기 — 오늘 영상은 어떤 장면인가요?';
     /* clipko14 · 쇼릴 칩·소리 버튼을 영상 프레임 안쪽 우상단 안전 라인(shotSafe)으로 */
     if (els.shotSafe) {
@@ -2167,7 +2380,7 @@ function applyPcLayout() {
       moveNode(els.demoSound, els.shotSafe);
     }
   }
-  requestAnimationFrame(function () { layoutShield(); renderWizard(); });
+  requestAnimationFrame(function () { layoutShield(); renderWizard(); setRpTab(state.rpTab || 'mood'); });
 }
 [PC_MQ, DESK_MQ].forEach(function (mq) {
   if (!mq) return;
@@ -2254,7 +2467,8 @@ function renderTitles() {
       '<span class="tr-num">' + pad2(start + i + 1) + '</span>' +
       '<span class="tr-text">' + esc(t) + '</span>' +
       '<span class="tr-radio" aria-hidden="true">' + (on ? IC_CHECK : '') + '</span></button>';
-  }).join('');
+  }).join('') + '<button type="button" class="title-row title-custom' + (state.custom ? ' on' : '') + '" data-custom="1" role="button">' +
+    '<span class="tr-text">✎ 직접 입력</span></button>';
 }
 
 function tagSpans(tags) {
@@ -2428,6 +2642,65 @@ function applyPreviewStyle() {
       $$('.dp-chip', grp).forEach((c) => { const on = c.dataset.v === val; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
     });
   }
+  applyFrameFx();
+}
+
+/* clipko15 · 프레임 스타일 4종 + 배지 4종 라이브 반영 */
+function applyFrameFx() {
+  const fr = els.frame; if (!fr) return;
+  fr.classList.toggle('fs-letterbox', state.frameStyle === 'letterbox');
+  fr.classList.toggle('fs-round', state.frameStyle === 'round');
+  fr.classList.toggle('fs-polaroid', state.frameStyle === 'polaroid');
+  if (els.fxBadge) {
+    let tx = '';
+    if (state.badge === 'date') tx = fmtDate(new Date());
+    else if (state.badge === 'place') tx = String(state.badgeText || '').trim() || '송도';
+    else if (state.badge === 'tag') tx = String(state.badgeText || '').trim() || (state.memo || '').trim().slice(0, 16) || '오늘의 한 줄';
+    els.fxBadge.hidden = !tx;
+    if (els.fxBadgeTx) els.fxBadgeTx.textContent = tx;
+    if (els.fxBadgeEdit) els.fxBadgeEdit.hidden = !(state.badge === 'place' || state.badge === 'tag');
+    if (els.fxBadgeInput && document.activeElement !== els.fxBadgeInput) {
+      const val = (state.badge === 'place' || state.badge === 'tag') ? (state.badgeText || '') : '';
+      if (els.fxBadgeInput.value !== val) els.fxBadgeInput.value = val;
+    }
+  }
+  $$('.rp-chips[data-fgroup]').forEach((grp) => {
+    const cur = grp.dataset.fgroup === 'frameStyle' ? state.frameStyle : state.badge;
+    $$('.rp-chip', grp).forEach((c) => { const on = c.dataset.fv === cur; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+  });
+}
+
+/* clipko15 · Step 2 가로 편집 툴바 탭 */
+function setRpTab(name) {
+  if (!name) name = 'mood';
+  const changed = state.rpTab !== name;
+  state.rpTab = name;
+  $$('.rp-tab', els.rpRail || document).forEach((b) => { const on = b.dataset.rtab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+  $$('.rp-panel', els.rpPane || document).forEach((p) => p.classList.toggle('on', p.dataset.rpanel === name));
+  if (changed && els.rpPane) { try { els.rpPane.scrollTop = 0; } catch (e) {} }
+}
+if (els.rpRail) els.rpRail.addEventListener('click', (e) => {
+  const b = e.target.closest('.rp-tab'); if (!b) return;
+  setRpTab(b.dataset.rtab);
+});
+if (els.rpFrame) els.rpFrame.addEventListener('click', (e) => {
+  const b = e.target.closest('.rp-chip[data-fv]'); if (!b) return;
+  const grp = b.closest('[data-fgroup]'); if (!grp) return;
+  if (grp.dataset.fgroup === 'frameStyle') {
+    state.frameStyle = b.dataset.fv;
+    toast('프레임 · ' + b.textContent.trim());
+  } else {
+    state.badge = b.dataset.fv;
+    toast('배지 · ' + b.textContent.trim());
+  }
+  applyFrameFx();
+});
+if (els.fxBadgeInput) els.fxBadgeInput.addEventListener('input', () => { state.badgeText = els.fxBadgeInput.value; applyFrameFx(); });
+if (els.cmpBtn) {
+  const cmpOn = (e) => { try { e.preventDefault(); } catch (e2) {} els.frame.classList.add('cmp-on'); };
+  const cmpOff = () => els.frame.classList.remove('cmp-on');
+  els.cmpBtn.addEventListener('pointerdown', cmpOn);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => els.cmpBtn.addEventListener(ev, cmpOff));
 }
 
 /* clipko14 · 세부 디자인 프리셋 클릭 → 미리보기 자막·톤 실시간 반영 */
@@ -2490,6 +2763,7 @@ els.moodPills.addEventListener('click', (e) => {
 });
 els.titleList.addEventListener('click', (e) => {
   const row = e.target.closest('.title-row'); if (!row) return;
+  if (row.dataset.custom) { els.toggleCustom.click(); return; }
   state.sel = Number(row.dataset.i) || 0;
   state.custom = false;
   renderEdit({ keepSelection: true });
@@ -3102,7 +3376,7 @@ function renderLog() {
   els.drawerList.innerHTML = state.log.map((it) => {
     const d = new Date(it.ts);
     const vis = it.vis === 'public' ? '모두 공개' : (it.vis === 'except' ? '가족 빼고' : '가족만 보기');
-    const tags = '<span class="log-tag ' + (it.kind === 'ai' ? 'ai' : 'ch') + '">' + (it.kind === 'ai' ? 'AI 기획' : esc(CH_LABEL[it.channel] || it.channel)) + '</span>' +
+    const tags = '<span class="log-tag ' + (it.kind === 'ai' ? 'ai' : (it.kind === 'draft' ? 'draft' : 'ch')) + '">' + (it.kind === 'ai' ? 'AI 기획' : (it.kind === 'draft' ? '임시 저장' : esc(CH_LABEL[it.channel] || it.channel))) + '</span>' +
       '<span class="log-tag vis' + (it.vis === 'public' ? ' pub' : (it.vis === 'except' ? ' ext' : '')) + '">' + vis + '</span>';
     const metaBits = [];
     if (it.mediaName) metaBits.push(shortName(it.mediaName, 18));
@@ -3115,7 +3389,7 @@ function renderLog() {
     if (it.onlyMe) metaBits.push('나만 나오게');
     const foot = it.kind === 'ai'
       ? ('AI 기획 · ' + (it.len || 30) + '초 · ' + (it.mood || ''))
-      : metaBits.join(' · ');
+      : (it.kind === 'draft' ? '임시 저장 · ' : '') + metaBits.join(' · ');
     return '<article class="log-item" data-id="' + esc(it.id) + '">' +
       '<div class="log-row">' +
       (it.thumb ? '<img class="log-thumb" src="' + it.thumb + '" alt="저장한 영상 썸네일" loading="lazy">' : '') +
@@ -3736,6 +4010,8 @@ function goStep(n, opts) {
   state.step = n;
   document.body.dataset.step = String(n);
   renderWizard();
+  if (n === 2) setRpTab(state.rpTab || 'mood');
+  updateDemoSoundUi();
   if (opts.scroll !== false) scrollTopClean();
   if (!fsNavApplying && n > prev && layoutMode !== 'pc') fsHistoryPush('s' + n);
 }
@@ -3745,10 +4021,8 @@ function renderWizard() {
   if (els.wzMid) els.wzMid.innerHTML = step === 1 ? '1 <i>/</i> 2' : '2 <i>/</i> 2 <i>·</i> 완성!';
   if (els.wzUploadTx) els.wzUploadTx.textContent = real ? '다른 영상' : '내 영상 올리기';
   if (els.wzRight) {
-    const showRight = !(step === 1 && !real);
-    els.wzRight.hidden = !showRight;
-    els.wzRight.textContent = step === 1 ? '취소' : '다시';
-    els.wzRight.classList.toggle('on', step === 2);
+    /* clipko15 · 상단 우측은 📲 앱 설치 필이 차지 — '영상 올리기' 텍스트 링크 없음 (#52182) */
+    els.wzRight.hidden = true;
   }
   if (els.wzBack) els.wzBack.setAttribute('aria-label', step === 2 ? '분위기 다시 고르기' : '내 영상 올리기');
   if (els.wzSteps) $$('.wz-stp', els.wzSteps).forEach((el) => {
@@ -3762,6 +4036,7 @@ function renderWizard() {
   if (els.wzDetails && els.wzDetailsBtn) { els.wzDetails.hidden = !state.detailOpen; els.wzDetailsBtn.setAttribute('aria-expanded', String(!!state.detailOpen)); }
   syncMoodUi();
   updateInstallUi();
+  updateDemoSoundUi();
   renderWizChips();
 }
 function renderWizChips() {
@@ -3828,7 +4103,8 @@ function updateDemoSoundUi() {
   els.demoSound.classList.toggle('on', on);
   els.demoSound.setAttribute('aria-pressed', String(on));
   els.demoSound.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
-  if (els.demoSoundTx) els.demoSoundTx.textContent = on ? '🔇 소리 끄기' : '🔊 소리 켜기';
+  const compact = document.body.dataset.step === '2' && layoutMode !== 'pc';
+  if (els.demoSoundTx) els.demoSoundTx.textContent = compact ? (on ? '🔇' : '🔊') : (on ? '🔇 소리 끄기' : '🔊 소리 켜기');
 }
 function disarmDemoTap() {
   if (demoTapHandler) document.removeEventListener('pointerdown', demoTapHandler, true);
@@ -3908,6 +4184,31 @@ if (els.wzMoods) els.wzMoods.addEventListener('click', (e) => {
 });
 if (els.wzDetailsBtn) els.wzDetailsBtn.addEventListener('click', () => { state.detailOpen = !state.detailOpen; renderWizard(); });
 if (els.wzCopyBtn) els.wzCopyBtn.addEventListener('click', () => els.copyBtn.click());
+if (els.wzDraftBtn) els.wzDraftBtn.addEventListener('click', () => {
+  /* clipko15 · 임시 저장 — 내 기록 + IndexedDB + localStorage */
+  const snap = {
+    ts: Date.now(), memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, title: currentTitle(),
+    subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
+    tone: state.tone, ratio: state.ratio, sharp: state.sharp, onlyMe: state.onlyMe,
+    frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText,
+    vis: state.vis, channel: state.channel, music: state.music,
+    priv: { on: state.priv.on, mode: state.priv.mode }
+  };
+  try { localStorage.setItem('clipko.draft.v1', JSON.stringify(snap)); } catch (e) {}
+  const cap = buildCaptionText();
+  const m = state.media;
+  const prev = state.log.find((it) => it.kind === 'draft');
+  const id = prev ? prev.id : ('d' + Date.now() + Math.random().toString(36).slice(2, 6));
+  if (prev) state.log = state.log.filter((it) => it.kind !== 'draft');
+  addLog({
+    id: id, kind: 'draft', ts: Date.now(), title: currentTitle(), caption: cap.full,
+    vis: state.vis, channel: state.channel, music: state.music, mood: state.mood,
+    priv: state.priv.on ? state.priv.mode : 'off', onlyMe: !!state.onlyMe, ratio: state.ratio, tone: state.tone, sharp: !!state.sharp,
+    memo: state.memo.trim(), mediaName: m.kind === 'sample' ? 'sample-snow' : m.name,
+    dur: m.dur, w: m.w || null, h: m.h || null, size: m.size || null, thumb: captureThumb()
+  });
+  toast('임시 저장됨!');
+});
 if (els.wzFamBtn) els.wzFamBtn.addEventListener('click', () => {
   if (state.vis !== 'family') { state.vis = 'family'; renderStageEdit(); }
   doShare(currentTitle(), buildEditText());
@@ -3970,11 +4271,11 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst
 function isStandalonePwa() {
   try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
 }
-function installDismissed() { try { return localStorage.getItem('clipko.install.dismissed.v1') === '1'; } catch (e) { return false; } }
+function installDismissed() { try { return sessionStorage.getItem('clipko.install.dismissed.v1') === '1'; } catch (e) { return false; } }
 function updateInstallUi() {
   if (!els.pwaInstallWrap) return;
-  const mobile = layoutMode !== 'pc';
-  const show = !isStandalonePwa() && !installDismissed() && (!mobile || (state.step === 1 && state.media.kind === 'demo'));
+  /* clipko15 · standalone(홈 화면 앱)이 아니면 모든 스텝·모든 미디어에서 항상 노출. 닫아도 이번 세션에만 숨김 */
+  const show = !isStandalonePwa() && !installDismissed();
   els.pwaInstallWrap.hidden = !show;
 }
 function openInstallSheet() {
@@ -4000,7 +4301,7 @@ if (els.pwaInstallBtn) els.pwaInstallBtn.addEventListener('click', () => {
 });
 if (els.pwaInstallX) els.pwaInstallX.addEventListener('click', (e) => {
   e.stopPropagation();
-  try { localStorage.setItem('clipko.install.dismissed.v1', '1'); } catch (err) {}
+  try { sessionStorage.setItem('clipko.install.dismissed.v1', '1'); } catch (err) {}
   updateInstallUi();
 });
 if (els.installClose) els.installClose.addEventListener('click', closeInstallSheet);
@@ -4042,11 +4343,13 @@ applyPcLayout();
 fsHistoryInit();
 layoutShield();
 renderWizard();
+setRpTab(state.rpTab || 'mood');
+applyFrameFx();
 applyCloudState();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko14').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko15').catch(() => {});
   });
 }
 })();
