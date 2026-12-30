@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- build 20261230-bpslc01 -->
-<html lang="ko">
+<!-- build 20261230-bpslc02 -->
+<html lang="ko" data-build="20261230-bpslc02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1175,21 +1175,49 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  /* ───────── 헤더 뒤로가기 스마트화: 같은 오리진에서 들어왔으면 직전 화면으로 · 직접 URL 오픈이면 ../../bps-tools/ ───────── */
+  /* ───────── 헤더 뒤로가기 + 탭 히스토리 ─────────
+     00 전체 한눈에: 같은 오리진에서 들어왔으면 직전 화면으로 · 직접 URL 오픈이면 ../../bps-tools/
+     서브 탭(01~06): 라벨 '‹ 전체 한눈에' · 클릭도 스와이프/브라우저 뒤로가기도 00 전체 한눈에로 복귀
+     히스토리 스택은 항상 [이전 페이지] → [00 전체 한눈에 베이스] → [현재 서브 탭] 2단계만 유지
+       · 00 → 서브 탭 = pushState · 서브 탭 ↔ 서브 탭 = replaceState */
+  var OVERVIEW = 'all';
+  var backEl = $('.back');
+  var baseBackLabel = backEl ? backEl.textContent.trim() : '‹ 인천 BPS 데스크';
+  var baseBackAria = backEl ? backEl.getAttribute('aria-label') : null;
+  var sameOriginRef = false;
   (function smartBack(){
-    var back = $('.back');
-    if (!back) return;
+    if (!backEl) return;
     var ref = null;
     try{ ref = document.referrer ? new URL(document.referrer) : null; }catch(e){ ref = null; }
-    var sameOrigin = !!(ref && ref.origin === location.origin);
-    if (sameOrigin && !/\/bps-tools\/?$/.test(ref.pathname)){
-      back.textContent = '‹ 이전 화면';
-      back.setAttribute('aria-label', '직전 화면으로 돌아가기');
+    sameOriginRef = !!(ref && ref.origin === location.origin);
+    if (sameOriginRef && !/\/bps-tools\/?$/.test(ref.pathname)){
+      baseBackLabel = '‹ 이전 화면';
+      baseBackAria = '직전 화면으로 돌아가기';
     }
-    back.addEventListener('click', function(e){
-      if (history.length > 1 && sameOrigin){ e.preventDefault(); history.back(); }
+    backEl.addEventListener('click', function(e){
+      if (state.tab !== OVERVIEW){ e.preventDefault(); backToOverview(); return; }
+      if (history.length > 1 && sameOriginRef){ e.preventDefault(); history.back(); }
     });
   })();
+  function refreshBack(){
+    if (!backEl) return;
+    if (state.tab !== OVERVIEW){
+      backEl.textContent = '‹ 전체 한눈에';
+      backEl.setAttribute('aria-label', '전체 한눈에로 돌아가기');
+      backEl.setAttribute('data-mode', 'to-overview');
+    } else {
+      backEl.textContent = baseBackLabel;
+      if (baseBackAria) backEl.setAttribute('aria-label', baseBackAria); else backEl.removeAttribute('aria-label');
+      backEl.removeAttribute('data-mode');
+    }
+  }
+  function histEntry(tab){ return { lc: 1, tab: tab }; }
+  function backToOverview(){
+    if (state.tab === OVERVIEW) return;
+    // 00 → 서브 탭에서 pushState로 쌓은 엔트리를 되돌려 스택을 깔끔하게 유지
+    if (history.state && history.state.lc){ history.back(); }
+    else { activateTab(OVERVIEW, { hist:'replace' }); }
+  }
 
   /* ───────── 이 기기(localStorage) 자동 저장 ───────── */
   var LS = { tags:'bps.lifecycle.tags.v1', crLogs:'bps.lifecycle.crLogs.v1', checks:'bps.lifecycle.checks.v1' };
@@ -1260,32 +1288,56 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
     panes.forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + name); });
     state.tab = name;
     var stage = $('#stage'); if (stage) stage.scrollTop = 0;
+    if (window.scrollY) window.scrollTo(0, 0);
     if (name === 'cr' && opts.sub4) showSub4(opts.sub4);
-    if (history.replaceState) history.replaceState(null, '', '#' + name);
+    refreshBack();
+    var hm = opts.hist || 'replace';
+    if (hm === 'push' && history.pushState){ history.pushState(histEntry(name), '', '#' + name); }
+    else if (hm !== 'none' && history.replaceState){ history.replaceState(histEntry(name), '', '#' + name); }
+  }
+  function goTab(name, opts){
+    opts = opts || {};
+    if (!$('#tab-' + name)) return;
+    if (name === state.tab){
+      if (name === 'cr' && opts.sub4) showSub4(opts.sub4);
+      return;
+    }
+    if (name === OVERVIEW){ backToOverview(); return; }
+    // 00 → 서브 탭은 push · 서브 탭 ↔ 서브 탭은 replace (뒤로가기 한 번에 00으로)
+    activateTab(name, { sub4: opts.sub4, hist: state.tab === OVERVIEW ? 'push' : 'replace' });
   }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ activateTab(t.getAttribute('data-tab')); });
+    t.addEventListener('click', function(){ goTab(t.getAttribute('data-tab')); });
     t.addEventListener('keydown', function(e){
       var i = tabs.indexOf(t), n = null;
       if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
       else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
       else if (e.key === 'Home') n = tabs[0];
       else if (e.key === 'End') n = tabs[tabs.length - 1];
-      if (n){ e.preventDefault(); n.focus(); activateTab(n.getAttribute('data-tab')); }
+      if (n){ e.preventDefault(); n.focus(); goTab(n.getAttribute('data-tab')); }
     });
   });
   document.addEventListener('click', function(e){
     var g = e.target.closest ? e.target.closest('[data-goto]') : null;
     if (g){
       e.preventDefault();
-      activateTab(g.getAttribute('data-goto'), { sub4: g.getAttribute('data-sub') || undefined });
+      goTab(g.getAttribute('data-goto'), { sub4: g.getAttribute('data-sub') || undefined });
     }
   });
-  // initial hash
-  (function(){
+  // initial hash: 현재 엔트리를 00 베이스로 바꾸고 · 해시로 서브 탭에 직접 진입했으면 그 위에 서브 탭 엔트리를 push
+  (function initHistory(){
     var h = (location.hash || '').replace('#','');
-    if (h && $('#tab-' + h)) activateTab(h);
+    var validSub = !!(h && h !== OVERVIEW && $('#tab-' + h));
+    if (history.replaceState) history.replaceState(histEntry(OVERVIEW), '', '#' + OVERVIEW);
+    if (validSub) activateTab(h, { hist: 'push' });
+    else activateTab(OVERVIEW, { hist: 'none' });
   })();
+  window.addEventListener('popstate', function(e){
+    var st = e.state;
+    var name = (st && st.lc && st.tab) ? st.tab : ((location.hash || '').replace('#','') || OVERVIEW);
+    if (!name || !$('#tab-' + name)) name = OVERVIEW;
+    activateTab(name, { hist: 'none' });
+  });
 
   /* ───────── 01 contract shortcuts ───────── */
   function setSc(name){
