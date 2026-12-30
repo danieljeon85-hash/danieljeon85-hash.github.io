@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko09" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko10" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko09">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko09">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko10">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko10">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko09">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko09">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko09">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko10">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko10">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko10">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -138,6 +138,11 @@ body.locked{overflow:hidden;}
 .play-btn{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;padding-left:3px;transition:transform .15s;}
 .play-btn:active{transform:translate(-50%,-50%) scale(.94);}
 .play-btn.playing{padding-left:0;}
+/* ── 예시 쇼릴(데모) : 자동재생 + 소리 토글 · 토글 외 오버레이 숨김 ── */
+.frame.demo .ps-overlay,.frame.demo .ps-demo-badge,.frame.demo .sub-ov,.frame.demo .priv,.frame.demo .play-btn,.frame.demo .sample-tag,.frame.demo .dur{display:none !important;}
+.frame .sfx-toggle{position:absolute;z-index:4;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 10px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:11.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 4px 12px -6px rgba(40,20,10,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:background .15s,color .15s,transform .12s;}
+.frame .sfx-toggle.on{background:rgba(255,122,77,.94);color:#fff;}
+.frame .sfx-toggle:active{transform:scale(.96);}
 .ai-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,26,22,0) 26%,rgba(31,26,22,.66) 100%);}
 .ai-overlay{position:absolute;z-index:2;left:16px;right:16px;bottom:15px;color:#fff;}
 .ai-chip{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:10.5px;font-weight:800;letter-spacing:.06em;}
@@ -835,7 +840,7 @@ body.locked{overflow:hidden;}
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko09" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko10" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -923,6 +928,7 @@ body.locked{overflow:hidden;}
           </div>
           <span class="ps-demo-badge" id="psDemoBadge"><span id="psDemoBadgeTx">시연 · 블러 적용</span></span>
           <span class="sample-tag" id="sampleTag">샘플 미리보기</span>
+          <button class="sfx-toggle" id="demoSound" type="button" aria-label="소리 켜기" aria-pressed="false" hidden><span id="demoSoundTx">🔊 소리 켜기</span></button>
           <span class="chip dur" id="durChip">0:24</span>
           <span class="chip priv" id="privChip">
             <svg class="ic" width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="8" rx="2.2"/><path d="M7 9V6.6a3 3 0 0 1 6 0V9"/></svg>
@@ -969,7 +975,7 @@ body.locked{overflow:hidden;}
             <b class="cbar-name" id="fileName">sample-snow · 샘플</b>
             <span class="cbar-sub" id="frameMeta">0:24 · 가족만 보기</span>
           </div>
-          <button class="cbar-sample" id="resetSample" type="button" hidden>샘플로</button>
+          <button class="cbar-sample" id="resetSample" type="button" hidden>예시로 돌아가기</button>
           <button class="cbar-up" id="pickBtn" type="button">
             <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5"/><path d="M7.6 8.9L12 4.5l4.4 4.4"/><path d="M5 19.5h14"/></svg>
             영상 올리기
@@ -1238,7 +1244,7 @@ body.locked{overflow:hidden;}
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko09" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko10" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -1344,7 +1350,7 @@ body.locked{overflow:hidden;}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko09"></script>
+<script src="cloud.js?v=20261230clipko10"></script>
 <script>
 (function(){
 'use strict';
@@ -1546,13 +1552,15 @@ const state = {
   sel: 0,
   custom: false,
   customTitle: '',
-  media: { kind: 'sample', name: 'sample-snow', dur: 24, url: null },
+  media: { kind: 'demo', name: 'demo-showreel', dur: 11, url: null },
+  demoSound: false,
   ratio: 'orig', tone: 'orig', sharp: true, onlyMe: false,
   ai: { topic: '', mood: '따뜻하게', len: 30, plan: null, seen: 0 },
   log: []
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko10';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -1646,6 +1654,7 @@ const els = {
   hlDate: $('#hlDate'), hlTitle: $('#hlTitle'), hlSub: $('#hlSub'), hlBadge: $('#hlBadge'),
   mediaMeta: $('#mediaMeta'), img: $('#mediaImg'), video: $('#mediaVideo'), durChip: $('#durChip'),
   privChip: $('#privChip'), sampleTag: $('#sampleTag'), playBtn: $('#playBtn'),
+  demoSound: $('#demoSound'), demoSoundTx: $('#demoSoundTx'),
   fileName: $('#fileName'), frameMeta: $('#frameMeta'), resetSample: $('#resetSample'), fileInput: $('#fileInput'), fileHint: $('#fileHint'),
   musicPills: $('#musicPills'), musicHint: $('#musicHint'),
   memoInput: $('#memoInput'), memoClear: $('#memoClear'), moodPills: $('#moodPills'),
@@ -1843,23 +1852,42 @@ function renderStageEdit() {
 
   // media
   const m = state.media;
-  els.img.hidden = m.kind === 'video';
-  els.video.hidden = m.kind !== 'video';
-  if (m.kind !== 'video') {
+  const isDemo = m.kind === 'demo';
+  const isVid = m.kind === 'video' || isDemo;
+  els.img.hidden = isVid;
+  els.video.hidden = !isVid;
+  if (!isVid) {
     const src = m.kind === 'image' && m.url ? m.url : 'assets/sample-snow.webp';
     if (els.img.getAttribute('src') !== src) els.img.setAttribute('src', src);
     els.img.alt = m.kind === 'image' ? '고른 사진 미리보기' : '눈 내린 마당에서 눈싸움하는 두 아이';
     if (els.video.getAttribute('src')) { try { els.video.pause(); } catch (e) {} els.video.removeAttribute('src'); els.video.load(); }
+  } else if (isDemo) {
+    if (els.video.getAttribute('src') !== DEMO_SRC) {
+      els.video.setAttribute('src', DEMO_SRC);
+      try { els.video.load(); } catch (e) {}
+    }
+    els.video.loop = true;
+    els.video.muted = !state.demoSound;
+    if (els.video.paused) { const pr = els.video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  }
+  els.frame.classList.toggle('demo', isDemo);
+  if (els.demoSound) {
+    const on = !!state.demoSound;
+    els.demoSound.hidden = !isDemo;
+    els.demoSound.classList.toggle('on', on);
+    els.demoSound.setAttribute('aria-pressed', String(on));
+    els.demoSound.setAttribute('aria-label', on ? '무음으로 듣기' : '소리 켜기');
+    if (els.demoSoundTx) els.demoSoundTx.textContent = on ? '🔇 무음' : '🔊 소리 켜기';
   }
   els.sampleTag.hidden = m.kind !== 'sample';
   els.durChip.textContent = m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '영상');
-  els.mediaMeta.textContent = m.kind === 'sample' ? '샘플' : (m.kind === 'video' ? '내 영상' : '내 사진');
-  els.fileName.textContent = (m.kind === 'sample' ? 'sample-snow · 샘플' : shortName(m.name, 24));
+  els.mediaMeta.textContent = isDemo ? '예시 쇼릴' : (m.kind === 'sample' ? '샘플' : (m.kind === 'video' ? '내 영상' : '내 사진'));
+  els.fileName.textContent = isDemo ? '예시 쇼릴 · Clipko Family' : (m.kind === 'sample' ? 'sample-snow · 샘플' : shortName(m.name, 24));
   let subMeta = (m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '길이 확인 중'));
-  if (m.kind !== 'sample' && m.w && m.h) subMeta += ' · ' + m.w + '×' + m.h;
-  if (m.kind !== 'sample' && m.size) subMeta += ' · ' + fmtMB(m.size);
+  if (m.kind !== 'sample' && !isDemo && m.w && m.h) subMeta += ' · ' + m.w + '×' + m.h;
+  if (m.kind !== 'sample' && !isDemo && m.size) subMeta += ' · ' + fmtMB(m.size);
   els.frameMeta.textContent = subMeta + ' · ' + VIS_LABEL[state.vis];
-  els.resetSample.hidden = m.kind === 'sample';
+  els.resetSample.hidden = isDemo || m.kind === 'sample';
   els.playBtn.hidden = m.kind !== 'video';
   setPlayIcon(false);
 
@@ -2367,7 +2395,7 @@ if (els.bgmBtn) {
 }
 
 function toggleVideo() {
-  if (state.media.kind !== 'video') return;
+  if (state.media.kind !== 'video' && state.media.kind !== 'demo') return;
   if (els.video.paused) { els.video.play().then(() => setPlayIcon(true)).catch(() => {}); }
   else { els.video.pause(); setPlayIcon(false); }
 }
@@ -2375,7 +2403,7 @@ els.playBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleVideo(
 els.video.addEventListener('click', toggleVideo);
 els.video.addEventListener('play', () => {
   setPlayIcon(true);
-  if (state.music !== 'original') { BGM.play(state.mood); }
+  if (state.music !== 'original' && state.media.kind !== 'demo') { BGM.play(state.mood); }
   updateBgmUi();
 });
 els.video.addEventListener('pause', () => {
@@ -2451,15 +2479,30 @@ els.fileInput.addEventListener('change', () => {
 
 els.resetSample.addEventListener('click', () => {
   BGM.stop(); updateBgmUi();
-  setMedia({ kind: 'sample', name: 'sample-snow', dur: 24, url: null });
+  setMedia({ kind: 'demo', name: 'demo-showreel', dur: 11, url: null });
   els.fileHint.textContent = '고른 파일은 이 기기 밖으로 나가지 않아요.';
+  toast('예시 쇼릴로 돌아갔어요 · 오른쪽 위 버튼으로 소리를 켤 수 있어요');
+});
+if (els.demoSound) els.demoSound.addEventListener('click', (e) => {
+  e.stopPropagation();
+  state.demoSound = !state.demoSound;
+  els.video.muted = !state.demoSound;
+  if (state.demoSound) { const pr = els.video.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  if (els.demoSound) {
+    const on = !!state.demoSound;
+    els.demoSound.classList.toggle('on', on);
+    els.demoSound.setAttribute('aria-pressed', String(on));
+    els.demoSound.setAttribute('aria-label', on ? '무음으로 듣기' : '소리 켜기');
+    if (els.demoSoundTx) els.demoSoundTx.textContent = on ? '🔇 무음' : '🔊 소리 켜기';
+  }
+  toast(state.demoSound ? '소리를 켰어요' : '무음으로 돌아갔어요');
 });
 
 function captureThumb() {
   try {
     const m = state.media;
     let src = null, sw = 0, sh = 0;
-    if (m.kind === 'video') { const v = els.video; if (v.readyState < 2 || !v.videoWidth) return ''; src = v; sw = v.videoWidth; sh = v.videoHeight; }
+    if (m.kind === 'video' || m.kind === 'demo') { const v = els.video; if (v.readyState < 2 || !v.videoWidth) return ''; src = v; sw = v.videoWidth; sh = v.videoHeight; }
     else { const img = els.img; if (!img.complete || !img.naturalWidth) return ''; src = img; sw = img.naturalWidth; sh = img.naturalHeight; }
     const c = document.createElement('canvas');
     const W = 320, H = Math.max(1, Math.round(W * sh / sw));
@@ -3080,7 +3123,7 @@ applyCloudState();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko09').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko10').catch(() => {});
   });
 }
 })();

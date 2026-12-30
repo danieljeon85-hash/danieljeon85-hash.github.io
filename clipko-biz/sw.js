@@ -1,6 +1,6 @@
 /* Clipko Biz · B2B 마케팅 자동완성 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-biz-20261230biz14';
-const Q = '?v=20261230biz14';
+const V = 'clipko-biz-20261230biz15';
+const Q = '?v=20261230biz15';
 const CORE = [
   './',
   'index.html',
@@ -9,6 +9,7 @@ const CORE = [
   'assets/brand-b1-icon.png' + Q,
   'splash/splash-icon.png',
   'assets/hero-winter-latte.jpg',
+  'assets/demo-showreel-biz.jpg',
   'assets/shield-demo.jpg',
   'assets/fonts/SUIT-Variable.woff2',
   'assets/fonts/InstrumentSerif-Italic.woff2',
@@ -36,6 +37,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers.get('range')) return; /* 영상 Range 요청은 캐시하지 않고 네트워크로 */
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 

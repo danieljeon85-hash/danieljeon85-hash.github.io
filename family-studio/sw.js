@@ -1,12 +1,13 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261230-clipko09';
-const Q = '?v=20261230clipko09';
+const V = 'clipko-20261230-clipko10';
+const Q = '?v=20261230clipko10';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'cloud.js',
   'assets/sample-snow.webp',
+  'assets/demo-showreel-family.jpg',
   'splash/splash-icon.png',
   'assets/fonts/PretendardVariable.woff2',
   'icons/icon-192.png' + Q,
@@ -32,6 +33,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers.get('range')) return; /* 영상 Range 요청은 캐시하지 않고 네트워크로 */
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
