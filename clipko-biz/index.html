@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz17" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz18" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz17">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz17">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz18">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz18">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -31,9 +31,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz17">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz17">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz17">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz18">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz18">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz18">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -652,6 +652,10 @@ input,select{font-family:inherit;}
 .video-card.demo .vc-sound{display:inline-flex;}
 .vc-sound.on{background:rgba(255,122,77,.94);color:#fff;}
 .vc-sound:active{transform:scale(.96);}
+/* 쇼릴 2회 재생 후 엔딩 로고 프레임에서 정지 → ↺ 다시 보기 (#51975) */
+.demo-replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(17,24,39,.8);color:#fff;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.demo-replay[hidden]{display:none !important;}
+.demo-replay:active{transform:translate(-50%,-50%) scale(.96);}
 @media (max-width:880px){
   .video-card.demo{width:100%;align-self:stretch;}
   .vc-sound{right:12px;bottom:12px;height:28px;font-size:11px;}
@@ -735,15 +739,16 @@ input,select{font-family:inherit;}
   .price .psub{font-size:13.5px;}
   .cols,.price-cta,.pnote{display:none;}
   .mplan{display:block;}
-  .guide-wrap{padding:64px var(--pad) 0;}
+  .guide-wrap{padding:28px var(--pad) 0;}
   .g-t{font-size:16px;}
   .g-t small{font-size:12px;}
-  .guide-body{padding-bottom:24px;}
-  .install{padding:64px var(--pad) 0;}
+  .guide-body{padding-bottom:20px;}
+  .install{padding:28px var(--pad) 0;}
+  .install-in{padding:0 2px;border-top:0;}
   .install h3{font-size:20px;}
   .install p{font-size:13px;}
   .btn-outline{width:100%;}
-  .ft{margin-top:64px;}
+  .ft{margin-top:36px;}
   .ft-in{flex-direction:column;align-items:flex-start;gap:8px;}
   .ft-links{gap:14px;flex-wrap:wrap;}
   .ft-note{font-size:11px;}
@@ -1066,7 +1071,15 @@ input,select{font-family:inherit;}
   .hero .cta-row,.hero .fine{display:none !important;}
   .hero-card{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;height:auto !important;margin:16px auto 0 !important;display:flex !important;flex-direction:column;align-items:center;}
   .hero-card .connector,.hero-card .hc-right{display:none !important;}
-  .hero-card .video-card{width:min(100%,322px);height:auto !important;aspect-ratio:4/3;border-radius:22px !important;border:0 !important;box-shadow:0 20px 36px -24px rgba(17,24,39,.55) !important;}
+  .hero-card .video-card{width:min(100%,322px);height:auto !important;aspect-ratio:4/3;align-self:center !important;margin-left:auto !important;margin-right:auto !important;border-radius:22px !important;border:0 !important;box-shadow:0 20px 36px -24px rgba(17,24,39,.55) !important;}
+  /* #51963 · 예시 쇼릴 칩·소리 버튼은 영상 밖 1줄 바(vcShotBar)로 이동 (JS) */
+  .vc-shotbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:322px;margin:0 auto 8px;min-height:30px;align-self:center;}
+  .vc-shotbar .vc-meta{position:static;top:auto;left:auto;height:26px;padding:0 10px;border-radius:999px;background:#EEF0F3;color:#475569;font-size:11px;font-weight:750;letter-spacing:-.01em;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .vc-shotbar .vc-meta i{background:#FF7A4D;}
+  .vc-shotbar .vc-sound{position:static;top:auto;right:auto;bottom:auto;display:inline-flex;margin-left:auto;height:30px;padding:0 12px 0 10px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;color:#111827;font-size:11.5px;font-weight:800;box-shadow:0 4px 10px -6px rgba(17,24,39,.22);-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .vc-shotbar .vc-sound[hidden]{display:none !important;}
+  .vc-shotbar .vc-sound.on{background:#FF7A4D;border-color:#FF7A4D;color:#fff;}
+  body[data-view="studio"] .vc-shotbar{max-width:none;}
   .hero-foot{display:none !important;}
   .demo-controls{display:none !important;}
   .land-cta{display:flex;flex-direction:column;align-items:center;margin-top:20px;}
@@ -1084,7 +1097,7 @@ input,select{font-family:inherit;}
   body[data-view="land"] .bz-top,body[data-view="land"] .bz-steps,body[data-view="land"] .bz-step,body[data-view="land"] #bzDock{display:none !important;}
 
   /* ===== ② 스튜디오 (영상 올린 직후 · B안 2스텝 마법사) ===== */
-  body[data-view="studio"]{background:#F7F8FA !important;padding-bottom:104px;}
+  body[data-view="studio"]{background:#F7F8FA !important;padding-bottom:126px;}
   body[data-view="studio"] .hd{display:none !important;}
   body[data-view="studio"] .hero > .eyebrow,body[data-view="studio"] .hero > h1,body[data-view="studio"] .hero > .lede,
   body[data-view="studio"] .hero > .sub,body[data-view="studio"] .hero > .cta-row,body[data-view="studio"] .hero > .fine,
@@ -1093,8 +1106,11 @@ input,select{font-family:inherit;}
   body[data-view="studio"] .install,body[data-view="studio"] .ft{display:none !important;}
   body[data-view="studio"] .hero{padding:0 16px 0 !important;}
   body[data-view="studio"] .hero-card{margin:0 !important;}
-  body[data-view="studio"] .hero-card .video-card{width:100%;max-width:none;height:auto !important;aspect-ratio:4/3;max-height:36vh;border-radius:20px !important;border:0 !important;box-shadow:0 18px 30px -22px rgba(17,24,39,.5) !important;}
-  body[data-view="studio"] .pv-sub{left:16px;right:16px;bottom:14px;align-items:flex-start;text-align:left;gap:4px;}
+  body[data-view="studio"] .hero-card .video-card{width:100%;max-width:none;height:auto !important;aspect-ratio:4/3;max-height:36vh;border-radius:20px !important;border:0 !important;box-shadow:0 18px 30px -22px rgba(17,24,39,.5) !important;background:#15120f !important;}
+  /* #51974 · 스튜디오 프리뷰 레터박스 0 — 영상을 4:3 카드에 꽉 채움(cover) */
+  body[data-view="studio"] .hero-card .video-card #pvVideo,
+  body[data-view="studio"] .hero-card .video-card #pvMedia{position:absolute !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;aspect-ratio:auto !important;transform:none !important;object-fit:cover !important;object-position:50% 50% !important;}
+  body[data-view="studio"] .pv-sub{left:16px;right:16px;bottom:20px;padding-bottom:10px;align-items:flex-start;text-align:left;gap:4px;}
   body[data-view="studio"] .vc-priv{display:none !important;}
   body[data-view="studio"] .pv-sub-k{font-size:10px;padding:4px 9px 3px;}
   body[data-view="studio"] .pv-sub-t{font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.14;}
@@ -1179,7 +1195,12 @@ input,select{font-family:inherit;}
   .bzd.pri svg{width:15px;height:15px;}
   body[data-step="1"] .bz-dock-2{display:none;}
   body[data-step="2"] .bz-dock-1{display:none;}
-  .toast{bottom:calc(100px + env(safe-area-inset-bottom));}
+  /* #51951 · Powered by Daniel's Studio — 고정 액션 바 내부 최하단 한 줄 */
+  .bz-powered{margin:7px 0 0;text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:#94A3B8;line-height:1.1;white-space:nowrap;}
+  .bz-powered b{font-weight:800;color:#64748B;}
+  .land-powered{margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:#94A3B8;text-align:center;line-height:1.1;}
+  .land-powered b{font-weight:800;color:#64748B;}
+  .toast{bottom:calc(122px + env(safe-area-inset-bottom));}
 }
 </style>
 </head>
@@ -1196,7 +1217,7 @@ input,select{font-family:inherit;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz17" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz18" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -1239,10 +1260,13 @@ input,select{font-family:inherit;}
   <!-- ══════════ HERO STAGE · B × A 50:50 HYBRID (승인 시안 그대로 · 라이브) ══════════ -->
   <div class="hero-card" id="demo" aria-label="Clipko Biz 히어로 — 영상 한 편이 다섯 채널로">
 
+    <!-- #51963 · 영상 밖 1줄 바 (예시 쇼릴 칩 + 소리 버튼은 모바일에서 JS가 이동) -->
+    <div class="wz-only vc-shotbar" id="vcShotBar"></div>
+
     <!-- LEFT · 무베젤 라운드 라이브 미리보기 카드 -->
     <div class="video-card" id="preview">
       <img id="pvMedia" src="assets/hero-winter-latte.jpg" alt="겨울 아침 햇살 드는 미니멀 카페 테이블 위 따뜻한 라떼 한 잔" width="1152" height="864" hidden>
-      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz17" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz17" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
+      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz18" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz18" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
       <video id="pvVideo" hidden playsinline muted loop preload="metadata"></video>
       <div class="vc-shade"></div>
       <div class="masks no-face off" id="masks" aria-hidden="true">
@@ -1263,6 +1287,8 @@ input,select{font-family:inherit;}
       <button class="vc-sound" type="button" id="pvSound" aria-label="소리 켜기" aria-pressed="false"><span id="pvSoundTx">🔊 소리 켜기</span></button>
       <!-- 라이브 자막 오버레이 -->
       <div class="pv-sub" id="pvSub" aria-hidden="true"><span class="pv-sub-k" id="pvSubK">온도커피 · 송도점 · 오늘의 한 줄</span><span class="pv-sub-t" id="pvSubT">말차 크루아상 신메뉴</span></div>
+      <!-- 쇼릴 2회 재생 후 엔딩 로고 프레임 정지 → 다시 보기 -->
+      <button class="demo-replay" id="pvReplay" type="button" hidden aria-label="쇼릴 다시 보기"><span aria-hidden="true">↺</span> 다시 보기</button>
       <!-- 영상 불러오기 진행 오버레이 (change 즉시 표시 → loadedmetadata/canplay 후 닫힘) -->
       <div class="pv-load" id="pvLoad" hidden role="status" aria-live="polite">
         <div class="pv-load-card">
@@ -1329,6 +1355,7 @@ input,select{font-family:inherit;}
     <span class="lchi"><i class="pic lchi-pic dg" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><g transform="translate(5.03 0) scale(0.2383)"><path d="M29.234 36.895C13.09 36.895 0 49.695 0 65.855c0 22.327 29.318 34.175 29.234 34.143-.08.032 29.234-11.816 29.234-34.143 0-16.148-13.089-28.96-29.234-28.96Zm0 40.684A11.069 11.069 0 0 1 18.386 64.34a11.073 11.073 0 0 1 8.702-8.693A11.068 11.068 0 0 1 40.312 66.51a11.07 11.07 0 0 1-11.078 11.088v-.02Z"/><path d="M35.817 0c-6.823 0-11.574 4.768-12.322 10.4-9.094-2.512-16.22 4.4-16.22 12 0 5.82 3.999 10.52 9.33 12.047 4.299 1.228 12.041.312 12.041.312-.04-1.88 1.692-3.944 4.364-5.824 7.598-5.343 13.54-7.863 14.457-15.151C48.427 6.16 42.767 0 35.817 0Z"/></g></svg></i><b>당근</b></span>
     </div>
     <p class="land-foot">사진·영상은 내 기기에서만 AI로 다듬어요 · 서버 전송 없음</p>
+    <p class="land-powered wz-only">Powered by <b>Daniel's Studio</b></p>
   </div>
 
   <!-- ══════════ 모바일 스튜디오 · B안 2스텝 마법사 (PC는 숨김) ══════════ -->
@@ -1480,7 +1507,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz17" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz18" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -1895,11 +1922,12 @@ input,select{font-family:inherit;}
     <button class="bzd pri" id="bzPublishBtn" type="button">지금 올리기
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 4.8 16.2 10 11 15.2"/></svg></button>
   </div>
+  <p class="bz-powered">Powered by <b>Daniel's Studio</b></p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230biz17"></script>
+<script src="cloud.js?v=20261230biz18"></script>
 <script>
 (function () {
   'use strict';
@@ -2302,20 +2330,66 @@ input,select{font-family:inherit;}
     var det = $('#bzDetails'), db = $('#bzDetailsBtn');
     if (det && db) { det.hidden = !state.detailOpen; db.setAttribute('aria-expanded', state.detailOpen ? 'true' : 'false'); }
   }
-  function setView(v) {
-    state.view = v === 'studio' ? 'studio' : 'land';
-    document.body.dataset.view = state.view;
-    renderStudio();
+  /* ── #51917 · 모바일 스와이프 내비게이션 + 안드로이드 뒤로가기(history) ── */
+  var bzNavApplying = false, bzBackPending = false;
+  var BZ_DEPTH = { land: 0, studio1: 1, studio2: 2 };
+  function bzKey() { return state.view !== 'studio' ? 'land' : (state.step === 2 ? 'studio2' : 'studio1'); }
+  function bzCurHistKey() { return (history.state && history.state.clipkoBiz) || bzKey(); }
+  function bzDepth(k) { return BZ_DEPTH[k] == null ? 0 : BZ_DEPTH[k]; }
+  function bzHistoryInit() {
+    if (layoutMode === 'pc') return;
+    try { if (!history.state || !history.state.clipkoBiz) history.replaceState(Object.assign({}, history.state || {}, { clipkoBiz: bzKey() }), ''); } catch (e) {}
   }
-  function goStep(n) {
-    state.step = (n === 2) ? 2 : 1;
-    document.body.dataset.step = String(state.step);
-    renderStudio();
+  function bzHistoryPush(key) {
+    if (bzNavApplying || bzBackPending || layoutMode === 'pc') return;
+    try { history.pushState(Object.assign({}, history.state || {}, { clipkoBiz: key }), ''); } catch (e) {}
   }
+  function bzHistoryGo(delta, fallback) {
+    if (bzBackPending || layoutMode === 'pc') return false;
+    bzBackPending = true;
+    try { history.go(delta); } catch (e) { bzBackPending = false; return false; }
+    setTimeout(function () { if (bzBackPending) { bzBackPending = false; if (fallback) fallback(); } }, 300);
+    return true;
+  }
+  function bzApplyKey(key) {
+    bzNavApplying = true;
+    try {
+      state.detailOpen = false;
+      state.view = key === 'land' ? 'land' : 'studio';
+      state.step = key === 'studio2' ? 2 : 1;
+      document.body.dataset.view = state.view;
+      document.body.dataset.step = String(state.step);
+      renderStudio();
+    } finally { bzNavApplying = false; }
+  }
+  function bzGo(key) {
+    if (bzBackPending) return;
+    if (layoutMode === 'pc' || bzNavApplying) {
+      state.view = key === 'land' ? 'land' : 'studio';
+      state.step = key === 'studio2' ? 2 : 1;
+      document.body.dataset.view = state.view;
+      document.body.dataset.step = String(state.step);
+      renderStudio();
+      return;
+    }
+    var cur = bzCurHistKey();
+    if (key === cur) { if (bzKey() !== key) bzApplyKey(key); return; }
+    var d = bzDepth(key) - bzDepth(cur);
+    if (d > 0) { bzApplyKey(key); bzHistoryPush(key); }
+    else if (!bzHistoryGo(d, function () { bzApplyKey(key); })) bzApplyKey(key);
+  }
+  window.addEventListener('popstate', function (e) {
+    bzBackPending = false;
+    if (layoutMode === 'pc') return;
+    var k = e.state && e.state.clipkoBiz;
+    if (!k) return;
+    bzApplyKey(k);
+  });
+  function setView(v) { bzGo(v === 'studio' ? ('studio' + (state.step === 2 ? 2 : 1)) : 'land'); }
+  function goStep(n) { bzGo(state.view === 'studio' ? ((n === 2) ? 'studio2' : 'studio1') : 'land'); }
   function goLandTop() {
     state.detailOpen = false;
-    setView('land');
-    goStep(1);
+    bzGo('land');
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function onRealUpload(f) {
@@ -2514,6 +2588,8 @@ input,select{font-family:inherit;}
     pvImg.style.filter = fs;
     pvVideo.style.filter = fs;
     if (pvDemo) pvDemo.style.filter = fs;
+    var pvSoundEl = $('#pvSound');
+    if (pvSoundEl) pvSoundEl.hidden = m.kind !== 'demo';
     $$('#pvRatioSeg .hv-btn').forEach(function (b) { var on = b.dataset.ratio === state.ratio; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $$('#pvToneSeg .hv-btn').forEach(function (b) { var on = b.dataset.tone === state.tone; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var sb = $('#pvSharpBtn');
@@ -3143,8 +3219,9 @@ input,select{font-family:inherit;}
 
   /* ───────── preview play ───────── */
   $('#pvPlay').addEventListener('click', function () {
+    if (state.media.kind === 'demo' && demoSwallowClickUntil && performance.now() < demoSwallowClickUntil) { demoSwallowClickUntil = 0; return; }
     if (state.media.kind === 'demo' && pvDemo) {
-      if (pvDemo.paused) { var pd = pvDemo.play(); if (pd && pd.catch) pd.catch(function () {}); }
+      if (pvDemo.paused) { bizDemoManualPlay(); }
       else pvDemo.pause();
       return;
     }
@@ -3185,7 +3262,8 @@ input,select{font-family:inherit;}
   if (pvDemo) {
     pvDemo.addEventListener('click', function () {
       if (state.media.kind !== 'demo') return;
-      if (pvDemo.paused) { var p = pvDemo.play(); if (p && p.catch) p.catch(function () {}); }
+      if (demoSwallowClickUntil && performance.now() < demoSwallowClickUntil) { demoSwallowClickUntil = 0; return; }
+      if (pvDemo.paused) { bizDemoManualPlay(); }
       else pvDemo.pause();
     });
     pvDemo.addEventListener('play', function () {
@@ -3214,6 +3292,7 @@ input,select{font-family:inherit;}
     disarmDemoTap();
     syncDemoSound();
     if (state.demoSound && pvDemo) {
+      if (state.media.kind === 'demo' && (demoStopped || pvDemo.ended)) { demoStopped = false; demoPlays = 0; hideDemoReplay(); try { pvDemo.currentTime = 0; } catch (e1) {} }
       try { if (pvDemo.volume < 0.05) pvDemo.volume = DEMO_VOL; } catch (err0) {}
       var pp = pvDemo.play(); if (pp && pp.catch) pp.catch(function () {});
     }
@@ -3514,12 +3593,25 @@ input,select{font-family:inherit;}
   syncPcPrepare();
 
 
-  /* ───────── 데모 쇼릴 · 여운 루프 (#51656) + 소리 우선 재생(차단 시 첫 터치 언뮤트) ───────── */
+  /* ───────── 데모 쇼릴 · 최대 2회 재생 (#51656 · #51975) + 소리 우선 재생(차단 시 첫 터치 언뮤트) ───────── */
   var demoLooping = false, demoLoopTimer = null, demoFadeRaf = 0, demoAutoplayBlocked = false;
   var demoWantSound = true, demoTapArmed = false, demoTapHandler = null;
+  var demoPlays = 0, demoStopped = false, demoSwallowClickUntil = 0;
   var DEMO_HOLD_MS = 2200, DEMO_OUT_MS = 450, DEMO_IN_MS = 400, DEMO_END_FADE = 0.6, DEMO_START_FADE = 0.35;
-  /* #51817 · 쇼릴 기본 볼륨 28% — iOS Safari는 video.volume 읽기 전용(무시) · PC·안드로이드 웹에서 0.28 적용 */
-  var DEMO_VOL = 0.28;
+  /* #51904 · iOS Safari는 video.volume 읽기 전용(1.0 고정) → 물리 음량을 -22~-23 LUFS로 리먹싱한 MP4를 1.0으로 재생. 페이드 램프는 PC·안드로이드에서만 0→1.0으로 적용 */
+  var DEMO_VOL = 1.0;
+  var pvReplayBtn = $('#pvReplay');
+  function hideDemoReplay() { if (pvReplayBtn) pvReplayBtn.hidden = true; }
+  function bizDemoManualPlay() {
+    if (!pvDemo) return;
+    if (state.media.kind === 'demo' && (demoStopped || demoPlays >= 2 || pvDemo.ended)) {
+      clearTimeout(demoLoopTimer); demoLoopTimer = null; demoLooping = false; stopDemoFade();
+      demoStopped = false; demoPlays = 0; hideDemoReplay();
+      try { pvDemo.currentTime = 0; pvDemo.volume = 0; } catch (e0) {}
+      startDemoFade();
+    }
+    try { var p = pvDemo.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
   function demoVolAt(v) {
     var d = v.duration;
     if (!isFinite(d) || d <= 0.1) return 1;
@@ -3538,12 +3630,14 @@ input,select{font-family:inherit;}
   function startDemoFade() { stopDemoFade(); demoFadeRaf = requestAnimationFrame(demoFadeTick); }
   function resetDemoLoop() {
     clearTimeout(demoLoopTimer); demoLoopTimer = null; demoLooping = false; stopDemoFade();
+    demoPlays = 0; demoStopped = false; hideDemoReplay();
     if (!pvDemo) return;
     pvDemo.style.transition = 'none'; pvDemo.style.opacity = '1';
     try { pvDemo.volume = DEMO_VOL; } catch (e) {}
   }
   function startDemoPlayback() {
     var v = pvDemo; if (!v) return;
+    demoPlays = 0; demoStopped = false; hideDemoReplay();
     if (state.demoSound) {
       v.muted = false;
       try { v.volume = 0; } catch (e) {}
@@ -3576,10 +3670,11 @@ input,select{font-family:inherit;}
       if (state.media.kind !== 'demo') return;
       if (!demoWantSound) { disarmDemoTap(); return; }
       var t = e && e.target;
-      if (t && t.closest && t.closest('#pvSound')) return; /* 소리 버튼은 자체 처리 */
+      if (t && t.closest && (t.closest('#pvSound') || t.closest('#pvReplay'))) return; /* 소리 버튼·다시 보기는 자체 처리 */
       state.demoSound = true;
       try { pvDemo.muted = false; if (pvDemo.volume < 0.05) pvDemo.volume = DEMO_VOL; } catch (err) {}
       try { var pr = pvDemo.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err2) {}
+      demoSwallowClickUntil = performance.now() + 600;
       syncDemoSound();
       disarmDemoTap();
     };
@@ -3592,6 +3687,16 @@ input,select{font-family:inherit;}
   if (pvDemo) pvDemo.addEventListener('ended', function () {
     if (state.media.kind !== 'demo') return;
     stopDemoFade();
+    if (demoPlays >= 1) {
+      /* 2회차 종료 → 엔딩 로고 프레임에서 깔끔하게 정지 + ↺ 다시 보기 */
+      demoPlays = 2; demoLooping = false; demoStopped = true;
+      try { pvDemo.pause(); } catch (e) {}
+      pvDemo.style.transition = 'none'; pvDemo.style.opacity = '1';
+      try { pvDemo.volume = DEMO_VOL; } catch (e1) {}
+      if (pvReplayBtn) pvReplayBtn.hidden = false;
+      return;
+    }
+    demoPlays = 1;
     demoLooping = true;
     try { pvDemo.volume = 0; } catch (e) {}
     clearTimeout(demoLoopTimer);
@@ -3610,6 +3715,21 @@ input,select{font-family:inherit;}
         startDemoFade();
       }, DEMO_OUT_MS);
     }, DEMO_HOLD_MS);
+  });
+  if (pvReplayBtn) pvReplayBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (state.media.kind !== 'demo' || !pvDemo) return;
+    clearTimeout(demoLoopTimer); demoLoopTimer = null; demoLooping = false; stopDemoFade();
+    demoPlays = 0; demoStopped = false; hideDemoReplay();
+    pvDemo.style.transition = 'none'; pvDemo.style.opacity = '1';
+    try { pvDemo.currentTime = 0; } catch (err) {}
+    if (demoWantSound && !state.demoSound) state.demoSound = true; /* 사용자 탭 → 소리 켜기 */
+    pvDemo.muted = !state.demoSound;
+    try { pvDemo.volume = 0; } catch (err) {}
+    try { var pr = pvDemo.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err2) {}
+    disarmDemoTap();
+    syncDemoSound();
+    startDemoFade();
   });
 
   /* ───────── <1024px 모바일: 기존 컨트롤을 마법사 슬롯으로 이동 / PC로 돌아가면 원위치 ───────── */
@@ -3647,6 +3767,15 @@ input,select{font-family:inherit;}
       }
       var slot = $('#bzAiSlot');
       if (slot) moveNode($('#panelAI'), slot);
+      /* #51963 · 예시 쇼릴 칩·소리 버튼을 영상 밖 1줄 바(vcShotBar)로 이동 */
+      var sbar = $('#vcShotBar');
+      if (sbar) {
+        var vmeta = document.querySelector('.vc-meta');
+        if (vmeta) moveNode(vmeta, sbar);
+        var vsnd = $('#pvSound');
+        if (vsnd) moveNode(vsnd, sbar);
+      }
+      bzHistoryInit();
     }
     renderStudio();
   }
@@ -3714,7 +3843,13 @@ input,select{font-family:inherit;}
     var step2 = $('#bzStep2');
     if (step2) {
       var x0 = null, y0 = null;
-      step2.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      var CH_ZONE = '#bzTabs, #bzPager, #bzCap';
+      step2.addEventListener('touchstart', function (e) {
+        x0 = null;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (!e.target || !e.target.closest || !e.target.closest(CH_ZONE)) return; /* 5채널 탭 스와이프 영역만 채널 전환 (#51917) */
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
       step2.addEventListener('touchend', function (e) {
         if (x0 == null || !e.changedTouches || !e.changedTouches.length) return;
         var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
@@ -3730,6 +3865,55 @@ input,select{font-family:inherit;}
     }
   })();
 
+  /* ── #51917 · 좌우 스와이프 내비게이션 (모바일) : 왼쪽→오른쪽 = 뒤로, 오른쪽→왼쪽 = 앞으로 ── */
+  function bzSwipeExcluded(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('input, textarea, select, [contenteditable="true"], [data-no-swipe], input[type="range"], [role="slider"], .slider')) return true;
+    if (t.closest('#bzTabs, #bzPager, #bzCap')) return true; /* Step 2 5채널 탭 좌우 스와이프 영역은 스텝 이동에서 제외 */
+    var el = t;
+    while (el && el !== document.body && el.nodeType === 1) {
+      var cs = getComputedStyle(el);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 4) return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function bzSwipeBack() {
+    var openMods = $$('.modal-back').filter(function (m) { return !m.hidden; });
+    if (openMods.length) { closeModal(openMods[openMods.length - 1]); return; }
+    var lb = $('#loginBack');
+    if (lb && !lb.hidden) { closeLogin(); return; }
+    if (state.view === 'studio') {
+      if (state.detailOpen) { state.detailOpen = false; renderStudio(); return; }
+      if (state.step === 2) { bzGo('studio1'); return; }
+      bzGo('land'); return;
+    }
+  }
+  function bzSwipeForward() {
+    if (state.view !== 'studio') return;
+    if (state.step === 1) bzGo('studio2');
+  }
+  (function initBizSwipe() {
+    var sx = 0, sy = 0, tracking = false;
+    document.addEventListener('touchstart', function (e) {
+      tracking = false;
+      if (layoutMode === 'pc') return;
+      if (!e.touches || e.touches.length !== 1) return;
+      if (bzSwipeExcluded(e.target)) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (layoutMode === 'pc' || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dy) >= 48 || Math.abs(dx) < 60) return;
+      if (dx > 0) bzSwipeBack(); else bzSwipeForward();
+    }, { passive: true });
+    document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  })();
+
   /* ───────── init ───────── */
   try { if (window.ClipkoCloud) ClipkoCloud.handleRedirect(); } catch (e) {}
   fillKitForm(state.kit);
@@ -3739,6 +3923,15 @@ input,select{font-family:inherit;}
   if (pvDemo) pvDemo.loop = false;
   useDemo(false);
   applyMobileLayout();
+  bzHistoryInit();
+  /* #52040 · 이미 홈 화면 앱(PWA standalone)으로 열려 있으면 '홈 화면에 바로 추가' 섹션 숨김 */
+  try {
+    var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (isStandalone) {
+      var instSec = $('#install'); if (instSec) instSec.hidden = true;
+      $$('a[href="#install"]').forEach(function (a) { a.style.display = 'none'; });
+    }
+  } catch (e) {}
   applyCloudState();
   renderHistory();
   hydrateHistoryThumbs();
@@ -3750,7 +3943,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz17').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz18').catch(function () {});
     });
   }
 })();
