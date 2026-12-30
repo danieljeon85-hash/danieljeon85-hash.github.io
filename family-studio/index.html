@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko03">
+<html lang="ko" data-build="20261230-clipko04">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FF7A4D">
@@ -12,10 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko03">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko03">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko03">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko03">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko04">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko04">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko04">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko04">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -325,21 +326,112 @@ body.locked{overflow:hidden;}
 .ptr.busy .ptr-ic{animation:ptrspin .8s linear infinite;}
 @keyframes ptrspin{to{transform:rotate(360deg);}}
 
+/* ───────── 프라이버시 실드 · 실시간 시연 오버레이 (샘플 이미지 위 두 아이 머리 영역) ───────── */
+.ps-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.ps-shots{position:absolute;left:0;top:0;width:100%;height:100%;}
+.ps-face{position:absolute;display:block;}
+.ps-face > *{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s ease,transform .2s ease;}
+.ps-blur{border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px) saturate(1.05);backdrop-filter:blur(10px) saturate(1.05);box-shadow:0 4px 14px -4px rgba(20,27,45,.28);opacity:0;}
+.ps-sticker{opacity:0;transform:scale(.86);filter:drop-shadow(0 5px 10px rgba(20,27,45,.28));}
+.ps-mosaic{opacity:0;border-radius:20%;image-rendering:-moz-crisp-edges;image-rendering:pixelated;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 4px 12px -4px rgba(20,27,45,.3);}
+.ps-overlay.mode-blur .ps-blur{opacity:1;}
+.ps-overlay.mode-sticker .ps-sticker{opacity:1;transform:scale(1);}
+.ps-overlay.mode-mosaic .ps-mosaic{opacity:1;}
+.ps-overlay.off .ps-face > *,.ps-overlay.mode-original .ps-face > *{opacity:0;}
+.ps-overlay.custom{display:none;}
+.ps-demo-badge{position:absolute;z-index:3;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 9px;border-radius:999px;background:rgba(20,27,45,.74);color:#fff;font-size:11px;font-weight:750;letter-spacing:-.01em;max-width:calc(100% - 24px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(20,27,45,.22);transition:background .2s,color .2s;}
+.ps-demo-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#FF9A6E;flex:none;}
+.ps-demo-badge > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ps-demo-badge.warn{background:rgba(180,83,9,.86);}
+.ps-demo-badge.warn::before{background:#FFE2B8;}
+.ps-demo-badge.custom{top:12px;left:12px;right:auto;bottom:auto;background:rgba(20,27,45,.64);font-size:10.5px;}
+.ps-demo-badge.custom::before{background:#9FD3FF;}
+.ps-demo-badge.flash{animation:psbadge .34s ease;}
+@keyframes psbadge{0%{transform:scale(.9);opacity:.45;}100%{transform:scale(1);opacity:1;}}
+
+/* ───────── 헤더 로그인 버튼 ───────── */
+.top-actions{display:flex;align-items:center;gap:6px;flex:none;}
+.login-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(31,26,22,.25);transition:border-color .15s,background .15s;}
+.login-btn:hover{border-color:var(--apricot-line);background:var(--apricot-soft);}
+@media (max-width:420px){
+  .topbar{gap:8px;}
+  .log-btn{padding:0 6px 0 9px;gap:4px;font-size:11.5px;}
+  .login-btn{height:36px;padding:0 10px;font-size:12px;}
+}
+
+/* ───────── 1탭 로그인 & 법적 동의 바텀시트 (베타 체험) ───────── */
+.lback{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;background:rgba(31,26,22,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s;}
+.lback.on{opacity:1;}
+.lsheet{position:relative;width:min(480px,100%);max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#FFFBF8;border-radius:26px 26px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -24px 50px -20px rgba(31,26,22,.4);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);}
+.lback.on .lsheet{transform:none;}
+.ls-handle{width:40px;height:4px;border-radius:2px;background:#EFE2D8;margin:-8px auto 12px;}
+.ls-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F6EDE6;color:var(--muted);display:grid;place-items:center;}
+.ls-eyebrow{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--apricot-soft);border:1px solid var(--apricot-line);color:var(--apricot-deep);font-size:10px;font-weight:800;letter-spacing:.08em;}
+.ls-title{margin:8px 0 0;font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.25;color:var(--ink);}
+.ls-sub{margin:5px 0 0;font-size:12.5px;font-weight:500;line-height:1.5;color:var(--muted);letter-spacing:-.015em;}
+.ls-social{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.ls-btn{position:relative;width:100%;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:-.02em;transition:filter .15s,transform .12s;}
+.ls-btn:active{transform:scale(.985);}
+.ls-btn.kakao{background:#FEE500;color:#191600;}
+.ls-btn.kakao:hover{filter:brightness(.97);}
+.ls-btn.apple{background:#111;color:#fff;}
+.ls-btn.apple:hover{background:#000;}
+.ls-btn.google{background:#fff;color:#1F1F1F;border-color:#DADCE0;box-shadow:0 6px 14px -12px rgba(31,26,22,.35);min-height:54px;}
+.ls-btn.google:hover{border-color:#C4C7CC;}
+.ls-btn.google .ls-gtx{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;line-height:1.15;}
+.ls-btn.google .ls-gtx em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;}
+.ls-terms{margin-top:14px;padding:10px 12px 8px;border-radius:16px;background:#fff;border:1px solid var(--line);}
+.ls-terms.shake{animation:lsshake .42s ease;}
+@keyframes lsshake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(4px);}60%{transform:translateX(-3px);}80%{transform:translateX(2px);}}
+.ls-check{position:relative;display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:12px;font-weight:550;line-height:1.4;color:var(--ink-2);letter-spacing:-.015em;}
+.ls-check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.ls-check i{flex:none;width:20px;height:20px;border-radius:7px;border:1.5px solid #DCCFC4;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s;}
+.ls-check i svg{width:11px;height:11px;opacity:0;color:#fff;transition:opacity .15s;}
+.ls-check input:checked + i{background:var(--apricot);border-color:var(--apricot);}
+.ls-check input:checked + i svg{opacity:1;}
+.ls-check input:focus-visible + i{outline:2px solid var(--apricot);outline-offset:2px;}
+.ls-check span{min-width:0;}
+.ls-check em{font-style:normal;font-weight:800;color:var(--apricot-deep);margin-right:3px;}
+.ls-check small{font-size:10.5px;font-weight:500;color:var(--faint);margin-left:2px;}
+.ls-check.all{padding:2px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line-2);font-size:13.5px;font-weight:800;color:var(--ink);}
+.ls-check.all i{width:22px;height:22px;border-radius:8px;}
+.ls-terms.err .ls-check input:not(:checked) + i{border-color:#E0713B;background:#FFF1E8;}
+.ls-note{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--faint);font-weight:500;letter-spacing:-.01em;text-align:center;word-break:keep-all;}
+
+/* ───────── 0.6초 네이티브 스플래시 (세션당 1회) ───────── */
+.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFFBF8;cursor:pointer;opacity:1;transition:opacity .26s ease,visibility .26s;}
+.splash.out{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);animation:splashpop .42s ease;}
+.splash-mark img{display:block;width:100%;height:100%;object-fit:cover;}
+.splash-name{display:inline-flex;align-items:baseline;font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--ink);}
+.splash-name i{font-style:normal;color:var(--apricot);}
+.splash-tag{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--faint);}
+.no-splash .splash{display:none !important;}
+@keyframes splashpop{from{transform:scale(.92);opacity:.5;}to{transform:none;opacity:1;}}
+
 @media (min-width:980px){
   .hl-title{font-size:32px;}
   .card{padding:18px;}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+  .splash{display:none !important;}
 }
 </style>
 </head>
 <body data-mode="edit">
 
+<!-- ══════════ 0.6초 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ══════════ -->
+<div class="splash" id="splash" aria-hidden="true">
+  <span class="splash-mark"><img src="icons/icon-192.png?v=20261230clipko04" alt="" width="64" height="64"></span>
+  <span class="splash-name">Clipko<i>.</i></span>
+  <span class="splash-tag">FAMILY</span>
+</div>
+
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko03" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko04" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -349,10 +441,13 @@ body.locked{overflow:hidden;}
       <span class="brand-sub">원클릭 AI 영상 스튜디오</span>
     </span>
   </div>
+  <div class="top-actions">
   <button class="log-btn" id="logBtn" type="button" aria-label="올리기 요청 기록 열기">
     <svg class="ic" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h11M4.5 10h11M4.5 14.5h7"/></svg>
     요청 기록 <span class="log-count" id="logCount">0</span>
   </button>
+  <button class="login-btn" id="loginBtn" type="button" aria-haspopup="dialog" aria-controls="loginBack">로그인</button>
+  </div>
 </header>
 
 <main class="shell">
@@ -393,6 +488,22 @@ body.locked{overflow:hidden;}
         <div class="frame" id="frame">
           <img id="mediaImg" src="assets/sample-snow.webp" alt="눈 내린 마당에서 눈싸움하는 두 아이" decoding="async" fetchpriority="high">
           <video id="mediaVideo" playsinline muted loop preload="metadata" hidden></video>
+          <!-- 프라이버시 실드 · 실시간 시연 오버레이 (sample-snow 두 아이 머리 영역 · JS가 cover 좌표로 정렬) -->
+          <div class="ps-overlay mode-blur" id="psOverlay" aria-hidden="true">
+            <div class="ps-shots" id="psShots">
+              <span class="ps-face">
+                <span class="ps-blur"></span>
+                <svg class="ps-sticker" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFF8F3"/><circle cx="32" cy="32" r="30" fill="none" stroke="#FFB088" stroke-width="2.4"/><circle cx="23.5" cy="26.5" r="3.2" fill="#FF7A4D"/><circle cx="40.5" cy="26.5" r="3.2" fill="#FF7A4D"/><path d="M21.5 38c2.7 4.3 6.2 6.4 10.5 6.4s7.8-2.1 10.5-6.4" fill="none" stroke="#FF7A4D" stroke-width="3.4" stroke-linecap="round"/><circle cx="16.8" cy="34.5" r="2.6" fill="#FFC9B2"/><circle cx="47.2" cy="34.5" r="2.6" fill="#FFC9B2"/></svg>
+                <canvas class="ps-mosaic" width="9" height="9"></canvas>
+              </span>
+              <span class="ps-face">
+                <span class="ps-blur"></span>
+                <svg class="ps-sticker" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FF7A4D"/><circle cx="32" cy="32" r="29" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><path d="M32 45.8c-1.2-.9-11.8-7.4-11.8-15 0-4 3.1-7 6.9-7 1.9 0 3.6.9 4.9 2.5 1.3-1.6 3-2.5 4.9-2.5 3.8 0 6.9 3 6.9 7 0 7.6-10.6 14.1-11.8 15z" fill="#FFF8F3"/><circle cx="23.5" cy="25" r="2" fill="#FFD9C8"/></svg>
+                <canvas class="ps-mosaic" width="9" height="9"></canvas>
+              </span>
+            </div>
+          </div>
+          <span class="ps-demo-badge" id="psDemoBadge"><span id="psDemoBadgeTx">시연 · 블러 적용</span></span>
           <span class="sample-tag" id="sampleTag">샘플 미리보기</span>
           <span class="chip dur" id="durChip">0:24</span>
           <span class="chip priv" id="privChip">
@@ -679,6 +790,45 @@ body.locked{overflow:hidden;}
       <button class="clear-all" id="clearAll" type="button">전체 비우기</button>
     </div>
   </aside>
+</div>
+
+<!-- ══════════ 1탭 로그인 & 법적 동의 바텀시트 (베타 체험) ══════════ -->
+<div class="lback" id="loginBack" hidden>
+  <div class="lsheet" id="loginSheet" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="ls-handle" aria-hidden="true"></div>
+    <button class="ls-x" id="loginClose" type="button" aria-label="로그인 창 닫기">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>
+    </button>
+    <span class="ls-eyebrow">CLIPKO 계정</span>
+    <h2 class="ls-title" id="loginTitle">1탭으로 시작하기</h2>
+    <p class="ls-sub">로그인하기 전에 법적 동의만 먼저 확인해 주세요. 동의는 언제든 바꿀 수 있어요.</p>
+
+    <div class="ls-social">
+      <button class="ls-btn kakao" type="button" data-provider="카카오">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 4C7.6 4 4 6.8 4 10.3c0 2.2 1.4 4.1 3.6 5.3l-.9 3.2c-.1.3.2.5.5.3l3.7-2.4c.4.1.7.1 1.1.1 4.4 0 8-2.8 8-6.4S16.4 4 12 4z"/></svg>
+        <span>카카오로 계속하기</span>
+      </button>
+      <button class="ls-btn apple" type="button" data-provider="Apple">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.3-.9-2.3-3.6zM14.3 5.9c.6-.7 1-1.8.9-2.9-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.6-1.2z"/></svg>
+        <span>Apple로 계속하기</span>
+      </button>
+      <button class="ls-btn google" type="button" data-provider="Google">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4c-.2 1.2-1 2.3-2.1 3v2.5h3.4c2-1.8 2.9-4.5 2.9-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.4-2.5c-.9.6-2.1 1-3.3 1-2.6 0-4.8-1.7-5.6-4.1H2.9v2.6C4.6 19.8 8 22 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H2.9C2.1 8.9 1.7 10.4 1.7 12s.4 3.1 1.2 4.6L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8 2 4.6 4.2 2.9 7.4L6.4 10c.8-2.4 3-4 5.6-4z"/></svg>
+        <span class="ls-gtx"><b>Google로 계속하기</b><em>구글 드라이브 자동 연동 포함</em></span>
+      </button>
+    </div>
+
+    <div class="ls-terms" id="lsTerms">
+      <label class="ls-check all"><input type="checkbox" id="lsAll"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>전체 동의</span></label>
+      <label class="ls-check"><input type="checkbox" data-req="1" id="lsT1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><em>[필수]</em> 이용약관 및 <b>만 14세 이상</b> 확인</span></label>
+      <label class="ls-check"><input type="checkbox" data-req="1" id="lsT2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><em>[필수]</em> 개인정보 수집·이용 동의 <small>(최소 항목)</small></span></label>
+      <label class="ls-check"><input type="checkbox" data-req="1" id="lsT3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><em>[필수]</em> AI 생성·편집 고지 확인 <small>(AI 기본법 §31)</small></span></label>
+      <label class="ls-check"><input type="checkbox" data-opt="1" id="lsT4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><em>[선택]</em> 마케팅 정보 수신 동의 <small>(미동의해도 OK)</small></span></label>
+      <label class="ls-check"><input type="checkbox" data-opt="1" id="lsT5"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><em>[선택]</em> 개인 SNS 취향·관심사 분석 <small>(켰을 때만 반영)</small></span></label>
+    </div>
+
+    <p class="ls-note">베타 체험 화면입니다 — 실제 계정 연동은 정식 출시 시 활성화됩니다 · 언제든 1탭 회원 탈퇴(데이터 즉시 삭제)</p>
+  </div>
 </div>
 
 <!-- ══════════ PULL-TO-REFRESH · 당겨서 새로고침 (홈 화면 PWA) ══════════ -->
@@ -999,6 +1149,8 @@ const els = {
   captionText: $('#captionText'), copyCaption: $('#copyCaption'),
   visFamily: $('#visFamily'), visPublic: $('#visPublic'), visExcept: $('#visExcept'), visHint: $('#visHint'), channelPills: $('#channelPills'), channelHint: $('#channelHint'),
   pickBtn: $('#pickBtn'), pshieldCard: $('#pshieldCard'), psBadge: $('#psBadge'), psToggle: $('#psToggle'), psSeg: $('#psSeg'), psHint: $('#psHint'),
+  frame: $('#frame'), psOverlay: $('#psOverlay'), psShots: $('#psShots'), psDemoBadge: $('#psDemoBadge'), psDemoBadgeTx: $('#psDemoBadgeTx'),
+  loginBtn: $('#loginBtn'), loginBack: $('#loginBack'), loginClose: $('#loginClose'), lsTerms: $('#lsTerms'), lsAll: $('#lsAll'),
   saveBtn: $('#saveBtn'), copyBtn: $('#copyBtn'), shareBtn: $('#shareBtn'),
   stageEdit: $('#stageEdit'), stageAi: $('#stageAi'), editPanel: $('#editPanel'), aiPanel: $('#aiPanel'),
   tabEdit: $('#tabEdit'), tabAi: $('#tabAi'),
@@ -1150,6 +1302,11 @@ function renderStageEdit() {
   const ch = channelHintText();
   els.channelHint.textContent = ch.text;
   els.channelHint.classList.toggle('warn', ch.warn);
+
+  // 프라이버시 실드 · 실시간 시연 오버레이 (sample-snow 위 · 업로드 파일이면 자동 인식 안내)
+  applyPriv();
+  layoutShield();
+  if (state.media.kind === 'sample') drawShieldMosaic();
 }
 
 function renderEdit(opts) {
@@ -1253,8 +1410,50 @@ els.visExcept.addEventListener('click', () => {
   toast('가족 빼고로 바꿨어요 · 가족에게는 보이지 않고 지인·이웃에게만 공유돼요');
 });
 
-/* ───────────────────────── 프라이버시 실드 · 프론트 체험 토글 ───────────────────────── */
-function applyPriv() {
+/* ───────────────────────── 프라이버시 실드 · 프론트 체험 토글 + 실시간 시연 오버레이 ───────────────────────── */
+/* sample-snow.webp(1200×675) 두 아이 머리 영역 — 그리드로 실측한 px 좌표 */
+const SHIELD_SRC = { w: 1200, h: 675 };
+const SHIELD_FACES = [
+  { x: 508, y: 217, w: 86, h: 86 },
+  { x: 702, y: 283, w: 88, h: 88 }
+];
+function placeShieldFaces() {
+  if (!els.psOverlay) return;
+  $$('.ps-face', els.psOverlay).forEach((el, i) => {
+    const f = SHIELD_FACES[i]; if (!f) return;
+    el.style.left = (f.x / SHIELD_SRC.w * 100) + '%';
+    el.style.top = (f.y / SHIELD_SRC.h * 100) + '%';
+    el.style.width = (f.w / SHIELD_SRC.w * 100) + '%';
+    el.style.height = (f.h / SHIELD_SRC.h * 100) + '%';
+  });
+}
+/* frame img 는 object-fit:cover(중앙 정렬) — 같은 cover 배율로 .ps-shots 레이어를 덮어 % 좌표를 일치시킨다 */
+function layoutShield() {
+  if (!els.psShots || !els.frame) return;
+  const fw = els.frame.clientWidth, fh = els.frame.clientHeight;
+  if (!fw || !fh) return;
+  const s = Math.max(fw / SHIELD_SRC.w, fh / SHIELD_SRC.h);
+  const w = SHIELD_SRC.w * s, h = SHIELD_SRC.h * s;
+  els.psShots.style.width = w + 'px';
+  els.psShots.style.height = h + 'px';
+  els.psShots.style.left = ((fw - w) / 2) + 'px';
+  els.psShots.style.top = ((fh - h) / 2) + 'px';
+}
+/* 진짜 픽셀 모자이크 — 얼굴 크롭을 9×9 캔버스로 줄여 CSS pixelated 로 확대 */
+function drawShieldMosaic() {
+  if (!els.psOverlay || state.media.kind !== 'sample') return;
+  const img = els.img;
+  if (!img || !img.complete || !img.naturalWidth) return;
+  $$('.ps-mosaic', els.psOverlay).forEach((cv, i) => {
+    const f = SHIELD_FACES[i]; if (!f) return;
+    const ctx = cv.getContext('2d'); if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+  });
+}
+function applyPriv(flash) {
   const on = state.priv.on, mode = state.priv.mode;
   if (!els.pshieldCard) return;
   els.pshieldCard.classList.toggle('off', !on);
@@ -1269,19 +1468,47 @@ function applyPriv() {
   els.psSeg.classList.toggle('dim', !on);
   els.psHint.textContent = on ? PRIV_HINT[mode] : PRIV_HINT_OFF;
   els.psHint.classList.toggle('warn', !on || mode === 'original');
+
+  // 실시간 시연 오버레이 — 샘플(sample-snow)에서만, 업로드 파일은 자동 인식 안내 배지로 전환
+  if (els.psOverlay && els.psDemoBadge) {
+    const custom = state.media.kind !== 'sample';
+    els.psOverlay.classList.remove('mode-blur', 'mode-sticker', 'mode-mosaic', 'mode-original', 'off', 'custom');
+    if (custom) els.psOverlay.classList.add('custom');
+    else if (!on) els.psOverlay.classList.add('off');
+    else els.psOverlay.classList.add('mode-' + mode);
+
+    els.psDemoBadge.classList.toggle('custom', custom);
+    els.psDemoBadge.classList.toggle('warn', !custom && (!on || mode === 'original'));
+    const tx = custom ? '실제 업로드 영상에서는 자동 인식 후 적용돼요'
+      : (!on || mode === 'original') ? '원본 표시'
+      : '시연 · ' + PRIV_SHORT[mode] + ' 적용';
+    if (els.psDemoBadgeTx && els.psDemoBadgeTx.textContent !== tx) els.psDemoBadgeTx.textContent = tx;
+    if (flash) {
+      els.psDemoBadge.classList.remove('flash');
+      void els.psDemoBadge.offsetWidth;
+      els.psDemoBadge.classList.add('flash');
+    }
+  }
 }
 els.psToggle.addEventListener('click', () => {
   state.priv.on = !state.priv.on;
-  applyPriv();
+  applyPriv(true);
   toast(state.priv.on ? '프라이버시 실드 ON · 동의 없는 타인 얼굴 자동 가림을 켰어요' : '프라이버시 실드 OFF · 발행 전 타인 얼굴 노출을 꼭 확인하세요');
 });
 els.psSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.ps-btn'); if (!b) return;
   state.priv.mode = b.dataset.pmode;
   if (!state.priv.on) state.priv.on = true;
-  applyPriv();
+  applyPriv(true);
   toast(PRIV_SHORT[state.priv.mode] + ' 모드로 바꿨어요');
 });
+if (els.img) {
+  els.img.addEventListener('load', () => { drawShieldMosaic(); layoutShield(); });
+}
+window.addEventListener('resize', layoutShield);
+if (window.ResizeObserver && els.frame) {
+  try { new ResizeObserver(layoutShield).observe(els.frame); } catch (e) {}
+}
 els.pickBtn.addEventListener('click', () => els.fileInput.click());
 els.modalOk.addEventListener('click', () => { state.vis = 'public'; closeModal(); renderStageEdit(); toast('모두 공개로 바꿨어요. 언제든 가족만 보기로 되돌릴 수 있어요.'); });
 els.modalCancel.addEventListener('click', closeModal);
@@ -1648,6 +1875,7 @@ els.tabAi.addEventListener('click', () => setMode('ai'));
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!els.modalBack.hidden) closeModal();
+  else if (els.loginBack && !els.loginBack.hidden) closeLogin();
   else if (!els.drawerBack.hidden) closeDrawer();
 });
 
@@ -1728,20 +1956,92 @@ document.addEventListener('touchcancel', function () {
   if (ptr.active && !ptr.busy) ptrReset();
 }, { passive: true });
 
+/* ───────────────────────── 0.6초 스플래시 (세션당 1회 · 클릭 시 즉시 스킵) ───────────────────────── */
+(function initSplash() {
+  const sp = $('#splash');
+  if (!sp) return;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let seen = false;
+  try { seen = sessionStorage.getItem('clipko.splash.v1') === '1'; } catch (e) {}
+  if (seen || reduce) { if (sp.parentNode) sp.parentNode.removeChild(sp); return; }
+  try { sessionStorage.setItem('clipko.splash.v1', '1'); } catch (e) {}
+  let done = false;
+  const hide = () => {
+    if (done) return; done = true;
+    sp.classList.add('out');
+    setTimeout(() => { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 300);
+  };
+  const t = setTimeout(hide, 600);
+  sp.addEventListener('click', () => { clearTimeout(t); hide(); });
+})();
+
+/* ───────────────────────── 1탭 로그인 & 법적 동의 바텀시트 (베타 체험) ───────────────────────── */
+function syncLoginTerms() {
+  if (!els.loginBack) return;
+  const chks = $$('.ls-check input:not(#lsAll)', els.loginBack);
+  const req = $$('.ls-check input[data-req]', els.loginBack);
+  if (els.lsAll) els.lsAll.checked = chks.length > 0 && chks.every((c) => c.checked);
+  if (els.lsTerms && req.every((c) => c.checked)) els.lsTerms.classList.remove('err');
+}
+function openLogin() {
+  if (!els.loginBack) return;
+  els.loginBack.hidden = false;
+  requestAnimationFrame(() => els.loginBack.classList.add('on'));
+  document.body.classList.add('locked');
+}
+function closeLogin() {
+  if (!els.loginBack || els.loginBack.hidden) return;
+  els.loginBack.classList.remove('on');
+  document.body.classList.remove('locked');
+  setTimeout(() => { els.loginBack.hidden = true; }, 220);
+}
+if (els.loginBtn && els.loginBack) {
+  els.loginBtn.addEventListener('click', openLogin);
+  els.loginClose.addEventListener('click', closeLogin);
+  els.loginBack.addEventListener('click', (e) => { if (e.target === els.loginBack) closeLogin(); });
+  if (els.lsAll) els.lsAll.addEventListener('change', () => {
+    $$('.ls-check input:not(#lsAll)', els.loginBack).forEach((c) => { c.checked = els.lsAll.checked; });
+    syncLoginTerms();
+  });
+  els.loginBack.addEventListener('change', (e) => {
+    const c = e.target;
+    if (!c || !c.matches || !c.matches('.ls-check input:not(#lsAll)')) return;
+    if (els.lsTerms) els.lsTerms.classList.remove('err');
+    syncLoginTerms();
+  });
+  $$('.ls-social .ls-btn', els.loginBack).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const req = $$('.ls-check input[data-req]', els.loginBack);
+      const missing = req.filter((c) => !c.checked).length;
+      if (missing) {
+        els.lsTerms.classList.remove('shake', 'err');
+        void els.lsTerms.offsetWidth;
+        els.lsTerms.classList.add('shake', 'err');
+        toast('필수 동의 ' + missing + '개를 먼저 체크해 주세요');
+        setTimeout(() => els.lsTerms.classList.remove('shake'), 460);
+        return;
+      }
+      toast(btn.dataset.provider + ' 1탭 로그인 체험 · 베타라 실제 계정 연동은 정식 출시 때 열려요');
+    });
+  });
+}
+
 /* ───────────────────────── init ───────────────────────── */
 const today = new Date();
 els.hlDate.textContent = fmtDate(today);
 els.aiDate.textContent = fmtDate(today);
 loadLog();
 renderLog();
+placeShieldFaces();
 applyPriv();
 renderEdit();
 renderStageAi();
 setMode('edit');
+layoutShield();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko03').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko04').catch(() => {});
   });
 }
 })();

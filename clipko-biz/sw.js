@@ -1,12 +1,13 @@
 /* Clipko Biz · B2B 마케팅 자동완성 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-biz-20261230biz07';
-const Q = '?v=20261230biz07';
+const V = 'clipko-biz-20261230biz08';
+const Q = '?v=20261230biz08';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'assets/brand-b1-icon.png' + Q,
   'assets/hero-winter-latte.jpg',
+  'assets/shield-demo.jpg',
   'assets/fonts/SUIT-Variable.woff2',
   'assets/fonts/InstrumentSerif-Italic.woff2',
   'assets/fonts/InstrumentSerif-Regular.woff2',
