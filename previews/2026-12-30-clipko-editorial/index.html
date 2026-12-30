@@ -48,7 +48,7 @@ img{display:block;}
 .tabs{flex:none;display:flex;gap:6px;padding:4px 22px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line);}
 .tabs::-webkit-scrollbar{display:none;}
 .tab{flex:none;white-space:nowrap;height:36px;padding:0 14px 0 8px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s;}
-.tab i{font-style:normal;font-family:var(--sg);font-weight:600;font-size:10.5px;letter-spacing:.06em;width:22px;height:22px;border-radius:999px;background:var(--line2);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);transition:background .15s,color .15s;}
+.tab i{font-style:normal;font-family:var(--sg);font-weight:600;font-size:10.5px;letter-spacing:.02em;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--line2);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);transition:background .15s,color .15s;white-space:nowrap;}
 .tab:hover{background:var(--line2);color:var(--ink);}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff;}
 .tab[aria-selected="true"] i{background:rgba(255,255,255,.16);color:#fff;}
@@ -210,9 +210,9 @@ main{flex:1;min-height:0;position:relative;display:flex;}
 
 <nav class="tabs" role="tablist" aria-label="시안 선택">
   <button class="tab" role="tab" data-tab="compare" aria-selected="true"><i>00</i>한눈에 비교</button>
-  <button class="tab" role="tab" data-tab="a" aria-selected="false"><i>A</i>29CM × Studio Minimal</button>
-  <button class="tab" role="tab" data-tab="b" aria-selected="false"><i>B</i>Apple × Leica</button>
-  <button class="tab" role="tab" data-tab="c" aria-selected="false"><i>C</i>Teenage Engineering × Kinfolk</button>
+  <button class="tab" role="tab" data-tab="a" aria-selected="false"><i>A안</i>29CM × Studio Minimal</button>
+  <button class="tab" role="tab" data-tab="b" aria-selected="false"><i>B안</i>Apple × Leica</button>
+  <button class="tab" role="tab" data-tab="c" aria-selected="false"><i>C안</i>Teenage Engineering × Kinfolk</button>
 </nav>
 
 <main>
@@ -220,7 +220,7 @@ main{flex:1;min-height:0;position:relative;display:flex;}
   <section class="pane compare on" data-pane="compare" role="tabpanel">
     <div class="band">
       <div class="band-l">
-        <p class="k">WHAT WE REMOVED</p>
+        <p class="k">무엇을 덜어냈는지 — WHAT WE REMOVED</p>
         <h1>감성은 남기고, 복잡도는 <em>−60%</em>.</h1>
         <p class="lead">지금 Clipko Biz 랜딩(섹션 6 · 비교표 6행 · 카드 9개 · 헤더 링크 4개)을 같은 메시지 그대로 세 가지 결로 다시 지었습니다. 어느 안이든, 한 화면에 시선은 하나입니다.</p>
       </div>
