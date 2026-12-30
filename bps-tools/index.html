@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-color01">
+<html lang="ko" data-build="20261230-bpspolish01" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,15 +8,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 데스크</title>
+<script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='soft'?'soft':'classic');}catch(e){document.documentElement.setAttribute('data-theme','classic');}})();</script>
 <meta name="description" content="인천 BPS 내 재고 관리·데일리 재고표, 간이 취득세·리스/할부 견적서, 리스 일할 비용·부가세 체크 매입 마진 계산기. 입력한 정보는 본인 기기에만 저장됩니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261229clean02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229ref01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229ref01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229ref01">
+<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -723,6 +724,215 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 .appbar-in .local-pill{ margin-left:auto; }
 .appbar-in .gs-btn{ margin-left:2px; }
 </style>
+<style id="bpspolish-common-20261230">
+html.ps-lock, html.ps-lock body{ overflow:hidden !important; }
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 슬림 상단바 · 홈 화면 추가 시트 · 프로필/로그인 모달
+   (bps-exec · bps-tools 공통 UI 껍데기 — 색은 테마 변수와 무관하게 자체 완결)
+   ═════════════════════════════════════════════════════════════════════════ */
+.ps-back{position:fixed;inset:0;z-index:5200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(7,20,38,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .18s ease;padding:0}
+.ps-back.on{opacity:1}
+.ps-back[hidden]{display:none !important}
+.ps-sheet{position:relative;width:min(460px,100%);max-height:91vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#FFFFFF;color:#0F172A;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 50px -18px rgba(7,20,38,.5);transform:translateY(16px);transition:transform .2s ease;
+  font-family:'Pretendard','Inter Tight',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em}
+.ps-back.on .ps-sheet{transform:none}
+@media(min-width:640px){
+  .ps-back{align-items:center;padding:20px}
+  .ps-sheet{border-radius:22px;padding-bottom:22px}
+}
+.ps-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:#F1F5F9;color:#475569;font-size:18px;line-height:1;cursor:pointer;border:0}
+.ps-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#B0672F}
+.ps-eyebrow i{width:6px;height:6px;border-radius:50%;background:#C0763F;display:block}
+.ps-sheet h3{margin:7px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;color:#0B1F3A;line-height:1.25}
+.ps-sub{margin:7px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#475569;word-break:keep-all}
+.ps-step{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding:11px 13px;border-radius:13px;
+  background:#F8FAFC;border:1px solid #E5E7EB}
+.ps-step b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#0B1F3A}
+.ps-step b i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#C0763F;color:#fff;
+  font-style:normal;font-size:10.5px;font-weight:800;flex:none}
+.ps-step span{font-size:12.5px;font-weight:600;color:#334155;line-height:1.55;padding-left:25px}
+.ps-step em{font-style:normal;font-weight:800;color:#0B1F3A;background:#FBF1E8;border-radius:5px;padding:1px 4px}
+.ps-ok{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:14px;border:0;border-radius:13px;
+  background:#0B1F3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.ps-ok:active{transform:scale(.99)}
+.ps-fine{margin:9px 0 0;text-align:center;font-size:10.5px;font-weight:600;color:#94A3B8;line-height:1.45}
+
+/* ── 프로필 · 로그인 모달 ── */
+.lg-prof{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 13px;border-radius:15px;
+  background:linear-gradient(135deg,#FBF4EE 0%,#F6F7F9 100%);border:1px solid #F0E2D5}
+.lg-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:15px;font-weight:800;
+  background:linear-gradient(150deg,#D08A55,#8F5426);box-shadow:0 6px 14px -8px rgba(143,84,38,.7)}
+.lg-pinfo{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lg-pinfo b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#0B1F3A}
+.lg-pinfo span{font-size:11.5px;font-weight:650;color:#64748B}
+.lg-methods{display:grid;grid-template-columns:1fr;gap:7px;margin-top:13px}
+.lg-m{display:flex;align-items:center;gap:9px;width:100%;height:46px;padding:0 12px;border-radius:13px;border:1px solid #E5E7EB;
+  background:#fff;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .1s}
+.lg-m:active{transform:scale(.99)}
+.lg-m .lg-mi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;flex:none}
+.lg-m b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.lg-m span{margin-left:auto;font-size:10.5px;font-weight:800;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:3px 8px}
+.lg-m.kakao{border-color:#F7E0A8;background:#FFFBEA}
+.lg-m.kakao .lg-mi{background:#FEE500;color:#3C1E1E}
+.lg-m.google .lg-mi{background:#EAF2FD;color:#1A73E8}
+.lg-m.magic .lg-mi{background:#FBF1E8;color:#B0672F}
+.lg-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#F8FAFC;border:1px dashed #D8DEE8;
+  font-size:11.5px;font-weight:650;line-height:1.5;color:#475569;word-break:keep-all}
+.lg-note.err{border-style:solid;border-color:#F5C9C4;background:#FEF4F3;color:#B42318}
+.lg-edit{margin-top:13px;padding-top:12px;border-top:1px solid #EEF1F5}
+.lg-edit-h{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#94A3B8}
+.lg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.lg-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lg-f span{font-size:11px;font-weight:700;color:#64748B}
+.lg-f input{width:100%;min-width:0;height:40px;padding:0 11px;border-radius:11px;border:1px solid #DDE3EB;background:#fff;font-size:13px;font-weight:650;color:#111827;font-family:inherit}
+.lg-f input:focus{outline:2px solid #C0763F;outline-offset:1px;border-color:#C0763F}
+.lg-save{margin-top:9px;width:100%;height:40px;border-radius:11px;border:1px solid #DDE3EB;background:#fff;
+  font-size:12.5px;font-weight:800;color:#0B1F3A;cursor:pointer;font-family:inherit}
+.lg-save:active{transform:scale(.99)}
+.toast-ps{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  z-index:5400;background:#0B1F3A;color:#fff;padding:10px 15px;border-radius:12px;font-size:12.5px;font-weight:700;
+  box-shadow:0 12px 30px -12px rgba(11,31,58,.6);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.toast-ps.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{ .ps-back,.toast-ps{display:none !important} }
+
+</style>
+<style id="bpspolish-tools-20261230">
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 인천 BPS 데스크 (/bps-tools/)
+   상단 슬림 도구모음(테마·홈 화면 추가·미니 프로필) · 2테마 · 사용 가이드
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. 상단 도구모음 ─────────────────────────────────────────── */
+.appbar-in{ gap:6px !important; }
+.appbar-in .brand{ margin-right:auto; min-width:0; }
+.xb-r{ display:flex; align-items:center; gap:5px; min-width:0; flex:none; }
+.xb-pill{ display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); font-size:11.5px; font-weight:750; letter-spacing:-.01em; white-space:nowrap; flex:none;
+  text-decoration:none; cursor:pointer; transition:background .15s, border-color .15s, transform .1s; }
+.xb-pill:active{ transform:scale(.97); }
+.xb-pill b{ font-weight:800; }
+.xb-theme .th-sep{ display:none; }
+.xb-theme #themeShort{ display:none; }
+.xb-theme #themeLong{ display:inline; }
+.xb-install{ background:#0B1F3A; border-color:#0B1F3A; color:#fff; }
+.xb-install:hover{ background:#122B4F; }
+.xb-prof{ display:inline-flex; align-items:center; gap:5px; height:32px; padding:0 10px 0 3px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; flex:none; min-width:0; cursor:pointer; }
+.xb-av{ width:26px; height:26px; border-radius:50%; background:linear-gradient(150deg,#D08A55,#8F5426); color:#fff;
+  display:grid; place-items:center; font-size:10.5px; font-weight:800; flex:none; }
+.xb-pn{ font-size:11.5px; font-weight:750; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; }
+.appbar-in .gs-btn{ width:32px; height:32px; }
+@media (max-width:900px){
+  .appbar .local-pill{ display:none; }
+}
+@media (max-width:640px){
+  .appbar{ padding:calc(env(safe-area-inset-top) + 7px) 12px 6px; }
+  .appbar-in{ gap:4px !important; }
+  .brand-name{ font-size:13px; }
+  .xb-r{ gap:4px; }
+  .xb-pill{ height:29px; padding:0 7px; font-size:10.5px; gap:3px; }
+  .xb-pill .th-long{ display:none !important; }
+  .xb-theme #themeShort{ display:inline; }
+  .xb-prof{ height:29px; padding:0 8px 0 3px; gap:4px; }
+  .xb-av{ width:23px; height:23px; font-size:10px; }
+  .xb-pn{ font-size:10.5px; max-width:62px; }
+  .appbar-in .gs-btn{ width:29px; height:29px; }
+  .appbar-in .gs-btn svg{ width:15px; height:15px; }
+}
+@media (max-width:430px){
+  .brand-copy{ display:none; }
+}
+@media (max-width:360px){
+  .xb-install b{ display:none; }
+  .xb-pn{ max-width:48px; }
+}
+
+/* ── 1. [? 사용 가이드 ▾] — 접힘 기본 · 5단계 비주얼 흐름 ───────── */
+.ug{ margin-top:2px; border:1px solid var(--line); border-radius:18px; background:var(--white); box-shadow:var(--shadow); overflow:hidden; }
+.ug > summary{ list-style:none; display:flex; align-items:center; gap:8px; min-height:52px; padding:10px 16px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; user-select:none; }
+.ug > summary::-webkit-details-marker{ display:none; }
+.ug > summary:hover{ background:var(--surface); }
+.ug-q{ width:26px; height:26px; border-radius:9px; display:grid; place-items:center; background:#FBF1E8; color:#A2622F;
+  font-family:'Inter Tight','Pretendard'; font-size:13px; font-weight:800; flex:none; }
+.ug-t{ font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+.ug-sub{ font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.ug-chev{ margin-left:auto; width:18px; height:18px; color:var(--muted); transition:transform .2s ease; flex:none; }
+.ug[open] .ug-chev{ transform:rotate(180deg); }
+.ug-body{ padding:2px 16px 16px; border-top:1px solid var(--line-soft); margin-top:0; padding-top:12px; }
+.ug-lead{ font-size:12px; font-weight:600; color:var(--sub); line-height:1.5; }
+.ug-flow{ display:flex; align-items:stretch; gap:5px; margin-top:10px; list-style:none; padding:0; }
+.ug-step{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:3px; padding:11px 10px 12px; border-radius:13px;
+  border:1px solid var(--line); background:var(--surface); position:relative; }
+.ug-n{ font-family:'Inter Tight','Pretendard'; font-size:10px; font-weight:800; letter-spacing:.08em; color:#A2622F; }
+.ug-ic{ width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:#FBF1E8; color:#A2622F; margin:2px 0 2px; }
+.ug-ic .ico{ width:16px; height:16px; }
+.ug-step b{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3; word-break:keep-all; }
+.ug-d{ font-size:10.5px; font-weight:550; color:var(--sub); line-height:1.45; word-break:keep-all; }
+.ug-arrow{ flex:none; align-self:center; font-family:'Inter Tight','Pretendard'; font-size:15px; font-weight:800; color:#C0763F; opacity:.9; }
+@media (max-width:820px){
+  .ug-flow{ flex-direction:column; gap:3px; }
+  .ug-step{ flex:none; flex-direction:row; flex-wrap:wrap; align-items:center; gap:2px 9px; padding:9px 11px; }
+  .ug-ic{ margin:0; flex:none; }
+  .ug-step b{ flex:1; }
+  .ug-n{ position:absolute; right:11px; top:9px; }
+  .ug-d{ flex:1 1 100%; padding-left:39px; }
+  .ug-arrow{ transform:rotate(90deg); font-size:12px; margin:-2px 0; }
+}
+@media (max-width:640px){
+  .ug{ border-radius:15px; }
+  .ug > summary{ min-height:48px; padding:9px 12px; }
+  .ug-body{ padding:10px 12px 12px; }
+}
+
+/* ── 2. 테마 — 클래식 BPS(default) 은 현행 유지 ─────────────────── */
+
+/* ── 3. 테마 — 소프트 라이트: #F7F8FA + #FFFFFF + #E5E7EB + 코퍼 ── */
+html[data-theme="soft"]{
+  --navy:#1F2937; --navy-2:#111827;
+  --cobalt:#C0763F; --cobalt-ink:#A2622F; --cobalt-weak:#FBF1E8; --cobalt-line:#EDD6C2;
+  --white:#FFFFFF; --gray:#F7F8FA; --gray-2:#F1F2F5; --surface:#FAFAFB;
+  --line:#E5E7EB; --line-soft:#F0F1F4;
+  --ink:#111827; --sub:#4B5563; --muted:#6B7280; --faint:#9CA3AF;
+  --shadow:0 1px 2px rgba(17,24,39,.03), 0 10px 24px -22px rgba(17,24,39,.16);
+  --shadow-lift:0 2px 4px rgba(17,24,39,.04), 0 16px 30px -24px rgba(17,24,39,.22);
+  --cta-sh:0 12px 22px -16px rgba(192,118,63,.5);
+}
+html[data-theme="soft"] body, html[data-theme="soft"] html{ background:#F7F8FA; }
+html[data-theme="soft"] .top{ background:rgba(255,255,255,.94); }
+html[data-theme="soft"] .brand-mark{ background:linear-gradient(150deg,#D08A55 0%,#A9632F 100%); box-shadow:inset 0 -5px 10px rgba(0,0,0,.18); }
+html[data-theme="soft"] .nav-btn[aria-current="page"]{ background:linear-gradient(135deg,#C98654 0%,#A9632F 100%); box-shadow:0 5px 12px -8px rgba(169,99,47,.55); }
+html[data-theme="soft"] .xb-install{ background:#C0763F; border-color:#C0763F; }
+html[data-theme="soft"] .xb-install:hover{ background:#A9632F; }
+html[data-theme="soft"] .portal-card.sell{ --acc:#C0763F; --tint:#FBF1E8; --acc-ink:#A2622F; --chip-bg:#FBF1E8; --chip-bd:#EDD6C2; --chip-fg:#A2622F; }
+html[data-theme="soft"] .card.tone-blue{ --acc:#C0763F; --tint:#FBF1E8; --acc-ink:#A2622F; }
+html[data-theme="soft"] .filter-pill[aria-pressed="true"]{ background:linear-gradient(135deg,#C98654 0%,#A9632F 100%); border-color:#A9632F; }
+html[data-theme="soft"] .hero{ box-shadow:0 22px 46px -34px rgba(169,99,47,.55); }
+html[data-theme="soft"] .hero-shade{ background:
+  linear-gradient(90deg, rgba(52,28,12,.86) 0%, rgba(86,48,22,.60) 37%, rgba(120,70,34,.20) 71%, rgba(120,70,34,.02) 100%),
+  linear-gradient(0deg, rgba(52,28,12,.66) 0%, rgba(52,28,12,0) 55%); }
+html[data-theme="soft"] .hero-kicker{ color:#F6E3D2; }
+html[data-theme="soft"] .hero-kicker .dot{ background:#F2B183; box-shadow:0 0 0 4px rgba(242,177,131,.18); }
+html[data-theme="soft"] .hero-tags span{ background:rgba(255,244,235,.14); border-color:rgba(255,214,180,.36); color:#FFF3E8; }
+html[data-theme="soft"] .ms-stat.cost{ background:#3B2A1E; border-color:#3B2A1E; color:#EAD7C4; }
+html[data-theme="soft"] .ug-q, html[data-theme="soft"] .ug-ic{ background:#FBF1E8; color:#A2622F; }
+html[data-theme="soft"] .ug-step{ background:#FFFDFB; border-color:#EFE4D9; }
+html[data-theme="soft"] .portal-card:hover, html[data-theme="soft"] .car-card:hover{ border-color:#D9C7B6; }
+@media (max-width:640px){
+  /* 하단 여백·간격 살짝 조임 */
+  .wrap{ padding-bottom:26px; }
+  .view{ gap:9px; }
+  #view-home{ gap:9px; }
+  .my-stock{ padding:12px 12px 11px; }
+  .card{ padding:14px 14px 14px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -766,6 +976,9 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
           <span>내 기기 저장</span>
         </span>
         <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+        <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (클래식 BPS ↔ 소프트 라이트)"><span id="themeShort">클래식</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">클래식 BPS</span></button>
+        <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
+        <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
       </div>
     </header>
 
@@ -812,13 +1025,13 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
         </div>
         <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
         <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
-        <a class="lc-bar lc-a-bar" id="lcBar" href="../bps/lifecycle/" aria-label="10단계 라이프사이클 — 계약·출고·성향 태그·CR·사고·FAQ 데스크 열기">
+        <button type="button" class="lc-bar lc-a-bar" id="lcBar" aria-controls="userGuide" aria-expanded="false" aria-label="사용 가이드 — 5단계 흐름 펼쳐 보기">
           <span class="lc-badge" aria-hidden="true">실무 가이드</span>
-          <span class="lc-title">10단계 라이프사이클</span>
-          <span class="lc-desc lc-desc-full">계약 · 출고 · 성향 태그 · CR · 사고 · FAQ</span>
-          <span class="lc-desc-short">계약·출고·CR·사고·FAQ</span>
+          <span class="lc-title">사용 가이드 · 5단계 흐름</span>
+          <span class="lc-desc lc-desc-full">문의 접수 · 시세·마진 · 결재상신 · 상품화·광고 · 판매 완료</span>
+          <span class="lc-desc-short">문의 → 마진 → 결재 → 광고 → 판매</span>
           <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-        </a>
+        </button>
       </div>
 
       <div class="home-grid" aria-label="업무 선택">
@@ -906,7 +1119,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
           <span class="service-bar-ic"><svg class="ico" aria-hidden="true"><use href="#i-link"></use></svg></span>
           <span class="service-bar-copy">
             <strong>내 블로그 · SNS 링크 등록</strong>
-            <span>주간·월간 업로드 → 운영 현황 자동 집계</span>
+            <span>주간·월간 업로드 → 내 자동화 자동 집계</span>
           </span>
           <span class="service-bar-go sns-go">
             <span class="sns-badge" id="snsRegBadge" hidden>등록됨 (0/3)</span>
@@ -931,6 +1144,55 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
         각자 입력한 정보는 본인 기기에만 저장됩니다.
       </p>
+
+      <!-- 20261230 · 사용 가이드 (기본 접힘 · 5단계 비주얼 흐름) -->
+      <details class="ug" id="userGuide">
+        <summary>
+          <span class="ug-q" aria-hidden="true">?</span>
+          <span class="ug-t">사용 가이드</span>
+          <span class="ug-sub">문의부터 판매까지 5단계</span>
+          <svg class="ug-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="ug-body">
+          <p class="ug-lead">문의가 들어오면 이 순서대로만 따라가면 돼요. 아래 5단계가 인천 BPS 데스크의 하루 흐름입니다.</p>
+          <ol class="ug-flow" aria-label="인천 BPS 데스크 5단계 사용 흐름">
+            <li class="ug-step">
+              <span class="ug-n">01</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-note"></use></svg></span>
+              <b>문의 접수</b>
+              <span class="ug-d">신차직원 · 고객 문의를 받고 내 재고부터 확인해요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">02</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-calc"></use></svg></span>
+              <b>시세·마진</b>
+              <span class="ug-d">매입 마진 계산기로 시세 · 일할 · 부가세 · 마진을 계산해요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">03</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-shield"></use></svg></span>
+              <b>결재상신</b>
+              <span class="ug-d">매입요청서를 만들어 <b>확인 후 결재상신</b> — 승인되면 다음 단계!</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">04</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-box"></use></svg></span>
+              <b>상품화/탁송·광고</b>
+              <span class="ug-d">상품화 진행 · 고객 탁송배차를 요청하고 4대장 광고를 올려요.</span>
+            </li>
+            <li class="ug-arrow" aria-hidden="true">→</li>
+            <li class="ug-step">
+              <span class="ug-n">05</span>
+              <span class="ug-ic" aria-hidden="true"><svg class="ico"><use href="#i-tag"></use></svg></span>
+              <b>판매 완료</b>
+              <span class="ug-d">판매 승인 후 4대장 광고를 내리고 후속 케어로 마무리해요.</span>
+            </li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <!-- 판매 -->
@@ -1611,7 +1873,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
       </div>
       <button class="modal-close" id="snsClose" type="button" aria-label="닫기">×</button>
     </div>
-    <p class="modal-sub" id="snsModalSub">한 번만 등록해 두면 관리자 페이지(운영 현황)에서 내 주간·월간 업로드를 확인할 수 있습니다.</p>
+    <p class="modal-sub" id="snsModalSub">한 번만 등록해 두면 내 자동화에서 내 주간·월간 업로드를 확인할 수 있습니다.</p>
     <div class="modal-scroll">
       <div class="field-grid sns-fields">
         <label class="field full">
@@ -1627,9 +1889,9 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
           <input id="snsYoutube" type="text" inputmode="url" maxlength="300" placeholder="https://www.youtube.com/@..." autocomplete="off" spellcheck="false">
         </label>
       </div>
-      <p class="sns-info">최초 1회 등록 시 입사 후 관리자 페이지(운영 현황)와 연동되어 주간·월간 업로드가 자동 집계됩니다.</p>
+      <p class="sns-info">최초 1회 등록 시 입사 후 내 자동화와 연동되어 주간·월간 업로드가 자동 집계됩니다.</p>
       <button class="primary-btn sv-btn sns-save" id="snsSaveBtn" type="button">저장</button>
-      <p class="modal-fine">※ 입력한 링크는 이 기기에만 저장되며, 입사 후 관리자 페이지 연동 전까지는 다른 사람에게 보이지 않습니다.</p>
+      <p class="modal-fine">※ 입력한 링크는 이 기기에만 저장되며, 입사 후 내 자동화 연동 전까지는 다른 사람에게 보이지 않습니다.</p>
     </div>
   </div>
 </div>
@@ -1705,7 +1967,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
         <span id="crmListCount">0명</span>
       </div>
       <div class="crm-list" id="crmList" aria-live="polite"></div>
-      <p class="crm-note">입사 후 공통 시트 연동 시 관리자 페이지(운영 현황)에 자동 집계됩니다.</p>
+      <p class="crm-note">입사 후 공통 시트 연동 시 내 자동화에 자동 집계됩니다.</p>
     </div>
   </div>
 </div>
@@ -1825,6 +2087,49 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
   </div>
 </div>
 
+
+<!-- ═══ 홈 화면 추가 안내 시트 ═══ -->
+<div class="ps-back" id="installSheet" hidden>
+  <div class="ps-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="ps-x" id="installClose" type="button" aria-label="닫기">×</button>
+    <span class="ps-eyebrow"><i></i>HOME SCREEN APP</span>
+    <h3 id="installTitle">홈 화면에 바로 추가</h3>
+    <p class="ps-sub">주소창 없이 앱처럼 열려요. 홈 화면의 <b>인천 BPS 데스크</b> 아이콘으로 한 번에 시작합니다.</p>
+    <div class="ps-step"><b><i>1</i>아이폰 (Safari)</b><span>하단 <em>공유</em> 버튼(□↑) → <em>홈 화면에 추가</em> → <em>추가</em></span></div>
+    <div class="ps-step"><b><i>2</i>안드로이드 (Chrome)</b><span>오른쪽 위 <em>⋮</em> 메뉴 → <em>홈 화면에 추가</em> → <em>설치</em></span></div>
+    <button class="ps-ok" id="installOk" type="button">확인</button>
+    <p class="ps-fine">이미 홈 화면 앱으로 열고 있으면 이 버튼은 자동으로 숨겨집니다.</p>
+  </div>
+</div>
+
+<!-- ═══ 미니 프로필 · 3방식 로그인 모달 ═══ -->
+<div class="ps-back" id="authModal" hidden>
+  <div class="ps-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="ps-x" id="authClose" type="button" aria-label="닫기">×</button>
+    <span class="ps-eyebrow"><i></i>MY PROFILE · SIGN IN</span>
+    <h3 id="authTitle">내 프로필 · 로그인</h3>
+    <div class="lg-prof">
+      <span class="lg-av" id="authAv">전</span>
+      <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">팀장 · 인천 BPS</span></div>
+    </div>
+    <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 로그인 방법은 3가지(비밀번호 입력 0번)입니다.</p>
+    <div class="lg-methods" role="group" aria-label="로그인 방법 3종">
+      <button type="button" class="lg-m kakao" data-method="kakao"><i class="lg-mi" aria-hidden="true">TALK</i><b>카카오로 계속하기</b><span>1탭</span></button>
+      <button type="button" class="lg-m google" data-method="google"><i class="lg-mi" aria-hidden="true">G</i><b>Google로 계속하기</b><span>1탭</span></button>
+      <button type="button" class="lg-m magic" data-method="magic"><i class="lg-mi" aria-hidden="true">✉</i><b>이메일 매직링크</b><span>비번 0</span></button>
+    </div>
+    <p class="lg-note" id="authNote">입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다</p>
+    <div class="lg-edit">
+      <div class="lg-edit-h">내 프로필 (이 기기에만 저장)</div>
+      <div class="lg-row">
+        <label class="lg-f"><span>이름</span><input id="profNameIn" type="text" maxlength="16" placeholder="전영진" autocomplete="off"></label>
+        <label class="lg-f"><span>직급</span><input id="profRoleIn" type="text" maxlength="16" placeholder="팀장" autocomplete="off"></label>
+      </div>
+      <button type="button" class="lg-save" id="profSave">프로필 저장</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
@@ -1864,7 +2169,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261230-color01';
+  var BUILD = '20261230-bpspolish01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -2048,7 +2353,7 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 /* ═════ 🔍 통합 검색 (스포트라이트 · ⌘K/Ctrl+K) ═════ */
 (function(){
   'use strict';
-  var INDEX = [{"t": "인천 BPS 데스크 — 홈", "s": "재고 확인부터 견적·매입 계산까지, 오늘의 업무를 한 화면에서", "g": "인천 BPS 데스크", "k": "홈 데스크 인천 BPS 데스크 대시보드", "view": "home", "ico": "⌂", "hot": 2}, {"t": "01 판매 · 재고표", "s": "데일리 재고 확인 · 차량번호·모델명 검색 · BMW · MINI · 즉시출고 · 상품화중", "g": "인천 BPS 데스크", "k": "판매 재고 재고표 차량번호 모델명 데모 일반 랜 비딩 위탁 즉시출고 상품화중 샘플 재고", "view": "sell", "sub": "inventory", "ico": "01", "hot": 1}, {"t": "간이 견적서 (A4 인쇄 · PDF)", "s": "차량 선택 → 구매 방식 → 견적 요약 → 상담 메모", "g": "인천 BPS 데스크", "k": "간이 견적서 견적 견적서 A4 인쇄 PDF 구매 방식 리스 할부 현금 견적 요약 상담 메모", "view": "sell", "sub": "quote", "ico": "02", "hot": 1}, {"t": "02 매입 · 매입 마진 계산기", "s": "매입·판매 금액 · 보증 상태·금융 유형 · 예상 손익 · 세금·부가세 체크", "g": "인천 BPS 데스크", "k": "매입 마진 계산기 손익 리스 일할 부가세 체크 매입 판매 금액 보증 금융 유형 예상 손익", "view": "buy", "ico": "02", "hot": 2}, {"t": "차량번호 · 차대번호(VIN) 조회", "s": "차량번호나 VIN 하나로 원샷 조회", "g": "인천 BPS 데스크", "k": "차량번호 차대번호 VIN 원샷 조회", "view": "buy", "ico": "⌕"}, {"t": "놓치기 쉬운 세금 · 부가세 체크", "s": "매입 시 놓치기 쉬운 세금·부가세 점검", "g": "인천 BPS 데스크", "k": "세금 부가세 체크 취득세 매입", "view": "buy", "ico": "₩"}, {"t": "내 재고 한눈에", "s": "보유일 · 일할 비용 · 4대장 광고를 카드 한 장에", "g": "인천 BPS 데스크", "k": "내 재고 보유일 일할 비용 장기재고 미등록 미내림 4대장 광고 이슈 가격 조정 권고", "view": "home", "ico": "▦", "hot": 1}, {"t": "주간 재고 보고 복사", "s": "주간 재고 보고 문구를 클립보드로 복사", "g": "인천 BPS 데스크", "k": "주간 재고 보고 복사", "click": "#inventoryReportBtn", "ico": "📋"}, {"t": "센터 예약 · 대차 요청", "s": "사고·고장·소모품 정리 · 대차 적격 판정", "g": "인천 BPS 데스크", "k": "센터 예약 대차 요청 사고 고장 소모품 대차 적격", "click": "#openServiceBtn", "ico": "🗓", "hot": 1}, {"t": "내 블로그 · SNS 링크 등록", "s": "주간·월간 업로드 → 자동 집계", "g": "인천 BPS 데스크", "k": "블로그 SNS 링크 등록 유튜브 인스타 주간 월간 업로드", "click": "#openSnsBtn", "ico": "🔗"}, {"t": "내 고객 (CRM)", "s": "가망·상담·계약·출고·해약 5단계 관리 · 주간 파이프라인 복사", "g": "인천 BPS 데스크", "k": "내 고객 CRM 가망 상담중 계약중 출고완료 해약 실패 파이프라인", "click": "#openCrmBtn", "ico": "👥"}, {"t": "유료 보증연장 안내", "s": "상담 참고용 보증연장 안내", "g": "인천 BPS 데스크", "k": "유료 보증연장 보증 워런티 안내", "view": "sell", "sub": "inventory", "ico": "🛡"}, {"t": "10단계 라이프사이클 — 실무 가이드", "s": "계약·출고 · 성향 태그 · CR · 사고 · FAQ · 온보딩", "g": "10단계 라이프사이클", "k": "라이프사이클 10단계 실무 가이드 계약 출고 성향 태그 CR 사고 FAQ", "href": "../bps/lifecycle/", "ico": "10", "hot": 1}, {"t": "계약 · 해약 숏컷", "s": "계약서 작성 · 긴급 계약 · 해약 위약금 계산을 한 줄 숏컷으로", "g": "01 계약 · 해약", "k": "계약 해약 숏컷 계약서 긴급 계약 위약금 계산 상태 목록 계약금 배액", "ico": "01", "hot": 1, "href": "../bps/lifecycle/#contract"}, {"t": "출고 후 관리 — 고객 성향 태그", "s": "출고 직후 1탭 성향 태그 → 안부 문자가 자동 예약되거나 영구 차단", "g": "02 출고 후 관리", "k": "출고 후 관리 성향 태그 VIP 일반 조용히 CR 주의 재컨택 안부 문자 스케줄 자동 초안", "ico": "02", "hot": 1, "href": "../bps/lifecycle/#aftercare"}, {"t": "서비스센터 예약", "s": "송도 · 인천 · 계양(김포 최근접) · 일산 공식 센터 전화·주소·운영시간", "g": "03 서비스센터 예약", "k": "서비스센터 예약 정비 센터 전화 주소 운영시간 안내 카드 복사", "ico": "03", "hot": 1, "href": "../bps/lifecycle/#service"}, {"t": "CR 대응 보드 — 사과 · 해결 스크립트", "s": "납기 지연 · 외관 스크래치 · 옵션 착오 · 서비스 불만", "g": "04 CR · 사고 대처", "k": "CR 대응 보드 사과 해결 스크립트 납기 지연 외관 스크래치 옵션 착오 서비스 불만 처리 이력 메모", "ico": "04", "hot": 1, "href": "../bps/lifecycle/#cr"}, {"t": "사고 대처 키트", "s": "보험사 긴급전화 · 현장 촬영 5컷 · 견인·입고 안내", "g": "04 CR · 사고 대처", "k": "사고 대처 키트 사고 보험 긴급출동 촬영 5컷 견인 입고 보험사 전화", "ico": "05", "hot": 1, "href": "../bps/lifecycle/#accident"}, {"t": "세금 · 정책 FAQ", "s": "취득세 · 다자녀 · 전기차 보조금 · 이전등록 서류 · BPS 보증", "g": "05 세금 · 정책 FAQ", "k": "세금 정책 FAQ 취득세 다자녀 보조금 이전등록 보증 서류 FAQ", "ico": "06", "hot": 1, "href": "../bps/lifecycle/#tax"}, {"t": "트랜스포머 온보딩", "s": "업종·브랜드 → 업무망 연결 → 나만의 대시보드로 자동 변신", "g": "06 트랜스포머 온보딩", "k": "온보딩 트랜스포머 업종 브랜드 업무망 재고 시트 프로모션 PDF 그룹웨어 대시보드 자동 변신", "ico": "07", "hot": 1, "href": "../bps/lifecycle/#onboarding"}, {"t": "해약 · 위약금 계산", "s": "계약금 포기 · 인도 지연 · 가격·사양 변경 · 금융 심사 부결", "g": "01 계약 · 해약", "k": "위약금 계산 해약 계약금 포기 계약금 배액 인도 지연 연 6% 이자 사양 변경 금융 심사 부결 공정위 표준약관 민법 565조", "href": "../bps/lifecycle/#contract", "ico": "₩"}, {"t": "성향 태그 — VIP · 꼭 챙기기", "s": "D+7 · D+30 · 6개월 · 1년 · 보증만료 5개 자동 초안, 발송 전 1탭 확인", "g": "02 출고 후 관리", "k": "VIP 꼭 챙기기 성향 태그 D+7 D+30 6개월 1년 보증만료 자동 초안", "href": "../bps/lifecycle/#aftercare", "ico": "🟢"}, {"t": "안부 문자 스케줄 · 문자 미리보기", "s": "태그에 따라 예약되는 안부 문자 타임라인", "g": "02 출고 후 관리", "k": "안부 문자 스케줄 타임라인 문자 미리보기 자동 예약", "href": "../bps/lifecycle/#aftercare", "ico": "✉"}, {"t": "BMW · MINI 송도 Complex 서비스센터", "s": "인천 연수구 첨단대로124번길 74 · 평일 08:30–17:30 · 토 09:00–16:00 · 65 워크베이", "g": "03 서비스센터 예약", "k": "송도 센터 컴플렉스 Complex 032-710-7401 032-710-7601 판금 도색 65 워크베이 가장 가까운", "href": "../bps/lifecycle/#service", "ico": "📍"}, {"t": "현장 촬영 5컷 체크리스트", "s": "전경 · 내 차 · 상대 차 · 충돌 부위 접사 · 번호판·차대번호", "g": "04 CR · 사고 대처", "k": "촬영 5컷 체크리스트 사고 사진 번호판 차대번호 블랙박스", "href": "../bps/lifecycle/#accident", "ico": "📷"}, {"t": "취득세 계산 요약", "s": "비영업용 승용차 과세표준 × 7% · 신차 공급가액 · 중고차 시가표준액", "g": "05 세금 · 정책 FAQ", "k": "취득세 계산 7% 과세표준 시가표준액 공급가액 전기차 140만원 경차 75만원 감면", "href": "../bps/lifecycle/#tax", "ico": "₩"}, {"t": "다자녀 감면", "s": "18세 미만 자녀 3명 취득세 면제(140만 한도) · 2명 50% 경감 · 2027-12-31까지", "g": "05 세금 · 정책 FAQ", "k": "다자녀 감면 자녀 2자녀 3자녀 취득세 면제 50% 경감 140만원 70만원", "href": "../bps/lifecycle/#tax", "ico": "👨‍👩‍👧"}, {"t": "전기차 / 하이브리드 보조금", "s": "국고 5,300만 미만 전액 · 인천시 30% · 다자녀 추가 · 2027년 공고는 1~2월 예상", "g": "05 세금 · 정책 FAQ", "k": "전기차 하이브리드 보조금 국고 5300 8500 인천시 30% 다자녀 추가 전환지원금 청년 첫 차 ev.or.kr", "href": "../bps/lifecycle/#tax", "ico": "⚡"}, {"t": "이전등록 필요서류", "s": "매매 후 15일 이내 · 매도용 인감증명서 · 의무보험 · 지연 과태료", "g": "05 세금 · 정책 FAQ", "k": "이전등록 서류 양도증명서 인감증명서 자동차등록증 의무보험 과태료 15일 증지 인지 공채", "href": "../bps/lifecycle/#tax", "ico": "📄"}, {"t": "BPS 보증 범위", "s": "BMW Premium Selection 1년 / 2만 km · MINI NEXT 72가지 점검 · 12개월", "g": "05 세금 · 정책 FAQ", "k": "BPS 보증 워런티 BMW Premium Selection 1년 2만km MINI NEXT 72가지 점검 제외 항목 보증연장", "href": "../bps/lifecycle/#tax", "ico": "🛡"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (BMW) 032-710-7401", "s": "인천 연수구 첨단대로124번길 74 · 견인·입고", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 서비스 정비 견인 0327107401", "tel": "0327107401", "ico": "☎"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (MINI) 032-710-7601", "s": "인천 연수구 첨단대로124번길 74 · MINI 정비", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 MINI 정비 0327107601", "tel": "0327107601", "ico": "☎"}, {"t": "BMW 인천 서비스센터 032-881-7401", "s": "인천 제물포구 서해대로 396", "g": "☎ 전화 바로 걸기", "k": "전화 인천 서비스센터 제물포구 0328817401", "tel": "0328817401", "ico": "☎"}, {"t": "BMW 인천 계양 서비스센터 032-721-7301", "s": "김포 최근접 · 인천 계양구 서운산단로 2길 6", "g": "☎ 전화 바로 걸기", "k": "전화 계양 김포 서비스센터 0327217301", "tel": "0327217301", "ico": "☎"}, {"t": "BMW · MINI 일산 서비스센터 031-966-7501", "s": "경기 고양시 일산동구 무궁화로 383", "g": "☎ 전화 바로 걸기", "k": "전화 일산 고양 서비스센터 0319667501", "tel": "0319667501", "ico": "☎"}, {"t": "BMW 긴급출동 080-269-0001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 BMW 긴급출동 0802690001", "tel": "0802690001", "ico": "☎", "hot": 1}, {"t": "MINI 긴급출동 080-6464-001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 MINI 긴급출동 0806464001", "tel": "0806464001", "ico": "☎"}];
+  var INDEX = [{"t": "인천 BPS 데스크 — 홈", "s": "재고 확인부터 견적·매입 계산까지, 오늘의 업무를 한 화면에서", "g": "인천 BPS 데스크", "k": "홈 데스크 인천 BPS 데스크 대시보드", "view": "home", "ico": "⌂", "hot": 2}, {"t": "01 판매 · 재고표", "s": "데일리 재고 확인 · 차량번호·모델명 검색 · BMW · MINI · 즉시출고 · 상품화중", "g": "인천 BPS 데스크", "k": "판매 재고 재고표 차량번호 모델명 데모 일반 랜 비딩 위탁 즉시출고 상품화중 샘플 재고", "view": "sell", "sub": "inventory", "ico": "01", "hot": 1}, {"t": "간이 견적서 (A4 인쇄 · PDF)", "s": "차량 선택 → 구매 방식 → 견적 요약 → 상담 메모", "g": "인천 BPS 데스크", "k": "간이 견적서 견적 견적서 A4 인쇄 PDF 구매 방식 리스 할부 현금 견적 요약 상담 메모", "view": "sell", "sub": "quote", "ico": "02", "hot": 1}, {"t": "02 매입 · 매입 마진 계산기", "s": "매입·판매 금액 · 보증 상태·금융 유형 · 예상 손익 · 세금·부가세 체크", "g": "인천 BPS 데스크", "k": "매입 마진 계산기 손익 리스 일할 부가세 체크 매입 판매 금액 보증 금융 유형 예상 손익", "view": "buy", "ico": "02", "hot": 2}, {"t": "차량번호 · 차대번호(VIN) 조회", "s": "차량번호나 VIN 하나로 원샷 조회", "g": "인천 BPS 데스크", "k": "차량번호 차대번호 VIN 원샷 조회", "view": "buy", "ico": "⌕"}, {"t": "놓치기 쉬운 세금 · 부가세 체크", "s": "매입 시 놓치기 쉬운 세금·부가세 점검", "g": "인천 BPS 데스크", "k": "세금 부가세 체크 취득세 매입", "view": "buy", "ico": "₩"}, {"t": "내 재고 한눈에", "s": "보유일 · 일할 비용 · 4대장 광고를 카드 한 장에", "g": "인천 BPS 데스크", "k": "내 재고 보유일 일할 비용 장기재고 미등록 미내림 4대장 광고 이슈 가격 조정 권고", "view": "home", "ico": "▦", "hot": 1}, {"t": "주간 재고 보고 복사", "s": "주간 재고 보고 문구를 클립보드로 복사", "g": "인천 BPS 데스크", "k": "주간 재고 보고 복사", "click": "#inventoryReportBtn", "ico": "📋"}, {"t": "센터 예약 · 대차 요청", "s": "사고·고장·소모품 정리 · 대차 적격 판정", "g": "인천 BPS 데스크", "k": "센터 예약 대차 요청 사고 고장 소모품 대차 적격", "click": "#openServiceBtn", "ico": "🗓", "hot": 1}, {"t": "내 블로그 · SNS 링크 등록", "s": "주간·월간 업로드 → 자동 집계", "g": "인천 BPS 데스크", "k": "블로그 SNS 링크 등록 유튜브 인스타 주간 월간 업로드", "click": "#openSnsBtn", "ico": "🔗"}, {"t": "내 고객 (CRM)", "s": "가망·상담·계약·출고·해약 5단계 관리 · 주간 파이프라인 복사", "g": "인천 BPS 데스크", "k": "내 고객 CRM 가망 상담중 계약중 출고완료 해약 실패 파이프라인", "click": "#openCrmBtn", "ico": "👥"}, {"t": "유료 보증연장 안내", "s": "상담 참고용 보증연장 안내", "g": "인천 BPS 데스크", "k": "유료 보증연장 보증 워런티 안내", "view": "sell", "sub": "inventory", "ico": "🛡"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (BMW) 032-710-7401", "s": "인천 연수구 첨단대로124번길 74 · 견인·입고", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 서비스 정비 견인 0327107401", "tel": "0327107401", "ico": "☎"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (MINI) 032-710-7601", "s": "인천 연수구 첨단대로124번길 74 · MINI 정비", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 MINI 정비 0327107601", "tel": "0327107601", "ico": "☎"}, {"t": "BMW 인천 서비스센터 032-881-7401", "s": "인천 제물포구 서해대로 396", "g": "☎ 전화 바로 걸기", "k": "전화 인천 서비스센터 제물포구 0328817401", "tel": "0328817401", "ico": "☎"}, {"t": "BMW 인천 계양 서비스센터 032-721-7301", "s": "김포 최근접 · 인천 계양구 서운산단로 2길 6", "g": "☎ 전화 바로 걸기", "k": "전화 계양 김포 서비스센터 0327217301", "tel": "0327217301", "ico": "☎"}, {"t": "BMW · MINI 일산 서비스센터 031-966-7501", "s": "경기 고양시 일산동구 무궁화로 383", "g": "☎ 전화 바로 걸기", "k": "전화 일산 고양 서비스센터 0319667501", "tel": "0319667501", "ico": "☎"}, {"t": "BMW 긴급출동 080-269-0001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 BMW 긴급출동 0802690001", "tel": "0802690001", "ico": "☎", "hot": 1}, {"t": "MINI 긴급출동 080-6464-001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 MINI 긴급출동 0806464001", "tel": "0806464001", "ico": "☎"}];
   var ROOT = document.getElementById('gsRoot');
   var INPUT = document.getElementById('gsInput');
   var RES = document.getElementById('gsRes');
@@ -2232,5 +2537,188 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   }
 })();
 </script>
+<script id="bpspolish-common-20261230">
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 공통 UI: 2테마 1탭 스위치 · 홈 화면 추가 · 미니 프로필/로그인
+   (bps-exec · bps-tools 양쪽에 동일 스크립트로 삽입. 의존성 0)
+   ═════════════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var THEME_KEY = 'fdp:theme:v1';
+  var PROF_KEY  = 'fdp:profile:v1';
+  var DEF_PROF  = { name: '전영진', role: '팀장' };
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+  function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+
+  /* ── 테마 2종: 클래식 BPS(default · 딥네이비+코퍼) ↔ 소프트 라이트(#F7F8FA+화이트+코퍼) ── */
+  function normalizeTheme(t){ return t === 'soft' ? 'soft' : 'classic'; }
+  function applyTheme(t, persist){
+    t = normalizeTheme(t);
+    root.setAttribute('data-theme', t);
+    if (persist) store(THEME_KEY, t);
+    var s = $('themeShort'), l = $('themeLong');
+    if (s) s.textContent = (t === 'soft') ? '라이트' : '클래식';
+    if (l) l.textContent = (t === 'soft') ? '소프트 라이트' : '클래식 BPS';
+    var btn = $('themeBtn');
+    if (btn){
+      btn.setAttribute('aria-label', (t === 'soft') ? '테마: 소프트 라이트 (누르면 클래식 BPS)' : '테마: 클래식 BPS (누르면 소프트 라이트)');
+      btn.setAttribute('aria-pressed', t === 'soft' ? 'true' : 'false');
+    }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'soft' ? '#F7F8FA' : '#0B1F3A');
+  }
+  applyTheme(read(THEME_KEY), false);
+  var themeBtn = $('themeBtn');
+  if (themeBtn) themeBtn.addEventListener('click', function(){
+    var next = normalizeTheme(read(THEME_KEY)) === 'soft' ? 'classic' : 'soft';
+    applyTheme(next, true);
+    toast(next === 'soft' ? '소프트 라이트 테마로 바꿨어요' : '클래식 BPS 테마로 바꿨어요');
+  });
+
+  /* ── 미니 토스트 ── */
+  var tEl = null, tTimer = null;
+  function toast(msg){
+    if (!tEl){
+      tEl = document.createElement('div');
+      tEl.className = 'toast-ps'; tEl.setAttribute('role', 'status'); tEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.classList.add('on');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ tEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ── 바텀시트 open/close ── */
+  function openSheet(el){
+    if (!el) return;
+    el.hidden = false;
+    root.classList.add('ps-lock');
+    requestAnimationFrame(function(){ el.classList.add('on'); });
+  }
+  function closeSheet(el){
+    if (!el || el.hidden) return;
+    el.classList.remove('on');
+    root.classList.remove('ps-lock');
+    setTimeout(function(){ el.hidden = true; }, 190);
+  }
+
+  /* ── 홈 화면 추가 (Android 1탭 / iOS 2줄 안내 / standalone 자동 숨김) ── */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferredPrompt = e;
+  });
+  function isStandalone(){
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch(e){ return false; }
+  }
+  var installBtn = $('installBtn');
+  var installSheet = $('installSheet');
+  if (installBtn){
+    if (isStandalone()) installBtn.hidden = true;
+    installBtn.addEventListener('click', function(){
+      if (deferredPrompt){
+        deferredPrompt.prompt();
+        try {
+          deferredPrompt.userChoice.then(function(ch){
+            if (ch && ch.outcome === 'accepted') toast('홈 화면에 추가했어요 ✓');
+            deferredPrompt = null;
+          });
+        } catch(e){ deferredPrompt = null; }
+        return;
+      }
+      openSheet(installSheet);
+    });
+  }
+  function bindClose(back, closers){
+    if (!back) return;
+    closers.forEach(function(el){ if (el) el.addEventListener('click', function(){ closeSheet(back); }); });
+    back.addEventListener('click', function(e){ if (e.target === back) closeSheet(back); });
+  }
+  bindClose(installSheet, [$('installClose'), $('installOk')]);
+
+  /* ── 미니 프로필 + 3방식 로그인 모달 ── */
+  function getProf(){
+    var p = null;
+    try { p = JSON.parse(read(PROF_KEY) || 'null'); } catch(e){ p = null; }
+    if (!p || typeof p !== 'object') p = {};
+    return {
+      name: (p.name && String(p.name).trim()) || DEF_PROF.name,
+      role: (p.role && String(p.role).trim()) || DEF_PROF.role
+    };
+  }
+  function renderProf(){
+    var p = getProf();
+    var nm = $('profNm'); if (nm) nm.textContent = p.name + ' · ' + p.role;
+    var av = $('profAv'); if (av) av.textContent = p.name.charAt(0) || '전';
+    var an = $('authName'); if (an) an.textContent = p.name;
+    var ar = $('authRole'); if (ar) ar.textContent = p.role + ' · 인천 BPS';
+    var aa = $('authAv'); if (aa) aa.textContent = p.name.charAt(0) || '전';
+    var iName = $('profNameIn'); if (iName && !iName.dataset.dirty) iName.value = p.name;
+    var iRole = $('profRoleIn'); if (iRole && !iRole.dataset.dirty) iRole.value = p.role;
+  }
+  renderProf();
+  var authModal = $('authModal');
+  var profBtn = $('profBtn');
+  if (profBtn && authModal) profBtn.addEventListener('click', function(){
+    ['profNameIn', 'profRoleIn'].forEach(function(id){ var i = $(id); if (i) { i.dataset.dirty = ''; } });
+    renderProf();
+    var note = $('authNote');
+    if (note){ note.classList.remove('err'); note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다'; }
+    openSheet(authModal);
+  });
+  bindClose(authModal, [$('authClose')]);
+  if (authModal){
+    Array.prototype.forEach.call(authModal.querySelectorAll('.lg-m'), function(b){
+      b.addEventListener('click', function(){
+        var nm = (b.querySelector('b') || {}).textContent || '';
+        var note = $('authNote');
+        if (note){
+          note.classList.remove('err');
+          note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다 — 아직 연동 전이라 ' + nm + ' 로그인은 열리지 않아요.';
+        }
+        toast('아직 연동 전이에요 · 입사 후(2027-01-12) 자동 연결');
+      });
+    });
+    ['profNameIn', 'profRoleIn'].forEach(function(id){
+      var i = $(id); if (i) i.addEventListener('input', function(){ i.dataset.dirty = '1'; });
+    });
+    var save = $('profSave');
+    if (save) save.addEventListener('click', function(){
+      var n = ($('profNameIn') && $('profNameIn').value || '').trim().slice(0, 16) || DEF_PROF.name;
+      var r = ($('profRoleIn') && $('profRoleIn').value || '').trim().slice(0, 16) || DEF_PROF.role;
+      store(PROF_KEY, JSON.stringify({ name: n, role: r }));
+      ['profNameIn', 'profRoleIn'].forEach(function(id){ var i = $(id); if (i) i.dataset.dirty = ''; });
+      renderProf();
+      toast('프로필을 이 기기에 저장했어요');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (installSheet && !installSheet.hidden) closeSheet(installSheet);
+    if (authModal && !authModal.hidden) closeSheet(authModal);
+  });
+})();
+
+</script>
+
+<script id="bpspolish-tools-20261230">
+(function(){
+  'use strict';
+  var bar = document.getElementById('lcBar');
+  var ug = document.getElementById('userGuide');
+  if (bar && ug){
+    bar.addEventListener('click', function(){
+      ug.open = true;
+      bar.setAttribute('aria-expanded', 'true');
+      try { ug.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
+      ug.querySelector('summary').focus({ preventScroll:true });
+    });
+    ug.addEventListener('toggle', function(){ bar.setAttribute('aria-expanded', ug.open ? 'true' : 'false'); });
+  }
+})();
+</script>
+
 </body>
 </html>

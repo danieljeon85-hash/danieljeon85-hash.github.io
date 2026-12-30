@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-unified01" data-scope="inc" data-role="exec">
+<html lang="ko" data-build="20261230-bpspolish01" data-scope="inc" data-role="exec" data-theme="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,15 +8,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>인천 BPS 운영 현황</title>
+<script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='soft'?'soft':'classic');}catch(e){document.documentElement.setAttribute('data-theme','classic');}})();</script>
 <meta name="description" content="매입·판매·재고 회전·결재 대기를 한 화면에 정리한 인천 BPS 운영 현황 (샘플 데이터).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261229ref01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229ref01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261229ref01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261229ref01">
+<link rel="manifest" href="manifest.webmanifest?v=20261230bpsp01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230bpsp01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261230bpsp01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261230bpsp01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -1687,6 +1688,334 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 }
 @media print{ .portal{ display:none !important; } }
 </style>
+<style id="bpspolish-common-20261230">
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 슬림 상단바 · 홈 화면 추가 시트 · 프로필/로그인 모달
+   (bps-exec · bps-tools 공통 UI 껍데기 — 색은 테마 변수와 무관하게 자체 완결)
+   ═════════════════════════════════════════════════════════════════════════ */
+.ps-back{position:fixed;inset:0;z-index:5200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(7,20,38,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .18s ease;padding:0}
+.ps-back.on{opacity:1}
+.ps-back[hidden]{display:none !important}
+.ps-sheet{position:relative;width:min(460px,100%);max-height:91vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#FFFFFF;color:#0F172A;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 50px -18px rgba(7,20,38,.5);transform:translateY(16px);transition:transform .2s ease;
+  font-family:'Pretendard','Inter Tight',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em}
+.ps-back.on .ps-sheet{transform:none}
+@media(min-width:640px){
+  .ps-back{align-items:center;padding:20px}
+  .ps-sheet{border-radius:22px;padding-bottom:22px}
+}
+.ps-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:#F1F5F9;color:#475569;font-size:18px;line-height:1;cursor:pointer;border:0}
+.ps-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#B0672F}
+.ps-eyebrow i{width:6px;height:6px;border-radius:50%;background:#C0763F;display:block}
+.ps-sheet h3{margin:7px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;color:#0B1F3A;line-height:1.25}
+.ps-sub{margin:7px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#475569;word-break:keep-all}
+.ps-step{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding:11px 13px;border-radius:13px;
+  background:#F8FAFC;border:1px solid #E5E7EB}
+.ps-step b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#0B1F3A}
+.ps-step b i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#C0763F;color:#fff;
+  font-style:normal;font-size:10.5px;font-weight:800;flex:none}
+.ps-step span{font-size:12.5px;font-weight:600;color:#334155;line-height:1.55;padding-left:25px}
+.ps-step em{font-style:normal;font-weight:800;color:#0B1F3A;background:#FBF1E8;border-radius:5px;padding:1px 4px}
+.ps-ok{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:14px;border:0;border-radius:13px;
+  background:#0B1F3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.ps-ok:active{transform:scale(.99)}
+.ps-fine{margin:9px 0 0;text-align:center;font-size:10.5px;font-weight:600;color:#94A3B8;line-height:1.45}
+
+/* ── 프로필 · 로그인 모달 ── */
+.lg-prof{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 13px;border-radius:15px;
+  background:linear-gradient(135deg,#FBF4EE 0%,#F6F7F9 100%);border:1px solid #F0E2D5}
+.lg-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:15px;font-weight:800;
+  background:linear-gradient(150deg,#D08A55,#8F5426);box-shadow:0 6px 14px -8px rgba(143,84,38,.7)}
+.lg-pinfo{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lg-pinfo b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#0B1F3A}
+.lg-pinfo span{font-size:11.5px;font-weight:650;color:#64748B}
+.lg-methods{display:grid;grid-template-columns:1fr;gap:7px;margin-top:13px}
+.lg-m{display:flex;align-items:center;gap:9px;width:100%;height:46px;padding:0 12px;border-radius:13px;border:1px solid #E5E7EB;
+  background:#fff;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .1s}
+.lg-m:active{transform:scale(.99)}
+.lg-m .lg-mi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;flex:none}
+.lg-m b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.lg-m span{margin-left:auto;font-size:10.5px;font-weight:800;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:3px 8px}
+.lg-m.kakao{border-color:#F7E0A8;background:#FFFBEA}
+.lg-m.kakao .lg-mi{background:#FEE500;color:#3C1E1E}
+.lg-m.google .lg-mi{background:#EAF2FD;color:#1A73E8}
+.lg-m.magic .lg-mi{background:#FBF1E8;color:#B0672F}
+.lg-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#F8FAFC;border:1px dashed #D8DEE8;
+  font-size:11.5px;font-weight:650;line-height:1.5;color:#475569;word-break:keep-all}
+.lg-note.err{border-style:solid;border-color:#F5C9C4;background:#FEF4F3;color:#B42318}
+.lg-edit{margin-top:13px;padding-top:12px;border-top:1px solid #EEF1F5}
+.lg-edit-h{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#94A3B8}
+.lg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.lg-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lg-f span{font-size:11px;font-weight:700;color:#64748B}
+.lg-f input{width:100%;min-width:0;height:40px;padding:0 11px;border-radius:11px;border:1px solid #DDE3EB;background:#fff;font-size:13px;font-weight:650;color:#111827;font-family:inherit}
+.lg-f input:focus{outline:2px solid #C0763F;outline-offset:1px;border-color:#C0763F}
+.lg-save{margin-top:9px;width:100%;height:40px;border-radius:11px;border:1px solid #DDE3EB;background:#fff;
+  font-size:12.5px;font-weight:800;color:#0B1F3A;cursor:pointer;font-family:inherit}
+.lg-save:active{transform:scale(.99)}
+.toast-ps{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  z-index:5400;background:#0B1F3A;color:#fff;padding:10px 15px;border-radius:12px;font-size:12.5px;font-weight:700;
+  box-shadow:0 12px 30px -12px rgba(11,31,58,.6);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.toast-ps.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{ .ps-back,.toast-ps{display:none !important} }
+
+</style>
+<style id="bpspolish-exec-20261230">
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 인천 BPS 운영 현황
+   슬림 상단바 · 내 자동화 신호등 · 접힘 아코디언 · 2테마 · 모바일 압축
+   ═════════════════════════════════════════════════════════════════════════ */
+html.ps-lock, html.ps-lock body{ overflow:hidden !important; }
+
+/* ── 0. 상단 슬림 바 ─────────────────────────────────────────────── */
+.xbar{ order:0; position:sticky; top:6px; z-index:70; display:flex; align-items:center; gap:6px;
+  min-height:46px; padding:6px 7px 6px 8px;
+  background:rgba(255,255,255,.9); -webkit-backdrop-filter:saturate(170%) blur(14px); backdrop-filter:saturate(170%) blur(14px);
+  border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 26px -22px rgba(15,23,42,.3); }
+.xb-l{ display:flex; align-items:center; gap:7px; min-width:0; flex:none; }
+.xb-logo{ width:28px; height:28px; border-radius:8px; flex:none; box-shadow:0 2px 7px -2px rgba(11,31,58,.45); }
+.xb-name{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+.xb-r{ display:flex; align-items:center; gap:5px; margin-left:auto; min-width:0; }
+.xb-pill{ display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 9px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); font-size:11.5px; font-weight:750; letter-spacing:-.01em; white-space:nowrap; flex:none;
+  text-decoration:none; cursor:pointer; transition:background .15s, border-color .15s, transform .1s; }
+.xb-pill:active{ transform:scale(.97); }
+.xb-pill svg{ width:13px; height:13px; flex:none; }
+.xb-pill b{ font-weight:800; }
+.xb-auto{ background:#ECFDF5; border-color:#A7F3D0; color:#065F46; }
+.xb-auto i{ width:7px; height:7px; border-radius:50%; background:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.16); flex:none; }
+.xb-ic{ width:30px; height:30px; border-radius:9px; display:grid; place-items:center; border:1px solid var(--line);
+  background:#fff; color:var(--ink); flex:none; cursor:pointer; }
+.xb-ic svg{ width:15px; height:15px; }
+.xbar .gs-btn{ width:30px !important; height:30px !important; border-radius:9px !important; }
+.xbar .gs-btn svg{ width:15px !important; height:15px !important; }
+.xb-install{ background:#0B1F3A; border-color:#0B1F3A; color:#fff; }
+.xb-install:hover{ background:#122B4F; }
+.xb-theme .th-sep{ display:none; }
+.xb-theme #themeShort{ display:none; }
+.xb-theme #themeLong{ display:inline; }
+.xb-prof{ display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 3px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; flex:none; min-width:0; cursor:pointer; }
+.xb-av{ width:24px; height:24px; border-radius:50%; background:linear-gradient(150deg,#D08A55,#8F5426); color:#fff;
+  display:grid; place-items:center; font-size:10.5px; font-weight:800; flex:none; }
+.xb-pn{ font-size:11.5px; font-weight:750; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; }
+
+/* ── 1. 순서 재배치 ─────────────────────────────────────────────── */
+.wrap{ gap:12px; }
+.wrap > .hero{ order:2; }
+.wrap > .auto{ order:3; }
+.wrap > .kpis{ order:4; }
+.wrap > #accQueue{ order:5; }
+.wrap > #accBranch{ order:6; }
+.wrap > #accBoard{ order:7; }
+.wrap > #accAds{ order:8; }
+.wrap > #accAct{ order:9; }
+.wrap > #accLead{ order:10; }
+.wrap > .foot{ order:40; }
+.wrap > .sample-note{ order:41; }
+.wrap > #accPortal{ order:99; }
+html[data-role="exec"] #accLead{ display:none; }
+
+/* ── 2. 내 자동화 신호등 카드 ───────────────────────────────────── */
+.card.auto{ --acc:#10B981; --tint:#ECFDF5; --accd:#047857; padding:13px 16px 13px; }
+.card.auto > .card-head{ margin-bottom:10px; }
+.auto-chips{ display:flex; align-items:center; gap:5px; margin-left:auto; flex-wrap:wrap; }
+.auto-chip{ display:inline-flex; align-items:center; gap:5px; height:23px; padding:0 9px; border-radius:999px;
+  font-size:10.5px; font-weight:800; white-space:nowrap; border:1px solid transparent; }
+.auto-chip i{ width:7px; height:7px; border-radius:50%; flex:none; }
+.auto-chip.on{ background:#ECFDF5; border-color:#A7F3D0; color:#065F46; }
+.auto-chip.on i{ background:#10B981; }
+.auto-chip.wait{ background:#F1F5F9; border-color:#E2E8F0; color:#475569; }
+.auto-chip.wait i{ background:#94A3B8; }
+.auto-chip.err{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.auto-chip.err i{ background:#DC2626; }
+.auto-list{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.auto-row{ display:flex; align-items:flex-start; gap:9px; padding:9px 11px; border-radius:12px;
+  border:1px solid var(--line); background:#FBFCFE; min-width:0; }
+.auto-row .al-dot{ width:10px; height:10px; margin-top:4px; border-radius:50%; flex:none; }
+.auto-row.on{ background:#F3FBF7; border-color:#C9EEDD; }
+.auto-row.on .al-dot{ background:#10B981; box-shadow:0 0 0 4px rgba(16,185,129,.14); }
+.auto-row.wait{ background:#F8FAFC; }
+.auto-row.wait .al-dot{ background:#94A3B8; }
+.auto-row.err{ background:#FEF7F7; border-color:#F8D4D4; }
+.auto-row.err .al-dot{ background:#DC2626; }
+.auto-row .al-main{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.auto-row b{ font-size:12px; font-weight:800; letter-spacing:-.015em; color:var(--ink); line-height:1.3; }
+.auto-row .al-s{ font-size:11px; font-weight:600; color:var(--sub); line-height:1.45; word-break:keep-all; }
+
+/* ── 3. 접힘 아코디언 ───────────────────────────────────────────── */
+details.acc{ margin:0; min-width:0; }
+details.acc > summary{ list-style:none; display:flex; align-items:center; gap:9px; min-height:50px; padding:10px 15px;
+  cursor:pointer; background:var(--card); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow);
+  color:var(--ink); font-size:14px; font-weight:800; letter-spacing:-.02em; user-select:none; -webkit-tap-highlight-color:transparent; }
+details.acc > summary::-webkit-details-marker{ display:none; }
+details.acc > summary:hover{ border-color:#CBD5E1; }
+details.acc > summary .acc-ic{ width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+  background:#EEF2F7; color:#0B1F3A; flex:none; }
+details.acc > summary .acc-ic svg{ width:14px; height:14px; }
+details.acc > summary .acc-t{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+details.acc > summary .acc-meta{ margin-left:auto; font-size:11.5px; font-weight:650; color:var(--sub);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; min-width:0; }
+details.acc > summary .acc-chev{ flex:none; width:18px; height:18px; color:var(--muted); transition:transform .2s ease; }
+details.acc[open] > summary .acc-chev{ transform:rotate(180deg); }
+details.acc[open] > summary{ border-bottom-left-radius:0; border-bottom-right-radius:0; box-shadow:none; }
+.acc-body{ display:flex; flex-direction:column; gap:12px; padding-top:10px; }
+details.acc .acc-body > .card{ padding:14px 16px 14px; }
+details.acc .card > .card-head > .card-ic,
+details.acc .card > .card-head > h2{ display:none; }
+details.acc .card > .card-head{ margin-bottom:9px; }
+details.acc .card > .card-head > .q-tools,
+details.acc .card > .card-head > .seg{ margin-left:auto; }
+
+/* 파트너 포털: 맨 아래 · 기본 접힘 · 한 줄 토글 */
+details.acc-portal > summary{ min-height:48px; background:linear-gradient(135deg,#0B1F3A 0%,#15355E 100%);
+  color:#fff; border-color:#0B1F3A; padding:10px 16px; }
+details.acc-portal > summary:hover{ border-color:#15355E; }
+details.acc-portal > summary .acc-ic{ background:rgba(255,255,255,.12); color:#fff; }
+details.acc-portal > summary .acc-meta{ color:#BDD0E6; }
+details.acc-portal > summary .acc-chev{ color:#DCE8F6; }
+details.acc-portal[open] > summary{ border-bottom-left-radius:0; border-bottom-right-radius:0; }
+details.acc-portal .portal{ padding:0 2px; }
+details.acc-portal .portal > .portal-head .portal-hl{ display:none; }
+details.acc-portal .portal > .portal-head .portal-nav{ margin-left:0; }
+details.acc-portal .portal > .portal-head + .pillars{ margin-top:2px; }
+.acc-body .portal .pillars{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:900px){ .acc-body .portal .pillars{ grid-template-columns:1fr; } }
+
+/* ── 4. 테마 — 클래식 BPS (default): 딥 네이비 + 코퍼 포인트 ──────── */
+html[data-theme="classic"] .kpi.blue,
+html[data-theme="classic"] .card.team,
+html[data-theme="classic"] .card.branch,
+html[data-theme="classic"] .card.ads{ --acc:#C0763F; --tint:#FBF1E8; --accd:#A2622F; }
+html[data-theme="classic"] .kpi-badge.info{ background:#FBF1E8; color:#A2622F; }
+html[data-theme="classic"] .ads-kpi.blue{ background:#FBF1E8; border-color:#EDD6C2; color:#A2622F; }
+html[data-theme="classic"] .ads-kpi.blue small{ color:#C0763F; }
+html[data-theme="classic"] .iv-lnk{ color:#A2622F; background:#FBF1E8; border-color:#EDD6C2; }
+html[data-theme="classic"] .iv-lnk:hover{ background:#F5E3D2; }
+html[data-theme="classic"] .year-sel:focus-visible{ outline-color:#E8A06A; }
+
+/* ── 5. 테마 — 소프트 라이트: #F7F8FA + #FFFFFF + #E5E7EB + 코퍼 ───── */
+html[data-theme="soft"]{
+  --bg:#F7F8FA; --card:#FFFFFF; --line:#E5E7EB; --ink:#111827; --sub:#4B5563; --muted:#6B7280; --navy:#1F2937; --navy-t:#F3F4F6;
+  --shadow:0 1px 2px rgba(17,24,39,.03), 0 12px 26px -24px rgba(17,24,39,.16);
+}
+html[data-theme="soft"] body{ background:#F7F8FA; }
+html[data-theme="soft"] .xbar{ background:rgba(255,255,255,.92); border-color:#E5E7EB; box-shadow:0 1px 2px rgba(17,24,39,.03), 0 10px 24px -22px rgba(17,24,39,.18); }
+html[data-theme="soft"] .xb-install{ background:#C0763F; border-color:#C0763F; }
+html[data-theme="soft"] .xb-install:hover{ background:#A9632F; }
+html[data-theme="soft"] .xb-auto{ background:#FBF1E8; border-color:#EDD6C2; color:#8A5327; }
+html[data-theme="soft"] .xb-auto i{ background:#C0763F; box-shadow:0 0 0 3px rgba(192,118,63,.16); }
+html[data-theme="soft"] .kpi.blue,
+html[data-theme="soft"] .card.team,
+html[data-theme="soft"] .card.branch,
+html[data-theme="soft"] .card.ads{ --acc:#C0763F; --tint:#FBF1E8; --accd:#A2622F; }
+html[data-theme="soft"] .kpi-badge.info{ background:#FBF1E8; color:#A2622F; }
+html[data-theme="soft"] .ads-kpi.blue{ background:#FBF1E8; border-color:#EDD6C2; color:#A2622F; }
+html[data-theme="soft"] .ads-kpi.blue small{ color:#C0763F; }
+html[data-theme="soft"] .card, html[data-theme="soft"] .kpi, html[data-theme="soft"] details.acc > summary{ border-color:#E5E7EB; }
+html[data-theme="soft"] details.acc-portal > summary{ background:linear-gradient(135deg,#8F5A33 0%,#C0763F 100%); border-color:#B56E3A; }
+/* 소프트 라이트 히어로: 밝고 따뜻한 종이 톤 */
+html[data-theme="soft"] .hero{ background:#FFF8F1; color:#3A2B1F; }
+html[data-theme="soft"] .hero-topwrap::after{ background:
+  linear-gradient(90deg, rgba(255,248,241,.97) 0%, rgba(255,248,241,.93) 22%, rgba(255,248,241,.74) 34%, rgba(255,248,241,.22) 49%, rgba(255,248,241,0) 64%),
+  linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,248,241,0) 36%, rgba(255,248,241,.55) 100%); }
+html[data-theme="soft"] .hero-kicker{ color:#8A5730; text-shadow:none; }
+html[data-theme="soft"] .hero-kicker i{ background:#C0763F; }
+html[data-theme="soft"] .hero h1{ color:#2B1D13; text-shadow:none; }
+html[data-theme="soft"] .hero-sub{ color:#6B5747; text-shadow:none; }
+html[data-theme="soft"] .hero-brand{ color:#9A7A5E; text-shadow:none; }
+html[data-theme="soft"] .hero-foot{ background:#FFFCF9; border-top:1px solid #F2E6DA; }
+html[data-theme="soft"] .hero-foot .mnav{ background:#F4F1EE; border-color:#E7DDD3; }
+html[data-theme="soft"] .hero-foot .mnav button{ color:#3F3227; }
+html[data-theme="soft"] .hero-foot .mnav b{ color:#1F1712; }
+html[data-theme="soft"] .year-sel{ color:#1F1712; }
+html[data-theme="soft"] .hero-foot .seg{ background:#F4F1EE; border-color:#E7DDD3; }
+html[data-theme="soft"] .hero-foot .seg button{ color:#57473A; }
+html[data-theme="soft"] .hero-foot .seg button[aria-pressed="true"]{ background:#C0763F; color:#fff; box-shadow:0 1px 2px rgba(0,0,0,.16); }
+html[data-theme="soft"] .hero-foot .hbtn.light{ background:#1F2937; color:#fff; }
+html[data-theme="soft"] .hero-foot .hbtn.light:hover{ background:#0F172A; }
+html[data-theme="soft"] .hero-foot .hbtn.obsidian{ background:#1F2937; border-color:#C0763F; }
+html[data-theme="soft"] .year-print{ color:#1F1712 !important; }
+
+/* ── 6. 모바일 압축: 위쪽은 짧게, 아래는 2열 그리드 · 촘촘한 간격 ── */
+@media (max-width:640px){
+  .wrap{ padding:10px 12px 26px; gap:10px; }
+  .xbar{ top:4px; min-height:44px; padding:5px 6px 5px 7px; gap:4px; border-radius:13px; }
+  .xb-name{ display:none; }
+  .xb-r{ gap:4px; }
+  .xb-pill{ height:28px; padding:0 7px; font-size:10.5px; gap:3px; }
+  .xb-pill .th-long{ display:none !important; }
+  .xb-theme #themeShort{ display:inline; }
+  .xb-ic{ width:28px; height:28px; border-radius:8px; }
+  .xbar .gs-btn{ width:28px !important; height:28px !important; border-radius:8px !important; }
+  .xb-av{ width:22px; height:22px; font-size:10px; }
+  .xb-prof{ height:28px; padding:0 7px 0 3px; gap:4px; }
+  .xb-pn{ font-size:10.5px; max-width:62px; }
+  .xb-auto{ height:28px; }
+  .hero{ border-radius:15px; }
+  .hero-topwrap{ padding:12px 13px 11px; min-height:104px; }
+  .hero-topwrap::after{ background:
+    linear-gradient(90deg, rgba(5,15,30,.95) 0%, rgba(5,15,30,.86) 30%, rgba(5,15,30,.5) 58%, rgba(5,15,30,.08) 100%),
+    linear-gradient(180deg, rgba(5,15,30,.12) 0%, rgba(15,27,46,.55) 100%); }
+  html[data-theme="soft"] .hero-topwrap::after{ background:
+    linear-gradient(90deg, rgba(255,248,241,.97) 0%, rgba(255,248,241,.9) 34%, rgba(255,248,241,.55) 62%, rgba(255,248,241,.1) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,248,241,.5) 100%); }
+  .hero h1{ font-size:20px; }
+  .hero-sub{ font-size:11px; margin-top:3px; }
+  .hero-sub .hs-long{ display:none; }
+  .hero-sub .hs-short{ display:inline; }
+  .hero-foot{ padding:8px 8px 9px; gap:6px; }
+  .hero-foot .mnav{ height:34px; }
+  .hero-foot .mnav b{ font-size:12.5px; }
+  .hbtn{ height:34px; padding:0 7px; font-size:11px; }
+  .card.auto{ padding:11px 12px 11px; }
+  .card.auto > .card-head{ margin-bottom:8px; gap:6px; }
+  .card.auto > .card-head > .card-ic{ width:26px; height:26px; }
+  .auto-chips{ gap:4px; }
+  .auto-chip{ height:22px; padding:0 7px; font-size:10px; }
+  .auto-list{ grid-template-columns:1fr; gap:5px; }
+  .auto-row{ padding:7px 9px; gap:7px; border-radius:10px; }
+  .auto-row .al-dot{ width:8px; height:8px; margin-top:4px; }
+  .auto-row b{ font-size:11.5px; }
+  .auto-row .al-s{ font-size:10.5px; line-height:1.4; }
+  .kpis{ gap:8px; }
+  .kpi{ padding:11px 11px 10px; border-radius:13px; }
+  .kpi-valrow{ margin-top:6px; }
+  .kpi-val{ font-size:20px; }
+  .kpi-sub{ font-size:10px; }
+  details.acc > summary{ min-height:46px; padding:8px 12px; font-size:13.5px; border-radius:13px; }
+  details.acc > summary .acc-ic{ width:26px; height:26px; border-radius:8px; }
+  details.acc > summary .acc-meta{ font-size:10.5px; }
+  .acc-body{ gap:8px; padding-top:8px; }
+  details.acc .acc-body > .card{ padding:12px 12px 12px; border-radius:13px; }
+  details.acc .card > .card-head{ margin-bottom:8px; }
+  .wrap > .sample-note{ font-size:10.5px; }
+  .foot{ padding-top:9px; }
+  /* 블로트한 세로 스택 → 2열 컴팩트 그리드 */
+  .rk-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:6px; }
+  .rk-tile{ flex-direction:column !important; align-items:flex-start !important; gap:2px; padding:8px 9px; }
+  .rk-l{ flex:none; font-size:10.5px; }
+  .iv-grid{ grid-template-columns:1fr; gap:7px; }
+  .ads-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:6px; }
+  .ads-row{ padding:7px 8px; }
+  .brandcards{ gap:6px; }
+  .bcard{ min-height:74px; padding:9px 10px 8px; }
+  .board{ gap:8px; }
+  .field-pair{ gap:8px; }
+  .q-note{ margin-bottom:6px; }
+  .q-list{ gap:6px; }
+}
+@media (max-width:360px){
+  .xb-install b{ display:none; }
+  .xb-pn{ max-width:48px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -1694,7 +2023,20 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 
 <main class="wrap">
 
-  <div class="gs-toprow"><button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button></div>
+  <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
+  <header class="xbar" id="xbar" aria-label="상단 도구모음">
+    <div class="xb-l">
+      <img class="xb-logo" src="apple-touch-icon.png?v=20261230bpsp01" alt="" width="28" height="28" decoding="async">
+      <span class="xb-name">인천 BPS 운영</span>
+    </div>
+    <div class="xb-r">
+      <a class="xb-pill xb-auto" href="#automationCard" id="autoPill" aria-label="내 자동화 신호등 보기"><span>내 자동화</span><i aria-hidden="true"></i></a>
+      <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+      <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (클래식 BPS ↔ 소프트 라이트)"><span id="themeShort">클래식</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">클래식 BPS</span></button>
+      <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
+      <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
+    </div>
+  </header>
 
   <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정<span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span></p>
 
@@ -1739,6 +2081,43 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
     </div>
   </section>
 
+  <!-- ①-3 내 자동화 신호등 현황판 -->
+  <section class="card auto" id="automationCard" aria-labelledby="autoH">
+    <div class="card-head">
+      <span class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M5.6 5.6 7.7 7.7"/><path d="M2 12h3"/><circle cx="12" cy="13" r="6"/><path d="M12 13h.01"/><path d="M19 20H5"/></svg></span>
+      <h2 id="autoH">내 자동화</h2>
+      <span class="auto-chips" aria-label="자동화 상태 요약">
+        <span class="auto-chip on"><i aria-hidden="true"></i>가동 중 1</span>
+        <span class="auto-chip wait"><i aria-hidden="true"></i>대기 5</span>
+        <span class="auto-chip err"><i aria-hidden="true"></i>오류 0건</span>
+      </span>
+    </div>
+    <ul class="auto-list" aria-label="내 자동화 신호등">
+      <li class="auto-row on">
+        <span class="al-dot" aria-hidden="true"></span>
+        <div class="al-main"><b>가동 중 (1) · 매입 인텔리전스</b><span class="al-s">매주 월 08:00 · 매월 1일 08:00</span></div>
+      </li>
+      <li class="auto-row wait">
+        <span class="al-dot" aria-hidden="true"></span>
+        <div class="al-main"><b>입사 후 연동 대기 (2027-01-12)</b><span class="al-s">4대장 광고 · 입찰 시트 · 출고 문자 · 매입요청서 결재상신 ON 트리거 · 판매 승인 OFF 트리거</span></div>
+      </li>
+      <li class="auto-row err">
+        <span class="al-dot" aria-hidden="true"></span>
+        <span class="al-main"><b>오류 · 0건</b><span class="al-s">실패한 자동화 없음</span></span>
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- ⑨ 파트너 포털 (맨 아래 · 기본 접힘) -->
+  <details class="acc acc-portal" id="accPortal">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span class="acc-t">파트너 포털 펼쳐 보기</span>
+      <span class="acc-meta" data-acc-meta>매입 · 판매 · 현황·케어 3기둥</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ①-2 파트너 포털 바로가기 — 구 For Daniel's Partners 허브(/bps/) 흡수 통합 · 20261230 unified01 -->
   <section class="portal" id="portal" aria-label="파트너 포털 바로가기">
     <div class="portal-head">
@@ -1826,17 +2205,6 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 
     <!-- ③ 접힌 안내 · 저장 기록 -->
     <div class="folds">
-      <details class="fold">
-        <summary>홈 화면에 추가 안내</summary>
-        <div class="fold-body">
-          <div class="guide">
-            <div class="step"><span class="num">1</span><span><b>아이폰 사파리</b>에서 이 페이지(또는 각 데스크)를 열어요.</span></div>
-            <div class="step"><span class="num">2</span><span>하단 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b> → <b>추가</b>.</span></div>
-            <div class="step"><span class="num">3</span><span><b>안드로이드 크롬</b>은 오른쪽 위 ⋮ → <b>홈 화면에 추가</b> → <b>설치</b>.</span></div>
-          </div>
-          <p class="hint">각 데스크 안에서 추가하면 그 데스크 아이콘이 만들어져요. 운영 현황에서 추가하면 <b>인천 BPS</b> 아이콘이 만들어집니다.</p>
-        </div>
-      </details>
 
       <details class="fold" id="foldStorage">
         <summary>이 기기 저장 기록 · 초기화</summary>
@@ -1854,10 +2222,21 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
       </details>
     </div>
   </section>
+    </div>
+  </details>
 
   <!-- ② 핵심 KPI 4카드 -->
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
 
+  <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 (접힘) -->
+  <details class="acc" id="accLead">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <span class="acc-t">팀원별 재고 · 가격 조정 권고</span>
+      <span class="acc-meta">팀원 4명 · 2026년 12월</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 보드 -->
   <section class="card leadboard" id="leadBoard" aria-labelledby="lbH">
     <div class="card-head">
@@ -1868,7 +2247,18 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
     <div class="lb-grid" id="lbGrid"></div>
     <p class="lb-fine">가격 조정 권고 = 보유 60일 초과 또는 손익분기 D-15 이내 · 일할 비용은 리스료·재고이자 기준(샘플)</p>
   </section>
+    </div>
+  </details>
 
+  <!-- ④ 지점별 토탈 현황 (접힘) -->
+  <details class="acc" id="accBranch">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
+      <span class="acc-t">지점별 토탈 현황</span>
+      <span class="acc-meta" data-acc-meta>전체 4개 지점 · 2026년 12월</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ④ 지점별 토탈 현황 (전체 BPS 모드에서 상단 · 인천 BPS 모드에선 하단 참고) -->
   <section class="card branch" id="branchCard" aria-labelledby="branchH">
     <div class="card-head">
@@ -1885,7 +2275,18 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
     </div>
     <p class="b-fine">목표 달성률 = 당월 판매 대수 ÷ 지점 목표 · 100% 이상 초록, 80% 미만 앰버</p>
   </section>
+    </div>
+  </details>
 
+  <!-- ⑤ 재고 회전 · 담당자별 실적 (접힘) -->
+  <details class="acc" id="accBoard">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 2"/><path d="M9 2h6"/></svg></span>
+      <span class="acc-t">재고 회전 · 담당자별 실적</span>
+      <span class="acc-meta" data-acc-meta>재고 49대 · 팀원 4명</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ⑤ 재고 회전 · 장기재고 + 담당자별 실적 -->
   <div class="board">
     <section class="card inv" id="invCard" aria-labelledby="invH">
@@ -1912,7 +2313,18 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
       <div class="team-total" id="teamTotal"></div>
     </section>
   </div>
+    </div>
+  </details>
 
+  <!-- ⑥ 광고 현황 · 현장 신호등 (접힘) -->
+  <details class="acc" id="accAds">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+      <span class="acc-t">광고 현황 · 상품화 · 리스크</span>
+      <span class="acc-meta" data-acc-meta>4대장 등록률 · 병목 · 누락</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ⑥-1 광고 현황 (SK엔카 · BMW BPS · K Car · 바바리안 BPS) — 팀별·개인별 -->
   <section class="card ads" id="adsCard" aria-labelledby="adsH">
     <div class="card-head">
@@ -1928,7 +2340,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
     <p class="ads-fine" id="adsFine">등록률 = 4대장 모두 등록 완료 차량 ÷ 보유 대수 · 담당자별 행이 곧 개인 광고 현황 · <b>1월 입사 후 4대장 연동 시 판매완료 자동 내림</b></p>
   </section>
 
-  <!-- ⑥ 관리자 현장 관리 신호등 2종 -->
+  <!-- ⑥ 현장 관리 신호등 2종 -->
   <div class="field-pair">
     <section class="card bn" aria-labelledby="bnH">
       <div class="card-head">
@@ -1947,7 +2359,18 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
       <div class="rk-grid" id="rkGrid"></div>
     </section>
   </div>
+    </div>
+  </details>
 
+  <!-- ⑦ 영업 활동 · 모객행사 · 주간 보고 (접힘) -->
+  <details class="acc" id="accAct">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
+      <span class="acc-t">영업 활동 · 모객행사 · 주간 보고</span>
+      <span class="acc-meta">팀원 4명 · 2026년 12월</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ⑦-2 영업 활동 · 파이프라인 · 1:1 면담 현황 -->
   <section class="card interview" id="interviewCard" aria-labelledby="ivH">
     <div class="card-head">
@@ -2031,7 +2454,18 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
       </span>
     </div>
   </section>
+    </div>
+  </details>
 
+  <!-- ⑧ 결재 · 승인 대기 (접힘) -->
+  <details class="acc" id="accQueue">
+    <summary>
+      <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+      <span class="acc-t">결재 · 승인 대기</span>
+      <span class="acc-meta" data-acc-meta>3건 대기 · 지연 2건</span>
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="acc-body">
   <!-- ⑧ 결재 · 승인 대기 큐 -->
   <section class="card queue" id="queueCard" aria-labelledby="qH">
     <div class="card-head q-head">
@@ -2048,6 +2482,8 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
     <p class="q-note">최초 상신 즉시 · 30분 미결재 · 1시간 초과 시 브라우저·문자·카톡 알림(연동 시)</p>
     <ul class="q-list" id="qList"></ul>
   </section>
+    </div>
+  </details>
 
   <footer class="foot">
     <p class="foot-main">실제 사내 전산·재고표·결재 시스템과 연동 시 실시간 자동 집계됩니다.</p>
@@ -2208,6 +2644,49 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
   </div>
 </div>
 
+
+<!-- ═══ 홈 화면 추가 안내 시트 ═══ -->
+<div class="ps-back" id="installSheet" hidden>
+  <div class="ps-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="ps-x" id="installClose" type="button" aria-label="닫기">×</button>
+    <span class="ps-eyebrow"><i></i>HOME SCREEN APP</span>
+    <h3 id="installTitle">홈 화면에 바로 추가</h3>
+    <p class="ps-sub">주소창 없이 앱처럼 열려요. 홈 화면의 <b>인천 BPS</b> 아이콘으로 한 번에 시작합니다.</p>
+    <div class="ps-step"><b><i>1</i>아이폰 (Safari)</b><span>하단 <em>공유</em> 버튼(□↑) → <em>홈 화면에 추가</em> → <em>추가</em></span></div>
+    <div class="ps-step"><b><i>2</i>안드로이드 (Chrome)</b><span>오른쪽 위 <em>⋮</em> 메뉴 → <em>홈 화면에 추가</em> → <em>설치</em></span></div>
+    <button class="ps-ok" id="installOk" type="button">확인</button>
+    <p class="ps-fine">이미 홈 화면 앱으로 열고 있으면 이 버튼은 자동으로 숨겨집니다.</p>
+  </div>
+</div>
+
+<!-- ═══ 미니 프로필 · 3방식 로그인 모달 ═══ -->
+<div class="ps-back" id="authModal" hidden>
+  <div class="ps-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="ps-x" id="authClose" type="button" aria-label="닫기">×</button>
+    <span class="ps-eyebrow"><i></i>MY PROFILE · SIGN IN</span>
+    <h3 id="authTitle">내 프로필 · 로그인</h3>
+    <div class="lg-prof">
+      <span class="lg-av" id="authAv">전</span>
+      <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">팀장 · 인천 BPS</span></div>
+    </div>
+    <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 로그인 방법은 3가지(비밀번호 입력 0번)입니다.</p>
+    <div class="lg-methods" role="group" aria-label="로그인 방법 3종">
+      <button type="button" class="lg-m kakao" data-method="kakao"><i class="lg-mi" aria-hidden="true">TALK</i><b>카카오로 계속하기</b><span>1탭</span></button>
+      <button type="button" class="lg-m google" data-method="google"><i class="lg-mi" aria-hidden="true">G</i><b>Google로 계속하기</b><span>1탭</span></button>
+      <button type="button" class="lg-m magic" data-method="magic"><i class="lg-mi" aria-hidden="true">✉</i><b>이메일 매직링크</b><span>비번 0</span></button>
+    </div>
+    <p class="lg-note" id="authNote">입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다</p>
+    <div class="lg-edit">
+      <div class="lg-edit-h">내 프로필 (이 기기에만 저장)</div>
+      <div class="lg-row">
+        <label class="lg-f"><span>이름</span><input id="profNameIn" type="text" maxlength="16" placeholder="전영진" autocomplete="off"></label>
+        <label class="lg-f"><span>직급</span><input id="profRoleIn" type="text" maxlength="16" placeholder="팀장" autocomplete="off"></label>
+      </div>
+      <button type="button" class="lg-save" id="profSave">프로필 저장</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
@@ -2216,7 +2695,7 @@ html.gs-open, html.gs-open body{ overflow:hidden !important; }
 (function(){
 'use strict';
 
-var BUILD = '20261230-unified01';
+var BUILD = '20261230-bpspolish01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -4436,13 +4915,13 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
         FDP.copyText(text).then(function (ok) {
           if (ok) {
             var msg = kind === 'dealer'
-              ? '복사됨! 카톡에 붙여넣으세요 · 상사용 (상사 코드는 관리자 페이지에서)'
+              ? '복사됨! 카톡에 붙여넣으세요 · 상사용 (상사 코드는 내 자동화에서)'
               : kind === 'ask'
                 ? '복사됨! 카톡에 붙여넣으세요 · 고객문의'
                 : '복사됨! 카톡에 붙여넣으세요 · 신차직원용';
             FDP.toast(msg, 2800);
           } else {
-            FDP.toast('복사가 막혀 있어요. 관리자 페이지에서 원탭 복사를 써 주세요.', 3000);
+            FDP.toast('복사가 막혀 있어요. 파트너 포털의 원탭 복사를 써 주세요.', 3000);
           }
         });
       });
@@ -4547,5 +5026,211 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshCounts(); });
 })();
 </script>
+<script id="bpspolish-common-20261230">
+/* ═════════════════════════════════════════════════════════════════════════
+   20261230 · bpspolish01 — 공통 UI: 2테마 1탭 스위치 · 홈 화면 추가 · 미니 프로필/로그인
+   (bps-exec · bps-tools 양쪽에 동일 스크립트로 삽입. 의존성 0)
+   ═════════════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var THEME_KEY = 'fdp:theme:v1';
+  var PROF_KEY  = 'fdp:profile:v1';
+  var DEF_PROF  = { name: '전영진', role: '팀장' };
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+  function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+
+  /* ── 테마 2종: 클래식 BPS(default · 딥네이비+코퍼) ↔ 소프트 라이트(#F7F8FA+화이트+코퍼) ── */
+  function normalizeTheme(t){ return t === 'soft' ? 'soft' : 'classic'; }
+  function applyTheme(t, persist){
+    t = normalizeTheme(t);
+    root.setAttribute('data-theme', t);
+    if (persist) store(THEME_KEY, t);
+    var s = $('themeShort'), l = $('themeLong');
+    if (s) s.textContent = (t === 'soft') ? '라이트' : '클래식';
+    if (l) l.textContent = (t === 'soft') ? '소프트 라이트' : '클래식 BPS';
+    var btn = $('themeBtn');
+    if (btn){
+      btn.setAttribute('aria-label', (t === 'soft') ? '테마: 소프트 라이트 (누르면 클래식 BPS)' : '테마: 클래식 BPS (누르면 소프트 라이트)');
+      btn.setAttribute('aria-pressed', t === 'soft' ? 'true' : 'false');
+    }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'soft' ? '#F7F8FA' : '#0B1F3A');
+  }
+  applyTheme(read(THEME_KEY), false);
+  var themeBtn = $('themeBtn');
+  if (themeBtn) themeBtn.addEventListener('click', function(){
+    var next = normalizeTheme(read(THEME_KEY)) === 'soft' ? 'classic' : 'soft';
+    applyTheme(next, true);
+    toast(next === 'soft' ? '소프트 라이트 테마로 바꿨어요' : '클래식 BPS 테마로 바꿨어요');
+  });
+
+  /* ── 미니 토스트 ── */
+  var tEl = null, tTimer = null;
+  function toast(msg){
+    if (!tEl){
+      tEl = document.createElement('div');
+      tEl.className = 'toast-ps'; tEl.setAttribute('role', 'status'); tEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.classList.add('on');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ tEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ── 바텀시트 open/close ── */
+  function openSheet(el){
+    if (!el) return;
+    el.hidden = false;
+    root.classList.add('ps-lock');
+    requestAnimationFrame(function(){ el.classList.add('on'); });
+  }
+  function closeSheet(el){
+    if (!el || el.hidden) return;
+    el.classList.remove('on');
+    root.classList.remove('ps-lock');
+    setTimeout(function(){ el.hidden = true; }, 190);
+  }
+
+  /* ── 홈 화면 추가 (Android 1탭 / iOS 2줄 안내 / standalone 자동 숨김) ── */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferredPrompt = e;
+  });
+  function isStandalone(){
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch(e){ return false; }
+  }
+  var installBtn = $('installBtn');
+  var installSheet = $('installSheet');
+  if (installBtn){
+    if (isStandalone()) installBtn.hidden = true;
+    installBtn.addEventListener('click', function(){
+      if (deferredPrompt){
+        deferredPrompt.prompt();
+        try {
+          deferredPrompt.userChoice.then(function(ch){
+            if (ch && ch.outcome === 'accepted') toast('홈 화면에 추가했어요 ✓');
+            deferredPrompt = null;
+          });
+        } catch(e){ deferredPrompt = null; }
+        return;
+      }
+      openSheet(installSheet);
+    });
+  }
+  function bindClose(back, closers){
+    if (!back) return;
+    closers.forEach(function(el){ if (el) el.addEventListener('click', function(){ closeSheet(back); }); });
+    back.addEventListener('click', function(e){ if (e.target === back) closeSheet(back); });
+  }
+  bindClose(installSheet, [$('installClose'), $('installOk')]);
+
+  /* ── 미니 프로필 + 3방식 로그인 모달 ── */
+  function getProf(){
+    var p = null;
+    try { p = JSON.parse(read(PROF_KEY) || 'null'); } catch(e){ p = null; }
+    if (!p || typeof p !== 'object') p = {};
+    return {
+      name: (p.name && String(p.name).trim()) || DEF_PROF.name,
+      role: (p.role && String(p.role).trim()) || DEF_PROF.role
+    };
+  }
+  function renderProf(){
+    var p = getProf();
+    var nm = $('profNm'); if (nm) nm.textContent = p.name + ' · ' + p.role;
+    var av = $('profAv'); if (av) av.textContent = p.name.charAt(0) || '전';
+    var an = $('authName'); if (an) an.textContent = p.name;
+    var ar = $('authRole'); if (ar) ar.textContent = p.role + ' · 인천 BPS';
+    var aa = $('authAv'); if (aa) aa.textContent = p.name.charAt(0) || '전';
+    var iName = $('profNameIn'); if (iName && !iName.dataset.dirty) iName.value = p.name;
+    var iRole = $('profRoleIn'); if (iRole && !iRole.dataset.dirty) iRole.value = p.role;
+  }
+  renderProf();
+  var authModal = $('authModal');
+  var profBtn = $('profBtn');
+  if (profBtn && authModal) profBtn.addEventListener('click', function(){
+    ['profNameIn', 'profRoleIn'].forEach(function(id){ var i = $(id); if (i) { i.dataset.dirty = ''; } });
+    renderProf();
+    var note = $('authNote');
+    if (note){ note.classList.remove('err'); note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다'; }
+    openSheet(authModal);
+  });
+  bindClose(authModal, [$('authClose')]);
+  if (authModal){
+    Array.prototype.forEach.call(authModal.querySelectorAll('.lg-m'), function(b){
+      b.addEventListener('click', function(){
+        var nm = (b.querySelector('b') || {}).textContent || '';
+        var note = $('authNote');
+        if (note){
+          note.classList.remove('err');
+          note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다 — 아직 연동 전이라 ' + nm + ' 로그인은 열리지 않아요.';
+        }
+        toast('아직 연동 전이에요 · 입사 후(2027-01-12) 자동 연결');
+      });
+    });
+    ['profNameIn', 'profRoleIn'].forEach(function(id){
+      var i = $(id); if (i) i.addEventListener('input', function(){ i.dataset.dirty = '1'; });
+    });
+    var save = $('profSave');
+    if (save) save.addEventListener('click', function(){
+      var n = ($('profNameIn') && $('profNameIn').value || '').trim().slice(0, 16) || DEF_PROF.name;
+      var r = ($('profRoleIn') && $('profRoleIn').value || '').trim().slice(0, 16) || DEF_PROF.role;
+      store(PROF_KEY, JSON.stringify({ name: n, role: r }));
+      ['profNameIn', 'profRoleIn'].forEach(function(id){ var i = $(id); if (i) i.dataset.dirty = ''; });
+      renderProf();
+      toast('프로필을 이 기기에 저장했어요');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (installSheet && !installSheet.hidden) closeSheet(installSheet);
+    if (authModal && !authModal.hidden) closeSheet(authModal);
+  });
+})();
+
+</script>
+
+<script id="bpspolish-acc-20261230">
+(function(){
+  'use strict';
+  function T(id){ var e = document.getElementById(id); return e ? (e.textContent || '').trim() : ''; }
+  var MAP = {
+    accQueue:  function(){ return [T('qCount'), T('qDelay')].filter(Boolean).join(' · '); },
+    accBranch: function(){ return T('branchNote'); },
+    accBoard:  function(){ return T('invNote'); },
+    accAds:    function(){ return T('adsNote'); },
+    accLead:   function(){ return T('lbNote'); }
+  };
+  function sync(){
+    Object.keys(MAP).forEach(function(k){
+      var d = document.getElementById(k); if (!d) return;
+      var m = d.querySelector('[data-acc-meta]'); if (!m) return;
+      var v = MAP[k](); if (v) m.textContent = v;
+    });
+  }
+  window.addEventListener('load', function(){ sync(); setTimeout(sync, 500); setTimeout(sync, 1500); });
+  document.addEventListener('click', function(e){
+    var s = e.target && e.target.closest ? e.target.closest('details.acc > summary') : null;
+    if (s) setTimeout(sync, 60);
+  }, true);
+  /* 검색 결과 · 해시 링크로 접힌 섹션 안에 들어오면 자동으로 펼침 */
+  function openFor(hash){
+    if (!hash) return;
+    var el; try { el = document.querySelector(hash); } catch(e){ return; }
+    if (!el) return;
+    var d = el.closest ? el.closest('details.acc') : null;
+    if (d) { d.open = true; try { el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){} }
+  }
+  window.addEventListener('hashchange', function(){ openFor(location.hash); });
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) openFor(a.getAttribute('href'));
+  }, true);
+  if (location.hash) setTimeout(function(){ openFor(location.hash); }, 300);
+})();
+</script>
+
 </body>
 </html>
