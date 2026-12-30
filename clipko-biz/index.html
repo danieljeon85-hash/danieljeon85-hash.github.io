@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz10" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz11" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,11 +15,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz10">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz10">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz10">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz10">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz10">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz11">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz11">
+<!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
+<link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1206x2622.png" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1320x2868.png" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1290x2796.png" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1170x2532.png" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-750x1334.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1080x2340.png" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1125x2436.png" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1242x2688.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz11">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz11">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz11">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -52,7 +66,9 @@ input,select{font-family:inherit;}
 :focus-visible{outline:2px solid var(--apricot);outline-offset:3px;border-radius:8px;}
 
 /* ══════════ HEADER ══════════ */
-.hd{position:sticky;top:0;z-index:60;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);}
+.hd{position:sticky;top:0;z-index:60;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,251,248,.48);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);}
+/* Apple.com·macOS식 글래스 헤더 — 하단 22px 페이드로 스크롤 글자가 칼같이 잘리지 않게 */
+.hd::after{content:'';position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(to bottom,rgba(255,251,248,.42),rgba(255,251,248,0));pointer-events:none;}
 /* Option 2 · [22×22 B1 Crystal Lens Orb r6.5] + 9px gap + Clipko. BIZ */
 .logo{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;line-height:1;}
 .logo .b1{width:22px;height:22px;border-radius:6.5px;overflow:hidden;flex:none;background:var(--apricot-soft);box-shadow:0 3px 6px -2px rgba(180,80,30,.30), 0 0 0 .5px rgba(160,70,25,.12);}
@@ -360,24 +376,20 @@ input,select{font-family:inherit;}
 .ls-terms.err .ls-check input:not(:checked) + i{border-color:#E0713B;background:#FFF1E8;}
 .ls-note{margin:12px 2px 0;font-size:10.5px;line-height:1.55;color:var(--faint);font-weight:400;letter-spacing:-.01em;text-align:center;word-break:keep-all;}
 
-/* ───────── 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회) ───────── */
-/* 0.00–1.00s 서서히 등장(opacity 0→1 · blur 0→24px) · 1.00–1.40s 머묾 · 1.40–2.40s 서서히 페이드아웃 (총 2.40s, 이징 cubic-bezier(.22,1,.36,1)) */
-.splash{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,251,248,.72);-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);cursor:pointer;opacity:0;animation:splashGlass 2.4s cubic-bezier(.22,1,.36,1) both;}
-@keyframes splashGlass{0%{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);animation-timing-function:cubic-bezier(.22,1,.36,1);}41.67%{opacity:1;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);animation-timing-function:linear;}58.33%{opacity:1;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);}}
-.splash-core{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:splashCore 2.4s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform;}
-@keyframes splashCore{0%{opacity:0;transform:scale(.95);animation-timing-function:cubic-bezier(.22,1,.36,1);}41.67%{opacity:1;transform:scale(1);animation-timing-function:linear;}58.33%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.22,1,.36,1);}100%{opacity:0;transform:scale(1.02);}}
-/* 클릭/탭 스킵 — 지금 opacity에서 0.6s 부드럽게 페이드아웃 */
-.splash.out{pointer-events:none;animation:splashSkipOut .6s cubic-bezier(.22,1,.36,1) both;}
-.splash.out .splash-core{animation:splashCoreSkipOut .6s cubic-bezier(.22,1,.36,1) both;}
-@keyframes splashSkipOut{from{opacity:var(--skip-op,1);-webkit-backdrop-filter:blur(var(--skip-blur,24px)) saturate(160%);backdrop-filter:blur(var(--skip-blur,24px)) saturate(160%);}to{opacity:0;-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);}}
-@keyframes splashCoreSkipOut{from{opacity:var(--skip-op,1);transform:scale(1);}to{opacity:0;transform:scale(1.02);}}
-.splash-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);}
+/* ───────── iOS 네이티브 런치 이미지와 픽셀 일치 · 60fps 단방향 페이드아웃 스플래시 (세션당 1회) ───────── */
+/* 0.00–0.45s 정지(솔리드 #FFFBF8 · opacity 1 · scale 1) → 0.45–0.90s 단일 방향 페이드아웃(opacity 1→0 · scale 1→1.04, GPU 가속) → 0.90s DOM 제거. backdrop-filter 애니메이션 없음 */
+.splash{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#FFFBF8;cursor:pointer;opacity:1;will-change:opacity,transform;animation:splashOut .45s cubic-bezier(.22,1,.36,1) .45s both;}
+@keyframes splashOut{from{opacity:1;transform:scale(1);}to{opacity:0;transform:scale(1.04);}}
+.splash.leaving{pointer-events:none;}
+.splash.out{pointer-events:none;animation:splashSkipOut .25s ease-out both;}
+@keyframes splashSkipOut{from{opacity:var(--skip-op,1);}to{opacity:0;}}
+.splash-core{position:relative;display:flex;flex-direction:column;align-items:center;}
+.splash-mark{width:88px;height:88px;border-radius:24px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(255,110,60,.6),0 0 0 1px rgba(255,122,77,.12);}
 .splash-mark img{display:block;width:100%;height:100%;object-fit:cover;}
-.splash-name{display:inline-flex;align-items:baseline;font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);}
+.splash-name{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:baseline;font-size:30px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);}
 .splash-name i{font-style:normal;color:var(--apricot);}
 .splash-name small{font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--faint);margin-left:8px;}
 .no-splash .splash{display:none !important;}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.splash{background:#FFFBF8;}}
 
 /* ③ 5채널 · 2×2 + 풀폭 1개 벤토 타일 */
 .h-chhead{margin-top:4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 3px;height:16px;}
@@ -399,7 +411,8 @@ input,select{font-family:inherit;}
 .ch-wrap.off .hcopy{opacity:.55;}
 .bchip{position:relative;width:26px;height:26px;border-radius:8px;background:#141B2D;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(20,27,45,.12),inset 0 0 0 1px rgba(20,27,45,.05);}
 .btile.ig .bchip{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
-.btile.yt .bchip{background:#FF0000;}
+.btile.yt .bchip{background:#FFFFFF;box-shadow:0 1px 2px rgba(20,27,45,.12),inset 0 0 0 1px #E5E7EB;}
+.btile.yt .bchip > svg{width:18px;height:18px;}
 .btile.tt .bchip{background:#000000;}
 .btile.nv .bchip{background:#03C75A;}
 .btile.dg .bchip{background:#FF6F0F;}
@@ -426,7 +439,10 @@ input,select{font-family:inherit;}
 
 .pic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;font-size:11px;font-weight:700;font-style:normal;letter-spacing:-.04em;}
 .pic.ig{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
-.pic.yt{background:#FF0000;}
+.pic.yt{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E7EB;}
+.pic.yt svg{width:22px;height:22px;}
+.ch .pic.yt{background:#FFFFFF;box-shadow:0 0 0 3px var(--canvas),0 8px 16px -10px rgba(40,20,10,.4),inset 0 0 0 1px #E5E7EB;}
+.ch .pic.yt svg{width:28px;height:28px;}
 .pic.tt{background:#000000;}
 .pic.nv{background:#03C75A;}
 .pic.dg{background:#FF6F0F;}
@@ -450,7 +466,8 @@ input,select{font-family:inherit;}
 .hist-meta em{font-style:normal;font-size:11.5px;color:var(--faint);margin-left:5px;white-space:nowrap;}
 .mini-pill{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;color:#fff;font-size:8.5px;font-weight:700;font-style:normal;letter-spacing:-.02em;}
 .mini-pill.ig{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 38%,#8134AF 70%,#515BD4 100%);}
-.mini-pill.yt{background:#FF0000;}
+.mini-pill.yt{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E7EB;}
+.mini-pill.yt svg{width:13px;height:13px;}
 .mini-pill.tt{background:#000000;}
 .mini-pill.nv{background:#03C75A;}
 .mini-pill.dg{background:#FF6F0F;}
@@ -603,6 +620,7 @@ input,select{font-family:inherit;}
   .chips{gap:4px;max-width:none;}
   .chips::before{top:16px;}
   .ch .pic{width:34px;height:34px;border-radius:10px;}
+  .ch .pic.yt svg{width:24px;height:24px;}
   .ch .pic .let{font-size:14px;}
   .ch > span{font-size:9.5px;}
   .hs-demo{gap:9px;min-height:80px;}
@@ -695,10 +713,10 @@ input,select{font-family:inherit;}
 </head>
 <body style="background:#FFFBF8">
 
-<!-- ══════════ 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회 · 클릭 시 0.6초 스킵) ══════════ -->
+<!-- ══════════ iOS 네이티브 런치 → 60fps 단방향 페이드아웃 스플래시 (세션당 1회 · 탭 시 0.25s 스킵) ══════════ -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-core">
-    <span class="splash-mark"><img src="assets/brand-b1-icon.png?v=20261230biz10" alt="" width="64" height="64"></span>
+    <span class="splash-mark"><img src="splash/splash-icon.png" alt="" width="88" height="88"></span>
     <span class="splash-name">Clipko<i>.</i><small>BIZ</small></span>
   </div>
 </div>
@@ -706,7 +724,7 @@ input,select{font-family:inherit;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz10" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz11" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -777,7 +795,7 @@ input,select{font-family:inherit;}
           <span>인스타</span>
         </button>
         <button class="ch" type="button" data-jump="yt" aria-label="YouTube Shorts 데모 타일로 이동">
-          <i class="pic yt" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>
+          <i class="pic yt" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i>
           <span>유튜브</span>
         </button>
         <button class="ch" type="button" data-jump="tt" aria-label="TikTok 데모 타일로 이동">
@@ -871,7 +889,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz10" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz11" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -910,7 +928,7 @@ input,select{font-family:inherit;}
       <!-- YouTube -->
       <div class="ch-wrap btile yt" data-ch="yt">
         <button class="cbx on" type="button" role="checkbox" aria-checked="true" aria-label="YouTube Shorts 선택">
-          <span class="bchip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+          <span class="bchip"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="bdg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
           <span class="btx"><b>YouTube</b><em>제목·태그 자동</em></span>
         </button>
         <button class="hcopy" type="button" data-copy="yt">복사</button>
@@ -1237,7 +1255,7 @@ input,select{font-family:inherit;}
   /* SNS 공식 브랜드 벡터 — Simple Icons(CC0) 정품 path · 당근은 daangn.com 공식 심볼(당근 몸통 + 잎) */
   var SNS_ICON = {
     ig: '<path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>',
-    yt: '<path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+    yt: '<path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
     tt: '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
     nv: '<path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/>',
     dg: '<g transform="translate(5.03 0) scale(0.2383)"><path d="M29.234 36.895C13.09 36.895 0 49.695 0 65.855c0 22.327 29.318 34.175 29.234 34.143-.08.032 29.234-11.816 29.234-34.143 0-16.148-13.089-28.96-29.234-28.96Zm0 40.684A11.069 11.069 0 0 1 18.386 64.34a11.073 11.073 0 0 1 8.702-8.693A11.068 11.068 0 0 1 40.312 66.51a11.07 11.07 0 0 1-11.078 11.088v-.02Z"/><path d="M35.817 0c-6.823 0-11.574 4.768-12.322 10.4-9.094-2.512-16.22 4.4-16.22 12 0 5.82 3.999 10.52 9.33 12.047 4.299 1.228 12.041.312 12.041.312-.04-1.88 1.692-3.944 4.364-5.824 7.598-5.343 13.54-7.863 14.457-15.151C48.427 6.16 42.767 0 35.817 0Z"/></g>'
@@ -1245,7 +1263,7 @@ input,select{font-family:inherit;}
   var snsSvg = function (id, sz) { return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">' + (SNS_ICON[id] || '') + '</svg>'; };
   var CH_META = [
     { id: 'ig', name: 'Instagram Reels', short: snsSvg('ig', 12), pillClass: 'ig' },
-    { id: 'yt', name: 'YouTube Shorts', short: snsSvg('yt', 12), pillClass: 'yt' },
+    { id: 'yt', name: 'YouTube Shorts', short: snsSvg('yt', 13), pillClass: 'yt' },
     { id: 'tt', name: 'TikTok', short: snsSvg('tt', 12), pillClass: 'tt' },
     { id: 'nv', name: '네이버 블로그', short: snsSvg('nv', 12), pillClass: 'nv' },
     { id: 'dg', name: '당근 동네소식 / 맘카페', short: snsSvg('dg', 11), pillClass: 'dg' }
@@ -1836,7 +1854,7 @@ input,select{font-family:inherit;}
       var li = document.createElement('li');
       li.className = 'prep-item';
       li.innerHTML =
-        '<i class="pic ' + meta.pillClass + '">' + snsSvg(c.id, c.id === 'dg' ? 16 : 17) + '</i>' +
+        '<i class="pic ' + meta.pillClass + '">' + snsSvg(c.id, c.id === 'dg' ? 16 : (c.id === 'yt' ? 22 : 17)) + '</i>' +
         '<div class="prep-item-mid"><b>' + esc(c.name) + '</b><span>' + esc(snippet) + '</span></div>' +
         '<button class="r-go prep-copy" type="button" data-prep-copy="' + c.id + '">복사</button>';
       ul.appendChild(li);
@@ -2198,7 +2216,7 @@ input,select{font-family:inherit;}
     if (ptr.active && !ptr.busy) ptrReset();
   }, { passive: true });
 
-  /* ───────── 2.4초 iOS 반투명 글래스 스플래시 (세션당 1회 · 1.0s 등장 → 0.4s 머묾 → 1.0s 페이드아웃 · 클릭 시 0.6s 스킵) ───────── */
+  /* ───────── iOS 네이티브 런치 → 60fps 단방향 페이드아웃 스플래시 (세션당 1회 · 0.45s 정지 → 0.45s 페이드아웃 → 0.90s 제거 · 탭 시 0.25s 스킵) ───────── */
   (function initSplash() {
     var sp = $('#splash');
     if (!sp) return;
@@ -2207,19 +2225,20 @@ input,select{font-family:inherit;}
     try { seen = sessionStorage.getItem('clipkoBiz.splash.v1') === '1'; } catch (e) {}
     if (seen || reduce) { if (sp.parentNode) sp.parentNode.removeChild(sp); return; }
     try { sessionStorage.setItem('clipkoBiz.splash.v1', '1'); } catch (e) {}
-    var OUT_MS = 600;
+    var HOLD_MS = 450, OUT_MS = 450, SKIP_MS = 250;
     var done = false, removed = false;
     var remove = function () { if (removed) return; removed = true; if (sp.parentNode) sp.parentNode.removeChild(sp); };
     var hide = function () {
       if (done) return; done = true;
       try { sp.style.setProperty('--skip-op', getComputedStyle(sp).opacity); } catch (e) {}
       sp.classList.add('out');
-      setTimeout(remove, OUT_MS + 50);
+      setTimeout(remove, SKIP_MS + 40);
     };
-    /* 2.40s 단일 타임라인 애니메이션 종료 시 DOM 제거 (렌더 지연과도 어긋나지 않게 animationend 기준) */
-    var core = sp.querySelector('.splash-core');
-    if (core) core.addEventListener('animationend', function (e) { if (e.animationName === 'splashCore') remove(); }, { once: true });
-    setTimeout(remove, 2900); /* 안전망 */
+    /* 0.45s 정지 구간이 끝나는 즉시 pointer-events 해제 — 먼저 터치해도 앱이 바로 반응 */
+    setTimeout(function () { if (!done) sp.classList.add('leaving'); }, HOLD_MS);
+    /* 0.45–0.90s 페이드아웃 종료 시 DOM 제거 (렌더 지연과 어긋나지 않게 animationend 기준, 안전망 0.90s+100ms) */
+    sp.addEventListener('animationend', function (e) { if (e.animationName === 'splashOut' || e.animationName === 'splashSkipOut') remove(); });
+    setTimeout(remove, HOLD_MS + OUT_MS + 100);
     sp.addEventListener('click', hide);
   })();
 
@@ -2298,7 +2317,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz10').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz11').catch(function () {});
     });
   }
 })();
