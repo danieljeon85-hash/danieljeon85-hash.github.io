@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- build 20261230-bpslc02 -->
-<html lang="ko" data-build="20261230-bpslc02">
+<!-- build 20261230-color01 -->
+<html lang="ko" data-build="20261230-color01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -472,6 +472,210 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   *{animation:none !important;transition:none !important;}
 }
 </style>
+<style id="opt1-css">
+#pane-all .mods .mod[data-goto="contract"]{ --tint:#EFF6FF; --bd:#C2D7FB; --solid:#1D4ED8; --ac2:#1E40AF; --soft:#DBEAFE; }
+#pane-all .mods .mod[data-goto="aftercare"]{ --tint:#ECFDF5; --bd:#B3E8D1; --solid:#047857; --ac2:#065F46; --soft:#D1FAE5; }
+#pane-all .mods .mod[data-goto="service"]{ --tint:#F0FDFA; --bd:#B0E7E0; --solid:#0F766E; --ac2:#115E59; --soft:#CCFBF1; }
+#pane-all .mods .mod[data-goto="cr"][data-sub="cr"]{ --tint:#FEF2F2; --bd:#F7C9C9; --solid:#DC2626; --ac2:#B91C1C; --soft:#FEE2E2; }
+#pane-all .mods .mod[data-goto="cr"][data-sub="accident"]{ --tint:#FFF7ED; --bd:#FAD3AE; --solid:#C2410C; --ac2:#9A3412; --soft:#FFEDD5; }
+#pane-all .mods .mod[data-goto="tax"]{ --tint:#EEF2FF; --bd:#C7D0F8; --solid:#4338CA; --ac2:#3730A3; --soft:#E0E7FF; }
+#pane-all .mods .mod[data-goto="onboarding"]{ --tint:#F1F5F9; --bd:#CBD5E1; --solid:#334155; --ac2:#1E293B; --soft:#E2E8F0; }
+
+/* ── 00 전체 한눈에 · 모듈 카드 ── */
+#pane-all .mods .mod:not(.mod-info){
+  background:var(--tint)!important;
+  border:1px solid var(--bd); border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,39,68,.03), 0 16px 30px -26px var(--solid);
+}
+#pane-all .mods .mod:not(.mod-info) .mod-top{ align-items:center; }
+#pane-all .mods .mod:not(.mod-info) .mod-n{
+  display:inline-grid; place-items:center; min-width:32px; height:24px; padding:0 8px;
+  border-radius:8px; background:#fff; color:var(--solid); font-weight:800; letter-spacing:.02em;
+  box-shadow:inset 0 0 0 1px var(--bd);
+}
+#pane-all .mods .mod:not(.mod-info) .mod-chip{ background:var(--solid); color:#fff; font-weight:800; }
+#pane-all .mods .mod:not(.mod-info) .mod-title{ color:#0B1F3A; }
+#pane-all .mods .mod:not(.mod-info) .mod-title::before{
+  content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+  background:var(--solid); margin-right:7px; vertical-align:middle; position:relative; top:-2px;
+}
+#pane-all .mods .mod:not(.mod-info) .mod-desc{ color:#465A72; }
+#pane-all .mods .mod:not(.mod-info) .mod-tags i{ background:#fff; border-color:var(--bd); color:var(--ac2); font-weight:700; }
+#pane-all .mods .mod:not(.mod-info) .mod-open{ color:var(--solid); font-weight:800; }
+#pane-all .mods .mod-info{ background:#0F2744!important; border-color:#0F2744; }
+
+/* ── 박*우 고객님 · 성향 태그 카드 ── */
+.card.deliver{ border-color:#B7E3D0; background:linear-gradient(180deg,#FFFFFF 0%,#F2FBF7 100%); }
+.card.deliver::before{ height:5px; background:linear-gradient(90deg,#047857,#34D399); }
+.card.deliver .dlv-status{ background:#047857; color:#fff; box-shadow:0 8px 14px -10px rgba(4,120,87,.75); }
+.card.deliver .dlv-status .dot{ background:#A7F3D0!important; }
+.card.deliver .dlv-q{ color:#0B1F3A; }
+
+.card.deliver .tag-btn[data-tag="vip"]{ --tint:#ECFDF5; --bd:#B3E8D1; --ac:#047857; --ac2:#065F46; --soft:#D1FAE5; }
+.card.deliver .tag-btn[data-tag="normal"]{ --tint:#FFFBEB; --bd:#F5DFAD; --ac:#B45309; --ac2:#92400E; --soft:#FEF3C7; }
+.card.deliver .tag-btn[data-tag="quiet"]{ --tint:#F8FAFC; --bd:#D3DCE7; --ac:#475569; --ac2:#334155; --soft:#E2E8F0; }
+.card.deliver .tag-btn[data-tag="cr"]{ --tint:#FFF7ED; --bd:#F9CFA8; --ac:#C2410C; --ac2:#9A3412; --soft:#FFEDD5; }
+.card.deliver .tag-btn{ background:var(--tint); border:1.5px solid var(--bd); border-radius:16px; padding:13px; box-shadow:none; }
+.card.deliver .tag-btn:hover{ background:var(--tint); border-color:var(--bd); }
+.card.deliver .tag-btn .t-emoji{ width:34px; height:34px; border-radius:11px; background:var(--soft); font-size:17px; }
+.card.deliver .tag-btn .t-title{ color:var(--ac2); }
+.card.deliver .tag-btn .t-desc{ color:#4B5F76; }
+.card.deliver .tag-btn .t-radio{ border-color:var(--bd); width:22px; height:22px; background:#fff; }
+.card.deliver .tag-btn[aria-pressed="true"]{
+  border:2px solid var(--ac); background:#fff; padding:12.5px;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--ac) 15%, transparent), 0 14px 24px -18px var(--ac);
+}
+.card.deliver .tag-btn[aria-pressed="true"] .t-radio{ background:var(--ac); border-color:var(--ac); }
+.card.deliver .tag-btn[aria-pressed="true"] .t-radio::after{
+  content:"✓"; width:auto; height:auto; background:transparent!important; color:#fff;
+  font-size:13px; font-weight:900; line-height:1;
+}
+
+/* ═════════ 1안 · 시맨틱 소프트 틴트 — 서브 탭 01~06 확장 ═════════ */
+#pane-contract{ --tint:#EFF6FF; --bd:#C2D7FB; --solid:#1D4ED8; --ac2:#1E40AF; --soft:#DBEAFE; }
+#pane-aftercare{ --tint:#ECFDF5; --bd:#B3E8D1; --solid:#047857; --ac2:#065F46; --soft:#D1FAE5; }
+#pane-service{ --tint:#F0FDFA; --bd:#B0E7E0; --solid:#0F766E; --ac2:#115E59; --soft:#CCFBF1; }
+#pane-cr[data-sub4="cr"]{ --tint:#FEF2F2; --bd:#F7C9C9; --solid:#DC2626; --ac2:#B91C1C; --soft:#FEE2E2; }
+#pane-cr[data-sub4="accident"]{ --tint:#FFF7ED; --bd:#FAD3AE; --solid:#C2410C; --ac2:#9A3412; --soft:#FFEDD5; }
+#pane-tax{ --tint:#EEF2FF; --bd:#C7D0F8; --solid:#4338CA; --ac2:#3730A3; --soft:#E0E7FF; }
+#pane-onboarding{ --tint:#F1F5F9; --bd:#CBD5E1; --solid:#334155; --ac2:#1E293B; --soft:#E2E8F0; }
+
+/* 공통: 단계 eyebrow · 배지 · 카드 · 버튼 */
+.pane:not(#pane-all) .mhead .eyebrow{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+  background:var(--soft); border:1px solid var(--bd); color:var(--ac2); font-weight:800; letter-spacing:.1em; }
+.pane:not(#pane-all) .mhead .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--solid); }
+.pane:not(#pane-all) .mhead-badge{ background:var(--tint); border-color:var(--bd); color:var(--ac2); }
+.pane:not(#pane-all) .mhead-badge b{ color:var(--solid); }
+.pane:not(#pane-all) .card:not(.deliver){ border-color:var(--bd); box-shadow:0 1px 2px rgba(15,39,68,.03), 0 16px 30px -26px var(--solid); }
+.pane:not(#pane-all) .card-t::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--solid); margin-right:7px; vertical-align:middle; position:relative; top:-2px; }
+.pane:not(#pane-all) .btn{ background:var(--solid); }
+.pane:not(#pane-all) .btn:hover{ background:var(--ac2); }
+.pane:not(#pane-all) .btn.ghost{ background:#fff; color:var(--ac2); border-color:var(--bd); }
+.pane:not(#pane-all) .btn.ghost:hover{ background:var(--tint); border-color:var(--solid); color:var(--ac2); }
+.pane:not(#pane-all) input:focus, .pane:not(#pane-all) select:focus, .pane:not(#pane-all) textarea:focus{ outline-color:var(--solid) !important; }
+
+/* 01 계약 · 해약 — 블루 */
+#pane-contract .shortbar{ background:var(--tint); border:1px solid var(--bd); }
+#pane-contract .shortbar-brand{ background:var(--solid); border-color:var(--solid); color:#fff; }
+#pane-contract .short{ background:#fff; color:var(--ac2); border-color:var(--bd); }
+#pane-contract .short:hover{ background:var(--soft); color:var(--ac2); }
+#pane-contract .short[aria-pressed="true"]{ background:var(--solid); color:#fff; border-color:var(--solid); box-shadow:0 8px 16px -10px var(--solid); }
+#pane-contract .shortbar-hint{ color:#64748B; }
+#pane-contract .kv{ border-color:var(--bd); background:var(--bd); }
+#pane-contract .kv div{ background:#fff; }
+#pane-contract .kv b.num{ color:var(--solid); }
+#pane-contract .calc-out{ background:var(--tint); border-color:var(--bd); }
+#pane-contract .calc-out .co-v{ color:var(--solid); }
+#pane-contract .calc-break{ border-top-color:var(--bd); }
+#pane-contract .prog-bar i{ background:var(--solid); }
+#pane-contract .stgroup{ border-color:var(--bd); }
+#pane-contract .sthead{ background:var(--tint); border-bottom-color:var(--bd); }
+#pane-contract .srow .btn.ghost.sm{ background:#fff; }
+
+/* 02 출고 후 관리 — 에메랄드 */
+#pane-aftercare .sched{ border-color:var(--bd); }
+#pane-aftercare .tl-when{ background:var(--soft); color:var(--ac2); }
+#pane-aftercare .tl-item::before{ background:var(--bd); }
+#pane-aftercare .tl-body{ border-color:var(--bd); }
+#pane-aftercare .tl-chip.auto{ color:var(--ac2); background:var(--soft); }
+#pane-aftercare .tl-msg{ background:var(--tint); }
+#pane-aftercare .tag-sum span{ background:#fff; border-color:var(--bd); color:var(--ac2); }
+#pane-aftercare .tag-sum b{ color:var(--solid); }
+#pane-aftercare .dlv-foot{ color:#7B8AA0; }
+
+/* 03 서비스센터 예약 — 틸 */
+#pane-service .emerg{ background:linear-gradient(100deg,#0F766E 0%,#115E59 100%); }
+#pane-service .emerg-k{ color:#99F6E4; }
+#pane-service .emerg span.dotsep{ background:#5EEAD4; }
+#pane-service .ctr-area{ background:var(--soft); color:var(--ac2); }
+#pane-service .ctr-area.muted{ background:#EEF2F6; color:#64748B; }
+#pane-service .ctr-lines{ border-top-color:var(--bd); }
+#pane-service .tel{ color:var(--solid); }
+#pane-service .copy-preview{ border-color:var(--bd); }
+#pane-service .copy-preview pre{ background:var(--tint); }
+
+/* 04 CR 대응 보드 — 로즈 · 사고 대처 — 앰버/오렌지 (data-sub4 로 전환) */
+#pane-cr .seg{ background:var(--soft); }
+#pane-cr .seg button[aria-selected="true"]{ background:#fff; color:var(--ac2); box-shadow:0 1px 2px rgba(15,39,68,.08), 0 6px 14px -10px var(--solid); }
+#pane-cr .pill:hover{ border-color:var(--solid); color:var(--ac2); }
+#pane-cr .pill[aria-pressed="true"]{ background:var(--solid); border-color:var(--solid); color:#fff; }
+#pane-cr .script .sc-k{ background:var(--soft); color:var(--ac2); }
+#pane-cr .script .steps{ border-top-color:var(--bd); }
+#pane-cr .script .steps li i{ background:var(--soft); color:var(--ac2); }
+#pane-cr .hot:hover{ border-color:var(--solid); background:var(--tint); }
+#pane-cr .hot.brand{ border-color:var(--bd); background:var(--tint); }
+#pane-cr .shots li.done .bx{ background:var(--solid); border-color:var(--solid); }
+#pane-cr .guide{ background:var(--tint); }
+#pane-cr .loglist li{ background:var(--tint); }
+
+/* 05 세금 · 정책 FAQ — 인디고 */
+#pane-tax .faq{ border-color:var(--bd); background:linear-gradient(180deg,#FFFFFF 0%,#F7F8FF 100%); }
+#pane-tax .faq-k{ color:var(--solid); }
+#pane-tax .faq li::before{ background:var(--solid); opacity:.55; }
+#pane-tax .faq-empty{ border-color:var(--bd); background:var(--tint); }
+
+/* 06 트랜스포머 온보딩 — 슬레이트 */
+#pane-onboarding .stepdot.on{ border-color:var(--solid); color:var(--ac2); background:var(--tint); }
+#pane-onboarding .stepdot.on i{ background:var(--solid); color:#fff; }
+#pane-onboarding .biz[aria-pressed="true"]{ border-color:var(--solid); background:var(--tint); box-shadow:0 12px 24px -18px var(--solid); }
+#pane-onboarding .biz[aria-pressed="true"] .b-n{ color:var(--solid); }
+#pane-onboarding .br[aria-pressed="true"]{ background:var(--soft); border-color:var(--bd); color:var(--ac2); }
+
+/* 헤더 🔍 버튼 (lifecycle 전용 위치) */
+.top .gs-btn{ margin-left:8px; }
+@media (max-width:560px){ .top .gs-btn{ margin-left:auto; } }
+
+</style>
+<style id="gs-css">
+/* ═════ 🔍 통합 검색 (스포트라이트 · 4개 화면 공통) ═════ */
+html.gs-open, html.gs-open body{ overflow:hidden !important; }
+.gs-btn{ width:36px; height:36px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; flex:none; cursor:pointer;
+  border:1px solid var(--gs-bd,#E3E8EF); background:var(--gs-bg,#fff); color:var(--gs-c,#475569);
+  box-shadow:0 1px 2px rgba(15,39,68,.05); transition:border-color .15s, background .15s, color .15s, transform .1s; }
+.gs-btn:hover{ border-color:var(--gs-bd-h,#C9D3E0); background:var(--gs-bg-h,#fff); color:var(--gs-c-h,#0F2744); }
+.gs-btn:active{ transform:scale(.95); }
+.gs-btn:focus-visible{ outline:2px solid #2563EB; outline-offset:2px; }
+.gs-btn svg{ width:17px; height:17px; display:block; }
+.gs[hidden]{ display:none !important; }
+.gs{ position:fixed; inset:0; z-index:6000; display:flex; align-items:flex-start; justify-content:center;
+  padding:max(9vh, 60px) 16px calc(16px + env(safe-area-inset-bottom));
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.015em; color:#0F2744; text-align:left; }
+.gs *{ box-sizing:border-box; }
+.gs-back{ position:absolute; inset:0; background:rgba(8,20,38,.46); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.gs-panel{ position:relative; width:100%; max-width:600px; background:#fff; border-radius:20px; overflow:hidden;
+  box-shadow:0 34px 80px -28px rgba(8,20,38,.6), 0 2px 6px rgba(8,20,38,.1); animation:gsIn .16s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes gsIn{ from{ opacity:0; transform:translateY(10px) scale(.985); } to{ opacity:1; transform:none; } }
+.gs-in{ display:flex; align-items:center; gap:10px; padding:14px 14px 13px 17px; border-bottom:1px solid #EEF2F6; }
+.gs-in > svg{ width:20px; height:20px; flex:none; color:#1D4ED8; }
+.gs-in input{ flex:1; min-width:0; height:30px; border:0; outline:0; background:transparent; font:inherit; font-size:16px; font-weight:650; letter-spacing:-.02em; color:#0F2744; }
+.gs-in input::placeholder{ color:#94A3B8; font-weight:500; }
+.gs-in input::-webkit-search-cancel-button{ -webkit-appearance:none; }
+.gs-kbd{ flex:none; font-family:'Inter Tight','Pretendard',sans-serif; font-size:10px; font-weight:700; letter-spacing:.04em; color:#94A3B8; background:#F4F6F9; border:1px solid #E3E8EF; border-radius:6px; padding:3px 6px; line-height:1; }
+.gs-res{ max-height:min(56vh, 440px); overflow-y:auto; overscroll-behavior:contain; padding:6px 8px 10px; -webkit-overflow-scrolling:touch; }
+.gs-group{ padding:10px 10px 4px; font-size:10.5px; font-weight:800; letter-spacing:.09em; color:#94A3B8; }
+.gs-item{ display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:12px; cursor:pointer; text-decoration:none; color:inherit; }
+.gs-item[aria-selected="true"]{ background:#EDF3FB; }
+.gs-ico{ width:32px; height:32px; border-radius:10px; flex:none; display:grid; place-items:center; font-size:14px; font-weight:700; background:#F1F5F9; color:#475569; }
+.gs-txt{ flex:1; min-width:0; }
+.gs-t{ display:block; font-size:14px; font-weight:750; letter-spacing:-.02em; color:#0F1F38; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gs-t mark, .gs-s mark{ background:#FEF08A; color:inherit; border-radius:3px; padding:0 1px; }
+.gs-s{ display:block; margin-top:1px; font-size:11.5px; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gs-go{ flex:none; font-size:11px; font-weight:700; color:#A3B1C4; }
+.gs-empty{ padding:30px 18px 34px; text-align:center; font-size:13px; color:#64748B; }
+.gs-empty b{ display:block; margin-bottom:4px; font-size:14px; color:#0F2744; }
+.gs-foot{ display:flex; align-items:center; gap:12px; padding:9px 14px; border-top:1px solid #EEF2F6; background:#FAFBFD; font-size:11px; font-weight:600; color:#94A3B8; white-space:nowrap; overflow:hidden; }
+.gs-foot span{ display:inline-flex; align-items:center; gap:4px; }
+.gs-foot kbd{ font-family:'Inter Tight','Pretendard',sans-serif; font-size:10px; font-weight:700; background:#fff; border:1px solid #E3E8EF; border-radius:5px; padding:2px 5px; color:#64748B; }
+.gs-role{ margin-left:auto; font-weight:700; color:#64748B; }
+@media (max-width:560px){
+  .gs{ padding:52px 10px 10px; }
+  .gs-panel{ border-radius:18px; }
+  .gs-foot .gs-hint{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){ .gs-panel{ animation:none; } }
+@media print{ .gs-btn, .gs{ display:none !important; } }
+</style>
 </head>
 <body>
 
@@ -484,6 +688,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
     <span class="sub">10단계 라이프사이클</span>
   </div>
   <span class="date">2026.12.30</span>
+  <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="10단계 라이프사이클 모듈">
@@ -888,7 +1093,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   </section>
 
   <!-- ═════════════ 04 CR · 사고 대처 ═════════════ -->
-  <section class="pane" id="pane-cr" role="tabpanel" aria-labelledby="tab-cr">
+  <section class="pane" id="pane-cr" data-sub4="cr" role="tabpanel" aria-labelledby="tab-cr">
     <div class="wrap">
       <div class="mhead">
         <div>
@@ -1326,10 +1531,11 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   });
   // initial hash: 현재 엔트리를 00 베이스로 바꾸고 · 해시로 서브 탭에 직접 진입했으면 그 위에 서브 탭 엔트리를 push
   (function initHistory(){
-    var h = (location.hash || '').replace('#','');
+    var hRaw = (location.hash || '').replace('#','');
+    var h = hRaw === 'accident' ? 'cr' : hRaw;
     var validSub = !!(h && h !== OVERVIEW && $('#tab-' + h));
     if (history.replaceState) history.replaceState(histEntry(OVERVIEW), '', '#' + OVERVIEW);
-    if (validSub) activateTab(h, { hist: 'push' });
+    if (validSub) activateTab(h, { hist: 'push', sub4: hRaw === 'accident' ? 'accident' : undefined });
     else activateTab(OVERVIEW, { hist: 'none' });
   })();
   window.addEventListener('popstate', function(e){
@@ -1601,6 +1807,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   /* ───────── 04 CR & accident ───────── */
   function showSub4(name){
     state.sub4 = name;
+    var pcr = $('#pane-cr'); if (pcr) pcr.setAttribute('data-sub4', name === 'accident' ? 'accident' : 'cr');
     $$('.seg [data-sub4]').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-sub4') === name ? 'true' : 'false'); b.tabIndex = b.getAttribute('data-sub4') === name ? 0 : -1; });
     $$('.crsub').forEach(function(s){ s.classList.toggle('on', s.id === 'sub-' + name); });
   }
@@ -1886,6 +2093,223 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
 
   // expose small test hooks (read-only)
   window.__bpsLifecycle = { state: state, activateTab: activateTab, storageKeys: LS };
+  // 🔍 통합 검색 결과 이동 훅 — 'cr:accident' 같은 서브 탭까지 이동
+  window.__bpsGo = function(target){
+    var parts = String(target || '').split(':');
+    var tab = parts[0], sub4 = parts[1];
+    if (!tab || !$('#tab-' + tab)) return false;
+    if (tab === 'cr' && sub4) showSub4(sub4);
+    goTab(tab, { sub4: sub4 });
+    return true;
+  };
+})();
+</script>
+
+<!-- 🔍 통합 검색 (스포트라이트 · ⌘K/Ctrl+K) -->
+<div class="gs" id="gsRoot" hidden>
+  <div class="gs-back" data-gs-close></div>
+  <div class="gs-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <div class="gs-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="gsInput" type="search" placeholder="검색 — CR · 송도 · 위약금 · 520 · 매입 · 사고 · 취득세" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="gsRes" aria-label="통합 검색어">
+      <kbd class="gs-kbd">ESC</kbd>
+    </div>
+    <div class="gs-res" id="gsRes" role="listbox" aria-label="검색 결과"></div>
+    <div class="gs-foot">
+      <span class="gs-hint"><kbd>↑</kbd><kbd>↓</kbd> 이동</span>
+      <span class="gs-hint"><kbd>↵</kbd> 열기</span>
+      <span class="gs-hint"><kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></span>
+      <span class="gs-role">직원 공용</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═════ 🔍 통합 검색 (스포트라이트 · ⌘K/Ctrl+K) ═════ */
+(function(){
+  'use strict';
+  var INDEX = [{"t": "전체 한눈에 — 10단계 라이프사이클", "s": "00 전체 한눈에 · 계약·해약부터 출고 후 관리·CR·사고·세금 FAQ·온보딩까지", "g": "▦ 10단계 라이프사이클", "k": "전체 한눈에 라이프사이클 10단계 모듈 데스크 홈", "tab": "all", "ico": "00", "hot": 2}, {"t": "계약 · 해약 숏컷", "s": "계약서 작성 · 긴급 계약 · 해약 위약금 계산을 한 줄 숏컷으로", "g": "01 계약 · 해약", "k": "계약 해약 숏컷 계약서 긴급 계약 위약금 계산 상태 목록 계약금 배액", "tab": "contract", "ico": "01", "hot": 1}, {"t": "출고 후 관리 — 고객 성향 태그", "s": "출고 직후 1탭 성향 태그 → 안부 문자가 자동 예약되거나 영구 차단", "g": "02 출고 후 관리", "k": "출고 후 관리 성향 태그 VIP 일반 조용히 CR 주의 재컨택 안부 문자 스케줄 자동 초안", "tab": "aftercare", "ico": "02", "hot": 1}, {"t": "서비스센터 예약", "s": "송도 · 인천 · 계양(김포 최근접) · 일산 공식 센터 전화·주소·운영시간", "g": "03 서비스센터 예약", "k": "서비스센터 예약 정비 센터 전화 주소 운영시간 안내 카드 복사", "tab": "service", "ico": "03", "hot": 1}, {"t": "CR 대응 보드 — 사과 · 해결 스크립트", "s": "납기 지연 · 외관 스크래치 · 옵션 착오 · 서비스 불만", "g": "04 CR · 사고 대처", "k": "CR 대응 보드 사과 해결 스크립트 납기 지연 외관 스크래치 옵션 착오 서비스 불만 처리 이력 메모", "tab": "cr", "sub": "cr", "ico": "04", "hot": 1}, {"t": "사고 대처 키트", "s": "보험사 긴급전화 · 현장 촬영 5컷 · 견인·입고 안내", "g": "04 CR · 사고 대처", "k": "사고 대처 키트 사고 보험 긴급출동 촬영 5컷 견인 입고 보험사 전화", "tab": "cr", "sub": "accident", "ico": "05", "hot": 1}, {"t": "세금 · 정책 FAQ", "s": "취득세 · 다자녀 · 전기차 보조금 · 이전등록 서류 · BPS 보증", "g": "05 세금 · 정책 FAQ", "k": "세금 정책 FAQ 취득세 다자녀 보조금 이전등록 보증 서류 FAQ", "tab": "tax", "ico": "06", "hot": 1}, {"t": "트랜스포머 온보딩", "s": "업종·브랜드 → 업무망 연결 → 나만의 대시보드로 자동 변신", "g": "06 트랜스포머 온보딩", "k": "온보딩 트랜스포머 업종 브랜드 업무망 재고 시트 프로모션 PDF 그룹웨어 대시보드 자동 변신", "tab": "onboarding", "ico": "07", "hot": 1}, {"t": "계약서 초안 (김*현 · BMW 520i G60 M스포츠)", "s": "판매가 5,900만 · 계약금 500만 / 잔금 5,400만 · 2027.01.02 출고 예정", "g": "01 계약 · 해약", "k": "520 520i 계약서 초안 계약금 잔금 출고 예정 인도 인천 BPS 전시장 서류 체크리스트 신분증 의무보험 등록 위임", "tab": "contract", "ico": "✎"}, {"t": "긴급 계약 — 오늘 출고 체크리스트", "s": "09:00 계약금 확인 → 17:00 출고 후 성향 태그까지 5단계", "g": "01 계약 · 해약", "k": "긴급 계약 오늘 출고 체크리스트 계약금 입금 의무보험 이전등록 번호판 세차 광택 연료 인도 사진 5컷 박*우 컨트리맨", "tab": "contract", "ico": "⚡"}, {"t": "해약 · 위약금 계산", "s": "계약금 포기 · 인도 지연 · 가격·사양 변경 · 금융 심사 부결", "g": "01 계약 · 해약", "k": "위약금 계산 해약 계약금 포기 계약금 배액 인도 지연 연 6% 이자 사양 변경 금융 심사 부결 공정위 표준약관 민법 565조", "tab": "contract", "ico": "₩", "hot": 1}, {"t": "계약 상태 목록 (계약 대기 · 출고 준비 · 해약 검토)", "s": "김*현 · 최*아 · 박*우 · 이*진 예시 고객", "g": "01 계약 · 해약", "k": "계약 상태 목록 계약 대기 출고 준비 해약 검토 김*현 최*아 박*우 이*진", "tab": "contract", "ico": "☰"}, {"t": "출고 후 관리 — 박*우 고객님 (MINI 컨트리맨 S)", "s": "출고 완료 2026.12.30 · 이 고객, 앞으로 어떻게 챙길까요?", "g": "02 출고 후 관리", "k": "출고 후 관리 박*우 고객님 MINI 컨트리맨 S 출고 완료 성향 태그", "tab": "aftercare", "ico": "🚗"}, {"t": "성향 태그 — VIP · 꼭 챙기기", "s": "D+7 · D+30 · 6개월 · 1년 · 보증만료 5개 자동 초안, 발송 전 1탭 확인", "g": "02 출고 후 관리", "k": "VIP 꼭 챙기기 성향 태그 D+7 D+30 6개월 1년 보증만료 자동 초안", "tab": "aftercare", "ico": "🟢"}, {"t": "성향 태그 — 일반 · 가볍게", "s": "D+7 감사 + 연 1~2회 점검·기념일만", "g": "02 출고 후 관리", "k": "일반 가볍게 성향 태그 연 1회 점검 기념일", "tab": "aftercare", "ico": "🟡"}, {"t": "성향 태그 — 조용히 · 재컨택 X", "s": "자동 발송 영구 차단 · 스케줄·기념일·점검 알림 모두 제외", "g": "02 출고 후 관리", "k": "조용히 재컨택 금지 차단 자동 발송 영구 차단", "tab": "aftercare", "ico": "🔴"}, {"t": "성향 태그 — CR 주의", "s": "자동 발송 금지 · 담당자 수동 확인 필수", "g": "02 출고 후 관리", "k": "CR 주의 자동 발송 금지 수동 확인 불만 사고 이력", "tab": "aftercare", "ico": "⚠️"}, {"t": "안부 문자 스케줄 · 문자 미리보기", "s": "태그에 따라 예약되는 안부 문자 타임라인", "g": "02 출고 후 관리", "k": "안부 문자 스케줄 타임라인 문자 미리보기 자동 예약", "tab": "aftercare", "ico": "✉"}, {"t": "BMW · MINI 송도 Complex 서비스센터", "s": "인천 연수구 첨단대로124번길 74 · 평일 08:30–17:30 · 토 09:00–16:00 · 65 워크베이", "g": "03 서비스센터 예약", "k": "송도 센터 컴플렉스 Complex 032-710-7401 032-710-7601 판금 도색 65 워크베이 가장 가까운", "tab": "service", "ico": "📍", "hot": 1}, {"t": "BMW 인천 서비스센터", "s": "인천 제물포구 서해대로 396 · 032-881-7401 · 토 09:00–13:00", "g": "03 서비스센터 예약", "k": "인천 서비스센터 제물포구 서해대로 396 032-881-7401", "tab": "service", "ico": "📍"}, {"t": "BMW 인천 계양 서비스센터 (김포 최근접)", "s": "인천 계양구 서운산단로 2길 6 · 032-721-7301", "g": "03 서비스센터 예약", "k": "계양 김포 최근접 서운산단로 032-721-7301", "tab": "service", "ico": "📍"}, {"t": "BMW · MINI 일산 서비스센터", "s": "경기 고양시 일산동구 무궁화로 383 · 031-966-7501 · 51 워크베이", "g": "03 서비스센터 예약", "k": "일산 고양 무궁화로 031-966-7501 51 워크베이 사고 수리", "tab": "service", "ico": "📍"}, {"t": "고객에게 보낼 서비스센터 안내 카드", "s": "[고객에게 안내 카드 복사] → 카톡·문자에 그대로", "g": "03 서비스센터 예약", "k": "안내 카드 복사 서비스센터 문자 카톡", "tab": "service", "ico": "📋"}, {"t": "CR · 납기 지연 스크립트", "s": "약속드린 출고일을 못 지켜 죄송합니다 — 사과문 + 해결 4단계", "g": "04 CR · 사고 대처", "k": "CR 납기 지연 출고 지연 사과문 스크립트", "tab": "cr", "sub": "cr", "ico": "CR"}, {"t": "CR · 외관 스크래치 스크립트", "s": "출고 전 검수 누락 사과 → 수리 범위·기간·대차 안내", "g": "04 CR · 사고 대처", "k": "CR 외관 스크래치 도장 긁힘 사과문 스크립트", "tab": "cr", "sub": "cr", "ico": "CR"}, {"t": "CR · 옵션 착오 스크립트", "s": "선택 옵션과 다른 사양 — 선택지 정리 후 오늘 안으로 연락", "g": "04 CR · 사고 대처", "k": "CR 옵션 착오 사양 변경 보상 대체 차량 스크립트", "tab": "cr", "sub": "cr", "ico": "CR"}, {"t": "CR · 서비스 불만 스크립트", "s": "담당 부서 전달 · 회신 시한 약속 · 결과까지 챙기기", "g": "04 CR · 사고 대처", "k": "CR 서비스 불만 정비 불만 스크립트 담당 부서", "tab": "cr", "sub": "cr", "ico": "CR"}, {"t": "CR 처리 이력 메모", "s": "누가 · 언제 · 어떻게 합의했는지 이 기기에 자동 저장", "g": "04 CR · 사고 대처", "k": "CR 이력 메모 로그 기록 저장", "tab": "cr", "sub": "cr", "ico": "✎"}, {"t": "현장 촬영 5컷 체크리스트", "s": "전경 · 내 차 · 상대 차 · 충돌 부위 접사 · 번호판·차대번호", "g": "04 CR · 사고 대처", "k": "촬영 5컷 체크리스트 사고 사진 번호판 차대번호 블랙박스", "tab": "cr", "sub": "accident", "ico": "📷"}, {"t": "보험사 · 긴급출동 전화 (24시간)", "s": "삼성화재 · 현대해상 · DB · KB · 메리츠 · 한화 · BMW · MINI · 송도 센터", "g": "04 CR · 사고 대처", "k": "보험사 긴급출동 전화 삼성화재 현대해상 DB손해보험 KB손해보험 메리츠화재 한화손해보험 BMW MINI 견인", "tab": "cr", "sub": "accident", "ico": "☎"}, {"t": "견인 · 입고 안내", "s": "비상등 → 안전지대 대피 → 보험사 견인 요청 → 공식 센터 입고", "g": "04 CR · 사고 대처", "k": "견인 입고 안내 비상등 119 무상 견인 송도 Complex 032-710-7401", "tab": "cr", "sub": "accident", "ico": "🚨"}, {"t": "취득세 계산 요약", "s": "비영업용 승용차 과세표준 × 7% · 신차 공급가액 · 중고차 시가표준액", "g": "05 세금 · 정책 FAQ", "k": "취득세 계산 7% 과세표준 시가표준액 공급가액 전기차 140만원 경차 75만원 감면", "tab": "tax", "ico": "₩", "hot": 1}, {"t": "다자녀 감면", "s": "18세 미만 자녀 3명 취득세 면제(140만 한도) · 2명 50% 경감 · 2027-12-31까지", "g": "05 세금 · 정책 FAQ", "k": "다자녀 감면 자녀 2자녀 3자녀 취득세 면제 50% 경감 140만원 70만원", "tab": "tax", "ico": "👨‍👩‍👧"}, {"t": "전기차 / 하이브리드 보조금", "s": "국고 5,300만 미만 전액 · 인천시 30% · 다자녀 추가 · 2027년 공고는 1~2월 예상", "g": "05 세금 · 정책 FAQ", "k": "전기차 하이브리드 보조금 국고 5300 8500 인천시 30% 다자녀 추가 전환지원금 청년 첫 차 ev.or.kr", "tab": "tax", "ico": "⚡"}, {"t": "이전등록 필요서류", "s": "매매 후 15일 이내 · 매도용 인감증명서 · 의무보험 · 지연 과태료", "g": "05 세금 · 정책 FAQ", "k": "이전등록 서류 양도증명서 인감증명서 자동차등록증 의무보험 과태료 15일 증지 인지 공채", "tab": "tax", "ico": "📄"}, {"t": "BPS 보증 범위", "s": "BMW Premium Selection 1년 / 2만 km · MINI NEXT 72가지 점검 · 12개월", "g": "05 세금 · 정책 FAQ", "k": "BPS 보증 워런티 BMW Premium Selection 1년 2만km MINI NEXT 72가지 점검 제외 항목 보증연장", "tab": "tax", "ico": "🛡", "hot": 1}, {"t": "인천 BPS 데스크 — 직원 공용 도구", "s": "재고표 · 간이 견적서 · 매입 마진 계산기 · 센터 예약 · 내 고객 CRM", "g": "직원 화면", "k": "인천 BPS 데스크 bps-tools 재고 견적 매입 CRM 센터 예약", "href": "../../bps-tools/", "ico": "↗"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (BMW) 032-710-7401", "s": "인천 연수구 첨단대로124번길 74 · 견인·입고", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 서비스 정비 견인 0327107401", "tel": "0327107401", "ico": "☎"}, {"t": "BMW · MINI 송도 Complex 서비스센터 (MINI) 032-710-7601", "s": "인천 연수구 첨단대로124번길 74 · MINI 정비", "g": "☎ 전화 바로 걸기", "k": "전화 송도 Complex 컴플렉스 센터 MINI 정비 0327107601", "tel": "0327107601", "ico": "☎"}, {"t": "BMW 인천 서비스센터 032-881-7401", "s": "인천 제물포구 서해대로 396", "g": "☎ 전화 바로 걸기", "k": "전화 인천 서비스센터 제물포구 0328817401", "tel": "0328817401", "ico": "☎"}, {"t": "BMW 인천 계양 서비스센터 032-721-7301", "s": "김포 최근접 · 인천 계양구 서운산단로 2길 6", "g": "☎ 전화 바로 걸기", "k": "전화 계양 김포 서비스센터 0327217301", "tel": "0327217301", "ico": "☎"}, {"t": "BMW · MINI 일산 서비스센터 031-966-7501", "s": "경기 고양시 일산동구 무궁화로 383", "g": "☎ 전화 바로 걸기", "k": "전화 일산 고양 서비스센터 0319667501", "tel": "0319667501", "ico": "☎"}, {"t": "BMW 긴급출동 080-269-0001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 BMW 긴급출동 0802690001", "tel": "0802690001", "ico": "☎", "hot": 1}, {"t": "MINI 긴급출동 080-6464-001", "s": "24시간 · 365일", "g": "☎ 전화 바로 걸기", "k": "전화 MINI 긴급출동 0806464001", "tel": "0806464001", "ico": "☎"}, {"t": "커뮤니케이션 센터 080-700-8000", "s": "평일 09–18", "g": "☎ 전화 바로 걸기", "k": "전화 커뮤니케이션 센터 0807008000", "tel": "0807008000", "ico": "☎"}, {"t": "삼성화재 1588-5114", "s": "애니카서비스 · 사고 1번", "g": "☎ 전화 바로 걸기", "k": "전화 보험 삼성화재 15885114 애니카", "tel": "15885114", "ico": "☎"}, {"t": "현대해상 1588-5656", "s": "하이카 · 고장 1번", "g": "☎ 전화 바로 걸기", "k": "전화 보험 현대해상 15885656 하이카", "tel": "15885656", "ico": "☎"}, {"t": "DB손해보험 1588-0100", "s": "프로미카 · 고장 1번", "g": "☎ 전화 바로 걸기", "k": "전화 보험 DB손해보험 15880100 프로미카", "tel": "15880100", "ico": "☎"}, {"t": "KB손해보험 1544-0114", "s": "매직카 · 사고 1번", "g": "☎ 전화 바로 걸기", "k": "전화 보험 KB손해보험 15440114 매직카", "tel": "15440114", "ico": "☎"}, {"t": "메리츠화재 1566-7711", "s": "레디카 · 사고 1번", "g": "☎ 전화 바로 걸기", "k": "전화 보험 메리츠화재 15667711 레디카", "tel": "15667711", "ico": "☎"}, {"t": "한화손해보험 1566-8000", "s": "마스터카 · 사고접수", "g": "☎ 전화 바로 걸기", "k": "전화 보험 한화손해보험 15668000 마스터카", "tel": "15668000", "ico": "☎"}];
+  var ROOT = document.getElementById('gsRoot');
+  var INPUT = document.getElementById('gsInput');
+  var RES = document.getElementById('gsRes');
+  var BTN = document.getElementById('gsOpen');
+  if (!ROOT || !INPUT || !RES || !INDEX) return;
+  var sel = 0, rows = [], lastFocus = null;
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function norm(x){ return String(x == null ? '' : x).toLowerCase(); }
+  function choseong(str){
+    var out = '';
+    for (var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO.charAt(Math.floor((c - 0xAC00) / 588));
+      else out += str.charAt(i);
+    }
+    return out.toLowerCase();
+  }
+  function isJamo(t){ return /^[ㄱ-ㅎ]+$/.test(t); }
+
+  function score(it, q){
+    var toks = norm(q).trim().split(/\s+/).filter(Boolean);
+    if (!toks.length) return it.hot ? 1 : 0;
+    var t = norm(it.t), sub = norm(it.s), kk = norm(it.k), g = norm(it.g);
+    var all = t + ' ' + sub + ' ' + kk + ' ' + g;
+    var choTitle = choseong(String(it.t || ''));
+    var choKey = choseong(String(it.k || ''));
+    var choA = choseong(all);
+    var sc = 0;
+    for (var i = 0; i < toks.length; i++){
+      var tk = toks[i];
+      if (t.indexOf(tk) !== -1){
+        sc += 6;
+        if (t.indexOf(tk) === 0) sc += 2;
+      } else if (kk.indexOf(tk) !== -1){
+        sc += 4;
+      } else if (sub.indexOf(tk) !== -1 || g.indexOf(tk) !== -1){
+        sc += 3;
+      } else if (isJamo(tk) && choTitle.indexOf(tk) !== -1){
+        sc += 7;
+      } else if (isJamo(tk) && choKey.indexOf(tk) !== -1){
+        sc += 4;
+      } else if (isJamo(tk) && choA.indexOf(tk) !== -1){
+        sc += 1;
+      } else {
+        return -1;
+      }
+    }
+    return sc;
+  }
+
+  function hl(text, q){
+    text = String(text == null ? '' : text);
+    var toks = norm(q).trim().split(/\s+/).filter(function(x){ return x && !isJamo(x); });
+    if (!toks.length) return esc(text);
+    var lt = text.toLowerCase(), ranges = [];
+    toks.forEach(function(tk){
+      var from = 0, idx;
+      while ((idx = lt.indexOf(tk, from)) !== -1){ ranges.push([idx, idx + tk.length]); from = idx + tk.length; }
+    });
+    if (!ranges.length) return esc(text);
+    ranges.sort(function(a, b){ return a[0] - b[0]; });
+    var out = '', pos = 0;
+    ranges.forEach(function(r){
+      if (r[0] < pos){ if (r[1] > pos){ out += '<mark>' + esc(text.slice(pos, r[1])) + '</mark>'; pos = r[1]; } return; }
+      out += esc(text.slice(pos, r[0])) + '<mark>' + esc(text.slice(r[0], r[1])) + '</mark>';
+      pos = r[1];
+    });
+    return out + esc(text.slice(pos));
+  }
+
+  function search(q){
+    var qq = norm(q).trim();
+    var out = [];
+    if (!qq){
+      INDEX.forEach(function(it, i){ if (it.hot) out.push({ it: it, i: i, sc: (it.hot === true ? 1 : it.hot) }); });
+      out.sort(function(a, b){ return (b.sc - a.sc) || (a.i - b.i); });
+      return out.slice(0, 12).map(function(x){ return x.it; });
+    }
+    INDEX.forEach(function(it, i){
+      var sc = score(it, qq);
+      if (sc >= 0) out.push({ it: it, sc: sc, i: i });
+    });
+    out.sort(function(a, b){ return (b.sc - a.sc) || (a.i - b.i); });
+    return out.slice(0, 14).map(function(x){ return x.it; });
+  }
+
+  function render(q){
+    rows = search(q);
+    sel = 0;
+    if (!rows.length){
+      RES.innerHTML = '<div class="gs-empty"><b>결과가 없어요</b>“' + esc(q) + '”와 비슷한 다른 말로 검색해 보세요 — 예: CR · 송도 · 위약금 · 매입 · 취득세</div>';
+      INPUT.removeAttribute('aria-activedescendant');
+      return;
+    }
+    var html = '', lastG = null;
+    rows.forEach(function(it, idx){
+      if (it.g !== lastG){ html += '<div class="gs-group">' + esc(it.g) + '</div>'; lastG = it.g; }
+      html += '<a class="gs-item" role="option" id="gsOpt' + idx + '" data-gs-i="' + idx + '" href="' + (it.tel ? 'tel:' + esc(it.tel) : (it.href ? esc(it.href) : '#')) + '" aria-selected="' + (idx === 0 ? 'true' : 'false') + '">'
+        + '<span class="gs-ico" aria-hidden="true">' + (it.ico || '•') + '</span>'
+        + '<span class="gs-txt"><span class="gs-t">' + hl(it.t, q) + '</span><span class="gs-s">' + hl(it.s || '', q) + '</span></span>'
+        + '<span class="gs-go">' + (it.tel ? '전화' : '열기 →') + '</span></a>';
+    });
+    RES.innerHTML = html;
+    RES.scrollTop = 0;
+    if (rows[0]) INPUT.setAttribute('aria-activedescendant', 'gsOpt0');
+  }
+
+  function syncSel(){
+    var els = RES.querySelectorAll('.gs-item');
+    for (var i = 0; i < els.length; i++){
+      var on = i === sel;
+      els[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on && els[i].scrollIntoView) { try { els[i].scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    }
+    if (rows[sel]) INPUT.setAttribute('aria-activedescendant', 'gsOpt' + sel);
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    ROOT.hidden = false;
+    document.documentElement.classList.add('gs-open');
+    document.body.classList.add('gs-open');
+    INPUT.value = '';
+    render('');
+    setTimeout(function(){ try { INPUT.focus({ preventScroll: true }); } catch (e) { INPUT.focus(); } }, 30);
+  }
+  function close(skipFocus){
+    if (ROOT.hidden) return;
+    ROOT.hidden = true;
+    document.documentElement.classList.remove('gs-open');
+    document.body.classList.remove('gs-open');
+    if (!skipFocus && lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.__gsOpen = open;
+  window.__gsClose = close;
+
+  if (BTN) BTN.addEventListener('click', function(e){ e.preventDefault(); open(); });
+  ROOT.addEventListener('click', function(e){
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-gs-close')) close();
+  });
+  RES.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('.gs-item') : null;
+    if (!a) return;
+    e.preventDefault();
+    choose(Number(a.getAttribute('data-gs-i')));
+  });
+  RES.addEventListener('mousemove', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('.gs-item') : null;
+    if (!a) return;
+    var i = Number(a.getAttribute('data-gs-i'));
+    if (i !== sel){ sel = i; syncSel(); }
+  });
+  INPUT.addEventListener('input', function(){ render(INPUT.value); });
+  INPUT.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown'){ e.preventDefault(); if (rows.length){ sel = (sel + 1) % rows.length; syncSel(); } }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); if (rows.length){ sel = (sel - 1 + rows.length) % rows.length; syncSel(); } }
+    else if (e.key === 'Enter'){ e.preventDefault(); choose(sel); }
+    else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if ((e.metaKey || e.ctrlKey) && k === 'k'){ e.preventDefault(); if (ROOT.hidden) open(); else close(); return; }
+    if (k === 'escape' && !ROOT.hidden){ e.preventDefault(); close(); }
+  });
+  window.__gsSearch = function(q){ INPUT.value = q; render(q); return rows.length; };
+
+  function choose(i){
+    var it = rows[i];
+    if (!it) return;
+    close(true);
+    go(it);
+  }
+  function go(it){
+    if (it.tel){ location.href = 'tel:' + it.tel; return; }
+    if (it.click){ var ce = document.querySelector(it.click); if (ce){ try { ce.click(); } catch (e) {} } return; }
+    if (it.view){ var vb = document.querySelector('.nav-btn[data-view="' + it.view + '"]'); if (vb) vb.click(); if (it.sub){ var sb = document.querySelector('.sub-tab[data-sub="' + it.sub + '"]'); if (sb) sb.click(); } try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } return; }
+    if (it.tab && window.__bpsGo){ window.__bpsGo(it.tab + (it.sub ? ':' + it.sub : '')); return; }
+    if (it.href){ location.href = it.href; return; }
+  }
 })();
 </script>
 </body>
