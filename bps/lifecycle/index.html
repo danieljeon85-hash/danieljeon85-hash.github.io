@@ -824,7 +824,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
           <h3 class="ctr-name">BMW · MINI 송도 Complex 서비스센터</h3>
           <p class="ctr-addr">인천 연수구 첨단대로124번길 74</p>
           <ul class="ctr-lines">
-            <li><span>BMW</span><a class="tel" href="tel:0327107401">032-710-7401</a></li>
+            <li><span>BMW</span><b>032-710-7401</b></li>
             <li><span>MINI</span><a class="tel" href="tel:0327107601">032-710-7601</a></li>
           </ul>
           <p class="ctr-hours">평일 08:30–17:30 · 토 09:00–16:00 · 일 휴무 · 65 워크베이 · 판금·도색 가능</p>
@@ -839,7 +839,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
           <h3 class="ctr-name">BMW 인천 서비스센터</h3>
           <p class="ctr-addr">인천 제물포구 서해대로 396</p>
           <ul class="ctr-lines">
-            <li><span>대표</span><a class="tel" href="tel:0328817401">032-881-7401</a></li>
+            <li><span>대표</span><b>032-881-7401</b></li>
             <li><span>운영</span><b>평일 08:30–17:30</b></li>
           </ul>
           <p class="ctr-hours">토 09:00–13:00 · 일 휴무</p>
@@ -854,7 +854,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
           <h3 class="ctr-name">BMW 인천 계양 서비스센터</h3>
           <p class="ctr-addr">인천 계양구 서운산단로 2길 6</p>
           <ul class="ctr-lines">
-            <li><span>대표</span><a class="tel" href="tel:0327217301">032-721-7301</a></li>
+            <li><span>대표</span><b>032-721-7301</b></li>
             <li><span>운영</span><b>평일 08:30–17:30</b></li>
           </ul>
           <p class="ctr-hours">토 09:00–16:00 · 일 휴무 · 김포 고촌에서 가장 가까운 공식 센터</p>
@@ -869,7 +869,7 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
           <h3 class="ctr-name">BMW · MINI 일산 서비스센터</h3>
           <p class="ctr-addr">경기 고양시 일산동구 무궁화로 383</p>
           <ul class="ctr-lines">
-            <li><span>대표</span><a class="tel" href="tel:0319667501">031-966-7501</a></li>
+            <li><span>대표</span><b>031-966-7501</b></li>
             <li><span>운영</span><b>평일 08:30–17:30</b></li>
           </ul>
           <p class="ctr-hours">토 09:00–16:00 · 일 휴무 · 51 워크베이 · 사고 수리 상담·접수 가능</p>
@@ -1174,6 +1174,22 @@ h2{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.04em;line-hei
   'use strict';
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ───────── 헤더 뒤로가기 스마트화: 같은 오리진에서 들어왔으면 직전 화면으로 · 직접 URL 오픈이면 ../../bps-tools/ ───────── */
+  (function smartBack(){
+    var back = $('.back');
+    if (!back) return;
+    var ref = null;
+    try{ ref = document.referrer ? new URL(document.referrer) : null; }catch(e){ ref = null; }
+    var sameOrigin = !!(ref && ref.origin === location.origin);
+    if (sameOrigin && !/\/bps-tools\/?$/.test(ref.pathname)){
+      back.textContent = '‹ 이전 화면';
+      back.setAttribute('aria-label', '직전 화면으로 돌아가기');
+    }
+    back.addEventListener('click', function(e){
+      if (history.length > 1 && sameOrigin){ e.preventDefault(); history.back(); }
+    });
+  })();
 
   /* ───────── 이 기기(localStorage) 자동 저장 ───────── */
   var LS = { tags:'bps.lifecycle.tags.v1', crLogs:'bps.lifecycle.crLogs.v1', checks:'bps.lifecycle.checks.v1' };

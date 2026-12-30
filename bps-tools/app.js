@@ -1235,9 +1235,8 @@
       ${advice}
       <div class="stock-quick">
         <div class="stock-qlabel">QUICK ACTIONS<span>이 차량 기준</span></div>
-        <div class="stock-qa-row">
+        <div class="stock-qa-row single">
           <button class="stock-qa primary" type="button" data-stock-act="price-adjust"><svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>가격 조정 계산</button>
-          <button class="stock-qa ghost" type="button" data-stock-act="weekly-copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>주간 재고 보고 복사</button>
         </div>
       </div>
       <p class="stock-foot">4대장 = SK엔카 · BMW BPS · K Car · 바바리안 BPS · 조회·문의 수치는 예시 · 판매완료 시 자동 내림 (입사 후 연동)</p>
@@ -2954,8 +2953,6 @@
           showToast(adCheckMap[key] ? `${p.card || p.short} 처리 확인 표시했어요 (내 기기 저장)` : `${p.card || p.short} 처리 확인을 해제했어요`);
         } else if (act === 'price-adjust') {
           stockPriceAdjust(v);
-        } else if (act === 'weekly-copy') {
-          copyToClipboard(buildWeeklyReport()).then((ok) => showToast(ok ? '주간 재고 보고를 복사했어요' : '복사에 실패했어요 — 다시 시도해 주세요'));
         }
       });
     }

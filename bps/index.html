@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-clean02">
+<html lang="ko" data-build="20261230-clean03">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -206,6 +206,21 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
   .life-entry-copy span{ font-size:12.5px; }
 }
 
+/* ───────── 영진님 전용 1탭 바로가기 (관리자 허브 · 20261230 clean03) ───────── */
+.admin-links{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.admin-link{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; height:44px; padding:0 14px; border-radius:99px;
+  background:var(--white); border:1px solid var(--line); box-shadow:var(--shadow); color:var(--ink);
+  transition:transform .12s ease-out, border-color .15s ease-out; }
+.admin-link:hover{ border-color:#9BB8DE; }
+.admin-link:active{ transform:scale(.965); }
+.admin-link.desk{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.admin-link.desk:hover{ border-color:var(--navy); }
+.admin-link .al-t{ min-width:0; font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.admin-link .al-go{ flex:none; font-size:13px; font-weight:800; line-height:1; opacity:.9; }
+.admin-link:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
+.admin-link.desk:focus-visible{ outline-color:var(--navy); }
+@media (min-width:720px){ .admin-links{ gap:10px; } .admin-link{ height:46px; padding:0 18px; } .admin-link .al-t{ font-size:14px; } }
+
 /* ───────── collapsible footer rows ───────── */
 .folds{ display:flex; flex-direction:column; gap:8px; }
 .fold{ background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
@@ -295,6 +310,18 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 
 <main class="wrap">
 
+  <!-- ⓪ 영진님 전용 1탭 바로가기 — 인천 BPS 데스크(직원 공용) · 운영 현황(대표·지점장) -->
+  <nav class="admin-links" aria-label="영진님 전용 1탭 바로가기">
+    <a class="admin-link desk" href="../bps-tools/">
+      <span class="al-t">인천 BPS 데스크</span>
+      <span class="al-go" aria-hidden="true">→</span>
+    </a>
+    <a class="admin-link" href="../bps-exec/">
+      <span class="al-t">운영 현황</span>
+      <span class="al-go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
   <!-- ① 오늘의 3개 기둥 — 매입 · 판매 · 현황·케어 -->
   <section class="pillars" aria-label="오늘의 3개 기둥">
 
@@ -373,9 +400,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
       </div>
     </div>
     <nav class="copy-links" aria-label="화면 미리 열기">
-      <a href="./new/">신차화면 ↗</a><span class="dotsep" aria-hidden="true">·</span>
-      <a href="./partner/">상사화면 ↗</a><span class="dotsep" aria-hidden="true">·</span>
-      <a href="./ask/">문의화면 ↗</a>
+      <a href="./partner/">상사화면 ↗</a>
     </nav>
   </section>
 
@@ -569,7 +594,7 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-clean02';
+  var BUILD = '20261230-clean03';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
