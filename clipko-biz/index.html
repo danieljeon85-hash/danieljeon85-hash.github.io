@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz01">
+<html lang="ko" data-build="20261230-clipkobiz02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz01">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz01">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz01">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz01">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz02">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz02">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz02">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz02">
 <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap;}
@@ -116,6 +116,8 @@ input,select{font-family:inherit;}
 .bm-save-l b em{font-style:normal;color:#FF8A5C;}
 .bm-save-btn{flex:none;font-size:10.5px;font-weight:800;color:var(--ink);background:#fff;border-radius:8px;padding:7px 10px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
 .bm-note{font-size:10.5px;color:var(--faint);font-weight:600;line-height:1.55;margin-top:10px;}
+.bm-anchor{margin-top:10px;padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid var(--line);font-size:11.5px;font-weight:650;color:var(--slate);line-height:1.55;}
+.bm-anchor b{color:var(--ink);font-weight:800;}
 
 /* channel strip */
 .hstrip{margin-top:40px;border-top:1px solid var(--line);padding:18px 0 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
@@ -352,21 +354,26 @@ section{scroll-margin-top:76px;}
 
 /* ══════════ PRICING ══════════ */
 .pricing-sec{padding:66px 0 54px;background:#fff;}
-.price-card{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:linear-gradient(155deg,#0F172A 0%,#16233A 100%);border-radius:26px;padding:34px 36px;color:#fff;box-shadow:0 40px 70px -40px rgba(15,23,42,.65);position:relative;overflow:hidden;}
-.price-card::before{content:'';position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,61,.28) 0%,rgba(255,107,61,0) 68%);pointer-events:none;}
-.price-l,.price-list{position:relative;z-index:1;}
-.price-k{font-family:'Outfit','Pretendard';font-size:11px;font-weight:800;letter-spacing:.12em;color:#FF9E7A;}
-.price-big{font-family:'Outfit','Pretendard';font-size:clamp(46px,6vw,68px);font-weight:850;letter-spacing:-.04em;line-height:1;margin-top:10px;}
-.price-big small{font-family:'Pretendard';font-size:17px;font-weight:800;color:#9FB0C6;margin-left:6px;letter-spacing:-.02em;}
-.price-sub{font-size:13px;font-weight:650;color:#B6C2D4;margin-top:10px;}
-.price-save{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:650;color:#9FB0C6;margin-top:16px;}
-.price-save s{color:#7C8CA3;}
-.price-save b{color:#FF8A5C;font-weight:850;}
-.price-l .btn{margin-top:20px;}
-.price-note{font-size:10.5px;font-weight:600;color:#7C8CA3;line-height:1.6;margin-top:14px;}
-.price-list{list-style:none;display:flex;flex-direction:column;gap:10px;align-content:center;justify-content:center;}
-.price-list li{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:650;color:#E2E8F0;line-height:1.5;}
-.price-list li svg{color:#FF8A5C;margin-top:2px;}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px 22px 22px;box-shadow:var(--shadow-card);min-width:0;}
+.plan-pro{border:2px solid var(--apricot);background:linear-gradient(170deg,#FFF6F1 0%,#FFFFFF 58%);box-shadow:0 34px 60px -36px rgba(255,107,61,.5);}
+.plan-badge{position:absolute;top:-13px;left:22px;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 11px;border-radius:999px;background:var(--grad);color:#fff;font-size:11px;font-weight:850;letter-spacing:-.01em;box-shadow:0 12px 20px -12px rgba(255,107,61,.9);white-space:nowrap;}
+.plan-k{font-family:'Outfit';font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--apricot-deep);}
+.plan-name{font-size:22px;font-weight:860;letter-spacing:-.04em;line-height:1.15;margin-top:4px;}
+.plan-desc{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5;margin-top:6px;min-height:38px;}
+.plan-price{display:flex;align-items:baseline;gap:2px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line2);}
+.plan-price .num{font-family:'Outfit','Pretendard';font-size:36px;font-weight:850;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+.plan-price .won{font-size:15px;font-weight:800;color:var(--ink);}
+.plan-price small{font-size:12px;font-weight:750;color:var(--muted);margin-left:3px;}
+.plan-anchor{font-size:11px;font-weight:750;color:var(--apricot-deep);line-height:1.5;margin-top:7px;}
+.plan-anchor span{display:block;color:var(--muted);font-weight:650;}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:14px;flex:1;}
+.plan-feats li{display:flex;align-items:flex-start;gap:7px;font-size:12.3px;font-weight:650;color:var(--slate);line-height:1.5;}
+.plan-feats li svg{color:var(--apricot);margin-top:2px;flex:none;}
+.plan .btn{margin-top:18px;width:100%;height:46px;font-size:13.5px;border-radius:12px;}
+.plan-pro .btn-ghost{border-color:var(--apricot);color:var(--apricot-deep);}
+.plans-note{font-size:10.8px;font-weight:600;color:var(--faint);line-height:1.65;margin-top:18px;text-align:center;}
+.plans-note b{color:var(--muted);font-weight:750;}
 
 /* ══════════ INSTALL ══════════ */
 .install-sec{padding:10px 0 66px;background:#fff;}
@@ -432,7 +439,8 @@ section{scroll-margin-top:76px;}
   .hero{padding-top:34px;}
   .demo-grid{grid-template-columns:1fr;}
   .bench{grid-template-columns:1fr;}
-  .price-card{grid-template-columns:1fr;gap:22px;padding:28px 26px;}
+  .plans{grid-template-columns:1fr;gap:16px;max-width:560px;margin:0 auto;}
+  .plan-desc{min-height:0;}
   .how-grid{grid-template-columns:1fr;}
   .how-card{display:flex;align-items:flex-start;gap:14px;}
   .how-card h3{margin-top:3px;font-size:16px;}
@@ -503,7 +511,10 @@ section{scroll-margin-top:76px;}
   .history{padding:13px 14px;}
   .hist-time{width:64px;font-size:9.8px;}
   .hist-main{font-size:10.8px;min-width:120px;}
-  .price-card{padding:24px 20px;border-radius:22px;}
+  .plan{padding:22px 18px 20px;border-radius:20px;}
+  .plan-price .num{font-size:34px;}
+  .plans-note{text-align:left;}
+  .bm-anchor{font-size:10.5px;padding:9px 10px;}
   .install-card{padding:22px 20px;border-radius:20px;}
   .install-card .btn{width:100%;}
   .field2{grid-template-columns:1fr;}
@@ -569,21 +580,22 @@ section{scroll-margin-top:76px;}
       <div class="bm-hero">
         <div class="bm-h-l"><span class="bm-h-lab">5채널 공개 단가 중간값 합산</span><span class="bm-old">월 276만 원</span></div>
         <span class="bm-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <div class="bm-h-r"><span class="bm-h-lab">Clipko Biz 제안 요금 (1곳)</span><span class="bm-new"><span class="num">9.9</span>만<small>원/월</small></span></div>
+        <div class="bm-h-r"><span class="bm-h-lab">Pro 제안 요금 (1곳)</span><span class="bm-new"><span class="num">5.9</span>만<small>원/월</small></span></div>
       </div>
+      <p class="bm-anchor"><b>마케터 1명 월 250만 원, 대행사 패키지 월 44만 원.</b> Clipko Biz는 그 1/7 가격에 24시간 일합니다.</p>
       <div class="bm-table">
         <div class="bm-tr bm-th"><span>항목</span><span>마케팅 대행사</span><span>Clipko Biz</span></div>
-        <div class="bm-tr"><span class="c-lab">5채널 월 비용</span><span class="c-ag">276만 원<small>중간값 합산</small></span><span class="c-bz">9만 9천 원<small>제안 요금 · 포함</small></span></div>
+        <div class="bm-tr"><span class="c-lab">5채널 월 비용</span><span class="c-ag">276만 원<small>중간값 합산</small></span><span class="c-bz">5만 9천 원<small>Pro 제안 요금 · 포함</small></span></div>
         <div class="bm-tr"><span class="c-lab">첫 발행까지</span><span class="c-ag">3~7일+<small>촬영·수정 별도</small></span><span class="c-bz">오늘 촬영 → 당일<small>1분 자동 완성</small></span></div>
         <div class="bm-tr"><span class="c-lab">네이버 블로그 1편</span><span class="c-ag">3만~8만 원<small>건당 원고비</small></span><span class="c-bz">제목·본문·태그 자동복사<small>+ 글쓰기 열기</small></span></div>
         <div class="bm-tr"><span class="c-lab">소통·수정 회신</span><span class="c-ag">회의·자료 전달 별도<small>사람이 직접</small></span><span class="c-bz">찍고 올리기까지 1분<small>사장님 손만</small></span></div>
         <div class="bm-tr"><span class="c-lab">손님 얼굴·번호판</span><span class="c-ag">매번 직접 확인<small>요청·재편집</small></span><span class="c-bz">자동 블러 기본 ON<small>동의 없는 타인 보호</small></span></div>
       </div>
       <div class="bm-save">
-        <div class="bm-save-l"><span>5채널 중간값 합산(276만) − 제안 요금(9.9만)</span><b>월 <em>266만 원</em> 차이</b></div>
+        <div class="bm-save-l"><span>5채널 중간값 합산(276만) − Pro 제안 요금(5.9만)</span><b>월 <em>270만 원</em> 차이</b></div>
         <span class="bm-save-btn">3개월 약정 없음</span>
       </div>
-      <p class="bm-note">업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원 · 요금은 제안안 · kaewoo.com 2026-12 공개가 기준. 실제 견적은 업체·범위에 따라 다르며, Clipko Biz 요금은 확정 전 제안안입니다.</p>
+      <p class="bm-note">업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원 · 마케터 1명 월 250만 원 가정 · 요금은 제안안(Pro 월 5.9만 원) · kaewoo.com 2026-12 공개가 기준. 실제 견적은 업체·범위에 따라 다르며, Clipko Biz 요금은 확정 전 제안안입니다.</p>
     </aside>
   </div>
 
@@ -843,7 +855,7 @@ section{scroll-margin-top:76px;}
     <div class="sec-head">
       <span class="kicker">AGENCY BENCHMARK</span>
       <h2>대행사 비용, 공개 판매가로만 비교했습니다</h2>
-      <p>모든 숫자는 공개된 판매가·가격표에서만 뽑았습니다. 협의 견적·비공개 단가는 제외. 업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원 · 요금은 제안안 · kaewoo.com 2026-12 공개가 기준입니다.</p>
+      <p>모든 숫자는 공개된 판매가·가격표에서만 뽑았습니다. 협의 견적·비공개 단가는 제외. 업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원 · 5채널 단순 합산 월 276만 원 · 요금은 제안안(Pro 월 5.9만 원) · kaewoo.com 2026-12 공개가 기준입니다.</p>
     </div>
     <div class="bench">
       <div class="bcard">
@@ -872,7 +884,7 @@ section{scroll-margin-top:76px;}
           <div class="ex"><div class="ex-n">주원연구소</div><div class="ex-v">숏폼 월 대행 <b>월 215만 원~</b>(릴스 12편부터) · 편당 제작은 8.9만 원~</div></div>
           <div class="ex"><div class="ex-n">기타 공개가</div><div class="ex-v">GSY: 블로그 20건+인스타 10건 <b>월 100만 원</b> · 쇼츠 10편 월 50만 원 · CAiFY: 숏폼 4편 15만 원 / 블로그 30편 15만 원</div></div>
         </div>
-        <p class="bc-foot"><b>Clipko Biz 제안 요금 (월 9만 9천 원 · 매장 1곳):</b> 확정 전 제안안입니다. 비교 카드의 "월 266만 원 차이"는 5채널 중간값 합산(276만) − 제안 요금(9.9만)으로 계산한 최대 절감 예시이며, 통합 패키지(월 44만)와 비교하면 차이는 월 34만 원 수준입니다. 요금이 바뀌면 문구도 같이 바꿉니다.</p>
+        <p class="bc-foot"><b>Clipko Biz Pro 제안 요금 (월 5만 9천 원 · 매장 1곳):</b> 확정 전 제안안입니다. 비교 카드의 "월 270만 원 차이"는 5채널 중간값 합산(276만) − Pro 제안 요금(5.9만)으로 계산한 최대 절감 예시이며, 통합 패키지(월 44만)와 비교하면 차이는 월 38만 원 수준입니다. 44만 ÷ 5.9만 ≈ 7.5배로 통합 패키지의 약 1/7 가격, 마케터 1명 월 250만 원과 비교하면 약 1/42 수준입니다. 요금이 바뀌면 문구도 같이 바꿉니다.</p>
       </div>
     </div>
 
@@ -891,29 +903,59 @@ section{scroll-margin-top:76px;}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">PRICING · 제안안</span>
-      <h2>월 9만 9천 원, 매장 1곳 기준</h2>
-      <p>확정 전 제안 요금입니다. 아래 내용은 모두 포함이고 3개월 약정 없이 언제든 해지할 수 있어요.</p>
+      <h2>3단 요금제 — 월 2만 9천 원부터</h2>
+      <p>확정 전 제안 요금입니다. 모든 플랜 3개월 약정 없이 언제든 해지할 수 있어요. ★ Pro가 5채널 풀세트 추천 플랜입니다.</p>
     </div>
-    <div class="price-card">
-      <div class="price-l">
-        <span class="price-k">CLIPKO BIZ · 제안 요금</span>
-        <div class="price-big"><span class="num">9.9</span>만<small>원 / 월</small></div>
-        <p class="price-sub">5채널 모두 포함 · 매장 1곳 기준 · 3개월 약정 없음</p>
-        <div class="price-save"><span>5채널 개별 대행 중간값 합산</span><s>월 276만 원</s><b>→ 월 266만 원 차이</b></div>
-        <a class="btn btn-apricot btn-lg" href="#demo">무료 데모부터 체험하기
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="plans">
+      <article class="plan">
+        <span class="plan-k">STARTER</span>
+        <h3 class="plan-name">Starter</h3>
+        <p class="plan-desc">3채널 가볍게 시작</p>
+        <div class="plan-price"><span class="num">29,000</span><span class="won">원</span><small>/ 월</small></div>
+        <ul class="plan-feats">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3채널 가볍게 시작</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI 문구·해시태그 자동완성</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>자동 프라이버시 실드 (얼굴·번호판 블러)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3개월 약정 없음 · 언제든 해지</li>
+        </ul>
+        <a class="btn btn-ghost" href="#demo">무료 데모부터 체험하기</a>
+      </article>
+
+      <article class="plan plan-pro">
+        <span class="plan-badge">★ 추천</span>
+        <span class="plan-k">PRO · 추천 플랜</span>
+        <h3 class="plan-name">Pro</h3>
+        <p class="plan-desc">5채널 풀세트 — 매장 1곳 기준</p>
+        <div class="plan-price"><span class="num">59,000</span><span class="won">원</span><small>/ 월</small></div>
+        <p class="plan-anchor">5채널 개별 대행 합산 276만 원 → 월 270만 원 차이<span>대행사 통합 패키지 월 44만 원의 약 1/7 가격</span></p>
+        <ul class="plan-feats">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5채널 풀세트 — 릴스 · 쇼츠 · 틱톡 · 블로그 · 당근</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>네이버 블로그 1분 컷 — 제목·본문·태그 자동복사 + 글쓰기 열기</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>당근 동네소식 · 맘카페 문구 자동완성</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>브랜드 키트 — 매장명 · 연락처 · 말투 · 기본 해시태그</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>촬영 0번 AI 제작 — 12초 3컷 기획안 · 장면 구성 자동</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Starter의 모든 기능 포함 · 3개월 약정 없음</li>
+        </ul>
+        <a class="btn btn-apricot" href="#demo">Pro로 무료 데모 체험하기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="price-note">요금은 제안안 · 업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원(비교 시 월 34만 원 차이) · kaewoo.com 2026-12 공개가 기준. 실제 견적은 업체·범위에 따라 다릅니다.</p>
-      </div>
-      <ul class="price-list">
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5채널 문구 자동 완성 — 인스타 릴스 · 유튜브 쇼츠 · 틱톡 · 네이버 블로그 · 당근 동네소식</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>브랜드 키트 1회 설정 — 매장명 · 연락처 · 말투 · 기본 해시태그</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>자동 프라이버시 실드 — 블러 · 캐릭터 스티커 · 모자이크 · 원본 그대로</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>네이버 블로그 1분 컷 — 제목·본문·태그 자동복사 + 글쓰기 창 열기</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>촬영 0번 AI 제작 — 12초 3컷 기획안 · 장면 구성 자동</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>준비 기록 저장 + 홈 화면 앱 설치(PWA) · 오프라인 열림</li>
-      </ul>
+      </article>
+
+      <article class="plan">
+        <span class="plan-k">BUSINESS</span>
+        <h3 class="plan-name">Business</h3>
+        <p class="plan-desc">팀·다매장 운영</p>
+        <div class="plan-price"><span class="num">119,000</span><span class="won">원</span><small>/ 월</small></div>
+        <ul class="plan-feats">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>팀·다매장 운영</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>브랜드 키트 다중 저장</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>우선 지원</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pro의 모든 기능 포함 · 3개월 약정 없음</li>
+        </ul>
+        <a class="btn btn-ghost" href="#demo">무료 데모부터 체험하기</a>
+      </article>
     </div>
+    <p class="plans-note">요금은 <b>제안안</b> · 업계 평균 참고 범위 · 통합 패키지 중간값 월 44만 원 · 5채널 개별 대행 중간값 합산 월 276만 원 · 마케터 1명 월 250만 원 가정 · kaewoo.com 2026-12 공개가 기준. 실제 견적은 업체·범위에 따라 다릅니다. Pro(5.9만)는 대행사 통합 패키지(44만)의 약 1/7 가격(44만 ÷ 5.9만 ≈ 7.5배)입니다.</p>
   </div>
 </section>
 
@@ -948,7 +990,7 @@ section{scroll-margin-top:76px;}
         <a href="#install">앱 설치</a>
       </div>
     </div>
-    <p class="foot-note"><b>안내:</b> 이 페이지는 Clipko Biz 데모 체험 페이지입니다. 요금은 확정 전 제안안이며, 대행사 비용 수치는 공개 판매가 기반 업계 평균 참고 범위(kaewoo.com 2026-12 공개가 기준 · 통합 패키지 중간값 월 44만 원)로 실제 견적과 다를 수 있습니다. 영상·사진은 브라우저 안에서만 미리 보며 서버로 전송되지 않습니다. © 2026 Clipko Biz</p>
+    <p class="foot-note"><b>안내:</b> 이 페이지는 Clipko Biz 데모 체험 페이지입니다. 요금은 확정 전 제안안(Starter 월 29,000원 · Pro 월 59,000원 · Business 월 119,000원)이며, 대행사 비용 수치는 공개 판매가 기반 업계 평균 참고 범위(kaewoo.com 2026-12 공개가 기준 · 통합 패키지 중간값 월 44만 원 · 5채널 단순 합산 월 276만 원)로 실제 견적과 다를 수 있습니다. 영상·사진은 브라우저 안에서만 미리 보며 서버로 전송되지 않습니다. © 2026 Clipko Biz</p>
   </div>
 </footer>
 
@@ -1800,7 +1842,7 @@ section{scroll-margin-top:76px;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz01').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz02').catch(function () {});
     });
   }
 })();
