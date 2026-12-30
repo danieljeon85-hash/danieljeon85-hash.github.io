@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko16" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko17" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko16">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko16">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko17">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko17">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko16">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko16">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko16">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko17">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko17">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko17">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -1295,6 +1295,88 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
 .adraft-new{flex:none;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.86);font-size:11.5px;font-weight:750;white-space:nowrap;}
 @media (min-width:1024px){ .adraft{top:calc(76px + env(safe-area-inset-top));} }
 </style>
+<style id="v17">
+/* ══════════ clipko17 · 제목 추천 1+2 펼침·↻ · Step 1 다이어트 · 설명 문구 여유 패딩 · ↺ 다시 보기 코너 필 (#52883 · #52907 · #52894 · #52897 · #52872) ══════════ */
+
+/* 1) 쇼릴 종료 후 ↺ 다시 보기 — 중앙(로고 가림) 대신 프레임 안쪽 우하단 코너 필 */
+.demo-replay{left:auto;top:auto;right:10px;bottom:10px;transform:none;height:32px;padding:0 12px 0 10px;gap:4px;border-radius:999px;background:rgba(15,23,42,.78);font-size:12px;font-weight:800;letter-spacing:-.02em;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.demo-replay:active{transform:scale(.95);}
+.demo-replay span{font-size:12.5px;line-height:1;}
+body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;}
+
+@media (max-width:1023px){
+  /* 2) STEP 1 다이어트 — 큰 업로드 CTA + 한 줄 메모 + 최근 작업 썸네일 (분위기 선택 없음) */
+  .wz-upload{margin:12px 0 2px;height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,#FF8759 0%,#FF6E3E 100%);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.03em;gap:7px;box-shadow:0 16px 28px -14px rgba(255,122,77,.95);}
+  .wz-upload svg{width:18px;height:18px;}
+  .wz-upload:active{transform:scale(.985);background:linear-gradient(135deg,#FF8759 0%,#FF6E3E 100%);}
+  .wz-s1-lb{display:flex;align-items:baseline;gap:7px;margin:16px 2px 0;}
+  .wz-s1-lb b{font-size:14px;font-weight:800;letter-spacing:-.03em;color:#111827;}
+  .wz-s1-lb span{font-size:11px;font-weight:650;color:#9CA3AF;letter-spacing:-.01em;}
+  .wz-memo-slot{margin-top:8px;}
+  #wzMemoSlot .memo-wrap{margin-top:0;}
+  #wzMemoSlot .memo-input{height:52px;border-radius:16px;background:#fff;border:1.5px solid #E5E7EB;font-size:16px !important;font-weight:650;color:#111827;padding:0 42px 0 15px;}
+  #wzMemoSlot .memo-input::placeholder{color:#9CA3AF;font-weight:600;}
+  #wzMemoSlot .memo-input:focus{border-color:#FF7A4D;}
+  #wzMemoSlot .clear-btn{background:#F3F4F6;}
+
+  .wz-recent{margin-top:20px;}
+  .wz-recent[hidden]{display:none !important;}
+  .wz-recent-h{display:flex;align-items:baseline;gap:7px;margin:0 2px 8px;}
+  .wz-recent-h b{font-size:14px;font-weight:800;letter-spacing:-.03em;color:#111827;}
+  .wz-recent-h small{font-size:11px;font-weight:650;color:#9CA3AF;letter-spacing:-.01em;}
+  .wz-recent-strip{display:flex;gap:9px;overflow-x:auto;flex-wrap:nowrap;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .wz-recent-strip::-webkit-scrollbar{display:none;}
+  .wz-rc{flex:0 0 auto;width:76px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:transparent;text-align:left;scroll-snap-align:start;}
+  .wz-rth{position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;background:#EEF0F3;display:block;box-shadow:0 8px 16px -12px rgba(17,24,39,.45);}
+  .wz-rth img{width:100%;height:100%;object-fit:cover;display:block;}
+  .wz-r-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:#94A3B8;background:linear-gradient(135deg,#F1F5F9,#E2E8F0);}
+  .wz-rlb{position:absolute;left:6px;bottom:6px;height:18px;padding:0 6px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;white-space:nowrap;}
+  .wz-rc b{display:block;width:100%;font-size:11px;font-weight:750;letter-spacing:-.02em;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .wz-rc small{display:block;font-size:9.5px;font-weight:650;color:#9CA3AF;letter-spacing:-.01em;}
+  .wz-rc:active .wz-rth{transform:scale(.96);}
+
+  /* 3) STEP 2 제목 패널 — 헤더 1줄 통일 · 1개 메인 + ↻ · 탭하면 세로 3개 펼침 */
+  #rpTitle .rp-sec-h{display:flex;align-items:center;gap:8px;margin:2px 2px 0;}
+  #rpTitle .rp-sec-h b{font-size:16px;font-weight:850;letter-spacing:-.04em;color:#111827;display:inline-flex;align-items:center;gap:5px;}
+  #rpTitle .rp-sec-h .ai-dot{font-size:9.5px;font-weight:800;color:#E85E32;background:#FFF1EB;border-radius:6px;padding:2px 6px;letter-spacing:0;}
+  #rpTitle .rp-sec-h small{font-size:10.5px;font-weight:600;color:#9CA3AF;white-space:nowrap;}
+  #wzTitleSlot .card-head{display:none !important;} /* 중복 헤더 제거 — rp-sec-h 한 줄만 */
+
+  #wzTitleSlot .title-list.tt-root{display:block;margin-top:8px;overflow:visible;padding:0;}
+  .tt-stack{display:flex;flex-direction:column;gap:8px;}
+  .tt-main-row{display:flex;align-items:stretch;gap:8px;}
+  .tt-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 14px;border-radius:18px;border:1.5px solid #FF7A4D;background:#FFF6F1;text-align:left;box-shadow:0 12px 22px -18px rgba(255,122,77,.8);}
+  .tt-main .tt-k{font-size:10px;font-weight:800;letter-spacing:.08em;color:#E85E32;}
+  .tt-main .tt-text{display:block;width:100%;font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1.34;color:#111827;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;}
+  .tt-main .tt-hint{font-size:10.5px;font-weight:700;color:#9CA3AF;display:inline-flex;align-items:center;gap:3px;}
+  .tt-main .tt-hint i{font-style:normal;font-size:10px;}
+  .tt-refresh{flex:none;width:52px;height:52px;align-self:center;border-radius:50%;border:1px solid #E5E7EB;background:#fff;color:#475569;display:grid;place-items:center;font-size:22px;line-height:1;box-shadow:0 8px 16px -14px rgba(17,24,39,.4);}
+  .tt-refresh span{display:block;transition:transform .35s ease;}
+  .tt-refresh:active{transform:scale(.95);background:#FFF6F1;border-color:#FF7A4D;color:#E85E32;}
+  .tt-refresh.spin span{transform:rotate(360deg);}
+  .tt-more{display:flex;flex-direction:column;gap:7px;}
+  .tt-more[hidden]{display:none !important;}
+  .tt-alt{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:16px;border:1px solid #E5E7EB;background:#fff;text-align:left;}
+  .tt-alt .tt-num{flex:none;font-size:10.5px;font-weight:800;color:#9CA3AF;letter-spacing:.02em;min-width:18px;}
+  .tt-alt .tt-text{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.03em;line-height:1.38;color:#374151;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;}
+  .tt-alt .tt-radio{flex:none;width:19px;height:19px;border-radius:50%;border:1.8px solid #D1D5DB;display:grid;place-items:center;color:#fff;}
+  .tt-alt.on{border-color:#FF7A4D;background:#FFF6F1;box-shadow:0 0 0 1px #FF7A4D;}
+  .tt-alt.on .tt-num{color:#E85E32;}
+  .tt-alt.on .tt-text{color:#111827;font-weight:800;}
+  .tt-alt.on .tt-radio{background:#FF7A4D;border-color:#FF7A4D;}
+  .tt-alt.tt-custom{border-style:dashed;border-color:#CFD4DC;background:#fff;}
+  .tt-alt.tt-custom .tt-num{color:#FF7A4D;}
+  .tt-alt.tt-custom .tt-text{color:#475569;font-weight:750;}
+  .tt-alt.tt-custom.on{border-style:solid;border-color:#FF7A4D;background:#FFF6F1;}
+
+  /* 설명 문구 · 해시태그 — 하단 잘림 없이 넉넉한 스크롤 여백 */
+  .rp-pane{padding-bottom:34px !important;scroll-padding-bottom:34px;}
+  #rpTitle{padding-bottom:18px;}
+  #wzTitleSlot .caption-box{margin-top:10px;padding-bottom:14px;}
+  #wzTitleSlot .caption-text{line-height:1.68;}
+  #wzTitleSlot .custom-wrap{margin-top:8px;}
+}
+</style>
 </head>
 <body data-mode="edit" data-step="1" data-layout="mobile" style="background:#FFFBF8">
 
@@ -1310,7 +1392,7 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko16" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko17" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -1376,9 +1458,9 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
           </div>
         </div>
         <div class="wz-steps wz-only" id="wzSteps">
-          <button class="wz-stp on" type="button" data-stp="1"><i>1</i>분위기</button>
+          <button class="wz-stp on" type="button" data-stp="1"><i>1</i>영상</button>
           <span class="wz-arr" aria-hidden="true">→</span>
-          <button class="wz-stp" type="button" data-stp="2"><i>2</i>결과</button>
+          <button class="wz-stp" type="button" data-stp="2"><i>2</i>편집</button>
           <span class="wz-arr" aria-hidden="true">→</span>
           <span class="wz-stp" data-stp="3"><i>✓</i>완료</span>
         </div>
@@ -1451,26 +1533,17 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
           </div>
         </div>
         <!-- #51929 · STEP 1 영상 바로 아래 선명한 내 영상 올리기 버튼 -->
-        <button class="wz-upload wz-only" id="wzUploadBtn" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span id="wzUploadTx">내 영상 올리기</span></button>
-        <!-- ══════════ 모바일 B안 마법사 · STEP 1 분위기 / STEP 2 결과 (PC는 숨김) ══════════ -->
-        <section class="wz-step wz-only" id="wzStep1" aria-label="1단계 · 분위기">
-          <h2 class="wz-q">어떤 느낌으로 만들까요?</h2>
-          <p class="wz-qsub">하나만 누르면 돼요 · 언제든 바꿀 수 있어요</p>
-          <div class="wz-moods" id="wzMoods" role="group" aria-label="분위기 카드">
-            <button class="wz-mc" type="button" data-mood="신나게" aria-pressed="false"><span class="mi emo" aria-hidden="true">✨</span><span class="mt"><b>신나게</b><small>템포 있게, 생기 넘치게</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
-            <button class="wz-mc" type="button" data-mood="따뜻하게" aria-pressed="false"><span class="mi emo" aria-hidden="true">☀️</span><span class="mt"><b>따뜻하게</b><small>포근한 햇살, 필름 톤</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
-            <button class="wz-mc" type="button" data-mood="귀엽게" aria-pressed="false"><span class="mi emo" aria-hidden="true">🧸</span><span class="mt"><b>귀엽게</b><small>동글동글, 스티커 자막</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
-            <button class="wz-mc" type="button" data-mood="잔잔하게" aria-pressed="false"><span class="mi emo" aria-hidden="true">🌙</span><span class="mt"><b>잔잔하게</b><small>차분하게, 여운 있게</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
-          </div>
-          <div class="mood-custom" id="wzMoodCustom">
-            <button class="mood-custom-chip" id="wzCustomMoodBtn" type="button" aria-expanded="false" aria-controls="wzCustomMoodWrap"><i aria-hidden="true">＋</i> 다른 느낌 직접 적기</button>
-            <div class="mood-custom-wrap" id="wzCustomMoodWrap" hidden>
-              <input id="wzCustomMoodInput" class="mood-custom-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="예: 영화 예고편처럼, 장난스럽게 빠르게">
-            </div>
-          </div>
+        <button class="wz-upload wz-only" id="wzUploadBtn" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span id="wzUploadTx">내 영상·사진 올리기</span></button>
+        <!-- ══════════ 모바일 B안 마법사 · STEP 1 영상·메모 / STEP 2 편집·결과 (PC는 숨김) ══════════ -->
+        <section class="wz-step wz-only" id="wzStep1" aria-label="1단계 · 영상 올리기와 한 줄 메모">
+          <div class="wz-s1-lb"><b>한 줄 메모</b><span>선택 · 적으면 제목이 더 좋아져요</span></div>
           <div class="wz-memo-slot" id="wzMemoSlot"></div>
+          <div class="wz-recent" id="wzRecent" hidden>
+            <div class="wz-recent-h"><b>최근 작업</b><small>눌러서 이어서 편집</small></div>
+            <div class="wz-recent-strip" id="wzRecentStrip" role="list" aria-label="최근 작업과 임시 저장"></div>
+          </div>
         </section>
-        <section class="wz-step wz-only rp-step2" id="wzStep2" aria-label="2단계 · 결과" hidden>
+        <section class="wz-step wz-only rp-step2" id="wzStep2" aria-label="2단계 · 편집" hidden>
           <!-- 1줄 가로 편집 툴바 — 영상 스테이지 바로 아래 -->
           <div class="rp-rail" id="rpRail" role="tablist" aria-label="편집 도구">
             <button class="rp-tab on" type="button" role="tab" data-rtab="mood" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg><span>분위기</span></button>
@@ -1542,7 +1615,7 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
               </div>
             </div>
             <div class="rp-panel" data-rpanel="title" id="rpTitle" role="tabpanel">
-              <div class="rp-sec-h"><b>제목</b><small>좌우로 밀어 고르면 위 자막이 바로 바뀌어요</small></div>
+              <div class="rp-sec-h"><b>제목 추천 <span class="ai-dot">✦ AI</span></b><small>탭해서 다른 제목 보기</small></div>
               <div id="wzTitleSlot"></div>
               <div class="rp-title-foot">
                 <button class="wz-ai-btn" id="wzAiBtn" type="button"><i aria-hidden="true">✦</i> AI 영상 기획안 만들기</button>
@@ -1855,7 +1928,7 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko16" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko17" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -2010,7 +2083,7 @@ body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"]
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko16"></script>
+<script src="cloud.js?v=20261230clipko17"></script>
 <script>
 (function(){
 'use strict';
@@ -2212,6 +2285,7 @@ const state = {
   titles: [],
   seen: 0,
   sel: 0,
+  titleOpen: false,
   custom: false,
   customTitle: '',
   media: { kind: 'demo', name: 'demo-showreel', dur: 11, url: null },
@@ -2225,7 +2299,7 @@ const state = {
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
-const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko16';
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko17';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -2455,7 +2529,7 @@ function applyPcLayout() {
       moveNode(els.demoSound, els.shotSafe);
     }
   }
-  requestAnimationFrame(function () { layoutShield(); renderWizard(); setRpTab(state.rpTab || 'mood'); });
+  requestAnimationFrame(function () { layoutShield(); renderTitles(); renderRecentStrip(); renderWizard(); setRpTab(state.rpTab || 'mood'); });
 }
 [PC_MQ, DESK_MQ].forEach(function (mq) {
   if (!mq) return;
@@ -2533,9 +2607,43 @@ function currentTitle() {
   return state.titles[start + state.sel] || state.titles[start] || state.titles[0] || '우리집의 하루';
 }
 
+function isMobileTitleUi() { return layoutMode !== 'pc'; }
+
 function renderTitles() {
   const start = state.seen * 3;
   const shown = state.titles.slice(start, start + 3);
+  const mobile = isMobileTitleUi();
+  if (els.titleList) els.titleList.classList.toggle('tt-root', mobile);
+  if (mobile) {
+    /* clipko17 · 제목 추천 1+2 펼침 UX (#52883 · #52907) — 기본: 메인 1개 + ↻ · 메인 탭 → 세로 3개 + ✎ 직접 입력 */
+    const sel = state.custom ? -1 : state.sel;
+    const main = shown[0] || '우리집의 하루';
+    const alts = shown.slice(1);
+    const open = !!state.titleOpen;
+    let html = '<div class="tt-stack' + (open ? ' open' : '') + '">' +
+      '<div class="tt-main-row">' +
+        '<button type="button" class="tt-main' + (sel === 0 ? ' on' : '') + '" data-i="0" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="ttMore">' +
+          '<span class="tt-k">추천 1</span>' +
+          '<span class="tt-text">' + esc(main) + '</span>' +
+          '<span class="tt-hint">' + (open ? '접기' : '다른 제목 ' + alts.length + '개 보기') + ' <i aria-hidden="true">' + (open ? '▴' : '▾') + '</i></span>' +
+        '</button>' +
+        '<button type="button" class="tt-refresh" id="ttRefresh" aria-label="새 제목 추천 받기" title="새 제목 추천"><span aria-hidden="true">↻</span></button>' +
+      '</div>' +
+      '<div class="tt-more" id="ttMore"' + (open ? '' : ' hidden') + '>';
+    alts.forEach((t, k) => {
+      const idx = k + 1;
+      const on = sel === idx;
+      html += '<button type="button" class="tt-alt' + (on ? ' on' : '') + '" data-i="' + idx + '" role="radio" aria-checked="' + on + '">' +
+        '<span class="tt-num">' + pad2(start + idx + 1) + '</span>' +
+        '<span class="tt-text">' + esc(t) + '</span>' +
+        '<span class="tt-radio" aria-hidden="true">' + (on ? IC_CHECK : '') + '</span></button>';
+    });
+    html += '<button type="button" class="tt-alt tt-custom' + (state.custom ? ' on' : '') + '" data-custom="1" role="button">' +
+      '<span class="tt-num">✎</span><span class="tt-text">직접 입력</span></button>';
+    html += '</div></div>';
+    els.titleList.innerHTML = html;
+    return;
+  }
   els.titleList.innerHTML = shown.map((t, i) => {
     const on = !state.custom && state.sel === i;
     return '<button type="button" class="title-row' + (on ? ' on' : '') + '" data-i="' + i + '" role="radio" aria-checked="' + on + '">' +
@@ -2544,6 +2652,20 @@ function renderTitles() {
       '<span class="tr-radio" aria-hidden="true">' + (on ? IC_CHECK : '') + '</span></button>';
   }).join('') + '<button type="button" class="title-row title-custom' + (state.custom ? ' on' : '') + '" data-custom="1" role="button">' +
     '<span class="tr-text">✎ 직접 입력</span></button>';
+}
+
+/* clipko17 · ↻ 누르면 다음 추천 세트(3개)로 깔끔 순환 */
+function regenTitlesCycle() {
+  const pc = pageCount();
+  state.seen = (state.seen + 1) % Math.max(1, pc);
+  state.sel = 0;
+  state.custom = false;
+  state.titleOpen = false;
+  renderEdit();
+  const el = els.titleList;
+  if (el && el.animate) el.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  const rf = $('#ttRefresh');
+  if (rf) { rf.classList.remove('spin'); void rf.offsetWidth; rf.classList.add('spin'); }
 }
 
 function tagSpans(tags) {
@@ -2663,7 +2785,7 @@ function renderEdit(opts) {
   state.subj = deriveSubject(srcText);
   state.titles = buildTitles(state.subj, state.mood);
   state.seen = ((state.seen % pageCount()) + pageCount()) % pageCount();
-  if (!opts.keepSelection) state.sel = 0;
+  if (!opts.keepSelection) { state.sel = 0; state.titleOpen = false; }
   els.memoClear.hidden = !state.memo;
   els.customWrap.hidden = !state.custom;
   els.toggleCustom.textContent = state.custom ? '추천 제목으로' : '직접 쓰기';
@@ -2860,19 +2982,24 @@ els.moodPills.addEventListener('click', (e) => {
   setMood(b.dataset.mood);
 });
 els.titleList.addEventListener('click', (e) => {
-  const row = e.target.closest('.title-row'); if (!row) return;
+  if (e.target.closest('#ttRefresh')) { regenTitlesCycle(); return; }
+  const row = e.target.closest('.title-row, .tt-main, .tt-alt'); if (!row) return;
   if (row.dataset.custom) { els.toggleCustom.click(); return; }
+  if (row.classList.contains('tt-main')) {
+    /* 메인 카드 탭 → 세로로 2개 더 펼침(접기 토글) */
+    if (!state.custom && state.sel === 0) {
+      state.titleOpen = !state.titleOpen;
+    } else {
+      state.sel = 0; state.custom = false; state.titleOpen = true;
+    }
+    renderEdit({ keepSelection: true });
+    return;
+  }
   state.sel = Number(row.dataset.i) || 0;
   state.custom = false;
   renderEdit({ keepSelection: true });
 });
-els.regenTitles.addEventListener('click', () => {
-  state.seen = (state.seen + 1) % pageCount();
-  state.sel = 0;
-  state.custom = false;
-  renderEdit();
-  els.titleList.animate ? els.titleList.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' }) : null;
-});
+els.regenTitles.addEventListener('click', () => { regenTitlesCycle(); });
 els.toggleCustom.addEventListener('click', () => {
   state.custom = !state.custom;
   if (state.custom) {
@@ -3469,6 +3596,7 @@ function renderLog() {
   if (!n) {
     els.drawerList.innerHTML = '<div class="log-empty"><strong>아직 저장한 요청이 없어요</strong>올리기 요청을 저장하면 여기에 차곡차곡 쌓여요. 엄마·아빠가 확인하고 올려요.</div>';
     els.clearAll.style.visibility = 'hidden';
+    renderRecentStrip();
     return;
   }
   els.clearAll.style.visibility = 'visible';
@@ -3500,7 +3628,89 @@ function renderLog() {
       '<div class="log-foot"><span>' + esc(foot) + '</span><button class="log-del" type="button" data-del="' + esc(it.id) + '">삭제</button></div>' +
       '</article>';
   }).join('');
+  renderRecentStrip();
 }
+
+/* ───────────────────────── clipko17 · STEP 1 최근 작업 / 임시저장 썸네일 스트립 (#52872) ───────────────────────── */
+function recentWorkItems() {
+  const out = [];
+  const ad = loadAutoDraft();
+  if (ad && ad.v) {
+    out.push({
+      key: 'auto', auto: true, ts: ad.ts || 0, label: '이어서 하기',
+      title: (ad.custom && ad.customTitle) ? ad.customTitle : ((ad.memo || '').trim() || '이전 작업'),
+      thumb: ad.thumb || ''
+    });
+  }
+  state.log.forEach((it) => {
+    if (it && it.kind === 'draft') out.push({ key: it.id, item: it, ts: it.ts || 0, label: '임시 저장', title: it.title || '임시 저장', thumb: it.thumb || '' });
+  });
+  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 8);
+}
+function renderRecentStrip() {
+  const box = document.getElementById('wzRecent');
+  const strip = document.getElementById('wzRecentStrip');
+  if (!box || !strip) return;
+  const items = recentWorkItems();
+  if (!items.length) { box.hidden = true; strip.innerHTML = ''; return; }
+  box.hidden = false;
+  strip.innerHTML = items.map((it) => {
+    const when = fmtStamp(new Date(it.ts || Date.now()));
+    const img = it.thumb ? '<img src="' + it.thumb + '" alt="" loading="lazy">' : '<span class="wz-r-ph" aria-hidden="true">' + (it.auto ? '↺' : '✎') + '</span>';
+    return '<button class="wz-rc" type="button" role="listitem" data-rkey="' + esc(it.key) + '" aria-label="' + esc(it.label + ' · ' + it.title) + '">' +
+      '<span class="wz-rth">' + img + '<i class="wz-rlb">' + esc(it.label) + '</i></span>' +
+      '<b>' + esc(clamp(it.title, 14)) + '</b><small>' + esc(when) + '</small></button>';
+  }).join('');
+}
+function applyDraftItem(it) {
+  if (!it) return;
+  state.memo = it.memo || '';
+  if (els.memoInput) els.memoInput.value = state.memo;
+  if (els.memoClear) els.memoClear.hidden = !state.memo;
+  state.mood = MOODS[it.mood] ? it.mood : state.mood;
+  state.moodCustom = it.moodCustom || '';
+  state.tone = it.tone || 'orig';
+  state.ratio = it.ratio || 'orig';
+  state.sharp = it.sharp !== false;
+  state.onlyMe = !!it.onlyMe;
+  state.subFont = it.subFont || AD_DEFAULT.subFont;
+  state.subStyle = it.subStyle || AD_DEFAULT.subStyle;
+  state.subPos = it.subPos || AD_DEFAULT.subPos;
+  state.frameStyle = it.frameStyle || 'orig';
+  state.badge = it.badge || 'none';
+  state.badgeText = it.badgeText || '';
+  state.vis = (it.vis === 'public' || it.vis === 'except') ? it.vis : 'family';
+  state.channel = (it.channel === 'reels') ? 'reels' : 'youtube';
+  state.music = (it.music === 'suno' || it.music === 'original') ? it.music : 'auto';
+  const pm = (it.priv && it.priv !== 'off') ? it.priv : 'original';
+  state.priv = { on: !!(it.priv && it.priv !== 'off'), mode: (pm === 'blur' || pm === 'sticker' || pm === 'mosaic') ? pm : 'original' };
+  if (it.title) {
+    state.custom = true; state.customTitle = it.title;
+    if (els.customTitle) els.customTitle.value = it.title;
+    if (els.customWrap) els.customWrap.hidden = false;
+    if (els.toggleCustom) els.toggleCustom.textContent = '추천 제목으로';
+  } else {
+    state.custom = false; state.customTitle = '';
+  }
+  state.seen = 0; state.sel = 0; state.titleOpen = false;
+  renderEdit({ keepSelection: true });
+  syncMoodUi(); applyPreviewStyle(); applyPriv(); applyFrameFx(); layoutShield();
+  goStep(2, { scroll: false });
+  setRpTab('title');
+  toast('임시 저장을 불러왔어요');
+  scheduleAutoDraft();
+}
+(function initRecentStrip() {
+  const strip = document.getElementById('wzRecentStrip');
+  if (!strip) return;
+  strip.addEventListener('click', (e) => {
+    const b = e.target.closest('.wz-rc'); if (!b) return;
+    const key = b.getAttribute('data-rkey');
+    if (key === 'auto') { const d = loadAutoDraft(); if (d) { applyAutoDraft(d); toast('이전 작업을 이어서 불러왔어요'); } return; }
+    const it = state.log.find((x) => x && x.id === key);
+    if (it) applyDraftItem(it);
+  });
+})();
 
 function openDrawer() {
   renderLog();
@@ -4131,12 +4341,12 @@ function renderWizard() {
   layoutFx();
   const real = state.media.kind === 'video' || state.media.kind === 'image';
   if (els.wzMid) els.wzMid.innerHTML = step === 1 ? '1 <i>/</i> 2' : '2 <i>/</i> 2 <i>·</i> 완성!';
-  if (els.wzUploadTx) els.wzUploadTx.textContent = real ? '다른 영상' : '내 영상 올리기';
+  if (els.wzUploadTx) els.wzUploadTx.textContent = real ? '다른 영상·사진 올리기' : '내 영상·사진 올리기';
   if (els.wzRight) {
     /* clipko15 · 상단 우측은 📲 앱 설치 필이 차지 — '영상 올리기' 텍스트 링크 없음 (#52182) */
     els.wzRight.hidden = true;
   }
-  if (els.wzBack) els.wzBack.setAttribute('aria-label', step === 2 ? '분위기 다시 고르기' : '내 영상 올리기');
+  if (els.wzBack) els.wzBack.setAttribute('aria-label', step === 2 ? '영상·메모 다시 고르기' : '내 영상 올리기');
   if (els.wzSteps) $$('.wz-stp', els.wzSteps).forEach((el) => {
     const k = Number(el.dataset.stp);
     el.classList.toggle('on', (step === 1 && k === 1) || (step === 2 && k === 2));
@@ -4150,6 +4360,7 @@ function renderWizard() {
   updateInstallUi();
   updateDemoSoundUi();
   renderWizChips();
+  renderRecentStrip();
 }
 function renderWizChips() {
   if (!els.wzChipL || !els.wzChipR) return;
@@ -4314,8 +4525,9 @@ if (els.wzDraftBtn) els.wzDraftBtn.addEventListener('click', () => {
   if (prev) state.log = state.log.filter((it) => it.kind !== 'draft');
   addLog({
     id: id, kind: 'draft', ts: Date.now(), title: currentTitle(), caption: cap.full,
-    vis: state.vis, channel: state.channel, music: state.music, mood: state.mood,
+    vis: state.vis, channel: state.channel, music: state.music, mood: state.mood, moodCustom: state.moodCustom,
     priv: state.priv.on ? state.priv.mode : 'off', onlyMe: !!state.onlyMe, ratio: state.ratio, tone: state.tone, sharp: !!state.sharp,
+    subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText,
     memo: state.memo.trim(), mediaName: m.kind === 'sample' ? 'sample-snow' : m.name,
     dur: m.dur, w: m.w || null, h: m.h || null, size: m.size || null, thumb: captureThumb()
   });
@@ -4449,7 +4661,7 @@ if (els.pcQuick) els.pcQuick.addEventListener('click', (e) => {
 /* ───────────────────────── clipko16 · 3중 새로고침 방지 + 자동 임시저장 (#52836 · #52861) ───────────────────────── */
 const AUTODRAFT_KEY = 'clipko.autodraft.v1';
 const AUTODRAFT_ID = '__autodraft__';
-const AD_DEFAULT = { memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, vis: state.vis, channel: state.channel, music: state.music, priv: { on: state.priv.on, mode: state.priv.mode }, rpTab: state.rpTab };
+const AD_DEFAULT = { memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, titleOpen: false, subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, vis: state.vis, channel: state.channel, music: state.music, priv: { on: state.priv.on, mode: state.priv.mode }, rpTab: state.rpTab };
 let autoDraftTimer = null, dirtyEdits = false, shownAutoDraft = null;
 
 function hasRealMedia() { return state.media.kind === 'video' || state.media.kind === 'image'; }
@@ -4467,7 +4679,7 @@ function snapshotDraft() {
   return {
     v: 1, ts: Date.now(), step: state.step, mode: state.mode,
     memo: state.memo, mood: state.mood, moodCustom: state.moodCustom,
-    custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen,
+    custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, titleOpen: !!state.titleOpen,
     subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
     ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe,
     frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, rpTab: state.rpTab,
@@ -4482,6 +4694,7 @@ function snapshotDraft() {
 }
 function saveAutoDraftNow() {
   const snap = snapshotDraft();
+  try { snap.thumb = captureThumb() || ''; } catch (e) { snap.thumb = ''; }
   try { localStorage.setItem(AUTODRAFT_KEY, JSON.stringify(snap)); } catch (e) {}
   const m = state.media;
   if ((m.kind === 'video' || m.kind === 'image') && m.file) {
@@ -4531,6 +4744,7 @@ async function applyAutoDraft(d) {
   state.customTitle = d.customTitle || '';
   state.sel = d.sel || 0;
   state.seen = d.seen || 0;
+  state.titleOpen = !!d.titleOpen;
   state.subFont = d.subFont || AD_DEFAULT.subFont;
   state.subStyle = d.subStyle || AD_DEFAULT.subStyle;
   state.subPos = d.subPos || AD_DEFAULT.subPos;
@@ -4652,10 +4866,11 @@ setRpTab(state.rpTab || 'mood');
 applyFrameFx();
 applyCloudState();
 initAutoDraftRestore();
+renderRecentStrip();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko16').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko17').catch(() => {});
   });
 }
 })();

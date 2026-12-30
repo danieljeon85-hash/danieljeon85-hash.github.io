@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz21" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz22" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz21">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz21">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz22">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz22">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -31,9 +31,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz21">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz21">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz21">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz22">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz22">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz22">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1462,6 +1462,75 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
 .adraft-new{flex:none;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.86);font-size:11.5px;font-weight:750;white-space:nowrap;}
 @media (min-width:1024px){ .adraft{top:calc(76px + env(safe-area-inset-top));} }
 </style>
+<style id="biz22">
+/* ══════════ clipkobiz22 · 히어로 2-CTA 동급 업그레이드 + 자동 발행 3단계 가이드 + ↺ 다시 보기 코너 필 (#52917 · #52897) ══════════ */
+
+/* ↺ 다시 보기 — 중앙 대신 프레임 우하단 코너 필 */
+.demo-replay{left:auto;top:auto;right:10px;bottom:10px;transform:none;height:32px;padding:0 12px 0 10px;gap:4px;border-radius:999px;background:rgba(15,23,42,.78);font-size:12px;font-weight:800;letter-spacing:-.02em;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.demo-replay:active{transform:scale(.95);}
+.demo-replay span{font-size:12.5px;line-height:1;}
+/* 쇼릴 종료 후 ↺ 다시 보기가 뜨면 우하단 안전 칩(예시 쇼릴·소리)은 잠시 숨겨 겹침 0 */
+.video-card:has(#pvReplay:not([hidden])) .shot-safe{display:none !important;}
+
+@media (max-width:1023px){
+  .land-cta{margin-top:16px;}
+  .land-main,.land-ai{width:100%;display:flex;align-items:center;gap:11px;padding:0 16px;text-align:left;letter-spacing:-.03em;}
+  .land-main{height:66px;border-radius:18px;border:0;color:#fff;font-size:inherit;background:linear-gradient(135deg,#FF8759 0%,#FF6E3E 100%);box-shadow:0 18px 30px -14px rgba(255,122,77,.9);justify-content:flex-start;}
+  .land-main svg{width:17px;height:17px;}
+  .land-ai{height:66px;margin-top:10px;border-radius:18px;border:0;background:#1E293B;color:#fff;box-shadow:0 18px 30px -18px rgba(15,23,42,.75);font-size:inherit;justify-content:flex-start;}
+  .land-bico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1;}
+  .land-main .land-bico{background:rgba(255,255,255,.2);}
+  .land-main .land-bico svg{width:18px;height:18px;}
+  .land-ai .land-bico{background:rgba(255,255,255,.12);color:#FFB08E;font-size:15px;}
+  .land-btx{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .land-btx b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;}
+  .land-btx small{display:block;font-size:11.5px;font-weight:650;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;}
+  .land-main .land-btx small{color:rgba(255,255,255,.88);}
+  .land-ai .land-btx small{color:rgba(226,232,240,.74);}
+  .land-auto{margin-top:11px;width:100%;min-height:46px;border-radius:14px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;gap:8px;padding:7px 13px;text-align:left;box-shadow:0 10px 18px -16px rgba(15,23,42,.45);}
+  .land-auto-ic{flex:none;font-size:14px;color:#FF7A4D;line-height:1;}
+  .land-auto-tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .land-auto-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.025em;color:#1E293B;white-space:nowrap;}
+  .land-auto-tx small{display:block;font-size:10.5px;font-weight:700;letter-spacing:-.01em;color:#E85E32;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .land-auto-tx small[hidden]{display:none !important;}
+  .land-auto-arr{margin-left:auto;font-size:14px;font-weight:800;color:#94A3B8;flex:none;}
+  .land-auto:active{background:#F8FAFC;}
+  .land-chs{margin-top:18px;}
+  .land-main-sub{display:none !important;}
+}
+
+/* 자동 발행 3단계 가이드 모달 / 바텀시트 */
+.ag-modal{width:min(520px,100%);}
+.ag-steps{display:flex;align-items:center;gap:5px;margin-top:16px;}
+.ag-stp{flex:1;display:flex;align-items:center;gap:5px;height:40px;padding:0 6px;border-radius:12px;border:1px solid #E5E7EB;background:#fff;color:#6B7280;font-size:11.5px;font-weight:750;letter-spacing:-.025em;white-space:nowrap;justify-content:center;min-width:0;}
+.ag-stp i{width:19px;height:19px;border-radius:50%;background:#EEF0F3;color:#6B7280;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;flex:none;}
+.ag-stp.on{border-color:#FF7A4D;background:#FFF6F1;color:#E85E32;}
+.ag-stp.on i{background:#FF7A4D;color:#fff;}
+.ag-stp.done i{background:#FFE4D8;color:#E85E32;}
+.ag-steps em{font-style:normal;color:#CBD5E1;font-size:11px;font-weight:800;flex:none;}
+.ag-pane{display:none;margin-top:16px;}
+.ag-pane.on{display:block;}
+.ag-q{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#111827;}
+.ag-s{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em;}
+.ag-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.ag-chip{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E5E7EB;background:#fff;color:#4B5563;font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.ag-chip.on{border-color:#FF7A4D;background:#FFF1EB;color:#E85E32;font-weight:800;}
+.ag-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;}
+.ag-day{height:40px;border-radius:12px;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;font-size:12.5px;font-weight:800;}
+.ag-day.on{border-color:#FF7A4D;background:#FFF1EB;color:#E85E32;}
+.ag-honest{display:flex;align-items:flex-start;gap:6px;margin:16px 0 0;padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:11px;font-weight:650;line-height:1.5;color:#64748B;letter-spacing:-.01em;}
+.ag-honest svg{flex:none;margin-top:2px;color:#94A3B8;}
+.ag-actions{justify-content:space-between;gap:8px;}
+.ag-actions .btn{flex:1;min-width:0;}
+.ag-summary{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFF6F1;border:1px solid #FFD3BF;}
+.ag-summary b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#1E293B;}
+.ag-summary small{display:block;margin-top:3px;font-size:11px;font-weight:650;color:#64748B;letter-spacing:-.01em;line-height:1.5;}
+@media (max-width:1023px){
+  #autoGuideModal{align-items:flex-end;padding:0;}
+  #autoGuideModal .ag-modal{width:100%;max-width:none;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88dvh;animation:agslide .22s ease-out;}
+}
+@keyframes agslide{from{transform:translateY(26px);opacity:.5;}to{transform:none;opacity:1;}}
+</style>
 </head>
 <body style="background:#FFFBF8" data-view="land" data-step="1">
 
@@ -1476,7 +1545,7 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz21" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz22" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -1534,7 +1603,7 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
     <!-- LEFT · 무베젤 라운드 라이브 미리보기 카드 -->
     <div class="video-card" id="preview">
       <img id="pvMedia" src="assets/hero-winter-latte.jpg" alt="겨울 아침 햇살 드는 미니멀 카페 테이블 위 따뜻한 라떼 한 잔" width="1152" height="864" hidden>
-      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz21" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz21" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
+      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz22" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz22" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
       <video id="pvVideo" hidden playsinline muted loop preload="metadata"></video>
       <div class="vc-shade"></div>
       <span class="pv-brand" id="pvBrand" data-pos="br" hidden><i></i><span id="pvBrandTx"></span></span>
@@ -1615,9 +1684,9 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
 
   <!-- ══════════ 모바일 랜딩 · A안 02 : 단 하나의 주 CTA + AI 제작 + 5채널 스트립 ══════════ -->
   <div class="wz-only land-cta" id="landCta">
-    <button class="land-main" id="landUpload" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span id="landMainTx">무료로 내 영상 만들기</span></button>
-    <p class="land-main-sub" id="landMainSub">첫 1회는 카드 없이 바로 체험</p>
-    <div class="land-or"><span>또는</span><button class="land-ai" id="landAi" type="button"><i aria-hidden="true">✦</i> AI 제작</button></div>
+    <button class="land-main" id="landUpload" type="button"><span class="land-bico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span><span class="land-btx"><b id="landMainTx">내 영상으로 만들기</b><small id="landMainSub">폰 영상 올리면 1분 완성</small></span></button>
+    <button class="land-ai" id="landAi" type="button"><span class="land-bico" aria-hidden="true">✦</span><span class="land-btx"><b>영상 없이 AI로 제작</b><small>사진·한 줄만으로 자동 생성</small></span></button>
+    <button class="land-auto" id="landAutoGuide" type="button" aria-haspopup="dialog" aria-controls="autoGuideModal"><span class="land-auto-ic" aria-hidden="true">⏱</span><span class="land-auto-tx"><b>자동 발행 세팅 · 3단계 가이드</b><small id="landAutoSub" hidden></small></span><span class="land-auto-arr" aria-hidden="true">→</span></button>
     <div class="land-chs" aria-label="5채널">
     <span class="lchi"><i class="pic lchi-pic ig" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><b>인스타</b></span>
     <span class="lchi"><i class="pic lchi-pic yt" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i><b>유튜브</b></span>
@@ -1864,7 +1933,7 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz21" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz22" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -2212,6 +2281,70 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
   </div>
 </div>
 
+<!-- clipkobiz22 · 자동 발행 세팅 3단계 가이드 시트 (#52917) -->
+<div class="modal-back" id="autoGuideModal" hidden>
+  <div class="modal ag-modal" role="dialog" aria-modal="true" aria-labelledby="agTitle">
+    <div class="modal-head">
+      <div><div class="modal-kicker">Auto publish setup</div><h3 id="agTitle">자동 발행 세팅 · 3단계 가이드</h3></div>
+      <button class="modal-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="ag-steps" role="tablist" aria-label="자동 발행 세팅 단계">
+      <button class="ag-stp on" type="button" role="tab" aria-selected="true" data-ag="1"><i>1</i><span>채널 선택</span></button>
+      <em aria-hidden="true">→</em>
+      <button class="ag-stp" type="button" role="tab" aria-selected="false" data-ag="2"><i>2</i><span>주간 일정</span></button>
+      <em aria-hidden="true">→</em>
+      <button class="ag-stp" type="button" role="tab" aria-selected="false" data-ag="3"><i>3</i><span>말투·컨셉</span></button>
+    </div>
+    <div class="ag-body">
+      <section class="ag-pane on" data-agp="1">
+        <b class="ag-q">① 어디에 자동 발행할까요?</b>
+        <p class="ag-s">한 곳 이상 고르면 무료 · 여러 곳 동시 발행</p>
+        <div class="ag-chips" id="agChannels" role="group" aria-label="발행 채널">
+          <button class="ag-chip on" type="button" data-ach="ig" aria-pressed="true">인스타 릴스</button>
+          <button class="ag-chip on" type="button" data-ach="yt" aria-pressed="true">유튜브 쇼츠</button>
+          <button class="ag-chip" type="button" data-ach="tt" aria-pressed="false">틱톡</button>
+          <button class="ag-chip" type="button" data-ach="nv" aria-pressed="false">네이버 블로그</button>
+          <button class="ag-chip" type="button" data-ach="dg" aria-pressed="false">당근 동네소식</button>
+        </div>
+      </section>
+      <section class="ag-pane" data-agp="2">
+        <b class="ag-q">② 얼마나 자주 올릴까요?</b>
+        <p class="ag-s">요일까지 정하면 그날에 맞춰 준비돼요</p>
+        <div class="ag-chips" id="agFreq" role="group" aria-label="주간 횟수">
+          <button class="ag-chip" type="button" data-afreq="1" aria-pressed="false">주 1회</button>
+          <button class="ag-chip on" type="button" data-afreq="3" aria-pressed="true">주 3회</button>
+          <button class="ag-chip" type="button" data-afreq="5" aria-pressed="false">매일</button>
+        </div>
+        <div class="ag-days" id="agDays" role="group" aria-label="발행 요일">
+          <button class="ag-day on" type="button" data-aday="월" aria-pressed="true">월</button>
+          <button class="ag-day" type="button" data-aday="화" aria-pressed="false">화</button>
+          <button class="ag-day on" type="button" data-aday="수" aria-pressed="true">수</button>
+          <button class="ag-day" type="button" data-aday="목" aria-pressed="false">목</button>
+          <button class="ag-day on" type="button" data-aday="금" aria-pressed="true">금</button>
+          <button class="ag-day" type="button" data-aday="토" aria-pressed="false">토</button>
+          <button class="ag-day" type="button" data-aday="일" aria-pressed="false">일</button>
+        </div>
+      </section>
+      <section class="ag-pane" data-agp="3">
+        <b class="ag-q">③ 우리 가게 말투·컨셉은?</b>
+        <p class="ag-s">한 번 고르면 모든 글에 같은 목소리가 나와요</p>
+        <div class="ag-chips" id="agTone" role="group" aria-label="말투·컨셉">
+          <button class="ag-chip on" type="button" data-atone="warm" aria-pressed="true">다정하게 · 동네 이웃 톤</button>
+          <button class="ag-chip" type="button" data-atone="polite" aria-pressed="false">정중하게 · 매장 소식</button>
+          <button class="ag-chip" type="button" data-atone="bright" aria-pressed="false">발랄하게 · 요즘 핫한 말투</button>
+          <button class="ag-chip" type="button" data-atone="expert" aria-pressed="false">전문가답게 · 재료·배경 강조</button>
+        </div>
+      </section>
+      <div class="ag-summary" id="agSummary" hidden></div>
+    </div>
+    <p class="ag-honest"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.2"/></svg><span>실제 자동 발행 연동은 2단계 오픈 예정 — 지금은 세팅만 미리 저장해 둘게요.</span></p>
+    <div class="modal-actions ag-actions">
+      <button type="button" class="btn btn-ghost btn-mid2" id="agPrev">이전</button>
+      <button type="button" class="btn btn-apricot btn-mid2" id="agNext">다음 단계 →</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ INSTALL MODAL ══════════ -->
 <div class="modal-back" id="installModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
@@ -2298,7 +2431,7 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230biz21"></script>
+<script src="cloud.js?v=20261230biz22"></script>
 <script>
 (function () {
   'use strict';
@@ -4076,8 +4209,8 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
   function updateLandCta() {
     var used = isUsed();
     var tx = $('#landMainTx'), sub = $('#landMainSub');
-    if (tx) tx.textContent = used ? '새 영상 만들기' : '무료로 내 영상 만들기';
-    if (sub) sub.hidden = used;
+    if (tx) tx.textContent = used ? '새 영상으로 만들기' : '내 영상으로 만들기';
+    if (sub) { sub.textContent = '폰 영상 올리면 1분 완성'; sub.hidden = false; }
   }
   function markUsed() {
     try { if (localStorage.getItem(LS_USED) !== '1') localStorage.setItem(LS_USED, '1'); } catch (e) {}
@@ -4521,6 +4654,114 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
     if (landUpload) landUpload.addEventListener('click', function () { fileInput.click(); });
     var landAi = $('#landAi');
     if (landAi) landAi.addEventListener('click', function () { setTab('ai'); setView('studio'); goStep(1); try { window.scrollTo(0, 0); } catch (e) {} });
+
+    /* ───────── clipkobiz22 · 자동 발행 세팅 3단계 가이드 (#52917) ───────── */
+    var LS_AUTO = 'clipkoBiz.autoPlan.v1';
+    var AG_CH = { ig: '인스타', yt: '유튜브', tt: '틱톡', nv: '블로그', dg: '당근' };
+    var AG_TONE = { warm: '다정하게', polite: '정중하게', bright: '발랄하게', expert: '전문가답게' };
+    var agStep = 1;
+    var agModal = $('#autoGuideModal');
+    function agRead() {
+      var ch = $$('#agChannels .ag-chip.on').map(function (b) { return b.dataset.ach; });
+      var fq = $('#agFreq .ag-chip.on');
+      var freq = fq ? (Number(fq.dataset.afreq) || 3) : 3;
+      var days = $$('#agDays .ag-day.on').map(function (b) { return b.dataset.aday; });
+      var tn = $('#agTone .ag-chip.on');
+      var tone = tn ? tn.dataset.atone : 'warm';
+      return { channels: ch, freq: freq, days: days, tone: tone || 'warm' };
+    }
+    function agSummaryText(p) {
+      var chs = (p.channels || []).map(function (c) { return AG_CH[c] || c; }).join('·') || '채널 미선택';
+      var fr = p.freq === 5 ? '매일' : (p.freq === 1 ? '주 1회' : '주 ' + p.freq + '회');
+      var ds = (p.days || []).join('·');
+      return fr + (ds ? ' (' + ds + ')' : '') + ' · ' + chs + ' · ' + (AG_TONE[p.tone] || '다정하게');
+    }
+    function agShowSummary(p) {
+      var box = $('#agSummary'); if (!box) return;
+      box.hidden = false;
+      box.innerHTML = '<b>세팅 요약 · ' + esc(agSummaryText(p)) + '</b><small>이 세팅은 이 기기에만 저장돼요. 2단계 오픈 때 이 설정 그대로 자동 발행이 연결돼요.</small>';
+    }
+    function agRender() {
+      $$('.ag-stp', agModal).forEach(function (b) {
+        var k = Number(b.dataset.ag);
+        b.classList.toggle('on', k === agStep);
+        b.classList.toggle('done', k < agStep);
+        b.setAttribute('aria-selected', k === agStep ? 'true' : 'false');
+      });
+      $$('.ag-pane', agModal).forEach(function (p) { p.classList.toggle('on', Number(p.dataset.agp) === agStep); });
+      var prev = $('#agPrev'), next = $('#agNext'), sum = $('#agSummary');
+      if (prev) prev.hidden = agStep === 1;
+      if (next) next.textContent = agStep < 3 ? '다음 단계 →' : '세팅 저장 ✓';
+      if (sum) sum.hidden = agStep !== 3;
+      if (sum && agStep === 3) agShowSummary(agRead());
+    }
+    function agOpen() {
+      if (!agModal) return;
+      try {
+        var saved = JSON.parse(localStorage.getItem(LS_AUTO) || 'null');
+        if (saved && typeof saved === 'object') {
+          if (Array.isArray(saved.channels)) $$('#agChannels .ag-chip').forEach(function (b) { agSetOn(b, saved.channels.indexOf(b.dataset.ach) !== -1); });
+          if (saved.freq) $$('#agFreq .ag-chip').forEach(function (b) { agSetOn(b, Number(b.dataset.afreq) === Number(saved.freq)); });
+          if (Array.isArray(saved.days) && saved.days.length) $$('#agDays .ag-day').forEach(function (b) { agSetOn(b, saved.days.indexOf(b.dataset.aday) !== -1); });
+          if (saved.tone) $$('#agTone .ag-chip').forEach(function (b) { agSetOn(b, b.dataset.atone === saved.tone); });
+        }
+      } catch (e) {}
+      agStep = 1;
+      agRender();
+      openModal(agModal);
+    }
+    function agSetOn(b, on) { b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    function agRefreshCta() {
+      var sub = $('#landAutoSub');
+      if (!sub) return;
+      try {
+        var saved = JSON.parse(localStorage.getItem(LS_AUTO) || 'null');
+        if (saved && saved.freq) { sub.textContent = '저장됨 · ' + agSummaryText(saved); sub.hidden = false; }
+        else sub.hidden = true;
+      } catch (e) { sub.hidden = true; }
+    }
+    var landAuto = $('#landAutoGuide');
+    if (landAuto) landAuto.addEventListener('click', agOpen);
+    if (agModal) {
+      agModal.addEventListener('click', function (e) {
+        var stp = e.target.closest('.ag-stp');
+        if (stp) { agStep = Number(stp.dataset.ag) || 1; agRender(); return; }
+        var chip = e.target.closest('.ag-chip, .ag-day');
+        if (chip) {
+          if (chip.closest('#agChannels')) {
+            /* 최소 1개 채널은 켜져 있게 */
+            var onNow = $$('#agChannels .ag-chip.on');
+            if (chip.classList.contains('on') && onNow.length <= 1) { toast('채널을 하나 이상 골라 주세요'); return; }
+            agSetOn(chip, !chip.classList.contains('on'));
+          } else if (chip.closest('#agFreq')) {
+            $$('#agFreq .ag-chip').forEach(function (b) { agSetOn(b, b === chip); });
+            var f = Number(chip.dataset.afreq) || 3;
+            var days = $$('#agDays .ag-day');
+            var want = f === 5 ? 7 : f;
+            var curOn = $$('#agDays .ag-day.on');
+            if (curOn.length > want) { curOn.forEach(function (b, i) { if (i >= want) agSetOn(b, false); }); }
+            else if (curOn.length < want) { days.forEach(function (b) { if (curOn.length < want && !b.classList.contains('on')) agSetOn(b, true); }); }
+          } else if (chip.closest('#agDays')) {
+            agSetOn(chip, !chip.classList.contains('on'));
+          } else if (chip.closest('#agTone')) {
+            $$('#agTone .ag-chip').forEach(function (b) { agSetOn(b, b === chip); });
+          }
+          if (agStep === 3) agShowSummary(agRead());
+          return;
+        }
+        if (e.target.closest('#agPrev')) { if (agStep > 1) { agStep--; agRender(); } return; }
+        if (e.target.closest('#agNext')) {
+          if (agStep < 3) { agStep++; agRender(); return; }
+          var plan = agRead();
+          plan.ts = Date.now();
+          try { localStorage.setItem(LS_AUTO, JSON.stringify(plan)); } catch (err) {}
+          agRefreshCta();
+          toast('자동 발행 세팅을 저장했어요 · 연동은 2단계 오픈 예정');
+          closeModal(agModal);
+        }
+      });
+    }
+    agRefreshCta();
     var bzHome = $('#bzHome');
     if (bzHome) bzHome.addEventListener('click', function () { goLandTop(); });
     var bzExample = $('#bzExample');
@@ -4940,7 +5181,7 @@ body[data-tab="ai"] .hero,body[data-tab="ai"] #panelAI,body[data-tab="ai"] #bzSt
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz21').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz22').catch(function () {});
     });
   }
 })();
