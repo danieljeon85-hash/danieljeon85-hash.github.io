@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko17" style="background:#FFFBF8">
+<html lang="ko" data-build="20261231-clipko18" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko17">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko17">
+<link rel="manifest" href="manifest.webmanifest?v=20261231clipko18">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261231clipko18">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko17">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko17">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko17">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261231clipko18">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261231clipko18">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261231clipko18">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -1377,6 +1377,60 @@ body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;
   #wzTitleSlot .custom-wrap{margin-top:8px;}
 }
 </style>
+<style id="v18">
+/* ══════════ clipko18 · 쇼릴 종료 중앙 ▶ 숨김 · 라이브 자막 겹침 제거 · iOS 관성 스크롤 (#53260 · #53266 · IMG_6871) ══════════ */
+
+/* 1) 예시 쇼릴 종료(↺ 다시 보기) 상태 — 중앙 ▶ 재생 버튼 숨김 (엔딩 Clipko. 로고 가림 0) */
+#playBtn[hidden]{display:none !important;}
+
+/* 2) 라이브 자막 — 베이크된 자막·엔딩 카드가 있는 예시 쇼릴 위에서는 숨기고,
+      내 미디어 업로드 또는 제목 선택·직접 입력(Step 2) 때만 표시 */
+body[data-step="2"] .frame.demo:not(.live-sub) .sub-ov{display:none !important;}
+body[data-step="2"] .frame.demo:not(.live-sub)::after{content:none !important;}
+body[data-step="2"] .frame.demo.live-sub .sub-ov{display:flex !important;}
+body[data-step="2"] .frame.demo.live-sub #subOv{z-index:2;}
+/* 좌우 16px 안쪽 여백 — 화면 가장자리 잘림 0 */
+#subOv{padding:0 16px;box-sizing:border-box;}
+#subOv .sub-text{max-width:100%;overflow-wrap:anywhere;}
+@media (max-width:1023px){
+  body[data-step="2"] #stageEdit > .frame#frame > #subOv{
+    left:var(--mb-l,0px); right:var(--mb-r,0px);
+    max-width:none; padding:0 16px;
+  }
+}
+
+/* 3) iOS·Android 네이티브 관성 스크롤 — v16 가드의 overscroll-behavior-y:none(고무줄 탄력 제거)을 contain으로 되돌림 */
+html{overscroll-behavior-y:contain !important;}
+body[data-step="2"],body[data-mode="ai"]{overscroll-behavior-y:contain !important;}
+.rp-pane,.lsheet,.drawer-list,.stage,.pc-side,.pc-pbody,
+body[data-step="2"] #stageEdit,body[data-step="2"] #wzStep2,
+body[data-mode="ai"] #stageAi,body[data-mode="ai"] #aiPanel,body[data-mode="ai"] #editPanel{
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  overscroll-behavior-y:contain !important;
+}
+
+/* 4) clipko18 · 자동 임시저장 복원 카드 (#53415 · IMG_6874) — 떠있는 오버레이(영상 가림·상단 0px 밀착) 대신
+      Step 1 흐름 안의 라운드 카드 · 위아래 여유 8px/12px · 파일명(말줄임) + 시각(고정) 2줄 위계 */
+.adraft{position:static;left:auto;top:auto;transform:none;width:100%;max-width:none;margin:8px 0 12px;padding:12px 14px;border-radius:18px;display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;background:#fff;border:1px solid #FFD9CB;box-shadow:0 14px 28px -22px rgba(180,80,30,.55);color:#111827;opacity:0;pointer-events:none;transition:opacity .2s ease;box-sizing:border-box;}
+.adraft.on{opacity:1;transform:none;pointer-events:auto;}
+.adraft-top{display:flex;align-items:center;gap:10px;min-width:0;}
+.adraft-ic{width:32px;height:32px;border-radius:11px;background:#FFF1EB;color:#E85E32;font-size:15px;font-weight:800;flex:none;}
+.adraft-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.adraft-tx b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-meta{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;font-weight:650;color:#64748B;letter-spacing:-.01em;line-height:1.25;}
+.adraft-meta .adraft-name{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.adraft-meta i{font-style:normal;color:#CBD5E1;flex:none;}
+.adraft-meta i[hidden]{display:none !important;}
+.adraft-meta .adraft-time{flex:none;white-space:nowrap;color:#94A3B8;}
+.adraft-acts{display:flex;gap:7px;}
+.adraft-go{flex:1 1 auto;min-width:0;height:42px;border-radius:13px;padding:0 12px;border:0;background:#FF7A4D;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;}
+.adraft-new{flex:none;height:42px;padding:0 14px;border-radius:13px;border:1.5px solid #E2E8F0;background:#fff;color:#475569;font-size:13px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.adraft-go:active{background:#F06A3D;}
+.adraft-new:active{background:#F8FAFC;}
+body[data-step="2"] #autoDraftBar{display:none !important;}
+@media (min-width:1024px){ .adraft{margin:10px 0 14px;} }
+</style>
 </head>
 <body data-mode="edit" data-step="1" data-layout="mobile" style="background:#FFFBF8">
 
@@ -1392,7 +1446,7 @@ body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko17" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261231clipko18" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -1530,6 +1584,20 @@ body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;
               <div class="load-bar"><i id="loadFill"></i></div>
               <span class="load-pct" id="loadPct">0%</span>
             </div>
+          </div>
+        </div>
+        <!-- clipko18 · 자동 임시저장 복원 카드 (#52836 · #53415) — Step 1 흐름 안의 라운드 카드(영상 가림 0, 최근 작업과 중복 0) -->
+        <div class="adraft" id="autoDraftBar" hidden role="status" aria-live="polite">
+          <div class="adraft-top">
+            <span class="adraft-ic" aria-hidden="true">↺</span>
+            <span class="adraft-tx">
+              <b>이전 작업이 남아 있어요</b>
+              <span class="adraft-meta"><span class="adraft-name" id="autoDraftName"></span><i id="autoDraftDot" aria-hidden="true">·</i><span class="adraft-time" id="autoDraftWhen"></span></span>
+            </span>
+          </div>
+          <div class="adraft-acts">
+            <button class="adraft-go" id="autoDraftGo" type="button">이전 작업 이어서 하기</button>
+            <button class="adraft-new" id="autoDraftNew" type="button">새로 시작</button>
           </div>
         </div>
         <!-- #51929 · STEP 1 영상 바로 아래 선명한 내 영상 올리기 버튼 -->
@@ -1928,7 +1996,7 @@ body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko17" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261231clipko18" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -2073,17 +2141,9 @@ body[data-step="2"] .demo-replay{right:calc(var(--mb-r,0px) + 10px);bottom:10px;
   <p class="wz-powered">Powered by <b>Daniel's Studio</b></p>
 </div>
 
-<!-- clipko16 · 자동 임시저장 복원 바 (#52836) -->
-<div class="adraft" id="autoDraftBar" hidden role="status" aria-live="polite">
-  <span class="adraft-ic" aria-hidden="true">↺</span>
-  <span class="adraft-tx"><b>이전 작업이 남아 있어요</b><small id="autoDraftWhen"></small></span>
-  <button class="adraft-go" id="autoDraftGo" type="button">이전 작업 이어서 하기</button>
-  <button class="adraft-new" id="autoDraftNew" type="button">새로 시작</button>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko17"></script>
+<script src="cloud.js?v=20261231clipko18"></script>
 <script>
 (function(){
 'use strict';
@@ -2288,6 +2348,7 @@ const state = {
   titleOpen: false,
   custom: false,
   customTitle: '',
+  titleTouched: false, /* clipko18 · 사용자가 제목을 직접 고르거나 입력했을 때만 라이브 자막 표시 */
   media: { kind: 'demo', name: 'demo-showreel', dur: 11, url: null },
   demoSound: false,
   moodCustom: '',
@@ -2299,7 +2360,7 @@ const state = {
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
-const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko17';
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261231clipko18';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -2439,7 +2500,7 @@ const els = {
   modalBack: $('#modalBack'), modalOk: $('#modalOk'), modalCancel: $('#modalCancel'),
   drawerBack: $('#drawerBack'), drawerList: $('#drawerList'), drawerClose: $('#drawerClose'), drawerCount: $('#drawerCount'), clearAll: $('#clearAll'),
   logBtn: $('#logBtn'), logCount: $('#logCount'), toast: $('#toast'),
-  autoDraftBar: $('#autoDraftBar'), autoDraftWhen: $('#autoDraftWhen'), autoDraftGo: $('#autoDraftGo'), autoDraftNew: $('#autoDraftNew'),
+  autoDraftBar: $('#autoDraftBar'), autoDraftWhen: $('#autoDraftWhen'), autoDraftGo: $('#autoDraftGo'), autoDraftNew: $('#autoDraftNew'), autoDraftName: $('#autoDraftName'), autoDraftDot: $('#autoDraftDot'),
   wzTop: $('#wzTop'), wzBack: $('#wzBack'), wzMid: $('#wzMid'), wzRight: $('#wzRight'), wzSteps: $('#wzSteps'),
   wzStep1: $('#wzStep1'), wzStep2: $('#wzStep2'), wzMoods: $('#wzMoods'), wzDetailsBtn: $('#wzDetailsBtn'), wzDetails: $('#wzDetails'),
   wzNext: $('#wzNext'), wzCopyBtn: $('#wzCopyBtn'), wzFamBtn: $('#wzFamBtn'), wzShareBtn: $('#wzShareBtn'),
@@ -2607,6 +2668,12 @@ function currentTitle() {
   return state.titles[start + state.sel] || state.titles[start] || state.titles[0] || '우리집의 하루';
 }
 
+/* clipko18 · 라이브 자막 표시 조건 — 예시 쇼릴(베이크된 자막) 위에서는 제목을 직접 고르거나 입력했을 때만 보여줌 */
+function userTitlePicked() {
+  if (state.titleTouched) return true;
+  return !!(state.custom && String(state.customTitle || '').trim());
+}
+
 function isMobileTitleUi() { return layoutMode !== 'pc'; }
 
 function renderTitles() {
@@ -2660,6 +2727,7 @@ function regenTitlesCycle() {
   state.seen = (state.seen + 1) % Math.max(1, pc);
   state.sel = 0;
   state.custom = false;
+  state.titleTouched = true; /* clipko18 · ↻ 새 제목 추천 → 라이브 자막 표시 */
   state.titleOpen = false;
   renderEdit();
   const el = els.titleList;
@@ -2728,6 +2796,7 @@ function renderStageEdit() {
     try { els.video.volume = 1; } catch (e) {}
   }
   els.frame.classList.toggle('demo', isDemo);
+  els.frame.classList.toggle('live-sub', isDemo ? userTitlePicked() : true);
   updateDemoSoundUi();
   els.sampleTag.hidden = m.kind !== 'sample';
   els.durChip.textContent = m.kind === 'image' ? '사진' : (m.dur != null ? fmtDur(m.dur) : '영상');
@@ -2738,7 +2807,7 @@ function renderStageEdit() {
   if (m.kind !== 'sample' && !isDemo && m.size) subMeta += ' · ' + fmtMB(m.size);
   els.frameMeta.textContent = subMeta + ' · ' + VIS_LABEL[state.vis];
   els.resetSample.hidden = isDemo || m.kind === 'sample';
-  els.playBtn.hidden = !(m.kind === 'video' || isDemo);
+  els.playBtn.hidden = !(m.kind === 'video' || isDemo) || (isDemo && demoStopped);
   setPlayIcon(isVid && !els.video.paused && !els.video.ended);
 
   // music
@@ -2997,6 +3066,7 @@ els.titleList.addEventListener('click', (e) => {
   }
   state.sel = Number(row.dataset.i) || 0;
   state.custom = false;
+  state.titleTouched = true; /* clipko18 · 추천 제목 선택 → 라이브 자막 표시 */
   renderEdit({ keepSelection: true });
 });
 els.regenTitles.addEventListener('click', () => { regenTitlesCycle(); });
@@ -3020,6 +3090,7 @@ els.toggleCustom.addEventListener('click', () => {
 });
 els.customTitle.addEventListener('input', () => {
   state.customTitle = els.customTitle.value;
+  if (els.customTitle.value.trim()) state.titleTouched = true; /* clipko18 · 직접 입력 → 라이브 자막 표시 */
   renderStageEdit();
 });
 els.musicPills.addEventListener('click', (e) => {
@@ -3397,6 +3468,7 @@ els.frame.addEventListener('click', (e) => {
 });
 els.video.addEventListener('play', () => {
   setPlayIcon(true);
+  if ((state.media.kind === 'demo' || state.media.kind === 'video') && els.playBtn.hidden) els.playBtn.hidden = false; /* clipko18 · 재생 시작 → 중앙 ▶ 복원(재생 중엔 투명) */
   if (state.music !== 'original' && state.media.kind !== 'demo') { BGM.play(state.mood); }
   updateBgmUi();
 });
@@ -3474,6 +3546,7 @@ els.fileInput.addEventListener('change', () => {
 
 els.resetSample.addEventListener('click', () => {
   BGM.stop(); updateBgmUi();
+  state.titleTouched = false; /* clipko18 · 예시 쇼릴로 돌아가면 라이브 자막 숨김 */
   if (!state.memo.trim()) { state.memo = SAMPLE_MEMO; els.memoInput.value = SAMPLE_MEMO; els.memoClear.hidden = false; }
   state.detailOpen = false;
   setMedia({ kind: 'demo', name: 'demo-showreel', dur: 11, url: null });
@@ -3634,8 +3707,10 @@ function renderLog() {
 /* ───────────────────────── clipko17 · STEP 1 최근 작업 / 임시저장 썸네일 스트립 (#52872) ───────────────────────── */
 function recentWorkItems() {
   const out = [];
+  /* clipko18 · 복원 카드(#autoDraftBar)가 떠 있으면 같은 자동저장 항목을 최근 작업에 또 그리지 않음 — 이중 UI 0 (#53415) */
+  const barShowing = !!(els.autoDraftBar && !els.autoDraftBar.hidden);
   const ad = loadAutoDraft();
-  if (ad && ad.v) {
+  if (ad && ad.v && !barShowing) {
     out.push({
       key: 'auto', auto: true, ts: ad.ts || 0, label: '이어서 하기',
       title: (ad.custom && ad.customTitle) ? ad.customTitle : ((ad.memo || '').trim() || '이전 작업'),
@@ -3693,6 +3768,7 @@ function applyDraftItem(it) {
     state.custom = false; state.customTitle = '';
   }
   state.seen = 0; state.sel = 0; state.titleOpen = false;
+  state.titleTouched = !!(state.custom && String(state.customTitle || '').trim());
   renderEdit({ keepSelection: true });
   syncMoodUi(); applyPreviewStyle(); applyPriv(); applyFrameFx(); layoutShield();
   goStep(2, { scroll: false });
@@ -4041,12 +4117,25 @@ function ptrRefresh() {
   } catch (e) {}
   setTimeout(function () { window.location.reload(); }, 500);
 }
+/* clipko18 · 당겨서 새로고침 가드(#52836 · #53260) — 맨 위(scrollTop <= 0)에서 아래로 당길 때만 잠그고,
+   내부 스크롤 컨테이너(.rp-pane·시트·모달 본문)가 이미 내려간 상태면 간섭하지 않아 관성 스크롤이 부드럽게 동작 */
+function inInnerScrolledArea(target) {
+  let el = target && target.nodeType === 1 ? target : null;
+  while (el && el !== document.body && el !== document.documentElement) {
+    try {
+      const cs = getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1 && el.scrollTop > 0) return true;
+    } catch (err) {}
+    el = el.parentElement;
+  }
+  return false;
+}
 document.addEventListener('touchstart', function (e) {
   if (ptr.busy || !ptrEl) return;
   if (document.body.dataset.step === '2' || document.body.dataset.mode === 'ai') { ptr.active = false; return; } /* clipko16 · 편집 중(Step 2)·AI 제작 중에는 당겨서 새로고침 잠금 (#52836 · #52925) */
   if (document.body.classList.contains('locked')) return;
   if ($$('.modal-back, .drawer-back').some(function (m) { return !m.hidden; })) return;
-  if (e.touches.length !== 1 || window.scrollY > 0) return;
+  if (e.touches.length !== 1 || window.scrollY > 0 || inInnerScrolledArea(e.target)) return;
   ptr.y0 = e.touches[0].clientY;
   ptr.dist = 0;
   ptr.active = true;
@@ -4055,7 +4144,7 @@ document.addEventListener('touchmove', function (e) {
   if (!ptr.active || ptr.busy) return;
   if (e.touches.length !== 1) { ptrReset(); return; }
   var dy = e.touches[0].clientY - ptr.y0;
-  if (dy <= 0 || window.scrollY > 0) { if (ptr.dist > 0 || ptrEl.classList.contains('on')) ptrReset(); return; }
+  if (dy <= 0 || window.scrollY > 0 || inInnerScrolledArea(e.target)) { if (ptr.dist > 0 || ptrEl.classList.contains('on')) ptrReset(); return; }
   if (dy > 2) ptr.dist = dy;
   ptrRender();
 }, { passive: true });
@@ -4217,6 +4306,7 @@ function clearSampleTextOnUpload() {
   }
   if (state.custom) { state.custom = false; state.customTitle = ''; els.customTitle.value = ''; els.customWrap.hidden = true; els.toggleCustom.textContent = '직접 쓰기'; }
   state.seen = 0; state.sel = 0;
+  state.titleTouched = false;
 }
 let moodBeforeCustom = '따뜻하게';
 const CUSTOM_MOOD_RULES = [
@@ -4444,10 +4534,12 @@ els.video.addEventListener('ended', () => {
     v.style.transition = 'none'; v.style.opacity = '1';
     try { v.volume = DEMO_VOL; } catch (e) {}
     if (els.demoReplay) els.demoReplay.hidden = false;
+    if (els.playBtn) els.playBtn.hidden = true; /* clipko18 · 엔딩 Clipko. 로고 위 중앙 ▶ 재생 버튼 숨김 */
     return;
   }
   demoPlays = 1;
   demoLooping = true;
+  if (els.playBtn) els.playBtn.hidden = true; /* clipko18 · 1회차 종료 2.2s 여운 동안에도 중앙 ▶ 숨김 */
   try { v.volume = 0; } catch (e) {}
   clearTimeout(demoLoopTimer);
   demoLoopTimer = setTimeout(function () {
@@ -4652,7 +4744,7 @@ if (els.pcQuick) els.pcQuick.addEventListener('click', (e) => {
   state.memo = t.memo;
   els.memoInput.value = t.memo;
   els.memoClear.hidden = false;
-  state.custom = false; state.customTitle = ''; els.customTitle.value = ''; els.customWrap.hidden = true; els.toggleCustom.textContent = '직접 쓰기';
+  state.custom = false; state.customTitle = ''; state.titleTouched = false; els.customTitle.value = ''; els.customWrap.hidden = true; els.toggleCustom.textContent = '직접 쓰기';
   $$('.mood-custom-input', document).forEach((i) => { i.value = ''; });
   setMood(t.mood);
   toast('빠른 시작 · ' + t.label + ' 템플릿을 채웠어요');
@@ -4661,7 +4753,7 @@ if (els.pcQuick) els.pcQuick.addEventListener('click', (e) => {
 /* ───────────────────────── clipko16 · 3중 새로고침 방지 + 자동 임시저장 (#52836 · #52861) ───────────────────────── */
 const AUTODRAFT_KEY = 'clipko.autodraft.v1';
 const AUTODRAFT_ID = '__autodraft__';
-const AD_DEFAULT = { memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, titleOpen: false, subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, vis: state.vis, channel: state.channel, music: state.music, priv: { on: state.priv.on, mode: state.priv.mode }, rpTab: state.rpTab };
+const AD_DEFAULT = { memo: state.memo, mood: state.mood, moodCustom: state.moodCustom, custom: state.custom, customTitle: state.customTitle, titleTouched: false, sel: state.sel, seen: state.seen, titleOpen: false, subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe, frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, vis: state.vis, channel: state.channel, music: state.music, priv: { on: state.priv.on, mode: state.priv.mode }, rpTab: state.rpTab };
 let autoDraftTimer = null, dirtyEdits = false, shownAutoDraft = null;
 
 function hasRealMedia() { return state.media.kind === 'video' || state.media.kind === 'image'; }
@@ -4671,15 +4763,16 @@ function updateUnloadGuard() {
   window.onbeforeunload = guard ? onBeforeUnloadGuard : null;
 }
 function syncOverscroll() {
-  const lock = layoutMode !== 'pc' && (document.body.dataset.step === '2' || document.body.dataset.mode === 'ai');
-  try { document.documentElement.style.overscrollBehaviorY = lock ? 'none' : 'contain'; } catch (e) {}
+  /* clipko18 · v16은 편집 중에 html/body overscroll-behavior-y를 none으로 잠가 고무줄 탄력이 사라졌음 → 항상 contain
+     (Android 크롬 당겨서 새로고침은 contain이 이미 막아주고, 앱 자체 PTR은 아래 touchstart/touchmove 가드가 맨 위에서만 잠금) */
+  try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch (e) {}
 }
 function snapshotDraft() {
   const m = state.media;
   return {
     v: 1, ts: Date.now(), step: state.step, mode: state.mode,
     memo: state.memo, mood: state.mood, moodCustom: state.moodCustom,
-    custom: state.custom, customTitle: state.customTitle, sel: state.sel, seen: state.seen, titleOpen: !!state.titleOpen,
+    custom: state.custom, customTitle: state.customTitle, titleTouched: !!state.titleTouched, sel: state.sel, seen: state.seen, titleOpen: !!state.titleOpen,
     subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos,
     ratio: state.ratio, tone: state.tone, sharp: state.sharp, onlyMe: state.onlyMe,
     frameStyle: state.frameStyle, badge: state.badge, badgeText: state.badgeText, rpTab: state.rpTab,
@@ -4730,9 +4823,14 @@ function initAutoDraftRestore() {
   shownAutoDraft = d;
   const when = d.ts ? fmtStamp(new Date(d.ts)) + ' 저장' : '';
   const real = d.media && (d.media.kind === 'video' || d.media.kind === 'image');
-  if (els.autoDraftWhen) els.autoDraftWhen.textContent = (real && d.media.name ? shortName(d.media.name, 18) + ' · ' : '') + when;
+  /* clipko18 · 파일명은 2줄 위계의 2번째 줄 왼쪽(길면 CSS 말줄임), 시각은 오른쪽 고정 — 어중간한 이름 잘림 0 (#53415) */
+  const nm = (real && d.media.name) ? String(d.media.name) : '';
+  if (els.autoDraftName) { els.autoDraftName.textContent = nm; els.autoDraftName.hidden = !nm; }
+  if (els.autoDraftDot) els.autoDraftDot.hidden = !nm;
+  if (els.autoDraftWhen) els.autoDraftWhen.textContent = when || (nm ? '' : '이전 편집 설정');
   els.autoDraftBar.hidden = false;
   requestAnimationFrame(() => els.autoDraftBar.classList.add('on'));
+  renderRecentStrip(); /* 복원 카드가 뜨면 최근 작업의 자동저장 썸네일 중복 숨기김 */
 }
 async function applyAutoDraft(d) {
   hideAutoDraftBar();
@@ -4742,6 +4840,7 @@ async function applyAutoDraft(d) {
   state.moodCustom = d.moodCustom || '';
   state.custom = !!d.custom;
   state.customTitle = d.customTitle || '';
+  state.titleTouched = !!d.titleTouched;
   state.sel = d.sel || 0;
   state.seen = d.seen || 0;
   state.titleOpen = !!d.titleOpen;
@@ -4870,7 +4969,7 @@ renderRecentStrip();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko17').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261231clipko18').catch(() => {});
   });
 }
 })();
