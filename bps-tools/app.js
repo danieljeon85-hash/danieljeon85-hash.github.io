@@ -1318,6 +1318,7 @@
   }
 
   let state = loadState();
+  let cloudMuted = false;
 
   function saveState() {
     try {
@@ -1325,6 +1326,36 @@
     } catch (err) {
       // Storage can be unavailable in private or restricted contexts.
     }
+    if (!cloudMuted && window.BpsCloud && window.BpsCloud.notifyLocalChange) {
+      try { window.BpsCloud.notifyLocalChange(); } catch (err) { /* noop */ }
+    }
+  }
+
+  /* ───────── Cloud sync bridge (bps-incheon-free · Supabase) ───────── */
+  function initCloudBridge() {
+    if (!window.BpsCloud || !window.BpsCloud.attachStore) return;
+    window.BpsCloud.attachStore({
+      getLocal: function () {
+        return {
+          customers: (state.crmCustomers || []).filter((c) => c && !c.sample),
+          quotes: (state.savedQuotes || []).slice()
+        };
+      },
+      applyRemote: function (remote) {
+        if (!remote) return;
+        const samples = (state.crmCustomers || []).filter((c) => c && c.sample);
+        let merged = [];
+        (remote.customers || []).forEach((c) => { const cleaned = cleanCrmCustomer(c); if (cleaned) merged.push(cleaned); });
+        merged = merged.concat(samples);
+        state.crmCustomers = merged.slice(0, 200);
+        state.savedQuotes = (remote.quotes || []).map(cleanSavedQuote).filter(Boolean).slice(0, 30);
+        cloudMuted = true;
+        saveState();
+        cloudMuted = false;
+        renderCrm();
+        renderSavedQuotes();
+      }
+    });
   }
 
   /* 첫 방문 시 샘플 CRM 포함 기본값을 localStorage에 한 번 저장 */
@@ -4211,6 +4242,7 @@
       setSub('inventory', { scroll: false });
       setModal(null);
     });
+    initCloudBridge();
   }
 
   init();

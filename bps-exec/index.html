@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsatelier01" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpscloud01" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261231bpsatelier01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpsatelier01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpsatelier01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpsatelier01">
+<link rel="manifest" href="manifest.webmanifest?v=20261231bpscloud01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpscloud01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpscloud01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpscloud01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -2256,6 +2256,25 @@ html[data-theme="atelier"] .lg-av{ background:linear-gradient(150deg,#5B86EE,#16
 html[data-theme="atelier"] .lg-m.magic .lg-mi{ background:#EEF3FD; color:#163AA8; }
 html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-color:#1D4ED8; }
 </style>
+<style id="bps-cloud-20261231">
+/* ── 20261231 · BPS Cloud 로그인(이메일 매직링크) · 서버 로그인 상태 ── */
+.lg-magic{ margin-top:10px; padding:11px 12px 10px; border-radius:13px; background:#F8FAFC; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:2px; }
+.lg-magic .lg-f span{ font-size:11px; font-weight:700; color:#64748B; }
+.lg-magic .lg-f input{ width:100%; min-width:0; height:42px; padding:0 11px; border-radius:11px; border:1px solid #DDE3EB; background:#fff; font-size:16px; font-weight:650; color:#111827; font-family:inherit; }
+.lg-magic .lg-f input:focus{ outline:2px solid #C0763F; outline-offset:1px; border-color:#C0763F; }
+.lg-magic .lg-magic-send{ margin-top:9px; background:#0B1F3A; color:#fff; border-color:#0B1F3A; font-weight:800; }
+.lg-magic .lg-magic-send:disabled{ opacity:.55; }
+.lg-magic-msg{ margin:8px 2px 0; font-size:11.5px; font-weight:650; line-height:1.5; color:#64748B; word-break:keep-all; }
+.lg-magic-msg.ok{ color:#0E7A55; }
+.lg-magic-msg.err{ color:#B42318; }
+.lg-cloud{ margin-top:11px; padding:11px 12px 12px; border-radius:13px; background:#F0FDF4; border:1px solid #BBE5CC; }
+.lg-cloud-who{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.lg-cloud-who b{ font-size:13px; font-weight:800; color:#0B3B26; letter-spacing:-.02em; }
+.lg-cloud-who span{ font-size:11px; font-weight:650; color:#3F6B54; overflow-wrap:anywhere; }
+.lg-cloud .lg-save{ margin-top:8px; }
+html[data-theme="atelier"] .lg-magic .lg-f input:focus{ outline-color:#3B82F6; border-color:#3B82F6; }
+html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-color:#163AA8; }
+</style>
 </head>
 <body>
 
@@ -2266,7 +2285,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-colo
   <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
   <header class="xbar" id="xbar" aria-label="상단 도구모음">
     <div class="xb-l">
-      <img class="xb-logo" src="apple-touch-icon.png?v=20261231bpsatelier01" alt="" width="28" height="28" decoding="async">
+      <img class="xb-logo" src="apple-touch-icon.png?v=20261231bpscloud01" alt="" width="28" height="28" decoding="async">
       <span class="xb-name">인천 BPS 운영</span>
     </div>
     <div class="xb-r">
@@ -2914,13 +2933,22 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-colo
       <span class="lg-av" id="authAv">전</span>
       <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">팀장 · 인천 BPS</span></div>
     </div>
-    <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 로그인 방법은 3가지(비밀번호 입력 0번)입니다.</p>
+    <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 이메일 매직링크로 비밀번호 없이 로그인합니다.</p>
     <div class="lg-methods" role="group" aria-label="로그인 방법 3종">
-      <button type="button" class="lg-m kakao" data-method="kakao"><i class="lg-mi" aria-hidden="true">TALK</i><b>카카오로 계속하기</b><span>1탭</span></button>
-      <button type="button" class="lg-m google" data-method="google"><i class="lg-mi" aria-hidden="true">G</i><b>Google로 계속하기</b><span>1탭</span></button>
+      <button type="button" class="lg-m kakao" data-method="kakao"><i class="lg-mi" aria-hidden="true">TALK</i><b>카카오로 계속하기</b><span>추후</span></button>
+      <button type="button" class="lg-m google" data-method="google"><i class="lg-mi" aria-hidden="true">G</i><b>Google로 계속하기</b><span>추후</span></button>
       <button type="button" class="lg-m magic" data-method="magic"><i class="lg-mi" aria-hidden="true">✉</i><b>이메일 매직링크</b><span>비번 0</span></button>
     </div>
-    <p class="lg-note" id="authNote">입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다</p>
+    <form class="lg-magic" id="magicForm" hidden novalidate>
+      <label class="lg-f"><span>이메일 (매직링크 받을 주소)</span><input id="magicEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@samchully.co.kr" enterkeyhint="send" autocapitalize="off" spellcheck="false"></label>
+      <button type="submit" class="lg-save lg-magic-send" id="magicSend">매직링크 받기</button>
+      <p class="lg-magic-msg" id="magicMsg" role="status" aria-live="polite">메일함의 매직링크를 누르면 바로 로그인돼요 (비밀번호 없음)</p>
+    </form>
+    <div class="lg-cloud" id="cloudStatus" hidden>
+      <div class="lg-cloud-who"><b id="cloudWho">—</b><span id="cloudWhoSub">서버 로그인됨</span></div>
+      <button type="button" class="lg-save" id="cloudSignOut">로그아웃</button>
+    </div>
+    <p class="lg-note" id="authNote">이메일 매직링크로 바로 로그인할 수 있어요 · Google·카카오는 추후 연결</p>
     <div class="lg-edit">
       <div class="lg-edit-h">내 프로필 (이 기기에만 저장)</div>
       <div class="lg-row">
@@ -2936,11 +2964,13 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-colo
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
+<script src="cloud.js?v=20261231bpscloud01"></script>
+
 <script>
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpsatelier01';
+var BUILD = '20261231-bpscloud01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -5418,20 +5448,24 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
     ['profNameIn', 'profRoleIn'].forEach(function(id){ var i = $(id); if (i) { i.dataset.dirty = ''; } });
     renderProf();
     var note = $('authNote');
-    if (note){ note.classList.remove('err'); note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다'; }
+    if (note){ note.classList.remove('err'); note.textContent = '이메일 매직링크로 바로 로그인할 수 있어요 · Google·카카오는 추후 연결'; }
     openSheet(authModal);
   });
   bindClose(authModal, [$('authClose')]);
   if (authModal){
     Array.prototype.forEach.call(authModal.querySelectorAll('.lg-m'), function(b){
       b.addEventListener('click', function(){
+        if (b.dataset.method === 'magic' && window.BpsCloud && window.BpsCloud.toggleMagicForm){
+          window.BpsCloud.toggleMagicForm();
+          return;
+        }
         var nm = (b.querySelector('b') || {}).textContent || '';
         var note = $('authNote');
         if (note){
           note.classList.remove('err');
-          note.textContent = '입사 후(2027-01-12) Supabase 계정 연동으로 권한별 자동 직행됩니다 — 아직 연동 전이라 ' + nm + ' 로그인은 열리지 않아요.';
+          note.textContent = nm + ' 로그인은 추후 연결돼요 — 지금은 이메일 매직링크로 바로 로그인할 수 있어요.';
         }
-        toast('아직 연동 전이에요 · 입사 후(2027-01-12) 자동 연결');
+        toast('지금은 이메일 매직링크를 사용해 주세요');
       });
     });
     ['profNameIn', 'profRoleIn'].forEach(function(id){
@@ -5458,25 +5492,47 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 
 <script id="bpspolish-role-20261230">
 /* ═══════════════════════════════════════════════════════════════════
-   20261230-bpspolish02 · 역할 게이트 (master 전용 UI)
-   · /bps-exec/ 는 대표님·지점장과 공유한다. '내 자동화 ●'(상단 버튼 + 카드)는
-     영진님 master 계정 전용이라 기본값(public)에서는 hidden 상태로만 존재한다.
-   · 2027-01-12 Supabase 로그인 연동 후: 세션 role 이 'master' 이면
-       window.BPS_ROLE_GATE.applyRole('master');
-     를 호출하면 [data-role-only="master"] 요소가 그대로 드러난다.
+   20261230-bpspolish02 · 역할 게이트 (master 전용 UI) — 20261231 Supabase 서버 role 연동
+   · /bps-exec/ 는 대표님·지점장과 공유한다. '내 자동화 ●'(상단 버튼 + 카드)와 #portal 파트너 포털은
+     master 계정 전용이라 기본값(public)에서는 hidden 상태로만 존재한다.
+   · cloud.js 가 로그인 프로필의 bps_profiles.role 을 읽어 applyRole(role, profile) 을 호출한다.
+       - 'master' → [data-role-only="master"] 노출 + #portal 해시로 들어오면 자동 펼침·스크롤
+       - 'staff' / 'team_lead' / 'admin' / 'public' → 100% 숨김 (로컬 값 폴백 없음)
    ═══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
-  function applyRole(role){
-    var isMaster = role === 'master';
+  function openHash(){
+    if (!location.hash) return;
+    var el = null;
+    try { el = document.querySelector(location.hash); } catch(e){ return; }
+    if (!el) return;
+    var d = el.closest ? el.closest('details') : null;
+    if (d) d.open = true;
+    setTimeout(function(){ try { el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){} }, 140);
+  }
+  function applyRole(role, profile){
+    var r = String(role || 'public').toLowerCase();
+    if (r === '마스터') r = 'master';
+    if (['master','admin','team_lead','staff'].indexOf(r) < 0) r = 'public';
+    var isMaster = r === 'master';
     var nodes = document.querySelectorAll('[data-role-only="master"]');
     Array.prototype.forEach.call(nodes, function(el){ el.hidden = !isMaster; });
     /* 주의: <html data-role="exec"> 는 기존 레이아웃 역할(exec/lead) 전용이라 건드리지 않는다 */
-    document.documentElement.setAttribute('data-access', isMaster ? 'master' : 'public');
+    document.documentElement.setAttribute('data-access', isMaster ? 'master' : r);
+    window.BPS_ROLE_GATE.role = r;
+    window.BPS_ROLE_GATE.profile = profile || null;
+    if (isMaster && location.hash) setTimeout(openHash, 30);
   }
-  window.BPS_ROLE_GATE = { applyRole: applyRole, role: 'public' };
-  /* 기본은 public — Supabase 인증 붙기 전까지 master 전용 UI 는 보이지 않는다 */
+  window.BPS_ROLE_GATE = { applyRole: applyRole, role: 'public', profile: null, openHash: openHash };
+  /* 기본은 public — 로그인 전에는 master 전용 UI 가 보이지 않는다 */
   applyRole('public');
+  window.addEventListener('hashchange', function(){ if (window.BPS_ROLE_GATE.role === 'master') openHash(); });
+  /* cloud.js 가 DOMContentLoaded 이후 방출하는 bps:profile 도 직접 받아 둔다 */
+  window.addEventListener('bps:profile', function(e){
+    var d = e && e.detail;
+    if (!d) return;
+    if (typeof window.BPS_ROLE_GATE.applyRole === 'function') applyRole(d.role, d.profile);
+  });
 })();
 </script>
 
