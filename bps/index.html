@@ -186,6 +186,26 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
 .copy-links a:active{ color:var(--navy); }
 .copy-links .dotsep{ color:var(--faint); }
 
+/* ───────── 10단계 라이프사이클 바로가기 ───────── */
+.life-entry{ display:flex; align-items:center; gap:10px; min-width:0; padding:11px 12px; border-radius:16px;
+  background:var(--white); border:1px solid #C7D6EA; box-shadow:var(--shadow);
+  transition:transform .12s ease-out, border-color .15s ease-out, box-shadow .15s ease-out; }
+.life-entry:hover{ border-color:#9BB8DE; box-shadow:var(--shadow), 0 16px 30px -24px rgba(11,31,58,.42); }
+.life-entry:active{ transform:scale(.99); }
+.life-entry-ic{ flex:none; min-width:44px; height:30px; padding:0 9px; border-radius:99px; display:grid; place-items:center;
+  background:var(--cobalt-weak); color:var(--cobalt-ink); font-family:'Inter Tight','Pretendard'; font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1; }
+.life-entry-copy{ display:flex; flex-direction:column; gap:1px; min-width:0; flex:1; }
+.life-entry-copy strong{ font-size:15px; font-weight:800; letter-spacing:-.025em; color:var(--ink); line-height:1.3; }
+.life-entry-copy span{ font-size:11.5px; font-weight:600; color:var(--sub); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.life-entry-go{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1;
+  background:var(--navy); color:#fff; }
+.life-entry:focus-visible{ outline:2px solid var(--cobalt); outline-offset:2px; }
+@media (min-width:720px){
+  .life-entry{ padding:13px 14px; gap:12px; }
+  .life-entry-copy strong{ font-size:16px; }
+  .life-entry-copy span{ font-size:12.5px; }
+}
+
 /* ───────── collapsible footer rows ───────── */
 .folds{ display:flex; flex-direction:column; gap:8px; }
 .fold{ background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
@@ -332,6 +352,16 @@ button{ font-family:inherit; color:inherit; background:none; border:0; padding:0
     </article>
 
   </section>
+
+  <!-- ①-2 10단계 라이프사이클 바로가기 -->
+  <a class="life-entry" href="./lifecycle/" aria-label="10단계 라이프사이클 (계약·출고·CR·사고·FAQ) 열기">
+    <span class="life-entry-ic" aria-hidden="true">10단계</span>
+    <span class="life-entry-copy">
+      <strong>10단계 라이프사이클 (계약·출고·CR·사고·FAQ)</strong>
+      <span>계약·해약 · 출고 후 성향 태그 · 서비스센터 · CR·사고 대처 · 세금 FAQ</span>
+    </span>
+    <span class="life-entry-go" aria-hidden="true">→</span>
+  </a>
 
   <!-- ② 슬림 1줄 원탭 복사 바 (≤58px) -->
   <section class="copywrap" aria-label="파트너 포털 원탭 링크 복사">
