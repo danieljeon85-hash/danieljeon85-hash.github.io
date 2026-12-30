@@ -305,7 +305,10 @@
       Object.keys(remoteC).forEach(function (id) {
         var rem = remoteC[id], loc = localC[id];
         var remLocal = customerLocal(rem);
-        if (!loc) { mergedC[id] = remLocal; nextC[id] = cxHash(remLocal); return; }
+        if (!loc) {
+          if (prev.customers[id] !== undefined) { delC.push(id); return; }   /* 이 기기에서 지운 행 → 서버에서도 삭제 */
+          mergedC[id] = remLocal; nextC[id] = cxHash(remLocal); return;
+        }
         var lh = cxHash(loc), ph = prev.customers[id];
         if (ph === undefined) {
           if (lh !== cxHash(remLocal)) { upC.push(loc); nextC[id] = ph; } else { mergedC[id] = remLocal; nextC[id] = cxHash(remLocal); }
@@ -325,7 +328,10 @@
       Object.keys(remoteQ).forEach(function (id) {
         var rem = remoteQ[id], loc = localQ[id];
         var remLocal = quoteLocal(rem);
-        if (!loc) { mergedQ[id] = remLocal; nextQ[id] = qHash(remLocal); return; }
+        if (!loc) {
+          if (prev.quotes[id] !== undefined) { delQ.push(id); return; }   /* 이 기기에서 지운 견적 → 서버에서도 삭제 */
+          mergedQ[id] = remLocal; nextQ[id] = qHash(remLocal); return;
+        }
         var lh = qHash(loc), ph = prev.quotes[id];
         if (ph === undefined) {
           if (lh !== qHash(remLocal)) { upQ.push(loc); nextQ[id] = ph; } else { mergedQ[id] = remLocal; nextQ[id] = qHash(remLocal); }
