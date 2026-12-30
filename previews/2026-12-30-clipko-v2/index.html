@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFBF8">
+<title>Clipko v2 · UI 시안 미리보기</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<style>
+@font-face{font-family:'Pretendard';src:url('../assets/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap;}
+@font-face{font-family:'Outfit';src:url('../assets/outfit.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+
+:root{
+  --bg:#FFFBF8; --ink:#1F1A16; --ink2:#3E342D; --muted:#6E625B; --faint:#A3968C;
+  --line:#F1E7DF; --line2:#F8F1EB;
+  --apricot:#FF885C; --apricot2:#FFB37F; --deep:#C9522B; --deep2:#E4683D;
+  --soft:#FFF1EA; --softline:#FFD3C2;
+  --grad:linear-gradient(135deg,#FF885C 0%,#FFA472 48%,#FFC08E 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  letter-spacing:-.015em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+img{display:block;}
+
+/* ── 상단 ── */
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:12px 18px 8px;}
+.back{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px;padding:0 13px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--ink2);transition:background .15s,border-color .15s,color .15s;flex:none;}
+.back:hover{background:var(--soft);border-color:var(--softline);color:var(--deep);}
+.back svg{width:15px;height:15px;}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;margin-left:2px;}
+.orb{width:28px;height:28px;border-radius:9px;flex:none;box-shadow:0 6px 12px -6px rgba(228,104,61,.6);}
+.word{font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;}
+.v2{font-family:'Outfit';font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:1;color:#fff;background:var(--grad);padding:4px 7px 3px;border-radius:999px;flex:none;}
+.sep{width:1px;height:14px;background:var(--line);margin:0 2px;flex:none;}
+.sub{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.date{margin-left:auto;font-family:'Outfit';font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.03em;white-space:nowrap;flex:none;}
+
+/* ── 탭 ── */
+.tabs{flex:none;display:flex;gap:6px;padding:2px 18px 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line2);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:none;white-space:nowrap;height:38px;padding:0 15px 0 13px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s,box-shadow .15s;}
+.tab .n{font-family:'Outfit';font-weight:700;font-size:11px;letter-spacing:.04em;opacity:.5;}
+.tab:hover{background:var(--soft);color:var(--ink);}
+.tab[aria-selected="true"]{background:var(--ink);color:#FFFBF8;box-shadow:0 10px 18px -12px rgba(31,26,22,.6);}
+.tab[aria-selected="true"] .n{opacity:.55;}
+.tab:focus-visible,.zbtn:focus-visible,.back:focus-visible{outline:2px solid var(--apricot);outline-offset:2px;}
+
+/* ── 무대 ── */
+.stage{position:relative;flex:1;min-height:0;overscroll-behavior:contain;
+  background:
+    radial-gradient(720px 440px at 0% 0%, rgba(255,136,92,.13), transparent 70%),
+    radial-gradient(760px 460px at 100% 100%, rgba(255,192,142,.22), transparent 70%),
+    #F8F2EC;}
+.stage.fit{display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;}
+.stage.zoom{display:block;overflow:auto;padding:18px;}
+.stage.zoom.grabbing{cursor:grabbing;user-select:none;}
+.zoom-wrap{display:flex;align-items:center;justify-content:center;transition:opacity .15s;}
+.stage.fit .zoom-wrap{width:100%;height:100%;}
+.stage.zoom .zoom-wrap{width:max-content;min-width:100%;min-height:100%;margin:0 auto;}
+.stage.loading .zoom-wrap{opacity:0;}
+#view{background:#fff;border-radius:18px;box-shadow:0 26px 60px -34px rgba(31,26,22,.5),0 0 0 1px rgba(31,26,22,.07);user-select:none;-webkit-user-drag:none;}
+.stage.fit #view{max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in;}
+.stage.zoom #view{cursor:zoom-out;}
+.stage.zoom.grabbing #view{cursor:grabbing;}
+.loader{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;}
+.stage.loading .loader{display:flex;}
+.loader i{width:30px;height:30px;border-radius:50%;border:3px solid var(--softline);border-top-color:var(--apricot);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── 하단 바 ── */
+.bar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line2);}
+.cap{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+.cap b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cap span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hint{font-size:11.5px;color:var(--faint);white-space:nowrap;flex:none;}
+.zctl{flex:none;display:flex;align-items:center;gap:6px;}
+.zbtn{height:36px;min-width:36px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s,color .15s;}
+.zbtn:hover{background:var(--soft);border-color:var(--softline);color:var(--deep);}
+.zbtn:active{transform:scale(.96);}
+.zbtn svg{width:15px;height:15px;}
+.zpct{min-width:82px;padding:0 10px;font-family:'Outfit','Pretendard',sans-serif;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;}
+.z100{font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:800;padding:0 13px;letter-spacing:-.01em;}
+.z100.active{background:var(--ink);color:#FFFBF8;border-color:var(--ink);}
+.z100.active:hover{background:var(--ink);color:#fff;}
+
+@media (max-width:1080px){.hint{display:none;}}
+@media (max-width:700px){
+  .top{padding:10px 12px 6px;gap:8px;}
+  .sub{font-size:13px;}
+  .date{display:none;}
+  .tabs{padding:2px 12px 10px;}
+  .tab{height:36px;padding:0 13px 0 11px;font-size:13px;}
+  .stage.fit{padding:10px;}
+  .stage.zoom{padding:10px;}
+  #view{border-radius:14px;}
+  .bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));justify-content:center;}
+  .cap{display:none;}
+  .zctl{width:100%;justify-content:center;}
+  .zpct{min-width:76px;}
+}
+@media (max-width:420px){
+  .back{padding:0 8px;}
+  .back span{display:none;}
+  .word{font-size:15.5px;}
+  .sub{font-size:12.5px;}
+  .sep{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="../" aria-label="미리보기 목록으로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <span>미리보기</span>
+  </a>
+  <div class="brand">
+    <img class="orb" src="../assets/favicon.png" alt="" width="28" height="28">
+    <span class="word">Clipko</span><span class="v2">v2</span>
+    <span class="sep"></span>
+    <span class="sub">UI 시안 미리보기</span>
+  </div>
+  <span class="date">2026.12.30</span>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="시안 선택"></nav>
+
+<main class="stage fit" id="stage">
+  <div class="zoom-wrap" id="wrap">
+    <img id="view" alt="" draggable="false">
+  </div>
+  <div class="loader" aria-hidden="true"><i></i></div>
+</main>
+
+<footer class="bar">
+  <div class="cap">
+    <b id="capName">—</b>
+    <span id="capDesc">—</span>
+  </div>
+  <span class="hint">이미지를 누르면 100% 원본 · ← → 시안 이동</span>
+  <div class="zctl" role="group" aria-label="확대·축소">
+    <button class="zbtn" id="zOut" type="button" aria-label="축소" title="축소 (-)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+    </button>
+    <button class="zbtn zpct" id="zPct" type="button" aria-label="화면에 맞추기" title="화면에 맞추기 (0)">맞춤</button>
+    <button class="zbtn" id="zIn" type="button" aria-label="확대" title="확대 (+)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="zbtn z100" id="z100" type="button" aria-label="원본 100% 크기로 보기" title="원본 100% (클릭)">원본 100%</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var ITEMS = [
+    {id:'board', hash:'board', tab:'전체 보드',        src:'2026-12-30-clipko-ui-v2-3options.png', w:2720, h:4200, name:'전체 보드',                 desc:'Clipko v2 · UI 메뉴 3안 한눈에 비교 · 2720×4200', alt:'Clipko v2 UI 메뉴 3안 전체 비교 보드'},
+    {id:'a',     hash:'a',     tab:'안 A (원스크린)',     src:'qa_A.png', w:780,  h:1690, name:'안 A · 원스크린 스튜디오',        desc:'가장 직관적 · 스크롤 없이 한 화면에서 전부 결정 · 780×1690', alt:'안 A 원스크린 스튜디오 화면'},
+    {id:'b2',    hash:'b2',    tab:'안 B ② (마법사)',    src:'qa_B.png', w:780,  h:1690, name:'안 B ② · 3단계 카드 마법사',     desc:'② 분위기·가리기 — 큰 카드 버튼으로 고르기 · 780×1690', alt:'안 B 3단계 카드 마법사 2단계 분위기·가리기 화면'},
+    {id:'b3',    hash:'b3',    tab:'안 B ③ (제목·공개)',  src:'qa_B3.png', w:748, h:828,  name:'안 B ③ · 제목·공개',             desc:'③ 제목·공개 — 큰 카드로 공개 범위 선택 · 748×828', alt:'안 B 3단계 카드 마법사 3단계 제목·공개 화면'},
+    {id:'c',     hash:'c',     tab:'안 C (피드/허브)',    src:'qa_C.png', w:780,  h:1690, name:'안 C · 피드/허브 + 플로팅 +',    desc:'지난 클립이 쌓이고, + 하나로 바로 새 만들기 · 780×1690', alt:'안 C 피드·허브 화면'}
+  ];
+  var ZSTEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 2.5, 3, 4];
+  var ZMIN = 0.1, ZMAX = 4;
+
+  var tabsEl = document.getElementById('tabs');
+  var stage  = document.getElementById('stage');
+  var img    = document.getElementById('view');
+  var capName= document.getElementById('capName');
+  var capDesc= document.getElementById('capDesc');
+  var zPct   = document.getElementById('zPct');
+  var z100   = document.getElementById('z100');
+
+  var cur = 0, fit = true, z = 1, fs = 1;
+  var loaded = {}, lastDragEnd = 0, drag = null;
+
+  // ── 탭 만들기 ──
+  var tabBtns = ITEMS.map(function(it, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.id = 'tab-' + it.id;
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-controls','stage');
+    b.setAttribute('aria-selected','false');
+    b.tabIndex = -1;
+    b.innerHTML = '<span class="n">' + String(i+1).padStart(2,'0') + '</span><span>' + it.tab + '</span>';
+    b.addEventListener('click', function(){ go(i); });
+    tabsEl.appendChild(b);
+    return b;
+  });
+
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+  function fitScale(){
+    var cs = getComputedStyle(stage);
+    var aw = stage.clientWidth  - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = stage.clientHeight - parseFloat(cs.paddingTop)  - parseFloat(cs.paddingBottom);
+    var it = ITEMS[cur];
+    return Math.min(aw / it.w, ah / it.h, 1);
+  }
+
+  function render(){
+    var it = ITEMS[cur];
+    stage.classList.toggle('fit', fit);
+    stage.classList.toggle('zoom', !fit);
+    if(fit){
+      img.style.width = '';
+      img.style.height = '';
+      fs = Math.max(0.01, fitScale());
+      zPct.textContent = '맞춤 ' + Math.round(fs * 100) + '%';
+      zPct.setAttribute('aria-label', '화면에 맞추기 · 현재 ' + Math.round(fs * 100) + '%');
+    } else {
+      img.style.width  = Math.round(it.w * z) + 'px';
+      img.style.height = Math.round(it.h * z) + 'px';
+      zPct.textContent = Math.round(z * 100) + '%';
+      zPct.setAttribute('aria-label', '화면에 맞추기');
+    }
+    z100.classList.toggle('active', !fit && Math.abs(z - 1) < 0.001);
+    z100.setAttribute('aria-pressed', (!fit && Math.abs(z - 1) < 0.001) ? 'true' : 'false');
+  }
+
+  function go(i){
+    cur = (i + ITEMS.length) % ITEMS.length;
+    fit = true; z = 1;
+    var it = ITEMS[cur];
+    tabBtns.forEach(function(b, k){
+      var on = k === cur;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if(on && b.scrollIntoView){ b.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'}); }
+    });
+    capName.textContent = it.name;
+    capDesc.textContent = it.desc;
+    document.title = it.name + ' · Clipko v2 미리보기';
+    if(img.getAttribute('data-src') !== it.src){
+      img.setAttribute('data-src', it.src);
+      img.width = it.w; img.height = it.h;
+      img.alt = it.alt;
+      if(loaded[it.src]){
+        stage.classList.remove('loading');
+      } else {
+        stage.classList.add('loading');
+      }
+      img.src = it.src;
+    }
+    if(history.replaceState){ history.replaceState(null, '', '#' + it.hash); }
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    render();
+  }
+
+  function setFit(){
+    fit = true; z = 1;
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    render();
+  }
+
+  function applyZoom(nz, focal){
+    var it = ITEMS[cur];
+    fit = false;
+    z = clamp(nz, ZMIN, ZMAX);
+    render();
+    if(focal){
+      stage.scrollTop = 0; stage.scrollLeft = 0;
+      var ir = img.getBoundingClientRect();
+      var sr = stage.getBoundingClientRect();
+      var imgLeft = ir.left - sr.left + stage.scrollLeft;   // 스크롤 내용 좌표상 이미지 좌상단
+      var imgTop  = ir.top  - sr.top  + stage.scrollTop;
+      var maxX = Math.max(0, stage.scrollWidth  - stage.clientWidth);
+      var maxY = Math.max(0, stage.scrollHeight - stage.clientHeight);
+      var tx = imgLeft + focal.x * z - stage.clientWidth  / 2;
+      var ty = imgTop  + focal.y * z - stage.clientHeight / 2;
+      stage.scrollLeft = clamp(tx, 0, maxX);
+      stage.scrollTop  = clamp(ty, 0, maxY);
+    }
+  }
+
+  function zoomIn(){
+    if(fit){ applyZoom(1); return; }
+    var next = ZSTEPS.find(function(s){ return s > z + 0.001; });
+    applyZoom(next || z * 1.25);
+  }
+  function zoomOut(){
+    if(fit) return;
+    var prev = null;
+    for(var i = ZSTEPS.length - 1; i >= 0; i--){ if(ZSTEPS[i] < z - 0.001){ prev = ZSTEPS[i]; break; } }
+    if(prev === null || prev <= fs + 0.001){ setFit(); return; }
+    applyZoom(prev);
+  }
+  function toggle100(){
+    if(fit){ applyZoom(1); }
+    else if(Math.abs(z - 1) < 0.001){ setFit(); }
+    else { applyZoom(1); }
+  }
+
+  // ── 이미지 클릭: 맞춤 ↔ 100% 원본 ──
+  img.addEventListener('click', function(e){
+    if(Date.now() - lastDragEnd < 220) return;
+    if(fit){
+      var r = img.getBoundingClientRect();
+      var fx = r.width  ? (e.clientX - r.left) / r.width  : 0.5;
+      var fy = r.height ? (e.clientY - r.top)  / r.height : 0.5;
+      var it = ITEMS[cur];
+      applyZoom(1, {x: clamp(fx, 0, 1) * it.w, y: clamp(fy, 0, 1) * it.h});
+    } else {
+      setFit();
+    }
+  });
+
+  img.addEventListener('load', function(){
+    loaded[img.getAttribute('data-src')] = true;
+    stage.classList.remove('loading');
+    if(fit) render();
+  });
+  img.addEventListener('error', function(){
+    stage.classList.remove('loading');
+  });
+
+  // ── 마우스 드래그로 확대 화면 이동 ──
+  stage.addEventListener('pointerdown', function(e){
+    if(fit || e.pointerType === 'touch' || e.button !== 0) return;
+    drag = {x:e.clientX, y:e.clientY, sl:stage.scrollLeft, st:stage.scrollTop, moved:false};
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(!drag.moved && Math.sqrt(dx*dx + dy*dy) > 4){ drag.moved = true; stage.classList.add('grabbing'); }
+    if(drag.moved){
+      stage.scrollLeft = drag.sl - dx;
+      stage.scrollTop  = drag.st - dy;
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('pointerup', function(){
+    if(!drag) return;
+    if(drag.moved){ lastDragEnd = Date.now(); }
+    drag = null;
+    stage.classList.remove('grabbing');
+  });
+  window.addEventListener('pointercancel', function(){ drag = null; stage.classList.remove('grabbing'); });
+
+  // ── 버튼 ──
+  document.getElementById('zIn').addEventListener('click', zoomIn);
+  document.getElementById('zOut').addEventListener('click', zoomOut);
+  zPct.addEventListener('click', setFit);
+  z100.addEventListener('click', toggle100);
+
+  // ── 키보드 ──
+  window.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if(k === 'ArrowRight'){ go(cur + 1); }
+    else if(k === 'ArrowLeft'){ go(cur - 1); }
+    else if(k === '+' || k === '=' ){ zoomIn(); }
+    else if(k === '-' || k === '_'){ zoomOut(); }
+    else if(k === '0' || k === 'Escape'){ setFit(); }
+    else if(/^[1-5]$/.test(k)){ go(parseInt(k, 10) - 1); }
+    else return;
+    e.preventDefault();
+  });
+
+  // ── 해시 이동 ──
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].hash === h) return i; }
+    return 0;
+  }
+  window.addEventListener('hashchange', function(){
+    var i = fromHash();
+    if(i !== cur) go(i);
+  });
+
+  // ── 창 크기 변경 ──
+  var raf = null;
+  window.addEventListener('resize', function(){
+    if(raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){ raf = null; if(fit) render(); });
+  });
+
+  // ── 시작 ──
+  go(fromHash());
+
+  // 나머지 이미지는 백그라운드로 미리 받기
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      ITEMS.forEach(function(it){
+        if(!loaded[it.src]){ var p = new Image(); p.src = it.src; }
+      });
+    }, 500);
+  });
+})();
+</script>
+</body>
+</html>
