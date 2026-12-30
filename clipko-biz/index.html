@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipkobiz18" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipkobiz19" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipkoBiz.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko Biz">
-<link rel="manifest" href="manifest.webmanifest?v=20261230biz18">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz18">
+<link rel="manifest" href="manifest.webmanifest?v=20261230biz19">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230biz19">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -31,9 +31,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz18">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz18">
-<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz18">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230biz19">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230biz19">
+<link rel="preload" as="image" href="assets/brand-b1-icon.png?v=20261230biz19">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1203,6 +1203,144 @@ input,select{font-family:inherit;}
   .toast{bottom:calc(122px + env(safe-area-inset-bottom));}
 }
 </style>
+<style id="v19">
+/* ══════════ clipkobiz19 · 입력 확대 방지 · 글래스 헤더 · 안쪽 칩 · 플래그십 요금제 · 세부 디자인 프리셋 · 프로 카피 · PWA 설치 ══════════ */
+@font-face{font-family:'Gaegu';src:url('assets/fonts/Gaegu-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+input,textarea,select{font-size:16px !important;}
+
+/* 9) 상단 sticky 헤더 글래스 통일 */
+.hd{background:rgba(255,251,248,.88) !important;-webkit-backdrop-filter:blur(18px) saturate(140%) !important;backdrop-filter:blur(18px) saturate(140%) !important;border-bottom:1px solid rgba(15,23,42,.06);}
+.hd::after{display:none !important;}
+
+/* 4) 상단 우측 미니 앱 설치 필 */
+.pwa-install{display:inline-flex;align-items:center;gap:0;flex:none;}
+.pwa-install[hidden]{display:none !important;}
+.pwa-btn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:#fff;color:#111827;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 10px -8px rgba(15,23,42,.35);}
+.pwa-btn:active{transform:scale(.97);}
+.pwa-x{width:20px;height:20px;border-radius:50%;border:0;background:rgba(15,23,42,.08);color:#64748B;font-size:12px;line-height:1;display:grid;place-items:center;padding:0;margin-left:3px;}
+
+/* 메인 코랄 CTA 보조 문구 */
+.land-main-sub{margin:8px 0 0;font-size:11px;font-weight:650;color:#9CA3AF;letter-spacing:-.01em;text-align:center;}
+.land-main-sub[hidden]{display:none !important;}
+
+@media (max-width:1023px){
+  .bz-top{background:rgba(255,251,248,.88) !important;-webkit-backdrop-filter:blur(18px) saturate(140%) !important;backdrop-filter:blur(18px) saturate(140%) !important;border-bottom:1px solid rgba(15,23,42,.06);}
+  /* 3) 모바일 랜딩 쇼릴 와이드 (좌우 꽉 차게 · 정중앙 · 4:3) */
+  body[data-view="land"] .hero-card .video-card{width:100% !important;max-width:390px !important;margin-left:auto !important;margin-right:auto !important;aspect-ratio:4/3 !important;}
+  /* 프레임 안쪽 안전 라인 칩 (소리 = 상단 중앙 / 정보 = 우하단) */
+  .vc-shotbar{display:none !important;}
+  .shot-safe{position:absolute;inset:0;z-index:5;pointer-events:none;}
+  .shot-safe .vc-meta{position:absolute !important;left:auto !important;right:8px !important;bottom:8px !important;top:auto !important;height:22px !important;padding:0 8px !important;border-radius:999px !important;background:rgba(15,23,42,.52) !important;color:#fff !important;font-size:10.5px !important;font-weight:750 !important;letter-spacing:-.01em !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;box-shadow:none !important;}
+  .shot-safe .vc-meta i{background:#FF7A4D !important;}
+  .shot-safe .vc-sound{position:absolute !important;left:50% !important;top:7px !important;right:auto !important;bottom:auto !important;transform:translateX(-50%);display:inline-flex !important;align-items:center;gap:4px;height:24px !important;padding:0 9px 0 8px !important;border:0 !important;border-radius:999px !important;background:rgba(15,23,42,.52) !important;color:#fff !important;font-size:10.5px !important;font-weight:800 !important;letter-spacing:-.01em !important;white-space:nowrap;box-shadow:none !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important;pointer-events:auto;cursor:pointer;}
+  .shot-safe .vc-sound.on{background:rgba(255,122,77,.94) !important;color:#fff !important;}
+  .shot-safe .vc-sound[hidden]{display:none !important;}
+  body[data-view="studio"] .shot-safe .vc-meta{left:8px !important;right:auto !important;top:8px !important;bottom:auto !important;}
+  /* 9) 모바일 섹션 세로 여백 리듬 */
+  .after{padding:64px var(--pad) 0 !important;}
+  .price{padding:56px var(--pad) 0 !important;}
+  .guide-wrap{padding:52px var(--pad) 0 !important;}
+  .install{padding:52px var(--pad) 0 !important;}
+  .ft{margin-top:56px !important;}
+}
+
+/* 7) 말투 4카드 + ＋ 직접 적기 (모바일 Step 1) */
+.bz-cust{margin-top:10px;}
+.bz-cust-chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 10px;border-radius:999px;border:1px dashed #CFD4DC;background:#fff;color:#475569;font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.bz-cust-chip i{font-style:normal;color:#FF7A4D;font-weight:800;}
+.bz-cust-chip.on{border-style:solid;border-color:#FF7A4D;background:#FFF1EB;color:#E85E32;font-weight:800;}
+.bz-cust-wrap{margin-top:8px;}
+.bz-cust-wrap[hidden]{display:none !important;}
+.bz-cust-input{width:100%;height:46px;padding:0 13px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;font-weight:650;color:#111827;outline:none;-webkit-appearance:none;appearance:none;}
+.bz-cust-input:focus{border-color:#FF7A4D;}
+.bz-cust-input::placeholder{color:#9CA3AF;font-weight:600;}
+
+/* 8) 세부 디자인 프리셋 (Step 2 기본 펼침) */
+.bz-presets{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:10px;}
+.bz-presets[hidden]{display:none !important;}
+.bp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.bp-head b{font-size:13px;font-weight:800;letter-spacing:-.03em;color:#111827;}
+.bp-head small{font-size:10.5px;font-weight:600;color:#9CA3AF;white-space:nowrap;}
+.bp-block{display:flex;flex-direction:column;gap:6px;}
+.bp-lb{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#6B7280;}
+.bp-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.bp-chip{height:28px;padding:0 10px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;color:#4B5563;font-size:11.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.bp-chip.on{background:#FFF1EB;border-color:#FF7A4D;color:#E85E32;font-weight:800;}
+.bp-kit{display:flex;flex-direction:column;gap:8px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:12px;padding:9px 10px 10px;}
+.bp-krow{display:flex;align-items:center;gap:8px;}
+.bp-krow em{flex:none;width:70px;font-style:normal;font-size:10.5px;font-weight:800;color:#6B7280;letter-spacing:.01em;white-space:nowrap;}
+.bp-seg,.bp-sw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;}
+.bp-swatch{width:24px;height:24px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(15,23,42,.12);}
+.bp-swatch.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c);}
+@media (min-width:1024px){
+  .bz-presets{grid-column:1/-1;justify-self:center;width:min(760px,100%);margin:0 0 24px;}
+}
+
+/* 자막 프리셋 — 미리보기 자막(#pvSub)에 실시간 반영 */
+#pvSub[data-sf="suit"] .pv-sub-t{font-family:var(--kr) !important;font-weight:800 !important;}
+#pvSub[data-sf="serif"] .pv-sub-t{font-family:var(--serif) !important;font-weight:400 !important;letter-spacing:-.01em !important;}
+#pvSub[data-sf="bold"] .pv-sub-t{font-weight:900 !important;letter-spacing:-.05em !important;}
+#pvSub[data-sf="hand"] .pv-sub-t{font-family:'Gaegu','Apple SD Gothic Neo',cursive !important;font-weight:700 !important;letter-spacing:0 !important;line-height:1.06 !important;}
+#pvSub[data-ss="shadow"] .pv-sub-t{color:#fff !important;text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5) !important;background:none !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;}
+#pvSub[data-ss="box"] .pv-sub-t{color:#fff !important;background:rgba(0,0,0,.72) !important;padding:4px 11px !important;border-radius:10px !important;text-shadow:none !important;box-shadow:0 8px 20px -10px rgba(0,0,0,.5) !important;}
+#pvSub[data-ss="coral"] .pv-sub-t{color:#FF7A4D !important;background:none !important;padding:0 !important;text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.9) !important;}
+#pvSub[data-ss="yellow"] .pv-sub-t{color:#FFE24D !important;background:none !important;padding:0 !important;text-shadow:0 2px 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.7) !important;}
+#pvSub[data-sp="bottom"]{bottom:44px;top:auto;transform:none;}
+#pvSub[data-sp="center"]{bottom:auto;top:50%;transform:translateY(-50%);}
+#pvSub[data-sp="top"]{bottom:44px;top:auto;transform:none;}
+@media (max-width:1023px){
+  #pvSub[data-sp="top"]{bottom:auto;top:14px;}
+}
+
+/* 브랜드 키트 — 시그니처 컬러·대표 폰트·로고가 캡션 미리보기와 영상에 반영 */
+#bzCap{border-color:var(--brand-line,#E5E7EB);}
+#bzCap .bz-cap-badge{color:var(--brand,#FF7A4D);background:var(--brand-soft,#FFF1EB);}
+#bzCap .bav{background:radial-gradient(circle at 34% 28%,#FFD2BE 0%,var(--brand,#FF9E79) 62%,var(--brand-deep,#EF6636) 100%);}
+#bzCapText{font-family:var(--brand-font,var(--kr));}
+#pvSub .pv-sub-k{background:var(--brand-deep,rgba(20,16,14,.5));}
+.pv-brand{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:5px;max-width:64%;height:24px;padding:0 9px;border-radius:999px;background:rgba(15,23,42,.55);color:#fff;font-family:var(--brand-font,var(--kr));font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);pointer-events:none;}
+.pv-brand i{width:7px;height:7px;border-radius:50%;background:var(--brand,#FF7A4D);flex:none;}
+.pv-brand[data-pos="tl"]{left:8px;top:8px;}
+.pv-brand[data-pos="tr"]{right:8px;top:8px;}
+.pv-brand[data-pos="bl"]{left:8px;bottom:8px;}
+.pv-brand[data-pos="br"]{right:8px;bottom:8px;}
+.pv-brand[data-pos="none"],.pv-brand[hidden]{display:none !important;}
+
+/* 5) 요금제 — Starter(화이트) / Pro(슬레이트 네이비 · ★ 인기) / Business(딥 옵시디언 + 샴페인 골드 · 👑 FLAGSHIP) */
+.mp-flag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:linear-gradient(135deg,#F4DDA4 0%,#D8B46C 52%,#B7913F 100%);color:#1A1305;font-size:10.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(216,180,108,.7);}
+.mp-card.biz{background:linear-gradient(160deg,#0D1017 0%,#161B26 100%);border:0;color:#fff;box-shadow:0 30px 54px -30px rgba(13,16,23,.72),0 12px 22px -16px rgba(13,16,23,.4);}
+.mp-card.biz::before{content:'';position:absolute;inset:0;background:radial-gradient(72% 54% at 100% -6%,rgba(216,180,108,.20) 0%,rgba(216,180,108,0) 70%);pointer-events:none;}
+.mp-card.biz::after{content:'';position:absolute;inset:0;border-radius:28px;padding:1.5px;background:linear-gradient(140deg,#F1D79B 0%,rgba(216,180,108,.34) 32%,rgba(216,180,108,.7) 58%,#D8B46C 86%,#F1D79B 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:2;}
+.biz .mp-found{color:rgba(216,180,108,.85);}
+.biz .mp-nm span{color:rgba(255,255,255,.72);}
+.biz .mp-was{color:rgba(255,255,255,.5);}
+.biz .mp-price b{color:#fff;}
+.biz .mp-price i{color:rgba(255,255,255,.74);}
+.biz .mp-desc{color:rgba(255,255,255,.88);}
+.biz .mp-feat{border-top-color:rgba(216,180,108,.26);}
+.biz .mp-feat li{color:rgba(255,255,255,.94);}
+.biz .mp-feat li svg{color:#D8B46C;}
+.biz .mp-cta{background:linear-gradient(180deg,#FF8255 0%,#EF6031 100%);box-shadow:0 10px 20px -12px rgba(255,122,77,.5),inset 0 1px 0 rgba(255,255,255,.28);}
+.biz .mp-cta span{color:#fff;}
+.biz .mp-dot{background:#D8B46C;}
+@media (min-width:1024px){
+  .price .flag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:linear-gradient(135deg,#F4DDA4 0%,#D8B46C 52%,#B7913F 100%);color:#1A1305;font-size:10px;font-weight:900;letter-spacing:.02em;white-space:nowrap;}
+  .price .col.biz{position:relative;background:linear-gradient(160deg,#0D1017 0%,#161B26 100%);border:0;color:#fff;box-shadow:0 28px 50px -30px rgba(13,16,23,.7);}
+  .price .col.biz::after{content:'';position:absolute;inset:0;border-radius:22px;padding:1.5px;background:linear-gradient(140deg,#F1D79B 0%,rgba(216,180,108,.32) 34%,rgba(216,180,108,.7) 60%,#D8B46C 88%,#F1D79B 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;}
+  .price .col.biz .nm{color:#fff;}
+  .price .col.biz .old{color:rgba(255,255,255,.5);}
+  .price .col.biz .founding{background:rgba(216,180,108,.14);border-color:rgba(216,180,108,.45);color:#E9CE96;}
+  .price .col.biz .pprice b{color:#fff;}
+  .price .col.biz .pprice i{color:rgba(255,255,255,.7);}
+  .price .col.biz .pdesc{color:rgba(255,255,255,.85);}
+  .price .col.biz .pfeats{border-top-color:rgba(216,180,108,.24);}
+  .price .col.biz .pfeats li{color:rgba(255,255,255,.92);}
+  .price .col.biz .pfeats li::before{background:#D8B46C;border-color:#D8B46C;}
+  .price .col.biz .pc-cta{background:linear-gradient(180deg,#FF8255 0%,#EF6031 100%);border-color:transparent;color:#fff;box-shadow:0 10px 20px -14px rgba(255,122,77,.6);}
+  .price .col.biz .pc-cta em{color:#fff;}
+}
+</style>
 </head>
 <body style="background:#FFFBF8" data-view="land" data-step="1">
 
@@ -1217,7 +1355,7 @@ input,select{font-family:inherit;}
 <!-- ══════════ HEADER ══════════ -->
 <header class="hd" id="top">
   <a class="logo" href="#top" aria-label="Clipko Biz 맨 위로">
-    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz18" alt="" width="22" height="22"></span>
+    <span class="b1"><img src="assets/brand-b1-icon.png?v=20261230biz19" alt="" width="22" height="22"></span>
     <span class="logo-wm">Clipko<i>.</i><small>BIZ</small></span>
   </a>
   <nav class="hd-nav" aria-label="주요 섹션">
@@ -1226,8 +1364,11 @@ input,select{font-family:inherit;}
       <a href="#pricing">요금</a>
       <a href="#guide" data-open-guide>가이드</a>
     </div>
+    <div class="pwa-install" id="pwaInstallWrap">
+      <button class="pwa-btn" id="pwaInstallBtn" type="button" aria-label="홈 화면에 앱 설치">📲 앱 설치</button>
+      <button class="pwa-x" id="pwaInstallX" type="button" aria-label="설치 버튼 닫기">×</button>
+    </div>
     <button class="hd-login" id="loginBtn" type="button" aria-haspopup="dialog" aria-controls="loginBack">로그인</button>
-    <a class="hd-link" href="#demo" data-goto-demo>무료 데모 <span>→</span></a>
   </nav>
 </header>
 
@@ -1266,9 +1407,11 @@ input,select{font-family:inherit;}
     <!-- LEFT · 무베젤 라운드 라이브 미리보기 카드 -->
     <div class="video-card" id="preview">
       <img id="pvMedia" src="assets/hero-winter-latte.jpg" alt="겨울 아침 햇살 드는 미니멀 카페 테이블 위 따뜻한 라떼 한 잔" width="1152" height="864" hidden>
-      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz18" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz18" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
+      <video id="pvDemo" playsinline muted autoplay preload="auto" poster="assets/demo-showreel-biz.jpg?v=20261230biz19" width="1080" height="810" src="assets/demo-showreel-biz.mp4?v=20261230biz19" aria-label="Clipko Biz 예시 쇼릴 — 영상 1편만 올리면, 딸깍! 1분 컷, 5채널"></video>
       <video id="pvVideo" hidden playsinline muted loop preload="metadata"></video>
       <div class="vc-shade"></div>
+      <span class="pv-brand" id="pvBrand" data-pos="br" hidden><i></i><span id="pvBrandTx"></span></span>
+      <div class="shot-safe" id="shotSafe"></div>
       <div class="masks no-face off" id="masks" aria-hidden="true">
         <span class="mask" style="left:34%;top:20%;width:13%;height:30%">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M8.2 14.2c1 1.6 2.3 2.4 3.8 2.4s2.8-.8 3.8-2.4"/></svg>
@@ -1345,7 +1488,8 @@ input,select{font-family:inherit;}
 
   <!-- ══════════ 모바일 랜딩 · A안 02 : 단 하나의 주 CTA + AI 제작 + 5채널 스트립 ══════════ -->
   <div class="wz-only land-cta" id="landCta">
-    <button class="land-main" id="landUpload" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>내 영상으로 5채널 만들기</button>
+    <button class="land-main" id="landUpload" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span id="landMainTx">무료로 내 영상 만들기</span></button>
+    <p class="land-main-sub" id="landMainSub">첫 1회는 카드 없이 바로 체험</p>
     <div class="land-or"><span>또는</span><button class="land-ai" id="landAi" type="button"><i aria-hidden="true">✦</i> AI 제작</button></div>
     <div class="land-chs" aria-label="5채널">
     <span class="lchi"><i class="pic lchi-pic ig" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><b>인스타</b></span>
@@ -1367,6 +1511,12 @@ input,select{font-family:inherit;}
       <button class="bz-mc" type="button" data-tone="polite" aria-pressed="false"><span class="mi emo" aria-hidden="true">🤝</span><span class="mt"><b>정중하게</b><small>매장 소식을 정중하게</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
       <button class="bz-mc" type="button" data-tone="bright" aria-pressed="false"><span class="mi emo" aria-hidden="true">✨</span><span class="mt"><b>발랄하게</b><small>요즘 핫한 말투로</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
       <button class="bz-mc" type="button" data-tone="expert" aria-pressed="false"><span class="mi emo" aria-hidden="true">🎯</span><span class="mt"><b>전문가답게</b><small>재료·배경을 자신 있게</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
+    </div>
+    <div class="bz-cust" id="bzMoodCustom">
+      <button class="bz-cust-chip" id="bzCustomToneBtn" type="button" aria-expanded="false" aria-controls="bzCustomToneWrap"><i aria-hidden="true">＋</i> 다른 말투 직접 적기</button>
+      <div class="bz-cust-wrap" id="bzCustomToneWrap" hidden>
+        <input id="bzCustomToneInput" class="bz-cust-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="예: 영화 예고편처럼, 장난스럽게 빠르게">
+      </div>
     </div>
     <div class="bz-memo-wrap"><input id="bzMemo" class="bz-memo" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="한 줄 메모 적기 — 오늘 소개할 메뉴·소식"></div>
     <div id="bzAiSlot"></div>
@@ -1391,10 +1541,71 @@ input,select{font-family:inherit;}
       <p class="bz-cap-text" id="bzCapText"></p>
       <div class="bz-cap-foot"><i></i><span id="bzCapFoot"></span></div>
     </div>
-    <button class="bz-drawer" id="bzDetailsBtn" type="button" aria-expanded="false" aria-controls="bzDetails">
-      <b>세부 설정 더 보기</b><small>비율 · 화질 · 톤 · 실드 · 브랜드 키트</small>
+    <button class="bz-drawer" id="bzDetailsBtn" type="button" aria-expanded="true" aria-controls="bzDetails">
+      <b id="bzDetailsBtnTx">세부 설정 접기</b><small>톤 · 자막 · 템플릿 · 브랜드 키트 · 실드</small>
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.6 10 12.6l5-5"/></svg>
     </button>
+    <div class="bz-presets" id="bzPresets" role="group" aria-label="세부 디자인 프리셋">
+      <div class="bp-head"><b>세부 디자인</b><small>누르면 미리보기·5채널 문구에 바로 반영</small></div>
+      <div class="bp-block">
+        <span class="bp-lb">자막 폰트 4종</span>
+        <div class="bp-chips" data-group="subFont">
+          <button class="bp-chip on" type="button" data-v="suit" aria-pressed="true">고딕 SUIT</button>
+          <button class="bp-chip" type="button" data-v="serif" aria-pressed="false">세리프</button>
+          <button class="bp-chip" type="button" data-v="bold" aria-pressed="false">볼드</button>
+          <button class="bp-chip" type="button" data-v="hand" aria-pressed="false">손글씨</button>
+        </div>
+      </div>
+      <div class="bp-block">
+        <span class="bp-lb">자막 색 · 스타일 4종</span>
+        <div class="bp-chips" data-group="subStyle">
+          <button class="bp-chip on" type="button" data-v="shadow" aria-pressed="true">흰 그림자</button>
+          <button class="bp-chip" type="button" data-v="box" aria-pressed="false">검정 배경</button>
+          <button class="bp-chip" type="button" data-v="coral" aria-pressed="false">코랄</button>
+          <button class="bp-chip" type="button" data-v="yellow" aria-pressed="false">노랑</button>
+        </div>
+      </div>
+      <div class="bp-block">
+        <span class="bp-lb">자막 위치 3종</span>
+        <div class="bp-chips" data-group="subPos">
+          <button class="bp-chip on" type="button" data-v="bottom" aria-pressed="true">하단</button>
+          <button class="bp-chip" type="button" data-v="center" aria-pressed="false">중앙</button>
+          <button class="bp-chip" type="button" data-v="top" aria-pressed="false">상단</button>
+        </div>
+      </div>
+      <div class="bp-block">
+        <span class="bp-lb">게시물 템플릿 5종</span>
+        <div class="bp-chips" id="bpTplChips" data-group="tpl">
+          <button class="bp-chip" type="button" data-v="magazine" aria-pressed="false">📰 매거진</button>
+          <button class="bp-chip" type="button" data-v="launch" aria-pressed="false">✨ 신메뉴·런칭</button>
+          <button class="bp-chip" type="button" data-v="promo" aria-pressed="false">🏷️ 프로모션</button>
+          <button class="bp-chip" type="button" data-v="beforeafter" aria-pressed="false">🔄 비포/애프터</button>
+          <button class="bp-chip" type="button" data-v="review" aria-pressed="false">💬 후기·신뢰형</button>
+        </div>
+      </div>
+      <div class="bp-block">
+        <span class="bp-lb">브랜드 키트 · 자동 저장</span>
+        <div class="bp-kit">
+          <div class="bp-krow"><em>시그니처 컬러</em><div class="bp-sw" data-group="brandColor">
+            <button class="bp-swatch on" type="button" data-v="#FF7A4D" style="--c:#FF7A4D" aria-label="코랄" aria-pressed="true"></button>
+            <button class="bp-swatch" type="button" data-v="#141B2D" style="--c:#141B2D" aria-label="네이비" aria-pressed="false"></button>
+            <button class="bp-swatch" type="button" data-v="#0F8A5F" style="--c:#0F8A5F" aria-label="그린" aria-pressed="false"></button>
+            <button class="bp-swatch" type="button" data-v="#B8914A" style="--c:#B8914A" aria-label="골드" aria-pressed="false"></button>
+            <button class="bp-swatch" type="button" data-v="#7C3AED" style="--c:#7C3AED" aria-label="퍼플" aria-pressed="false"></button>
+          </div></div>
+          <div class="bp-krow"><em>대표 폰트</em><div class="bp-seg" data-group="brandFont">
+            <button class="bp-chip on" type="button" data-v="suit" aria-pressed="true">SUIT 고딕</button>
+            <button class="bp-chip" type="button" data-v="serif" aria-pressed="false">세리프</button>
+          </div></div>
+          <div class="bp-krow"><em>로고 위치</em><div class="bp-seg" data-group="brandLogo">
+            <button class="bp-chip" type="button" data-v="tl" aria-pressed="false">좌상단</button>
+            <button class="bp-chip" type="button" data-v="tr" aria-pressed="false">우상단</button>
+            <button class="bp-chip on" type="button" data-v="br" aria-pressed="true">우하단</button>
+            <button class="bp-chip" type="button" data-v="none" aria-pressed="false">없음</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
     <div class="bz-details" id="bzDetails" hidden></div>
   </section>
 
@@ -1431,22 +1642,16 @@ input,select{font-family:inherit;}
     <p class="h-hint" id="hHint">iCloud 영상은 불러오는 데 몇 초 걸릴 수 있어요</p>
 
     <!-- 미리보기 설정 · 화면비 / 화질 선명 복원 / 색감·톤 -->
-    <div class="h-view" id="pvViewBar" role="group" aria-label="미리보기 설정">
+    <div class="h-view" id="pvViewBar" role="group" aria-label="톤 설정">
       <div class="hv-row">
-        <span class="hv-lb">화면비</span>
-        <div class="hv-seg" id="pvRatioSeg" role="group" aria-label="화면비">
-          <button class="hv-btn" type="button" data-ratio="16:9" aria-pressed="false">16:9 가로</button>
-          <button class="hv-btn" type="button" data-ratio="9:16" aria-pressed="false">9:16 세로</button>
-          <button class="hv-btn on" type="button" data-ratio="orig" aria-pressed="true">원본</button>
-        </div>
-      </div>
-      <div class="hv-row">
-        <button class="hv-btn hv-sharp on" type="button" id="pvSharpBtn" aria-pressed="true"><i aria-hidden="true"></i>화질 선명 복원</button>
+        <span class="hv-lb">톤 4종</span>
         <div class="hv-seg" id="pvToneSeg" role="group" aria-label="색감·톤">
-          <button class="hv-btn on" type="button" data-tone="orig" aria-pressed="true">원본 유지</button>
-          <button class="hv-btn" type="button" data-tone="clear" aria-pressed="false">자연 맑은 톤</button>
-          <button class="hv-btn" type="button" data-tone="film" aria-pressed="false">필름 무드</button>
+          <button class="hv-btn on" type="button" data-tone="orig" aria-pressed="true">원본</button>
+          <button class="hv-btn" type="button" data-tone="clear" aria-pressed="false">맑은 톤</button>
+          <button class="hv-btn" type="button" data-tone="film" aria-pressed="false">필름</button>
+          <button class="hv-btn" type="button" data-tone="cinema" aria-pressed="false">시네마틱</button>
         </div>
+        <button class="hv-btn hv-sharp on" type="button" id="pvSharpBtn" aria-pressed="true"><i aria-hidden="true"></i>화질 선명 복원</button>
       </div>
     </div>
 
@@ -1507,7 +1712,7 @@ input,select{font-family:inherit;}
       <!-- 프라이버시 실드 · 미니 시연 스트립 (실제 사람 샘플 · 3:2 썸네일 + 모드 설명) -->
       <div class="hs-demo" id="hsDemo">
         <div class="hs-demo-thumb" id="hsDemoThumb">
-          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz18" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
+          <img id="hsDemoImg" src="assets/shield-demo.jpg?v=20261230biz19" alt="프라이버시 실드 시연용 샘플 — 웃고 있는 두 사람" width="420" height="280" decoding="async">
           <div class="hs-demo-ov mode-blur" id="hsDemoOv" aria-hidden="true">
             <span class="hs-d-face" style="left:15.714%;top:29.286%;width:29.524%;height:44.286%">
               <span class="hs-blur"></span>
@@ -1644,7 +1849,7 @@ input,select{font-family:inherit;}
       <a class="mp-cta" href="#demo" data-goto-demo>무료 데모 시작하기 <span>→</span></a>
     </article>
     <article class="mp-card pro" id="mpPro" role="tabpanel" aria-labelledby="mpTabPro">
-      <div class="mp-top"><span class="mp-rec">★ 추천</span><span class="mp-found">창립 멤버 · 초기 100명</span></div>
+      <div class="mp-top"><span class="mp-rec">★ 인기</span><span class="mp-found">창립 멤버 · 초기 100명</span></div>
       <div class="mp-nm"><i class="mp-dot"></i><b>Pro</b><span>5채널 풀세트</span></div>
       <p class="mp-was">월 79,000</p>
       <div class="mp-price"><b>59,000</b><i>원 / 월</i></div>
@@ -1657,8 +1862,8 @@ input,select{font-family:inherit;}
       </ul>
       <a class="mp-cta" href="#demo" data-goto-demo>무료 데모 시작하기 <span>→</span></a>
     </article>
-    <article class="mp-card" id="mpBiz" role="tabpanel" aria-labelledby="mpTabBiz" hidden>
-      <div class="mp-top"><span class="mp-found">창립 멤버 · 초기 100명</span></div>
+    <article class="mp-card biz" id="mpBiz" role="tabpanel" aria-labelledby="mpTabBiz" hidden>
+      <div class="mp-top"><span class="mp-flag">👑 FLAGSHIP · ★★★</span><span class="mp-found">창립 멤버 · 초기 100명</span></div>
       <div class="mp-nm"><i class="mp-dot"></i><b>Business</b><span>다매장·팀</span></div>
       <p class="mp-was">월 149,000</p>
       <div class="mp-price"><b>119,000</b><i>원 / 월</i></div>
@@ -1690,7 +1895,7 @@ input,select{font-family:inherit;}
       <a class="pc-cta pc-only" href="#demo" data-goto-demo>Starter로 시작하기</a>
     </article>
     <article class="col pro">
-      <div class="col-top"><b class="nm"><i class="dot"></i>Pro</b><span class="rec">★ 추천</span></div>
+      <div class="col-top"><b class="nm"><i class="dot"></i>Pro</b><span class="rec">★ 인기</span></div>
       <p class="old">월 79,000원</p>
       <p class="founding">창립 멤버</p>
       <div class="pprice"><b>59,000</b><i>원 / 월</i></div>
@@ -1703,8 +1908,8 @@ input,select{font-family:inherit;}
       </ul>
       <a class="pc-cta dark pc-only" href="#demo" data-goto-demo>Pro로 시작하기 <em>→</em></a>
     </article>
-    <article class="col">
-      <div class="col-top"><b class="nm">Business</b></div>
+    <article class="col biz">
+      <div class="col-top"><b class="nm">Business</b><span class="flag">👑 FLAGSHIP · ★★★</span></div>
       <p class="old">월 149,000원</p>
       <p class="founding">창립 멤버</p>
       <div class="pprice"><b>119,000</b><i>원 / 월</i></div>
@@ -1810,8 +2015,13 @@ input,select{font-family:inherit;}
             <option value="polite">정중한 사장님 말투</option>
             <option value="bright">발랄한 20대 말투</option>
             <option value="expert">신뢰감 있는 전문가 말투</option>
+            <option value="custom">＋ 직접 적은 말투…</option>
           </select>
         </div>
+      </div>
+      <div class="field" id="fToneCustomWrap" hidden>
+        <label for="fToneCustom">직접 적는 말투</label>
+        <input id="fToneCustom" type="text" maxlength="24" placeholder="예: 영화 예고편처럼, 장난스럽게 빠르게">
       </div>
       <div class="field">
         <label for="fTopic">오늘 소개할 메뉴·소식</label>
@@ -1927,7 +2137,7 @@ input,select{font-family:inherit;}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230biz18"></script>
+<script src="cloud.js?v=20261230biz19"></script>
 <script>
 (function () {
   'use strict';
@@ -1937,6 +2147,25 @@ input,select{font-family:inherit;}
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var LS_KIT = 'clipkoBiz.brandKit.v1';
   var LS_HIST = 'clipkoBiz.history.v1';
+  var LS_DESIGN = 'clipkoBiz.design.v1';
+  var LS_USED = 'clipko_biz_used';
+  var DEFAULT_DESIGN = { tpl: '', color: '#FF7A4D', font: 'suit', logo: 'br' };
+  function loadDesign() {
+    var d = safeStorageGet(LS_DESIGN);
+    var out = { tpl: '', color: DEFAULT_DESIGN.color, font: DEFAULT_DESIGN.font, logo: DEFAULT_DESIGN.logo };
+    if (d && typeof d === 'object') {
+      if (typeof d.tpl === 'string' && /^(magazine|launch|promo|beforeafter|review)?$/.test(d.tpl)) out.tpl = d.tpl;
+      if (typeof d.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(d.color)) out.color = d.color;
+      if (d.font === 'serif' || d.font === 'suit') out.font = d.font;
+      if (typeof d.logo === 'string' && /^(tl|tr|bl|br|none)$/.test(d.logo)) out.logo = d.logo;
+    }
+    return out;
+  }
+  function saveDesign() { safeStorageSet(LS_DESIGN, state.design); }
+
+  /* clipko14 · 전환 시 활성 입력 blur + 스크롤 깔끔 복귀 */
+  function blurActive() { try { var a = document.activeElement; if (a && a !== document.body && typeof a.blur === 'function') a.blur(); } catch (e) {} }
+  function scrollTopClean() { try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} } }
   var DEFAULT_KIT = {
     store: '온도커피 · 송도점',
     phone: '010-0000-0000',
@@ -2051,7 +2280,9 @@ input,select{font-family:inherit;}
     content: {},
     history: loadHistory(),
     media: { kind: 'demo' },
-    demoSound: true,
+    demoSound: false,
+    subFont: 'suit', subStyle: 'shadow', subPos: 'bottom',
+    design: loadDesign(),
     ratio: 'orig', tone: 'orig', sharp: true
   };
   state.topic = state.kit.topic;
@@ -2066,7 +2297,8 @@ input,select{font-family:inherit;}
       store: (k.store || '').trim() || NEUTRAL_STORE,
       phone: (k.phone || '').trim(),
       tone: TONE_LABEL[k.tone] ? k.tone : 'warm',
-      tags: (k.tags || '').trim() || NEUTRAL_TAGS
+      tags: (k.tags || '').trim() || NEUTRAL_TAGS,
+      customTone: (k.customTone || '').trim()
     };
   }
   function topicView() { return (state.topic || '').trim() || NEUTRAL_TOPIC; }
@@ -2089,7 +2321,8 @@ input,select{font-family:inherit;}
       phone: has && typeof saved.phone === 'string' ? saved.phone.trim() : DEFAULT_KIT.phone,
       tone: has && TONE_LABEL[saved.tone] ? saved.tone : DEFAULT_KIT.tone,
       topic: has && typeof saved.topic === 'string' ? saved.topic.trim() : DEFAULT_KIT.topic,
-      tags: has && typeof saved.tags === 'string' ? saved.tags.trim() : DEFAULT_KIT.tags
+      tags: has && typeof saved.tags === 'string' ? saved.tags.trim() : DEFAULT_KIT.tags,
+      customTone: has && typeof saved.customTone === 'string' ? saved.customTone.trim() : ''
     };
     return k;
   }
@@ -2136,112 +2369,249 @@ input,select{font-family:inherit;}
     } catch (e) { return false; }
   }
 
-  /* ───────── copy generators ───────── */
+  /* ───────── copy generators · 분위기 4종 × 5채널 프로 카피 + 채널 규격 해시태그 ───────── */
   function josa(word, pair) {
-    // pair 예: '을/를' → 받침 있으면 앞(을), 없으면 뒤(를)
     var w = String(word || '').trim();
     if (!w) return pair.split('/')[0];
     var ch = w.charCodeAt(w.length - 1);
     var hasBatchim = (ch >= 0xAC00 && ch <= 0xD7A3) ? ((ch - 0xAC00) % 28 !== 0) : false;
     return pair.split('/')[hasBatchim ? 0 : 1];
   }
-  function tonePack(k, t) {
-    var ph = (k.phone || '').trim();
-    var phoneLine = ph ? '☎ ' + ph : '';
-    var tEul = t + josa(t, '을/를');
-    var packs = {
-      warm: {
-        open: '동네 이웃님들께 먼저 알려요 :)',
-        main: t + ', 정성껏 준비했어요. 한 입 베어 물면 기분까지 좋아지는 맛이에요.',
-        cta: '오늘 가볍게 들러서 맛보고 가세요 😊',
-        blogMid: '매장에 오시면 가장 먼저 추천해 드려요. 사진만 봐도 감이 오시죠?',
-        hook: '오늘의 ' + t + ' 🍵',
-        dg: t + ' 나왔어요! 정성껏 준비했으니 편하게 들러 주세요 😊'
-      },
-      polite: {
-        open: '안녕하세요, 매장 소식을 전해 드립니다.',
-        main: tEul + ' 새로 준비했습니다. 재료와 마무리까지 정성껏 만들었습니다.',
-        cta: '방문하시면 친절하게 안내해 드리겠습니다.',
-        blogMid: '재료 손질부터 마무리까지 매장에서 직접 진행하고 있습니다.',
-        hook: '새롭게 준비한 ' + t,
-        dg: tEul + ' 정성껏 준비했습니다. 편하게 방문해 주시면 감사하겠습니다.'
-      },
-      bright: {
-        open: '요즘 송도에서 제일 핫한 소식 🔥',
-        main: t + ' 등장! 비주얼부터 미쳤고 맛도 인정이에요 ✨',
-        cta: '오늘 바로 달려오세요 🏃',
-        blogMid: '찍는 내내 먹고 싶어서 힘들었어요ㅋㅋ 사진은 꼭 저장해 두세요!',
-        hook: t + ' 실화냐고… 🍰',
-        dg: t + ' 떴어요 🎉 비주얼 실화냐고… 오늘 한 번 들러 보세요, 후회 안 함 😆'
-      },
-      expert: {
-        open: '매장에서 직접 확인한 오늘의 소식을 전합니다.',
-        main: tEul + ' 재료와 배합을 여러 번 조정해 완성했습니다.',
-        cta: '품질과 만족도를 함께 확인하실 수 있습니다.',
-        blogMid: '준비 과정과 달라진 포인트를 사진과 함께 정리했습니다.',
-        hook: '직접 확인한 ' + t,
-        dg: tEul + ' 새롭게 선보입니다. 재료와 제조 과정을 직접 점검해 완성했습니다.'
-      }
-    };
-    var p = packs[k.tone] || packs.warm;
-    p.phoneLine = phoneLine;
-    p.ph = ph;
-    return p;
+
+  /* 지역·상권 자동 추출 (매장명·해시태그에서 치환 — 예: 온도커피 · 송도점 → 송도) */
+  var REGION_KEYS = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '수원', '성남', '분당', '판교', '용인', '고양', '일산', '파주', '김포', '송도', '연수', '청라', '부천', '안산', '안양', '화성', '동탄', '평택', '시흥', '광명', '전주', '청주', '천안', '창원', '제주', '서귀포', '강남', '여의도', '홍대', '성수', '건대', '잠실', '마곡', '목동', '신촌', '합정', '연남', '삼청', '종로', '명동', '이태원', '압구정', '청담', '논현'];
+  function regionOf(k) {
+    var st = String(k.store || ''), tg = String(k.tags || ''), i;
+    for (i = 0; i < REGION_KEYS.length; i++) { if (st.indexOf(REGION_KEYS[i]) >= 0) return REGION_KEYS[i]; }
+    for (i = 0; i < REGION_KEYS.length; i++) { if (tg.indexOf('#' + REGION_KEYS[i]) >= 0) return REGION_KEYS[i]; }
+    var parts = st.split(/[·•\-\/|]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length > 1) {
+      var last = parts[parts.length - 1].replace(/(지점|본점|호점|점)$/, '');
+      if (last.length >= 2 && last.length <= 5) return last;
+    }
+    return '동네';
   }
+
+  /* 업종 자동 추출 — 매장명·주제에서 */
+  var INDUSTRIES = [
+    { re: /카페|커피|라떼|아메리카노|에스프레소|디저트|케이크|베이커리|빵|크루아상|쿠키|마카롱|브런치|말차|스무디|음료/, key: '카페', key2: '디저트', tags: ['#카페', '#카페추천', '#디저트맛집', '#커피스타그램', '#카페투어', '#브런치카페'] },
+    { re: /식당|맛집|요리|메뉴|국밥|고기|삼겹|초밥|스시|파스타|피자|치킨|분식|떡볶이|한식|중식|일식|양식|레스토랑|다이닝|주점|술집/, key: '맛집', key2: '식당', tags: ['#맛집', '#맛집추천', '#동네맛집', '#가성비맛집', '#점심맛집', '#맛스타그램'] },
+    { re: /미용|헤어|네일|뷰티|피부|에스테틱|왁싱|속눈썹|메이크업/, key: '뷰티', key2: '미용실', tags: ['#뷰티', '#헤어스타일', '#네일아트', '#피부관리', '#미용실추천', '#뷰티스타그램'] },
+    { re: /병원|의원|치과|한의원|약국|클리닉|재활/, key: '병원', key2: '의원', tags: ['#병원', '#의원', '#진료안내', '#건강관리', '#동네병원', '#예약안내'] },
+    { re: /부동산|아파트|매매|전세|월세|상가/, key: '부동산', key2: '아파트', tags: ['#부동산', '#아파트', '#매매', '#전세', '#상가', '#부동산소식'] },
+    { re: /자동차|차량|신차|시승|정비|카센터|타이어/, key: '자동차', key2: '차량', tags: ['#자동차', '#신차', '#시승기', '#차량관리', '#자동차정비', '#드라이브'] },
+    { re: /꽃|플라워|화분|꽃집/, key: '플라워', key2: '꽃집', tags: ['#꽃집', '#플라워', '#꽃다발', '#꽃선물', '#화분', '#플라워스타그램'] },
+    { re: /헬스|요가|필라테스|크로스핏|운동|수영|PT/, key: '운동', key2: '헬스', tags: ['#운동', '#헬스장', '#요가', '#필라테스', '#건강미', '#운동루틴'] },
+    { re: /학원|교습소|과외|수업|교육/, key: '학원', key2: '교육', tags: ['#학원', '#교육', '#수업', '#입학설명회', '#배움', '#공부'] },
+    { re: /펜션|호텔|숙소|캠핑|글램핑|게스트하우스/, key: '숙소', key2: '펜션', tags: ['#숙소', '#펜션', '#캠핑', '#호캉스', '#힐링', '#여행'] }
+  ];
+  var IND_DEFAULT = { key: '가게', key2: '매장', tags: ['#동네가게', '#매장소식', '#신메뉴', '#오늘의소식', '#소상공인', '#가게자랑'] };
+  function industryOf(k, t) {
+    var st = String(k.store || '') + ' ' + String(t || '');
+    for (var i = 0; i < INDUSTRIES.length; i++) { if (INDUSTRIES[i].re.test(st)) return INDUSTRIES[i]; }
+    return IND_DEFAULT;
+  }
+
+  /* 상황·감성 해시태그 — 분위기 4종 */
+  var MOOD_TAGS = {
+    warm: ['#오늘의한잔', '#소소한행복', '#동네정담', '#따뜻한하루', '#일상기록', '#마음이따뜻해지는'],
+    polite: ['#매장소식', '#새롭게준비했어요', '#방문안내', '#정성껏', '#동네가게', '#오늘의소식'],
+    bright: ['#신상메뉴', '#요즘핫플', '#인생샷', '#먹스타그램', '#추천리뷰', '#오픈기념'],
+    expert: ['#재료정직', '#직접만든', '#수제', '#품질우선', '#디테일', '#장인정신']
+  };
+  var CH_TAG_MAX = { ig: 11, yt: 6, tt: 6, nv: 9, dg: 5 };
+
+  /* 채널 규격 맞춤 3단 해시태그 — 업종 + 지역/상권 + 상황/감성 (+ 사용자 기본 태그) */
+  function buildTagList(k, t, ch) {
+    var R = regionOf(k), ind = industryOf(k, t);
+    var user = String(k.tags || '').split(/\s+/).filter(function (x) { return x.charAt(0) === '#' && x.length > 1; });
+    var regT = (R === '동네')
+      ? ['#동네가게', '#동네' + ind.key, '#동네' + ind.key + '추천', '#우리동네']
+      : ['#' + R, '#' + R + ind.key, '#' + R + ind.key + '추천', '#' + R + ind.key2, '#' + R + '상권'];
+    var sitT = MOOD_TAGS[k.tone] || MOOD_TAGS.warm;
+    var max = CH_TAG_MAX[ch] || 8;
+    var out = [];
+    function add(list, n) { var c = 0; for (var i = 0; i < list.length && c < n && out.length < max; i++) { var x = list[i]; if (x && out.indexOf(x) < 0) { out.push(x); c++; } } }
+    if (ch === 'dg') { add(regT, 2); add(ind.tags, 2); add(sitT, 1); add(user, 2); add(regT, 5); add(ind.tags, 6); }
+    else { add(ind.tags, 2); add(regT, 2); add(sitT, 3); add(user, 3); add(ind.tags, 6); add(regT, 6); add(sitT, 6); }
+    return out.slice(0, max).join(' ');
+  }
+
+  function tonePack(k, t) {
+    var base = TONE_LABEL[k.tone] ? k.tone : 'warm';
+    var hooks = {
+      warm: t + ' 나왔어요 🌿',
+      polite: '새롭게 준비한 ' + t,
+      bright: t + ' 실화? 🔥',
+      expert: '직접 확인한 ' + t
+    };
+    return { key: base, hook: hooks[base] || hooks.warm };
+  }
+  function ctxOf(k, t) {
+    var phNum = (k.phone || '').trim();
+    var ct = (k.customTone || '').trim();
+    return {
+      S: k.store, T: t, R: regionOf(k), phNum: phNum, ph: phNum ? '☎ ' + phNum : '',
+      ct: ct,
+      ctLine: ct ? ('\n' + ct + ' 분위기로 담아봤어요.') : ''
+    };
+  }
+
+  var TONE_COPY = {
+    warm: {
+      cover: function (c) { return c.T + ', 오늘 하루를 조금 더 다정하게'; },
+      ig: function (c) {
+        return '요즘 ' + c.R + ' 지나다니시면서 이 간판 보셨어요? 🌿\n' +
+          c.S + '에서 ' + c.T + ' 준비했어요.\n' +
+          '한 입 베어 물면 괜히 기분이 풀리는 맛이라, 이웃님들께 제일 먼저 알려드리고 싶었어요.' + c.ctLine + '\n\n' +
+          '📌 오늘은 가볍게 들러서 한 번 맛보고 가세요.\n' +
+          '⏰ 여유 있는 오전에 오시면 한결 더 편하게 즐기실 수 있어요.' + (c.ph ? '\n' + c.ph : '');
+      },
+      ytTitle: function (c) { return c.S + ' ' + c.T + ' | ' + c.R + '에서 만나는 작은 행복'; },
+      ytDesc: function (c) {
+        return '오늘 ' + c.S + '에서 ' + c.T + '를 준비했어요.\n' +
+          '한 입에 괜히 미소가 나는 맛, 영상으로 먼저 보여드릴게요.' + c.ctLine + '\n' +
+          '동네 이웃님들, 편하게 들러 주세요 🌿\n' +
+          '· 매장: ' + c.S + ' · ' + c.R + (c.ph ? '\n' + c.ph : '');
+      },
+      tt: function (c) {
+        return c.R + ' 이웃님들만 먼저 알려요 👀 ' + c.T + ' 나왔어요\n' +
+          '한 입이면 하루가 다정해지는 맛 🌿 ' + c.S + '에서 만나요' + c.ctLine;
+      },
+      nvTitle: function (c) { return c.S + ' ' + c.T + ' 솔직 후기 | ' + c.R + '에서 꼭 먹어봐야 할 이유 3가지'; },
+      nvBody: function (c) {
+        return '안녕하세요, ' + c.S + '입니다.\n오늘은 ' + c.T + '를 소개해 드리려고 해요.' + c.ctLine + '\n\n' +
+          '■ 어떤 메뉴인가요\n' + c.T + '는 한 입 베어 물면 괜히 미소가 나는 맛이에요. 재료 하나하나 정성 들여 준비했습니다.\n\n' +
+          '■ 왜 추천하나요\n' + c.R + '에서 가볍게 들를 수 있는 동네 가게예요. 오전 시간대가 한결 여유로워 첫 방문에도 부담이 없습니다.\n\n' +
+          '■ 방문 팁\n· 위치: ' + c.S + '\n· 문의: ' + (c.phNum || '매장으로 문의') + '\n· 여유 있는 오전 방문을 추천드려요.';
+      },
+      dg: function (c) {
+        return c.R + ' 이웃님들, 안녕하세요 :)\n' + c.S + '에서 ' + c.T + ' 준비했어요. 한 입에 괜히 기분 좋아지는 맛이에요.\n' +
+          '오늘 편하게 들러서 맛보고 가세요 😊' + c.ctLine + '\n· ' + c.S + (c.ph ? ' · ' + c.ph : '');
+      }
+    },
+    polite: {
+      cover: function (c) { return c.T + ' — ' + c.S + ' 새로 준비한 소식'; },
+      ig: function (c) {
+        return '안녕하세요, ' + c.S + '입니다.\n' + c.T + '를 새로 준비하여 소식을 전해 드립니다.' + c.ctLine + '\n' +
+          '재료와 마무리까지 정성껏 만들었습니다.\n방문하시면 친절하게 안내해 드리겠습니다.\n· 문의: ' + (c.ph || '매장 문의');
+      },
+      ytTitle: function (c) { return c.S + ' ' + c.T + ' 안내 | 새롭게 준비한 매장 소식'; },
+      ytDesc: function (c) {
+        return '안녕하세요, ' + c.S + '입니다.\n' + c.T + '를 새롭게 준비했습니다. 짧은 영상으로 먼저 인사드립니다.' + c.ctLine + '\n' +
+          '방문에 참고하실 수 있도록 위치와 문의처를 함께 안내드립니다.\n· 매장: ' + c.S + ' · ' + c.R + (c.ph ? '\n' + c.ph : '');
+      },
+      tt: function (c) { return c.T + ', 새롭게 준비했습니다.\n' + c.S + '에서 정성껏 안내해 드립니다 🙏' + c.ctLine; },
+      nvTitle: function (c) { return c.S + ' ' + c.T + ' 방문 안내 | 새롭게 준비한 메뉴와 이용 정보'; },
+      nvBody: function (c) {
+        return '안녕하세요, ' + c.S + '입니다. 매장 소식을 전해 드립니다.' + c.ctLine + '\n\n' +
+          '■ 새롭게 준비한 ' + c.T + '\n재료와 마무리까지 정성껏 준비했습니다. 방문 시 가장 먼저 추천드리는 메뉴입니다.\n\n' +
+          '■ 이용 안내\n· 위치: ' + c.S + '\n· 문의: ' + (c.phNum || '매장으로 문의') + '\n· 방문 전 연락 주시면 더 빠르게 안내해 드립니다.';
+      },
+      dg: function (c) {
+        return c.R + ' 주민 여러분, 안녕하세요. ' + c.S + '입니다.\n' + c.T + '를 새롭게 준비했습니다. 편하게 방문해 주시면 친절히 안내해 드리겠습니다.' + c.ctLine + '\n· ' + c.S + (c.ph ? ' · ' + c.ph : '');
+      }
+    },
+    bright: {
+      cover: function (c) { return c.T + ' 등장 ✨ ' + c.R + ' 핫플 예고'; },
+      ig: function (c) {
+        return c.R + ' 여러분, 이거 모르면 손해예요 🔥\n' + c.S + '에 ' + c.T + ' 떴습니다.' + c.ctLine + '\n' +
+          '비주얼부터 맛까지 반칙 수준… 이건 저장 필수 📌\n오늘 바로 달려오세요 🏃💨' + (c.ph ? '\n' + c.ph : '');
+      },
+      ytTitle: function (c) { return c.T + ' 실화? ' + c.S + ' 신메뉴 솔직 리뷰 | ' + c.R + ' 핫플'; },
+      ytDesc: function (c) {
+        return c.T + ' 진짜 나왔습니다 ✨\n보는 순간 한 입 베어 물고 싶어지는 비주얼, ' + c.S + '에서 직접 확인해 보세요.' + c.ctLine + '\n' +
+          '오늘 한 번 들러 보세요, 후회 안 합니다 😆\n· 매장: ' + c.S + ' · ' + c.R + (c.ph ? '\n' + c.ph : '');
+      },
+      tt: function (c) { return c.T + ' 실화냐고… 🔥 ' + c.S + ' 신상 등장\n저장 안 하면 나만 손해 😆' + c.ctLine; },
+      nvTitle: function (c) { return c.T + ' 먹어본 후기 | ' + c.R + ' ' + c.S + ' 신메뉴 솔직 리뷰'; },
+      nvBody: function (c) {
+        return '요즘 ' + c.R + '에서 난리 난 ' + c.T + ', 직접 먹어봤습니다 🍽️' + c.ctLine + '\n\n' +
+          '■ 첫 느낌은?\n비주얼부터 이미 반칙이에요. 사진 한 장 찍으면 저장각 나오는 비주얼입니다.\n\n' +
+          '■ 가볼 만한 이유\n오늘 들러서 바로 맛볼 수 있고, 한 번 먹으면 재방문 각이 나옵니다.\n\n' +
+          '■ 가기 전 체크\n· 위치: ' + c.S + '\n· 문의: ' + (c.phNum || '매장으로 문의') + '\n· 주말엔 시간대를 조금 비껴 가면 덜 붐벼요.';
+      },
+      dg: function (c) {
+        return c.R + ' 이웃들아, ' + c.T + ' 떴어! 🎉\n' + c.S + '에서 이번에 새로 내놨는데 비주얼 실화… 오늘 한 번 들러 봐, 후회 안 해 😆' + c.ctLine + '\n· ' + c.S + (c.ph ? ' · ' + c.ph : '');
+      }
+    },
+    expert: {
+      cover: function (c) { return c.T + ' — 재료부터 다르게, ' + c.S; },
+      ig: function (c) {
+        return c.S + '가 이번에 준비한 ' + c.T + '.' + c.ctLine + '\n' +
+          '재료와 배합을 여러 번 조정해 완성했습니다.\n매장에서 직접 점검한 품질, 믿고 드셔도 좋습니다.\n' +
+          '직접 확인하실 수 있도록 오늘부터 매장에서 만나요.\n· 문의: ' + (c.ph || '매장 문의');
+      },
+      ytTitle: function (c) { return c.S + ' ' + c.T + ' | 재료와 과정을 직접 점검한 신메뉴'; },
+      ytDesc: function (c) {
+        return c.T + '를 소개합니다.\n재료의 결부터 마무리까지, 기준을 지켜 준비했습니다.' + c.ctLine + '\n' +
+          '직접 확인하실 수 있도록 오늘부터 매장에서 만나요.\n· 매장: ' + c.S + ' · ' + c.R + (c.ph ? '\n' + c.ph : '');
+      },
+      tt: function (c) { return c.T + ' — 재료부터 다릅니다. ' + c.S + '에서 직접 확인하세요.' + c.ctLine; },
+      nvTitle: function (c) { return c.S + ' ' + c.T + ' 완성 과정 | 재료와 배합을 직접 점검한 이유'; },
+      nvBody: function (c) {
+        return c.S + '가 이번에 새롭게 선보인 ' + c.T + '.' + c.ctLine + '\n\n' +
+          '■ 재료는 이렇게 골랐습니다\n원재료의 상태와 신선도를 매번 직접 확인하고, 달라진 점만 매장에 올립니다.\n\n' +
+          '■ 배합은 어떻게 다듬었나요\n여러 번의 테스트를 거쳐 맛의 균형을 잡았습니다. 첫 맛부터 끝 맛까지 흔들림이 없습니다.\n\n' +
+          '■ 품질 점검\n매장에서 직접 완성 단계를 점검합니다. 방문 시 안내해 드리겠습니다.\n\n' +
+          '· 위치: ' + c.S + '\n· 문의: ' + (c.phNum || '매장으로 문의');
+      },
+      dg: function (c) {
+        return c.R + ' 주민 여러분, ' + c.S + '에서 ' + c.T + '를 새롭게 선보입니다.\n재료와 제조 과정을 직접 점검해 완성했습니다.' + c.ctLine + '\n편하게 방문해 주세요.\n· ' + c.S + (c.ph ? ' · ' + c.ph : '');
+      }
+    }
+  };
 
   var GEN = {
     ig: function (k, t) {
-      var p = tonePack(k, t);
-      var cover = t.length > 14 ? t.slice(0, 14) + '…' : t;
-      return {
-        label: 'Instagram Reels',
-        text: '[커버 문구]\n' + cover + '\n\n[캡션]\n' + p.open + '\n' + k.store + ' — ' + p.main + '\n' + p.cta +
-          (p.ph ? '\n' + p.phoneLine : '') + '\n\n' + (k.tags || '')
-      };
+      var c = ctxOf(k, t), p = TONE_COPY[tonePack(k, t).key];
+      return { label: 'Instagram Reels', text: '[커버 문구]\n' + p.cover(c) + '\n\n[캡션]\n' + p.ig(c) + '\n\n[해시태그]\n' + buildTagList(k, t, 'ig') };
     },
     yt: function (k, t) {
-      var p = tonePack(k, t);
-      var title = k.store + ' ' + t + ' | 1분 컷 매장 소식 #Shorts';
-      return {
-        label: 'YouTube Shorts',
-        text: '[제목]\n' + title + '\n\n[설명]\n' + p.main + '\n' + p.cta +
-          (p.ph ? '\n' + p.phoneLine : '') + '\n· 매장: ' + k.store + '\n\n[해시태그]\n' + (k.tags || '')
-      };
+      var c = ctxOf(k, t), p = TONE_COPY[tonePack(k, t).key];
+      return { label: 'YouTube Shorts', text: '[제목]\n' + p.ytTitle(c) + '\n\n[설명]\n' + p.ytDesc(c) + '\n\n[해시태그]\n' + buildTagList(k, t, 'yt') };
     },
     tt: function (k, t) {
-      var p = tonePack(k, t);
-      return {
-        label: 'TikTok',
-        text: '[캡션]\n' + p.hook + '\n' + p.main + ' ' + p.cta +
-          (p.ph ? '\n' + p.phoneLine : '') + '\n\n[해시태그]\n' + (k.tags || '')
-      };
+      var c = ctxOf(k, t), p = TONE_COPY[tonePack(k, t).key];
+      return { label: 'TikTok', text: '[캡션]\n' + p.tt(c) + '\n\n[해시태그]\n' + buildTagList(k, t, 'tt') };
     },
     nv: function (k, t) {
-      var p = tonePack(k, t);
-      var bTitle = '[1분 컷] ' + k.store + ' ' + t + ' 솔직 후기';
-      var body = p.open + '\n\n' + k.store + '에서 새로 선보인 ' + t + '. ' + p.main + '\n\n' + p.blogMid + '\n\n' + p.cta +
-        (p.ph ? '\n' + p.phoneLine : '') + '\n\n· 매장: ' + k.store + '\n· 문의: ' + (k.phone || '매장으로 문의');
-      return {
-        label: '네이버 블로그',
-        text: '[제목]\n' + bTitle + '\n\n[본문]\n' + body + '\n\n[태그]\n' + (k.tags || '')
-      };
+      var c = ctxOf(k, t), p = TONE_COPY[tonePack(k, t).key];
+      return { label: '네이버 블로그', text: '[제목]\n' + p.nvTitle(c) + '\n\n[본문]\n' + p.nvBody(c) + '\n\n[태그]\n' + buildTagList(k, t, 'nv') };
     },
     dg: function (k, t) {
-      var p = tonePack(k, t);
-      return {
-        label: '당근 동네소식',
-        text: '[당근 동네소식 / 맘카페 문구]\n' + p.dg +
-          (p.ph ? '\n문의: ' + p.ph : '') + '\n· ' + k.store + '\n\n' + (k.tags || '')
-      };
+      var c = ctxOf(k, t), p = TONE_COPY[tonePack(k, t).key];
+      return { label: '당근 동네소식', text: '[당근 동네소식 / 맘카페 문구]\n' + p.dg(c) + '\n\n' + buildTagList(k, t, 'dg') };
     }
   };
+
+  /* 게시물 템플릿 5종 — 본문 훅 한 줄을 더해 줌 */
+  var TPL_LINE = {
+    magazine: function (k, t) { return '매거진 무드 — ' + k.store + '의 이번 주 이야기: ' + t + '.'; },
+    launch: function (k, t) { return 'NEW · 새로 나왔어요 — ' + t + ', 오늘부터 만나요.'; },
+    promo: function (k, t) { return '이번 주 한정 혜택 — ' + t + '와 함께 즐겨요 (매장 안내).'; },
+    beforeafter: function (k, t) { return 'BEFORE → AFTER — 만나기 전과 후, 확실히 달라집니다.'; },
+    review: function (k, t) { return '★★★★★ 방문 후기 — ' + k.store + ', ' + t + ' 솔직 후기.'; }
+  };
+  function applyTpl(id, text, k, t) {
+    var tpl = state.design && state.design.tpl; if (!tpl || !TPL_LINE[tpl]) return text;
+    var line = TPL_LINE[tpl](k, t);
+    if (id === 'ig') return text.replace('[캡션]\n', '[캡션]\n' + line + '\n');
+    if (id === 'yt') return text.replace('[설명]\n', '[설명]\n' + line + '\n');
+    if (id === 'tt') return text.replace('[캡션]\n', '[캡션]\n' + line + '\n');
+    if (id === 'nv') return text.replace('[본문]\n', '[본문]\n' + line + '\n\n');
+    if (id === 'dg') return text.replace('[당근 동네소식 / 맘카페 문구]\n', '[당근 동네소식 / 맘카페 문구]\n' + line + '\n');
+    return text;
+  }
 
   /* ───────── render ───────── */
   function renderContent() {
     var k = kView(), t = topicView();
     state.content = {};
     CH_META.forEach(function (c) {
-      state.content[c.id] = GEN[c.id](k, t);
+      var item = GEN[c.id](k, t);
+      item.text = applyTpl(c.id, item.text, k, t);
+      state.content[c.id] = item;
       var gen = document.getElementById('gen-' + c.id);
       if (gen) {
         var pre = gen.querySelector('.gen-text');
@@ -2328,7 +2698,14 @@ input,select{font-family:inherit;}
     if (s1) s1.hidden = state.step !== 1;
     if (s2) s2.hidden = state.step !== 2;
     var det = $('#bzDetails'), db = $('#bzDetailsBtn');
-    if (det && db) { det.hidden = !state.detailOpen; db.setAttribute('aria-expanded', state.detailOpen ? 'true' : 'false'); }
+    if (det && db) {
+      det.hidden = !state.detailOpen;
+      db.setAttribute('aria-expanded', state.detailOpen ? 'true' : 'false');
+      var dbt = $('#bzDetailsBtnTx'); if (dbt) dbt.textContent = state.detailOpen ? '세부 설정 접기' : '세부 설정 더 보기';
+    }
+    syncToneCards();
+    syncPresetChips();
+    updateBrandUi();
   }
   /* ── #51917 · 모바일 스와이프 내비게이션 + 안드로이드 뒤로가기(history) ── */
   var bzNavApplying = false, bzBackPending = false;
@@ -2354,17 +2731,21 @@ input,select{font-family:inherit;}
   function bzApplyKey(key) {
     bzNavApplying = true;
     try {
-      state.detailOpen = false;
+      blurActive();
+      state.detailOpen = key === 'studio2'; /* clipko14 · 세부 설정 기본 펼침 */
       state.view = key === 'land' ? 'land' : 'studio';
       state.step = key === 'studio2' ? 2 : 1;
       document.body.dataset.view = state.view;
       document.body.dataset.step = String(state.step);
       renderStudio();
+      scrollTopClean();
     } finally { bzNavApplying = false; }
   }
   function bzGo(key) {
     if (bzBackPending) return;
     if (layoutMode === 'pc' || bzNavApplying) {
+      blurActive();
+      state.detailOpen = key === 'studio2';
       state.view = key === 'land' ? 'land' : 'studio';
       state.step = key === 'studio2' ? 2 : 1;
       document.body.dataset.view = state.view;
@@ -2405,10 +2786,11 @@ input,select{font-family:inherit;}
     state.tab = 'upload';
     $$('.mtab').forEach(function (t) { var on = t.dataset.tab === 'upload'; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
     var aiPanel = $('#panelAI'); if (aiPanel) aiPanel.hidden = true;
+    markUsed();
     renderContent();
     setView('studio');
     goStep(1);
-    try { window.scrollTo(0, 0); } catch (e) {}
+    scrollTopClean();
   }
 
   function updateSelectionUI() {
@@ -2584,16 +2966,19 @@ input,select{font-family:inherit;}
     if (state.sharp) f.push('contrast(1.05)', 'saturate(1.07)', 'brightness(1.02)');
     if (state.tone === 'clear') f.push('brightness(1.05)', 'saturate(1.16)', 'hue-rotate(-4deg)');
     else if (state.tone === 'film') f.push('sepia(.2)', 'saturate(.86)', 'contrast(1.06)', 'brightness(.97)');
+    else if (state.tone === 'cinema') f.push('contrast(1.14)', 'saturate(.9)', 'brightness(.93)', 'sepia(.08)');
     var fs = f.length ? f.join(' ') : 'none';
     pvImg.style.filter = fs;
     pvVideo.style.filter = fs;
     if (pvDemo) pvDemo.style.filter = fs;
     var pvSoundEl = $('#pvSound');
     if (pvSoundEl) pvSoundEl.hidden = m.kind !== 'demo';
-    $$('#pvRatioSeg .hv-btn').forEach(function (b) { var on = b.dataset.ratio === state.ratio; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $$('#pvToneSeg .hv-btn').forEach(function (b) { var on = b.dataset.tone === state.tone; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var sb = $('#pvSharpBtn');
     if (sb) { sb.classList.toggle('on', !!state.sharp); sb.setAttribute('aria-pressed', state.sharp ? 'true' : 'false'); }
+    var pvSubEl = $('#pvSub');
+    if (pvSubEl) { pvSubEl.dataset.sf = state.subFont; pvSubEl.dataset.ss = state.subStyle; pvSubEl.dataset.sp = state.subPos; }
+    syncPresetChips();
   }
   function bindViewControls() {
     var rs = $('#pvRatioSeg');
@@ -2607,7 +2992,7 @@ input,select{font-family:inherit;}
       var b = e.target.closest('.hv-btn'); if (!b) return;
       state.tone = b.dataset.tone;
       applyPreviewStyle();
-      toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드' }[state.tone]));
+      toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
     });
     var sb = $('#pvSharpBtn');
     if (sb) sb.addEventListener('click', function () {
@@ -2798,6 +3183,7 @@ input,select{font-family:inherit;}
       { t: '3–7초 · DETAIL', h: '질감과 결을 보여 주는 클로즈업', d: '천천히 기울이며 디테일을 담는 팬 샷', shot: '팬 샷' },
       { t: '7–12초 · STORE', h: state.kit.store + ' 매장 전경 + 안내 자막', d: (ph ? '연락처 ' + ph + ' · ' : '') + '위치 자막을 자동으로 입혀요', shot: '와이드' }
     ];
+    markUsed();
     renderAiScenes();
     renderContent();
   }
@@ -2832,6 +3218,7 @@ input,select{font-family:inherit;}
     if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 40);
   }
   function closeModal(el) {
+    blurActive();
     el.hidden = true;
     if (!$$('.modal-back').some(function (m) { return !m.hidden; })) document.body.classList.remove('locked');
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
@@ -2858,13 +3245,21 @@ input,select{font-family:inherit;}
   });
 
   /* ───────── brand kit modal ───────── */
+  function syncToneCustomField() {
+    var sel = $('#fTone'); var wrap = $('#fToneCustomWrap');
+    if (!sel || !wrap) return;
+    wrap.hidden = sel.value !== 'custom';
+  }
+  if ($('#fTone')) $('#fTone').addEventListener('change', syncToneCustomField);
   function fillKitForm(k) {
     $('#fStore').value = k.store;
     $('#fPhone').value = k.phone;
-    $('#fTone').value = k.tone;
+    if (k.customTone) { $('#fTone').value = 'custom'; $('#fToneCustom').value = k.customTone; }
+    else { $('#fTone').value = k.tone; $('#fToneCustom').value = ''; }
     $('#fTopic').value = k.topic;
     $('#fTags').value = k.tags;
     $('#kitErr').hidden = true;
+    syncToneCustomField();
   }
   $('#btnBrandKit').addEventListener('click', function () {
     fillKitForm(state.kit);
@@ -2882,12 +3277,19 @@ input,select{font-family:inherit;}
       $('#fStore').focus();
       return;
     }
+    var toneVal = $('#fTone').value;
+    var customTone = '';
+    if (toneVal === 'custom') {
+      customTone = ($('#fToneCustom').value || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+      toneVal = customTone ? inferTone(customTone) : 'warm';
+    }
     state.kit = {
       store: store,
       phone: $('#fPhone').value.trim(),
-      tone: TONE_LABEL[$('#fTone').value] ? $('#fTone').value : 'warm',
+      tone: TONE_LABEL[toneVal] ? toneVal : 'warm',
       topic: $('#fTopic').value.trim() || DEFAULT_KIT.topic,
-      tags: $('#fTags').value.trim()
+      tags: $('#fTags').value.trim(),
+      customTone: customTone
     };
     state.topic = state.kit.topic;
     var at2 = $('#aiTopic');
@@ -2923,6 +3325,7 @@ input,select{font-family:inherit;}
         '<button class="r-go prep-copy" type="button" data-prep-copy="' + c.id + '">복사</button>';
       ul.appendChild(li);
     });
+    markUsed();
     saveHistory(picked);
     openModal($('#prepModal'));
   }
@@ -3288,8 +3691,6 @@ input,select{font-family:inherit;}
   if (pvSoundBtn) pvSoundBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     state.demoSound = !state.demoSound;
-    demoWantSound = state.demoSound;
-    disarmDemoTap();
     syncDemoSound();
     if (state.demoSound && pvDemo) {
       if (state.media.kind === 'demo' && (demoStopped || pvDemo.ended)) { demoStopped = false; demoPlays = 0; hideDemoReplay(); try { pvDemo.currentTime = 0; } catch (e1) {} }
@@ -3363,14 +3764,124 @@ input,select{font-family:inherit;}
     selectPlan(1, false);
   }
 
+  /* ───────── clipkobiz19 · 세부 디자인 프리셋 · 브랜드 키트 · 커스텀 말투 · 스마트 CTA · PWA 설치 ───────── */
+  function hexA(hex, a) {
+    var h = String(hex || '#FF7A4D').replace('#', '');
+    if (h.length !== 6) h = 'FF7A4D';
+    var n = Math.max(0, Math.min(255, Math.round(a * 255)));
+    return '#' + h + (n < 16 ? '0' : '') + n.toString(16);
+  }
+  function syncPresetChips() {
+    var root = $('#bzPresets'); if (!root) return;
+    var d = state.design || DEFAULT_DESIGN;
+    var map = { subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, tpl: d.tpl || '', brandColor: d.color, brandFont: d.font, brandLogo: d.logo };
+    $$('[data-group]', root).forEach(function (grp) {
+      var val = map[grp.dataset.group];
+      $$('.bp-chip,.bp-swatch', grp).forEach(function (c) { var on = c.dataset.v === val; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    });
+  }
+  function updateBrandUi() {
+    var d = state.design || DEFAULT_DESIGN;
+    var b = $('#pvBrand');
+    if (b) {
+      var mobile = layoutMode !== 'pc';
+      var show = d.logo !== 'none' && (!mobile || state.view === 'studio');
+      b.hidden = !show;
+      b.dataset.pos = d.logo;
+      var tx = $('#pvBrandTx'); if (tx) tx.textContent = (state.kit && state.kit.store) ? state.kit.store : 'Clipko Biz';
+    }
+  }
+  function applyBrand() {
+    var d = state.design || DEFAULT_DESIGN;
+    var root = document.documentElement.style;
+    root.setProperty('--brand', d.color);
+    root.setProperty('--brand-deep', d.color);
+    root.setProperty('--brand-soft', hexA(d.color, .14));
+    root.setProperty('--brand-line', hexA(d.color, .38));
+    root.setProperty('--brand-font', d.font === 'serif' ? 'var(--serif)' : 'var(--kr)');
+    updateBrandUi();
+    syncPresetChips();
+  }
+  var bpRoot = $('#bzPresets');
+  if (bpRoot) bpRoot.addEventListener('click', function (e) {
+    var btn = e.target.closest('.bp-chip,.bp-swatch'); if (!btn) return;
+    var grp = btn.closest('[data-group]'); if (!grp) return;
+    var g = grp.dataset.group, v = btn.dataset.v;
+    if (g === 'subFont') { state.subFont = v; applyPreviewStyle(); }
+    else if (g === 'subStyle') { state.subStyle = v; applyPreviewStyle(); }
+    else if (g === 'subPos') { state.subPos = v; applyPreviewStyle(); }
+    else if (g === 'tpl') { state.design.tpl = (state.design.tpl === v) ? '' : v; saveDesign(); renderContent(); toast(state.design.tpl ? '게시물 템플릿 · ' + btn.textContent.trim() : '기본 문구로 돌아갔어요'); }
+    else if (g === 'brandColor') { state.design.color = v; saveDesign(); applyBrand(); toast('시그니처 컬러 저장 · 5채널 미리보기에 반영했어요'); }
+    else if (g === 'brandFont') { state.design.font = v; saveDesign(); applyBrand(); applyPreviewStyle(); toast('대표 폰트 저장 · 캡션 미리보기에 반영했어요'); }
+    else if (g === 'brandLogo') { state.design.logo = v; saveDesign(); applyBrand(); toast(v === 'none' ? '로고 표시를 껐어요' : '로고 위치 저장 · 영상에 반영했어요'); }
+    syncPresetChips();
+  });
+
+  /* 말투 직접 적기 (Step 1) */
+  function inferTone(t) {
+    if (/발랄|핫|장난|재밌|유머|빠르|신나|젊|트렌드/.test(t)) return 'bright';
+    if (/정중|격식|공식|클래식|단정/.test(t)) return 'polite';
+    if (/전문|신뢰|원칙|장인|정통|프로/.test(t)) return 'expert';
+    return 'warm';
+  }
+  function syncToneCards() {
+    var ct = !!(state.kit.customTone || '').trim();
+    $$('.bz-mc').forEach(function (b) { var on = !ct && b.dataset.tone === state.kit.tone; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var cbtn = $('#bzCustomToneBtn'); if (cbtn) { cbtn.classList.toggle('on', ct); cbtn.setAttribute('aria-pressed', ct ? 'true' : 'false'); }
+    var cti = $('#bzCustomToneInput'); if (cti && cti.value !== (state.kit.customTone || '')) cti.value = state.kit.customTone || '';
+  }
+  var bzCustBtn = $('#bzCustomToneBtn'), bzCustWrap = $('#bzCustomToneWrap'), bzCustInput = $('#bzCustomToneInput');
+  if (bzCustBtn && bzCustWrap && bzCustInput) {
+    bzCustBtn.addEventListener('click', function () {
+      var open = bzCustWrap.hidden;
+      bzCustWrap.hidden = !open;
+      bzCustBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) setTimeout(function () { try { bzCustInput.focus(); } catch (e) {} }, 30);
+    });
+    var custDeb = null;
+    function setCustomTone(v) {
+      v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 24);
+      state.kit.customTone = v;
+      if (v) state.kit.tone = inferTone(v);
+      safeStorageSet(LS_KIT, state.kit);
+      if (state.aiPlan) buildAiPlan(); else renderContent();
+      renderStudio();
+    }
+    bzCustInput.addEventListener('input', function () { clearTimeout(custDeb); custDeb = setTimeout(function () { setCustomTone(bzCustInput.value); }, 160); });
+    bzCustInput.addEventListener('blur', function () { if (bzCustInput.value.trim() !== (state.kit.customTone || '')) setCustomTone(bzCustInput.value); });
+    bzCustInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bzCustInput.blur(); } });
+  }
+
+  /* 스마트 CTA — 첫 방문/재방문 문구 자동 전환 (localStorage.clipko_biz_used) */
+  function isUsed() { try { return localStorage.getItem(LS_USED) === '1'; } catch (e) { return false; } }
+  function updateLandCta() {
+    var used = isUsed();
+    var tx = $('#landMainTx'), sub = $('#landMainSub');
+    if (tx) tx.textContent = used ? '새 영상 만들기' : '무료로 내 영상 만들기';
+    if (sub) sub.hidden = used;
+  }
+  function markUsed() {
+    try { if (localStorage.getItem(LS_USED) !== '1') localStorage.setItem(LS_USED, '1'); } catch (e) {}
+    updateLandCta();
+  }
+
   /* ───────── PWA install ───────── */
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
   });
+  function isStandalonePwa() {
+    try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function installDismissed() { try { return localStorage.getItem('clipko.biz.install.dismissed.v1') === '1'; } catch (e) { return false; } }
+  function updateInstallUi() {
+    var w = $('#pwaInstallWrap'); if (!w) return;
+    var show = !isStandalonePwa() && !installDismissed();
+    w.hidden = !show;
+  }
   function handleInstall() {
-    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var standalone = isStandalonePwa();
     if (standalone) { toast('이미 홈 화면 앱으로 열려 있어요 ✓'); return; }
     if (deferredPrompt) {
       deferredPrompt.prompt();
@@ -3383,6 +3894,15 @@ input,select{font-family:inherit;}
     openModal($('#installModal'));
   }
   $('#btnInstall2').addEventListener('click', handleInstall);
+  var pwaBtn = $('#pwaInstallBtn');
+  if (pwaBtn) pwaBtn.addEventListener('click', handleInstall);
+  var pwaX = $('#pwaInstallX');
+  if (pwaX) pwaX.addEventListener('click', function (e) {
+    e.stopPropagation();
+    try { localStorage.setItem('clipko.biz.install.dismissed.v1', '1'); } catch (err) {}
+    updateInstallUi();
+  });
+
 
   /* ───────── pull-to-refresh · 당겨서 새로고침 (홈 화면 PWA) ─────────
    * scrollY === 0 에서 손가락을 아래로 당길 때만 동작 · 모달/잠금 중엔 무시 · passive 리스너만 사용 */
@@ -3506,6 +4026,7 @@ input,select{font-family:inherit;}
   }
   function closeLogin() {
     if (!loginBack || loginBack.hidden) return;
+    blurActive();
     loginBack.classList.remove('on');
     document.body.classList.remove('locked');
     setTimeout(function () { loginBack.hidden = true; }, 220);
@@ -3636,49 +4157,14 @@ input,select{font-family:inherit;}
     try { pvDemo.volume = DEMO_VOL; } catch (e) {}
   }
   function startDemoPlayback() {
+    /* clipko14 · 기본 무음 출발 — 처음부터 muted 자동재생. 소리는 사용자가 🔊 버튼을 탭할 때만 켜진다 (첫 터치 자동 언뮤트 없음) */
     var v = pvDemo; if (!v) return;
     demoPlays = 0; demoStopped = false; hideDemoReplay();
-    if (state.demoSound) {
-      v.muted = false;
-      try { v.volume = 0; } catch (e) {}
-      var pr = null;
-      try { pr = v.play(); } catch (e2) {}
-      if (pr && pr.then) {
-        var fallback = function () {
-          /* iOS Safari·모바일 브라우저가 소리 자동재생을 막음 → 음소거로 이어 재생(멈춤 0) + 첫 터치에서 자동 언뮤트 */
-          demoAutoplayBlocked = true; state.demoSound = false; demoWantSound = true;
-          v.muted = true; try { v.volume = DEMO_VOL; } catch (e3) {}
-          try { var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e4) {}
-          armDemoFirstTap(); syncDemoSound(); startDemoFade();
-        };
-        pr.then(function () {
-          demoAutoplayBlocked = false; syncDemoSound(); startDemoFade();
-          /* Chromium 계열은 소리 자동재생을 거부할 때 play() 약속을 resolve 한 뒤 곧바로 pause 시킴 → 320ms 후 확인 */
-          setTimeout(function () { if (state.media.kind === 'demo' && v.paused && !v.ended) fallback(); }, 320);
-        }, fallback);
-      } else { syncDemoSound(); startDemoFade(); }
-    } else {
-      v.muted = true;
-      try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-      syncDemoSound(); startDemoFade();
-    }
-  }
-  function armDemoFirstTap() {
-    if (demoTapArmed) return;
-    demoTapArmed = true;
-    demoTapHandler = function (e) {
-      if (state.media.kind !== 'demo') return;
-      if (!demoWantSound) { disarmDemoTap(); return; }
-      var t = e && e.target;
-      if (t && t.closest && (t.closest('#pvSound') || t.closest('#pvReplay'))) return; /* 소리 버튼·다시 보기는 자체 처리 */
-      state.demoSound = true;
-      try { pvDemo.muted = false; if (pvDemo.volume < 0.05) pvDemo.volume = DEMO_VOL; } catch (err) {}
-      try { var pr = pvDemo.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err2) {}
-      demoSwallowClickUntil = performance.now() + 600;
-      syncDemoSound();
-      disarmDemoTap();
-    };
-    document.addEventListener('pointerdown', demoTapHandler, true);
+    demoAutoplayBlocked = false;
+    v.muted = true;
+    try { v.volume = DEMO_VOL; } catch (e) {}
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e2) {}
+    syncDemoSound(); startDemoFade();
   }
   function disarmDemoTap() {
     if (demoTapHandler) document.removeEventListener('pointerdown', demoTapHandler, true);
@@ -3723,9 +4209,8 @@ input,select{font-family:inherit;}
     demoPlays = 0; demoStopped = false; hideDemoReplay();
     pvDemo.style.transition = 'none'; pvDemo.style.opacity = '1';
     try { pvDemo.currentTime = 0; } catch (err) {}
-    if (demoWantSound && !state.demoSound) state.demoSound = true; /* 사용자 탭 → 소리 켜기 */
     pvDemo.muted = !state.demoSound;
-    try { pvDemo.volume = 0; } catch (err) {}
+    try { pvDemo.volume = DEMO_VOL; } catch (err) {}
     try { var pr = pvDemo.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err2) {}
     disarmDemoTap();
     syncDemoSound();
@@ -3759,7 +4244,10 @@ input,select{font-family:inherit;}
     if (mode === 'mobile') {
       var det = $('#bzDetails');
       if (det) {
-        moveNode($('#pvViewBar'), det);
+        var pvbar = $('#pvViewBar');
+        moveNode(pvbar, det);
+        var pres = $('#bzPresets');
+        if (pres) { moveNode(pres, det); if (pvbar && pvbar.parentNode === det) det.insertBefore(pres, pvbar.nextSibling); }
         moveNode($('#shieldCard'), det);
         moveNode($('#dropZone'), det);
         moveNode(document.querySelector('.h-grid'), det);
@@ -3767,8 +4255,8 @@ input,select{font-family:inherit;}
       }
       var slot = $('#bzAiSlot');
       if (slot) moveNode($('#panelAI'), slot);
-      /* #51963 · 예시 쇼릴 칩·소리 버튼을 영상 밖 1줄 바(vcShotBar)로 이동 */
-      var sbar = $('#vcShotBar');
+      /* clipko14 · 예시 쇼릴 칩·소리 버튼을 영상 프레임 안쪽 안전 라인(shotSafe)으로 */
+      var sbar = $('#shotSafe');
       if (sbar) {
         var vmeta = document.querySelector('.vc-meta');
         if (vmeta) moveNode(vmeta, sbar);
@@ -3776,6 +4264,12 @@ input,select{font-family:inherit;}
         if (vsnd) moveNode(vsnd, sbar);
       }
       bzHistoryInit();
+    } else {
+      /* PC · 세부 디자인 프리셋을 톤 바 바로 아래로 */
+      var hyb = document.querySelector('.hyb');
+      var pvbar2 = $('#pvViewBar');
+      var pres2 = $('#bzPresets');
+      if (hyb && pres2) { moveNode(pres2, hyb); if (pvbar2 && pvbar2.parentNode === hyb) hyb.insertBefore(pres2, pvbar2.nextSibling); }
     }
     renderStudio();
   }
@@ -3807,6 +4301,8 @@ input,select{font-family:inherit;}
       var b = e.target.closest('.bz-mc'); if (!b) return;
       var t = b.dataset.tone; if (!TONE_LABEL[t]) return;
       state.kit.tone = t;
+      state.kit.customTone = '';
+      var cti = $('#bzCustomToneInput'); if (cti) cti.value = '';
       safeStorageSet(LS_KIT, state.kit);
       if (state.aiPlan) buildAiPlan(); else renderContent();
       renderStudio();
@@ -3884,8 +4380,8 @@ input,select{font-family:inherit;}
     var lb = $('#loginBack');
     if (lb && !lb.hidden) { closeLogin(); return; }
     if (state.view === 'studio') {
-      if (state.detailOpen) { state.detailOpen = false; renderStudio(); return; }
       if (state.step === 2) { bzGo('studio1'); return; }
+      if (state.detailOpen) { state.detailOpen = false; renderStudio(); return; }
       bzGo('land'); return;
     }
   }
@@ -3923,6 +4419,10 @@ input,select{font-family:inherit;}
   if (pvDemo) pvDemo.loop = false;
   useDemo(false);
   applyMobileLayout();
+  applyBrand();
+  applyPreviewStyle();
+  updateLandCta();
+  updateInstallUi();
   bzHistoryInit();
   /* #52040 · 이미 홈 화면 앱(PWA standalone)으로 열려 있으면 '홈 화면에 바로 추가' 섹션 숨김 */
   try {
@@ -3935,6 +4435,7 @@ input,select{font-family:inherit;}
   applyCloudState();
   renderHistory();
   hydrateHistoryThumbs();
+  updateInstallUi();
   var hsImg = $('#hsDemoImg');
   if (hsImg) {
     if (hsImg.complete && hsImg.naturalWidth) drawShieldDemo();
@@ -3943,7 +4444,7 @@ input,select{font-family:inherit;}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20261230biz18').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=20261230biz19').catch(function () {});
     });
   }
 })();

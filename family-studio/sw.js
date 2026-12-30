@@ -1,6 +1,6 @@
 /* Clipko · 원클릭 AI 영상 스튜디오 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-20261230-clipko13';
-const Q = '?v=20261230clipko13';
+const V = 'clipko-20261230-clipko14';
+const Q = '?v=20261230clipko14';
 const CORE = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const CORE = [
   'assets/demo-showreel-family.jpg',
   'splash/splash-icon.png',
   'assets/fonts/PretendardVariable.woff2',
+  'assets/fonts/Gaegu-Bold.woff2',
   'icons/icon-192.png' + Q,
   'icons/icon-512.png' + Q,
   'icons/apple-touch-icon.png' + Q,

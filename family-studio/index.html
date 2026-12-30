@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261230-clipko13" style="background:#FFFBF8">
+<html lang="ko" data-build="20261230-clipko14" style="background:#FFFBF8">
 <head>
 <meta charset="utf-8">
 <script>try{if(sessionStorage.getItem('clipko.splash.v1')==='1')document.documentElement.classList.add('no-splash');}catch(e){}</script>
@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=20261230clipko13">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko13">
+<link rel="manifest" href="manifest.webmanifest?v=20261230clipko14">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230clipko14">
 <!-- iOS 네이티브 런치 이미지 (오리엔테이션: 세로) — 0% 시점 OS 검은 화면 제거 -->
 <link rel="apple-touch-startup-image" href="splash/splash-1260x2736.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -29,9 +29,9 @@
 <link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko13">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko13">
-<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko13">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=20261230clipko14">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261230clipko14">
+<link rel="preload" as="image" href="icons/icon-192.png?v=20261230clipko14">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
@@ -970,6 +970,122 @@ body.locked{overflow:hidden;}
   .wz-powered b{font-weight:800;color:#64748B;}
 }
 </style>
+<style id="v14">
+/* ══════════ clipko14 · iPhone 입력 확대 방지 · 글래스 헤더 · 프레임 안쪽 칩 · 세부 디자인 프리셋 · PWA 설치 · PC 빠른 시작 ══════════ */
+@font-face{font-family:'Gaegu';src:url('assets/fonts/Gaegu-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+/* 1) iPhone Safari 입력창 자동 확대 제거 — 모든 입력 16px 이상 */
+input,textarea,select{font-size:16px !important;}
+
+/* 9) 상단 sticky 헤더 글래스 통일 — 스크롤 글씨 비침 제거 */
+.topbar{background:rgba(255,251,248,.88) !important;-webkit-backdrop-filter:blur(18px) saturate(140%) !important;backdrop-filter:blur(18px) saturate(140%) !important;border-bottom:1px solid rgba(15,23,42,.06);}
+.topbar::after{display:none !important;}
+
+/* 4) 상단 우측 미니 앱 설치 필 (양 앱 패밀리룩) */
+.pwa-install{display:inline-flex;align-items:center;gap:0;flex:none;}
+.pwa-install[hidden]{display:none !important;}
+.pwa-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:#fff;color:#111827;font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 10px -8px rgba(15,23,42,.35);}
+.pwa-btn:active{transform:scale(.97);}
+.pwa-x{width:20px;height:20px;border-radius:50%;border:0;background:rgba(15,23,42,.08);color:#64748B;font-size:12px;line-height:1;display:grid;place-items:center;padding:0;margin-left:3px;}
+
+/* 앱 설치 안내 미니 시트 */
+.inst-step{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-2);align-items:flex-start;}
+.inst-step:first-of-type{margin-top:14px;border-top:1px solid var(--line);}
+.inst-step b{flex:none;width:122px;font-size:12.5px;font-weight:800;color:var(--ink);}
+.inst-step span{font-size:12.5px;color:var(--muted);line-height:1.6;}
+.inst-step em{font-style:normal;font-weight:800;color:var(--ink);border-bottom:1px solid var(--apricot);padding-bottom:1px;}
+.ls-inst-act{margin-top:16px;}
+
+/* 3) 영상 프레임 안쪽 안전 라인 칩 (모바일 · 우상단 빈 코너) */
+.shot-safe{display:none;}
+@media (max-width:1023px){
+  .wz-shotbar{display:none !important;}
+  .shot-safe{position:absolute;top:6px;right:6px;z-index:6;display:flex;align-items:center;gap:4px;max-width:calc(100% - 12px);pointer-events:none;}
+  .shot-safe .wz-chip{position:static;max-width:none;height:22px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:750;letter-spacing:-.01em;background:rgba(15,23,42,.52);color:#fff;border:0;box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:inline-flex;align-items:center;white-space:nowrap;pointer-events:none;}
+  .shot-safe .wz-chip.l{left:auto;right:auto;background:rgba(15,23,42,.52);color:#fff;}
+  .shot-safe .wz-chip.r{right:auto;margin-left:0;background:rgba(15,23,42,.52);color:#fff;border:0;}
+  .shot-safe .sfx-toggle{position:static !important;top:auto !important;bottom:auto !important;right:auto !important;z-index:7;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px 0 6px;border-radius:999px;border:0;background:rgba(15,23,42,.52);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:auto;cursor:pointer;}
+  .shot-safe .sfx-toggle.on{background:rgba(255,122,77,.94);color:#fff;}
+  .shot-safe .sfx-toggle[hidden]{display:none !important;}
+  .wz-top{background:rgba(255,251,248,.88) !important;-webkit-backdrop-filter:blur(18px) saturate(140%) !important;backdrop-filter:blur(18px) saturate(140%) !important;border-bottom:1px solid rgba(15,23,42,.06);}
+  /* 9) 모바일 섹션 세로 여백 리듬 */
+  .wz-q{margin:18px 2px 0;}
+  .wz-moods{margin-top:14px;}
+  .wz-memo-slot{margin-top:12px;}
+  .wz-upload{margin:12px 0 4px;}
+  .wz-details{gap:10px;}
+}
+
+/* 7) 분위기 4카드 + ＋ 직접 적기 */
+.mood-custom{margin-top:10px;}
+.mood-custom-chip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 10px;border-radius:999px;border:1px dashed #CFD4DC;background:#fff;color:#475569;font-size:12.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.mood-custom-chip i{font-style:normal;color:#FF7A4D;font-weight:800;}
+.mood-custom-chip.on{border-style:solid;border-color:#FF7A4D;background:#FFF1EB;color:#E85E32;font-weight:800;}
+.mood-custom-wrap{margin-top:8px;}
+.mood-custom-wrap[hidden]{display:none !important;}
+.mood-custom-input{width:100%;height:46px;padding:0 13px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;font-weight:650;color:#111827;outline:none;-webkit-appearance:none;appearance:none;}
+.mood-custom-input:focus{border-color:#FF7A4D;}
+.mood-custom-input::placeholder{color:#9CA3AF;font-weight:600;}
+
+/* 8) 세부 디자인 프리셋 (Step 2 접힘 드로어 안) */
+.dp{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:9px;}
+.dp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.dp-head b{font-size:13px;font-weight:800;letter-spacing:-.03em;color:#111827;}
+.dp-head small{font-size:10.5px;font-weight:600;color:#9CA3AF;white-space:nowrap;}
+.dp-row{display:flex;align-items:center;gap:8px;}
+.dp-lb{flex:none;width:50px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#6B7280;white-space:nowrap;}
+.dp-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0;}
+.dp-chip{height:28px;padding:0 10px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;color:#4B5563;font-size:11.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;}
+.dp-chip.on{background:#FFF1EB;border-color:#FF7A4D;color:#E85E32;font-weight:800;}
+
+/* 자막 프리셋 — 미리보기 자막(#subOv)에 실시간 반영 */
+#subOv[data-sf="serif"] .sub-text{font-family:'AppleMyungjo','Nanum Myeongjo','Noto Serif KR','Batang',Georgia,serif !important;letter-spacing:-.01em !important;font-weight:800 !important;}
+#subOv[data-sf="bold"] .sub-text{font-weight:900 !important;letter-spacing:-.055em !important;}
+#subOv[data-sf="hand"] .sub-text{font-family:'Gaegu','Apple SD Gothic Neo',cursive !important;font-weight:700 !important;letter-spacing:0 !important;line-height:1.06 !important;transform:rotate(-2deg);}
+#subOv[data-ss="shadow"] .sub-text{color:#fff !important;text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5) !important;background:none !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;}
+#subOv[data-ss="box"] .sub-text{color:#fff !important;background:rgba(0,0,0,.72) !important;padding:5px 12px !important;border-radius:10px !important;text-shadow:none !important;box-shadow:0 8px 20px -10px rgba(0,0,0,.5) !important;}
+#subOv[data-ss="coral"] .sub-text{color:#FF7A4D !important;background:none !important;padding:0 !important;text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.9) !important;}
+#subOv[data-ss="yellow"] .sub-text{color:#FFE14D !important;background:none !important;padding:0 !important;text-shadow:0 2px 10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.7) !important;}
+#subOv[data-sp="bottom"]{bottom:44px;top:auto;transform:none;}
+#subOv[data-sp="center"]{bottom:auto;top:50%;transform:translateY(-50%);}
+#subOv[data-sp="top"]{bottom:auto;top:16px;}
+/* Step 2에서는 예시 쇼릴 위에서도 자막 프리셋을 바로 확인할 수 있게 미리보기 자막 표시 + 가독성 스크림 */
+body[data-step="2"] .frame.demo .sub-ov{display:flex !important;}
+body[data-step="2"] .frame.demo::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,23,42,.26) 0%,rgba(15,23,42,.12) 42%,rgba(15,23,42,.5) 100%);}
+body[data-step="2"] .frame.demo #subOv{z-index:2;}
+
+@media (min-width:1024px){
+  #subOv[data-sp="bottom"]{bottom:48px;}
+  #subPresets{order:7;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+  #subPresets .dp-row{gap:10px;}
+  .pc-acts .pwa-btn{height:30px;padding:0 10px;font-size:11px;font-weight:750;border-radius:8px;box-shadow:none;border-color:var(--line);}
+  .pc-acts .pwa-x{width:18px;height:18px;font-size:11px;}
+}
+
+/* 6) PC(≥1024px) 좌측 사이드바 빠른 시작 템플릿 + 캔버스 도트 텍스처 */
+.pc-quick{display:none;}
+@media (min-width:1024px){
+  .pc-quick{display:block;}
+  .pc-qchips{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px;}
+  .pc-qchip{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;transition:border-color .15s,background .15s,color .15s;}
+  .pc-qchip:hover{border-color:var(--coral);background:var(--apricot-soft);color:var(--apricot-deep);}
+  .stage{background-image:radial-gradient(rgba(15,23,42,.075) 1px, transparent 1.3px),radial-gradient(900px 420px at 50% 0%, rgba(255,255,255,.95), rgba(247,248,250,0) 72%);background-size:20px 20px, 100% 100%;background-position:0 0, 0 0;}
+  #stageEdit,#stageAi{background:transparent;}
+}
+
+/* #52384 · 세로(9:16)·정방형 실영상 업로드 시 프레임이 좌측에 쏠려 우측이 비던 버그 — 항상 전폭·정중앙·다크 배경 */
+@media (max-width:1023px){
+  #stageEdit .frame{width:100% !important;margin-left:0 !important;margin-right:0 !important;background:#0F172A !important;}
+  #stageEdit .frame[data-orient="portrait"],
+  #stageEdit .frame[data-orient="square"]{aspect-ratio:4/3 !important;max-height:38vh;}
+  #stageEdit .frame[data-orient="portrait"] #mediaVideo,
+  #stageEdit .frame[data-orient="portrait"] #mediaImg,
+  #stageEdit .frame[data-orient="square"] #mediaVideo,
+  #stageEdit .frame[data-orient="square"] #mediaImg{width:100%;height:100%;left:0;top:0;object-fit:contain;object-position:50% 50%;}
+  #stageEdit .frame[data-orient="portrait"] #subOv,
+  #stageEdit .frame[data-orient="square"] #subOv{left:12px;right:12px;}
+}
+</style>
 </head>
 <body data-mode="edit" data-step="1" data-layout="mobile" style="background:#FFFBF8">
 
@@ -985,7 +1101,7 @@ body.locked{overflow:hidden;}
   <div class="topbar-in">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <img src="icons/icon-192.png?v=20261230clipko13" alt="" width="22" height="22" decoding="async">
+      <img src="icons/icon-192.png?v=20261230clipko14" alt="" width="22" height="22" decoding="async">
     </span>
     <span class="brand-text">
       <span class="brand-line">
@@ -1045,6 +1161,10 @@ body.locked{overflow:hidden;}
           </button>
           <div class="wz-mid" id="wzMid">1 <i>/</i> 2</div>
           <button class="wz-txt" id="wzRight" type="button">영상 올리기</button>
+          <div class="pwa-install" id="pwaInstallWrap" hidden>
+            <button class="pwa-btn" id="pwaInstallBtn" type="button" aria-label="홈 화면에 앱 설치">📲 앱 설치</button>
+            <button class="pwa-x" id="pwaInstallX" type="button" aria-label="설치 버튼 닫기">×</button>
+          </div>
         </div>
         <div class="wz-steps wz-only" id="wzSteps">
           <button class="wz-stp on" type="button" data-stp="1"><i>1</i>분위기</button>
@@ -1105,6 +1225,8 @@ body.locked{overflow:hidden;}
           <div class="sub-ov" id="subOv" aria-hidden="true"><span class="sub-eyebrow" id="subEyebrow">신나게 · 한 줄 자막</span><span class="sub-text" id="subText">어제 눈 온 날, 온 가족이 제대로 놀았다</span></div>
           <!-- 쇼릴 2회 재생 후 엔딩 로고 프레임 정지 → 다시 보기 -->
           <button class="demo-replay" id="demoReplay" type="button" hidden aria-label="쇼릴 다시 보기"><span aria-hidden="true">↺</span> 다시 보기</button>
+          <!-- clipko14 · 프레임 안쪽 안전 라인 (쇼릴 칩 + 소리 버튼 — 모바일에서 JS가 이 안으로 이동) -->
+          <div class="shot-safe" id="shotSafe"></div>
           <!-- 영상 불러오기 진행 오버레이 (change 즉시 표시 → loadedmetadata/canplay 후 닫힘) -->
           <div class="load-ov" id="loadOv" hidden role="status" aria-live="polite">
             <div class="load-card">
@@ -1127,6 +1249,12 @@ body.locked{overflow:hidden;}
             <button class="wz-mc" type="button" data-mood="귀엽게" aria-pressed="false"><span class="mi emo" aria-hidden="true">🧸</span><span class="mt"><b>귀엽게</b><small>동글동글, 스티커 자막</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
             <button class="wz-mc" type="button" data-mood="잔잔하게" aria-pressed="false"><span class="mi emo" aria-hidden="true">🌙</span><span class="mt"><b>잔잔하게</b><small>차분하게, 여운 있게</small></span><span class="mcheck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.6l3.4 3.4 7.6-7.6"/></svg></span></button>
           </div>
+          <div class="mood-custom" id="wzMoodCustom">
+            <button class="mood-custom-chip" id="wzCustomMoodBtn" type="button" aria-expanded="false" aria-controls="wzCustomMoodWrap"><i aria-hidden="true">＋</i> 다른 느낌 직접 적기</button>
+            <div class="mood-custom-wrap" id="wzCustomMoodWrap" hidden>
+              <input id="wzCustomMoodInput" class="mood-custom-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="예: 영화 예고편처럼, 장난스럽게 빠르게">
+            </div>
+          </div>
           <div class="wz-memo-slot" id="wzMemoSlot"></div>
         </section>
         <section class="wz-step wz-only" id="wzStep2" aria-label="2단계 · 결과" hidden>
@@ -1136,6 +1264,32 @@ body.locked{overflow:hidden;}
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.6 10 12.6l5-5"/></svg>
           </button>
           <div class="wz-details" id="wzDetails" hidden>
+            <div class="dp" id="subPresets" role="group" aria-label="세부 디자인 프리셋">
+              <div class="dp-head"><b>세부 디자인</b><small>자막 · 톤이 미리보기에 바로 반영</small></div>
+              <div class="dp-row"><span class="dp-lb">자막 폰트</span><div class="dp-chips" data-group="subFont">
+                <button class="dp-chip on" type="button" data-v="sans" aria-pressed="true">고딕</button>
+                <button class="dp-chip" type="button" data-v="serif" aria-pressed="false">세리프</button>
+                <button class="dp-chip" type="button" data-v="bold" aria-pressed="false">볼드</button>
+                <button class="dp-chip" type="button" data-v="hand" aria-pressed="false">손글씨</button>
+              </div></div>
+              <div class="dp-row"><span class="dp-lb">자막 스타일</span><div class="dp-chips" data-group="subStyle">
+                <button class="dp-chip on" type="button" data-v="shadow" aria-pressed="true">흰 그림자</button>
+                <button class="dp-chip" type="button" data-v="box" aria-pressed="false">검정 배경</button>
+                <button class="dp-chip" type="button" data-v="coral" aria-pressed="false">코랄</button>
+                <button class="dp-chip" type="button" data-v="yellow" aria-pressed="false">노랑</button>
+              </div></div>
+              <div class="dp-row"><span class="dp-lb">자막 위치</span><div class="dp-chips" data-group="subPos">
+                <button class="dp-chip on" type="button" data-v="bottom" aria-pressed="true">하단</button>
+                <button class="dp-chip" type="button" data-v="center" aria-pressed="false">중앙</button>
+                <button class="dp-chip" type="button" data-v="top" aria-pressed="false">상단</button>
+              </div></div>
+              <div class="dp-row"><span class="dp-lb">화면 톤</span><div class="dp-chips" data-group="tone">
+                <button class="dp-chip on" type="button" data-v="orig" aria-pressed="true">원본</button>
+                <button class="dp-chip" type="button" data-v="clear" aria-pressed="false">맑은 톤</button>
+                <button class="dp-chip" type="button" data-v="film" aria-pressed="false">필름</button>
+                <button class="dp-chip" type="button" data-v="cinema" aria-pressed="false">시네마틱</button>
+              </div></div>
+            </div>
             <div class="wz-menu" id="wzMenu"></div>
             <button class="wz-ai-btn" id="wzAiBtn" type="button"><i aria-hidden="true">✦</i> AI 영상 기획안 만들기</button>
           </div>
@@ -1156,6 +1310,7 @@ body.locked{overflow:hidden;}
               <button type="button" class="vb-btn on" data-tone="orig" aria-pressed="true">원본 유지</button>
               <button type="button" class="vb-btn" data-tone="clear" aria-pressed="false">자연 맑은 톤</button>
               <button type="button" class="vb-btn" data-tone="film" aria-pressed="false">필름 무드</button>
+              <button type="button" class="vb-btn" data-tone="cinema" aria-pressed="false">시네마틱</button>
             </div>
             <button type="button" class="vb-btn vb-onlyme" id="onlyMeBtn" aria-pressed="false"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg>나만 나오게 · 1.6×</button>
           </div>
@@ -1230,6 +1385,12 @@ body.locked{overflow:hidden;}
             <button class="pill" type="button" data-mood="따뜻하게" aria-pressed="false">따뜻하게</button>
             <button class="pill" type="button" data-mood="귀엽게" aria-pressed="false">귀엽게</button>
             <button class="pill" type="button" data-mood="잔잔하게" aria-pressed="false">잔잔하게</button>
+          </div>
+          <div class="mood-custom" id="pcMoodCustom">
+            <button class="mood-custom-chip" id="pcCustomMoodBtn" type="button" aria-expanded="false" aria-controls="pcCustomMoodWrap"><i aria-hidden="true">＋</i> 다른 느낌 직접 적기</button>
+            <div class="mood-custom-wrap" id="pcCustomMoodWrap" hidden>
+              <input id="pcCustomMoodInput" class="mood-custom-input" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="예: 영화 예고편처럼, 장난스럽게 빠르게">
+            </div>
           </div>
         </div>
 
@@ -1437,7 +1598,7 @@ body.locked{overflow:hidden;}
 <!-- ══════════ PC(≥1024px) 전용 B안 · 220px 좌 사이드바 + 340px 우 속성 패널 ══════════ -->
 <aside class="pc-side" id="pcSide" aria-label="워크스페이스">
   <div class="pc-brand">
-    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko13" alt="" width="24" height="24" decoding="async"></span>
+    <span class="pc-bmark" aria-hidden="true"><img src="icons/icon-192.png?v=20261230clipko14" alt="" width="24" height="24" decoding="async"></span>
     <span class="pc-bname">Clipko<i>.</i></span>
     <span class="pc-btag">Family</span>
   </div>
@@ -1450,6 +1611,15 @@ body.locked{overflow:hidden;}
     <div class="pc-slot" id="pcSlotEdit"></div>
     <div class="pc-slot" id="pcSlotLog"></div>
   </nav>
+  <div class="pc-quick" id="pcQuick">
+    <div class="pc-wslbl">빠른 시작</div>
+    <div class="pc-qchips" role="group" aria-label="빠른 시작 템플릿">
+      <button class="pc-qchip" type="button" data-tpl="travel">🧳 여행</button>
+      <button class="pc-qchip" type="button" data-tpl="kids">🧸 아이</button>
+      <button class="pc-qchip" type="button" data-tpl="daily">☕ 일상</button>
+      <button class="pc-qchip" type="button" data-tpl="anniv">🎉 기념일</button>
+    </div>
+  </div>
   <div class="pc-side-foot">
     <p class="pc-sfnote">고른 파일은 이 기기 밖으로 나가지 않아요.</p>
     <div class="pc-slot" id="pcSlotLogin"></div>
@@ -1532,6 +1702,22 @@ body.locked{overflow:hidden;}
   </div>
 </div>
 
+<!-- ══════════ clipko14 · 앱 설치 안내 미니 시트 ══════════ -->
+<div class="lback" id="installBack" hidden>
+  <div class="lsheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="ls-handle" aria-hidden="true"></div>
+    <button class="ls-x" id="installClose" type="button" aria-label="설치 안내 닫기">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>
+    </button>
+    <span class="ls-eyebrow">HOME SCREEN APP</span>
+    <h2 class="ls-title" id="installTitle">홈 화면에 바로 추가</h2>
+    <p class="ls-sub">주소창 없이 앱처럼 열려요. 오프라인에서도 열립니다.</p>
+    <div class="inst-step"><b>아이폰 (Safari)</b><span>하단 <em>공유</em> 버튼 → <em>홈 화면에 추가</em> → <em>추가</em></span></div>
+    <div class="inst-step"><b>안드로이드 (Chrome)</b><span>주소창 오른쪽 <em>⋮</em> 메뉴 → <em>홈 화면에 추가</em> 또는 <em>앱 설치</em></span></div>
+    <div class="ls-inst-act"><button class="btn primary" id="installOk" type="button">확인</button></div>
+  </div>
+</div>
+
 <!-- ══════════ PULL-TO-REFRESH · 당겨서 새로고침 (홈 화면 PWA) ══════════ -->
 <div class="ptr" id="ptr" role="status" aria-live="polite">
   <svg class="ptr-ic" id="ptrIc" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1558,7 +1744,7 @@ body.locked{overflow:hidden;}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261230clipko13"></script>
+<script src="cloud.js?v=20261230clipko14"></script>
 <script>
 (function(){
 'use strict';
@@ -1763,14 +1949,16 @@ const state = {
   custom: false,
   customTitle: '',
   media: { kind: 'demo', name: 'demo-showreel', dur: 11, url: null },
-  demoSound: true,
+  demoSound: false,
+  moodCustom: '',
+  subFont: 'sans', subStyle: 'shadow', subPos: 'bottom',
   ratio: 'orig', tone: 'orig', sharp: true, onlyMe: false,
   ai: { topic: '', mood: '따뜻하게', len: 30, plan: null, seen: 0 },
   log: []
 };
 
 /* ───────────────────────── text engine ───────────────────────── */
-const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko13';
+const DEMO_SRC = 'assets/demo-showreel-family.mp4?v=20261230clipko14';
 const VERB_END = /(했어요|했어|해요|한다|했다|어요|아요|이에요|예요|이야|이다)$/;
 function stripVerbEnd(s) {
   return String(s || '')
@@ -1821,9 +2009,13 @@ function deriveSubject(memo) {
   return { S: S, N: N, tags: kw ? kw.tags.slice() : [] };
 }
 
-function buildTitles(subj, mood) {
+function buildTitles(subj, mood, plain) {
   const tpl = TITLE_TPL[mood] || TITLE_TPL['따뜻하게'];
   const out = [];
+  const ct = (!plain && state.moodCustom) ? String(state.moodCustom).trim() : '';
+  if (ct) {
+    [subj.N + ' — ' + ct + ' 느낌', ct + ' · ' + subj.S, subj.S + ', ' + ct + ' 무드로'].forEach((s) => { if (out.indexOf(s) === -1) out.push(s); });
+  }
   tpl.forEach((t) => {
     const s = t.replace(/\{S\}/g, subj.S).replace(/\{N\}/g, subj.N);
     if (out.indexOf(s) === -1) out.push(s);
@@ -1837,8 +2029,10 @@ function buildCaptionText() {
   const memo = state.memo.replace(/\s+/g, ' ').trim();
   const sent = memo || subj.S;
   const withDot = /[.!?~ㅋㅎ]$/.test(sent) ? sent : sent + '.';
-  const body = m.cap(withDot);
-  const tags = Array.from(new Set([].concat(subj.tags, [m.tag, '#우리집기록', '#가족영상'])));
+  const ct = String(state.moodCustom || '').trim();
+  const body = ct ? (withDot + ' — ' + ct + ' 분위기로 담아 본 우리집 한 편.') : m.cap(withDot);
+  const ctTag = ct ? ['#' + ct.replace(/[\s#.,!?~·-]/g, '')] : [];
+  const tags = Array.from(new Set([].concat(subj.tags, [m.tag], ctTag, ['#우리집기록', '#가족영상'])));
   return { body: body, tags: tags.join(' '), full: body + '\n\n' + tags.join(' ') };
 }
 
@@ -1894,8 +2088,18 @@ const els = {
   wzNext: $('#wzNext'), wzCopyBtn: $('#wzCopyBtn'), wzFamBtn: $('#wzFamBtn'), wzShareBtn: $('#wzShareBtn'),
   wzChipL: $('#wzChipL'), wzChipR: $('#wzChipR'), wzMenu: $('#wzMenu'), wzAiBtn: $('#wzAiBtn'), wzAiBack: $('#wzAiBack'),
   wzMemoSlot: $('#wzMemoSlot'), wzTitleSlot: $('#wzTitleSlot'), memoWrap: $('.memo-wrap'), viewBar: $('#viewBar'), publishCard: $('#publishCard'),
-  memoCard: $('#memoCard'), titleCard: $('#titleCard')
+  memoCard: $('#memoCard'), titleCard: $('#titleCard'),
+  shotSafe: $('#shotSafe'), subPresets: $('#subPresets'),
+  pwaInstallWrap: $('#pwaInstallWrap'), pwaInstallBtn: $('#pwaInstallBtn'), pwaInstallX: $('#pwaInstallX'),
+  installBack: $('#installBack'), installClose: $('#installClose'), installOk: $('#installOk'),
+  pcQuick: $('#pcQuick'),
+  wzCustomBtn: $('#wzCustomMoodBtn'), wzCustomWrap: $('#wzCustomMoodWrap'), wzCustomInput: $('#wzCustomMoodInput'),
+  pcCustomBtn: $('#pcCustomMoodBtn'), pcCustomWrap: $('#pcCustomMoodWrap'), pcCustomInput: $('#pcCustomMoodInput')
 };
+
+/* clipko14 · 전환 시 활성 입력 blur + 스크롤 깔끔 복귀 */
+function blurActive() { try { const a = document.activeElement; if (a && a !== document.body && typeof a.blur === 'function') a.blur(); } catch (e) {} }
+function scrollTopClean() { try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} } }
 
 /* ───────────────────────── 반응형 레이아웃 노드 이동 (모바일 홈 DOM → 태블릿 2컬럼 · PC 3분할) ───────────────────────── */
 const PC_MQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : null;
@@ -1939,6 +2143,8 @@ function applyPcLayout() {
     moveNode(els.pshieldCard, els.editPanel, actions);
     moveNode(els.editPanel, $('#pcPbody'));
     moveNode(els.aiPanel, $('#pcPbody'));
+    moveNode(els.pwaInstallWrap, $('.pc-acts'));
+    moveNode(els.subPresets, stageEdit);
     if (els.memoInput) els.memoInput.placeholder = '오늘 영상은 어떤 장면인가요?';
   } else {
     /* <1024px · 모바일 B안 2스텝 마법사 — 기존 편집 노드를 마법사 슬롯으로 이동 (PC로 돌아가면 restoreNodes가 원위치) */
@@ -1954,11 +2160,11 @@ function applyPcLayout() {
       moveNode(els.loginBtn, els.wzMenu);
     }
     if (els.memoInput) els.memoInput.placeholder = '한 줄 메모 적기 — 오늘 영상은 어떤 장면인가요?';
-    /* #51963 · 쇼릴 칩·소리 버튼을 영상 밖 1줄 바(wzShotBar)로 이동 */
-    if (els.wzShotBar) {
-      moveNode(els.wzChipL, els.wzShotBar);
-      moveNode(els.wzChipR, els.wzShotBar);
-      moveNode(els.demoSound, els.wzShotBar);
+    /* clipko14 · 쇼릴 칩·소리 버튼을 영상 프레임 안쪽 우상단 안전 라인(shotSafe)으로 */
+    if (els.shotSafe) {
+      moveNode(els.wzChipL, els.shotSafe);
+      moveNode(els.wzChipR, els.shotSafe);
+      moveNode(els.demoSound, els.shotSafe);
     }
   }
   requestAnimationFrame(function () { layoutShield(); renderWizard(); });
@@ -2196,6 +2402,7 @@ function applyPreviewStyle() {
   if (state.sharp) f.push('contrast(1.05)', 'saturate(1.07)', 'brightness(1.02)');
   if (state.tone === 'clear') f.push('brightness(1.05)', 'saturate(1.16)', 'hue-rotate(-4deg)');
   else if (state.tone === 'film') f.push('sepia(.2)', 'saturate(.86)', 'contrast(1.06)', 'brightness(.97)');
+  else if (state.tone === 'cinema') f.push('contrast(1.14)', 'saturate(.9)', 'brightness(.93)', 'sepia(.08)');
   const filter = f.length ? f.join(' ') : 'none';
   els.img.style.filter = filter;
   els.video.style.filter = filter;
@@ -2209,9 +2416,33 @@ function applyPreviewStyle() {
   els.onlyMeBtn.setAttribute('aria-pressed', String(!!state.onlyMe));
 
   els.subOv.className = 'sub-ov ' + (MOOD_CLASS[state.mood] || 'mood-warm');
+  els.subOv.dataset.sf = state.subFont;
+  els.subOv.dataset.ss = state.subStyle;
+  els.subOv.dataset.sp = state.subPos;
   els.subText.textContent = currentTitle();
-  els.subEyebrow.textContent = state.mood + ' · 한 줄 자막';
+  els.subEyebrow.textContent = (state.moodCustom || state.mood) + ' · 한 줄 자막';
+  if (els.subPresets) {
+    const map = { subFont: state.subFont, subStyle: state.subStyle, subPos: state.subPos, tone: state.tone };
+    $$('.dp-chips', els.subPresets).forEach((grp) => {
+      const val = map[grp.dataset.group];
+      $$('.dp-chip', grp).forEach((c) => { const on = c.dataset.v === val; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    });
+  }
 }
+
+/* clipko14 · 세부 디자인 프리셋 클릭 → 미리보기 자막·톤 실시간 반영 */
+if (els.subPresets) els.subPresets.addEventListener('click', (e) => {
+  const b = e.target.closest('.dp-chip'); if (!b) return;
+  const grp = b.closest('.dp-chips'); if (!grp) return;
+  const g = grp.dataset.group, v = b.dataset.v;
+  if (g === 'subFont') state.subFont = v;
+  else if (g === 'subStyle') state.subStyle = v;
+  else if (g === 'subPos') state.subPos = v;
+  else if (g === 'tone') state.tone = v;
+  else return;
+  applyPreviewStyle();
+  if (g === 'tone') toast('화면 톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
+});
 els.ratioSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.vb-btn'); if (!b) return;
   state.ratio = b.dataset.ratio;
@@ -2222,7 +2453,7 @@ els.toneSeg.addEventListener('click', (e) => {
   const b = e.target.closest('.vb-btn'); if (!b) return;
   state.tone = b.dataset.tone;
   applyPreviewStyle();
-  toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드' }[state.tone]));
+  toast('색감·톤 · ' + ({ orig: '원본 유지', clear: '자연 맑은 톤', film: '필름 무드', cinema: '시네마틱' }[state.tone]));
 });
 els.sharpBtn.addEventListener('click', () => {
   state.sharp = !state.sharp;
@@ -2311,6 +2542,7 @@ function openModal() {
   setTimeout(() => els.modalCancel.focus(), 60);
 }
 function closeModal() {
+  blurActive();
   els.modalBack.classList.remove('on');
   document.body.classList.remove('locked');
   setTimeout(() => { els.modalBack.hidden = true; }, 190);
@@ -2752,8 +2984,6 @@ els.resetSample.addEventListener('click', () => {
 if (els.demoSound) els.demoSound.addEventListener('click', (e) => {
   e.stopPropagation();
   state.demoSound = !state.demoSound;
-  demoWantSound = state.demoSound;
-  disarmDemoTap();
   els.video.muted = !state.demoSound;
   if (state.demoSound) {
     if (state.media.kind === 'demo' && (demoStopped || els.video.ended)) { demoStopped = false; demoPlays = 0; hideDemoReplay(); try { els.video.currentTime = 0; } catch (e1) {} }
@@ -2906,6 +3136,7 @@ function openDrawer() {
   document.body.classList.add('locked');
 }
 function closeDrawer() {
+  blurActive();
   els.drawerBack.classList.remove('on');
   document.body.classList.remove('locked');
   setTimeout(() => { els.drawerBack.hidden = true; }, 240);
@@ -3010,7 +3241,7 @@ function generatePlan(reseed) {
   const kw = KEYWORDS.find((k) => k.re.test(topic));
   const N = kw ? (typeof kw.n === 'function' ? kw.n(topic) : kw.n) : guessNoun(topic);
   const subj = { S: S, N: N, tags: base.tags };
-  const pool = buildTitles(subj, moodName);
+  const pool = buildTitles(subj, moodName, true);
   const start = (seen * 3) % pool.length;
   const titles = [0, 1, 2].map((i) => pool[(start + i) % pool.length]);
 
@@ -3140,6 +3371,7 @@ els.aiSaveBtn.addEventListener('click', () => {
 
 /* ───────────────────────── mode switch ───────────────────────── */
 function setMode(mode) {
+  blurActive();
   const prevMode = state.mode;
   if (!fsNavApplying && layoutMode !== 'pc' && prevMode !== mode && mode !== 'ai' && prevMode === 'ai' && history.state && history.state.clipkoFamily === 'ai') {
     if (fsHistoryBack(function () { fsApplyNavKey('s' + state.step); })) return;
@@ -3165,6 +3397,7 @@ els.tabAi.addEventListener('click', () => setMode('ai'));
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!els.modalBack.hidden) closeModal();
+  else if (els.installBack && !els.installBack.hidden) closeInstallSheet();
   else if (els.loginBack && !els.loginBack.hidden) closeLogin();
   else if (!els.drawerBack.hidden) closeDrawer();
 });
@@ -3310,6 +3543,7 @@ function openLogin() {
 }
 function closeLogin() {
   if (!els.loginBack || els.loginBack.hidden) return;
+  blurActive();
   els.loginBack.classList.remove('on');
   document.body.classList.remove('locked');
   setTimeout(() => { els.loginBack.hidden = true; }, 220);
@@ -3394,16 +3628,63 @@ function clearSampleTextOnUpload() {
   if (state.custom) { state.custom = false; state.customTitle = ''; els.customTitle.value = ''; els.customWrap.hidden = true; els.toggleCustom.textContent = '직접 쓰기'; }
   state.seen = 0; state.sel = 0;
 }
-function setMood(mood) {
-  if (!MOODS[mood]) return;
-  state.mood = mood;
-  $$('.pill', els.moodPills).forEach((x) => { const on = x.dataset.mood === mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-  if (els.wzMoods) $$('.wz-mc', els.wzMoods).forEach((x) => { const on = x.dataset.mood === mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+let moodBeforeCustom = '따뜻하게';
+const CUSTOM_MOOD_RULES = [
+  [/(영화|예고편|시네마|드라마|액션|긴장|스릴|빠르|장난|신나|핫|힙|템포|펀|재밌|유머)/, '신나게'],
+  [/(귀엽|동글|아기|말랑|큐트|핑크|복숭아)/, '귀엽게'],
+  [/(조용|차분|잔잔|고요|느긋|새벽|밤|일기|여운)/, '잔잔하게'],
+  [/(따뜻|포근|감성|햇살|필름|가을|겨울|오후)/, '따뜻하게']
+];
+function inferMood(t) {
+  for (let i = 0; i < CUSTOM_MOOD_RULES.length; i++) { if (CUSTOM_MOOD_RULES[i][0].test(t)) return CUSTOM_MOOD_RULES[i][1]; }
+  return moodBeforeCustom || state.mood;
+}
+function syncMoodUi() {
+  const ct = !!String(state.moodCustom || '').trim();
+  $$('.pill', els.moodPills).forEach((x) => { const on = !ct && x.dataset.mood === state.mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  if (els.wzMoods) $$('.wz-mc', els.wzMoods).forEach((x) => { const on = !ct && x.dataset.mood === state.mood; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+  $$('.mood-custom-chip', document).forEach((b) => { b.classList.toggle('on', ct); b.setAttribute('aria-pressed', String(ct)); });
+  $$('.mood-custom-input', document).forEach((inp) => { if (inp.value !== (state.moodCustom || '')) inp.value = state.moodCustom || ''; });
+}
+function setCustomMood(v) {
+  v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 24);
+  const had = String(state.moodCustom || '').trim();
+  if (v && !had) moodBeforeCustom = state.mood;
+  state.moodCustom = v;
+  if (v) state.mood = inferMood(v);
+  else if (had) state.mood = moodBeforeCustom || state.mood;
   state.seen = 0;
   renderEdit();
+  syncMoodUi();
   if (BGM.isPlaying()) { BGM.stop(); if (state.music !== 'original') BGM.play(state.mood); }
   updateBgmUi();
 }
+function setMood(mood) {
+  if (!MOODS[mood]) return;
+  state.mood = mood;
+  state.moodCustom = '';
+  moodBeforeCustom = mood;
+  state.seen = 0;
+  renderEdit();
+  syncMoodUi();
+  if (BGM.isPlaying()) { BGM.stop(); if (state.music !== 'original') BGM.play(state.mood); }
+  updateBgmUi();
+}
+function bindCustomMood(btn, wrap, input) {
+  if (!btn || !wrap || !input) return;
+  btn.addEventListener('click', () => {
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(() => { try { input.focus(); } catch (e) {} }, 30);
+  });
+  let deb = null;
+  input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => setCustomMood(input.value), 140); });
+  input.addEventListener('blur', () => { if (input.value.trim() !== String(state.moodCustom || '').trim()) setCustomMood(input.value); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+}
+bindCustomMood(els.wzCustomBtn, els.wzCustomWrap, els.wzCustomInput);
+bindCustomMood(els.pcCustomBtn, els.pcCustomWrap, els.pcCustomInput);
 function isWizMobile() { return layoutMode !== 'pc'; }
 /* ── #51917 · 모바일 스와이프 내비게이션 + 안드로이드 뒤로가기(history) ── */
 let fsNavApplying = false, fsBackPending = false;
@@ -3447,6 +3728,7 @@ window.addEventListener('popstate', (e) => {
 function goStep(n, opts) {
   n = (n === 2) ? 2 : 1;
   opts = opts || {};
+  blurActive();
   const prev = state.step;
   if (!fsNavApplying && layoutMode !== 'pc' && n < prev && history.state && history.state.clipkoFamily === ('s' + prev)) {
     if (fsHistoryBack(function () { fsApplyNavKey('s' + n); })) return;
@@ -3454,7 +3736,7 @@ function goStep(n, opts) {
   state.step = n;
   document.body.dataset.step = String(n);
   renderWizard();
-  if (opts.scroll !== false) { try { window.scrollTo(0, 0); } catch (e) {} }
+  if (opts.scroll !== false) scrollTopClean();
   if (!fsNavApplying && n > prev && layoutMode !== 'pc') fsHistoryPush('s' + n);
 }
 function renderWizard() {
@@ -3463,7 +3745,9 @@ function renderWizard() {
   if (els.wzMid) els.wzMid.innerHTML = step === 1 ? '1 <i>/</i> 2' : '2 <i>/</i> 2 <i>·</i> 완성!';
   if (els.wzUploadTx) els.wzUploadTx.textContent = real ? '다른 영상' : '내 영상 올리기';
   if (els.wzRight) {
-    els.wzRight.textContent = step === 1 ? (real ? '취소' : '영상 올리기') : '다시';
+    const showRight = !(step === 1 && !real);
+    els.wzRight.hidden = !showRight;
+    els.wzRight.textContent = step === 1 ? '취소' : '다시';
     els.wzRight.classList.toggle('on', step === 2);
   }
   if (els.wzBack) els.wzBack.setAttribute('aria-label', step === 2 ? '분위기 다시 고르기' : '내 영상 올리기');
@@ -3476,6 +3760,8 @@ function renderWizard() {
   if (els.wzStep2) els.wzStep2.hidden = step !== 2;
   if (els.wzMoods) $$('.wz-mc', els.wzMoods).forEach((b) => { const on = b.dataset.mood === state.mood; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   if (els.wzDetails && els.wzDetailsBtn) { els.wzDetails.hidden = !state.detailOpen; els.wzDetailsBtn.setAttribute('aria-expanded', String(!!state.detailOpen)); }
+  syncMoodUi();
+  updateInstallUi();
   renderWizChips();
 }
 function renderWizChips() {
@@ -3525,32 +3811,14 @@ function resetDemoLoop() {
   try { v.volume = DEMO_VOL; } catch (e) {}
 }
 function startDemoPlayback() {
+  /* clipko14 · 기본 무음 출발 — 처음부터 muted 자동재생. 소리는 사용자가 🔊 버튼을 탭할 때만 켜진다 (첫 터치 자동 언뮤트 없음) */
   const v = els.video; if (!v) return;
   demoPlays = 0; demoStopped = false; hideDemoReplay();
-  if (state.demoSound) {
-    v.muted = false;
-    try { v.volume = 0; } catch (e) {}
-    let pr = null;
-    try { pr = v.play(); } catch (e2) {}
-    if (pr && pr.then) {
-      const fallback = () => {
-        /* iOS Safari·모바일 브라우저가 소리 자동재생을 막음 → 음소거로 이어 재생(멈춤 0) + 첫 터치에서 자동 언뮤트 */
-        demoAutoplayBlocked = true; state.demoSound = false; demoWantSound = true;
-        v.muted = true; try { v.volume = DEMO_VOL; } catch (e3) {}
-        try { const p2 = v.play(); if (p2 && p2.catch) p2.catch(() => {}); } catch (e4) {}
-        armDemoFirstTap(); updateDemoSoundUi(); startDemoFade();
-      };
-      pr.then(() => {
-        demoAutoplayBlocked = false; updateDemoSoundUi(); startDemoFade();
-        /* Chromium 계열은 소리 자동재생을 거부할 때 play() 약속을 resolve 한 뒤 곧바로 pause 시킴 → 320ms 후 확인 */
-        setTimeout(() => { if (state.media.kind === 'demo' && v.paused && !v.ended) fallback(); }, 320);
-      }).catch(fallback);
-    } else { updateDemoSoundUi(); startDemoFade(); }
-  } else {
-    v.muted = true;
-    try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-    updateDemoSoundUi(); startDemoFade();
-  }
+  demoAutoplayBlocked = false;
+  v.muted = true;
+  try { v.volume = DEMO_VOL; } catch (e) {}
+  try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e2) {}
+  updateDemoSoundUi(); startDemoFade();
 }
 function updateDemoSoundUi() {
   if (!els.demoSound) return;
@@ -3561,23 +3829,6 @@ function updateDemoSoundUi() {
   els.demoSound.setAttribute('aria-pressed', String(on));
   els.demoSound.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
   if (els.demoSoundTx) els.demoSoundTx.textContent = on ? '🔇 소리 끄기' : '🔊 소리 켜기';
-}
-function armDemoFirstTap() {
-  if (demoTapArmed) return;
-  demoTapArmed = true;
-  demoTapHandler = function (e) {
-    if (state.media.kind !== 'demo') return;
-    if (!demoWantSound) { disarmDemoTap(); return; }
-    const t = e && e.target;
-    if (t && t.closest && (t.closest('#demoSound') || t.closest('#demoReplay'))) return; /* 소리 버튼·다시 보기는 자체 처리 */
-    state.demoSound = true;
-    try { els.video.muted = false; if (els.video.volume < 0.05) els.video.volume = DEMO_VOL; } catch (err) {}
-    try { const pr = els.video.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (err2) {}
-    demoSwallowClickUntil = performance.now() + 600;
-    updateDemoSoundUi();
-    disarmDemoTap();
-  };
-  document.addEventListener('pointerdown', demoTapHandler, true);
 }
 function disarmDemoTap() {
   if (demoTapHandler) document.removeEventListener('pointerdown', demoTapHandler, true);
@@ -3629,9 +3880,8 @@ if (els.demoReplay) els.demoReplay.addEventListener('click', (e) => {
   const v = els.video;
   v.style.transition = 'none'; v.style.opacity = '1';
   try { v.currentTime = 0; } catch (err) {}
-  if (demoWantSound && !state.demoSound) state.demoSound = true; /* 사용자 탭 → 소리 켜기 */
   v.muted = !state.demoSound;
-  try { v.volume = 0; } catch (err) {}
+  try { v.volume = DEMO_VOL; } catch (err) {}
   try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (err2) {}
   disarmDemoTap();
   updateDemoSoundUi();
@@ -3714,6 +3964,68 @@ function fsSwipeForward() {
   document.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
 })();
 
+/* ───────────────────────── clipko14 · PWA 미니 앱 설치 버튼 (상단 우측) ───────────────────────── */
+let installPromptEvt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPromptEvt = e; });
+function isStandalonePwa() {
+  try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+}
+function installDismissed() { try { return localStorage.getItem('clipko.install.dismissed.v1') === '1'; } catch (e) { return false; } }
+function updateInstallUi() {
+  if (!els.pwaInstallWrap) return;
+  const mobile = layoutMode !== 'pc';
+  const show = !isStandalonePwa() && !installDismissed() && (!mobile || (state.step === 1 && state.media.kind === 'demo'));
+  els.pwaInstallWrap.hidden = !show;
+}
+function openInstallSheet() {
+  if (!els.installBack) return;
+  els.installBack.hidden = false;
+  requestAnimationFrame(() => els.installBack.classList.add('on'));
+  document.body.classList.add('locked');
+}
+function closeInstallSheet() {
+  if (!els.installBack || els.installBack.hidden) return;
+  els.installBack.classList.remove('on');
+  document.body.classList.remove('locked');
+  setTimeout(() => { els.installBack.hidden = true; }, 220);
+}
+if (els.pwaInstallBtn) els.pwaInstallBtn.addEventListener('click', () => {
+  if (installPromptEvt) {
+    installPromptEvt.prompt();
+    const pr = installPromptEvt.userChoice;
+    if (pr && pr.then) pr.then(() => { installPromptEvt = null; toast('홈 화면에 추가했어요 ✓'); }, () => { installPromptEvt = null; });
+    return;
+  }
+  openInstallSheet();
+});
+if (els.pwaInstallX) els.pwaInstallX.addEventListener('click', (e) => {
+  e.stopPropagation();
+  try { localStorage.setItem('clipko.install.dismissed.v1', '1'); } catch (err) {}
+  updateInstallUi();
+});
+if (els.installClose) els.installClose.addEventListener('click', closeInstallSheet);
+if (els.installOk) els.installOk.addEventListener('click', closeInstallSheet);
+if (els.installBack) els.installBack.addEventListener('click', (e) => { if (e.target === els.installBack) closeInstallSheet(); });
+
+/* ───────────────────────── clipko14 · PC 좌측 사이드바 빠른 시작 템플릿 4종 ───────────────────────── */
+const PC_TEMPLATES = {
+  travel: { label: '여행', mood: '따뜻하게', memo: '제주 바다 여행, 아이들이 모래놀이에 푹 빠졌어요' },
+  kids: { label: '아이', mood: '귀엽게', memo: '아이들 생일 파티, 촛불 끄는 순간이 너무 귀여웠어요' },
+  daily: { label: '일상', mood: '잔잔하게', memo: '주말 공원 소풍, 돗자리 펼치고 김밥 먹던 오후' },
+  anniv: { label: '기념일', mood: '신나게', memo: '결혼기념일, 온 가족이 모여 케이크를 잘랐어요' }
+};
+if (els.pcQuick) els.pcQuick.addEventListener('click', (e) => {
+  const b = e.target.closest('.pc-qchip'); if (!b) return;
+  const t = PC_TEMPLATES[b.dataset.tpl]; if (!t) return;
+  state.memo = t.memo;
+  els.memoInput.value = t.memo;
+  els.memoClear.hidden = false;
+  state.custom = false; state.customTitle = ''; els.customTitle.value = ''; els.customWrap.hidden = true; els.toggleCustom.textContent = '직접 쓰기';
+  $$('.mood-custom-input', document).forEach((i) => { i.value = ''; });
+  setMood(t.mood);
+  toast('빠른 시작 · ' + t.label + ' 템플릿을 채웠어요');
+});
+
 /* ───────────────────────── init ───────────────────────── */
 const today = new Date();
 els.hlDate.textContent = fmtDate(today);
@@ -3734,7 +4046,7 @@ applyCloudState();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=20261230clipko13').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=20261230clipko14').catch(() => {});
   });
 }
 })();
