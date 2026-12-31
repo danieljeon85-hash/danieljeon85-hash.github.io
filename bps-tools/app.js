@@ -1301,10 +1301,33 @@
       crmCustomers: sampleCrmCustomers()
     };
     let raw = null;
+    let corruptReason = '';
+    let storedRaw = null;
     try {
-      raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      storedRaw = localStorage.getItem(STORAGE_KEY);
     } catch (err) {
-      raw = null;
+      storedRaw = null;
+    }
+    if (storedRaw) {
+      try {
+        raw = JSON.parse(storedRaw);
+      } catch (err) {
+        raw = null;
+        corruptReason = 'json-parse-error';
+      }
+      if (!corruptReason && (!raw || typeof raw !== 'object' || Array.isArray(raw))) {
+        raw = null;
+        corruptReason = 'invalid-root';
+      }
+      if (!corruptReason && raw) {
+        if (raw.crmCustomers !== undefined && !Array.isArray(raw.crmCustomers)) corruptReason = 'customers-not-array';
+        else if (raw.savedQuotes !== undefined && !Array.isArray(raw.savedQuotes)) corruptReason = 'quotes-not-array';
+      }
+    }
+    /* 20261231-bpssafe01 · 로컬 파싱 실패·손상 → 클라우드에 알려 '서버 pull 전용' 안전 모드로 전환
+       (샘플만 남은 로컬 상태로 서버 고객·견적을 지우는 사고 방지 — cloud.js 참조) */
+    if (corruptReason && window.BpsCloud && typeof window.BpsCloud.markLocalCorrupt === 'function') {
+      try { window.BpsCloud.markLocalCorrupt(corruptReason); } catch (err) { /* noop */ }
     }
     if (!raw || typeof raw !== 'object') {
       base.depositMan = Math.round(base.priceMan * 0.20);
@@ -3676,6 +3699,19 @@
 
   function deleteCrmCustomer(id) {
     const c = (state.crmCustomers || []).find((it) => it.id === id);
+    if (c) {
+      const signedIn = !!(window.BpsCloud && window.BpsCloud.isSignedIn && window.BpsCloud.isSignedIn());
+      const lines = [
+        `고객 "${c.name}${c.phone ? ` (${c.phone})` : ''}"을(를) 삭제할까요?`,
+        '',
+        '삭제하면 되돌릴 수 없어요 — 최근에 지운 항목도 복구할 수 없습니다.'
+      ];
+      if (signedIn && !c.sample) lines.push('클라우드에 로그인되어 있어 다른 기기에서도 함께 삭제돼요.');
+      if (typeof window.confirm === 'function' && !window.confirm(lines.join('\n'))) return;
+    }
+    if (c && !c.sample && window.BpsCloud && typeof window.BpsCloud.queueDelete === 'function') {
+      try { window.BpsCloud.queueDelete('customers', id); } catch (err) { /* noop */ }
+    }
     state.crmCustomers = (state.crmCustomers || []).filter((it) => it.id !== id);
     if (crmEditingMemoId === id) crmEditingMemoId = null;
     if (crmEditId === id) crmEditId = null;
@@ -3824,6 +3860,20 @@
   }
 
   function deleteSavedQuote(id) {
+    const it = (state.savedQuotes || []).find((q) => q.id === id);
+    if (it) {
+      const signedIn = !!(window.BpsCloud && window.BpsCloud.isSignedIn && window.BpsCloud.isSignedIn());
+      const lines = [
+        `저장된 견적 "${it.customerName} · ${it.vehicleLabel}"을(를) 삭제할까요?`,
+        '',
+        '삭제하면 되돌릴 수 없어요 — 최근에 지운 항목도 복구할 수 없습니다.'
+      ];
+      if (signedIn) lines.push('클라우드에 로그인되어 있어 다른 기기에서도 함께 삭제돼요.');
+      if (typeof window.confirm === 'function' && !window.confirm(lines.join('\n'))) return;
+    }
+    if (it && window.BpsCloud && typeof window.BpsCloud.queueDelete === 'function') {
+      try { window.BpsCloud.queueDelete('quotes', id); } catch (err) { /* noop */ }
+    }
     state.savedQuotes = (state.savedQuotes || []).filter((q) => q.id !== id);
     saveState();
     renderSavedQuotes();
