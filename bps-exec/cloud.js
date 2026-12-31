@@ -435,7 +435,7 @@
       var an = $('authName'); if (an) an.textContent = p.name || an.textContent;
       var ar = $('authRole'); if (ar) ar.textContent = (p.title || p.role || '') + ' · ' + (p.branch || '인천') + ' BPS';
       var aa = $('authAv'); if (aa) aa.textContent = String(p.name || '전').charAt(0);
-      var nm = $('profNm'); if (nm && p.name) nm.textContent = p.name + ' · ' + (p.title || p.role || '');
+      var nm = $('profNm'); if (nm && p.name) { var es = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }; nm.innerHTML = '<span class="pn-full">' + es(p.name + ' · ' + (p.title || p.role || '')) + '</span><span class="pn-short" aria-hidden="true">' + es(p.name) + '</span>'; }
       var av = $('profAv'); if (av && p.name) av.textContent = String(p.name).charAt(0);
     } else if (signed) {
       if (who) who.textContent = (session && session.email) || '로그인됨';
