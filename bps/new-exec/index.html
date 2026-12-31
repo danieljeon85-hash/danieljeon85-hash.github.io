@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec03" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec04" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Songdo NewCar">
 <meta name="application-name" content="Songdo NewCar">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec03">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec03">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec03">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec03">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec04">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec04">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec04">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec04">
 <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/showroom-songdo-atrium.webp" as="image" type="image/webp">
 <style>
@@ -147,12 +147,14 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .tabsbar{position:sticky;top:8px;z-index:40;display:flex;justify-content:center;pointer-events:none;margin-bottom:14px}
 .tabs{pointer-events:auto;display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);
   -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
-  box-shadow:0 1px 2px rgba(10,20,36,.04), 0 14px 28px -20px rgba(10,20,36,.45)}
+  box-shadow:0 1px 2px rgba(10,20,36,.04), 0 14px 28px -20px rgba(10,20,36,.45);transition:padding .18s,box-shadow .18s}
 .tab{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 22px;border-radius:999px;font-size:13.5px;font-weight:700;
-  color:var(--tabs-ink);transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap}
+  color:var(--tabs-ink);transition:background .18s,color .18s,box-shadow .18s,height .18s,padding .18s,font-size .18s;white-space:nowrap}
 .tab svg{width:15px;height:15px;flex:none}
 .tab:hover:not([aria-selected="true"]){background:var(--tabs-bg);color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--tabs-on);color:var(--tabs-on-ink);box-shadow:var(--tab-shadow)}
+.tabsbar.scrolled .tabs{padding:3px;box-shadow:0 1px 2px rgba(10,20,36,.06), 0 16px 30px -20px rgba(10,20,36,.55)}
+.tabsbar.scrolled .tab{height:33px;padding:0 18px;font-size:12.5px}
 
 /* ── 패널·섹션 헤드 ───────────────────────────────────────── */
 .panel{display:flex;flex-direction:column;gap:14px}
@@ -223,29 +225,29 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
   font-size:12.5px;font-weight:700;color:var(--sub);transition:background .15s,color .15s,border-color .15s}
 .fchip b{font-weight:800;font-variant-numeric:tabular-nums}
 .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.team{display:flex;flex-direction:column;gap:10px}
-.mem{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;display:grid;
-  grid-template-columns:42px minmax(0,1fr);grid-template-areas:"av mi" "pr pr";gap:10px 11px;align-items:center}
-.av{grid-area:av;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(150deg, var(--av-a) 0%, var(--av-b) 100%);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;
+.team{display:flex;flex-direction:column;gap:7px}
+.mem{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:10px 13px;display:grid;
+  grid-template-columns:36px minmax(0,1fr);grid-template-areas:"av mi" "pr pr";gap:7px 10px;align-items:center}
+.av{grid-area:av;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg, var(--av-a) 0%, var(--av-b) 100%);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
   box-shadow:0 8px 16px -10px rgba(22,58,168,.55);align-self:start}
 .mi{grid-area:mi;min-width:0}
 .mi-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.mi-top b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.mi-top b{font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .st{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
 .st.top{background:var(--em-t);color:var(--em-d);border:1px solid var(--em-b)}
 .st.stable{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-b)}
 .st.focus{background:var(--red-t);color:var(--red-d);border:1px solid var(--red-b)}
-.mi-role{margin-top:3px;font-size:11.5px;font-weight:550;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pills{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
-.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;
+.mi-role{margin-top:2px;font-size:11px;font-weight:550;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;white-space:nowrap;
   background:var(--chip-bg);border:1px solid var(--chip-b);color:var(--sub)}
 .pill.ok{background:var(--em-t);border-color:var(--em-b);color:var(--em-d)}
 .pill.bad{background:var(--red-t);border-color:var(--red-b);color:var(--red-d)}
 .pr{grid-area:pr;min-width:0}
-.pr-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+.pr-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
 .pr-lbl{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--muted)}
-.pr-val{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.pr-val{font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .pr-val.good{color:var(--em)}
 .pr-val.bad{color:var(--red)}
 .pr .bar{margin-top:0}
@@ -286,38 +288,77 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .lnk{font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 9px;border-radius:9px;border:1px solid transparent}
 .lnk:hover{background:var(--chip-bg);color:var(--sub)}
 
-/* 결재 · 승인 대기 */
-.appr-list{display:flex;flex-direction:column;gap:8px}
-.appr{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid transparent;transition:border-color .18s}
+/* 결재 · 승인 대기 — 컴팩트 행 + 상세 바텀시트 (#54648) */
+.appr-list{display:flex;flex-direction:column;gap:7px}
+.appr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;
+  padding:9px 11px 9px 12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid transparent;transition:border-color .18s,transform .1s}
+.appr:active{transform:scale(.99)}
+.appr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .appr[data-state="approved"]{border-color:var(--em-b)}
 .appr[data-state="rejected"]{border-color:var(--red-b)}
-.appr-sum{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 14px}
-.ap-ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--blue-t);color:var(--blue-d)}
-.ap-ic svg{width:17px;height:17px}
+.ap-ic{width:32px;height:32px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--blue-t);color:var(--blue-d)}
+.ap-ic svg{width:16px;height:16px}
+.appr[data-state="approved"] .ap-ic{background:var(--em-t);color:var(--em-d)}
+.appr[data-state="rejected"] .ap-ic{background:var(--red-t);color:var(--red-d)}
 .ap-main{min-width:0}
 .ap-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ap-top b{font-size:13.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.3}
-.ap-meta{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
-.ap-chev{color:var(--muted);font-size:15px;line-height:1;transition:transform .18s;text-align:center}
-.appr.open .ap-chev{transform:rotate(90deg)}
-.dly{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.4}
+.ap-top b{font-size:13px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.3}
+.ap-meta{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-more{display:inline-flex;align-items:center;gap:1px;flex:none;font-size:10.5px;font-weight:750;color:var(--muted);white-space:nowrap}
+.ap-more i{font-style:normal;font-size:15px;line-height:1;margin-top:-2px}
+.dly{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap;line-height:1.45}
 .dly.late{background:var(--red-t);color:var(--red-d);border:1px solid var(--red-b)}
 .dly.warn{background:var(--amb-t);color:var(--amb);border:1px solid #FDE68A}
 .dly.today{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-b)}
-.ap-detail{margin:0 14px 10px 58px;padding:9px 11px;border-radius:12px;background:#F6F8FC;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.55}
-.ap-acts{display:flex;gap:8px;padding:0 14px 12px}
-.ap-btn{flex:1;height:40px;border-radius:12px;font-size:13px;font-weight:750;border:1px solid var(--line);background:var(--card);color:var(--sub);transition:transform .1s,filter .15s}
-.ap-btn:hover{filter:brightness(.985)}
-.ap-btn:active{transform:scale(.98)}
-.ap-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.ap-btn.ok{background:var(--em);border-color:var(--em);color:#fff;box-shadow:0 10px 18px -12px rgba(5,150,105,.7)}
-.ap-btn.no{color:var(--red-d);border-color:var(--red-b);background:var(--red-t)}
-.ap-result{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 12px}
-.ap-res{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
+.ap-res-chip{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap;line-height:1.45}
+.ap-res-chip.ok{background:var(--em-t);color:var(--em-d);border:1px solid var(--em-b)}
+.ap-res-chip.no{background:var(--red-t);color:var(--red-d);border:1px solid var(--red-b)}
+
+/* 결재 상세 바텀시트 */
+.apd-top{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 13px;border-radius:16px;background:var(--chip-bg);border:1px solid var(--chip-b)}
+.apd-top .ap-ic{width:38px;height:38px;border-radius:12px}
+.apd-top .ap-ic svg{width:18px;height:18px}
+.apd-title{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.3}
+.apd-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.apd-rows{margin-top:11px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.apd-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 12px;font-size:12px;line-height:1.5}
+.apd-row + .apd-row{border-top:1px solid var(--line)}
+.apd-row dt{flex:none;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.apd-row dd{min-width:0;font-weight:750;color:var(--ink);text-align:right;word-break:keep-all}
+.apd-detail{margin-top:11px;padding:11px 12px;border-radius:14px;background:#F6F8FC;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--sub);line-height:1.6;word-break:keep-all}
+.erp-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:44px;margin-top:11px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:750;transition:background .15s}
+.erp-btn:hover{background:var(--chip-bg)}
+.erp-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.erp-btn span{font-size:13px;color:var(--muted)}
+.erp-note{margin-top:7px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.5;text-align:center;word-break:keep-all}
+.apd-result{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--chip-bg);border:1px solid var(--chip-b)}
+.ap-res{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800}
 .ap-res.ok{color:var(--em-d)}
 .ap-res.no{color:var(--red-d)}
-.ap-undo{font-size:11.5px;font-weight:700;color:var(--muted);padding:5px 9px;border-radius:9px}
-.ap-undo:hover{background:var(--chip-bg);color:var(--sub)}
+.ap-undo{font-size:11.5px;font-weight:750;color:var(--sub);padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.ap-undo:hover{background:var(--chip-bg)}
+.apd-acts{margin-top:12px;display:flex;gap:8px}
+.apd-acts .btn.ok{flex:1;background:var(--em);color:#fff;box-shadow:0 12px 22px -14px rgba(5,150,105,.7)}
+.apd-acts .btn.no{flex:1;background:var(--red-t);border:1px solid var(--red-b);color:var(--red-d)}
+.apd-acts .btn:active{transform:scale(.985)}
+
+/* ── 현황 접힘 아코디언 (시승차 · 서비스센터) ─────────────── */
+.acc{gap:0}
+.acc-headwrap{display:flex;align-items:center;gap:8px;padding:2px 4px}
+.acc-head{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:6px 6px;border-radius:14px;transition:background .15s}
+.acc-head:hover{background:var(--chip-bg)}
+.acc-head:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.acc-ttl{display:flex;flex-direction:column;min-width:0}
+.acc-h2{margin-top:3px;font-size:17px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-side{display:flex;align-items:center;gap:7px;flex:none}
+.sum-pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);font-size:11px;font-weight:750;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.acc-chev{display:inline-block;font-size:11px;color:var(--muted);line-height:1;transition:transform .22s}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}
+.acc.open .acc-body{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:10px}
+.acc.open .acc-inner{padding-top:9px}
+.acc-add{flex:none;height:32px;padding:0 12px;font-size:12px;gap:3px}
 
 /* 시승차 현황 */
 .fleet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -334,8 +375,6 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .car-who{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:650;color:var(--muted);min-width:0}
 .car-who .mini{width:19px;height:19px;border-radius:7px;flex:none;background:linear-gradient(150deg, var(--av-a), var(--av-b));color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .car-who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fleet-sum{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center}
-.fleet-sum .chip{padding:2px 8px;font-size:10px}
 
 /* 서비스센터 예약 현황 */
 .svc-list{display:flex;flex-direction:column;gap:8px}
@@ -545,8 +584,8 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
 
 /* ── 데스크톱 (≥900px) ────────────────────────────────────── */
 @media (min-width:900px){
-  .mem{grid-template-columns:46px minmax(0,1fr) 260px;grid-template-areas:"av mi pr";gap:12px 16px;padding:16px 20px}
-  .av{width:46px;height:46px;font-size:16px}
+  .mem{grid-template-columns:40px minmax(0,1fr) 240px;grid-template-areas:"av mi pr";gap:10px 14px;padding:12px 18px}
+  .av{width:40px;height:40px;font-size:14.5px}
   .br{grid-template-columns:40px minmax(0,1fr) auto;padding:14px 18px 14px 20px}
   .bn b{font-size:15.5px}
   .kpi{padding:20px 20px 18px}
@@ -583,7 +622,6 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   .sample-pill svg{width:11px;height:11px;margin-top:0}
   .sec-tools{gap:6px 8px}
   .block-head h2{font-size:17px}
-  .ap-detail{margin-left:14px}
   .deck-inner{padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
   .deck-stage{padding:8px 0}
   .sl{gap:10px;justify-content:flex-start}
@@ -604,6 +642,12 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   .tabsbar{top:6px;margin-bottom:12px}
   .tabs{padding:3px}
   .tab{height:36px;padding:0 19px;font-size:13px}
+  .tabsbar.scrolled .tabs{padding:2px}
+  .tabsbar.scrolled .tab{height:32px;padding:0 17px;font-size:12.5px}
+  .acc-h2{font-size:15.5px}
+  .sum-pill{font-size:10.5px;padding:4px 9px}
+  .acc-headwrap{gap:6px;padding:2px 2px}
+  .acc-add{height:30px;padding:0 10px;font-size:11.5px}
   .kpis{gap:10px}
   .kpi{padding:14px 13px 13px;border-radius:20px}
   .kpi::before{left:14px;width:34px}
@@ -620,7 +664,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   .insight{padding:11px 13px;font-size:12px;border-radius:16px}
   .sec-head h2{font-size:18px}
   .sec-tools{width:100%;justify-content:space-between}
-  .mem{border-radius:18px;padding:13px 13px 14px}
+  .mem{border-radius:16px;padding:9px 12px 10px}
   .br{border-radius:16px;padding:11px 12px 11px 15px;grid-template-columns:32px minmax(0,1fr) auto;gap:8px 10px}
   .rk{width:30px;height:30px;border-radius:10px;font-size:13px}
   .bn b{font-size:14px}
@@ -650,7 +694,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     <div class="hero-deco" aria-hidden="true">SN</div>
     <div class="hero-top">
       <div class="brand">
-        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec03" alt="" width="46" height="46" decoding="async"></span>
+        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec04" alt="" width="46" height="46" decoding="async"></span>
         <div class="brand-tx">
           <div class="eyebrow"><i aria-hidden="true"></i>MY BMW ATELIER · SONGDO NEWCAR</div>
           <h1>Songdo NewCar</h1>
@@ -803,33 +847,49 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       <div class="appr-list" id="apprList"></div>
     </section>
 
-    <!-- ═══ 시승차 현황 (#54445) ═══ -->
-    <section class="block" id="fleetBlock" aria-labelledby="fleetTitle">
-      <div class="block-head">
-        <div>
-          <div class="sec-eyebrow">DEMO FLEET</div>
-          <h2 id="fleetTitle">시승차 현황</h2>
+    <!-- ═══ 시승차 현황 (#54445) · 접힘 아코디언 (#54648) ═══ -->
+    <section class="block acc" id="fleetBlock" aria-labelledby="fleetTitle">
+      <button type="button" class="acc-head" id="fleetToggle" aria-expanded="false" aria-controls="fleetBody">
+        <span class="acc-ttl">
+          <span class="sec-eyebrow">DEMO FLEET</span>
+          <span class="acc-h2" id="fleetTitle">시승차 현황</span>
+        </span>
+        <span class="acc-side">
+          <span class="sum-pill" id="fleetSummary">대기 1 · 시승 2 · 점검 1</span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </span>
+      </button>
+      <div class="acc-body" id="fleetBody">
+        <div class="acc-inner">
           <p class="block-desc">시승차 4대 운영 현황 · 샘플 데이터</p>
+          <div class="fleet" id="fleetList"></div>
         </div>
-        <span class="fleet-sum" id="fleetSummary" aria-hidden="true"></span>
       </div>
-      <div class="fleet" id="fleetList"></div>
     </section>
 
-    <!-- ═══ 서비스센터 예약 현황 + 예약 요청 (#54392) ═══ -->
-    <section class="block" id="serviceBlock" aria-labelledby="svcTitle">
-      <div class="block-head">
-        <div>
-          <div class="sec-eyebrow">SERVICE CENTER</div>
-          <h2 id="svcTitle">서비스센터 예약 현황</h2>
-          <p class="block-desc">PDI·출고 전 점검·고객 대차·정기점검 · 샘플 데이터</p>
-        </div>
-        <button type="button" class="btn-goal" id="bookOpen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          <span>예약 요청</span>
+    <!-- ═══ 서비스센터 예약 현황 + 예약 요청 (#54392) · 접힘 아코디언 (#54648) ═══ -->
+    <section class="block acc" id="serviceBlock" aria-labelledby="svcTitle">
+      <div class="acc-headwrap">
+        <button type="button" class="acc-head" id="svcToggle" aria-expanded="false" aria-controls="svcBody">
+          <span class="acc-ttl">
+            <span class="sec-eyebrow">SERVICE CENTER</span>
+            <span class="acc-h2" id="svcTitle">서비스센터 예약 현황</span>
+          </span>
+          <span class="acc-side">
+            <span class="sum-pill" id="svcCount">예약 4건</span>
+            <span class="acc-chev" aria-hidden="true">▾</span>
+          </span>
+        </button>
+        <button type="button" class="btn-goal acc-add" id="bookOpen" aria-label="서비스센터 예약 요청">
+          <span>＋ 예약</span>
         </button>
       </div>
-      <div class="svc-list" id="svcList"></div>
+      <div class="acc-body" id="svcBody">
+        <div class="acc-inner">
+          <p class="block-desc">PDI·출고 전 점검·고객 대차·정기점검 · 샘플 데이터</p>
+          <div class="svc-list" id="svcList"></div>
+        </div>
+      </div>
     </section>
   </section>
 
@@ -983,6 +1043,20 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       </div>
     </form>
     <p class="sh-foot">샘플 프로토타입 · 실제 서비스센터 접수는 연동 후 자동 전송됩니다</p>
+  </div>
+</div>
+
+<!-- ═══ 결재 상세 바텀시트 (#54648) ═══ -->
+<div class="ov" id="apprModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="apprSheetTitle">
+    <div class="sh-head">
+      <div>
+        <div class="sec-eyebrow">APPROVAL DETAIL</div>
+        <h3 id="apprSheetTitle">결재 상세</h3>
+      </div>
+      <button type="button" class="x" id="apprClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="apprSheetBody"></div>
   </div>
 </div>
 
@@ -1423,31 +1497,25 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
 
   /* ── 결재 · 승인 대기 렌더 ─────────────────────────────── */
   var apprState = (function(){ try{ var o = JSON.parse(read(APPR_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
-  var openAppr = {};
   function pendingApprs(){ return DATA.approvals.filter(function(a){ return !apprState[a.id]; }); }
   function saveAppr(){ store(APPR_KEY, JSON.stringify(apprState)); }
+  function findAppr(id){ for (var i=0;i<DATA.approvals.length;i++){ if (DATA.approvals[i].id === id) return DATA.approvals[i]; } return null; }
   function renderApprovals(){
-    var wrap = $('apprList'), pc = pendingApprs().length;
+    var wrap = $('apprList');
     wrap.innerHTML = DATA.approvals.map(function(a){
       var st = apprState[a.id] || '';
-      var isOpen = !!openAppr[a.id];
-      var h = '<article class="appr' + (isOpen ? ' open' : '') + '" data-id="' + a.id + '" data-state="' + (st || 'pending') + '">'
-        + '<button type="button" class="appr-sum" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
-        +   '<span class="ap-ic" aria-hidden="true">' + (AP_ICON[a.icon] || '') + '</span>'
-        +   '<span class="ap-main">'
-        +     '<span class="ap-top"><b>' + esc(a.title) + '</b>' + (st ? '' : '<span class="dly ' + a.dcls + '">' + esc(a.delay) + '</span>') + '</span>'
-        +     '<span class="ap-meta">' + esc(a.who) + ' · ' + esc(a.meta) + ' · ' + esc(a.when) + '</span>'
-        +   '</span>'
-        +   '<span class="ap-chev" aria-hidden="true">›</span>'
-        + '</button>'
-        + '<div class="ap-detail"' + (isOpen ? '' : ' hidden') + '>' + esc(a.detail) + '</div>';
-      if (st){
-        h += '<div class="ap-result"><span class="ap-res ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span><button type="button" class="ap-undo" data-act="undo">되돌리기</button></div>';
-      } else {
-        h += '<div class="ap-acts"><button type="button" class="ap-btn ok" data-act="approved">승인</button><button type="button" class="ap-btn no" data-act="rejected">반려</button></div>';
-      }
-      return h + '</article>';
+      var badge = st ? '<span class="ap-res-chip ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span>'
+                     : '<span class="dly ' + a.dcls + '">' + esc(a.delay) + '</span>';
+      return '<button type="button" class="appr" data-id="' + a.id + '" data-state="' + (st || 'pending') + '" aria-haspopup="dialog">'
+        + '<span class="ap-ic" aria-hidden="true">' + (AP_ICON[a.icon] || '') + '</span>'
+        + '<span class="ap-main">'
+        +   '<span class="ap-top"><b>' + esc(a.title) + '</b>' + badge + '</span>'
+        +   '<span class="ap-meta">' + esc(a.who) + ' · ' + esc(a.meta) + '</span>'
+        + '</span>'
+        + '<span class="ap-more">상세 <i aria-hidden="true">›</i></span>'
+        + '</button>';
     }).join('');
+    var pc = pendingApprs().length;
     var badge = $('apprCount');
     badge.textContent = pc;
     badge.classList.toggle('zero', pc === 0);
@@ -1456,30 +1524,76 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   }
   $('apprList').addEventListener('click', function(e){
     var t = e.target;
-    var card = t.closest ? t.closest('.appr') : null;
-    if (!card) return;
-    var id = card.getAttribute('data-id');
-    var actBtn = t.closest('[data-act]');
-    if (actBtn){
-      var act = actBtn.getAttribute('data-act');
-      var item = null; for (var i=0;i<DATA.approvals.length;i++){ if (DATA.approvals[i].id === id) item = DATA.approvals[i]; }
-      if (act === 'undo'){ delete apprState[id]; toast('결재를 되돌렸어요 · 대기 목록으로 복구'); }
-      else if (act === 'approved'){ apprState[id] = 'approved'; toast('승인 완료 · 결재 대기 ' + (pendingApprs().length) + '건'); }
-      else if (act === 'rejected'){ apprState[id] = 'rejected'; toast('반려 처리 · 결재 대기 ' + (pendingApprs().length) + '건'); }
-      saveAppr(); renderApprovals();
-      return;
-    }
-    var sum = t.closest('.appr-sum');
-    if (sum){
-      openAppr[id] = !openAppr[id];
-      card.classList.toggle('open', !!openAppr[id]);
-      sum.setAttribute('aria-expanded', openAppr[id] ? 'true' : 'false');
-      var d = card.querySelector('.ap-detail'); if (d) d.hidden = !openAppr[id];
-    }
+    var row = t.closest ? t.closest('.appr') : null;
+    if (!row) return;
+    openApprSheet(row.getAttribute('data-id'));
   });
   $('apprReset').addEventListener('click', function(){
-    apprState = {}; openAppr = {}; saveAppr(); renderApprovals();
+    apprState = {}; saveAppr(); renderApprovals();
     toast('결재 샘플을 초기 상태로 되돌렸어요');
+  });
+
+  /* ── 결재 상세 바텀시트 (#54648) ─────────────────────── */
+  var apprModal = $('apprModal'), apprSheetId = null;
+  function renderApprSheet(){
+    var a = findAppr(apprSheetId);
+    if (!a) return;
+    var st = apprState[a.id] || '';
+    $('apprSheetTitle').textContent = a.title;
+    var h = ''
+      + '<div class="apd-top">'
+      +   '<span class="ap-ic" aria-hidden="true">' + (AP_ICON[a.icon] || '') + '</span>'
+      +   '<div><b class="apd-title">' + esc(a.title) + '</b>'
+      +     '<span class="apd-sub">' + esc(a.who) + ' · ' + esc(a.meta) + '</span></div>'
+      + '</div>'
+      + '<dl class="apd-rows">'
+      +   '<div class="apd-row"><dt>신청자</dt><dd>' + esc(a.who) + '</dd></div>'
+      +   '<div class="apd-row"><dt>요청 내용</dt><dd>' + esc(a.meta) + '</dd></div>'
+      +   '<div class="apd-row"><dt>요청일</dt><dd>' + esc(a.when) + (st ? '' : ' · <span class="dly ' + a.dcls + '">' + esc(a.delay) + '</span>') + '</dd></div>'
+      + '</dl>'
+      + '<p class="apd-detail">' + esc(a.detail) + '</p>'
+      + '<button type="button" class="erp-btn" id="apprErp">🏢 회사 품의서 원문 열기 <span aria-hidden="true">↗</span></button>'
+      + '<p class="erp-note" id="apprErpNote"' + (settings.url ? ' hidden' : '') + '>샘플 모드 · 전산 URL이 아직 없어 원문 대신 샘플 안내만 표시돼요. ⚙ 설정에서 전산 URL을 등록하면 품의서 원문으로 바로 연결됩니다.</p>';
+    if (st){
+      h += '<div class="apd-result"><span class="ap-res ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span>'
+         + '<button type="button" class="ap-undo" id="apprUndo">되돌리기</button></div>';
+    } else {
+      h += '<div class="apd-acts">'
+         + '<button type="button" class="btn no" id="apprRej">반려</button>'
+         + '<button type="button" class="btn ok" id="apprOk">승인</button>'
+         + '</div>'
+         + '<p class="sh-foot">승인·반려는 이 기기에만 저장됩니다 (localStorage) · 샘플 데이터</p>';
+    }
+    $('apprSheetBody').innerHTML = h;
+  }
+  function openApprSheet(id){
+    apprSheetId = id;
+    renderApprSheet();
+    openModal(apprModal);
+  }
+  $('apprClose').addEventListener('click', function(){ closeModal(apprModal); });
+  $('apprSheetBody').addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#apprErp')){
+      if (settings.url){
+        try { window.open(settings.url, '_blank', 'noopener'); } catch(err){}
+        toast('전산 URL로 품의서 원문을 열었어요');
+      } else {
+        var n = $('apprErpNote'); if (n) n.hidden = false;
+        toast('샘플 모드 · ⚙ 설정에서 전산 URL을 등록하면 원문으로 연결돼요');
+      }
+      return;
+    }
+    var undo = t.closest('#apprUndo'), ok = t.closest('#apprOk'), rej = t.closest('#apprRej');
+    if (!undo && !ok && !rej) return;
+    var id = apprSheetId;
+    if (!findAppr(id)) return;
+    if (undo){ delete apprState[id]; toast('결재를 되돌렸어요 · 대기 목록으로 복구'); }
+    else if (ok){ apprState[id] = 'approved'; toast('승인 완료 · 결재 대기 ' + pendingApprs().length + '건'); }
+    else if (rej){ apprState[id] = 'rejected'; toast('반려 처리 · 결재 대기 ' + pendingApprs().length + '건'); }
+    saveAppr(); renderApprovals(); renderApprSheet();
+    if (!undo) closeModal(apprModal);
   });
 
   /* ── 시승차 현황 렌더 ─────────────────────────────────── */
@@ -1496,14 +1610,16 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     }).join('');
     var cnt = { ready:0, drive:0, check:0 };
     DATA.fleet.forEach(function(c){ if (cnt[c.status] !== undefined) cnt[c.status]++; });
-    $('fleetSummary').innerHTML = '<span class="chip c-good">대기중 ' + cnt.ready + '</span><span class="chip">시승중 ' + cnt.drive + '</span><span class="chip">점검·세차 ' + cnt.check + '</span>';
+    $('fleetSummary').textContent = '대기 ' + cnt.ready + ' · 시승 ' + cnt.drive + ' · 점검 ' + cnt.check;
   }
 
   /* ── 서비스센터 예약 현황 렌더 ─────────────────────────── */
   var svcExtra = (function(){ try{ var a = JSON.parse(read(SVC_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } })();
   function svcAll(){ return svcExtra.concat(DATA.service); }
   function renderService(){
-    $('svcList').innerHTML = svcAll().map(function(s){
+    var list = svcAll();
+    $('svcCount').textContent = '예약 ' + list.length + '건';
+    $('svcList').innerHTML = list.map(function(s){
       var st = SVC_ST[s.status] || SVC_ST.confirmed;
       return '<article class="svc">'
         + '<div class="svc-main">'
@@ -1567,7 +1683,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     setTimeout(function(){ ov.hidden = true; }, 200);
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){} }
   }
-  ['goalModal','installModal','bookModal','settingsModal'].forEach(function(id){
+  ['goalModal','installModal','bookModal','settingsModal','apprModal'].forEach(function(id){
     var ov = $(id);
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(ov); });
   });
@@ -2039,6 +2155,21 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     if (id === 'obBranch' || id === 'obManager'){ e.preventDefault(); $('obNext1').click(); }
     else if (id === 'obUrl'){ e.preventDefault(); $('obNext2').click(); }
   });
+
+  /* ── 현황 접힘 아코디언 + sticky 탭 슬림화 (#54648) ─────── */
+  [['fleetToggle','fleetBlock'],['svcToggle','serviceBlock']].forEach(function(p){
+    var btn = $(p[0]), sec = $(p[1]);
+    if (!btn || !sec) return;
+    btn.addEventListener('click', function(){
+      var open = !sec.classList.contains('open');
+      sec.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  var tabsBarEl = $('tabsBar');
+  function syncTabsBar(){ if (tabsBarEl) tabsBarEl.classList.toggle('scrolled', window.scrollY > 28); }
+  window.addEventListener('scroll', syncTabsBar, { passive:true });
+  syncTabsBar();
 
   /* ── 초기화 ────────────────────────────────────────── */
   applyTheme(read(THEME_KEY), false);
