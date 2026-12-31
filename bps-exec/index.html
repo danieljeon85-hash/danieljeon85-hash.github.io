@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpscloud02" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsfinal01" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261231bpscloud02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpscloud02">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpscloud02">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpscloud02">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsfinal01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsfinal01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -2275,6 +2275,71 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#1D4ED8; border-colo
 html[data-theme="atelier"] .lg-magic .lg-f input:focus{ outline-color:#3B82F6; border-color:#3B82F6; }
 html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-color:#163AA8; }
 </style>
+<style id="bpsfinal-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsfinal01 · 인천 BPS 양 앱 통합 업그레이드 — bps-exec (BPS 운영)
+   ① 상단 아이콘 옆 앱 이름 `BPS 운영`  ② 2안 · 좌측 쇼룸 썸네일 + 우측 3탭
+      (실제 섹션 바로가기: 현황 #kpis · 결재 #accQueue · 지점 #accBranch)
+   ③ 하단 푸터 `Built by 전영진`
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 앱 이름 (모바일에서도 표시) ───────────────────────── */
+.xbar .xb-name{ color:#0A1424; }
+@media (max-width:640px){
+  .xbar .xb-name{ display:inline-block; font-size:12.5px; letter-spacing:-.03em; }
+  .xbar .xb-pn{ max-width:52px; }
+  .xbar .xb-install b{ display:inline; }
+}
+@media (max-width:374px){
+  .xbar .xb-install b{ display:none; }
+  .xbar .xb-name{ font-size:11.5px; }
+  .xbar .xb-pn{ max-width:40px; }
+}
+
+/* ── ② 2안 · 좌측 쇼룸 썸네일 + 우측 3탭 ─────────────────────────── */
+.wrap > .sr-nav.sr2{
+  order:1; width:100%; max-width:none; height:64px; margin:0; padding:0 7px;
+  border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.34);
+}
+.sr-nav .ico{ fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr2-left{ display:flex; align-items:center; gap:8px; min-width:0; }
+.sr2-thumb{ position:relative; width:58px; height:46px; border-radius:12px; overflow:hidden; flex:none; display:block;
+  box-shadow:0 6px 12px -8px rgba(10,20,36,.55), 0 0 0 1px rgba(10,20,36,.06); }
+.sr2-thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right 52%; display:block;
+  transform:scale(1.42); transform-origin:right 50%; filter:saturate(1.12) contrast(1.05) brightness(1.06); }
+.sr2-mark{ display:flex; flex-direction:column; line-height:1; min-width:0; }
+.sr2-mark b{ font-size:13.5px; font-weight:800; letter-spacing:-.035em; color:#0A1424; white-space:nowrap; }
+.sr2-mark em{ font-style:normal; font-size:7px; font-weight:800; letter-spacing:.16em; color:#8A96A6; margin-top:3px; white-space:nowrap; }
+.sr2-tabs{ display:flex; align-items:center; gap:2px; background:#EDF2F9; border-radius:999px; padding:4px; flex:none; }
+.sr2-tab{
+  min-height:0; height:36px; padding:0 11px; border-radius:999px; background:transparent; box-shadow:none; border:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:13px; font-weight:750; letter-spacing:-.015em; color:#5B6878; white-space:nowrap; cursor:pointer; font-family:inherit;
+}
+.sr2-tab .ico{ width:14px; height:14px; }
+.sr2-tab[aria-current="page"]{
+  background:#fff; color:#0A1424;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+.sr2-tab[aria-current="page"] .ico{ color:#1D4ED8; }
+@media (max-width:360px){
+  .sr2-thumb{ width:46px; height:38px; border-radius:10px; }
+  .sr2-mark b{ font-size:11.5px; }
+  .sr2-mark em{ display:none; }
+  .sr2-tabs{ padding:3px; gap:1px; }
+  .sr2-tab{ padding:0 7px; font-size:11.5px; gap:3px; }
+}
+
+/* ── ③ 푸터 Built by 전영진 ─────────────────────────────────────── */
+.foot-built{ margin-left:auto; font-size:10px; font-weight:650; letter-spacing:.01em; color:#96A1B0; }
+@media (max-width:640px){
+  .foot-built{ margin-left:0; font-size:9.5px; }
+}
+@media print{
+  .wrap > .sr-nav.sr2, .foot-built{ display:none !important; }
+}
+</style>
 </head>
 <body>
 
@@ -2285,8 +2350,8 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
   <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
   <header class="xbar" id="xbar" aria-label="상단 도구모음">
     <div class="xb-l">
-      <img class="xb-logo" src="apple-touch-icon.png?v=20261231bpscloud02" alt="" width="28" height="28" decoding="async">
-      <span class="xb-name">인천 BPS 운영</span>
+      <img class="xb-logo" src="apple-touch-icon.png?v=20261231-bpsfinal01" alt="" width="28" height="28" decoding="async">
+      <span class="xb-name">BPS 운영</span>
     </div>
     <div class="xb-r">
       <!-- 20261230-bpspolish02 · [내 자동화 ●] = master 전용 (기본 숨김 · 2027-01-12 Supabase role==="master" 시 자동 표시) -->
@@ -2297,6 +2362,19 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
       <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
     </div>
   </header>
+
+  <!-- 20261231-bpsfinal01 · 2안 · 좌측 쇼룸 썸네일 + 우측 3탭 (실제 섹션 바로가기: 현황 · 결재 · 지점) -->
+  <nav class="sr-nav sr2 sr-exec" id="execNav" aria-label="운영 화면 바로가기">
+    <div class="sr2-left">
+      <span class="sr2-thumb" aria-hidden="true"><img src="assets/branch-incheon.webp" alt="" width="58" height="46" decoding="async"></span>
+      <span class="sr2-mark"><b>인천 BPS</b><em>OVERVIEW</em></span>
+    </div>
+    <div class="sr2-tabs" role="group" aria-label="주요 섹션">
+      <button class="sr2-tab is-on" type="button" data-ejump="kpis" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>현황</span></button>
+      <button class="sr2-tab" type="button" data-ejump="accQueue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>결재</span></button>
+      <button class="sr2-tab" type="button" data-ejump="accBranch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>지점</span></button>
+    </div>
+  </nav>
 
   <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정<span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span></p>
 
@@ -2752,6 +2830,7 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
   <footer class="foot">
     <p class="foot-main">실제 사내 전산·재고표·결재 시스템과 연동 시 실시간 자동 집계됩니다.</p>
     <p class="foot-brand">인천 BPS 운영 현황 · INCHEON BPS BRANCH OVERVIEW</p>
+    <p class="foot-built">Built by 전영진</p>
   </footer>
 </main>
 
@@ -2940,7 +3019,7 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
       <button type="button" class="lg-m magic" data-method="magic"><i class="lg-mi" aria-hidden="true">✉</i><b>이메일 매직링크</b><span>비번 0</span></button>
     </div>
     <form class="lg-magic" id="magicForm" hidden novalidate>
-      <label class="lg-f"><span>이메일 (매직링크 받을 주소)</span><input id="magicEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@samchully.co.kr" enterkeyhint="send" autocapitalize="off" spellcheck="false"></label>
+      <label class="lg-f"><span>이메일 (매직링크 받을 주소)</span><input id="magicEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" enterkeyhint="send" autocapitalize="off" spellcheck="false"></label>
       <button type="submit" class="lg-save lg-magic-send" id="magicSend">매직링크 받기</button>
       <p class="lg-magic-msg" id="magicMsg" role="status" aria-live="polite">메일함의 매직링크를 누르면 바로 로그인돼요 (비밀번호 없음)</p>
     </form>
@@ -2964,13 +3043,13 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261231bpscloud02"></script>
+<script src="cloud.js?v=20261231-bpsfinal01"></script>
 
 <script>
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpscloud02';
+var BUILD = '20261231-bpsfinal01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -5579,5 +5658,26 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 })();
 </script>
 
+
+<script id="bpsfinal-exec-tabs-20261231">
+(function(){
+  var nav = document.getElementById('execNav');
+  if (!nav) return;
+  var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-ejump]'));
+  function go(id){
+    var t = document.getElementById(id);
+    if (!t) return;
+    if (t.tagName === 'DETAILS') t.open = true;
+    var y = t.getBoundingClientRect().top + (window.pageYOffset || 0) - 84;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(o){ if (o === b) o.setAttribute('aria-current', 'page'); else o.removeAttribute('aria-current'); });
+      go(b.dataset.ejump);
+    });
+  });
+})();
+</script>
 </body>
 </html>

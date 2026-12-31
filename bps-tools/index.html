@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpscloud02" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsfinal01" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231bpscloud02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231bpscloud02">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231bpscloud02">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231bpscloud02">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsfinal01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsfinal01">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231bpscloud02">
+<link rel="stylesheet" href="styles.css?v=20261231-bpsfinal01">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -1470,6 +1470,378 @@ html[data-theme="atelier"] .lg-av{ background:linear-gradient(150deg,#7DB4FF,#25
 html[data-theme="atelier"] .lg-m.magic .lg-mi{ background:#EFF6FF; color:#2563EB; }
 html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-color:#3B82F6; }
 </style>
+<style id="bpsfinal-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsfinal01 · 인천 BPS 양 앱 통합 업그레이드 — bps-tools (인천 BPS 데스크)
+   ① 상단 아이콘 옆 앱 이름 `인천 BPS`  ② 2안 · 좌측 쇼룸 썸네일 + 우측 3탭
+   ③ 홈 히어로 B-2a 풀블리드 소프트 펄 (96px · right 54%)
+   ④ 판매/매입 중복 헤더 카드 제거    ⑤ 판매 재고 카드 A안 · 2열 미니 벤토
+   ⑥ BMW ▾ / MINI ▾ 모델 서브필터      ⑦ 간이 견적서 딜러 우선순위 · 잔존가치 %
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 앱 이름 ─────────────────────────────────────────────── */
+.appbar .brand-copy{ display:flex !important; }
+.appbar .brand-sub{ display:none !important; }
+.appbar .brand-name{ font-size:13.5px; font-weight:800; letter-spacing:-.03em; }
+@media (max-width:640px){
+  .appbar{ padding-left:12px; padding-right:10px; }
+  .appbar-in{ gap:4px; }
+  .appbar .brand{ gap:6px; }
+  .appbar .brand-name{ font-size:12.5px; }
+  .appbar .xb-pill{ padding:0 7px; gap:3px; }
+  .appbar .xb-prof{ padding:0 7px 0 3px; }
+  .appbar .xb-pn{ max-width:58px; }
+}
+@media (max-width:374px){
+  .appbar .xb-install b{ display:none; }
+  .appbar .brand-name{ font-size:11.5px; }
+  .appbar .xb-pn{ max-width:44px; }
+}
+
+/* ── ② 2안 · 좌측 쇼룸 썸네일 + 우측 3탭 ─────────────────────────── */
+html[data-theme] .main-nav.sr2,
+html[data-theme] .main-nav.sr2.sr-nav{
+  max-width:1120px; width:calc(100% - 28px); margin:2px auto 9px; height:64px; padding:0 7px;
+  border-top:0; border-radius:22px; background:#fff;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.34);
+}
+.sr2-left{ display:flex; align-items:center; gap:8px; min-width:0; }
+.sr2-thumb{ position:relative; width:58px; height:46px; border-radius:12px; overflow:hidden; flex:none; display:block;
+  box-shadow:0 6px 12px -8px rgba(10,20,36,.55), 0 0 0 1px rgba(10,20,36,.06); }
+.sr2-thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right 52%; display:block;
+  transform:scale(1.42); transform-origin:right 50%; filter:saturate(1.12) contrast(1.05) brightness(1.06); }
+.sr2-mark{ display:flex; flex-direction:column; line-height:1; min-width:0; }
+.sr2-mark b{ font-size:13.5px; font-weight:800; letter-spacing:-.035em; color:#0A1424; white-space:nowrap; }
+.sr2-mark em{ font-style:normal; font-size:7px; font-weight:800; letter-spacing:.16em; color:#8A96A6; margin-top:3px; white-space:nowrap; }
+.sr2-tabs{ display:flex; align-items:center; gap:2px; background:#EDF2F9; border-radius:999px; padding:4px; flex:none; }
+html .sr2-tabs .nav-btn.sr2-tab{
+  min-height:0; height:36px; padding:0 11px; border-radius:999px; background:transparent; box-shadow:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:13px; font-weight:750; letter-spacing:-.015em; color:#5B6878; white-space:nowrap;
+}
+html .sr2-tabs .nav-btn.sr2-tab .ico{ width:14px; height:14px; }
+html .sr2-tabs .nav-btn.sr2-tab[aria-current="page"]{
+  background:#fff; color:#0A1424;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+html .sr2-tabs .nav-btn.sr2-tab[aria-current="page"] .ico{ color:#3B82F6; }
+@media (max-width:360px){
+  .sr2-thumb{ width:46px; height:38px; border-radius:10px; }
+  .sr2-mark b{ font-size:11.5px; }
+  .sr2-mark em{ display:none; }
+  .sr2-tabs{ padding:3px; gap:1px; }
+  html .sr2-tabs .nav-btn.sr2-tab{ padding:0 7px; font-size:11.5px; gap:3px; }
+}
+@media (max-width:340px){
+  #view-home > #lcBar .lc-badge{ display:none; }
+  #view-home > #lcBar .lc-title{ font-size:13px; }
+}
+
+/* ── ③ 홈 히어로 B-2a · 풀블리드 소프트 펄 (모바일 96px · right 54%) ── */
+@media (max-width:767px){
+  html[data-theme="atelier"] .hero{
+    position:relative; display:flex; flex-direction:column;
+    min-height:0 !important; height:auto !important; border-radius:20px; background:#F2F7FD;
+    box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 44px -36px rgba(10,20,36,.42);
+    overflow:hidden;
+  }
+  html[data-theme="atelier"] .hero > img:not(.hero-thumb-m){
+    display:block !important; position:absolute; left:0; right:0; top:0; bottom:auto;
+    width:100%; height:96px; object-fit:cover; object-position:right 54%; opacity:1;
+    filter:saturate(1.10) contrast(1.05) brightness(1.06);
+    -webkit-mask-image:none !important; mask-image:none !important;
+  }
+  html[data-theme="atelier"] .hero-shade{
+    display:block !important; position:absolute; left:0; right:0; top:0; bottom:auto;
+    width:100%; height:96px; z-index:1;
+    background:linear-gradient(90deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.72) 44%, rgba(255,255,255,0.18) 72%, rgba(255,255,255,0.02) 100%);
+  }
+  html[data-theme="atelier"] .hero-content{
+    position:relative; z-index:2; flex:none; height:96px !important; min-height:0 !important; max-width:none;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center !important;
+    padding:0 14px 8px !important;
+  }
+  html[data-theme="atelier"] .hero-kicker{ display:none !important; }
+  html[data-theme="atelier"] .hero h1{ margin-top:0; font-size:23px; line-height:1.02; letter-spacing:-.045em; white-space:nowrap; }
+  html[data-theme="atelier"] .hero-tags{ display:none !important; }
+  html[data-theme="atelier"] .hero-sub{ margin-top:4px; max-width:176px; font-size:10px; line-height:1.32; color:#44546A; word-break:keep-all; }
+  html[data-theme="atelier"] .hero-credit{ display:none !important; }
+  html[data-theme="atelier"] .hero .hero-thumb-m{ display:none !important; }
+}
+
+/* 사용 가이드 바 — 히어로 아래 독립 카드 (2안) */
+#view-home > #lcBar.lc-bar{
+  border-radius:20px !important; border-top:0 !important; height:52px !important;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+  flex:none;
+}
+@media (max-width:767px){
+  #view-home > #lcBar.lc-bar{ height:52px !important; padding:0 12px 0 14px; }
+  #view-home > #lcBar .lc-title{ font-size:14.5px; }
+  #view-home > #lcBar .lc-go{ height:32px; padding:0 12px; font-size:12px; }
+}
+
+/* ── ④ 판매 · 매입 중복 헤더 카드 제거 — 세그먼트 바만 ──────────── */
+#view-sell .view-head.slim-head, #view-buy .view-head.slim-head{
+  background:none !important; border:0 !important; box-shadow:none !important;
+  padding:0 !important; min-height:0 !important; border-radius:0 !important; overflow:visible !important;
+  display:flex; align-items:center; gap:8px; flex-wrap:nowrap; isolation:auto;
+}
+#view-sell .view-head.slim-head .sub-tabs{
+  width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:4px;
+  background:#EDF2F9 !important; border:0 !important; border-radius:999px;
+}
+#view-sell .view-head.slim-head .sub-tab{
+  height:38px; border-radius:999px; font-size:13.5px; font-weight:750; color:#5B6878 !important;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+}
+#view-sell .view-head.slim-head .sub-tab[aria-pressed="true"]{
+  background:#fff !important; color:#0A1424 !important;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+#view-sell .view-head.slim-head .sub-tab .count{ background:#E3EBF6 !important; color:#516075 !important; }
+#view-sell .view-head.slim-head .sub-tab[aria-pressed="true"] .count{ background:#EFF6FF !important; color:#2563EB !important; }
+#view-buy .view-head.buy-head .sub-tabs.buy-tabs{
+  flex:1 1 auto; display:block; padding:4px; background:#EDF2F9 !important; border:0 !important; border-radius:999px; width:auto;
+}
+#view-buy .view-head.buy-head .sub-tabs.buy-tabs .sub-tab,
+#view-buy .view-head.buy-head .sub-tabs.buy-tabs .sub-tab.is-on{
+  display:flex; align-items:center; justify-content:center; width:100%; height:38px; border-radius:999px;
+  background:#fff; color:#0A1424 !important; font-size:13.5px; font-weight:800; letter-spacing:-.02em;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+#view-buy .view-head.buy-head .ghost-btn{
+  flex:none; height:38px; padding:0 13px; border-radius:999px; font-size:12px; font-weight:750;
+  background:#fff !important; border:1px solid #DCE5F1 !important; color:#0A1424 !important;
+  box-shadow:0 1px 2px rgba(10,20,36,.03);
+}
+
+/* ── ⑤ 판매 필터 — BMW ▾ / MINI ▾ + 모델 서브필터 패널 ───────────── */
+#panel-inventory .filter-row{ flex-wrap:nowrap; align-items:center; gap:5px; }
+#panel-inventory .filter-row:not(.stock-type-row):not(.fund-row) .filter-pill{ height:34px; padding:0 10px; font-size:11.8px; font-weight:700; display:inline-flex; align-items:center; gap:3px; flex:none; }
+#panel-inventory .filter-pill .fchev{
+  width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent;
+  border-top:4.5px solid currentColor; opacity:.72; margin-left:1px; transition:transform .16s ease;
+}
+#panel-inventory .filter-pill[aria-expanded="true"] .fchev{ transform:rotate(180deg); opacity:.95; }
+#panel-inventory .stock-type-row{ gap:6px; }
+.model-panel{
+  position:relative; display:flex; flex-wrap:wrap; gap:5px;
+  padding:8px; border-radius:14px; background:#F3F7FE; border:1px solid #E0EAFA;
+}
+.model-panel::before{
+  content:""; position:absolute; top:-6px; left:var(--caret, 60px); width:10px; height:10px;
+  background:#F3F7FE; border-left:1px solid #E0EAFA; border-top:1px solid #E0EAFA;
+  transform:rotate(45deg); border-top-left-radius:2px;
+}
+.mchip{
+  display:inline-flex; align-items:center; gap:4px; height:27px; padding:0 8px 0 9px; border-radius:999px; white-space:nowrap;
+  background:#fff; border:1px solid #D7E3F5; color:#394B61; font-size:11.5px; font-weight:750; letter-spacing:-.015em;
+  box-shadow:0 1px 2px rgba(10,20,36,.03);
+}
+.mchip .cnt{
+  display:inline-flex; align-items:center; justify-content:center; min-width:16px; height:16px; padding:0 4px; border-radius:999px;
+  background:#EAF1FB; color:#45607F; font-family:'Inter Tight','Pretendard'; font-size:9.5px; font-weight:800; letter-spacing:0;
+}
+.mchip.zero{ background:#FAFCFF; border-color:#E4ECF8; color:#96A4B6; box-shadow:none; }
+.mchip.zero .cnt{ background:#EEF4FB; color:#A9B6C7; }
+.mchip[aria-pressed="true"]{ background:#2563EB; border-color:#2563EB; color:#fff; box-shadow:0 6px 12px -8px rgba(37,99,235,.75); }
+.mchip[aria-pressed="true"] .cnt{ background:rgba(255,255,255,.24); color:#fff; }
+
+/* ── ⑥ 판매 재고 카드 — A안 · 2열 미니 벤토 (~197px) ─────────────── */
+.car-card.sc-a{
+  display:block; padding:0; border:0; border-radius:22px; background:#fff; overflow:hidden; cursor:pointer;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 20px 36px -30px rgba(10,20,36,.32);
+}
+.car-card.sc-a:hover{ transform:none; box-shadow:0 2px 4px rgba(10,20,36,.04), 0 24px 40px -30px rgba(10,20,36,.36); }
+.sc-b{ display:flex; flex-direction:column; padding:11px 13px 12px; }
+.sc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.sc-hl{ min-width:0; display:flex; flex-direction:column; }
+.sc-name{ font-family:'Inter Tight','Pretendard'; font-size:18px; font-weight:800; line-height:1.22; letter-spacing:-.03em; color:#0A1424; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sc-meta{ margin-top:2px; font-size:11.5px; font-weight:550; line-height:1.35; color:#4E5D72; white-space:nowrap; }
+.sc-hr{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+.sc-plate{ display:inline-flex; align-items:center; height:21px; padding:0 7px; border-radius:6px; background:#F4F8FD; border:1px solid #D9E4F2; color:#0A1424; font-family:'Inter Tight','Pretendard'; font-size:11px; font-weight:800; letter-spacing:.01em; white-space:nowrap; }
+.sc-lease{ display:inline-flex; align-items:center; height:18px; padding:0 7px; border-radius:5px; background:#2563EB; color:#fff; font-size:9.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap; box-shadow:0 4px 8px -5px rgba(37,99,235,.65); }
+.sc-bento{ margin-top:7px; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#E3EAF4; border:1px solid #E3EAF4; border-radius:11px; overflow:hidden; }
+.sc-cell{ display:flex; align-items:center; gap:4px; min-width:0; height:21px; padding:0 7px; background:#fff; white-space:nowrap; overflow:hidden; text-align:left; font-family:inherit; }
+button.sc-cell{ cursor:pointer; }
+.sc-cell.span2{ grid-column:1 / -1; }
+.sc-cell.tint{ background:#F6FDF9; }
+.sc-cell .k{ font-style:normal; font-size:9px; font-weight:800; color:#7B8798; letter-spacing:-.01em; flex:none; }
+.sc-cell .k.g{ color:#0E8A63; }
+.sc-cell .k.b{ color:#2563EB; }
+.sc-cell b{ font-size:10.5px; font-weight:750; color:#0A1424; letter-spacing:-.015em; flex:none; overflow:hidden; text-overflow:ellipsis; }
+.sc-cell b.g{ color:#047857; font-weight:800; }
+.sc-cell b.b{ color:#2563EB; font-weight:800; }
+.sc-cell b.warn{ color:#B45309; }
+.sc-cell .tiny{ font-size:8.5px; font-weight:650; color:#7B8798; letter-spacing:-.015em; flex:none; }
+.sc-cell .sc-more{ margin-left:auto; font-style:normal; font-size:12px; font-weight:800; color:#94A3B8; flex:none; line-height:1; }
+.sc-cell[aria-expanded="true"] .sc-more{ transform:rotate(90deg); color:#2563EB; }
+.sc-detail{ grid-column:1 / -1; background:#F8FBFF; padding:8px 10px 9px; display:flex; flex-direction:column; gap:5px; white-space:normal; }
+.sc-detail[hidden]{ display:none !important; }
+.sc-detail-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:9.5px; font-weight:800; color:#2563EB; letter-spacing:.02em; }
+.sc-detail-h em{ font-style:normal; font-size:9px; font-weight:700; color:#7B8798; letter-spacing:0; }
+.sc-detail-item{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:5px 7px; border-radius:8px; background:#fff; border:1px solid #E7EEF8; font-size:10.5px; line-height:1.4; }
+.sc-detail-item b{ font-weight:800; color:#0A1424; }
+.sc-detail-item span{ flex:none; font-weight:650; color:#64748B; font-size:9.5px; text-align:right; }
+.sc-stockrow{ display:flex; align-items:center; gap:6px; margin-top:6px; min-width:0; white-space:nowrap; }
+.sc-slate{ flex:none; display:inline-flex; align-items:center; height:17px; padding:0 6px; border-radius:5px; background:#334155; color:#fff; font-size:9.5px; font-weight:800; letter-spacing:.01em; }
+.sc-slate.demo{ background:#475569; }
+.sc-slate.landing{ background:#1E3A8A; }
+.sc-slate.consign{ background:#64748B; }
+.sc-stk{ font-size:10.8px; font-weight:600; color:#4E5D72; letter-spacing:-.012em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sc-stk b{ font-family:'Inter Tight','Pretendard'; font-weight:800; color:#0A1424; }
+.sc-advrow{ display:flex; align-items:center; gap:7px; margin-top:6px; }
+.sc-reco{ flex:none; display:inline-flex; align-items:center; height:19px; padding:0 8px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:10px; font-weight:800; letter-spacing:-.01em; }
+.sc-reco.warn{ background:#FFFBEB; border-color:#FDE68A; color:#B45309; }
+.sc-reco.bad{ background:#FEF2F2; border-color:#FECACA; color:#B91C1C; }
+.sc-track{ flex:1 1 auto; height:4px; border-radius:999px; background:#E9F0F8; overflow:hidden; }
+.sc-track i{ display:block; height:100%; border-radius:999px; background:#047857; }
+.sc-track[data-tier="warn"] i{ background:#F59E0B; }
+.sc-track[data-tier="bad"] i{ background:#DC2626; }
+.sc-daily{ flex:none; font-size:11.2px; font-weight:650; color:#4E5D72; letter-spacing:-.015em; white-space:nowrap; }
+.sc-daily b{ font-family:'Inter Tight','Pretendard'; font-weight:800; color:#0A1424; }
+.sc-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #EDF2F8; }
+.sc-price{ font-family:'Inter Tight','Pretendard'; font-size:20px; font-weight:800; line-height:1.1; letter-spacing:-.035em; color:#0A1424; white-space:nowrap; }
+.sc-cta{ display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800; color:#2563EB; white-space:nowrap; letter-spacing:-.015em; }
+.sc-cta .ico{ width:14px; height:14px; }
+@media (max-width:360px){
+  .sc-name{ font-size:16.5px; }
+  .sc-daily{ font-size:10.5px; }
+  .sc-cta{ font-size:11px; }
+}
+
+/* ── ⑦ 간이 견적서 — 딜러 우선순위 재배치 ────────────────────────── */
+#panel-quote .quote-grid{
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  grid-template-areas:"vehicle cmp" "mode cmp" "result cmp" "slots cmp" "tax cmp" "cust cmp" "memo cmp";
+  gap:10px;
+}
+#panel-quote .q-slim{ grid-area:vehicle; }
+#panel-quote .q-compact{ grid-area:mode; }
+#panel-quote .q-result{ grid-area:result; }
+#panel-quote .cmp-slots{ grid-area:slots; }
+#panel-quote #cmpCard{ grid-area:cmp; position:sticky; top:112px; }
+#panel-quote #quoteTaxAcc{ grid-area:tax; }
+#panel-quote #quoteCustAcc{ grid-area:cust; }
+#panel-quote #quoteMemoAcc{ grid-area:memo; }
+@media (max-width:840px){
+  #panel-quote .quote-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:"vehicle" "mode" "result" "slots" "cmp" "tax" "cust" "memo";
+  }
+  #panel-quote #cmpCard{ position:static; }
+}
+#panel-quote .card.q-slim{ padding:12px; }
+.vp-after{ display:grid; grid-template-columns:78px minmax(0,1fr); column-gap:10px; align-items:center; padding:10px; margin:0; background:#fff; border:1px solid #E2E8F0; border-radius:14px; box-shadow:0 1px 2px rgba(10,20,36,.03), 0 12px 22px -20px rgba(10,20,36,.25); }
+.vp-after > img{ grid-row:1 / span 2; align-self:center; width:78px; height:60px; border-radius:9px; object-fit:cover; object-position:50% 58%; background:#DCE3EC; display:block; }
+.vp-after .vp-empty{ grid-row:1 / span 2; width:78px; height:60px; }
+.vp-after .vp-main{ grid-column:1 / -1; display:flex; align-items:flex-start; justify-content:space-between; gap:6px; min-width:0; }
+.vp-after > img + .vp-main, .vp-after > .vp-empty + .vp-main{ grid-column:2; }
+.vp-after .vp-copy{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.vp-after .vp-kicker{ font-family:'Inter Tight','Pretendard'; font-size:9px; font-weight:800; letter-spacing:.11em; color:#2563EB; line-height:1.3; }
+.vp-after .vp-name{ font-size:14.5px; font-weight:800; line-height:1.3; letter-spacing:-.02em; color:#0A1424; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vp-after .vp-platecol{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+.vp-after .vp-plate{
+  display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 7px; border-radius:6px;
+  background:#fff; border:1.5px solid #0A1424; color:#0A1424;
+  font-family:'Inter Tight','Pretendard'; font-size:11.5px; font-weight:800; letter-spacing:.02em; line-height:1;
+  white-space:nowrap; box-shadow:0 1px 2px rgba(10,20,36,.12), inset 0 0 0 1.5px #fff;
+}
+.vp-after .vp-lease{ display:inline-flex; align-items:center; height:15px; padding:0 5px; border-radius:4px; background:#2563EB; color:#fff; font-size:8.5px; font-weight:800; letter-spacing:.01em; line-height:1; white-space:nowrap; }
+.vp-after .vp-meta{ grid-column:2; margin-top:3px; font-size:11px; font-weight:550; line-height:1.4; color:#4E5D72; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vp-after .vp-actions{ grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #EDF2F8; }
+.vp-after .vp-price{ font-size:11.5px; font-weight:650; color:#4E5D72; }
+.vp-after .vp-price b{ font-family:'Inter Tight','Pretendard'; font-weight:800; font-size:13px; color:#0A1424; }
+.vp-after .vp-change{ display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 12px; border-radius:999px; background:#0A1424; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:-.01em; }
+.vp-after .vp-change:active{ transform:scale(.97); }
+.q-picker{ margin-top:10px; padding:11px; border-radius:14px; background:#F7F9FC; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:10px; }
+.q-picker[hidden]{ display:none !important; }
+.q-picker-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.q-picker-head b{ font-size:12.5px; font-weight:800; color:#0A1424; letter-spacing:-.02em; }
+.q-picker-close{ height:28px; padding:0 10px; border-radius:999px; background:#fff; border:1px solid #DCE5F1; font-size:11px; font-weight:750; color:#4E5D72; }
+.q-picker .field-grid{ margin-top:0; }
+
+#panel-quote .q-compact{ padding:13px 14px 12px; }
+.q-mode-head{ align-items:center; gap:8px; margin-bottom:9px; }
+.q-mode-head h3{ font-size:14.5px; }
+.q-mode-head .card-ic{ width:28px; height:28px; border-radius:9px; }
+.q-mode-head .right-note{ font-size:11px; font-weight:800; color:#2563EB; background:#EFF6FF; border:1px solid #DBEAFE; padding:2px 8px; border-radius:999px; }
+#panel-quote .q-compact .mode-tabs{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; padding:3px; border-radius:999px; }
+#panel-quote .q-compact .mode-btn{ height:34px; border-radius:999px; font-size:12px; font-weight:750; }
+#panel-quote .q-compact .mode-btn[aria-pressed="true"]{ background:#0A1424; color:#fff; box-shadow:0 8px 14px -10px rgba(10,20,36,.55); }
+#panel-quote .cond-block{ margin-top:10px; gap:5px; }
+.cond-row{ display:flex; align-items:center; gap:6px; min-width:0; }
+.cond-lab{ flex:none; width:42px; font-size:10.5px; font-weight:800; color:#4E5D72; letter-spacing:-.02em; white-space:nowrap; }
+.cond-chips{ display:flex; gap:4px; flex:1 1 auto; min-width:0; }
+.cond-chips .quick-pill{ flex:1 1 0; min-width:0; height:30px; padding:0 2px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; font-size:11px; font-weight:750; color:#4E5D72; }
+.cond-chips.cond-chips-5 .quick-pill{ font-size:10.5px; }
+.cond-chips .quick-pill[aria-pressed="true"]{ background:#EFF6FF; border-color:#2563EB; color:#2563EB; }
+.cond-box{ flex:none; width:70px; }
+.cond-box input{ width:100%; height:30px; padding:0 24px 0 6px; text-align:right; border:1px solid #CBD5E1; border-radius:8px; background:#fff; font-family:'Inter Tight','Pretendard'; font-size:16px !important; font-weight:800; color:#0A1424; }
+.cond-box input::placeholder{ font-weight:600; color:#96A1B0; }
+.cond-box .unit{ right:6px; font-size:9.5px; font-weight:700; color:#7B8798; }
+.cond-box input:focus{ border-color:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+.cond-note{ margin:2px 0 0 48px; font-size:9.5px; font-weight:600; line-height:1.45; color:#7B8798; letter-spacing:-.01em; }
+#panel-quote .q-compact .cash-note{ margin-top:10px; }
+#panel-quote .q-compact .fine{ margin-top:8px; font-size:10px; }
+
+/* ③ 결과 바 — 월 납입금 + [＋ 비교안 담기 (n/4)] */
+.q-result{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; border-radius:20px; color:#fff;
+  background:radial-gradient(120% 160% at 100% 0%, rgba(59,130,246,.42) 0%, rgba(59,130,246,0) 58%), linear-gradient(180deg,#0E2150 0%, #1742A8 100%);
+  box-shadow:0 20px 34px -24px rgba(14,33,80,.75), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.qr-main{ display:flex; flex-direction:column; min-width:0; }
+.qr-label{ font-size:10.5px; font-weight:750; color:#BFD3F5; letter-spacing:-.01em; }
+.qr-amount{ font-family:'Inter Tight','Pretendard'; font-size:27px; font-weight:800; line-height:1.08; letter-spacing:-.045em; white-space:nowrap; }
+.qr-sub{ margin-top:2px; font-size:9.5px; font-weight:600; color:#C7D8F2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qr-add{ flex:none; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; height:48px; padding:0 13px; border-radius:14px; background:#fff; color:#0A1424; font-size:11.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 10px 18px -12px rgba(0,0,0,.55); }
+.qr-add:active{ transform:scale(.97); }
+.qr-add-n{ font-style:normal; font-size:10px; font-weight:800; color:#2563EB; }
+.qr-add:disabled{ opacity:.55; }
+@media (max-width:360px){ .qr-amount{ font-size:24px; } .qr-add{ padding:0 10px; } }
+
+/* ④ 비교안 슬롯 1안~4안 + [비교표 · PDF] */
+.cmp-slots{ display:flex; align-items:center; gap:6px; min-width:0; }
+.cmp-chips{ display:flex; align-items:center; gap:5px; flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; }
+.cmp-chips::-webkit-scrollbar{ display:none; }
+.cmp-chip{ flex:none; display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border-radius:999px; background:#fff; border:1px solid #DCE5F1; color:#4E5D72; font-size:11.5px; font-weight:750; letter-spacing:-.015em; white-space:nowrap; }
+.cmp-chip b{ font-family:'Inter Tight','Pretendard'; font-size:11.5px; font-weight:800; color:#0A1424; }
+.cmp-chip.is-base{ border-color:#0A1424; background:#0A1424; color:#fff; }
+.cmp-chip.is-base b{ color:#fff; }
+.cmp-chip.is-rec{ border-color:#2563EB; background:#EFF6FF; color:#2563EB; }
+.cmp-chip.is-empty{ border-style:dashed; color:#7B8798; background:#FAFBFD; }
+.cmp-pdf{ flex:none; display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border-radius:999px; background:#fff; border:1px solid #DCE5F1; color:#0A1424; font-size:11.5px; font-weight:800; letter-spacing:-.015em; white-space:nowrap; box-shadow:0 1px 2px rgba(10,20,36,.03); }
+.cmp-pdf .ico{ width:14px; height:14px; color:#2563EB; }
+
+/* 비교 견적 카드 — 판매 화면과 톤 통일 */
+html[data-theme="atelier"] #panel-quote #cmpCard{ border:0; border-radius:22px; box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32); }
+#panel-quote #cmpCard .card-head{ align-items:center; }
+
+/* ⑤ 접힘 아코디언 — 세금·부대비용 / 고객 정보 / 상담 메모 */
+details.qacc{ padding:0; overflow:hidden; }
+details.qacc > summary{
+  list-style:none; display:flex; align-items:center; gap:8px; min-height:52px; padding:10px 14px; cursor:pointer;
+  user-select:none; -webkit-tap-highlight-color:transparent;
+}
+details.qacc > summary::-webkit-details-marker{ display:none; }
+.qacc-ic{ flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:#EFF6FF; color:#2563EB; }
+.qacc-ic .ico{ width:14px; height:14px; }
+.qacc-t{ font-size:13px; font-weight:800; letter-spacing:-.025em; color:#0A1424; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.qacc-sub{ margin-left:auto; font-size:10.5px; font-weight:650; color:#7B8798; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; text-align:right; }
+.qacc-chev{ flex:none; font-size:11px; color:#7B8798; transition:transform .18s ease; }
+details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
+.qacc-body{ padding:0 14px 14px; display:flex; flex-direction:column; gap:10px; }
+.qacc-body .print-btn{ margin-top:0; }
+.q-detail-actions{ display:flex; flex-direction:column; gap:7px; }
+.q-detail-actions .quote-copy-btn{ width:100%; justify-content:center; }
+.qacc-body .tax-band{ margin-top:0; }
+.qacc-body .summary-rows{ margin-top:0; }
+.site-foot .site-wm{ color:#96A1B0; font-weight:650; letter-spacing:.01em; }
+</style>
 </head>
 <body>
 
@@ -1502,10 +1874,9 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
     <header class="appbar">
       <div class="appbar-in">
         <button class="brand" type="button" data-view="home" aria-label="홈으로 이동">
-          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=20261231bpscloud02" alt="" width="33" height="33" decoding="async"></span>
+          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=20261231-bpsfinal01" alt="" width="33" height="33" decoding="async"></span>
           <span class="brand-copy">
-            <span class="brand-name">인천 BPS 데스크</span>
-            <span class="brand-sub">INCHEON BPS</span>
+            <span class="brand-name">인천 BPS</span>
           </span>
         </button>
         <span class="local-pill">
@@ -1519,17 +1890,22 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
       </div>
     </header>
 
-    <nav class="main-nav" aria-label="주요 메뉴">
-      <div class="main-nav-in">
-        <button class="nav-btn" type="button" data-view="home" aria-current="page">
+    <!-- 20261231-bpsfinal01 · 2안 · 좌측 쇼룸 썸네일 + 우측 3탭 -->
+    <nav class="main-nav sr-nav sr2" aria-label="주요 메뉴">
+      <div class="sr2-left">
+        <span class="sr2-thumb" aria-hidden="true"><img src="assets/branch-incheon-1200.webp" alt="" width="58" height="46" decoding="async"></span>
+        <span class="sr2-mark"><b>인천 BPS</b><em>SHOWROOM</em></span>
+      </div>
+      <div class="sr2-tabs">
+        <button class="nav-btn sr2-tab" type="button" data-view="home" aria-current="page">
           <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
           <span>홈</span>
         </button>
-        <button class="nav-btn" type="button" data-view="sell">
+        <button class="nav-btn sr2-tab" type="button" data-view="sell">
           <svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg>
           <span>판매</span>
         </button>
-        <button class="nav-btn" type="button" data-view="buy">
+        <button class="nav-btn sr2-tab" type="button" data-view="buy">
           <svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>
           <span>매입</span>
         </button>
@@ -1553,7 +1929,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
         <div class="hero-content">
           <span class="hero-kicker"><span class="dot" aria-hidden="true"></span>INCHEON BPS · SALES DESK</span>
           <h1 id="homeTitle">인천 BPS <br>데스크</h1>
-          <p class="hero-sub">재고 확인부터 견적·매입 계산까지,<br>오늘의 업무를 한 화면에서.</p>
+          <p class="hero-sub">재고·견적·매입을 한 화면에서.</p>
           <div class="hero-tags" aria-label="도구 요약">
             <span>샘플 재고 4대</span>
             <span>간이 견적</span>
@@ -1562,14 +1938,16 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
         </div>
         <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
         <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
-        <button type="button" class="lc-bar lc-a-bar" id="lcBar" aria-controls="userGuide" aria-expanded="false" aria-label="사용 가이드 — 5단계 흐름 펼쳐 보기">
-          <span class="lc-badge" aria-hidden="true">실무 가이드</span>
-          <span class="lc-title">사용 가이드 · 5단계 흐름</span>
-          <span class="lc-desc lc-desc-full">문의 접수 · 시세·마진 · 결재상신 · 상품화·광고 · 판매 완료</span>
-          <span class="lc-desc-short">문의 → 마진 → 결재 → 광고 → 판매</span>
-          <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-        </button>
       </div>
+
+      <!-- 20261231-bpsfinal01 · 사용 가이드 바 — 히어로 아래 독립 카드 -->
+      <button type="button" class="lc-bar lc-a-bar" id="lcBar" aria-controls="userGuide" aria-expanded="false" aria-label="사용 가이드 — 5단계 흐름 펼쳐 보기">
+        <span class="lc-badge" aria-hidden="true">실무 가이드</span>
+        <span class="lc-title">사용 가이드 · 5단계 흐름</span>
+        <span class="lc-desc lc-desc-full">문의 접수 · 시세·마진 · 결재상신 · 상품화·광고 · 판매 완료</span>
+        <span class="lc-desc-short">문의 → 마진 → 결재 → 광고 → 판매</span>
+        <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </button>
 
       <!-- 20261231 · master 전용 원탭 바로가기 (전영진 · 과장 로그인에서만 노출 · 기본 hidden · 일반 직원 0%) -->
       <section class="mstrip" id="masterStrip" data-role-only="master" hidden aria-labelledby="mstripTitle">
@@ -1764,16 +2142,9 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
     </section>
 
     <!-- 판매 -->
-    <section class="view" id="view-sell" aria-labelledby="sellTitle" hidden>
-      <div class="view-head">
-        <div class="vh-main">
-          <img class="vh-thumb" src="assets/branch-incheon-1200.webp" width="104" height="68" alt="인천 BPS 전시장 쇼룸" loading="eager" decoding="async">
-          <div class="vh-copy">
-            <span class="eyebrow">SELLING DESK</span>
-            <h2 id="sellTitle">판매</h2>
-            <p class="view-sub">데일리 재고를 확인하고, 차량을 골라 간이 견적서까지 바로 이어갑니다.</p>
-          </div>
-        </div>
+    <section class="view" id="view-sell" aria-label="판매" hidden>
+      <!-- 20261231-bpsfinal01 · 중복 설명 카드 제거 — 재고표 | 간이 견적서 세그먼트 바만 -->
+      <div class="view-head slim-head">
         <div class="sub-tabs" role="group" aria-label="판매 도구">
           <button class="sub-tab" type="button" data-sub="inventory" aria-pressed="true">
             <span>재고표</span><span class="count" id="subInventoryCount">4</span>
@@ -1794,11 +2165,13 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
           </div>
           <div class="filter-row" role="group" aria-label="재고 필터">
             <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">전체</button>
-            <button class="filter-pill" type="button" data-filter="bmw" aria-pressed="false">BMW</button>
-            <button class="filter-pill" type="button" data-filter="mini" aria-pressed="false">MINI</button>
+            <button class="filter-pill" type="button" data-filter="bmw" aria-pressed="false" aria-expanded="false" aria-controls="modelPanel">BMW<i class="fchev" aria-hidden="true"></i></button>
+            <button class="filter-pill" type="button" data-filter="mini" aria-pressed="false" aria-expanded="false" aria-controls="modelPanel">MINI<i class="fchev" aria-hidden="true"></i></button>
             <button class="filter-pill" type="button" data-filter="immediate" aria-pressed="false">즉시출고</button>
             <button class="filter-pill" type="button" data-filter="prep" aria-pressed="false">상품화중</button>
           </div>
+          <!-- 20261231-bpsfinal01 · BMW ▾ / MINI ▾ 모델 서브필터 (소프트 틴트 드로어 · 실재고 카운트) -->
+          <div class="model-panel" id="modelPanel" role="group" aria-label="모델 서브필터" hidden></div>
           <div class="filter-row stock-type-row" role="group" aria-label="재고 종류 필터">
             <span class="filter-label">재고 종류</span>
             <div class="type-track" id="typeTrack">
@@ -1840,86 +2213,50 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
         </div>
 
         <div class="quote-grid">
-          <section class="card q-vehicle tone-blue" aria-labelledby="qVehicleTitle">
-            <div class="card-head">
-              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-car"></use></svg></span>
-              <h3 id="qVehicleTitle">차량 선택</h3>
-              <span class="right-note">샘플 또는 직접 입력</span>
-            </div>
-            <div class="cust-grid">
-              <label class="field">
-                <span>고객 이름</span>
-                <input id="custName" type="text" maxlength="30" placeholder="예: 김민준" autocomplete="off">
-              </label>
-              <label class="field">
-                <span>고객 유형</span>
-                <span class="sel-wrap"><select id="custType" aria-label="고객 유형">
-                  <option value="개인">개인</option>
-                  <option value="공동명의">공동명의</option>
-                  <option value="개인사업자">개인사업자</option>
-                  <option value="법인">법인</option>
-                </select></span>
-              </label>
-              <label class="field full">
-                <span>연락처</span>
-                <input id="custPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off" spellcheck="false">
-              </label>
-            </div>
-            <div class="qs-bar">
-              <button class="qs-save" id="saveQuoteBtn" type="button">
-                <svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg>
-                견적 저장
-              </button>
-              <button class="ghost-btn qs-toggle" id="savedQuoteToggle" type="button" aria-expanded="false" aria-controls="savedQuoteList">
-                저장된 견적 불러오기
-                <span class="qs-count" id="savedQuoteCount">0</span>
-              </button>
-            </div>
-            <div class="saved-quotes" id="savedQuoteList" hidden></div>
-            <label class="field">
-              <span>차량</span>
-              <select id="vehicleSelect"></select>
-            </label>
-            <div class="vehicle-preview" id="vehiclePreview"></div>
-            <div class="field-grid">
-              <label class="field full" id="manualNameField" hidden>
-                <span>차량명</span>
-                <input id="manualName" type="text" maxlength="80" placeholder="예: BMW 530i xDrive" autocomplete="off">
-              </label>
-              <label class="field">
-                <span>차량 가격</span>
-                <span class="input-wrap">
-                  <input id="priceInput" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="5,980">
-                  <span class="unit">만 원</span>
-                </span>
-              </label>
-              <label class="field">
-                <span>연식</span>
-                <span class="input-wrap">
-                  <input id="yearInput" type="number" inputmode="numeric" min="1990" max="2030" step="1" placeholder="2024">
-                  <span class="unit">년</span>
-                </span>
-              </label>
-              <label class="field full">
-                <span>등록 지역 (17개 시·도)</span>
-                <select id="regionSelect"></select>
-              </label>
-            </div>
-            <div class="tax-band">
-              <div class="tax-item">
-                <span class="k">간이 취득세 7%</span>
-                <strong id="taxPreview">4,186,000원</strong>
+          <!-- ① 선택 차량 — 슬림 카드 (번호판 우측 배지 + 리스 전용 태그 + [변경]) -->
+          <section class="card q-vehicle tone-blue q-slim" aria-label="선택 차량">
+            <div class="vehicle-preview vp-after" id="vehiclePreview"></div>
+
+            <!-- [변경] 누르면 열리는 차량·가격 선택 패널 -->
+            <div class="q-picker" id="vehiclePicker" hidden>
+              <div class="q-picker-head">
+                <b>차량 · 가격 변경</b>
+                <button type="button" class="q-picker-close" id="vehiclePickerClose">닫기 ✕</button>
               </div>
-              <div class="tax-item second">
-                <span class="k">등록 실비 예시 · <span id="regionLabel">인천</span></span>
-                <strong id="regPreview">약 400,000원</strong>
+              <label class="field">
+                <span>차량</span>
+                <select id="vehicleSelect"></select>
+              </label>
+              <div class="field-grid">
+                <label class="field full" id="manualNameField" hidden>
+                  <span>차량명</span>
+                  <input id="manualName" type="text" maxlength="80" placeholder="예: BMW 530i xDrive" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span>차량 가격</span>
+                  <span class="input-wrap">
+                    <input id="priceInput" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="5,980">
+                    <span class="unit">만 원</span>
+                  </span>
+                </label>
+                <label class="field">
+                  <span>연식</span>
+                  <span class="input-wrap">
+                    <input id="yearInput" type="number" inputmode="numeric" min="1990" max="2030" step="1" placeholder="2024">
+                    <span class="unit">년</span>
+                  </span>
+                </label>
+                <label class="field full">
+                  <span>등록 지역 (17개 시·도)</span>
+                  <select id="regionSelect"></select>
+                </label>
               </div>
             </div>
-            <p class="fine">간이 취득세 7% 기준 · 실제 취득세와 등록 비용은 지자체 고시 및 차량 조건에 따라 달라질 수 있습니다.</p>
           </section>
 
-          <section class="card q-mode tone-violet" aria-labelledby="qModeTitle">
-            <div class="card-head">
+          <!-- ② 구매 방식 1줄 탭 + 조건 3줄 (기간 · 선납금 · 잔존가치 %) -->
+          <section class="card q-mode tone-violet q-compact" aria-labelledby="qModeTitle">
+            <div class="card-head q-mode-head">
               <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></span>
               <h3 id="qModeTitle">구매 방식</h3>
               <span class="right-note" id="modeNote">운용리스</span>
@@ -1930,45 +2267,76 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
               <button class="mode-btn" type="button" data-mode="installment" aria-pressed="false">할부</button>
               <button class="mode-btn" type="button" data-mode="cash" aria-pressed="false">현금</button>
             </div>
-            <div class="slider-block" id="financeSliders">
-              <div class="quick-head">
-                <span class="quick-head-lab">선납금</span>
-              </div>
-              <div class="quick-row" id="depositPills" role="group" aria-label="선납금 비율 빠른 선택">
-                <button class="quick-pill" type="button" data-deposit-pct="0">0%</button>
-                <button class="quick-pill" type="button" data-deposit-pct="10">10%</button>
-                <button class="quick-pill" type="button" data-deposit-pct="20">20%</button>
-                <button class="quick-pill" type="button" data-deposit-pct="30">30%</button>
-              </div>
-              <label class="quick-input" for="depositInput">
-                <span class="quick-input-lab">선납금 직접 입력</span>
-                <span class="input-wrap quick-box">
-                  <input id="depositInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="선납금 직접 입력 (만 원)">
-                  <span class="unit">만 원</span>
-                </span>
-              </label>
-              <div class="quick-head second">
-                <span class="quick-head-lab">기간</span>
-              </div>
-              <div class="quick-row" id="termPills" role="group" aria-label="기간 빠른 선택">
-                <button class="quick-pill" type="button" data-term="24">24개월</button>
-                <button class="quick-pill" type="button" data-term="36">36개월</button>
-                <button class="quick-pill" type="button" data-term="48">48개월</button>
-                <button class="quick-pill" type="button" data-term="60">60개월</button>
-              </div>
-              <label class="quick-input" for="termInput">
-                <span class="quick-input-lab">기간 직접 입력</span>
-                <span class="input-wrap quick-box">
+            <div class="slider-block cond-block" id="financeSliders">
+              <div class="cond-row">
+                <span class="cond-lab">기간</span>
+                <div class="cond-chips" id="termPills" role="group" aria-label="기간 빠른 선택">
+                  <button class="quick-pill" type="button" data-term="24">24</button>
+                  <button class="quick-pill" type="button" data-term="36">36</button>
+                  <button class="quick-pill" type="button" data-term="48">48</button>
+                  <button class="quick-pill" type="button" data-term="60">60</button>
+                </div>
+                <span class="input-wrap cond-box">
                   <input id="termInput" type="text" inputmode="numeric" autocomplete="off" placeholder="24~60" aria-label="기간 직접 입력 (개월)">
                   <span class="unit">개월</span>
                 </span>
-              </label>
+              </div>
+              <div class="cond-row">
+                <span class="cond-lab">선납금</span>
+                <div class="cond-chips" id="depositPills" role="group" aria-label="선납금 비율 빠른 선택">
+                  <button class="quick-pill" type="button" data-deposit-pct="0">0%</button>
+                  <button class="quick-pill" type="button" data-deposit-pct="10">10%</button>
+                  <button class="quick-pill" type="button" data-deposit-pct="20">20%</button>
+                  <button class="quick-pill" type="button" data-deposit-pct="30">30%</button>
+                </div>
+                <span class="input-wrap cond-box">
+                  <input id="depositInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="선납금 직접 입력 (만 원)">
+                  <span class="unit">만원</span>
+                </span>
+              </div>
+              <div class="cond-row" id="residualRow">
+                <span class="cond-lab">잔존가치</span>
+                <div class="cond-chips cond-chips-5" id="residualPills" role="group" aria-label="잔존가치 비율 빠른 선택">
+                  <button class="quick-pill" type="button" data-residual-pct="20">20%</button>
+                  <button class="quick-pill" type="button" data-residual-pct="25">25%</button>
+                  <button class="quick-pill" type="button" data-residual-pct="30">30%</button>
+                  <button class="quick-pill" type="button" data-residual-pct="35">35%</button>
+                  <button class="quick-pill" type="button" data-residual-pct="40">40%</button>
+                </div>
+                <span class="input-wrap cond-box">
+                  <input id="residualPctInput" type="text" inputmode="decimal" autocomplete="off" placeholder="자동" aria-label="잔존가치 직접 입력 (%)">
+                  <span class="unit">%</span>
+                </span>
+              </div>
+              <p class="cond-note">실제 차종·캐피탈별 최대 잔존율은 추후 실제 견적서 기준 반영</p>
             </div>
             <div class="cash-note" id="cashNote" hidden>현금 구매는 선납금·기간 없이 차량가에 취득세와 등록 실비를 더해 계산합니다.</div>
             <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정</p>
           </section>
 
-          <!-- 20261230-bpspolish02 · 비교 견적 — 최대 4안 (1안 기본 + 비교안 3개) -->
+          <!-- ③ 결과 바 — 첫 화면에 월 납입금 + [＋ 비교안 담기] -->
+          <section class="q-result" id="qResult" aria-live="polite" aria-label="견적 요약">
+            <div class="qr-main">
+              <span class="qr-label" id="summaryBigLabel">월 납입 예상</span>
+              <strong class="qr-amount" id="summaryAmount">0원</strong>
+              <span class="qr-sub" id="summarySub">간이 예시 · 심사 후 확정</span>
+            </div>
+            <button type="button" class="qr-add" id="quickAddBtn" aria-label="비교안 담기 (최대 4안)">
+              <span class="qr-add-t">＋ 비교안 담기</span>
+              <em class="qr-add-n" id="quickAddCount">(1/4)</em>
+            </button>
+          </section>
+
+          <!-- ④ 비교안 슬롯 1안~4안 + [비교표 · PDF] -->
+          <div class="cmp-slots" id="cmpSlots" aria-label="비교안 슬롯">
+            <div class="cmp-chips" id="cmpChips" role="group" aria-label="비교안 선택"></div>
+            <button type="button" class="cmp-pdf" id="cmpPdfBtn" aria-label="비교표 포함 A4 견적서 PDF 미리보기">
+              <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
+              비교표 · PDF
+            </button>
+          </div>
+
+          <!-- 비교 견적 — 최대 4안 (1안 기본 + 비교안 3개) -->
           <section class="card q-compare tone-navy" id="cmpCard" aria-labelledby="cmpTitle">
             <div class="card-head">
               <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-trend"></use></svg></span>
@@ -1984,82 +2352,133 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
             <p class="fine cmp-fine">간이 예시 · 실제 금리·잔가·수수료는 심사 조건에 따라 달라집니다. 비교안도 1안과 같은 차량가 · 취득세 · 등록 실비 기준으로 계산합니다.</p>
           </section>
 
-          <aside class="card summary-card q-summary tone-emerald" aria-labelledby="summaryTitle">
-            <div class="summary-head">
-              <div>
-                <span class="eyebrow">QUOTE SUMMARY</span>
-                <h3 id="summaryTitle">견적 요약</h3>
+          <!-- ⑤ 세금 · 부대비용 · 견적 상세 (접힘) -->
+          <details class="card qacc" id="quoteTaxAcc">
+            <summary>
+              <span class="qacc-ic" aria-hidden="true"><svg class="ico"><use href="#i-note"></use></svg></span>
+              <span class="qacc-t">세금 · 부대비용 · 견적 상세</span>
+              <span class="qacc-sub">취득세 · 등록 실비 · A4 인쇄</span>
+              <span class="qacc-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="qacc-body">
+              <div class="tax-band">
+                <div class="tax-item">
+                  <span class="k">간이 취득세 7%</span>
+                  <strong id="taxPreview">4,186,000원</strong>
+                </div>
+                <div class="tax-item second">
+                  <span class="k">등록 실비 예시 · <span id="regionLabel">인천</span></span>
+                  <strong id="regPreview">약 400,000원</strong>
+                </div>
               </div>
-              <span class="pill-soft">간이 예시</span>
+              <dl class="summary-rows" id="summaryRows"></dl>
+              <p class="summary-disclaimer">간이 예시 · 심사 후 확정. 실제 금리·잔가·수수료·취득세·등록 비용은 심사와 지자체 기준에 따라 달라질 수 있습니다.</p>
+              <p class="fine">간이 취득세 7% 기준 · 실제 취득세와 등록 비용은 지자체 고시 및 차량 조건에 따라 달라질 수 있습니다.</p>
+              <div class="q-detail-actions">
+                <button class="print-btn" id="printQuoteBtn" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
+                  A4 견적서 인쇄 · PDF 저장
+                </button>
+                <button class="ghost-btn quote-copy-btn" id="copyQuoteBtn" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+                  견적 문자 · 카카오톡 문구 복사
+                </button>
+              </div>
+              <p class="local-note">
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
+                상담 메모와 입력값은 이 기기에만 저장됩니다.
+              </p>
             </div>
-            <div class="summary-hero">
-              <span class="summary-label" id="summaryBigLabel">월 납입 예상</span>
-              <strong class="summary-amount" id="summaryAmount">0원</strong>
-              <span class="summary-sub" id="summarySub">간이 예시 · 심사 후 확정</span>
-            </div>
-            <dl class="summary-rows" id="summaryRows"></dl>
-            <p class="summary-disclaimer">간이 예시 · 심사 후 확정. 실제 금리·잔가·수수료·취득세·등록 비용은 심사와 지자체 기준에 따라 달라질 수 있습니다.</p>
-            <button class="print-btn" id="printQuoteBtn" type="button">
-              <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
-              A4 견적서 인쇄 · PDF 저장
-            </button>
-            <button class="ghost-btn quote-copy-btn" id="copyQuoteBtn" type="button">
-              <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
-              견적 문자 · 카카오톡 문구 복사
-            </button>
-            <p class="local-note">
-              <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
-              상담 메모와 입력값은 이 기기에만 저장됩니다.
-            </p>
-          </aside>
+          </details>
 
-          <section class="card q-memo tone-slate" aria-labelledby="qMemoTitle">
-            <div class="card-head">
-              <span class="card-ic"><svg class="ico" aria-hidden="true"><use href="#i-note"></use></svg></span>
-              <h3 id="qMemoTitle">상담 메모</h3>
-              <span class="save-state" id="quoteSaveState">기기에 저장됨</span>
-            </div>
-            <label class="field">
-              <span class="label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">상담 메모</span>
-              <textarea id="quoteMemo" rows="4" maxlength="500" placeholder="고객 조건, 확인할 사항 등을 자유롭게 적어 두세요."></textarea>
-            </label>
-            <p class="fine">메모는 이 브라우저에만 저장되며 다른 사람과 공유되지 않습니다.</p>
-            <!-- 20261230-bpspolish02 · 필요서류 · 이전 · 계약절차 — 메모 아래 접힘 아코디언 (기본 접힘) -->
-            <details class="ctd-acc" id="custDocsAcc">
-              <summary>
-                <span class="ctd-acc-t">필요서류 · 이전 · 계약절차 보기 <span class="ctd-acc-chev" aria-hidden="true">▾</span></span>
-                <span class="ctd-acc-sub" id="custDocsAccSub">개인 고객 기준</span>
-              </summary>
-              <div class="ct-docs" id="custDocs" aria-live="polite"></div>
-            </details>
-            <div class="mgr-fields">
-              <div class="mgr-fields-h"><b>담당자 정보</b><span>견적서 · 문자 문구에 자동 표시 · 이 기기에 저장</span></div>
-              <div class="mgr-grid">
+          <!-- ⑥ 고객 정보 · 견적 저장 / 불러오기 (접힘) -->
+          <details class="card qacc" id="quoteCustAcc">
+            <summary>
+              <span class="qacc-ic" aria-hidden="true"><svg class="ico"><use href="#i-users"></use></svg></span>
+              <span class="qacc-t">고객 정보 · 견적 저장 / 불러오기</span>
+              <span class="qacc-sub">이름 · 연락처 · 저장 견적</span>
+              <span class="qacc-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="qacc-body">
+              <div class="cust-grid">
                 <label class="field">
-                  <span>담당자 이름</span>
-                  <input id="mgrName" type="text" maxlength="20" placeholder="예: 전영진" autocomplete="off">
+                  <span>고객 이름</span>
+                  <input id="custName" type="text" maxlength="30" placeholder="예: 김민준" autocomplete="off">
                 </label>
                 <label class="field">
-                  <span>담당자 연락처</span>
-                  <input id="mgrPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-4083-3205" autocomplete="off" spellcheck="false">
+                  <span>고객 유형</span>
+                  <span class="sel-wrap"><select id="custType" aria-label="고객 유형">
+                    <option value="개인">개인</option>
+                    <option value="공동명의">공동명의</option>
+                    <option value="개인사업자">개인사업자</option>
+                    <option value="법인">법인</option>
+                  </select></span>
+                </label>
+                <label class="field full">
+                  <span>연락처</span>
+                  <input id="custPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" autocomplete="off" spellcheck="false">
                 </label>
               </div>
+              <div class="qs-bar">
+                <button class="qs-save" id="saveQuoteBtn" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg>
+                  견적 저장
+                </button>
+                <button class="ghost-btn qs-toggle" id="savedQuoteToggle" type="button" aria-expanded="false" aria-controls="savedQuoteList">
+                  저장된 견적 불러오기
+                  <span class="qs-count" id="savedQuoteCount">0</span>
+                </button>
+              </div>
+              <div class="saved-quotes" id="savedQuoteList" hidden></div>
             </div>
-          </section>
+          </details>
+
+          <!-- ⑦ 상담 메모 · 필요서류 · 담당자 (접힘) -->
+          <details class="card qacc" id="quoteMemoAcc">
+            <summary>
+              <span class="qacc-ic" aria-hidden="true"><svg class="ico"><use href="#i-note"></use></svg></span>
+              <span class="qacc-t">상담 메모 · 필요서류 · 담당자</span>
+              <span class="qacc-sub" id="quoteSaveState">기기에 저장됨</span>
+              <span class="qacc-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="qacc-body">
+              <label class="field">
+                <span class="label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">상담 메모</span>
+                <textarea id="quoteMemo" rows="4" maxlength="500" placeholder="고객 조건, 확인할 사항 등을 자유롭게 적어 두세요."></textarea>
+              </label>
+              <p class="fine">메모는 이 브라우저에만 저장되며 다른 사람과 공유되지 않습니다.</p>
+              <details class="ctd-acc" id="custDocsAcc">
+                <summary>
+                  <span class="ctd-acc-t">필요서류 · 이전 · 계약절차 보기 <span class="ctd-acc-chev" aria-hidden="true">▾</span></span>
+                  <span class="ctd-acc-sub" id="custDocsAccSub">개인 고객 기준</span>
+                </summary>
+                <div class="ct-docs" id="custDocs" aria-live="polite"></div>
+              </details>
+              <div class="mgr-fields">
+                <div class="mgr-fields-h"><b>담당자 정보</b><span>견적서 · 문자 문구에 자동 표시 · 이 기기에 저장</span></div>
+                <div class="mgr-grid">
+                  <label class="field">
+                    <span>담당자 이름</span>
+                    <input id="mgrName" type="text" maxlength="20" placeholder="예: 전영진" autocomplete="off">
+                  </label>
+                  <label class="field">
+                    <span>담당자 연락처</span>
+                    <input id="mgrPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-4083-3205" autocomplete="off" spellcheck="false">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- 매입 -->
-    <section class="view" id="view-buy" aria-labelledby="buyTitle" hidden>
-      <div class="view-head">
-        <div class="vh-main">
-          <img class="vh-thumb" src="assets/branch-incheon-1200.webp" width="104" height="68" alt="인천 BPS 전시장 쇼룸" loading="eager" decoding="async">
-          <div class="vh-copy">
-            <span class="eyebrow">BUYING DESK</span>
-            <h2 id="buyTitle">매입 마진 계산기</h2>
-            <p class="view-sub">리스 일할 비용·부가세까지 넣어, 신입도 놓치지 않게 예상 순마진을 계산합니다.</p>
-          </div>
+    <section class="view" id="view-buy" aria-label="매입 마진 계산기" hidden>
+      <!-- 20261231-bpsfinal01 · 중복 설명 카드 제거 — 매입 세그먼트 바 + 초기화 -->
+      <div class="view-head slim-head buy-head">
+        <div class="sub-tabs buy-tabs" role="group" aria-label="매입 도구">
+          <span class="sub-tab is-on" aria-current="true"><span>매입 마진 계산기</span></span>
         </div>
         <button class="ghost-btn" id="marginReset" type="button">
           <svg class="ico" aria-hidden="true" style="width:14px;height:14px;margin-right:5px"><use href="#i-reset"></use></svg>
@@ -2322,7 +2741,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
 
     <footer class="site-foot no-print">
       <span>인천 BPS 데스크 · 샘플 버전</span>
-      <span class="site-wm">Powered by Daniel's BPS Suite</span>
+      <span class="site-wm">Built by 전영진</span>
       <span>
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
         각자 입력한 정보는 본인 기기에만 저장
@@ -2716,7 +3135,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
       <button type="button" class="lg-m magic" data-method="magic"><i class="lg-mi" aria-hidden="true">✉</i><b>이메일 매직링크</b><span>비번 0</span></button>
     </div>
     <form class="lg-magic" id="magicForm" hidden novalidate>
-      <label class="lg-f"><span>이메일 (매직링크 받을 주소)</span><input id="magicEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@samchully.co.kr" enterkeyhint="send" autocapitalize="off" spellcheck="false"></label>
+      <label class="lg-f"><span>이메일 (매직링크 받을 주소)</span><input id="magicEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" enterkeyhint="send" autocapitalize="off" spellcheck="false"></label>
       <button type="submit" class="lg-save lg-magic-send" id="magicSend">매직링크 받기</button>
       <p class="lg-magic-msg" id="magicMsg" role="status" aria-live="polite">메일함의 매직링크를 누르면 바로 로그인돼요 (비밀번호 없음)</p>
     </form>
@@ -2745,8 +3164,8 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
   </div>
 </div>
 
-<script src="cloud.js?v=20261231bpscloud02"></script>
-<script src="app.js?v=20261231bpscloud02"></script>
+<script src="cloud.js?v=20261231-bpsfinal01"></script>
+<script src="app.js?v=20261231-bpsfinal01"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -2785,7 +3204,7 @@ html[data-theme="atelier"] .lg-f input:focus{ outline-color:#3B82F6; border-colo
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpscloud02';
+  var BUILD = '20261231-bpsfinal01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

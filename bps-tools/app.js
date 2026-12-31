@@ -96,6 +96,7 @@
     {
       id: 'bmw-520i',
       brand: 'BMW',
+      series: '5시리즈',
       name: 'BMW 520i M 스포츠',
       year: 2024,
       mileage: '21,400 km',
@@ -103,8 +104,16 @@
       color: '미드나잇 네이비',
       interior: '코냑',
       accident: 'none',
+      accidentItems: [],
       recondition: '앞범퍼 도색 1 · 교환 없음',
+      recondItems: [
+        { label: '앞범퍼 도색', when: '2026.12.20', note: '교환 없음' },
+        { label: '앞범퍼 좌측 휠아치 판금', when: '2026.12.18', note: '미세 판금' },
+        { label: '운전석 도어 미세 흠집 보정', when: '2026.12.17', note: '경미' },
+        { label: '실내 크리닝 · 광택', when: '2026.12.16', note: '상품화' }
+      ],
       insurance: { count: 0, amountMan: 0 },
+      insuranceItems: [],
       wheelScratches: 0,
       statusLabel: '즉시 출고',
       statusKey: 'immediate',
@@ -133,6 +142,7 @@
     {
       id: 'mini-countryman',
       brand: 'MINI',
+      series: '컨트리맨',
       name: 'MINI 컨트리맨 S',
       year: 2025,
       mileage: '9,800 km',
@@ -140,8 +150,15 @@
       color: '브리티시 그린',
       interior: '라이트 그레이',
       accident: 'none',
+      accidentItems: [],
       recondition: '뒤 범퍼 도색 1 · 교환 없음',
+      recondItems: [
+        { label: '뒤 범퍼 도색', when: '2026.11.28', note: '교환 없음' }
+      ],
       insurance: { count: 1, amountMan: 185 },
+      insuranceItems: [
+        { label: '자차 · 뒤 범퍼 도색', when: '2026.09.14', note: '185만 원' }
+      ],
       wheelScratches: 2,
       statusLabel: '상품화 D+3',
       statusKey: 'prep',
@@ -169,6 +186,7 @@
     {
       id: 'bmw-530i',
       brand: 'BMW',
+      series: '5시리즈',
       name: 'BMW 530i M 스포츠',
       year: 2024,
       mileage: '28,600 km',
@@ -176,8 +194,23 @@
       color: '미드나잇 네이비',
       interior: '블랙',
       accident: 'simpleExchange',
+      accidentItems: [
+        { label: '운전석 앞 휀더 교환', when: '2026.10.08', note: '보험 처리' },
+        { label: '조수석 앞도어 교환', when: '2025.11.21', note: '보험 처리' },
+        { label: '앞범퍼 판금', when: '2026.02.12', note: '단순 수리' }
+      ],
       recondition: '운전석 휀더 교환 · 도색 2',
+      recondItems: [
+        { label: '운전석 앞 휀더 교환', when: '2026.10.20', note: '교환 1' },
+        { label: '앞범퍼 도색', when: '2026.10.18', note: '도색 1' },
+        { label: '조수석 앞도어 도색', when: '2026.10.17', note: '도색 2' },
+        { label: '휠 4본 광택 · 실내 크리닝', when: '2026.10.15', note: '상품화' }
+      ],
       insurance: { count: 2, amountMan: 420 },
+      insuranceItems: [
+        { label: '자차 · 운전석 앞 휀더 교환', when: '2026.10.08', note: '320만 원' },
+        { label: '자차 · 조수석 앞도어 교환', when: '2025.11.21', note: '100만 원' }
+      ],
       wheelScratches: 3,
       statusLabel: '즉시 출고',
       statusKey: 'immediate',
@@ -206,6 +239,7 @@
     {
       id: 'mini-countryman-grey',
       brand: 'MINI',
+      series: '컨트리맨',
       name: 'MINI 컨트리맨 S (그레이)',
       year: 2025,
       mileage: '12,300 km',
@@ -213,8 +247,11 @@
       color: '멜팅 실버',
       interior: '블랙',
       accident: 'none',
+      accidentItems: [],
       recondition: '도색 없음 · 교환 없음',
+      recondItems: [],
       insurance: { count: 0, amountMan: 0 },
+      insuranceItems: [],
       wheelScratches: 1,
       statusLabel: '상품화 D+1',
       statusKey: 'prep',
@@ -309,10 +346,10 @@
     return r % 1 === 0 ? String(r) : r.toFixed(1);
   }
 
-  function modeFineText(mode, months) {
+  function modeFineText(mode, months, residualRate) {
     if (mode.id === 'cash') return '현금 구매 간이 예시 · 차량가 + 취득세 + 등록 실비';
     if (mode.id === 'installment') return '할부 간이 예시 · 연 5.8% · 원리금 균등상환 가정';
-    const rr = residualRateFor(mode, months);
+    const rr = (typeof residualRate === 'number') ? residualRate : residualRateFor(mode, months);
     return `${mode.label} 간이 예시 · 연 ${(mode.rate * 100).toFixed(1)}% · 만기 잔가 ${pctText(rr * 100)}% 가정`;
   }
 
@@ -340,6 +377,7 @@
     deposit: null,
     depositMan: null,
     term: 48,
+    residualPct: null,
     memo: '',
     customerName: '',
     customerPhone: '',
@@ -421,6 +459,17 @@
     depositPills: Array.from(document.querySelectorAll('#depositPills .quick-pill')),
     termInput: $('termInput'),
     termPills: Array.from(document.querySelectorAll('#termPills .quick-pill')),
+    residualPctInput: $('residualPctInput'),
+    residualPills: Array.from(document.querySelectorAll('#residualPills .quick-pill')),
+    residualRow: $('residualRow'),
+    vehiclePicker: $('vehiclePicker'),
+    vehiclePickerClose: $('vehiclePickerClose'),
+    quickAddBtn: $('quickAddBtn'),
+    quickAddCount: $('quickAddCount'),
+    cmpChips: $('cmpChips'),
+    cmpPdfBtn: $('cmpPdfBtn'),
+    quoteCustAcc: $('quoteCustAcc'),
+    modelPanel: $('modelPanel'),
     summaryBigLabel: $('summaryBigLabel'),
     summaryAmount: $('summaryAmount'),
     summarySub: $('summarySub'),
@@ -570,6 +619,8 @@
   let currentStockId = null;
   let currentLookup = null;
   let inventoryFilter = 'all';
+  let modelFilter = 'all';
+  let modelPanelBrand = null;
   let stockTypeFilter = 'all';
   let fundTypeFilter = 'all';
   let msFilter = 'all';
@@ -720,6 +771,7 @@
       mode,
       depositMan: Math.max(0, Number(it.depositMan) || 0),
       term: Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(it.term) || 48))),
+      residualPct: (it.residualPct === null || it.residualPct === undefined || it.residualPct === '') ? null : Math.max(0, Math.min(80, Math.round(Number(it.residualPct) * 10) / 10)),
       monthly: Math.max(0, Number(it.monthly) || 0),
       totalPeriod: Math.max(0, Number(it.totalPeriod) || 0),
       residual: Math.max(0, Number(it.residual) || 0),
@@ -949,6 +1001,27 @@
       els.cmpAddBtn.setAttribute('aria-label', full ? `비교안 최대 ${CMP_MAX}안에 도달했습니다` : `비교안 추가 (최대 ${CMP_MAX}안)`);
     }
     els.cmpTable.innerHTML = cmpScreenTableHtml(compareColumns());
+    renderCompareSlots();
+  }
+
+  /* 결과 바 [＋ 비교안 담기 (n/4)] + 비교안 슬롯 1안~4안 칩 동기화 */
+  function renderCompareSlots() {
+    const opts = Array.isArray(state.compareOptions) ? state.compareOptions : [];
+    const total = 1 + opts.length;
+    if (els.quickAddCount) els.quickAddCount.textContent = `(${total}/${CMP_MAX})`;
+    if (els.quickAddBtn) {
+      const full = total >= CMP_MAX;
+      els.quickAddBtn.disabled = full;
+      els.quickAddBtn.setAttribute('aria-disabled', full ? 'true' : 'false');
+      els.quickAddBtn.setAttribute('aria-label', full ? `비교안 최대 ${CMP_MAX}안에 도달했습니다` : `비교안 담기 (현재 ${total}안 / 최대 ${CMP_MAX}안)`);
+    }
+    if (!els.cmpChips) return;
+    let html = `<button type="button" class="cmp-chip is-base" data-cmp-goto="0"><b>1안</b>기본</button>`;
+    opts.forEach((opt, i) => {
+      html += `<button type="button" class="cmp-chip${opt.recommended ? ' is-rec' : ''}" data-cmp-goto="${i + 1}">${opt.recommended ? '★ ' : ''}<b>${i + 2}안</b>${escapeHtml(opt.name || '')}</button>`;
+    });
+    if (total < CMP_MAX) html += `<button type="button" class="cmp-chip is-empty" data-cmp-add-slot="${total + 1}">＋ ${total + 1}안</button>`;
+    els.cmpChips.innerHTML = html;
   }
 
   function renderPrintCompare(q) {
@@ -1276,6 +1349,10 @@
       let recSeen = false;
       base.compareOptions = raw.compareOptions.map(cmpCleanOption).filter(Boolean).slice(0, CMP_MAX_EXTRA);
       base.compareOptions.forEach((o) => { if (o.recommended) { if (recSeen) o.recommended = false; recSeen = true; } });
+    }
+    if (raw.residualPct !== null && raw.residualPct !== undefined && raw.residualPct !== '') {
+      const rp = Number(raw.residualPct);
+      if (Number.isFinite(rp) && rp >= 0 && rp <= 80) base.residualPct = Math.round(rp * 10) / 10;
     }
     if (Array.isArray(raw.crmCustomers)) {
       base.crmCustomers = raw.crmCustomers.map(cleanCrmCustomer).filter(Boolean).slice(0, 200);
@@ -1855,6 +1932,7 @@
     return VEHICLES.filter((v) => {
       if (inventoryFilter === 'bmw' && v.brand !== 'BMW') return false;
       if (inventoryFilter === 'mini' && v.brand !== 'MINI') return false;
+      if (modelFilter !== 'all' && (inventoryFilter === 'bmw' || inventoryFilter === 'mini') && vehicleSeries(v) !== modelFilter) return false;
       if (inventoryFilter === 'immediate' && v.statusKey !== 'immediate') return false;
       if (inventoryFilter === 'prep' && v.statusKey !== 'prep') return false;
       if (!matchesStockType(v, stockTypeFilter)) return false;
@@ -1873,10 +1951,94 @@
     });
   }
 
+  /* ───────── BMW ▾ / MINI ▾ 모델 서브필터 (20261231-bpsfinal01 · #53894) ───────── */
+  const MODEL_SERIES = {
+    bmw: ['5시리즈', 'X3', '3시리즈', '7시리즈', 'X5·X7', 'i시리즈'],
+    mini: ['컨트리맨', '3도어', '5도어', '에이스맨', 'JCW']
+  };
+  function vehicleSeries(v) {
+    if (!v) return '';
+    if (v.series) return v.series;
+    const n = String(v.name || '').toUpperCase();
+    if (v.brand === 'MINI') {
+      if (n.includes('컨트리맨') || n.includes('COUNTRYMAN')) return '컨트리맨';
+      if (n.includes('에이스맨') || n.includes('ACEMAN')) return '에이스맨';
+      if (n.includes('JCW')) return 'JCW';
+      if (n.includes('5도어') || n.includes('5-DOOR')) return '5도어';
+      if (n.includes('3도어') || n.includes('3-DOOR')) return '3도어';
+      return '';
+    }
+    if (/530|540|520|550|5시리즈/.test(n)) return '5시리즈';
+    if (/320|330|340|3시리즈/.test(n)) return '3시리즈';
+    if (/730|740|750|7시리즈/.test(n)) return '7시리즈';
+    if (/X3/i.test(n)) return 'X3';
+    if (/X5|X6|X7/i.test(n)) return 'X5·X7';
+    if (/^I|I4|I5|IX|i시리즈/i.test(n)) return 'i시리즈';
+    return '';
+  }
+  function brandBaseVehicles(brand) {
+    const query = normalizeSearch(searchQuery);
+    const want = brand === 'bmw' ? 'BMW' : (brand === 'mini' ? 'MINI' : '');
+    return VEHICLES.filter((v) => {
+      if (want && v.brand !== want) return false;
+      if (!matchesStockType(v, stockTypeFilter)) return false;
+      if (stockTypeFilter === 'general' && !matchesFundType(v, fundTypeFilter)) return false;
+      if (!query) return true;
+      const statusKeyword = v.statusKey === 'prep' ? '상품화중' : '즉시출고';
+      const acc = accidentInfo(v);
+      const wheel = wheelInfo(v);
+      const haystack = normalizeSearch([
+        v.plate, v.name, v.brand, v.color, v.interior, v.statusLabel, statusKeyword,
+        `${v.year}년식`, v.purchase, v.id, stockTypeLabel(v.stockType), v.intakeDate,
+        `시트 ${v.interior}`, v.recondition, acc.label, `보험 ${insuranceText(v)}`, `휠기스 ${wheel.text}`
+      ].join(' '));
+      return haystack.includes(query);
+    });
+  }
+  function syncInventoryFilterUI() {
+    els.filterBtns.forEach((btn) => {
+      const f = btn.dataset.filter;
+      btn.setAttribute('aria-pressed', f === inventoryFilter ? 'true' : 'false');
+      if (f === 'bmw' || f === 'mini') btn.setAttribute('aria-expanded', modelPanelBrand === f ? 'true' : 'false');
+    });
+    renderModelPanel();
+  }
+  function renderModelPanel() {
+    const panel = els.modelPanel;
+    if (!panel) return;
+    const brand = modelPanelBrand;
+    if (!brand || (brand !== 'bmw' && brand !== 'mini') || inventoryFilter !== brand) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+      return;
+    }
+    const base = brandBaseVehicles(brand);
+    const list = MODEL_SERIES[brand] || [];
+    const counts = {};
+    list.forEach((s) => { counts[s] = 0; });
+    base.forEach((v) => { const s = vehicleSeries(v); if (counts[s] !== undefined) counts[s] += 1; });
+    const chip = (key, label, n) => `<button class="mchip${n === 0 ? ' zero' : ''}" type="button" data-model="${escapeHtml(key)}" aria-pressed="${modelFilter === key ? 'true' : 'false'}">${escapeHtml(label)}<small class="cnt">${n}</small></button>`;
+    let html = chip('all', '전체', base.length);
+    html += list.map((s) => chip(s, s, counts[s] || 0)).join('');
+    panel.innerHTML = html;
+    panel.hidden = false;
+    const btn = els.filterBtns.find((b) => b.dataset.filter === brand);
+    if (btn) {
+      requestAnimationFrame(() => {
+        try {
+          const pb = panel.getBoundingClientRect();
+          const bb = btn.getBoundingClientRect();
+          panel.style.setProperty('--caret', Math.max(14, Math.round(bb.left + bb.width / 2 - pb.left - 5)) + 'px');
+        } catch (e) { /* noop */ }
+      });
+    }
+  }
+
   function renderInventory() {
     const list = getFilteredVehicles();
     els.inventoryCount.textContent = `${list.length}대`;
     els.subInventoryCount.textContent = String(list.length);
+    renderModelPanel();
 
     if (!list.length) {
       els.inventoryGrid.innerHTML = `
@@ -1890,58 +2052,111 @@
     }
 
     els.inventoryGrid.innerHTML = list.map((v) => {
-      const statusClass = v.statusKey === 'immediate' ? 'immediate' : 'prep';
       const m = inventoryMetrics(v);
       const typeLabel = stockTypeLabel(v.stockType);
       const costLabel = m.isLease ? '일 리스료' : '재고이자';
       const barPct = Math.min(100, Math.round((m.held / 60) * 100));
       const dday = ddayCardText(m);
       const w = warrantyInfo(v);
-      const wUntil = w.until && (w.state === 'extended' || w.state === 'basic') ? `보증 만료 ${w.until.replace(/-/g, '.')}` : w.note;
+      const wDate = w.until && (w.state === 'extended' || w.state === 'basic') ? w.until.replace(/-/g, '.') : '';
       const acc = accidentInfo(v);
       const wheel = wheelInfo(v);
       const insCount = Math.max(0, Math.round(Number((v.insurance && v.insurance.count) || 0)));
+      const leaseOnly = /리스 전용/.test(String(v.purchase || '')) || !!v.isLease;
+      const ads = v.ads || {};
+      const adOn = AD_PLATFORMS.filter((p) => !!ads[p.key]);
+      const adMissing = AD_PLATFORMS.filter((p) => !ads[p.key]);
+
+      /* 긴 이력 규칙 (#54045) — 목록은 1줄 요약 + 건수(›), 탭하면 건별 상세 펼침 */
+      const accItems = Array.isArray(v.accidentItems) ? v.accidentItems : [];
+      const recondItems = Array.isArray(v.recondItems) ? v.recondItems : [];
+      const insItems = Array.isArray(v.insuranceItems) ? v.insuranceItems : [];
+      const accSummary = (() => {
+        if (!accItems.length) return { text: '무사고', count: 0 };
+        if (accItems.length === 1) return { text: accItems[0].label, count: 1 };
+        const nEx = accItems.filter((it) => /교환/.test(it.label)).length;
+        const nPa = accItems.filter((it) => /판금/.test(it.label)).length;
+        const parts = [];
+        if (nEx) parts.push(`교환 ${nEx}`);
+        if (nPa) parts.push(`판금 ${nPa}`);
+        if (!parts.length) return { text: `${accItems[0].label} 등 ${accItems.length}건`, count: accItems.length };
+        return { text: parts.join(' · '), count: accItems.length };
+      })();
+      const recondSummary = (() => {
+        if (!recondItems.length) return { text: String(v.recondition || '도색 없음'), count: 0 };
+        if (recondItems.length === 1) return { text: recondItems[0].label, count: 1 };
+        return { text: `${recondItems[0].label} 등 ${recondItems.length}건`, count: recondItems.length };
+      })();
+      const insSummary = insItems.length > 1 ? `보험 ${insItems.length}건` : insuranceText(v);
+      const adSummary = adOn.length === AD_PLATFORMS.length ? `4대장 ${adOn.length}/${AD_PLATFORMS.length}` : `4대장 ${adOn.length}/${AD_PLATFORMS.length} · 누락 ${adMissing.length}`;
+
+      const detailBlock = (kind, title, rows) => rows.length ? `
+        <span class="sc-detail" id="scd-${v.id}-${kind}" hidden>
+          <span class="sc-detail-h">${escapeHtml(title)} · ${rows.length}건 <em>건별 상세</em></span>
+          ${rows.map((r) => `<span class="sc-detail-item"><b>${escapeHtml(r.label)}</b><span>${escapeHtml(r.note)}</span></span>`).join('')}
+        </span>` : '';
+      const details = [
+        detailBlock('accident', '사고 이력', accItems.map((it) => ({ label: it.label, note: [it.when, it.note].filter(Boolean).join(' · ') }))),
+        detailBlock('recond', '상품화 이력', recondItems.map((it) => ({ label: it.label, note: [it.when, it.note].filter(Boolean).join(' · ') }))),
+        detailBlock('insurance', '보험 이력', insItems.map((it) => ({ label: it.label, note: [it.when, it.note].filter(Boolean).join(' · ') }))),
+        `
+        <span class="sc-detail" id="scd-${v.id}-ads" hidden>
+          <span class="sc-detail-h">4대장 광고 등록 현황 · ${adOn.length}/${AD_PLATFORMS.length} <em>플랫폼별</em></span>
+          ${AD_PLATFORMS.map((p) => `<span class="sc-detail-item"><b>${escapeHtml(p.full)}</b><span>${ads[p.key] ? '등록됨' : '미등록'}</span></span>`).join('')}
+        </span>`
+      ].join('');
+
+      const expBtn = (kind, kCls, kTxt, bCls, bTxt, hasDetail) => {
+        if (!hasDetail) return `<span class="sc-cell${kCls.includes('g') ? ' tint' : ''}"><em class="k${kCls}">${kTxt}</em><b class="${bCls}">${escapeHtml(bTxt)}</b></span>`;
+        return `<button type="button" class="sc-cell${kCls.includes('g') ? ' tint' : ''}" data-expand="${kind}" aria-expanded="false" aria-controls="scd-${v.id}-${kind}"><em class="k${kCls}">${kTxt}</em><b class="${bCls}">${escapeHtml(bTxt)}</b><i class="sc-more" aria-hidden="true">›</i></button>`;
+      };
+
+      const wTone = w.tone === 'extended' || w.tone === 'basic' ? 'g' : (w.tone === 'void' ? 'warn' : 'warn');
+      const wTint = w.tone === 'extended' || w.tone === 'basic' ? ' tint' : '';
+      const wShort = w.tone === 'extended' ? '보증연장' : (w.tone === 'basic' ? '기본보증' : (w.tone === 'void' ? '보증불가' : '보증확인'));
+      const wTxt = w.tone === 'extended' ? w.text.replace('보증연장 적용 · ', '적용 · ') : (w.tone === 'basic' ? w.text.replace('기본 보증 잔여 · ', '잔여 · ') : w.text.replace('⚠ ', '').replace('⛔ ', ''));
+
       return `
-        <div class="car-card" role="button" tabindex="0" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(v.statusLabel)} ${escapeHtml(typeLabel)} 보유 ${m.held}일 ${escapeHtml(adviceLabel(m.tier))} ${escapeHtml(w.text)} ${escapeHtml(acc.label)} 간이 견적서 열기">
-          <span class="car-media">
-            <img src="${v.image}" alt="${escapeHtml(v.alt)}" width="1152" height="864" loading="eager" decoding="async">
-            <span class="car-badge brand">${escapeHtml(v.brand)}</span>
-            <span class="car-badge status ${statusClass}">${escapeHtml(v.statusLabel)}</span>
-          </span>
-          <span class="car-body">
-            <span class="car-head">
-              <span class="car-name">${escapeHtml(v.name)}</span>
-              <span class="car-plate">${escapeHtml(v.plate)}</span>
+        <div class="car-card sc-a" role="button" tabindex="0" data-vehicle-id="${v.id}" aria-label="${escapeHtml(v.name)} ${escapeHtml(formatManValue(v.priceMan))} ${escapeHtml(typeLabel)} 보유 ${m.held}일 ${escapeHtml(adviceLabel(m.tier))} ${escapeHtml(w.text)} ${escapeHtml(acc.label)} 간이 견적서 열기">
+          <span class="sc-b">
+            <span class="sc-head">
+              <span class="sc-hl">
+                <span class="sc-name">${escapeHtml(v.name)}</span>
+                <span class="sc-meta">${v.year}년식 · ${escapeHtml(v.mileage)}</span>
+              </span>
+              <span class="sc-hr">
+                <span class="sc-plate">${escapeHtml(v.plate)}</span>
+                ${leaseOnly ? '<span class="sc-lease">리스 전용</span>' : ''}
+              </span>
             </span>
-            <span class="car-meta">${v.year}년식 · ${escapeHtml(v.mileage)}</span>
-            <span class="car-specs">
-              <span class="spec-chip wide" data-spec="color"><em class="spec-tag">외장</em><b>${escapeHtml(v.color)} · 시트 ${escapeHtml(v.interior)}</b></span>
-              <span class="spec-chip ${acc.tone}" data-spec="accident"><em class="spec-tag">사고</em><b>${escapeHtml(acc.label)}</b></span>
-              <span class="spec-chip ${wheel.tone}" data-spec="wheel"><em class="spec-tag">휠기스</em><b>${escapeHtml(wheel.text)}</b></span>
-              <span class="spec-chip wide ${recondTone(v)}" data-spec="recondition"><em class="spec-tag">상품화</em><b>${escapeHtml(v.recondition)}</b></span>
-              <span class="spec-chip wide ${insCount > 0 ? 'warn' : 'ok'}" data-spec="insurance"><em class="spec-tag">보험</em><b>${escapeHtml(insuranceText(v))}</b></span>
+
+            <span class="sc-bento">
+              <span class="sc-cell span2"><em class="k">외장</em><b>${escapeHtml(v.color)} · 시트 ${escapeHtml(v.interior)}</b></span>
+              ${expBtn('accident', accItems.length ? '' : ' g', '사고', accItems.length ? 'warn' : 'g', accSummary.text, accItems.length > 1)}
+              ${expBtn('wheel', wheel.count === 0 ? ' g' : '', '휠기스', wheel.count === 0 ? 'g' : 'warn', wheel.text, false)}
+              ${expBtn('recond', recondTone(v) === 'warn' ? '' : '', '상품화', recondTone(v) === 'warn' ? 'warn' : '', recondSummary.text, recondItems.length > 1)}
+              ${expBtn('insurance', insCount ? '' : ' g', '보험', insCount ? 'warn' : 'g', insSummary, insItems.length > 1)}
+              <button type="button" class="sc-cell${wTint}" data-warranty-for="${v.id}" data-warranty="${w.tone}" aria-haspopup="dialog" aria-label="${escapeHtml(w.text)} — 유료 보증연장 안내 보기" title="유료 보증연장 안내 보기"><em class="k ${wTone === 'g' ? 'g' : ''}">${wShort}</em><b class="${wTone === 'g' ? 'g' : 'warn'}">${escapeHtml(wTxt)}</b>${wDate ? `<span class="tiny">${escapeHtml(wDate)}</span>` : ''}</button>
+              <button type="button" class="sc-cell" data-expand="ads" aria-expanded="false" aria-controls="scd-${v.id}-ads"><em class="k b">광고</em><b class="b">${escapeHtml(adSummary)}</b><i class="sc-more" aria-hidden="true">›</i></button>
+              ${details}
             </span>
-            <span class="car-stock-row">
-              <span class="stock-chip">${escapeHtml(typeLabel)}</span>
-              <span class="hold-info">입고 ${escapeHtml(v.intakeDate)} · <b>보유 ${m.held}일</b>${dday ? ` · ${escapeHtml(dday)}` : ''}</span>
+
+            <span class="sc-stockrow">
+              <span class="sc-slate ${escapeHtml(v.stockType || '')}">${escapeHtml(typeLabel)}</span>
+              <span class="sc-stk">입고 ${escapeHtml(v.intakeDate)} · <b>보유 ${m.held}일</b>${dday ? ` · <b>${escapeHtml(dday)}</b>` : ''}</span>
             </span>
-            <span class="warranty-row">
-              <button class="warranty-badge ${w.tone}" type="button" data-warranty-for="${v.id}" data-warranty="${w.tone}" aria-haspopup="dialog" aria-label="${escapeHtml(w.text)} — 유료 보증연장 안내 보기" title="유료 보증연장 안내 보기">${escapeHtml(w.text)}</button>
-              ${wUntil ? `<span class="warranty-until">${escapeHtml(wUntil)}</span>` : ''}
+
+            <span class="sc-advrow">
+              <span class="sc-reco ${m.tier}">${escapeHtml(adviceLabel(m.tier))}</span>
+              <span class="sc-track" data-tier="${m.tier}" aria-hidden="true"><i style="width:${barPct}%"></i></span>
+              <span class="sc-daily">${costLabel} <b>-${escapeHtml(formatWon(m.daily))}/일</b></span>
             </span>
-            <span class="car-ad-row">${adChipHtml(v)}</span>
-            <span class="hold-track" data-tier="${m.tier}" aria-hidden="true"><i style="width:${barPct}%"></i></span>
-            <span class="car-advice">
-              <span class="reco-badge ${m.tier}">${escapeHtml(adviceLabel(m.tier))}</span>
-              <span class="car-daily">${costLabel} <b>-${escapeHtml(formatWon(m.daily))}/일</b></span>
-            </span>
-            <span class="car-foot">
-              <span class="car-price">${escapeHtml(formatManValue(v.priceMan))}</span>
-              <span class="car-terms">${escapeHtml(v.purchase)}</span>
-            </span>
-            <span class="car-cta">
-              이 차량으로 간이 견적
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+
+            <span class="sc-foot">
+              <span class="sc-price">${escapeHtml(formatManValue(v.priceMan))}</span>
+              <span class="sc-cta">이 차량으로 간이 견적
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </span>
             </span>
           </span>
         </div>`;
@@ -1954,6 +2169,8 @@
 
   function resetInventoryFilters() {
     inventoryFilter = 'all';
+    modelFilter = 'all';
+    modelPanelBrand = null;
     stockTypeFilter = 'all';
     fundTypeFilter = 'all';
     searchQuery = '';
@@ -1969,6 +2186,7 @@
       btn.setAttribute('aria-pressed', btn.dataset.fundType === 'all' ? 'true' : 'false');
     });
     if (els.fundRow) els.fundRow.hidden = true;
+    syncInventoryFilterUI();
     renderInventory();
   }
 
@@ -2017,7 +2235,14 @@
     const depositMan = Math.max(0, Math.min(maxDepositMan, Math.round(Number(state.depositMan) || 0)));
     const depositPct = priceMan > 0 ? Math.round((depositMan / priceMan) * 1000) / 10 : 0;
     const deposit = Math.round(depositMan * 10000);
-    const residualRate = residualRateFor(mode, months);
+    const hasResidual = !!mode.anchors;
+    const autoResidualRate = residualRateFor(mode, months);
+    let residualRate = autoResidualRate;
+    if (hasResidual && state.residualPct !== null && state.residualPct !== undefined && state.residualPct !== '') {
+      const rp = Number(state.residualPct);
+      if (Number.isFinite(rp)) residualRate = Math.max(0, Math.min(80, rp)) / 100;
+    }
+    if (!hasResidual) residualRate = 0;
     const residual = residualRate ? Math.round(price * residualRate / 10000) * 10000 : 0;
 
     let monthly = 0;
@@ -2039,7 +2264,7 @@
 
     return {
       priceMan, price, region, mode, tax, reg, totalCost,
-      months, depositPct, deposit, depositMan, maxDepositMan, residualRate, residual, monthly, totalPeriod
+      months, depositPct, deposit, depositMan, maxDepositMan, residualRate, autoResidualRate, hasResidual, residual, monthly, totalPeriod
     };
   }
 
@@ -2070,36 +2295,64 @@
     return rows;
   }
 
-  function updateModeControls() {
+  function updateModeControls(q) {
     const mode = MODES.find((m) => m.id === state.mode) || MODES[0];
+    const quote = q || calcQuote();
     els.modeBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.mode === mode.id ? 'true' : 'false');
     });
     els.modeNote.textContent = mode.label;
-    els.modeFine.textContent = modeFineText(mode, state.term);
+    els.modeFine.textContent = modeFineText(mode, state.term, quote.residualRate);
     const isCash = mode.id === 'cash';
     els.financeSliders.hidden = isCash;
     els.cashNote.hidden = !isCash;
+    const rr = document.getElementById('residualRow');
+    if (rr) rr.hidden = !mode.anchors;
+  }
+
+  function setVehiclePicker(open) {
+    if (!els.vehiclePicker) return;
+    els.vehiclePicker.hidden = !open;
+    const btns = els.vehiclePreview ? els.vehiclePreview.querySelectorAll('[data-pick-vehicle]') : [];
+    btns.forEach((b) => b.setAttribute('aria-expanded', open ? 'true' : 'false'));
   }
 
   function renderVehiclePreview() {
     const vehicle = getSelectedVehicle();
     if (vehicle) {
+      const leaseOnly = /리스 전용/.test(String(vehicle.purchase || '')) || !!vehicle.isLease;
       els.vehiclePreview.innerHTML = `
-        <img src="${vehicle.image}" alt="" width="86" height="64" loading="eager" decoding="async">
-        <div class="vp-copy">
-          <span class="vp-kicker">${escapeHtml(vehicle.brand)} SAMPLE</span>
-          <span class="vp-name">${escapeHtml(vehicle.name)}</span>
-          <span class="vp-meta">${state.year}년식 · ${escapeHtml(vehicle.mileage)} · ${escapeHtml(vehicle.plate)} · ${escapeHtml(vehicle.color)}</span>
+        <img src="${vehicle.image}" alt="" width="78" height="60" loading="eager" decoding="async">
+        <div class="vp-main">
+          <div class="vp-copy">
+            <span class="vp-kicker">${escapeHtml(vehicle.brand)} SAMPLE</span>
+            <span class="vp-name">${escapeHtml(vehicle.name)}</span>
+          </div>
+          <div class="vp-platecol">
+            <span class="vp-plate">${escapeHtml(vehicle.plate)}</span>
+            ${leaseOnly ? '<span class="vp-lease">리스 전용</span>' : ''}
+          </div>
+        </div>
+        <span class="vp-meta">${state.year}년식 · ${escapeHtml(vehicle.mileage)} · ${escapeHtml(vehicle.color)}</span>
+        <div class="vp-actions">
+          <span class="vp-price">차량가 <b>${escapeHtml(formatManValue(state.priceMan))}</b></span>
+          <button type="button" class="vp-change" data-pick-vehicle aria-controls="vehiclePicker" aria-expanded="false">차량 변경</button>
         </div>`;
       return;
     }
     els.vehiclePreview.innerHTML = `
       <span class="vp-empty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-car"></use></svg></span>
-      <div class="vp-copy">
-        <span class="vp-kicker">MANUAL INPUT</span>
-        <span class="vp-name">${escapeHtml(state.manualName.trim() || '직접 입력 차량')}</span>
-        <span class="vp-meta">${state.year}년식 · 직접 입력 조건</span>
+      <div class="vp-main">
+        <div class="vp-copy">
+          <span class="vp-kicker">MANUAL INPUT</span>
+          <span class="vp-name">${escapeHtml(state.manualName.trim() || '직접 입력 차량')}</span>
+        </div>
+        <div class="vp-platecol"><span class="vp-lease">직접 입력</span></div>
+      </div>
+      <span class="vp-meta">${state.year}년식 · 직접 입력 조건</span>
+      <div class="vp-actions">
+        <span class="vp-price">차량가 <b>${escapeHtml(formatManValue(state.priceMan))}</b></span>
+        <button type="button" class="vp-change" data-pick-vehicle aria-controls="vehiclePicker" aria-expanded="false">차량 변경</button>
       </div>`;
   }
 
@@ -2289,6 +2542,20 @@
     });
     if (document.activeElement !== els.depositInput) els.depositInput.value = q.depositMan.toLocaleString('ko-KR');
     if (document.activeElement !== els.termInput) els.termInput.value = String(q.months);
+
+    /* 잔존가치 % — 선택/직접입력 시 월 납입금·잔존금액·비교표 실시간 재계산 */
+    const rPct = Math.round(q.residualRate * 1000) / 10;
+    const customRes = state.residualPct !== null && state.residualPct !== undefined && state.residualPct !== '';
+    if (els.residualPills) {
+      els.residualPills.forEach((btn) => {
+        const on = q.hasResidual && customRes && Math.abs(Number(btn.dataset.residualPct) - rPct) < 0.05;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if (els.residualPctInput && document.activeElement !== els.residualPctInput) {
+      els.residualPctInput.value = q.hasResidual ? pctText(rPct) : '';
+    }
+    if (els.residualRow) els.residualRow.hidden = !q.hasResidual;
   }
 
   function custTypeOf() { return CUST_TYPES[state.custType] ? state.custType : '개인'; }
@@ -2328,7 +2595,7 @@
   function updateQuoteOutputs() {
     const q = calcQuote();
     const mode = q.mode;
-    updateModeControls();
+    updateModeControls(q);
     renderVehiclePreview();
 
     els.taxPreview.textContent = formatWon(q.tax);
@@ -3496,6 +3763,7 @@
       mode: q.mode.id,
       depositMan: q.depositMan,
       term: q.months,
+      residualPct: (q.hasResidual && state.residualPct !== null && state.residualPct !== undefined && state.residualPct !== '') ? state.residualPct : null,
       monthly: isCash ? q.totalCost : q.monthly,
       totalPeriod: q.totalPeriod,
       residual: q.residual,
@@ -3507,6 +3775,7 @@
     const name = String(els.custName ? els.custName.value : '').trim().slice(0, 30);
     if (!name) {
       showToast('고객 이름을 입력해 주세요');
+      if (els.quoteCustAcc) els.quoteCustAcc.open = true;
       if (els.custName) els.custName.focus();
       return;
     }
@@ -3539,6 +3808,7 @@
     state.mode = MODES.some((m) => m.id === it.mode) ? it.mode : 'lease';
     state.depositMan = it.depositMan;
     state.term = Math.min(TERM_MAX, Math.max(TERM_MIN, it.term || 48));
+    state.residualPct = (it.residualPct === null || it.residualPct === undefined) ? null : it.residualPct;
     state.memo = it.memo || '';
     state.customerName = it.customerName;
     state.customerPhone = it.customerPhone || '';
@@ -3603,13 +3873,34 @@
 
     els.filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        inventoryFilter = btn.dataset.filter || 'all';
-        els.filterBtns.forEach((other) => {
-          other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
-        });
+        const f = btn.dataset.filter || 'all';
+        if (f === 'bmw' || f === 'mini') {
+          if (inventoryFilter === f) {
+            modelPanelBrand = modelPanelBrand === f ? null : f;
+          } else {
+            inventoryFilter = f;
+            modelFilter = 'all';
+            modelPanelBrand = f;
+          }
+        } else {
+          inventoryFilter = f;
+          modelFilter = 'all';
+          modelPanelBrand = null;
+        }
+        syncInventoryFilterUI();
         renderInventory();
       });
     });
+
+    if (els.modelPanel) {
+      els.modelPanel.addEventListener('click', (event) => {
+        const chip = event.target.closest('.mchip[data-model]');
+        if (!chip) return;
+        modelFilter = chip.dataset.model || 'all';
+        renderModelPanel();
+        renderInventory();
+      });
+    }
 
     els.stockTypeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3703,6 +3994,19 @@
         resetInventoryFilters();
         return;
       }
+      const expBtn = event.target.closest('[data-expand]');
+      if (expBtn) {
+        const card = expBtn.closest('[data-vehicle-id]');
+        const vid = card ? card.dataset.vehicleId : '';
+        const kind = expBtn.dataset.expand;
+        const box = document.getElementById(`scd-${vid}-${kind}`);
+        if (box) {
+          const open = box.hidden;
+          box.hidden = !open;
+          expBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        return;
+      }
       const warrantyBtn = event.target.closest('[data-warranty-for]');
       if (warrantyBtn) {
         openWarrantyModal(warrantyBtn.dataset.warrantyFor);
@@ -3737,6 +4041,7 @@
       updateQuoteOutputs();
       saveState();
       markSaved();
+      setVehiclePicker(id === 'manual');
     });
 
     els.manualName.addEventListener('input', () => {
@@ -3781,13 +4086,69 @@
       });
     });
 
-    /* ── 비교 견적 (최대 4안 · 20261230-bpspolish02) ── */
+    /* ── 비교 견적 (최대 4안 · 20261230-bpspolish02 · 20261231-bpsfinal01 슬롯/결과바) ── */
     if (els.cmpAddBtn) els.cmpAddBtn.addEventListener('click', addCompareOption);
+    if (els.quickAddBtn) els.quickAddBtn.addEventListener('click', addCompareOption);
+    if (els.cmpPdfBtn) els.cmpPdfBtn.addEventListener('click', openA4Preview);
+    if (els.cmpChips) {
+      els.cmpChips.addEventListener('click', (event) => {
+        const addSlot = event.target.closest('[data-cmp-add-slot]');
+        if (addSlot) { addCompareOption(); return; }
+        const goto = event.target.closest('[data-cmp-goto]');
+        if (goto && els.cmpCard) {
+          try { els.cmpCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { /* noop */ }
+        }
+      });
+    }
     if (els.cmpCard) {
       els.cmpCard.addEventListener('click', onCompareClick);
       els.cmpCard.addEventListener('input', onCompareInput);
       els.cmpCard.addEventListener('change', onCompareChange);
       els.cmpCard.addEventListener('focusout', onCompareFocusOut);
+    }
+
+    /* ── 차량 변경 피커 (슬림 카드 [차량 변경]) ── */
+    if (els.vehiclePreview) {
+      els.vehiclePreview.addEventListener('click', (event) => {
+        if (event.target.closest('[data-pick-vehicle]')) setVehiclePicker(els.vehiclePicker ? els.vehiclePicker.hidden : false);
+      });
+    }
+    if (els.vehiclePickerClose) els.vehiclePickerClose.addEventListener('click', () => setVehiclePicker(false));
+
+    /* ── 잔존가치 % — 퀵칩 + 직접입력 (월 납입금·잔존금액·비교표 실시간 재계산) ── */
+    els.residualPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.residualPct = Number(btn.dataset.residualPct);
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      });
+    });
+    if (els.residualPctInput) {
+      els.residualPctInput.addEventListener('input', () => {
+        const raw = els.residualPctInput.value.replace(/[^0-9.]/g, '');
+        if (raw === '') {
+          state.residualPct = null;
+          updateQuoteOutputs();
+          saveState();
+          markSaved();
+          return;
+        }
+        const v = Number(raw);
+        if (!Number.isFinite(v)) return;
+        state.residualPct = Math.max(0, Math.min(80, Math.round(v * 10) / 10));
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      });
+      els.residualPctInput.addEventListener('blur', () => {
+        const q = calcQuote();
+        els.residualPctInput.value = q.hasResidual ? pctText(q.residualRate * 100) : '';
+        updateQuoteOutputs();
+      });
+      els.residualPctInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); els.residualPctInput.blur(); }
+      });
     }
 
     els.depositInput.addEventListener('input', () => {
