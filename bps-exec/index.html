@@ -5694,7 +5694,7 @@ function svgGroupedBars(labels, a, b, optA, optB, aria){
   return s;
 }
 function svgLine(labels, vals, opt){
-  var W = 640, H = 236, padL = 38, padR = 16, padT = 28, padB = 26;
+  var W = 640, H = 236, padL = 46, padR = 18, padT = 28, padB = 26;
   var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
   var lo = Math.floor((mn - 0.4) * 2) / 2, hi = Math.ceil((mx + 0.4) * 2) / 2;
   if(hi <= lo) hi = lo + 1;
@@ -5713,7 +5713,9 @@ function svgLine(labels, vals, opt){
   s += '<path d="' + d + '" fill="none" class="s-c3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
   vals.forEach(function(v, i){
     s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="4.2" class="f-c3"/>';
-    s += '<text class="f-ink" x="' + X(i).toFixed(1) + '" y="' + (Y(v) - 9).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800">' + v.toFixed(1) + opt.unit + '</text>';
+    var anc = i === 0 ? 'start' : (i === vals.length - 1 ? 'end' : 'middle');
+    var lx = i === 0 ? X(i) - 2 : (i === vals.length - 1 ? X(i) + 2 : X(i));
+    s += '<text class="f-ink" x="' + lx.toFixed(1) + '" y="' + (Y(v) - 9).toFixed(1) + '" text-anchor="' + anc + '" font-size="10.5" font-weight="800">' + v.toFixed(1) + opt.unit + '</text>';
     s += '<text class="f-mut" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" font-weight="700">' + esc(labels[i]) + '</text>';
   });
   s += '<circle cx="' + (padL + 4) + '" cy="11" r="4.2" class="f-c3"/><text class="f-ink2" x="' + (padL + 14) + '" y="15" font-size="10.5" font-weight="750">' + esc(opt.name) + '</text>';
