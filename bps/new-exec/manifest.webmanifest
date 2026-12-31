@@ -1,6 +1,6 @@
 {
   "name": "Songdo NewCar — 운영 데스크 (샘플)",
-  "short_name": "Songdo NewCar",
+  "short_name": "송도 신차",
   "description": "이홍석 지점장님 전용 운영 데스크 · 샘플 프로토타입",
   "lang": "ko",
   "start_url": "./",
@@ -10,13 +10,13 @@
   "theme_color": "#F8FAFC",
   "icons": [
     {
-      "src": "icon-192.png?v=20261231-newexec07",
+      "src": "icon-192.png?v=20261231-newexec08",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=20261231-newexec07",
+      "src": "icon-512.png?v=20261231-newexec08",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
