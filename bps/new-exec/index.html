@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec06" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec07" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Songdo NewCar">
 <meta name="application-name" content="Songdo NewCar">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec06">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec06">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec06">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec06">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec07">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec07">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec07">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec07">
 <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/showroom-songdo-atrium.webp" as="image" type="image/webp">
 <style>
@@ -1008,6 +1008,62 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
+
+/* ── v7 · 계정 · 클라우드 동기화 (매직링크 · Google) · Google 연동 ── */
+.cloud-card,.gcard{margin-top:12px;padding:13px 13px 12px;border-radius:18px;border:1.5px solid var(--blue-b);background:linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 100%);display:flex;flex-direction:column;gap:9px}
+.gcard{border-color:var(--line);background:#F8FAFD}
+.cloud-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cloud-head .sec-eyebrow{margin:0}
+.cloud-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;background:var(--chip-bg);border:1px solid var(--chip-b);color:var(--sub)}
+.cloud-badge.ok{background:var(--em-t);border-color:var(--em-b);color:var(--em-d)}
+.cloud-badge.sync{background:var(--blue-t);border-color:var(--blue-b);color:var(--blue-d)}
+.cloud-badge.guest{background:var(--chip-bg);border-color:var(--chip-b);color:var(--sub)}
+.cloud-badge.off{background:var(--amb-t);border-color:#FDE68A;color:var(--amb)}
+.cloud-desc{font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.55;word-break:keep-all}
+.cloud-card .goal-form{margin-top:2px;gap:8px}
+.cloud-acts{display:flex;gap:7px;flex-wrap:wrap}
+.cloud-acts .btn{flex:1 1 0;height:44px;padding:0 10px;font-size:13px;min-width:0}
+.cloud-acts .gbtn{background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:750}
+.cloud-acts .gbtn:active{transform:scale(.985)}
+.cloud-acts .btn:disabled{opacity:.45;cursor:default}
+.cloud-note{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+.cloud-note b{color:var(--sub);font-weight:800}
+.cloud-who{display:flex;align-items:center;gap:9px;min-width:0}
+.cloud-av{width:32px;height:32px;flex:none;border-radius:11px;background:var(--em-t);border:1px solid var(--em-b);color:var(--em-d);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.cloud-who>div{min-width:0}
+.cloud-who b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.cloud-who span{display:block;margin-top:1px;font-size:10.5px;font-weight:650;color:var(--muted)}
+.cloud-mode{padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+.cloud-mode-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--sub)}
+.cloud-mode-row b{font-size:12px;font-weight:800;color:var(--ink)}
+.cloud-sync-line{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.45}
+.cloud-msg{font-size:11px;font-weight:650;border-radius:10px;padding:8px 10px;line-height:1.45;word-break:keep-all}
+.cloud-msg.ok{color:var(--em-d);background:var(--em-t);border:1px solid var(--em-b)}
+.cloud-msg.err{color:var(--red-d);background:var(--red-t);border:1px solid var(--red-b)}
+.grow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.gic{width:32px;height:32px;flex:none;border-radius:10px;background:var(--blue-t);border:1px solid var(--blue-b);display:flex;align-items:center;justify-content:center;font-size:15px}
+.grow>div{min-width:0;flex:1}
+.grow b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.grow small{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4}
+.gbadge{flex:none;max-width:112px;padding:3px 8px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);font-size:9.5px;font-weight:800;color:var(--sub);white-space:normal;text-align:center;line-height:1.35}
+.gbadge.ready{background:var(--amb-t);border-color:#FDE68A;color:var(--amb)}
+.gbadge.live{background:var(--em-t);border-color:var(--em-b);color:var(--em-d)}
+/* ── 전산 사이트 행 상태 배지 ── */
+.site-state{display:flex;padding:0 2px}
+.site-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--amb-t);border:1px solid #FDE68A;color:var(--amb);font-size:9.5px;font-weight:800;white-space:nowrap;line-height:1.5}
+.site-note{margin-top:6px;padding:0 2px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+/* ── 구글 캘린더에 추가 1탭 링크 ── */
+.gcal-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--blue-b);background:var(--blue-t);color:var(--blue-d);font-size:11.5px;font-weight:750;text-decoration:none;white-space:nowrap;transition:filter .15s,transform .1s}
+.gcal-link:hover{filter:brightness(.975)}
+.gcal-link:active{transform:scale(.97)}
+.gcal-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.report-gcal{align-self:flex-end;height:34px;margin-top:-6px}
+.svc-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.svc-cal{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;border:1px solid var(--blue-b);background:var(--blue-t);color:var(--blue-d);font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.svc-cal:hover{filter:brightness(.97)}
+.gcal-btn{margin-top:7px;color:var(--blue-d);border-color:var(--blue-b);background:var(--blue-t);text-decoration:none}
+.gcal-btn:hover{background:var(--blue-t);filter:brightness(.975)}
+a.dk-tool{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1022,7 +1078,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     <div class="hero-deco" aria-hidden="true">SN</div>
     <div class="hero-top">
       <div class="brand">
-        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec06" alt="" width="46" height="46" decoding="async"></span>
+        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec07" alt="" width="46" height="46" decoding="async"></span>
         <div class="brand-tx">
           <div class="eyebrow"><i aria-hidden="true"></i>MY BMW ATELIER · SONGDO NEWCAR</div>
           <h1>Songdo NewCar</h1>
@@ -1077,11 +1133,12 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       <span class="rc-tx"><b>월간 회의 보고서</b><small>회의실 발표 모드 · 3테마 · 자료 올리기</small></span>
       <span class="rc-go">발표 열기 →</span>
     </button>
+    <a class="gcal-link report-gcal" id="meetingCalLink" href="#" target="_blank" rel="noopener">📅 월간 회의 일정 구글 캘린더에 추가</a>
     <div class="sec-head">
       <div>
         <div class="sec-eyebrow">OVERVIEW</div>
         <h2>핵심 지표</h2>
-        <p class="sec-desc">2026년 12월 스냅샷 · 모두 샘플 데이터입니다</p>
+        <p class="sec-desc" id="kpiSecDesc">2026년 12월 스냅샷 · 모두 샘플 데이터입니다</p>
       </div>
       <div class="sec-tools">
         <span class="legend" aria-hidden="true"><span class="lg-up">▲ 초과</span><span class="lg-dn">▼ 미달</span></span>
@@ -1392,6 +1449,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
         <span class="fl"><span>메모</span><em>선택</em></span>
         <span class="inp"><textarea id="bNote" name="bNote" maxlength="80" rows="2" placeholder="예: 고객 대차 2일 · 출고 1/2 예정"></textarea></span>
       </label>
+      <a class="gcal-link" id="bookCalLink" href="#" target="_blank" rel="noopener">📅 구글 캘린더에 추가</a>
       <div class="err" id="bookErr" role="alert" hidden></div>
       <div class="sh-actions">
         <button type="button" class="btn ghost" id="bookCancel">취소</button>
@@ -1459,6 +1517,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
             <button type="button" class="site-add" id="obSiteAdd">＋ 사이트 추가</button>
             <span class="site-count" id="obSiteCount" aria-live="polite">0 / 6</span>
           </div>
+          <p class="site-note">※ 회사 전산 30분~1시간 자동 수집은 국내 중계 서버 연결 후 활성화됩니다.</p>
         </div>
         <div class="fld">
           <span class="fl"><span>희망 동기화 주기</span><em>설정값만 저장</em></span>
@@ -1501,6 +1560,71 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       </div>
       <button type="button" class="x" id="settingsClose" aria-label="닫기">✕</button>
     </div>
+    <!-- v7 · 계정 · 클라우드 동기화 (이메일 매직링크 · Google · 샘플↔실데이터) -->
+    <section class="cloud-card" id="cloudCard" aria-labelledby="cloudTitle">
+      <div class="cloud-head">
+        <div class="sec-eyebrow" id="cloudTitle">ACCOUNT · CLOUD SYNC</div>
+        <span class="cloud-badge guest" id="cloudBadge">게스트 · 이 기기에만 저장</span>
+      </div>
+      <div id="cloudSignedOut">
+        <p class="cloud-desc">로그인하면 폰·아이패드·PC 어디서나 데이터가 자동 저장돼요. (로그인 전에는 이 기기에만 임시 저장)</p>
+        <form class="goal-form" id="magicForm" novalidate>
+          <label class="fld" for="magicEmail">
+            <span class="fl"><span>이메일 매직링크</span><em>비밀번호 없이 1탭 로그인</em></span>
+            <span class="inp"><input id="magicEmail" name="magicEmail" type="email" placeholder="leader@example.com" autocomplete="email" inputmode="email" enterkeyhint="send"></span>
+          </label>
+          <div class="cloud-msg err" id="magicMsg" role="alert" hidden></div>
+          <div class="cloud-acts">
+            <button type="submit" class="btn primary" id="magicSend">✉ 매직링크 보내기</button>
+            <button type="button" class="btn gbtn" id="googleSignIn" aria-describedby="googleNote">Google로 로그인</button>
+          </div>
+          <p class="cloud-note" id="googleNote">구글 로그인 설정 준비 중 — 지금은 이메일 매직링크로 바로 로그인 가능</p>
+        </form>
+      </div>
+      <div id="cloudSignedIn" hidden>
+        <div class="cloud-who">
+          <span class="cloud-av" aria-hidden="true">✓</span>
+          <div><b id="cloudEmail">—</b><span>로그인됨 · 클라우드 자동 동기화</span></div>
+        </div>
+        <div class="cloud-acts" style="margin-top:8px">
+          <button type="button" class="btn ghost" id="cloudSyncNow">지금 동기화</button>
+          <button type="button" class="btn ghost" id="cloudSignOut">로그아웃</button>
+        </div>
+      </div>
+      <div class="cloud-mode">
+        <div class="cloud-mode-row"><span>데이터 모드</span><b id="cloudModeLabel">샘플 데이터</b></div>
+        <div class="cloud-acts">
+          <button type="button" class="btn ghost" id="toLiveBtn">내 실데이터로 시작</button>
+          <button type="button" class="btn ghost" id="toSampleBtn">샘플 데이터 다시 보기</button>
+        </div>
+      </div>
+      <div class="cloud-sync-line" id="cloudSyncLine"><span id="cloudSyncState">이 기기에만 저장</span></div>
+    </section>
+
+    <!-- v7 · Google 연동 (캘린더 · 드라이브 · 메일) -->
+    <section class="gcard" id="googleCard" aria-labelledby="googleCardTitle">
+      <div class="cloud-head">
+        <div class="sec-eyebrow" id="googleCardTitle">GOOGLE 연동 · 캘린더 · 드라이브 · 메일</div>
+        <span class="cloud-badge guest" id="googleBadge">OAuth 연결 전</span>
+      </div>
+      <div class="grow">
+        <span class="gic" aria-hidden="true">📅</span>
+        <div><b>Google 캘린더</b><small>서비스 예약 · 시승 일정 · 월간 회의 자동 등록</small></div>
+        <span class="gbadge ready" id="gCalState">연동 준비됨 · OAuth 연결 후 활성</span>
+      </div>
+      <div class="grow">
+        <span class="gic" aria-hidden="true">📂</span>
+        <div><b>Google 드라이브</b><small>회의 자료 · 월간 보고서 백업</small></div>
+        <span class="gbadge ready" id="gDriveState">연동 준비됨 · OAuth 연결 후 활성</span>
+      </div>
+      <div class="grow">
+        <span class="gic" aria-hidden="true">✉️</span>
+        <div><b>Google 메일</b><small>회의록 · 보고 일정 알림</small></div>
+        <span class="gbadge ready" id="gMailState">연동 준비됨 · OAuth 연결 후 활성</span>
+      </div>
+      <p class="cloud-note">지금은 일정마다 <b>📅 구글 캘린더에 추가</b> 1탭 링크로 바로 내 캘린더에 넣을 수 있어요. Google OAuth 승인을 연결하면 예약·회의가 자동 등록됩니다.</p>
+    </section>
+
     <div class="st-chip" id="settingsStatus"><i aria-hidden="true"></i>샘플 모드 · 서버 연동 대기</div>
     <form class="goal-form" id="settingsForm" novalidate>
       <label class="fld" for="stBranch">
@@ -1518,6 +1642,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
           <button type="button" class="site-add" id="stSiteAdd">＋ 사이트 추가</button>
           <span class="site-count" id="stSiteCount" aria-live="polite">0 / 6</span>
         </div>
+        <p class="site-note">※ 회사 전산 30분~1시간 자동 수집은 국내 중계 서버 연결 후 활성화됩니다.</p>
       </div>
       <div class="fld">
         <span class="fl"><span>동기화 주기</span><em>설정값만 저장</em></span>
@@ -1536,7 +1661,25 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
         <button type="submit" class="btn primary" id="stSave">저장</button>
       </div>
     </form>
-    <p class="sh-foot">이 기기에만 저장됩니다 (localStorage) · 샘플 모드 · 서버 연동 대기</p>
+    <p class="sh-foot" id="settingsFoot">로그인하면 클라우드에 자동 저장 · 로그인 전에는 이 기기에만 저장</p>
+  </div>
+</div>
+
+<!-- ═══ v7 · 실데이터 전환 확인 팝업 ═══ -->
+<div class="ov hi" id="modeModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modeTitle">
+    <div class="sh-head">
+      <div>
+        <div class="sec-eyebrow">START WITH MY DATA</div>
+        <h3 id="modeTitle">내 실데이터로 시작할까요?</h3>
+      </div>
+      <button type="button" class="x" id="modeClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-desc">샘플 결재 · 시승차 · 서비스 예약 · 지점원 · 고객 품질 값이 모두 비워지고 빈 실데이터 템플릿으로 전환돼요. 목표 · 표지 · 발표 안건 · 전산 사이트 URL은 그대로 유지되고, 언제든 <b>샘플 데이터 다시 보기</b>로 되돌릴 수 있어요.</p>
+    <div class="sh-actions" style="margin-top:14px">
+      <button type="button" class="btn ghost" id="modeCancel">취소</button>
+      <button type="button" class="btn primary" id="modeConfirmYes">실데이터로 전환</button>
+    </div>
   </div>
 </div>
 
@@ -1658,6 +1801,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       <span class="deck-brand"><i aria-hidden="true"></i>SONGDO NEWCAR · MONTHLY BRIEF</span>
       <div class="dk-ctrl">
         <div class="dk-tools" role="group" aria-label="발표 도구">
+          <a class="dk-tool" id="deckCalLink" href="#" target="_blank" rel="noopener" title="월간 회의 일정을 구글 캘린더에 추가">📅 캘린더 추가</a>
           <button type="button" class="dk-tool" id="coverOpen" aria-haspopup="dialog" title="표지 제목 · 지점 라벨 · 부제/발표자 · 메모 편집">✎ 표지 편집</button>
           <button type="button" class="dk-tool cta" id="agendaOpen" aria-haspopup="dialog" title="발표 안건 추가 · 관리">＋ 발표 안건</button>
           <button type="button" class="dk-tool" id="uploadBtn" title="이미지 · PDF를 발표 슬라이드로 불러오기">📎 자료 올리기</button>
@@ -1876,6 +2020,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     document.title = 'Songdo NewCar · ' + settings.manager + ' 지점장님 전용 운영 데스크';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', 'Songdo NewCar(' + settings.branch + ') ' + settings.manager + ' 지점장님 전용 운영 데스크 (샘플 프로토타입). 지표·지점원·지점 순위는 모두 샘플 데이터입니다.');
+    try { updateMeetingCalLinks(); } catch(e){}
   }
 
   /* ── 순위 계산 도우미 ──────────────────────────────────── */
@@ -1933,6 +2078,13 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     var pv = $('kpiPipelineVal');
     pv.classList.toggle('good', ppct >= 100);
     pv.classList.toggle('bad', ppct < 70);
+    var pnum = pv.querySelector('.num'); if (pnum) pnum.textContent = p.total;
+    var pchips = document.querySelectorAll('#kpiPipeline .pchip');
+    if (pchips.length >= 3){
+      pchips[0].innerHTML = '<i class="sg-hot" style="background:#F97316"></i>핫리드 ' + p.hot;
+      pchips[1].innerHTML = '<i style="background:var(--blue)"></i>시승대기 ' + p.wait;
+      pchips[2].innerHTML = '<i style="background:var(--em)"></i>계약진행 ' + p.prog;
+    }
     var pd = $('kpiPipelineDiff');
     pd.className = 'chip ' + (ppct >= 100 ? 'c-good' : ppct < 70 ? 'c-bad' : 'c-mute');
     pd.textContent = '목표 ' + pg + '건 대비 ' + Math.round(ppct) + '%' + (prem > 0 ? ' · ' + prem + '건 남음' : prem === 0 ? ' · 목표 달성 ✓' : ' · ' + (-prem) + '건 초과');
@@ -1951,7 +2103,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     var usRank = usIdx + 1, us = rows[usIdx];
     var s = '<b>한 줄 요약</b> 계약 ' + fr.c + '위 · 전환 ' + fr.v + '위 · 출고 ' + fr.d + '위 — ';
     if (usRank === 1){
-      s += '종합 <b>1위</b>(' + us.score.toFixed(1) + '점), 2위 ' + esc(rows[1].name) + '과 ' + (us.score - rows[1].score).toFixed(1) + 'pt 앞.';
+      s += '종합 <b>1위</b>(' + us.score.toFixed(1) + '점)' + (rows[1] ? ', 2위 ' + esc(rows[1].name) + '과 ' + (us.score - rows[1].score).toFixed(1) + 'pt 앞.' : '.');
     } else {
       s += '종합 <b>' + usRank + '위</b>(' + us.score.toFixed(1) + '점), 1위 ' + esc(rows[0].name) + '과 ' + (rows[0].score - us.score).toFixed(1) + 'pt 차.';
     }
@@ -2087,7 +2239,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     var fr = factorRanks();
     var t = '<b>한 줄 요약</b> ';
     if (usRank === 1){
-      t += '종합 <b>1위</b>(' + us.score.toFixed(1) + '점) — 2위 ' + esc(rows[1].name) + '과 ' + (us.score - rows[1].score).toFixed(1) + 'pt 앞서요.';
+      t += '종합 <b>1위</b>(' + us.score.toFixed(1) + '점)' + (rows[1] ? ' — 2위 ' + esc(rows[1].name) + '과 ' + (us.score - rows[1].score).toFixed(1) + 'pt 앞서요.' : '.');
     } else {
       t += '종합 <b>' + usRank + '위</b>(' + us.score.toFixed(1) + '점) — 1위 ' + esc(rows[0].name) + '과 ' + (rows[0].score - us.score).toFixed(1) + 'pt 차.';
     }
@@ -2098,11 +2250,11 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   /* ── 결재 · 승인 대기 렌더 ─────────────────────────────── */
   var apprState = (function(){ try{ var o = JSON.parse(read(APPR_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
   function pendingApprs(){ return DATA.approvals.filter(function(a){ return !apprState[a.id]; }); }
-  function saveAppr(){ store(APPR_KEY, JSON.stringify(apprState)); }
+  function saveAppr(){ store(APPR_KEY, JSON.stringify(apprState)); cloudTouch(); }
   function findAppr(id){ for (var i=0;i<DATA.approvals.length;i++){ if (DATA.approvals[i].id === id) return DATA.approvals[i]; } return null; }
   function renderApprovals(){
     var wrap = $('apprList');
-    wrap.innerHTML = DATA.approvals.map(function(a){
+    wrap.innerHTML = !DATA.approvals.length ? '<div class="empty">실데이터 모드예요 — 등록된 결재 요청이 아직 없어요. 회사 결재 시스템을 연결하면 이곳에 자동으로 모여요.</div>' : DATA.approvals.map(function(a){
       var st = apprState[a.id] || '';
       var badge = st ? '<span class="ap-res-chip ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span>'
                      : '<span class="dly ' + a.dcls + '">' + esc(a.delay) + '</span>';
@@ -2154,6 +2306,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       + '</dl>'
       + '<p class="apd-detail">' + esc(a.detail) + '</p>'
       + '<button type="button" class="erp-btn" id="apprErp">🏢 회사 품의서 원문 열기 <span aria-hidden="true">↗</span></button>'
+      + '<a class="erp-btn gcal-btn" id="apprCalLink" href="' + esc(apprGcal(a)) + '" target="_blank" rel="noopener">📅 구글 캘린더에 추가</a>'
       + '<p class="erp-note" id="apprErpNote"' + (erp ? ' hidden' : '') + '>샘플 모드 · 등록된 사이트 URL이 아직 없어 원문 대신 샘플 안내만 표시돼요. ⚙ 설정에서 그룹웨어/결재 사이트를 등록하면 품의서 원문으로 바로 연결됩니다.</p>';
     if (st){
       h += '<div class="apd-result"><span class="ap-res ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span>'
@@ -2200,7 +2353,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
 
   /* ── 시승차 현황 렌더 ─────────────────────────────────── */
   function renderFleet(){
-    $('fleetList').innerHTML = DATA.fleet.map(function(c){
+    $('fleetList').innerHTML = !DATA.fleet.length ? '<div class="empty">실데이터 모드예요 — 등록된 시승차가 아직 없어요.</div>' : DATA.fleet.map(function(c){
       var st = FLEET_ST[c.status] || FLEET_ST.ready;
       var initial = String(c.who).slice(-1);
       return '<article class="car" data-status="' + c.status + '">'
@@ -2221,14 +2374,17 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   function renderService(){
     var list = svcAll();
     $('svcCount').textContent = '예약 ' + list.length + '건';
-    $('svcList').innerHTML = list.map(function(s){
+    $('svcList').innerHTML = !list.length ? '<div class="empty">아직 서비스 예약이 없어요 — ＋ 예약으로 첫 예약을 추가해 보세요.</div>' : list.map(function(s){
       var st = SVC_ST[s.status] || SVC_ST.confirmed;
       return '<article class="svc">'
         + '<div class="svc-main">'
         +   '<div class="svc-top"><span class="svc-kind">' + esc(s.kind) + '</span><b class="svc-car">' + esc(s.car) + '</b>' + (s.isNew ? '<span class="svc-new">신규</span>' : '') + '</div>'
         +   '<div class="svc-meta">' + esc(s.plate) + ' · ' + esc(s.when) + (s.note ? ' · ' + esc(s.note) : '') + '</div>'
         + '</div>'
-        + '<span class="svc-st ' + st.cls + '">' + st.label + '</span>'
+        + '<div class="svc-side">'
+        +   '<span class="svc-st ' + st.cls + '">' + st.label + '</span>'
+        +   '<a class="svc-cal" target="_blank" rel="noopener" href="' + esc(svcGcal(s)) + '" aria-label="' + esc(s.kind + ' ' + s.car + ' 구글 캘린더에 추가') + '">📅 캘린더</a>'
+        + '</div>'
         + '</article>';
     }).join('');
   }
@@ -2240,7 +2396,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   function applyTheme(t, persist){
     t = normTheme(t);
     root.setAttribute('data-theme', t);
-    if (persist) store(THEME_KEY, t);
+    if (persist) { store(THEME_KEY, t); cloudTouch(); }
     var name = $('themeName'); if (name) name.textContent = t === 'atelier' ? '아틀리에' : '클래식';
     var btn = $('themeBtn');
     if (btn){
@@ -2285,7 +2441,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     setTimeout(function(){ ov.hidden = true; }, 200);
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){} }
   }
-  ['goalModal','installModal','bookModal','settingsModal','apprModal','coverModal','agendaModal','tvModal'].forEach(function(id){
+  ['goalModal','installModal','bookModal','settingsModal','apprModal','coverModal','agendaModal','tvModal','modeModal'].forEach(function(id){
     var ov = $(id);
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(ov); });
   });
@@ -2359,6 +2515,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     }
     goals = { conv: round1(c), contract: cv, delivery: dv, pipeline: pv };
     store(GOAL_KEY, JSON.stringify(goals));
+    cloudTouch();
     renderAll();
     closeModal(goalModal);
     toast('목표를 저장했어요 · 지표를 다시 계산했습니다');
@@ -2467,11 +2624,12 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     $('bCar').value = ''; $('bPlate').value = ''; $('bKind').value = 'PDI'; $('bNote').value = '';
     $('bWhen').value = defaultBookWhen();
     clearBookErr();
+    syncBookCal();
     openModal(bookModal);
   });
   $('bookClose').addEventListener('click', function(){ closeModal(bookModal); });
   $('bookCancel').addEventListener('click', function(){ closeModal(bookModal); });
-  BOOK_IDS.forEach(function(id){ $(id).addEventListener('input', clearBookErr); });
+  BOOK_IDS.forEach(function(id){ $(id).addEventListener('input', function(){ clearBookErr(); syncBookCal(); }); $(id).addEventListener('change', syncBookCal); });
   $('bookForm').addEventListener('submit', function(e){
     e.preventDefault(); clearBookErr();
     var car = String($('bCar').value).trim(), plate = String($('bPlate').value).trim();
@@ -2492,6 +2650,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     svcExtra.unshift(rec);
     if (svcExtra.length > 12) svcExtra.length = 12;
     store(SVC_KEY, JSON.stringify(svcExtra));
+    cloudTouch();
     renderService();
     closeModal(bookModal);
     toast('예약 요청을 보냈어요 · 목록 맨 위에 추가됐어요');
@@ -2507,7 +2666,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     Array.prototype.forEach.call(document.querySelectorAll('.dk-th'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-dt') === t ? 'true' : 'false');
     });
-    if (persist) store(DECK_KEY, t);
+    if (persist) { store(DECK_KEY, t); cloudTouch(); }
   }
   Array.prototype.forEach.call(document.querySelectorAll('.dk-th'), function(b){
     b.addEventListener('click', function(){ applyDeckTheme(b.getAttribute('data-dt'), true); });
@@ -2723,7 +2882,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     var f = (ids && ids[0]) ? $(ids[0]) : null;
     if (f){ try{ f.focus(); }catch(e){} }
   }
-  function saveCustom(){ store(CUSTOM_KEY, JSON.stringify(customSlides)); }
+  function saveCustom(){ store(CUSTOM_KEY, JSON.stringify(customSlides)); cloudTouch(); }
   function renderAgendaList(){
     var list = $('agList'), cnt = $('agCount');
     if (cnt) cnt.textContent = customSlides.length + '개';
@@ -2837,6 +2996,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     }
     deckCover = sanitizeCover({ title:t, branch:b, lead:l, notes:nt });
     store(COVER_KEY, JSON.stringify(deckCover));
+    cloudTouch();
     closeModal(coverModal);
     if (deck && !deck.hidden && deckIdx === 0) renderDeckSlide();
     toast('표지를 저장했어요 · 발표 덱 표지에 반영했습니다');
@@ -2974,6 +3134,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
       +   '<button type="button" class="site-del" data-site-del aria-label="사이트 삭제" title="삭제">×</button>'
       + '</div>'
       + '<input class="site-url" type="url" data-site-url inputmode="url" autocomplete="off" placeholder="https://..." maxlength="300" value="' + esc(ur) + '" aria-label="사이트 URL">'
+      + '<div class="site-state"><span class="site-badge">대기 중 · URL 저장됨 (중계 서버 연결 전)</span></div>'
       + '</div>';
   }
   function refreshSiteCount(box, countEl, addBtn){
@@ -3111,6 +3272,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     }
     settings = sanitizeSettings({ branch:branch, manager:manager, sites:col.sites, sync:getSeg('stSync') });
     store(SET_KEY, JSON.stringify(settings));
+    cloudTouch();
     applyIdentity(); renderAll();
     closeModal(settingsModal);
     toast(col.sites.length ? '설정을 저장했어요 · 사이트 ' + col.sites.length + '개 · 지점·지점장 반영' : '설정을 저장했어요 · 지점·지점장 이름에 반영했습니다');
@@ -3171,6 +3333,7 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
     settings = sanitizeSettings(obDraft);
     store(SET_KEY, JSON.stringify(settings));
     store(ONB_KEY, '1');
+    cloudTouch();
     applyIdentity(); renderAll();
     closeModal(onboardModal);
     toast('설정을 저장했어요 · Songdo NewCar 대시보드를 시작합니다');
@@ -3236,15 +3399,437 @@ html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-
   window.addEventListener('scroll', syncTabsBar, { passive:true });
   syncTabsBar();
 
+  /* ══════════════════════════════════════════════════════════
+     v7 · 실데이터 모드 (샘플 ↔ 실데이터) · 구글 캘린더 1탭 추가
+     ══════════════════════════════════════════════════════════ */
+  var MODE_KEY = 'fdp:songdo-newcar:dataMode:v1';
+  var dataMode = read(MODE_KEY) === 'live' ? 'live' : 'sample';
+  var SAMPLE = JSON.parse(JSON.stringify(DATA));
+  var EMPTY_Q = { cr:{ val:0, target:SAMPLE.quality.cr.target }, nps:{ val:0, target:SAMPLE.quality.nps.target }, mystery:{ score:0, grade:'D', target:SAMPLE.quality.mystery.target } };
+  function cloneObj(o){ return JSON.parse(JSON.stringify(o)); }
+  function copyQuality(q){
+    Q.cr.val = q.cr.val; Q.cr.target = q.cr.target;
+    Q.nps.val = q.nps.val; Q.nps.target = q.nps.target;
+    Q.mystery.score = q.mystery.score; Q.mystery.target = q.mystery.target; Q.mystery.grade = q.mystery.grade;
+  }
+  function setDataMode(mode, persist){
+    dataMode = (mode === 'live') ? 'live' : 'sample';
+    if (persist !== false) store(MODE_KEY, dataMode);
+    if (dataMode === 'live'){
+      DATA.kpi = { conv:0, leads:0, drives:0, contracts:0, deliveries:0, pipeline:{ total:0, hot:0, wait:0, prog:0 } };
+      copyQuality(EMPTY_Q);
+      DATA.team = []; DATA.branches = [];
+      DATA.us = { name: settings.branch, c:0, d:0, cv:0 };
+      DATA.approvals = []; DATA.fleet = []; DATA.service = [];
+    } else {
+      DATA.kpi = cloneObj(SAMPLE.kpi); copyQuality(SAMPLE.quality);
+      DATA.team = cloneObj(SAMPLE.team); DATA.branches = cloneObj(SAMPLE.branches);
+      DATA.us = cloneObj(SAMPLE.us); DATA.us.name = settings.branch;
+      DATA.approvals = cloneObj(SAMPLE.approvals); DATA.fleet = cloneObj(SAMPLE.fleet); DATA.service = cloneObj(SAMPLE.service);
+    }
+    renderAll(); renderModeUI();
+    if (persist !== false) cloudTouch();
+  }
+  function renderModeUI(){
+    var live = dataMode === 'live';
+    var lbl = $('cloudModeLabel'); if (lbl) lbl.textContent = live ? '내 실데이터 (빈 템플릿)' : '샘플 데이터';
+    var sp = document.querySelector('.sample-pill span'); if (sp) sp.textContent = live ? '실데이터 모드 · 내 실적으로 채우는 중' : '샘플 데이터 · 입사/연동 시 회사 조직도·실데이터 자동 반영';
+    var hd = document.querySelector('.hero-date'); if (hd) hd.textContent = live ? 'DEC 2026 · LIVE DATA' : 'DEC 2026 · SAMPLE EDITION';
+    var kd = $('kpiSecDesc'); if (kd) kd.textContent = live ? '2026년 12월 스냅샷 · 내 실데이터 (빈 템플릿에서 시작 — 실적을 채워 넣으세요)' : '2026년 12월 스냅샷 · 모두 샘플 데이터입니다';
+    var tl = $('toLiveBtn'), ts = $('toSampleBtn');
+    if (tl) tl.disabled = live;
+    if (ts) ts.disabled = !live;
+  }
+  var modeModal = $('modeModal');
+  $('toLiveBtn').addEventListener('click', function(){
+    if (dataMode === 'live'){ toast('이미 실데이터 모드예요'); return; }
+    openModal(modeModal);
+  });
+  $('modeCancel').addEventListener('click', function(){ closeModal(modeModal); });
+  $('modeClose').addEventListener('click', function(){ closeModal(modeModal); });
+  $('modeConfirmYes').addEventListener('click', function(){
+    closeModal(modeModal);
+    setDataMode('live', true);
+    toast('실데이터 모드로 전환했어요 · 빈 템플릿에서 시작합니다');
+  });
+  $('toSampleBtn').addEventListener('click', function(){
+    if (dataMode === 'sample'){ toast('이미 샘플 데이터를 보고 있어요'); return; }
+    setDataMode('sample', true);
+    toast('샘플 데이터로 되돌렸어요');
+  });
+
+  /* ── 구글 캘린더에 추가 (OAuth 없이 100% 동작하는 1탭 링크) ── */
+  function gcalStamp(d){ return d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00'; }
+  function gcalUrl(o){
+    var q = 'action=TEMPLATE&text=' + encodeURIComponent(o.title || 'Songdo NewCar 일정')
+      + '&dates=' + gcalStamp(o.start) + '/' + gcalStamp(o.end)
+      + '&details=' + encodeURIComponent(o.details || '');
+    if (o.location) q += '&location=' + encodeURIComponent(o.location);
+    return 'https://calendar.google.com/calendar/render?' + q;
+  }
+  function parseWhenDate(when){
+    var m = /^(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(when || ''));
+    if (!m) return null;
+    var now = new Date(), y = now.getFullYear();
+    var d = new Date(y, Number(m[1]) - 1, Number(m[2]), m[3] !== undefined ? Number(m[3]) : 9, m[4] !== undefined ? Number(m[4]) : 0, 0, 0);
+    if (d.getTime() < now.getTime() - 45 * 86400000) d = new Date(y + 1, d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), 0, 0);
+    return d;
+  }
+  function svcGcal(s){
+    var parsed = parseWhenDate(s && s.when);
+    var st = parsed || new Date(Date.now() + 86400000);
+    if (!parsed) st.setHours(10, 0, 0, 0);
+    var en = new Date(st.getTime() + 60 * 60000);
+    return gcalUrl({
+      title: '[송도 NewCar] ' + (s.kind || '서비스 예약') + ' · ' + (s.car || ''),
+      details: [s.plate ? '차량번호 ' + s.plate : '', s.note || '', 'Songdo NewCar 운영 데스크 · ' + settings.branch].filter(function(x){ return x; }).join(' / '),
+      location: settings.branch, start: st, end: en
+    });
+  }
+  function apprGcal(a){
+    var parsed = parseWhenDate(a && a.when);
+    var st = parsed || new Date();
+    if (!parsed) st.setHours(9, 0, 0, 0);
+    var en = new Date(st.getTime() + 30 * 60000);
+    return gcalUrl({
+      title: '[결재] ' + (a.title || ''),
+      details: [a.who || '', a.meta || '', a.detail || '', 'Songdo NewCar 운영 데스크 · ' + settings.branch].filter(function(x){ return x; }).join(' / '),
+      location: settings.branch, start: st, end: en
+    });
+  }
+  function meetingStart(){
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth() + 1, 0, 10, 0, 0, 0);   /* 이번 달 말일 10:00 */
+    if (d.getTime() < now.getTime()) d = new Date(now.getFullYear(), now.getMonth() + 2, 0, 10, 0, 0, 0);
+    return d;
+  }
+  function meetingGcal(){
+    var st = meetingStart();
+    var en = new Date(st.getTime() + 60 * 60000);
+    return gcalUrl({
+      title: '[송도 NewCar] 월간 회의 보고서 발표 · ' + (deckCover.branch || settings.branch),
+      details: (deckCover.lead || '') + ' / Songdo NewCar 운영 데스크 발표 자료 · ' + (location.href.split('#')[0]),
+      location: settings.branch, start: st, end: en
+    });
+  }
+  function updateMeetingCalLinks(){
+    var u = meetingGcal();
+    ['meetingCalLink', 'deckCalLink'].forEach(function(id){ var a = $(id); if (a) a.href = u; });
+  }
+  function bookCalHref(){
+    var car = String($('bCar').value).trim() || '서비스 예약';
+    var kind = $('bKind').value || 'PDI';
+    var raw = String($('bWhen').value).trim();
+    var wd = raw ? new Date(raw) : null;
+    if (!wd || isNaN(wd.getTime())){ wd = new Date(Date.now() + 86400000); wd.setHours(10, 0, 0, 0); }
+    var en = new Date(wd.getTime() + 60 * 60000);
+    var plate = String($('bPlate').value).trim(), note = String($('bNote').value).trim();
+    return gcalUrl({
+      title: '[송도 NewCar] ' + kind + ' · ' + car,
+      details: [plate ? '차량번호 ' + plate : '', note, 'Songdo NewCar 운영 데스크 · ' + settings.branch].filter(function(x){ return x; }).join(' / '),
+      location: settings.branch, start: wd, end: en
+    });
+  }
+  function syncBookCal(){ var a = $('bookCalLink'); if (a) a.href = bookCalHref(); }
+
+  /* ══════════════════════════════════════════════════════════
+     v7 · Supabase 클라우드 — 이메일 매직링크 · Google 로그인(준비 중) · sn_state 동기화
+     · 프로젝트 bps-incheon-free (ap-northeast-1 Tokyo · Free) · anon 공개키만 사용
+     · bps_* 테이블과 완전 분리된 sn_ 접두사 테이블만 사용 · 로그인 전에는 localStorage 로 100% 동작
+     ══════════════════════════════════════════════════════════ */
+  var CLOUD = {
+    url: 'https://biafggoqmogxfqnveouw.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpYWZnZ29xbW9neGZxbnZlb3V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTUyNzgsImV4cCI6MjExNDIzMTI3OH0.Ejhmw_b1On9X0d5FggaELLVfithHuv3xs9AqLODQEg8',
+    sessionKey: 'fdp:songdo-newcar:session:v1',
+    metaKey: 'fdp:songdo-newcar:cloudMeta:v1',
+    T_STATE: 'sn_state',
+    T_WS: 'sn_workspaces',
+    GOOGLE_OAUTH_ENABLED: false   /* bps-incheon-free 대시보드에서 Google provider 활성화 후 true 로 전환 */
+  };
+  function safeParse(raw, fb){ try { var v = raw ? JSON.parse(raw) : null; return (v === null || v === undefined) ? fb : v; } catch(e){ return fb; } }
+  var cloudSession = safeParse(read(CLOUD.sessionKey), null);
+  if (cloudSession && (!cloudSession.accessToken || !cloudSession.userId)) cloudSession = null;
+  var cloudMeta = safeParse(read(CLOUD.metaKey), {}) || {};
+  var cloudSyncing = false, cloudDirty = false, cloudTimer = null, cloudState = 'idle', applyingRemote = false;
+
+  function cloudBase(){ return CLOUD.url.replace(/\/$/, ''); }
+  function cloudSaveSession(s){ cloudSession = s || null; store(CLOUD.sessionKey, s ? JSON.stringify(s) : null); }
+  function cloudSignedIn(){ return !!(cloudSession && cloudSession.accessToken && cloudSession.userId); }
+  function cloudExpired(){ return !cloudSession || !cloudSession.expiresAt || Date.now() > (Number(cloudSession.expiresAt) - 60000); }
+  function b64Decode(str){
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = [];
+    for (var i = 0; i < bin.length; i++) out.push('%' + ('00' + bin.charCodeAt(i).toString(16)).slice(-2));
+    try { return decodeURIComponent(out.join('')); } catch(e){ return bin; }
+  }
+  function decodeJwt(token){ try { var p = String(token || '').split('.')[1]; if (!p) return null; return JSON.parse(b64Decode(p)); } catch(e){ return null; } }
+
+  function cloudRefresh(){
+    if (!cloudSession || !cloudSession.refreshToken) return Promise.resolve(null);
+    return fetch(cloudBase() + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: CLOUD.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: cloudSession.refreshToken })
+    }).then(function(res){ if (!res.ok) throw new Error('refresh ' + res.status); return res.json(); }).then(function(j){
+      if (!j.access_token) throw new Error('no token');
+      var claims = decodeJwt(j.access_token) || {};
+      cloudSaveSession({ accessToken: j.access_token, refreshToken: j.refresh_token || cloudSession.refreshToken, expiresAt: Date.now() + (Number(j.expires_in || 3600) * 1000), userId: claims.sub || cloudSession.userId, email: claims.email || cloudSession.email, ts: Date.now() });
+      return cloudSession;
+    }).catch(function(){ return cloudSession; });
+  }
+  function cloudEnsureFresh(){ if (cloudSignedIn() && cloudExpired() && cloudSession.refreshToken) return cloudRefresh(); return Promise.resolve(cloudSession); }
+  function cloudApi(path, opts){
+    opts = opts || {};
+    return cloudEnsureFresh().then(function(){
+      var h = { apikey: CLOUD.anonKey, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (cloudSignedIn() ? cloudSession.accessToken : CLOUD.anonKey) };
+      if (opts.headers) Object.keys(opts.headers).forEach(function(k){ h[k] = opts.headers[k]; });
+      return fetch(cloudBase() + path, { method: opts.method || 'GET', headers: h, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined });
+    }).then(function(res){
+      return res.text().then(function(t){
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
+        if (!res.ok){ var err = new Error((j && (j.message || j.msg || j.error_description || j.error)) || ('http ' + res.status)); err.status = res.status; throw err; }
+        return j;
+      });
+    });
+  }
+
+  /* ── 매직링크 복귀 (#access_token=...) ── */
+  function cloudHandleRedirect(){
+    var h = location.hash || '';
+    if (h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && h.indexOf('error=') === -1) return null;
+    var p = {};
+    h.replace(/^#/, '').split('&').forEach(function(kv){ var i = kv.indexOf('='); if (i < 0) return; p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    if (p.error_description || p.error || p.error_code) return { error: p.error_description || p.error_code || p.error || '로그인 링크가 만료됐어요' };
+    if (!p.access_token) return null;
+    var claims = decodeJwt(p.access_token) || {};
+    cloudSaveSession({ accessToken: p.access_token, refreshToken: p.refresh_token || '', expiresAt: p.expires_at ? Number(p.expires_at) * 1000 : (Date.now() + 3600 * 1000), userId: claims.sub || '', email: claims.email || '', ts: Date.now() });
+    return { ok: true };
+  }
+
+  function cloudMagicLink(email){
+    email = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Promise.resolve({ ok:false, message:'이메일 주소를 확인해 주세요' });
+    var redirect = location.href.split('#')[0];
+    return fetch(cloudBase() + '/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), {
+      method: 'POST', headers: { apikey: CLOUD.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, create_user: true })
+    }).then(function(res){ return res.text().then(function(t){ var j = null; try { j = t ? JSON.parse(t) : null; } catch(e){} if (res.ok) return { ok:true }; var msg = (j && (j.msg || j.message || j.error_description || j.error)) || ('오류 ' + res.status); if (res.status === 429) msg = '잠시 후 다시 시도해 주세요 (메일 발송 한도)'; return { ok:false, status:res.status, message:msg }; }); })
+      .catch(function(){ return { ok:false, message:'네트워크 오류 — 연결을 확인해 주세요' }; });
+  }
+
+  function cloudSignOut(){
+    if (cloudSignedIn()){ try { fetch(cloudBase() + '/auth/v1/logout', { method:'POST', headers:{ apikey: CLOUD.anonKey, Authorization: 'Bearer ' + cloudSession.accessToken } }).catch(function(){}); } catch(e){} }
+    cloudSaveSession(null); cloudMeta = {}; store(CLOUD.metaKey, null); cloudDirty = false; cloudState = 'idle';
+    renderCloudUI(); toast('로그아웃했어요 · 이 기기에만 저장됩니다');
+  }
+
+  /* ── 페이로드(문서형 동기화: sn_state 1행) ── */
+  function cloudPayload(){
+    return {
+      v: 1,
+      dataMode: dataMode,
+      goals: goals,
+      approvals: apprState,
+      serviceBookings: svcExtra,
+      demoFleet: DATA.fleet,
+      team: DATA.team,
+      quality: { cr: Q.cr, nps: Q.nps, mystery: Q.mystery },
+      settings: settings,
+      connectedSites: (settings.sites || []).slice(0, 6),
+      deckCover: deckCover,
+      customSlides: customSlides,
+      deckTheme: normDeckTheme(read(DECK_KEY)),
+      theme: normTheme(read(THEME_KEY)),
+      savedAt: new Date().toISOString()
+    };
+  }
+  function sanitizeAppr(o){ var out = {}; if (!o || typeof o !== 'object') return out; Object.keys(o).forEach(function(k){ if (k.length <= 40 && (o[k] === 'approved' || o[k] === 'rejected')) out[k] = o[k]; }); return out; }
+  function sanitizeSvc(arr){
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    arr.forEach(function(it){
+      if (!it || typeof it !== 'object') return;
+      var car = String(it.car || '').slice(0, 40);
+      if (!car) return;
+      out.push({ id: String(it.id || ('u' + Date.now() + out.length)).slice(0, 40), kind: String(it.kind || 'PDI').slice(0, 20), car: car, plate: String(it.plate || '').slice(0, 16), when: String(it.when || '').slice(0, 24), status: ['confirmed','in','done'].indexOf(it.status) >= 0 ? it.status : 'confirmed', note: String(it.note || '').slice(0, 100), isNew: !!it.isNew });
+    });
+    return out.slice(0, 12);
+  }
+  function cloudApply(p){
+    if (!p || typeof p !== 'object') return;
+    applyingRemote = true;
+    try {
+      if (p.goals) { goals = sanitizeGoals(p.goals); store(GOAL_KEY, JSON.stringify(goals)); }
+      if (p.approvals) { apprState = sanitizeAppr(p.approvals); store(APPR_KEY, JSON.stringify(apprState)); }
+      if (Array.isArray(p.serviceBookings)) { svcExtra = sanitizeSvc(p.serviceBookings); store(SVC_KEY, JSON.stringify(svcExtra)); }
+      if (p.settings) { settings = sanitizeSettings(p.settings); store(SET_KEY, JSON.stringify(settings)); }
+      else if (Array.isArray(p.connectedSites)) { settings = sanitizeSettings(Object.assign({}, settings, { sites: p.connectedSites })); store(SET_KEY, JSON.stringify(settings)); }
+      if (p.deckCover) { deckCover = sanitizeCover(p.deckCover); store(COVER_KEY, JSON.stringify(deckCover)); }
+      if (Array.isArray(p.customSlides)) { customSlides = sanitizeCustom(p.customSlides); store(CUSTOM_KEY, JSON.stringify(customSlides)); }
+      if (p.deckTheme) applyDeckTheme(p.deckTheme, true);
+      if (p.theme) applyTheme(p.theme, true);
+      if (p.dataMode === 'live' || p.dataMode === 'sample') setDataMode(p.dataMode, true);
+      if (p.dataMode === 'live'){
+        if (Array.isArray(p.team)) DATA.team = cloneObj(p.team).slice(0, 40);
+        if (p.quality && p.quality.cr && p.quality.nps && p.quality.mystery) copyQuality({ cr: p.quality.cr, nps: p.quality.nps, mystery: p.quality.mystery });
+        if (Array.isArray(p.demoFleet)) DATA.fleet = cloneObj(p.demoFleet).slice(0, 30);
+      }
+      applyIdentity(); renderAll(); renderAgendaList(); renderModeUI();
+      if (settingsModal && !settingsModal.hidden) fillSettingsForm();
+    } finally { applyingRemote = false; }
+  }
+
+  function cloudPush(){
+    if (!cloudSignedIn()) return Promise.resolve(false);
+    var uid = cloudSession.userId;
+    var payload = cloudPayload();
+    var nowIso = new Date().toISOString();
+    cloudState = 'syncing'; renderCloudUI();
+    return cloudApi('/rest/v1/' + CLOUD.T_STATE + '?on_conflict=owner_id', {
+      method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: { owner_id: uid, payload: payload, updated_at: nowIso }
+    }).then(function(){
+      return cloudApi('/rest/v1/' + CLOUD.T_WS + '?on_conflict=owner_id', {
+        method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: { owner_id: uid, branch_label: settings.branch, leader_label: settings.manager + ' 지점장', data_mode: dataMode, updated_at: nowIso }
+      });
+    }).then(function(){
+      cloudMeta = { userId: uid, lastSyncedAt: nowIso };
+      store(CLOUD.metaKey, JSON.stringify(cloudMeta));
+      cloudDirty = false; cloudState = 'saved'; renderCloudUI();
+      return true;
+    }).catch(function(){ cloudState = 'error'; renderCloudUI(); return false; });
+  }
+  function cloudPull(){
+    if (!cloudSignedIn()) return Promise.resolve(false);
+    var uid = cloudSession.userId;
+    cloudState = 'syncing'; renderCloudUI();
+    return cloudApi('/rest/v1/' + CLOUD.T_STATE + '?select=payload,updated_at&owner_id=eq.' + encodeURIComponent(uid)).then(function(rows){
+      if (Array.isArray(rows) && rows.length){
+        var row = rows[0];
+        var rt = Date.parse(row.updated_at || '') || 0;
+        var lt = (cloudMeta && cloudMeta.userId === uid) ? (Date.parse(cloudMeta.lastSyncedAt || '') || 0) : 0;
+        if (lt && rt && Math.abs(rt - lt) < 5000){ cloudState = 'saved'; renderCloudUI(); return true; }
+        cloudApply(row.payload);
+        cloudMeta = { userId: uid, lastSyncedAt: row.updated_at || new Date().toISOString() };
+        store(CLOUD.metaKey, JSON.stringify(cloudMeta));
+        cloudDirty = false; cloudState = 'saved'; renderCloudUI();
+        return true;
+      }
+      return cloudPush();   /* 첫 로그인 — 이 기기 데이터를 서버로 올림 */
+    }).catch(function(){ cloudState = 'error'; renderCloudUI(); return false; });
+  }
+  function cloudFlush(){
+    if (!cloudSignedIn() || cloudSyncing) return Promise.resolve(false);
+    cloudSyncing = true;
+    return cloudPush().then(function(ok){ cloudSyncing = false; renderCloudUI(); return ok; });
+  }
+  function cloudTouch(){
+    if (applyingRemote || !cloudSignedIn()) return;
+    cloudDirty = true; cloudState = 'syncing'; renderCloudUI();
+    if (cloudTimer) clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function(){ cloudTimer = null; cloudFlush(); }, 500);
+  }
+  function cloudSyncNow(manual){
+    if (!cloudSignedIn()){ toast('로그인하면 클라우드에 자동 저장돼요'); return Promise.resolve(false); }
+    if (cloudTimer){ clearTimeout(cloudTimer); cloudTimer = null; }
+    return cloudFlush().then(function(ok){ if (manual) toast(ok ? '동기화 완료 · 저장됨 ✓' : '동기화 실패 — 이 기기에는 저장돼 있어요'); return ok; });
+  }
+  function cloudBootstrap(){
+    if (!cloudSignedIn()){ renderCloudUI(); return; }
+    cloudState = 'syncing'; renderCloudUI();
+    cloudEnsureFresh().then(function(){
+      if (!cloudSignedIn()){ cloudState = 'idle'; renderCloudUI(); return; }
+      return cloudPull();
+    });
+  }
+  function cloudAgo(iso){
+    var t = Date.parse(iso || '') || 0;
+    if (!t) return '방금';
+    var d = Math.max(0, Date.now() - t);
+    if (d < 60000) return '방금';
+    if (d < 3600000) return Math.round(d / 60000) + '분 전';
+    if (d < 86400000) return Math.round(d / 3600000) + '시간 전';
+    return Math.round(d / 86400000) + '일 전';
+  }
+  function cloudStatusInfo(){
+    if (!cloudSignedIn()) return { badge:'게스트 · 이 기기에만 저장', cls:'guest', line:'이 기기에만 저장 · 로그인하면 폰·아이패드·PC에 자동 저장' };
+    if (cloudSyncing || cloudDirty || cloudState === 'syncing') return { badge:'동기화 중…', cls:'sync', line:'동기화 중…' };
+    if (cloudState === 'error') return { badge:'동기화 실패', cls:'off', line:'동기화 실패 — 이 기기에는 저장됨 · [지금 동기화]로 다시 시도' };
+    if (cloudState === 'saved' || (cloudMeta && cloudMeta.userId === cloudSession.userId)) return { badge:'저장됨 ✓', cls:'ok', line:'저장됨 ✓ · 클라우드 마지막 저장 ' + cloudAgo(cloudMeta && cloudMeta.lastSyncedAt) };
+    return { badge:'로그인됨', cls:'sync', line:'클라우드와 연결 중…' };
+  }
+  function renderCloudUI(){
+    var info = cloudStatusInfo();
+    var b = $('cloudBadge'); if (b){ b.textContent = info.badge; b.className = 'cloud-badge ' + info.cls; }
+    var si = cloudSignedIn();
+    var inEl = $('cloudSignedIn'), outEl = $('cloudSignedOut');
+    if (inEl) inEl.hidden = !si;
+    if (outEl) outEl.hidden = si;
+    var em = $('cloudEmail'); if (em) em.textContent = si ? (cloudSession.email || '로그인됨') : '';
+    var sl = $('cloudSyncState'); if (sl) sl.textContent = info.line;
+    var st = $('settingsStatus'); if (st) st.innerHTML = '<i aria-hidden="true"></i>' + (si ? '클라우드 동기화 켜짐 · 실시간 자동 저장' : '샘플 모드 · 서버 연동 대기');
+    var sf = $('settingsFoot'); if (sf) sf.textContent = si ? '클라우드 자동 저장 켜짐 (sn_state) · 로그아웃하면 이 기기에만 저장' : '로그인하면 클라우드에 자동 저장 · 로그인 전에는 이 기기에만 저장';
+    renderModeUI();
+    try { updateMeetingCalLinks(); } catch(e){}
+  }
+
+  $('magicForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = $('magicEmail'), msg = $('magicMsg'), btn = $('magicSend');
+    var email = String(em.value || '').trim();
+    msg.hidden = true; msg.className = 'cloud-msg err';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent = '이메일 주소를 확인해 주세요 — 예: leader@example.com'; msg.hidden = false; try{ em.focus(); }catch(err){} return; }
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    cloudMagicLink(email).then(function(r){
+      btn.disabled = false; btn.textContent = '✉ 매직링크 보내기';
+      if (r.ok){
+        msg.className = 'cloud-msg ok';
+        msg.textContent = '로그인 링크를 보냈어요 — ' + email + ' 메일함에서 링크를 눌러 주세요. (같은 브라우저에서 열면 자동 로그인)';
+        msg.hidden = false;
+        toast('매직링크를 보냈어요 · 메일함을 확인해 주세요');
+      } else {
+        msg.className = 'cloud-msg err'; msg.textContent = r.message || '메일을 보내지 못했어요'; msg.hidden = false;
+      }
+    });
+  });
+  $('googleSignIn').addEventListener('click', function(){
+    if (CLOUD.GOOGLE_OAUTH_ENABLED){
+      var redirect = location.href.split('#')[0];
+      location.href = cloudBase() + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+      return;
+    }
+    toast('구글 로그인 설정 준비 중 — 지금은 이메일 매직링크로 바로 로그인 가능');
+  });
+  $('cloudSyncNow').addEventListener('click', function(){ cloudSyncNow(true); });
+  $('cloudSignOut').addEventListener('click', cloudSignOut);
+
+  window.addEventListener('online', function(){ if (cloudSignedIn() && (cloudDirty || cloudState === 'error')) cloudFlush(); });
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden'){
+      if (cloudTimer){ clearTimeout(cloudTimer); cloudTimer = null; }
+      if (cloudDirty) cloudFlush();
+    } else if (cloudSignedIn() && !cloudSyncing && !cloudDirty){
+      cloudPull();
+    }
+  });
+
   /* ── 초기화 ────────────────────────────────────────── */
+  var cloudRedirect = cloudHandleRedirect();
   applyTheme(read(THEME_KEY), false);
   applyDeckTheme(read(DECK_KEY), false);
+  if (dataMode === 'live') setDataMode('live', false);
   applyIdentity();
   renderAll();
   renderAgendaList();
   syncFsUi();
   fillGoalForm();
+  renderCloudUI();
   if (!read(ONB_KEY)) openOnboarding();
+  if (cloudRedirect && cloudRedirect.error) toast('로그인 링크 오류 — ' + cloudRedirect.error);
+  if (cloudRedirect && cloudRedirect.ok) toast('로그인됐어요 · 클라우드 동기화를 시작합니다');
+  cloudBootstrap();
 })();
 </script>
 </body>
