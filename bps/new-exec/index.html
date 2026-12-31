@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec09" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec10" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1172,6 +1172,110 @@ html[data-theme="classic"] .gd-tab.on{background:#D8BC88;color:#0A1628;border-co
 .gd-scroll img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
 .gd-foot{flex:none;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
 .gd-save{flex:1;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:14px;font-weight:800}
+
+/* ── v10 · 맞춤 PPT 발표 빌더 (2모드 · 체크박스 발표 구성 · 프로 SVG 차트) ───────── */
+.dk-modechip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--dk-chip-bg);border:1px solid var(--dk-chip-b);font-size:10px;font-weight:800;letter-spacing:-.01em;color:var(--dk-chip-ink);white-space:nowrap;flex:none}
+.deck[data-deck-mode="division"] .dk-modechip{color:var(--dk-accent);border-color:var(--dk-accent-2)}
+.dk-tool.builder{font-weight:800}
+.deck[data-deck-mode="division"] .sl-eyebrow{letter-spacing:.13em}
+
+/* 발표 구성 시트 */
+.db-sheet{max-width:min(560px, calc(100vw - 24px));padding-bottom:0}
+.db-count{display:inline-flex;align-items:center;margin-left:6px;padding:3px 9px;border-radius:999px;background:var(--blue-t);border:1px solid var(--blue-b);color:var(--blue-d);font-size:11px;font-weight:800;letter-spacing:-.01em;vertical-align:2px;white-space:nowrap}
+.db-mode{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.db-mode-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 11px;border-radius:14px;border:1.5px solid var(--line);background:#F8FAFD;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.db-mode-btn b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.db-mode-btn small{font-size:10px;font-weight:650;color:var(--muted);line-height:1.35;word-break:keep-all}
+.db-mode-btn[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-t);box-shadow:0 0 0 3px var(--blue-t)}
+.db-mode-btn[aria-pressed="true"] b{color:var(--blue-d)}
+.db-mode-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.db-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.db-label{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-mini{height:32px;padding:0 11px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);color:var(--sub);font-size:11.5px;font-weight:750;white-space:nowrap}
+.db-mini:hover{background:var(--chip-b)}
+.db-mini:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.db-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-bottom:4px}
+.db-item{display:grid;grid-template-columns:22px 18px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.db-item.on{border-color:var(--blue-b);background:var(--blue-t)}
+.db-chk{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;border-radius:7px;border:1.5px solid var(--line);background:#fff;display:inline-grid;place-content:center;font-size:16px;cursor:pointer;flex:none;transition:background .12s,border-color .12s}
+.db-chk:checked{background:var(--blue);border-color:var(--blue)}
+.db-chk:checked::after{content:"";width:11px;height:6px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.db-chk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.db-ix{font-size:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.db-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.db-tx b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-tx small{font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.db-tag{flex:none;padding:3px 7px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);font-size:9.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.db-tag.dyn{background:var(--em-t);border-color:var(--em-b);color:var(--em-d)}
+.db-foot{position:sticky;bottom:0;z-index:2;margin:8px -18px 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 18px -14px rgba(10,20,36,.25)}
+.db-note{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45;margin-bottom:8px}
+.db-note b{color:var(--sub);font-weight:800}
+.db-start{width:100%;height:50px;border-radius:16px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.db-start:disabled{opacity:.45;cursor:default}
+
+/* 발표 덱 — 프로 SVG 차트 (3테마 대응) */
+.deck{--ch-1:#8FB0FF;--ch-2:#4ADE80;--ch-3:#FBBF24;--ch-4:#C084FC;--ch-5:#5EEAD4;--ch-6:#F87171;--ch-grid:rgba(255,255,255,.08);--ch-axis:rgba(255,255,255,.22);--ch-track:rgba(255,255,255,.09)}
+.deck[data-deck-theme="pearl"]{--ch-1:#2563EB;--ch-2:#059669;--ch-3:#D97706;--ch-4:#7C3AED;--ch-5:#0D9488;--ch-6:#DC2626;--ch-grid:#E2E8F2;--ch-axis:#C5D2E3;--ch-track:#E3EAF5}
+.deck[data-deck-theme="slate"]{--ch-1:#E0B055;--ch-2:#7ED6A6;--ch-3:#E9B44C;--ch-4:#C9A7EB;--ch-5:#7FB6C9;--ch-6:#F28B82;--ch-grid:rgba(255,255,255,.08);--ch-axis:rgba(255,255,255,.24);--ch-track:rgba(255,255,255,.09)}
+.ch-grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.ch-card{background:var(--dk-card-bg);border:1px solid var(--dk-card-b);box-shadow:var(--dk-card-sh);border-radius:18px;padding:13px 14px 11px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ch-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ch-h b{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--dk-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-h span{flex:none;font-size:10px;font-weight:700;color:var(--dk-muted);white-space:nowrap}
+.ch-canvas{width:100%;min-width:0}
+.ch-canvas svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.ch-legend{display:flex;flex-wrap:wrap;gap:5px 12px}
+.ch-lg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:750;color:var(--dk-muted);white-space:nowrap}
+.ch-lg i{width:9px;height:9px;border-radius:3px;flex:none}
+.ch-donut-wrap{display:flex;align-items:center;gap:12px}
+.ch-donut{flex:0 0 132px;width:132px;height:132px}
+.ch-dl{list-style:none;flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ch-dl li{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--dk-li);min-width:0}
+.ch-dl li i{width:8px;height:8px;border-radius:3px;flex:none}
+.ch-dl li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;color:var(--dk-ink-2)}
+.ch-dl li b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--dk-strong)}
+.ch-dl li em{font-style:normal;font-size:9.5px;color:var(--dk-muted);font-weight:700;width:26px;text-align:right}
+.dk-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dk-sample{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--dk-chip-bg);border:1px solid var(--dk-chip-b);font-size:9.5px;font-weight:800;color:var(--dk-chip-ink);letter-spacing:0;vertical-align:1px;white-space:nowrap}
+.dk-card.emph{border-color:var(--dk-accent);box-shadow:inset 0 0 0 1px var(--dk-accent-2)}
+.rk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rk-chips span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:var(--dk-chip-bg);border:1px solid var(--dk-chip-b);font-size:11px;font-weight:700;color:var(--dk-chip-ink);white-space:nowrap}
+.rk-chips span b{font-weight:800;color:var(--dk-strong)}
+.rk-chips span.us{border-color:var(--dk-us-b);background:var(--dk-us-bg);color:var(--dk-accent)}
+.rk-chips span.us b{color:var(--dk-accent)}
+.sl.sl-empty{align-items:center;justify-content:center;text-align:center;gap:12px}
+.sl-empty > :first-child,.sl-empty > :last-child{margin-top:0;margin-bottom:0}
+.sl-empty .sl-head{align-items:center}
+.sl-empty-btn{margin-top:4px}
+.kpi-foot{font-size:11.5px;font-weight:650;color:var(--dk-muted);line-height:1.5}
+.kpi-foot b{color:var(--dk-ink-2);font-weight:800}
+@media (min-width:760px){
+  .ch-grid2.two{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .dk-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .deck-brand{font-size:9px;letter-spacing:.08em}
+  .dk-brand-x{display:none}
+  .dk-modechip{order:2;height:22px;font-size:9.5px;padding:0 7px}
+  .deck-idx{order:3}
+  .deck-x{order:4}
+  .dk-ctrl{order:5}
+  .db-sheet{padding-left:16px;padding-right:16px}
+  .db-foot{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .db-mode-btn{padding:8px 9px}
+  .db-mode-btn b{font-size:12px}
+  .db-mode-btn small{font-size:9.5px}
+  .db-item{padding:8px 9px;gap:8px}
+  .db-tx b{font-size:12.5px}
+  .ch-card{padding:11px 11px 9px;border-radius:15px}
+  .ch-donut{flex:0 0 116px;width:116px;height:116px}
+  .dk-grid.three .dk-card{padding:10px 9px}
+  .dk-grid.three .dk-val{font-size:21px}
+  .dk-grid.three .dk-lbl{font-size:9.5px}
+  .dk-grid.three .dk-sub{font-size:9.5px}
+}
 </style>
 </head>
 <body>
@@ -1267,14 +1371,14 @@ setTimeout(kill,1500);
   <section class="panel rise" id="panel-kpi" role="tabpanel" aria-labelledby="tab-kpi">
     <!-- ═══ 월간 회의 보고서 — 메인 발표 CTA (#54934 · 📅 캘린더 아이콘 통합 #55250) ═══ -->
     <div class="report-cta" id="reportBar">
-      <button type="button" class="rc-main" id="deckOpen" aria-haspopup="dialog" aria-label="월간 회의 보고서 열기 — 회의실 발표 모드">
+      <button type="button" class="rc-main" id="deckOpen" aria-haspopup="dialog" aria-label="발표 구성 열기 — 맞춤 PPT 발표 빌더">
         <span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M2 20h20"/></svg></span>
-        <span class="rc-tx"><b>월간 회의 보고서</b><small>회의실 발표 모드 · 3테마 · 자료 올리기</small></span>
+        <span class="rc-tx"><b>월간 회의 보고서</b><small>맞춤 PPT 빌더 · 2모드 · 3테마</small></span>
       </button>
       <a class="rc-cal" id="meetingCalLink" href="#" target="_blank" rel="noopener" aria-label="월간 회의 일정 구글 캘린더에 추가" title="구글 캘린더에 추가">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/><path d="M12 14v3"/><path d="M10.5 15.5h3"/></svg>
       </a>
-      <button type="button" class="rc-go" id="deckGo">발표 열기 <span aria-hidden="true">→</span></button>
+      <button type="button" class="rc-go" id="deckGo">발표 구성 <span aria-hidden="true">→</span></button>
     </div>
 
     <!-- ═══ 결론 1줄 먼저 (#55276) ═══ -->
@@ -1972,13 +2076,43 @@ setTimeout(kill,1500);
   </div>
 </div>
 
+<!-- ═══ v10 · 맞춤 PPT 발표 빌더 (2모드 · 체크박스 슬라이드 선택) ═══ -->
+<div class="ov hi" id="deckBuildModal" hidden>
+  <div class="sheet db-sheet" role="dialog" aria-modal="true" aria-labelledby="dbTitle">
+    <div class="sh-head">
+      <div>
+        <div class="sec-eyebrow">PRESENTATION BUILDER</div>
+        <h3 id="dbTitle">발표 구성 <span class="db-count" id="dbCount">6장 선택</span></h3>
+      </div>
+      <button type="button" class="x" id="dbClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-desc">회의 모드를 고르면 추천 슬라이드가 자동으로 체크돼요. 필요한 장만 체크하면 번호 순서대로 바로 발표할 수 있어요.</p>
+    <div class="db-mode" role="group" aria-label="회의 모드 선택">
+      <button type="button" class="db-mode-btn" data-dm="branch" aria-pressed="true"><b>지점장 회의용</b><small>실무 · 팀·지점원 실적 · 결재 현안 · 다음 주 액션</small></button>
+      <button type="button" class="db-mode-btn" data-dm="division" aria-pressed="false"><b>월간 사업부 회의용</b><small>본부 보고 · 순위 · 추이 · 품질 · 익월 전략</small></button>
+    </div>
+    <div class="db-tools">
+      <span class="db-label" id="dbLabel">발표 구성 · 6장 선택</span>
+      <button type="button" class="db-mini" id="dbAll">전체 선택</button>
+      <button type="button" class="db-mini" id="dbRestore">추천 복원</button>
+    </div>
+    <div class="db-list" id="dbList" role="group" aria-label="발표 슬라이드 목록"></div>
+    <div class="db-foot">
+      <p class="db-note">체크한 장만 번호 순서대로 이어서 발표해요 · 모든 수치·차트는 <b>샘플 데이터</b> 기준 · 선택과 모드는 이 기기에 저장돼요</p>
+      <button type="button" class="btn primary db-start" id="dbStart">▶ 6장 발표 시작</button>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ 월간 회의 보고서 · 풀스크린 슬라이드 덱 (#54415) ═══ -->
 <div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="월간 지점장·사업부 회의 보고서" data-deck-theme="navy">
   <div class="deck-inner">
     <header class="deck-top">
-      <span class="deck-brand"><i aria-hidden="true"></i>SONGDO NEWCAR · MONTHLY BRIEF</span>
+      <span class="deck-brand"><i aria-hidden="true"></i>SONGDO NEWCAR<span class="dk-brand-x"> · MONTHLY BRIEF</span></span>
+      <span class="dk-modechip" id="deckModeChip">지점장 회의용</span>
       <div class="dk-ctrl">
         <div class="dk-tools" role="group" aria-label="발표 도구">
+          <button type="button" class="dk-tool builder" id="builderOpen" aria-haspopup="dialog" title="발표 구성 — 회의 모드 · 체크박스 슬라이드 선택">☰ 발표 구성 · 6장</button>
           <a class="dk-tool" id="deckCalLink" href="#" target="_blank" rel="noopener" title="월간 회의 일정을 구글 캘린더에 추가">📅 캘린더 추가</a>
           <button type="button" class="dk-tool" id="coverOpen" aria-haspopup="dialog" title="표지 제목 · 지점 라벨 · 부제/발표자 · 메모 편집">✎ 표지 편집</button>
           <button type="button" class="dk-tool cta" id="agendaOpen" aria-haspopup="dialog" title="발표 안건 추가 · 관리">＋ 발표 안건</button>
@@ -1993,7 +2127,7 @@ setTimeout(kill,1500);
         </div>
         <span class="dk-season">분기별 시즌 테마 추가 예정</span>
       </div>
-      <span class="deck-idx" id="deckIdx" aria-live="polite">1 / 5</span>
+      <span class="deck-idx" id="deckIdx" aria-live="polite">0 / 0</span>
       <button type="button" class="deck-x" id="deckClose" aria-label="보고서 닫기">✕</button>
     </header>
     <div class="deck-stage" id="deckStage"></div>
@@ -2622,7 +2756,7 @@ setTimeout(kill,1500);
     if (!stillOpen && !document.body.classList.contains('deck-open')) document.body.classList.remove('modal-open');
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){} }
   }
-  ['goalModal','installModal','bookModal','settingsModal','guideModal','apprModal','coverModal','agendaModal','tvModal','modeModal','memModal'].forEach(function(id){
+  ['goalModal','installModal','bookModal','settingsModal','guideModal','apprModal','coverModal','agendaModal','tvModal','modeModal','memModal','deckBuildModal'].forEach(function(id){
     var ov = $(id);
     if (!ov) return;
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(ov); });
@@ -2632,8 +2766,8 @@ setTimeout(kill,1500);
       if (e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); closeDeck(); return; }
       if (e.key === 'ArrowRight'){ e.preventDefault(); deckGo(1); return; }
       if (e.key === 'ArrowLeft'){ e.preventDefault(); deckGo(-1); return; }
-      if (e.key === 'Home'){ e.preventDefault(); deckIdx = 0; renderDeckSlide(); return; }
-      if (e.key === 'End'){ e.preventDefault(); deckIdx = deckSlides().length - 1; renderDeckSlide(); return; }
+      if (e.key === 'Home'){ e.preventDefault(); deckIdx = 0; deckCurId = null; renderDeckSlide(); return; }
+      if (e.key === 'End'){ e.preventDefault(); deckCurId = null; deckIdx = 9999; renderDeckSlide(); return; }
     }
     if (e.key === 'Escape' || e.key === 'Esc'){
       var obOv = $('onboardModal');
@@ -2905,7 +3039,7 @@ setTimeout(kill,1500);
   });
 
   /* ── 월간 회의 보고서 · 풀스크린 슬라이드 덱 ─────────────── */
-  var deck = $('deck'), deckIdx = 0, deckLastFocus = null;
+  var deck = $('deck'), deckIdx = 0, deckCurId = null, deckLastFocus = null;
   var DECK_THEMES = ['navy', 'pearl', 'slate'];
   function normDeckTheme(t){ return DECK_THEMES.indexOf(t) >= 0 ? t : 'navy'; }
   function applyDeckTheme(t, persist){
@@ -2919,6 +3053,99 @@ setTimeout(kill,1500);
   Array.prototype.forEach.call(document.querySelectorAll('.dk-th'), function(b){
     b.addEventListener('click', function(){ applyDeckTheme(b.getAttribute('data-dt'), true); });
   });
+
+  /* ══ v10 · 맞춤 PPT 발표 빌더 — 2모드(지점장 회의용 ↔ 월간 사업부 회의용) · 체크박스 구성 ══ */
+  var DECK_MODE_KEY = 'fdp:songdo-newcar:deckMode:v1';
+  var DECK_SEL_KEY = 'fdp:songdo-newcar:deckSel:v1';
+  var MODE_LABEL = { branch:'지점장 회의용', division:'월간 사업부 회의용' };
+  var SLIDE_DEFS = [
+    { id:'cover',     nm:'표지',                    ds:'지점명 · 발표자 · 날짜 · 전 지점 종합 순위',        tag:'공통' },
+    { id:'kpi',       nm:'핵심 KPI 4대 지표',        ds:'전환율 · 계약 · 출고 · 파이프라인 4칸 카드',         tag:'KPI' },
+    { id:'trend',     nm:'월간 계약·출고 추이',      ds:'최근 6개월 꺾은선 추이 · 목표선 · 값 라벨',          tag:'꺾은선' },
+    { id:'target',    nm:'목표 달성률 & 전환 퍼널',  ds:'목표 대비 누적 비율 바 · 리드→시승→계약→출고',      tag:'누적 바' },
+    { id:'teams',     nm:'팀별 계약·해약·출고 비교',  ds:'팀별 묶은 세로 막대 차트',                          tag:'세로 막대' },
+    { id:'team',      nm:'지점원별 목표 달성률 TOP',  ds:'계약 달성률 가로 막대 · 시승 전환율',                tag:'가로 막대' },
+    { id:'mix',       nm:'차종·유입 경로 비중',       ds:'도넛 차트 2종 — 차종별 계약 · 리드 유입 경로',       tag:'도넛' },
+    { id:'quality',   nm:'고객 품질 (CR·NPS·미스터리)', ds:'목표 대비 게이지 바 · 등급',                       tag:'게이지' },
+    { id:'ranking',   nm:'전 지점 순위 비교 보드',    ds:'종합 달성률 순위 · 우리 지점 강조',                  tag:'순위 보드' },
+    { id:'ops',       nm:'시승차 · 결재 · 서비스 현황', ds:'운영 3대 축 한눈에',                              tag:'현황' },
+    { id:'waterfall', nm:'전월→당월 증감 요인',       ds:'워터폴 차트 — 계약 · 출고 증감',                     tag:'워터폴' },
+    { id:'action',    nm:'액션 플랜',                 ds:'다음 주 액션 / 익월 목표 & 전략',                   tag:'플랜' }
+  ];
+  var PRESET = {
+    branch:   ['cover','kpi','teams','team','ops','action'],
+    division: ['cover','kpi','trend','target','quality','ranking','ops','action']
+  };
+
+  /* ── v10 · 차트 샘플 데이터 (실데이터 바인딩 지점 · 계약·출고·품질·팀·순위는 DATA에서 실시간 계산) ── */
+  var CH = {
+    trend: { months:['7월','8월','9월','10월','11월','12월'], contracts:[12,14,13,16,15,18], deliveries:[10,11,11,14,12,14], goal:22 },
+    flow: {
+      contract: { prev:15, up:[{ l:'신규 유입', s:'신규', v:6 }, { l:'시승 전환', s:'시승', v:2 }], down:[{ l:'프로모션 종료', s:'프로모션', v:3 }, { l:'해약 취소', s:'해약', v:2 }] },
+      delivery: { prev:12, up:[{ l:'출고 대기 해소', s:'대기해소', v:5 }], down:[{ l:'PDI 지연', s:'PDI', v:2 }, { l:'고객 일정 변경', s:'일정', v:1 }] }
+    },
+    mixModels: [
+      { l:'520i M 스포츠', c:5 }, { l:'X3 20i', c:4 }, { l:'i5 eDrive40', c:3 },
+      { l:'MINI 컨트리맨', c:3 }, { l:'iX1', c:2 }, { l:'기타', c:1 }
+    ],
+    mixInflow: [
+      { l:'전시장 내방', c:72 }, { l:'온라인·홈페이지', c:36 }, { l:'고객 소개', c:27 },
+      { l:'SNS·콘텐츠', c:18 }, { l:'기타', c:9 }
+    ]
+  };
+
+  var deckMode = (function(){ return read(DECK_MODE_KEY) === 'division' ? 'division' : 'branch'; })();
+  var deckSelBy = (function(){
+    var o = { branch:{}, division:{} };
+    try {
+      var raw = JSON.parse(read(DECK_SEL_KEY) || 'null');
+      if (raw && typeof raw === 'object'){
+        ['branch','division'].forEach(function(m){
+          if (raw[m] && typeof raw[m] === 'object'){
+            Object.keys(raw[m]).forEach(function(k){ if (raw[m][k] === true || raw[m][k] === false) o[m][k] = raw[m][k]; });
+          }
+        });
+      }
+    } catch(e){}
+    return o;
+  })();
+  function saveDeckSel(){ store(DECK_SEL_KEY, JSON.stringify(deckSelBy)); cloudTouch(); }
+  function isBuiltinId(id){
+    for (var i = 0; i < SLIDE_DEFS.length; i++){ if (SLIDE_DEFS[i].id === id) return true; }
+    return false;
+  }
+  function isSel(id){
+    var s = deckSelBy[deckMode] || {};
+    if (s[id] === true || s[id] === false) return s[id];
+    if (isBuiltinId(id)) return PRESET[deckMode].indexOf(id) >= 0;
+    return true;   /* 커스텀 안건 · 업로드 자료는 자동 합류(기본 체크) */
+  }
+  function setSel(id, v){
+    if (!deckSelBy[deckMode]) deckSelBy[deckMode] = {};
+    deckSelBy[deckMode][id] = !!v;
+    saveDeckSel();
+    if (deck && !deck.hidden) renderDeckSlide();
+    syncBuilderCounts();
+  }
+  function pruneSel(){
+    ['branch','division'].forEach(function(m){
+      var s = deckSelBy[m]; if (!s) return;
+      Object.keys(s).forEach(function(k){
+        if (isBuiltinId(k)) return;
+        var ok = customSlides.some(function(c){ return c.id === k; }) || uploadSlides.some(function(u){ return u.id === k; });
+        if (!ok) delete s[k];
+      });
+    });
+  }
+  function applyDeckMode(){
+    deck.setAttribute('data-deck-mode', deckMode);
+    var chip = $('deckModeChip');
+    if (chip) chip.textContent = MODE_LABEL[deckMode];
+    Array.prototype.forEach.call(document.querySelectorAll('.db-mode-btn'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-dm') === deckMode ? 'true' : 'false');
+    });
+    syncBuilderCounts();
+  }
 
   /* ── 발표 표지 설정 (#54901 · localStorage['fdp:songdo-newcar:deckCover:v1']) ──
      기본값: 공식 표기 '송도2지점' · 발표자 '이홍석 지점장' (덱 안에서는 '님' 사용 안 함) */
@@ -2953,149 +3180,568 @@ setTimeout(kill,1500);
   var customSlides = (function(){ try{ return sanitizeCustom(JSON.parse(read(CUSTOM_KEY) || '[]')); }catch(e){ return []; } })();
   var uploadSlides = [], uploadSeq = 0;
 
-  function deckSlides(){
-    var g = goals, K = DATA.kpi, fr = factorRanks();
-    var rows = branchScores();
-    var usIdx = 0; for (var i=0;i<rows.length;i++){ if (rows[i].us){ usIdx = i; break; } }
-    var usRank = usIdx + 1, us = rows[usIdx];
+  /* ══ v10 · 슬라이드 카탈로그 · SVG 차트 엔진 ══ */
+  function deckCtx(){
+    var g = goals, K = DATA.kpi, fr = factorRanks(), rows = branchScores();
+    var usIdx = 0; for (var i = 0; i < rows.length; i++){ if (rows[i].us){ usIdx = i; break; } }
+    return { g:g, K:K, fr:fr, rows:rows, usIdx:usIdx, usRank:usIdx + 1, us:rows[usIdx], Q:Q };
+  }
+  function trendSeries(){
+    var K = DATA.kpi;
+    return {
+      months: CH.trend.months.slice(),
+      contracts: CH.trend.contracts.slice(0, 5).concat([K.contracts]),
+      deliveries: CH.trend.deliveries.slice(0, 5).concat([K.deliveries]),
+      goal: goals.contract
+    };
+  }
+  function teamGroups(){
+    return TEAMS.map(function(t){
+      var c = 0, x = 0, d = 0;
+      DATA.team.forEach(function(m){ if (m.teamId === t.id){ c += (+m.c || 0); x += (+m.x || 0); d += (+m.d || 0); } });
+      return { name:t.name, c:c, x:x, d:d };
+    });
+  }
+  function teamStaffRows(){
+    return DATA.team.map(function(m){ return { m:m, prog:pctOf(m.c, m.cg), conv:pctOf(m.drives, m.leads) }; })
+      .sort(function(a, b){ return b.prog - a.prog; });
+  }
+  function goalRows(){
+    var g = goals, K = DATA.kpi;
+    return [
+      { l:'계약', v:K.contracts, g:g.contract, u:'대', d:0 },
+      { l:'출고', v:K.deliveries, g:g.delivery, u:'대', d:0 },
+      { l:'파이프라인', v:K.pipeline.total, g:g.pipeline, u:'건', d:0 },
+      { l:'리드→시승', v:K.conv, g:g.conv, u:'%', d:1 }
+    ].map(function(r){
+      var pct = pctOf(r.v, r.g);
+      var vs = r.d ? r.v.toFixed(1) + r.u : r.v + r.u, gs = r.d ? fmt1(r.g) + r.u : r.g + r.u;
+      return { l:r.l, pct:pct, sub:'(' + vs + ' / ' + gs + ')' };
+    });
+  }
+  function funnelRows(){
+    var K = DATA.kpi;
+    return [
+      { l:'리드 → 시승', a:K.leads, b:K.drives, pct:pctOf(K.drives, K.leads), color:'var(--ch-4)' },
+      { l:'시승 → 계약', a:K.drives, b:K.contracts, pct:pctOf(K.contracts, K.drives), color:'var(--ch-1)' },
+      { l:'계약 → 출고', a:K.contracts, b:K.deliveries, pct:pctOf(K.deliveries, K.contracts), color:'var(--ch-2)' }
+    ].map(function(r){ return { l:r.l, pct:r.pct, sub:'(' + r.a + ' → ' + r.b + ')', color:r.color }; });
+  }
+  function qualityRows(){
+    var q = Q;
+    return [
+      { l:'CR',     v:q.cr.val,      t:q.cr.target,      txt:q.cr.val + '점',                 d:q.cr.val - q.cr.target },
+      { l:'NPS',    v:q.nps.val,     t:q.nps.target,     txt:q.nps.val + '점',                d:q.nps.val - q.nps.target },
+      { l:'미스터리', v:q.mystery.score, t:q.mystery.target, txt:q.mystery.grade + ' · ' + q.mystery.score + '점', d:q.mystery.score - q.mystery.target }
+    ];
+  }
+  function waterfallData(kind){
+    var K = DATA.kpi, f = CH.flow[kind];
+    var total = kind === 'contract' ? K.contracts : K.deliveries;
+    var arr = [{ l:'전월', s:'전월', v:f.prev, type:'total' }];
+    var run = f.prev;
+    f.up.forEach(function(u){ arr.push({ l:u.l, s:u.s, v:u.v, type:'up' }); run += u.v; });
+    f.down.forEach(function(dn){ arr.push({ l:dn.l, s:dn.s, v:dn.v, type:'down' }); run -= dn.v; });
+    var resid = total - run;
+    if (resid !== 0) arr.push({ l:'기타', s:'기타', v:Math.abs(resid), type: resid > 0 ? 'up' : 'down' });
+    arr.push({ l:'당월', s:'당월', v:total, type:'total' });
+    return arr;
+  }
 
-    /* ① 표지 — ✎ 표지 편집(deckCover) 반영 · 공식 표기 '송도2지점' · '이홍석 지점장' (#54901) */
+  /* ── SVG chart helpers ── */
+  function svgLine(w, h){
+    var d = trendSeries(), n = d.months.length;
+    var padL = 30, padR = 16, padT = 30, padB = 24;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var maxV = Math.max.apply(null, d.contracts.concat(d.deliveries).concat([d.goal]));
+    var yMax = Math.max(5, Math.ceil(maxV * 1.12 / 5) * 5);
+    var steps = Math.round(yMax / 5);
+    function X(i){ return padL + (n <= 1 ? pw / 2 : pw * i / (n - 1)); }
+    function Y(v){ return padT + ph * (1 - v / yMax); }
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="최근 6개월 계약 출고 추이 꺾은선 차트">';
+    for (var k = 0; k <= steps; k++){
+      var tv = k * 5, gy = Y(tv);
+      s += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--ch-grid)" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" font-size="10" font-weight="700" fill="var(--dk-muted)" text-anchor="end">' + tv + '</text>';
+    }
+    var gyv = Y(d.goal);
+    s += '<line x1="' + padL + '" y1="' + gyv.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gyv.toFixed(1) + '" stroke="var(--ch-3)" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (w - padR) + '" y="' + (gyv - 5).toFixed(1) + '" font-size="9.5" font-weight="800" fill="var(--ch-3)" text-anchor="end">목표 ' + d.goal + '대</text>';
+    d.months.forEach(function(m, i){ s += '<text x="' + X(i).toFixed(1) + '" y="' + (h - 6) + '" font-size="10.5" font-weight="700" fill="var(--dk-muted)" text-anchor="middle">' + esc(m) + '</text>'; });
+    function path(vals){ return vals.map(function(v, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); }
+    s += '<path d="' + path(d.contracts) + ' L' + X(n - 1).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z" fill="var(--ch-1)" opacity="0.10"/>';
+    s += '<path d="' + path(d.contracts) + '" fill="none" stroke="var(--ch-1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="' + path(d.deliveries) + '" fill="none" stroke="var(--ch-2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    d.contracts.forEach(function(v, i){
+      var cx = X(i), cy = Y(v);
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (i === n - 1 ? 5 : 3.8) + '" fill="var(--ch-1)" stroke="var(--dk-bg)" stroke-width="1.5"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" font-size="10.5" font-weight="800" fill="var(--dk-ink-2)" text-anchor="middle">' + v + '</text>';
+    });
+    d.deliveries.forEach(function(v, i){
+      var cx = X(i), cy = Y(v);
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (i === n - 1 ? 5 : 3.8) + '" fill="var(--ch-2)" stroke="var(--dk-bg)" stroke-width="1.5"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 16).toFixed(1) + '" font-size="10.5" font-weight="800" fill="var(--ch-2)" text-anchor="middle">' + v + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function svgGroupBars(w, h, groups, series){
+    var padL = 26, padR = 10, padT = 26, padB = 30;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var maxV = 1;
+    groups.forEach(function(g){ series.forEach(function(sr){ maxV = Math.max(maxV, g[sr.k] || 0); }); });
+    var yMax = Math.max(4, Math.ceil(maxV * 1.15 / 4) * 4);
+    var tick = yMax / 4;
+    function Y(v){ return padT + ph * (1 - v / yMax); }
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="팀별 계약 해약 출고 막대 차트">';
+    for (var k = 0; k <= 4; k++){
+      var tv = k * tick, gy = Y(tv);
+      s += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--ch-grid)" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" font-size="10" font-weight="700" fill="var(--dk-muted)" text-anchor="end">' + Math.round(tv) + '</text>';
+    }
+    var gw = pw / Math.max(1, groups.length);
+    groups.forEach(function(g, gi){
+      var cx = padL + gw * (gi + 0.5);
+      var bw = Math.min(30, Math.max(12, (gw * 0.7) / series.length - 5));
+      var gap = 5, totalW = series.length * bw + (series.length - 1) * gap;
+      series.forEach(function(sr, si){
+        var v = g[sr.k] || 0;
+        var bx = cx - totalW / 2 + si * (bw + gap);
+        var base = Y(0), bh = Math.max(2, base - Y(v));
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + sr.color + '"/>';
+        s += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (base - bh - 5).toFixed(1) + '" font-size="10.5" font-weight="800" fill="var(--dk-ink-2)" text-anchor="middle">' + v + '</text>';
+      });
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" font-size="12" font-weight="800" fill="var(--dk-strong)" text-anchor="middle">' + esc(g.name) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function svgDonut(w, h, segs, big, small){
+    var cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 4;
+    var sw = Math.max(12, r * 0.34), rr = r - sw / 2;
+    var total = 0; segs.forEach(function(x){ total += x.v; }); total = total || 1;
+    var C = 2 * Math.PI * rr, off = 0;
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="도넛 차트">';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(2) + '" fill="none" stroke="var(--ch-track)" stroke-width="' + sw.toFixed(2) + '"/>';
+    segs.forEach(function(sg){
+      var len = C * sg.v / total;
+      var dash = Math.max(0.5, len - 1.5);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(2) + '" fill="none" stroke="' + sg.color + '" stroke-width="' + sw.toFixed(2) + '" stroke-dasharray="' + dash.toFixed(2) + ' ' + (C - dash).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+      off += len;
+    });
+    s += '<text x="' + cx + '" y="' + (cy + r * 0.10).toFixed(1) + '" text-anchor="middle" font-size="' + (r * 0.34).toFixed(1) + '" font-weight="800" fill="var(--dk-strong)">' + esc(big) + '</text>';
+    s += '<text x="' + cx + '" y="' + (cy + r * 0.44).toFixed(1) + '" text-anchor="middle" font-size="' + (r * 0.18).toFixed(1) + '" font-weight="700" fill="var(--dk-muted)">' + esc(small) + '</text>';
+    return s + '</svg>';
+  }
+  function svgRatioRows(w, rows, opt){
+    opt = opt || {};
+    var rh = 38, top = 4, h = top + rows.length * rh;
+    var maxPct = 100; rows.forEach(function(r){ maxPct = Math.max(maxPct, r.pct); });
+    var scale = opt.scale || Math.ceil(maxPct / 10) * 10;
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(opt.aria || '누적 비율 바 차트') + '">';
+    rows.forEach(function(r, i){
+      var y = top + i * rh;
+      var col = r.color || (r.pct >= 100 ? 'var(--ch-2)' : r.pct < 70 ? 'var(--ch-6)' : 'var(--ch-1)');
+      s += '<text x="0" y="' + (y + 12) + '" font-size="11.5" font-weight="800" fill="var(--dk-ink-2)">' + esc(r.l) + '</text>';
+      s += '<text x="' + w + '" y="' + (y + 12) + '" font-size="11.5" font-weight="800" fill="' + col + '" text-anchor="end">' + Math.round(r.pct) + '%<tspan font-size="9.5" font-weight="700" fill="var(--dk-muted)"> ' + esc(r.sub) + '</tspan></text>';
+      s += '<rect x="0" y="' + (y + 19) + '" width="' + w + '" height="9" rx="4.5" fill="var(--ch-track)"/>';
+      var fw = Math.max(3, Math.min(1, r.pct / scale) * w);
+      s += '<rect x="0" y="' + (y + 19) + '" width="' + fw.toFixed(1) + '" height="9" rx="4.5" fill="' + col + '"/>';
+      if (opt.tick){
+        var tx = (100 / scale) * w;
+        s += '<line x1="' + tx.toFixed(1) + '" y1="' + (y + 15) + '" x2="' + tx.toFixed(1) + '" y2="' + (y + 32) + '" stroke="var(--dk-strong)" stroke-width="1.8"/>';
+      }
+    });
+    return s + '</svg>';
+  }
+  function svgHBars(w, rows){
+    var rh = 50, h = rows.length * rh + 2;
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="지점원별 계약 달성률 가로 막대 차트">';
+    rows.forEach(function(r, i){
+      var y = i * rh, pct = r.prog;
+      var col = pct >= 100 ? 'var(--ch-2)' : pct < 70 ? 'var(--ch-6)' : 'var(--ch-1)';
+      s += '<text x="0" y="' + (y + 14) + '" font-size="12.5" font-weight="800" fill="var(--dk-strong)">' + (i + 1) + '위 · ' + esc(r.m.name) + '</text>';
+      s += '<text x="' + w + '" y="' + (y + 14) + '" font-size="14" font-weight="800" fill="' + col + '" text-anchor="end">' + Math.round(pct) + '%</text>';
+      s += '<rect x="0" y="' + (y + 22) + '" width="' + w + '" height="7" rx="3.5" fill="var(--ch-track)"/>';
+      s += '<rect x="0" y="' + (y + 22) + '" width="' + (Math.max(3, Math.min(100, pct)) / 100 * w).toFixed(1) + '" height="7" rx="3.5" fill="' + col + '"/>';
+      s += '<text x="0" y="' + (y + 44) + '" font-size="10" font-weight="650" fill="var(--dk-muted)">계약 ' + r.m.c + '/' + r.m.cg + ' · 출고 ' + r.m.d + '/' + r.m.dg + ' · 시승 전환 ' + r.conv.toFixed(1) + '%</text>';
+    });
+    return s + '</svg>';
+  }
+  function svgBullet(w, rows){
+    var rh = 44, h = rows.length * rh + 2;
+    var bx = 54, bw = Math.max(60, w - bx - 76);
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="고객 품질 목표 대비 게이지">';
+    rows.forEach(function(r, i){
+      var y = i * rh, ok = r.v >= r.t, col = ok ? 'var(--ch-2)' : 'var(--ch-6)';
+      s += '<text x="0" y="' + (y + 20) + '" font-size="11.5" font-weight="800" fill="var(--dk-ink-2)">' + esc(r.l) + '</text>';
+      s += '<rect x="' + bx + '" y="' + (y + 11) + '" width="' + bw + '" height="11" rx="5.5" fill="var(--ch-track)"/>';
+      s += '<rect x="' + bx + '" y="' + (y + 11) + '" width="' + (Math.max(3, Math.min(100, r.v)) / 100 * bw).toFixed(1) + '" height="11" rx="5.5" fill="' + col + '"/>';
+      var tx = bx + Math.min(100, r.t) / 100 * bw;
+      s += '<line x1="' + tx.toFixed(1) + '" y1="' + (y + 6) + '" x2="' + tx.toFixed(1) + '" y2="' + (y + 27) + '" stroke="var(--dk-strong)" stroke-width="2"/>';
+      s += '<text x="' + w + '" y="' + (y + 20) + '" font-size="11.5" font-weight="800" fill="var(--dk-strong)" text-anchor="end">' + esc(r.txt) + '</text>';
+      s += '<text x="' + bx + '" y="' + (y + 39) + '" font-size="9.5" font-weight="700" fill="var(--dk-muted)">목표 ' + r.t + ' · ' + (r.d >= 0 ? '+' : '−') + Math.abs(Math.round(r.d)) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function svgRank(w, rows, usName){
+    var rh = 40, h = rows.length * rh + 4;
+    var maxS = 0; rows.forEach(function(r){ maxS = Math.max(maxS, r.score); }); maxS = maxS || 1;
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="전 지점 순위 비교 보드">';
+    rows.forEach(function(r, i){
+      var y = 2 + i * rh;
+      if (r.us) s += '<rect x="0" y="' + (y + 1) + '" width="' + w + '" height="' + (rh - 4) + '" rx="11" fill="var(--dk-us-bg)" stroke="var(--dk-us-b)" stroke-width="1"/>';
+      var nm = r.us ? usName + ' · 우리 지점' : r.name;
+      var rankCol = i === 0 ? 'var(--ch-3)' : 'var(--dk-muted)';
+      s += '<text x="12" y="' + (y + 16) + '" font-size="11.5" font-weight="800" fill="' + rankCol + '" text-anchor="middle">' + (i + 1) + '</text>';
+      s += '<text x="26" y="' + (y + 16) + '" font-size="11.5" font-weight="800" fill="' + (r.us ? 'var(--dk-accent)' : 'var(--dk-strong)') + '">' + esc(nm) + '</text>';
+      s += '<text x="' + (w - 6) + '" y="' + (y + 16) + '" font-size="12" font-weight="800" fill="' + (r.us ? 'var(--dk-accent)' : 'var(--dk-ink-2)') + '" text-anchor="end">' + r.score.toFixed(1) + '</text>';
+      s += '<rect x="26" y="' + (y + 22) + '" width="' + (w - 32) + '" height="7" rx="3.5" fill="var(--ch-track)"/>';
+      s += '<rect x="26" y="' + (y + 22) + '" width="' + (Math.max(0.08, r.score / maxS) * (w - 32)).toFixed(1) + '" height="7" rx="3.5" fill="' + (r.us ? 'var(--ch-1)' : 'var(--dk-muted)') + '"/>';
+    });
+    return s + '</svg>';
+  }
+  function svgWaterfall(w, h, arr){
+    var padL = 24, padR = 8, padT = 24, padB = 26;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var run = 0, maxV = 0, tops = [];
+    arr.forEach(function(a){
+      var t, end;
+      if (a.type === 'total'){ t = { a:0, b:a.v }; run = a.v; end = a.v; maxV = Math.max(maxV, a.v); }
+      else if (a.type === 'up'){ t = { a:run, b:run + a.v }; run += a.v; end = run; maxV = Math.max(maxV, run); }
+      else { t = { a:run - a.v, b:run }; run -= a.v; end = run; }
+      t.end = end; tops.push(t);
+    });
+    var yMax = Math.max(4, Math.ceil((maxV + 0.5) / 4) * 4);
+    var step = yMax / 4;
+    function Y(v){ return padT + ph * (1 - v / yMax); }
+    var n = arr.length, slot = pw / n, bw = Math.min(40, Math.max(14, slot - 12));
+    var wide = w >= 420;
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="전월 대비 증감 워터폴 차트">';
+    for (var k = 0; k <= 4; k++){
+      var tv = k * step, gy = Y(tv);
+      s += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--ch-grid)" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>';
+      s += '<text x="' + (padL - 5) + '" y="' + (gy + 3.5).toFixed(1) + '" font-size="9.5" font-weight="700" fill="var(--dk-muted)" text-anchor="end">' + Math.round(tv) + '</text>';
+    }
+    arr.forEach(function(a, i){
+      var cx = padL + slot * (i + 0.5), tp = tops[i];
+      var y1 = Y(tp.b), y2 = Y(tp.a);
+      var col = a.type === 'total' ? 'var(--ch-1)' : a.type === 'up' ? 'var(--ch-2)' : 'var(--ch-6)';
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + Math.min(y1, y2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, Math.abs(y2 - y1)).toFixed(1) + '" rx="4" fill="' + col + '"/>';
+      var lb = a.type === 'total' ? String(a.v) : (a.type === 'up' ? '+' : '−') + a.v;
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (Math.min(y1, y2) - 5).toFixed(1) + '" font-size="10" font-weight="800" fill="' + (a.type === 'total' ? 'var(--dk-strong)' : col) + '" text-anchor="middle">' + lb + '</text>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" font-size="' + (wide ? 10 : 9) + '" font-weight="700" fill="var(--dk-muted)" text-anchor="middle">' + esc(wide ? a.l : a.s) + '</text>';
+      if (i < n - 1){
+        var ly = Y(tp.end), nx = padL + slot * (i + 1.5);
+        s += '<line x1="' + (cx + bw / 2).toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + (nx - bw / 2).toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="var(--ch-axis)" stroke-width="1" stroke-dasharray="3 3"/>';
+      }
+    });
+    return s + '</svg>';
+  }
+  function donutSegsOf(arr){
+    var pal = ['var(--ch-1)','var(--ch-2)','var(--ch-3)','var(--ch-4)','var(--ch-5)','var(--dk-muted)'];
+    return arr.map(function(x, i){ return { v:x.c, color:pal[i % pal.length] }; });
+  }
+  function hydrateCharts(){
+    if (!deck || deck.hidden) return;
+    var nodes = deck.querySelectorAll('#deckStage [data-chart]');
+    Array.prototype.forEach.call(nodes, function(el){
+      var kind = el.getAttribute('data-chart');
+      var w = Math.floor(el.clientWidth || 0);
+      if (w < 40){ w = Math.max(260, Math.floor((deck.clientWidth || 360) - 60)); }
+      var h = parseInt(el.getAttribute('data-h') || '0', 10) || 200;
+      var out = '';
+      try {
+        if (kind === 'line') out = svgLine(w, h);
+        else if (kind === 'bars') out = svgGroupBars(w, h, teamGroups(), [{ k:'c', color:'var(--ch-1)' }, { k:'x', color:'var(--ch-6)' }, { k:'d', color:'var(--ch-2)' }]);
+        else if (kind === 'goal') out = svgRatioRows(w, goalRows(), { tick:true, aria:'목표 달성률 누적 비율 바' });
+        else if (kind === 'funnel') out = svgRatioRows(w, funnelRows(), { scale:100, tick:false, aria:'전환 퍼널 누적 비율 바' });
+        else if (kind === 'team') out = svgHBars(w, teamStaffRows());
+        else if (kind === 'donutModels') out = svgDonut(w, h, donutSegsOf(CH.mixModels), DATA.kpi.contracts + '대', '계약');
+        else if (kind === 'donutInflow') out = svgDonut(w, h, donutSegsOf(CH.mixInflow), DATA.kpi.leads + '건', '유입');
+        else if (kind === 'bullet') out = svgBullet(w, qualityRows());
+        else if (kind === 'rank') out = svgRank(w, branchScores(), deckCover.branch);
+        else if (kind === 'waterfall') out = svgWaterfall(w, h, waterfallData(el.getAttribute('data-series')));
+      } catch(e){ out = ''; }
+      el.innerHTML = out;
+    });
+  }
+  var deckRsz = null;
+  window.addEventListener('resize', function(){
+    if (!deck || deck.hidden) return;
+    clearTimeout(deckRsz);
+    deckRsz = setTimeout(hydrateCharts, 160);
+  });
+
+  /* ── 슬라이드 빌더 (12장 카탈로그) ── */
+  function kc(label, val, cls, sub, emph){
+    return '<div class="dk-card' + (emph ? ' emph' : '') + '"><div class="dk-lbl">' + label + '</div><div class="dk-val ' + (cls || '') + '">' + val + '</div><div class="dk-sub">' + sub + '</div></div>';
+  }
+  function sCover(c){
+    var tone = deckMode === 'division' ? '월간 사업부 회의용 · DIVISION BRIEF' : '지점장 회의용 · BRANCH MEETING';
     var cvWeight = deckCover.title.replace(/[^\x00-\xff]/g, 'xx').length;
     var cvTitleCls = 'sl-cover-title' + (cvWeight > 18 ? ' long' : '');
-    var s1 = '<div class="sl sl-cover">'
+    return '<div class="sl sl-cover">'
       + '<div class="sl-cover-bg" aria-hidden="true"></div>'
-      + '<div class="sl-eyebrow">' + esc(deckCover.branch) + ' · MONTHLY BRIEF</div>'
+      + '<div class="sl-eyebrow">' + esc(deckCover.branch) + ' · ' + tone + '</div>'
       + '<div class="' + cvTitleCls + '">' + esc(deckCover.title) + '</div>'
       + '<div class="sl-cover-lead">' + esc(deckCover.lead) + '</div>'
       + (deckCover.notes ? '<p class="sl-cover-notes">' + esc(deckCover.notes) + '</p>' : '')
-      + '<div class="sl-cover-meta"><span>2026. 12. 31</span><span>샘플 데이터</span><span>전 지점 종합 ' + usRank + '위 · ' + us.score.toFixed(1) + '점</span></div>'
+      + '<div class="sl-cover-meta"><span>' + MODE_LABEL[deckMode] + '</span><span>2026. 12. 31</span><span>샘플 데이터</span><span>전 지점 종합 ' + c.usRank + '위 · ' + c.us.score.toFixed(1) + '점</span></div>'
       + '</div>';
-
-    /* ② 핵심 KPI 4대 지표 */
-    function kc(label, val, cls, sub){
-      return '<div class="dk-card"><div class="dk-lbl">' + label + '</div><div class="dk-val ' + (cls || '') + '">' + val + '</div><div class="dk-sub">' + sub + '</div></div>';
-    }
+  }
+  function sKpi(c){
+    var g = c.g, K = c.K, fr = c.fr, Q = c.Q, us = c.us, usRank = c.usRank;
     var convDiff = round1(K.conv - g.conv);
     var cPct = pctOf(K.contracts, g.contract), dPct = pctOf(K.deliveries, g.delivery), pPct = pctOf(K.pipeline.total, g.pipeline);
-    var s2 = '<div class="sl">'
-      + '<div class="sl-head"><div class="sl-eyebrow">KEY METRICS</div><h2 class="sl-h">핵심 KPI 4대 지표</h2><p class="sl-sub">2026년 12월 스냅샷 · 목표 대비 달성률</p></div>'
+    var div = deckMode === 'division';
+    var sub = div ? '월간 사업부 회의용 · 목표 대비 달성률 · 전 지점 순위' : '지점장 회의용 · 이번 주 실행 지표 · 남은 목표';
+    var ready = 0; DATA.fleet.forEach(function(f){ if (f.status === 'ready') ready++; });
+    var footB = '<p class="kpi-foot"><b>남은 목표</b> 계약 ' + Math.max(0, g.contract - K.contracts) + '대 · 출고 ' + Math.max(0, g.delivery - K.deliveries) + '대 · 파이프라인 ' + Math.max(0, g.pipeline - K.pipeline.total) + '건 <b>· 실행 포인트</b> 시승 가능 ' + ready + '대 · 결재 대기 ' + pendingApprs().length + '건</p>';
+    var footD = '<p class="sl-sub">한 줄 요약 — 계약 ' + fr.c + '위 · 전환 ' + fr.v + '위 · 출고 ' + fr.d + '위 · 종합 ' + usRank + '위(' + us.score.toFixed(1) + '점) · 목표 달성률 계약 ' + Math.round(cPct) + '% · 출고 ' + Math.round(dPct) + '%</p>';
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">KEY METRICS · ' + (div ? 'DIVISION' : 'BRANCH') + '</div><h2 class="sl-h">핵심 KPI 4대 지표</h2><p class="sl-sub">' + sub + ' · 2026년 12월 스냅샷</p></div>'
       + '<div class="dk-grid four">'
-      + kc('리드→시승 전환율', '+' + K.conv.toFixed(1) + '<small>%</small>', convDiff >= 0 ? 'good' : 'bad', '목표 ' + fmt1(g.conv) + '% 대비 <b>' + (convDiff >= 0 ? '+' : '') + convDiff.toFixed(1) + 'pt</b> · 전 지점 ' + fr.v + '위')
-      + kc('월간 계약 대수', K.contracts + '<small> / ' + g.contract + '대</small>', cPct >= 100 ? 'good' : cPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(cPct) + '%</b> · 전 지점 ' + fr.c + '위')
-      + kc('월간 출고 대수', K.deliveries + '<small> / ' + g.delivery + '대</small>', dPct >= 100 ? 'good' : dPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(dPct) + '%</b> · 전 지점 ' + fr.d + '위')
-      + kc('가망고객 파이프라인', K.pipeline.total + '<small> / ' + g.pipeline + '건</small>', pPct >= 100 ? 'good' : pPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(pPct) + '%</b> · 핫리드 ' + K.pipeline.hot + ' · 시승대기 ' + K.pipeline.wait + ' · 계약진행 ' + K.pipeline.prog)
+      + kc('리드→시승 전환율', '+' + K.conv.toFixed(1) + '<small>%</small>', convDiff >= 0 ? 'good' : 'bad', '목표 ' + fmt1(g.conv) + '% 대비 <b>' + (convDiff >= 0 ? '+' : '') + convDiff.toFixed(1) + 'pt</b> · 전 지점 ' + fr.v + '위', div)
+      + kc('월간 계약 대수', K.contracts + '<small> / ' + g.contract + '대</small>', cPct >= 100 ? 'good' : cPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(cPct) + '%</b> · 전 지점 ' + fr.c + '위', !div)
+      + kc('월간 출고 대수', K.deliveries + '<small> / ' + g.delivery + '대</small>', dPct >= 100 ? 'good' : dPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(dPct) + '%</b> · 전 지점 ' + fr.d + '위', !div)
+      + kc('가망고객 파이프라인', K.pipeline.total + '<small> / ' + g.pipeline + '건</small>', pPct >= 100 ? 'good' : pPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(pPct) + '%</b> · 핫리드 ' + K.pipeline.hot + ' · 시승대기 ' + K.pipeline.wait + ' · 계약진행 ' + K.pipeline.prog, false)
       + '</div>'
-      + '<p class="sl-sub">한 줄 요약 — 계약 ' + fr.c + '위 · 전환 ' + fr.v + '위 · 출고 ' + fr.d + '위, 종합 ' + usRank + '위(' + us.score.toFixed(1) + '점)</p>'
+      + (div ? footD : footB)
       + '<p class="sl-qsum"><b>고객 품질</b> CR ' + Q.cr.val + ' · NPS ' + Q.nps.val + ' · 미스터리 ' + Q.mystery.grade + ' <span>(' + Q.mystery.score + '점)</span></p>'
       + '</div>';
-
-    /* ③ 지점원별 목표 달성률 TOP */
-    var trows = DATA.team.map(function(m){
-      var prog = pctOf(m.c, m.cg), conv = pctOf(m.drives, m.leads);
-      return { m:m, prog:prog, conv:conv };
-    }).sort(function(a,b){ return b.prog - a.prog; });
-    var s3 = '<div class="sl">'
-      + '<div class="sl-head"><div class="sl-eyebrow">BRANCH STAFF</div><h2 class="sl-h">지점원별 목표 달성률 TOP</h2><p class="sl-sub">계약 달성률 기준 · 시승 전환율 목표 ' + fmt1(g.conv) + '%</p></div>'
-      + '<div class="dk-rows">' + trows.map(function(r, i){
-          var m = r.m, cls = r.prog >= 100 ? 'good' : r.prog < 70 ? 'bad' : 'mid';
-          return '<div class="dk-row' + (i === 0 ? ' top1' : '') + '">'
-            + '<span class="dk-av" aria-hidden="true">' + esc(m.id) + '</span>'
-            + '<span class="dk-nm"><b>' + (i+1) + '위 · ' + esc(m.name) + '</b><small>계약 ' + m.c + '/' + m.cg + ' · 출고 ' + m.d + '/' + m.dg + ' · 시승 ' + r.conv.toFixed(1) + '%</small></span>'
-            + '<span class="dk-pct ' + cls + '">' + Math.round(r.prog) + '%</span>'
-            + '<span class="dk-bar"><i style="width:' + Math.min(100, r.prog).toFixed(1) + '%"></i></span>'
-            + '</div>';
-        }).join('') + '</div>'
+  }
+  function sTrend(){
+    var d = trendSeries();
+    var sumC = 0, sumD = 0;
+    d.contracts.forEach(function(v){ sumC += v; });
+    d.deliveries.forEach(function(v){ sumD += v; });
+    var n = d.contracts.length;
+    var lastC = d.contracts[n - 1], prevC = d.contracts[n - 2], lastD = d.deliveries[n - 1], prevD = d.deliveries[n - 2];
+    function sgn(x){ return (x >= 0 ? '+' : '−') + Math.abs(x); }
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">6-MONTH TREND</div><h2 class="sl-h">월간 계약·출고 추이</h2><p class="sl-sub">최근 6개월 · 2026.07–12 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-card"><div class="ch-h"><b>계약 · 출고 대수 (대)</b><span>점선 = 계약 목표 ' + d.goal + '대</span></div>'
+      + '<div class="ch-canvas" data-chart="line" data-h="' + (window.innerWidth < 520 ? 200 : 240) + '"></div>'
+      + '<div class="ch-legend"><span class="ch-lg"><i style="background:var(--ch-1)"></i>계약</span><span class="ch-lg"><i style="background:var(--ch-2)"></i>출고</span><span class="ch-lg"><i style="background:var(--ch-3)"></i>목표</span></div></div>'
+      + '<p class="sl-sub">12월 계약 <b>' + lastC + '대</b>(전월 ' + sgn(lastC - prevC) + ') · 출고 <b>' + lastD + '대</b>(전월 ' + sgn(lastD - prevD) + ') · 6개월 평균 계약 ' + fmt1(sumC / n) + '대 · 출고 ' + fmt1(sumD / n) + '대</p>'
       + '</div>';
-
-    /* ④ 시승차 · 결재 · 서비스 현황 */
-    var fcnt = { ready:0, drive:0, check:0 }; DATA.fleet.forEach(function(c){ if (fcnt[c.status] !== undefined) fcnt[c.status]++; });
+  }
+  function sTarget(c){
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">TARGET &amp; FUNNEL</div><h2 class="sl-h">목표 달성률 &amp; 전환 퍼널</h2><p class="sl-sub">누적 비율 바 — 목표 100% 대비 달성률과 단계별 전환율 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-grid2 two">'
+      +  '<div class="ch-card"><div class="ch-h"><b>목표 달성률</b><span>▎= 목표 100%</span></div><div class="ch-canvas" data-chart="goal"></div></div>'
+      +  '<div class="ch-card"><div class="ch-h"><b>계약→출고 전환 퍼널</b><span>단계별 전환율</span></div><div class="ch-canvas" data-chart="funnel"></div></div>'
+      + '</div>'
+      + '<p class="sl-sub">리드 ' + c.K.leads + ' → 시승 ' + c.K.drives + ' → 계약 ' + c.K.contracts + ' → 출고 ' + c.K.deliveries + ' · 계약→출고 전환율 <b>' + fmt1(pctOf(c.K.deliveries, c.K.contracts)) + '%</b></p>'
+      + '</div>';
+  }
+  function sTeams(){
+    var gr = teamGroups();
+    var line = gr.map(function(t){ return t.name + ' 계약 ' + t.c + ' · 해약 ' + t.x + ' · 출고 ' + t.d; }).join(' / ');
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">TEAM PERFORMANCE</div><h2 class="sl-h">팀별 계약·해약·출고 비교</h2><p class="sl-sub">' + (deckMode === 'division' ? '월간 사업부 회의용' : '지점장 회의용') + ' · 묶은 세로 막대 차트 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-card"><div class="ch-h"><b>팀별 실적 (대)</b><span>' + gr.length + '개 팀 · 샘플 데이터</span></div>'
+      + '<div class="ch-canvas" data-chart="bars" data-h="' + (window.innerWidth < 520 ? 210 : 250) + '"></div>'
+      + '<div class="ch-legend"><span class="ch-lg"><i style="background:var(--ch-1)"></i>계약</span><span class="ch-lg"><i style="background:var(--ch-6)"></i>해약</span><span class="ch-lg"><i style="background:var(--ch-2)"></i>출고</span></div></div>'
+      + '<p class="sl-sub">' + esc(line) + '</p>'
+      + '</div>';
+  }
+  function sTeam(c){
+    var n = DATA.team.length;
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">BRANCH STAFF</div><h2 class="sl-h">지점원별 목표 달성률 TOP</h2><p class="sl-sub">계약 달성률 기준 · 가로 막대 차트 · 시승 전환율 목표 ' + fmt1(c.g.conv) + '%</p></div>'
+      + '<div class="ch-card"><div class="ch-h"><b>계약 달성률</b><span>' + n + '명 · 샘플</span></div>'
+      + '<div class="ch-canvas" data-chart="team"></div></div>'
+      + '</div>';
+  }
+  function sMix(c){
+    var ms = CH.mixModels, is = CH.mixInflow;
+    var totM = 0, totI = 0; ms.forEach(function(x){ totM += x.c; }); is.forEach(function(x){ totI += x.c; });
+    var pal = ['var(--ch-1)','var(--ch-2)','var(--ch-3)','var(--ch-4)','var(--ch-5)','var(--dk-muted)'];
+    function legend(arr, tot){
+      return '<ul class="ch-dl">' + arr.map(function(x, i){
+        return '<li><i style="background:' + pal[i % pal.length] + '"></i><span>' + esc(x.l) + '</span><em>' + x.c + '</em><b>' + Math.round(x.c / tot * 100) + '%</b></li>';
+      }).join('') + '</ul>';
+    }
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">MIX &amp; SOURCE</div><h2 class="sl-h">차종·유입 경로 비중</h2><p class="sl-sub">도넛 차트 — 12월 계약 차종 구성 · 리드 유입 경로 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-grid2 two">'
+      +  '<div class="ch-card"><div class="ch-h"><b>차종별 계약 비중</b><span>' + c.K.contracts + '대</span></div>'
+      +   '<div class="ch-donut-wrap"><div class="ch-canvas ch-donut" data-chart="donutModels" data-h="132"></div>' + legend(ms, totM) + '</div></div>'
+      +  '<div class="ch-card"><div class="ch-h"><b>유입 경로 비중</b><span>리드 ' + c.K.leads + '건</span></div>'
+      +   '<div class="ch-donut-wrap"><div class="ch-canvas ch-donut" data-chart="donutInflow" data-h="132"></div>' + legend(is, totI) + '</div></div>'
+      + '</div>'
+      + '<p class="sl-sub">차종·유입 구성은 샘플 데이터이며 실데이터 연결 시 그대로 바인딩됩니다 · 총 ' + totM + '대 / ' + totI + '건 기준</p>'
+      + '</div>';
+  }
+  function sQuality(c){
+    var Q = c.Q, cr = Q.cr, nps = Q.nps, my = Q.mystery;
+    function delta(v, t){ var d = Math.round(v - t); return (d >= 0 ? '+' : '−') + Math.abs(d); }
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">CUSTOMER QUALITY</div><h2 class="sl-h">고객 품질 — CR · NPS · 미스터리 쇼퍼</h2><p class="sl-sub">목표 대비 게이지 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="dk-grid three">'
+      +  '<div class="dk-card"><div class="dk-lbl">CR (고객만족도)</div><div class="dk-val ' + (cr.val >= cr.target ? 'good' : 'bad') + '">' + cr.val + '<small>점</small></div><div class="dk-sub">목표 ' + cr.target + ' 대비 <b>' + delta(cr.val, cr.target) + '</b></div></div>'
+      +  '<div class="dk-card"><div class="dk-lbl">NPS (추천지수)</div><div class="dk-val ' + (nps.val >= nps.target ? 'good' : 'bad') + '">' + nps.val + '<small>점</small></div><div class="dk-sub">목표 ' + nps.target + ' 대비 <b>' + delta(nps.val, nps.target) + '</b></div></div>'
+      +  '<div class="dk-card"><div class="dk-lbl">미스터리 쇼퍼</div><div class="dk-val ' + (my.score >= my.target ? 'good' : 'bad') + '">' + my.grade + '<small>등급 ' + my.score + '점</small></div><div class="dk-sub">목표 ' + my.target + ' 대비 <b>' + delta(my.score, my.target) + '</b></div></div>'
+      + '</div>'
+      + '<div class="ch-card"><div class="ch-h"><b>목표 대비 게이지</b><span>100점 만점 · ▎목표선</span></div><div class="ch-canvas" data-chart="bullet"></div></div>'
+      + '</div>';
+  }
+  function sRanking(c){
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">BRANCH RANKING</div><h2 class="sl-h">전 지점 순위 비교 보드</h2><p class="sl-sub">종합 달성률 = 계약 45% + 출고 35% + 리드→시승 20% · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-card"><div class="ch-h"><b>종합 점수</b><span>우리 지점 ' + c.usRank + '위 / ' + c.rows.length + '개 지점</span></div>'
+      + '<div class="ch-canvas" data-chart="rank"></div></div>'
+      + '<div class="rk-chips"><span>계약 <b>' + c.fr.c + '위</b></span><span>출고 <b>' + c.fr.d + '위</b></span><span>전환율 <b>' + c.fr.v + '위</b></span><span class="us">종합 <b>' + c.usRank + '위</b> · ' + c.us.score.toFixed(1) + '점</span></div>'
+      + '</div>';
+  }
+  function sOps(){
+    var fcnt = { ready:0, drive:0, check:0 }; DATA.fleet.forEach(function(x){ if (fcnt[x.status] !== undefined) fcnt[x.status]++; });
     var pend = pendingApprs();
     var sall = svcAll();
     var scnt = { confirmed:0, in:0, done:0 }; sall.forEach(function(s){ if (scnt[s.status] !== undefined) scnt[s.status]++; });
     var p1 = '<div class="dk-panel"><h4>시승차 현황 <em>' + DATA.fleet.length + '대 · 대기 ' + fcnt.ready + '</em></h4>'
-      + DATA.fleet.map(function(c){ var st = FLEET_ST[c.status]; return '<div class="dk-li"><b>' + esc(c.name) + '</b><span class="dk-st dk-st-' + c.status + '">' + st.label + ' · ' + esc(c.time) + '</span></div>'; }).join('') + '</div>';
+      + DATA.fleet.map(function(x){ var st = FLEET_ST[x.status]; return '<div class="dk-li"><b>' + esc(x.name) + '</b><span class="dk-st dk-st-' + x.status + '">' + st.label + ' · ' + esc(x.time) + '</span></div>'; }).join('') + '</div>';
     var p2 = '<div class="dk-panel"><h4>결재 · 승인 대기 <em>대기 ' + pend.length + '건</em></h4>'
       + (pend.length ? pend.map(function(a){ return '<div class="dk-li"><b>' + esc(a.title) + '</b><span>' + esc(a.delay) + '</span></div>'; }).join('')
                      : '<div class="dk-li"><b>모든 결재를 처리했습니다</b><span>대기 0건</span></div>')
       + '</div>';
     var p3 = '<div class="dk-panel"><h4>서비스센터 예약 <em>확정 ' + scnt.confirmed + ' · 입고 ' + scnt.in + ' · 완료 ' + scnt.done + '</em></h4>'
       + sall.slice(0, 4).map(function(s){ var st = SVC_ST[s.status] || SVC_ST.confirmed; return '<div class="dk-li"><b>' + esc(s.kind) + ' · ' + esc(s.car) + '</b><span>' + esc(s.when) + ' ' + st.label + '</span></div>'; }).join('') + '</div>';
-    var s4 = '<div class="sl">'
-      + '<div class="sl-head"><div class="sl-eyebrow">OPERATIONS</div><h2 class="sl-h">시승차 · 결재 · 서비스 현황</h2><p class="sl-sub">지점 운영 3대 축 · 샘플 데이터</p></div>'
+    var sub = deckMode === 'division' ? '월간 사업부 회의용 · 시승차 · 서비스 가동 · 결재 현황' : '지점장 회의용 · 결재/현안 · 시승차 · 서비스 현황';
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">OPERATIONS</div><h2 class="sl-h">시승차 · 결재 · 서비스 현황</h2><p class="sl-sub">' + sub + ' · 샘플 데이터</p></div>'
       + '<div class="dk-cols">' + p1 + p2 + p3 + '</div>'
       + '</div>';
-
-    /* ⑤ 전 지점 순위 & 익월 액션 플랜 */
-    var s5 = '<div class="sl">'
-      + '<div class="sl-head"><div class="sl-eyebrow">RANKING &amp; NEXT MONTH</div><h2 class="sl-h">전 지점 순위 &amp; 익월 액션 플랜</h2><p class="sl-sub">종합 달성률 = 계약 45% + 출고 35% + 리드→시승 20%</p></div>'
-      + '<div class="dk-two">'
-      +  '<div class="dk-rows">' + rows.map(function(r, i){
-           return '<div class="dk-rank-row' + (r.us ? ' us' : '') + '"><span class="no">' + (i+1) + '</span><b>' + esc(r.us ? deckCover.branch : r.name) + (r.us ? ' · 우리 지점' : '') + '</b><span class="pt">' + r.score.toFixed(1) + '</span></div>';
-         }).join('') + '</div>'
-      +  '<ul class="dk-plan">'
-      +   '<li><i>1</i><span><b>1월 목표 재설정</b> — 계약 ' + g.contract + '대 · 출고 ' + g.delivery + '대 · 전환율 ' + fmt1(g.conv) + '%+<small>12월 실적 ' + K.contracts + '/' + g.contract + ' · ' + K.deliveries + '/' + g.delivery + ' 기준</small></span></li>'
-      +   '<li><i>2</i><span><b>시승 회전율 극대화</b> — 대기 ' + fcnt.ready + '대 즉시 투입, 주말 시승 예약 선배정<small>시승중 ' + fcnt.drive + '대 · 점검·세차 ' + fcnt.check + '대</small></span></li>'
-      +   '<li><i>3</i><span><b>결재 지연 0건</b> — 당일 승인 원칙<small>현재 대기 ' + pend.length + '건 · 최대 2일 지연</small></span></li>'
-      +   '<li><i>4</i><span><b>서비스 슬롯 선확보</b> — PDI 주 2회, 출고 피크 대비<small>예약 현황 ' + sall.length + '건 · 확정 ' + scnt.confirmed + '건</small></span></li>'
-      +  '</ul>'
+  }
+  function sWaterfall(){
+    var kd = waterfallData('contract'), dd = waterfallData('delivery');
+    function chg(a){ var d = a[a.length - 1].v - a[0].v; return (d >= 0 ? '+' : '−') + Math.abs(d); }
+    var hh = window.innerWidth < 520 ? 166 : 220;
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">MONTH OVER MONTH</div><h2 class="sl-h">전월→당월 증감 요인</h2><p class="sl-sub">11월 → 12월 · 워터폴 차트 · <span class="dk-sample">샘플</span></p></div>'
+      + '<div class="ch-grid2 two">'
+      +  '<div class="ch-card"><div class="ch-h"><b>계약 대수</b><span>' + kd[0].v + ' → ' + kd[kd.length - 1].v + ' (' + chg(kd) + ')</span></div><div class="ch-canvas" data-chart="waterfall" data-series="contract" data-h="' + hh + '"></div></div>'
+      +  '<div class="ch-card"><div class="ch-h"><b>출고 대수</b><span>' + dd[0].v + ' → ' + dd[dd.length - 1].v + ' (' + chg(dd) + ')</span></div><div class="ch-canvas" data-chart="waterfall" data-series="delivery" data-h="' + hh + '"></div></div>'
       + '</div>'
+      + '<div class="ch-legend"><span class="ch-lg"><i style="background:var(--ch-2)"></i>증가 요인</span><span class="ch-lg"><i style="background:var(--ch-6)"></i>감소 요인</span><span class="ch-lg"><i style="background:var(--ch-1)"></i>월 실적</span></div>'
       + '</div>';
+  }
+  function sAction(c){
+    var g = c.g, K = c.K, fr = c.fr, Q = c.Q, us = c.us, usRank = c.usRank;
+    var fcnt = { ready:0, drive:0, check:0 }; DATA.fleet.forEach(function(x){ if (fcnt[x.status] !== undefined) fcnt[x.status]++; });
+    var pend = pendingApprs(), sall = svcAll();
+    var scnt = 0; sall.forEach(function(s){ if (s.status === 'confirmed') scnt++; });
+    var div = deckMode === 'division', items;
+    if (div){
+      items = [
+        ['1월 목표 재설정', '계약 ' + g.contract + '대 · 출고 ' + g.delivery + '대 · 전환율 ' + fmt1(g.conv) + '%+', '12월 실적 ' + K.contracts + '/' + g.contract + ' · ' + K.deliveries + '/' + g.delivery + ' 기준'],
+        ['전 지점 순위 진입', '종합 ' + usRank + '위(' + us.score.toFixed(1) + '점) → 1위 도전', '계약 ' + fr.c + '위 · 출고 ' + fr.d + '위 · 전환 ' + fr.v + '위'],
+        ['고객 품질 유지', 'CR ' + Q.cr.val + ' · NPS ' + Q.nps.val + ' · 미스터리 ' + Q.mystery.grade + '(' + Q.mystery.score + '점)', '목표 CR ' + Q.cr.target + ' · NPS ' + Q.nps.target + ' · 미스터리 ' + Q.mystery.target],
+        ['운영 리드타임 단축', '시승 대기 ' + fcnt.ready + '대 즉시 투입 · PDI 주 2회', '결재 대기 ' + pend.length + '건 · 서비스 예약확정 ' + scnt + '건']
+      ];
+    } else {
+      items = [
+        ['주간 목표 배분', '계약 ' + Math.ceil(g.contract / 4) + '대 · 출고 ' + Math.ceil(g.delivery / 4) + '대 / 주', '월 목표(계약 ' + g.contract + ' · 출고 ' + g.delivery + ')를 4주로 나눠 주간 목표로'],
+        ['시승 회전율 극대화', '대기 ' + fcnt.ready + '대 즉시 투입 · 주말 시승 예약 선배정', '시승중 ' + fcnt.drive + '대 · 점검·세차 ' + fcnt.check + '대'],
+        ['결재 지연 0건', '당일 승인 원칙', '현재 대기 ' + pend.length + '건'],
+        ['서비스 슬롯 선확보', 'PDI 주 2회 · 출고 피크 대비', '서비스 예약 ' + sall.length + '건 · 확정 ' + scnt + '건']
+      ];
+    }
+    var lis = items.map(function(it, i){ return '<li><i>' + (i + 1) + '</i><span><b>' + esc(it[0]) + '</b> — ' + esc(it[1]) + '<small>' + esc(it[2]) + '</small></span></li>'; }).join('');
+    return '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">' + (div ? 'NEXT MONTH STRATEGY' : 'NEXT WEEK ACTION') + '</div><h2 class="sl-h">' + (div ? '익월 목표 &amp; 전략' : '다음 주 액션 플랜') + '</h2><p class="sl-sub">' + (div ? '월간 사업부 회의용 · 1월 목표와 4대 전략' : '지점장 회의용 · 다음 주 바로 실행할 4가지') + ' · <span class="dk-sample">샘플</span></p></div>'
+      + '<ul class="dk-plan">' + lis + '</ul>'
+      + '</div>';
+  }
+  function buildBuiltin(id, c){
+    switch(id){
+      case 'cover': return sCover(c);
+      case 'kpi': return sKpi(c);
+      case 'trend': return sTrend(c);
+      case 'target': return sTarget(c);
+      case 'teams': return sTeams(c);
+      case 'team': return sTeam(c);
+      case 'mix': return sMix(c);
+      case 'quality': return sQuality(c);
+      case 'ranking': return sRanking(c);
+      case 'ops': return sOps(c);
+      case 'waterfall': return sWaterfall(c);
+      case 'action': return sAction(c);
+    }
+    return '<div class="sl"></div>';
+  }
 
-    var out = [s1, s2, s3, s4, s5];
-
+  function deckItems(){
+    var c = deckCtx(), out = [];
+    SLIDE_DEFS.forEach(function(d){ if (isSel(d.id)) out.push({ id:d.id, html:buildBuiltin(d.id, c) }); });
     /* ⑥ 지점장 커스텀 발표 안건 슬라이드 (#54836) */
     customSlides.forEach(function(cs, i){
-      var lines = (cs.lines || []).map(function(l, j){
-        return '<li><i>' + (j + 1) + '</i><span>' + esc(l) + '</span></li>';
-      }).join('');
-      out.push('<div class="sl sl-custom" data-custom-id="' + esc(cs.id) + '">'
+      if (!isSel(cs.id)) return;
+      var lines = (cs.lines || []).map(function(l, j){ return '<li><i>' + (j + 1) + '</i><span>' + esc(l) + '</span></li>'; }).join('');
+      out.push({ id:cs.id, html:'<div class="sl sl-custom" data-custom-id="' + esc(cs.id) + '">'
         + '<div class="sl-head"><div class="sl-eyebrow">CUSTOM AGENDA · ' + pad2(i + 1) + '</div>'
         + '<h2 class="sl-h">' + esc(cs.title) + '</h2>'
         + '<p class="sl-sub">지점장 추가 발표 안건 · ' + esc(deckCover.branch) + '</p></div>'
-        + '<ul class="dk-plan dk-agenda">' + lines + '</ul>'
-        + '</div>');
+        + '<ul class="dk-plan dk-agenda">' + lines + '</ul></div>' });
     });
-
     /* ⑦ 업로드 자료(이미지 · PDF) 슬라이드 (#54777/#54794) — 기기 밖으로 나가지 않음(ObjectURL) */
     uploadSlides.forEach(function(u){
+      if (!isSel(u.id)) return;
       var stage;
-      if (u.kind === 'image'){
-        stage = '<div class="sl-up-stage"><img class="sl-up-img" src="' + u.url + '" alt="' + esc(u.name) + '"></div>';
-      } else {
+      if (u.kind === 'image'){ stage = '<div class="sl-up-stage"><img class="sl-up-img" src="' + u.url + '" alt="' + esc(u.name) + '"></div>'; }
+      else {
         stage = '<div class="sl-up-stage sl-up-pdf"><iframe class="sl-up-frame" src="' + u.url + '" title="' + esc(u.name) + '"></iframe></div>'
               + '<p class="sl-up-note">PDF가 안 보이면 <a href="' + u.url + '" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></p>';
       }
-      out.push('<div class="sl sl-up" data-upload-id="' + esc(u.id) + '">'
+      out.push({ id:u.id, html:'<div class="sl sl-up" data-upload-id="' + esc(u.id) + '">'
         + '<div class="sl-up-bar"><span class="sl-up-name">📎 ' + esc(u.name) + '</span>'
         + '<button type="button" class="sl-up-del" data-up-remove="' + esc(u.id) + '" aria-label="이 자료 슬라이드 닫기">✕ 자료 닫기</button></div>'
-        + stage + '</div>');
+        + stage + '</div>' });
     });
     return out;
   }
+  function deckSlides(){ return deckItems().map(function(it){ return it.html; }); }
   function renderDeckSlide(){
-    var slides = deckSlides(), n = slides.length;
+    var items = deckItems(), n = items.length, stage = $('deckStage');
+    if (!n){
+      deckIdx = 0; deckCurId = null;
+      stage.innerHTML = '<div class="sl sl-empty"><div class="sl-head"><div class="sl-eyebrow">PRESENTATION BUILDER</div><h2 class="sl-h">선택된 슬라이드가 없어요</h2><p class="sl-sub">발표 구성을 열어 발표할 슬라이드를 1장 이상 체크해 주세요.</p></div><button type="button" class="deck-btn primary sl-empty-btn" id="deckEmptyOpen">☰ 발표 구성 열기</button></div>';
+      $('deckIdx').textContent = '0 / 0';
+      $('deckPrev').disabled = true; $('deckNext').disabled = true; $('deckDots').innerHTML = '';
+      var eo = $('deckEmptyOpen'); if (eo) eo.addEventListener('click', openBuilder);
+      return;
+    }
+    if (deckCurId){
+      var found = -1;
+      for (var i = 0; i < n; i++){ if (items[i].id === deckCurId){ found = i; break; } }
+      if (found >= 0) deckIdx = found; else deckCurId = null;
+    }
     if (deckIdx < 0) deckIdx = 0;
     if (deckIdx > n - 1) deckIdx = n - 1;
-    $('deckStage').innerHTML = slides[deckIdx];
+    deckCurId = items[deckIdx].id;
+    stage.innerHTML = items[deckIdx].html;
     $('deckIdx').textContent = (deckIdx + 1) + ' / ' + n;
     $('deckPrev').disabled = deckIdx === 0;
     $('deckNext').disabled = deckIdx === n - 1;
-    $('deckDots').innerHTML = n <= 9 ? slides.map(function(_, i){ return '<i' + (i === deckIdx ? ' class="on"' : '') + '></i>'; }).join('') : '';
-    $('deckStage').scrollTop = 0;
+    $('deckDots').innerHTML = n <= 12 ? items.map(function(_, i){ return '<i' + (i === deckIdx ? ' class="on"' : '') + '></i>'; }).join('') : '';
+    stage.scrollTop = 0;
+    var sl = stage.querySelector('.sl'); if (sl) sl.scrollTop = 0;
+    hydrateCharts();
   }
   function deckGo(d){
-    var n = deckSlides().length;
+    var n = deckItems().length;
     var next = Math.min(n - 1, Math.max(0, deckIdx + d));
     if (next === deckIdx) return;
-    deckIdx = next;
+    deckIdx = next; deckCurId = null;
     renderDeckSlide();
   }
   function openDeck(){
     deckLastFocus = document.activeElement;
-    deckIdx = 0;
-    renderDeckSlide();
+    deckIdx = 0; deckCurId = null;
     deck.hidden = false;
     document.body.classList.add('deck-open');
+    renderDeckSlide();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ deck.classList.add('on'); }); });
     try { $('deckClose').focus({ preventScroll: true }); }catch(e){}
   }
@@ -3106,8 +3752,8 @@ setTimeout(kill,1500);
     setTimeout(function(){ deck.hidden = true; }, 200);
     if (deckLastFocus && deckLastFocus.focus){ try { deckLastFocus.focus({ preventScroll: true }); }catch(e){} }
   }
-  $('deckOpen').addEventListener('click', openDeck);
-  if ($('deckGo')) $('deckGo').addEventListener('click', openDeck);
+  $('deckOpen').addEventListener('click', openBuilder);
+  if ($('deckGo')) $('deckGo').addEventListener('click', openBuilder);
   $('deckClose').addEventListener('click', closeDeck);
   $('deckPrev').addEventListener('click', function(){ deckGo(-1); });
   $('deckNext').addEventListener('click', function(){ deckGo(1); });
@@ -3127,6 +3773,107 @@ setTimeout(kill,1500);
     if (Math.abs(dx) < 55) return;                         /* 임계값 55px */
     deckGo(dx < 0 ? 1 : -1);
   }, { passive:true });
+
+  /* ── v10 · 발표 구성 시트 (2모드 세그먼트 · 체크박스 슬라이드 빌더) ── */
+  var buildModal = $('deckBuildModal');
+  function builderItems(){
+    var list = SLIDE_DEFS.map(function(d){
+      var nm = d.nm, ds = d.ds;
+      if (d.id === 'action') nm = deckMode === 'division' ? '익월 목표 & 전략' : '다음 주 액션 플랜';
+      if (d.id === 'ops') nm = deckMode === 'division' ? '시승차 · 서비스 가동 · 결재' : '결재 · 현안 · 시승차 · 서비스';
+      if (d.id === 'kpi') ds = deckMode === 'division' ? '목표 대비 달성률 · 전 지점 순위 중심' : '이번 주 실행 지표 · 남은 목표 중심';
+      return { id:d.id, nm:nm, ds:ds, tag:d.tag, kind:'builtin' };
+    });
+    customSlides.forEach(function(cs){ list.push({ id:cs.id, nm:cs.title, ds:cs.lines.join(' · '), tag:'커스텀 안건', kind:'custom' }); });
+    uploadSlides.forEach(function(u){ list.push({ id:u.id, nm:u.name, ds:(u.kind === 'pdf' ? 'PDF' : '이미지') + ' 자료 · 이 기기에서만', tag:'업로드', kind:'upload' }); });
+    return list;
+  }
+  function builderCount(){
+    var n = 0;
+    builderItems().forEach(function(it){ if (isSel(it.id)) n++; });
+    return n;
+  }
+  function syncBuilderCounts(){
+    var items = builderItems(), n = 0;
+    items.forEach(function(it){ if (isSel(it.id)) n++; });
+    var l1 = $('dbLabel'), l2 = $('dbCount'), st = $('dbStart'), all = $('dbAll'), bo = $('builderOpen');
+    if (l1) l1.textContent = '발표 구성 · ' + n + '장 선택';
+    if (l2) l2.textContent = n + '장 선택';
+    if (st){ st.textContent = '▶ ' + n + '장 발표 시작'; st.disabled = n === 0; }
+    if (all) all.textContent = (items.length && n === items.length) ? '전체 해제' : '전체 선택';
+    if (bo) bo.textContent = '☰ 발표 구성 · ' + n + '장';
+    Array.prototype.forEach.call(document.querySelectorAll('#dbList .db-item'), function(el){
+      var id = el.getAttribute('data-db-id');
+      el.classList.toggle('on', isSel(id));
+    });
+  }
+  function renderBuilder(){
+    var items = builderItems(), list = $('dbList');
+    if (list){
+      list.innerHTML = items.map(function(it, i){
+        var on = isSel(it.id);
+        return '<label class="db-item' + (on ? ' on' : '') + '" data-db-id="' + esc(it.id) + '">'
+          + '<input type="checkbox" class="db-chk" data-db-chk="' + esc(it.id) + '"' + (on ? ' checked' : '') + ' aria-label="' + esc(it.nm) + ' 슬라이드 포함">'
+          + '<span class="db-ix">' + pad2(i + 1) + '</span>'
+          + '<span class="db-tx"><b>' + esc(it.nm) + '</b><small>' + esc(it.ds) + '</small></span>'
+          + '<span class="db-tag' + (it.kind !== 'builtin' ? ' dyn' : '') + '">' + esc(it.tag) + '</span>'
+          + '</label>';
+      }).join('');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.db-mode-btn'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-dm') === deckMode ? 'true' : 'false');
+    });
+    syncBuilderCounts();
+  }
+  function openBuilder(){
+    renderBuilder();
+    if (buildModal && !buildModal.hidden && buildModal.classList.contains('on')) return;
+    openModal(buildModal);
+  }
+  function switchDeckMode(m){
+    m = m === 'division' ? 'division' : 'branch';
+    if (m === deckMode) return;
+    deckMode = m;
+    store(DECK_MODE_KEY, m);
+    cloudTouch();
+    applyDeckMode();
+    renderBuilder();
+    if (deck && !deck.hidden){ deckIdx = 0; deckCurId = null; renderDeckSlide(); }
+    toast(m === 'division' ? '월간 사업부 회의용으로 전환했어요 · 추천 8장' : '지점장 회의용으로 전환했어요 · 추천 6장');
+  }
+  $('dbClose').addEventListener('click', function(){ closeModal(buildModal); });
+  $('builderOpen').addEventListener('click', openBuilder);
+  $('dbList').addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var id = t.getAttribute('data-db-chk');
+    if (!id) return;
+    setSel(id, !!t.checked);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.db-mode-btn'), function(b){
+    b.addEventListener('click', function(){ switchDeckMode(b.getAttribute('data-dm')); });
+  });
+  $('dbAll').addEventListener('click', function(){
+    var items = builderItems();
+    var allOn = items.length > 0 && items.every(function(it){ return isSel(it.id); });
+    if (!deckSelBy[deckMode]) deckSelBy[deckMode] = {};
+    items.forEach(function(it){ deckSelBy[deckMode][it.id] = !allOn; });
+    saveDeckSel();
+    renderBuilder();
+    if (deck && !deck.hidden) renderDeckSlide();
+  });
+  $('dbRestore').addEventListener('click', function(){
+    deckSelBy[deckMode] = {};
+    saveDeckSel();
+    renderBuilder();
+    if (deck && !deck.hidden){ deckIdx = 0; deckCurId = null; renderDeckSlide(); }
+    toast(MODE_LABEL[deckMode] + ' 추천 구성을 복원했어요');
+  });
+  $('dbStart').addEventListener('click', function(){
+    if (!builderCount()){ toast('발표할 슬라이드를 1장 이상 선택해 주세요'); return; }
+    closeModal(buildModal);
+    openDeck();
+  });
 
   /* ── 회의실 발표 도구 — ＋ 발표 안건 · ✎ 표지 편집 · 📎 자료 올리기 · 📺 큰 화면 연결 ── */
   var agendaModal = $('agendaModal'), agErr = $('agErr');
@@ -3184,15 +3931,17 @@ setTimeout(kill,1500);
       showAgErr('발표 안건은 최대 12개까지 추가할 수 있어요 — 기존 안건을 삭제하고 추가해 주세요.', []);
       return;
     }
-    customSlides.push({ id:'c' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), title:title.slice(0, 60), lines:lines.map(function(l){ return l.slice(0, 120); }) });
+    var newAgId = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+    customSlides.push({ id:newAgId, title:title.slice(0, 60), lines:lines.map(function(l){ return l.slice(0, 120); }) });
     saveCustom();
     $('agTitle').value = ''; $('agBody').value = '';
     renderAgendaList();
     if (deck && !deck.hidden){
-      deckIdx = (deckSlides().length - customSlides.length - uploadSlides.length) + customSlides.length - 1;
+      deckCurId = newAgId;
       renderDeckSlide();
     }
-    toast('발표 안건을 추가했어요 · 발표 덱에 새 슬라이드로 반영');
+    renderBuilder();
+    toast('발표 안건을 추가했어요 · 발표 구성에 체크된 새 슬라이드로 합류');
   });
   $('agList').addEventListener('click', function(e){
     var btn = e.target && e.target.closest ? e.target.closest('[data-ag-del]') : null;
@@ -3201,12 +3950,9 @@ setTimeout(kill,1500);
     var before = customSlides.length;
     customSlides = customSlides.filter(function(c){ return c.id !== id; });
     if (customSlides.length === before) return;
-    saveCustom(); renderAgendaList();
-    if (deck && !deck.hidden){
-      var n = deckSlides().length;
-      if (deckIdx > n - 1) deckIdx = n - 1;
-      renderDeckSlide();
-    }
+    saveCustom(); renderAgendaList(); pruneSel();
+    if (deck && !deck.hidden){ deckCurId = null; renderDeckSlide(); }
+    renderBuilder();
     toast('발표 안건을 삭제했어요');
   });
 
@@ -3256,7 +4002,7 @@ setTimeout(kill,1500);
     store(COVER_KEY, JSON.stringify(deckCover));
     cloudTouch();
     closeModal(coverModal);
-    if (deck && !deck.hidden && deckIdx === 0) renderDeckSlide();
+    if (deck && !deck.hidden) renderDeckSlide();
     toast('표지를 저장했어요 · 발표 덱 표지에 반영했습니다');
   });
 
@@ -3265,20 +4011,22 @@ setTimeout(kill,1500);
   function handleDeckFiles(fileList){
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
-    var added = 0, skipped = 0;
+    var added = 0, skipped = 0, lastUpId = null;
     files.forEach(function(f){
       var isImg = /^image\//i.test(f.type || '') || /\.(png|jpe?g|gif|webp|bmp|svg|avif|heic|heif)$/i.test(f.name || '');
       var isPdf = (f.type === 'application/pdf') || /\.pdf$/i.test(f.name || '');
       if (!isImg && !isPdf){ skipped++; return; }
       var url;
       try { url = URL.createObjectURL(f); } catch(e){ skipped++; return; }
-      uploadSlides.push({ id:'u' + Date.now().toString(36) + (++uploadSeq), kind:isImg ? 'image' : 'pdf', name:f.name || (isImg ? '이미지' : 'PDF'), url:url });
+      var upId = 'u' + Date.now().toString(36) + (++uploadSeq);
+      uploadSlides.push({ id:upId, kind:isImg ? 'image' : 'pdf', name:f.name || (isImg ? '이미지' : 'PDF'), url:url });
+      lastUpId = upId;
       added++;
     });
     if (!added){ toast('이미지나 PDF 파일만 발표 슬라이드에 올릴 수 있어요'); return; }
-    var total = deckSlides().length;
-    deckIdx = total - added;
+    deckCurId = lastUpId;
     renderDeckSlide();
+    renderBuilder();
     toast('자료 ' + added + '개를 발표 슬라이드에 불러왔어요' + (skipped ? ' · ' + skipped + '개 제외' : ''));
   }
   $('uploadBtn').addEventListener('click', function(){ try{ deckFile.click(); }catch(e){} });
@@ -3293,8 +4041,10 @@ setTimeout(kill,1500);
     var u = uploadSlides[idx];
     try { URL.revokeObjectURL(u.url); } catch(e){}
     uploadSlides.splice(idx, 1);
-    var n = deckSlides().length;
-    if (n > 0){ if (deckIdx > n - 1) deckIdx = n - 1; renderDeckSlide(); }
+    pruneSel();
+    deckCurId = null;
+    renderDeckSlide();
+    renderBuilder();
     toast('자료를 닫았어요');
   }
   $('deckStage').addEventListener('click', function(e){
@@ -3916,6 +4666,8 @@ setTimeout(kill,1500);
       deckCover: deckCover,
       customSlides: customSlides,
       deckTheme: normDeckTheme(read(DECK_KEY)),
+      deckMode: deckMode,
+      deckSel: deckSelBy,
       theme: normTheme(read(THEME_KEY)),
       savedAt: new Date().toISOString()
     };
@@ -3944,6 +4696,18 @@ setTimeout(kill,1500);
       if (p.deckCover) { deckCover = sanitizeCover(p.deckCover); store(COVER_KEY, JSON.stringify(deckCover)); }
       if (Array.isArray(p.customSlides)) { customSlides = sanitizeCustom(p.customSlides); store(CUSTOM_KEY, JSON.stringify(customSlides)); }
       if (p.deckTheme) applyDeckTheme(p.deckTheme, true);
+      if (p.deckMode === 'branch' || p.deckMode === 'division'){ deckMode = p.deckMode; store(DECK_MODE_KEY, deckMode); }
+      if (p.deckSel && typeof p.deckSel === 'object'){
+        ['branch','division'].forEach(function(m){
+          if (p.deckSel[m] && typeof p.deckSel[m] === 'object'){
+            var so = {};
+            Object.keys(p.deckSel[m]).forEach(function(k){ if (p.deckSel[m][k] === true || p.deckSel[m][k] === false) so[k] = p.deckSel[m][k]; });
+            deckSelBy[m] = so;
+          }
+        });
+        store(DECK_SEL_KEY, JSON.stringify(deckSelBy));
+      }
+      applyDeckMode();
       if (p.theme) applyTheme(p.theme, true);
       if (p.dataMode === 'live' || p.dataMode === 'sample') setDataMode(p.dataMode, true);
       if (p.dataMode === 'live'){
@@ -4099,6 +4863,7 @@ setTimeout(kill,1500);
   var cloudRedirect = cloudHandleRedirect();
   applyTheme(read(THEME_KEY), false);
   applyDeckTheme(read(DECK_KEY), false);
+  applyDeckMode();
   if (dataMode === 'live') setDataMode('live', false);
   applyIdentity();
   renderAll();
