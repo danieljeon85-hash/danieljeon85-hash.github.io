@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec08" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec09" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -192,6 +192,13 @@ html[data-theme="classic"] .tab[aria-selected="true"]{background:var(--tabs-on);
 .btn-goal:hover{filter:brightness(.975)}
 .btn-goal:active{transform:scale(.97)}
 .btn-goal svg{width:14px;height:14px}
+/* ── 핵심 지표 섹션 헤더 1줄 압축 (#55557) ── */
+.sec-head.kpi-sechead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;min-height:36px;margin-bottom:8px;padding:2px 4px}
+.kpi-sechead .kpi-sec-title{display:flex;align-items:baseline;gap:7px;min-width:0}
+.sec-head.kpi-sechead h2{margin-top:0;font-size:17px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.2;white-space:nowrap}
+.kpi-sechead .kpi-sec-sub{font-size:11px;font-weight:600;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kpi-sechead .sec-tools{width:auto;flex:none;gap:0;flex-wrap:nowrap}
+.kpi-sechead .btn-goal{height:34px;min-height:34px;padding:0 12px;white-space:nowrap;flex:none}
 
 /* ── KPI 2×2 ─────────────────────────────────────────────── */
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1275,14 +1282,12 @@ setTimeout(kill,1500);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 6.1L21 9.7l-4.8 4.4 1.3 6.6L12 17.4l-5.5 3.3 1.3-6.6L3 9.7l6.6-.6z"/></svg>
       <span><b>한 줄 요약</b> 계약 1위 · 전환 2위 · 출고 3위 — 종합 2위(84.0점), 1위와 0.7pt 차. 남은 목표는 계약 4대 · 출고 6대.</span>
     </div>
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">OVERVIEW</div>
+    <div class="sec-head kpi-sechead" id="kpiSecHead">
+      <div class="kpi-sec-title">
         <h2>핵심 지표</h2>
-        <p class="sec-desc" id="kpiSecDesc">2026년 12월 스냅샷 · 모두 샘플 데이터입니다</p>
+        <span class="kpi-sec-sub" id="kpiSecDesc">2026.12 · 샘플</span>
       </div>
       <div class="sec-tools">
-        <span class="legend" aria-hidden="true"><span class="lg-up">▲ 초과</span><span class="lg-dn">▼ 미달</span></span>
         <button type="button" class="btn-goal" id="goalOpen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>
           <span>목표 설정</span>
@@ -3706,7 +3711,7 @@ setTimeout(kill,1500);
     var lbl = $('cloudModeLabel'); if (lbl) lbl.textContent = live ? '내 실데이터 (빈 템플릿)' : '샘플 데이터';
     var sp = document.querySelector('.sample-pill span'); if (sp) sp.textContent = live ? '실데이터 모드 · 내 실적으로 채우는 중' : '샘플 데이터 · 입사/연동 시 회사 조직도·실데이터 자동 반영';
     var hd = document.querySelector('.hero-date'); if (hd) hd.textContent = live ? 'DEC 2026 · LIVE DATA' : 'DEC 2026 · SAMPLE EDITION';
-    var kd = $('kpiSecDesc'); if (kd) kd.textContent = live ? '2026년 12월 스냅샷 · 내 실데이터 (빈 템플릿에서 시작 — 실적을 채워 넣으세요)' : '2026년 12월 스냅샷 · 모두 샘플 데이터입니다';
+    var kd = $('kpiSecDesc'); if (kd) kd.textContent = live ? '2026.12 · 실데이터' : '2026.12 · 샘플';
     var tl = $('toLiveBtn'), ts = $('toSampleBtn');
     if (tl) tl.disabled = live;
     if (ts) ts.disabled = !live;
