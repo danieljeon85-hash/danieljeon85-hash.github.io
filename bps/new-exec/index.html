@@ -3680,10 +3680,13 @@ a.dk-tool{text-decoration:none}
     } finally { applyingRemote = false; }
   }
 
+  function cloudHash(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); }
+  function cloudPayloadHash(){ var p = cloudPayload(); delete p.savedAt; return cloudHash(JSON.stringify(p)); }
   function cloudPush(){
     if (!cloudSignedIn()) return Promise.resolve(false);
     var uid = cloudSession.userId;
     var payload = cloudPayload();
+    var ph = cloudHash(JSON.stringify((function(){ var q = Object.assign({}, payload); delete q.savedAt; return q; })()));
     var nowIso = new Date().toISOString();
     cloudState = 'syncing'; renderCloudUI();
     return cloudApi('/rest/v1/' + CLOUD.T_STATE + '?on_conflict=owner_id', {
@@ -3695,7 +3698,7 @@ a.dk-tool{text-decoration:none}
         body: { owner_id: uid, branch_label: settings.branch, leader_label: settings.manager + ' 지점장', data_mode: dataMode, updated_at: nowIso }
       });
     }).then(function(){
-      cloudMeta = { userId: uid, lastSyncedAt: nowIso };
+      cloudMeta = { userId: uid, lastSyncedAt: nowIso, localHash: ph };
       store(CLOUD.metaKey, JSON.stringify(cloudMeta));
       cloudDirty = false; cloudState = 'saved'; renderCloudUI();
       return true;
@@ -3710,9 +3713,10 @@ a.dk-tool{text-decoration:none}
         var row = rows[0];
         var rt = Date.parse(row.updated_at || '') || 0;
         var lt = (cloudMeta && cloudMeta.userId === uid) ? (Date.parse(cloudMeta.lastSyncedAt || '') || 0) : 0;
-        if (lt && rt && Math.abs(rt - lt) < 5000){ cloudState = 'saved'; renderCloudUI(); return true; }
+        var same = lt && rt && Math.abs(rt - lt) < 5000 && cloudMeta.localHash === cloudPayloadHash();
+        if (same){ cloudState = 'saved'; renderCloudUI(); return true; }
         cloudApply(row.payload);
-        cloudMeta = { userId: uid, lastSyncedAt: row.updated_at || new Date().toISOString() };
+        cloudMeta = { userId: uid, lastSyncedAt: row.updated_at || new Date().toISOString(), localHash: cloudPayloadHash() };
         store(CLOUD.metaKey, JSON.stringify(cloudMeta));
         cloudDirty = false; cloudState = 'saved'; renderCloudUI();
         return true;
