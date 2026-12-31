@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec01" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec02" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,19 +7,20 @@
 <meta name="theme-color" content="#F8FAFC">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
-<title>송도 신차2지점 · 이홍석 지점장님 전용 운영 데스크</title>
-<meta name="description" content="송도 신차2지점 이홍석 지점장님 전용 운영 데스크 (샘플 프로토타입). 지표·팀원·지점 순위는 모두 샘플 데이터입니다.">
+<title>Songdo NewCar · 이홍석 지점장님 전용 운영 데스크</title>
+<meta name="description" content="Songdo NewCar(송도 신차) 이홍석 지점장님 전용 운영 데스크 (샘플 프로토타입). 지표·지점원·지점 순위는 모두 샘플 데이터입니다.">
 <script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='classic'?'classic':'atelier');}catch(e){document.documentElement.setAttribute('data-theme','atelier');}})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="송도 신차2지점">
-<meta name="application-name" content="송도 신차2지점">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec01">
+<meta name="apple-mobile-web-app-title" content="Songdo NewCar">
+<meta name="application-name" content="Songdo NewCar">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec02">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec02">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec02">
 <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/showroom-songdo-atrium.webp" as="image" type="image/webp">
 <style>
 @font-face{
   font-family:'Pretendard';
@@ -27,7 +28,7 @@
   font-weight:45 920;font-style:normal;font-display:swap;
 }
 
-/* ═══ My BMW Atelier — 송도 신차2지점 · 이홍석 지점장님 전용 운영 데스크 (샘플) ═══
+/* ═══ My BMW Atelier — Songdo NewCar (송도 신차) · 이홍석 지점장님 전용 운영 데스크 (샘플) ═══
    아틀리에(기본): 펄 화이트 · 무테두리 흰 타일 · 잉크 숫자 · BMW 아주르 마이크로 라인
    클래식(보조): 딥 네이비 히어로 · 코퍼 액센트                                        */
 :root, html[data-theme="atelier"]{
@@ -41,6 +42,8 @@
   --chip-bg:#F3F6FB; --chip-b:#E3EAF5;
   --shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
   --hero-bg:#FFFFFF; --hero-ink:#0A1424; --hero-sub:#3F4F63;
+  --hero-wm:.30;
+  --hero-veil:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(248,250,252,.42) 100%), linear-gradient(90deg, rgba(255,255,255,.90) 0%, rgba(255,255,255,.62) 42%, rgba(255,255,255,.20) 78%, rgba(255,255,255,.08) 100%);
   --hero-eyebrow:#1D4ED8; --deco:rgba(29,78,216,.11);
   --pill-bg:#F2F6FC; --pill-b:#DDE6F5; --pill-ink:#4E5D72; --date-ink:#7B8798;
   --glass:rgba(255,255,255,.88); --glass-b:#DCE5F3;
@@ -61,6 +64,8 @@ html[data-theme="classic"]{
   --shadow:0 1px 2px rgba(11,31,58,.05), 0 22px 40px -30px rgba(11,31,58,.36);
   --hero-bg:radial-gradient(130% 150% at 100% 0%, #1D4270 0%, #0B1F3A 64%);
   --hero-ink:#FFFFFF; --hero-sub:#C9D8EA;
+  --hero-wm:.24;
+  --hero-veil:linear-gradient(180deg, rgba(11,31,58,.14) 0%, rgba(11,31,58,.50) 100%), linear-gradient(90deg, rgba(11,31,58,.92) 0%, rgba(11,31,58,.70) 44%, rgba(11,31,58,.46) 100%);
   --hero-eyebrow:#E3A36F; --deco:rgba(232,160,106,.16);
   --pill-bg:rgba(255,255,255,.08); --pill-b:#rgba(255,255,255,.18); --pill-ink:#D7E3F2; --date-ink:rgba(255,255,255,.55);
   --glass:rgba(255,255,255,.9); --glass-b:#D6DEE9;
@@ -98,20 +103,23 @@ body.modal-open{overflow:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:14px 24px 38px;display:flex;flex-direction:column;gap:14px}
 main.wrap{display:block}
 
-/* ── 히어로 헤더 ──────────────────────────────────────────── */
+/* ── 히어로 헤더 (3안 · 은은한 갤러리 워터마크 · 슬림) ──────── */
 .hero{position:relative;overflow:hidden;border-radius:26px;background:var(--hero-bg);color:var(--hero-ink);
-  box-shadow:var(--shadow);padding:22px 24px 16px;display:flex;flex-direction:column;gap:16px;margin-bottom:14px}
+  box-shadow:var(--shadow);padding:17px 24px 12px;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 html[data-theme="classic"] .hero{box-shadow:0 1px 2px rgba(11,31,58,.06), 0 30px 60px -40px rgba(11,31,58,.7)}
-.hero::before{content:"";position:absolute;left:24px;top:0;width:54px;height:3px;border-radius:0 0 3px 3px;background:var(--blue)}
-.hero-deco{position:absolute;right:16px;top:-26px;font-size:156px;font-weight:800;letter-spacing:-.07em;line-height:1;color:transparent;
+.hero-bg{position:absolute;inset:0;z-index:0;background:url('assets/showroom-songdo-atrium.webp') center 26%/cover no-repeat;
+  opacity:var(--hero-wm);pointer-events:none;user-select:none;-webkit-user-select:none}
+html[data-theme="classic"] .hero-bg{filter:saturate(.72) brightness(.92) contrast(1.05)}
+.hero-veil{position:absolute;inset:0;z-index:1;background:var(--hero-veil);pointer-events:none}
+.hero::before{content:"";position:absolute;left:24px;top:0;width:54px;height:3px;border-radius:0 0 3px 3px;background:var(--blue);z-index:3}
+.hero-deco{position:absolute;right:16px;top:-30px;z-index:1;font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;
   -webkit-text-stroke:1.5px var(--deco);pointer-events:none;user-select:none;-webkit-user-select:none}
-.hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-top{position:relative;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
-.mark{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;
-  background:linear-gradient(150deg, var(--mark-a) 0%, var(--mark-b) 100%);
-  box-shadow:0 10px 20px -10px rgba(22,58,168,.6)}
-html[data-theme="classic"] .mark{box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
-.mark svg{width:25px;height:25px}
+.mark{width:46px;height:46px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;
+  background:transparent;box-shadow:0 8px 16px -8px rgba(30,94,255,.55), 0 0 0 1px rgba(255,255,255,.85) inset}
+.mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit;pointer-events:none}
+html[data-theme="classic"] .mark{box-shadow:0 8px 16px -8px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.55)}
 .brand-tx{min-width:0}
 .eyebrow{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.15em;color:var(--hero-eyebrow);line-height:1.2}
 .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--hero-eyebrow);flex:none}
@@ -129,7 +137,7 @@ html[data-theme="classic"] .mark{box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
 .inst{background:var(--inst-bg);border-color:var(--inst-b);color:var(--inst-ink);box-shadow:0 10px 20px -12px rgba(10,20,36,.55)}
 .inst:hover{background:var(--inst-hover)}
 html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
-.hero-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.hero-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 .sample-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:12px;background:var(--pill-bg);border:1px solid var(--pill-b);
   font-size:11.5px;font-weight:600;color:var(--pill-ink);line-height:1.4}
 .sample-pill svg{width:13px;height:13px;flex:none;opacity:.8}
@@ -209,7 +217,7 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .insight svg{width:15px;height:15px;flex:none;color:var(--blue-d);margin-top:2px}
 .insight b{font-weight:800;color:var(--blue-d)}
 
-/* ── 팀원 ─────────────────────────────────────────────────── */
+/* ── 지점원 ─────────────────────────────────────────────────── */
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .fchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--chip-b);background:var(--card);
   font-size:12.5px;font-weight:700;color:var(--sub);transition:background .15s,color .15s,border-color .15s}
@@ -267,6 +275,183 @@ html[data-theme="classic"] .inst{box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .br.us .rk{background:var(--blue-d);color:#fff}
 .br.us .sc b{color:var(--blue-d)}
 .br.us .rbar i{background:var(--blue)}
+
+/* ── 현황 하위 블록 (결재 · 시승차 · 서비스) ─────────────── */
+.block{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:2px 4px}
+.block-head h2{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:18px;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.25}
+.block-desc{margin-top:3px;font-size:11.5px;font-weight:550;color:var(--muted);line-height:1.5}
+.cnt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:0;line-height:1}
+.cnt-badge.zero{background:var(--em)}
+.lnk{font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 9px;border-radius:9px;border:1px solid transparent}
+.lnk:hover{background:var(--chip-bg);color:var(--sub)}
+
+/* 결재 · 승인 대기 */
+.appr-list{display:flex;flex-direction:column;gap:8px}
+.appr{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid transparent;transition:border-color .18s}
+.appr[data-state="approved"]{border-color:var(--em-b)}
+.appr[data-state="rejected"]{border-color:var(--red-b)}
+.appr-sum{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 14px}
+.ap-ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--blue-t);color:var(--blue-d)}
+.ap-ic svg{width:17px;height:17px}
+.ap-main{min-width:0}
+.ap-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ap-top b{font-size:13.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.3}
+.ap-meta{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
+.ap-chev{color:var(--muted);font-size:15px;line-height:1;transition:transform .18s;text-align:center}
+.appr.open .ap-chev{transform:rotate(90deg)}
+.dly{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.4}
+.dly.late{background:var(--red-t);color:var(--red-d);border:1px solid var(--red-b)}
+.dly.warn{background:var(--amb-t);color:var(--amb);border:1px solid #FDE68A}
+.dly.today{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-b)}
+.ap-detail{margin:0 14px 10px 58px;padding:9px 11px;border-radius:12px;background:#F6F8FC;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.55}
+.ap-acts{display:flex;gap:8px;padding:0 14px 12px}
+.ap-btn{flex:1;height:40px;border-radius:12px;font-size:13px;font-weight:750;border:1px solid var(--line);background:var(--card);color:var(--sub);transition:transform .1s,filter .15s}
+.ap-btn:hover{filter:brightness(.985)}
+.ap-btn:active{transform:scale(.98)}
+.ap-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ap-btn.ok{background:var(--em);border-color:var(--em);color:#fff;box-shadow:0 10px 18px -12px rgba(5,150,105,.7)}
+.ap-btn.no{color:var(--red-d);border-color:var(--red-b);background:var(--red-t)}
+.ap-result{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 12px}
+.ap-res{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
+.ap-res.ok{color:var(--em-d)}
+.ap-res.no{color:var(--red-d)}
+.ap-undo{font-size:11.5px;font-weight:700;color:var(--muted);padding:5px 9px;border-radius:9px}
+.ap-undo:hover{background:var(--chip-bg);color:var(--sub)}
+
+/* 시승차 현황 */
+.fleet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.car{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 13px;display:flex;flex-direction:column;min-width:0}
+.car-top{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}
+.spill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.35}
+.spill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.spill.ready{background:var(--em-t);color:var(--em-d);border:1px solid var(--em-b)}
+.spill.drive{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-b)}
+.spill.check{background:var(--amb-t);color:var(--amb);border:1px solid #FDE68A}
+.car-time{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.car-name{font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car-plate{margin-top:2px;font-size:11px;font-weight:650;color:var(--sub)}
+.car-who{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:650;color:var(--muted);min-width:0}
+.car-who .mini{width:19px;height:19px;border-radius:7px;flex:none;background:linear-gradient(150deg, var(--av-a), var(--av-b));color:#fff;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.car-who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fleet-sum{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center}
+.fleet-sum .chip{padding:2px 8px;font-size:10px}
+
+/* 서비스센터 예약 현황 */
+.svc-list{display:flex;flex-direction:column;gap:8px}
+.svc{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center}
+.svc-main{min-width:0}
+.svc-top{display:flex;align-items:center;gap:6px;min-width:0}
+.svc-kind{display:inline-flex;flex:none;padding:2px 7px;border-radius:7px;background:var(--blue-t);border:1px solid var(--blue-b);font-size:10px;font-weight:800;color:var(--blue-d);white-space:nowrap;line-height:1.4}
+.svc-car{font-size:13px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-meta{margin-top:4px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-new{display:inline-flex;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--em-t);border:1px solid var(--em-b);color:var(--em-d);font-size:9.5px;font-weight:800;vertical-align:1px}
+.svc-st{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.svc-st.confirmed{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-b)}
+.svc-st.in{background:var(--amb-t);color:var(--amb);border:1px solid #FDE68A}
+.svc-st.done{background:var(--em-t);color:var(--em-d);border:1px solid var(--em-b)}
+
+/* 예약 요청 폼 (공통 입력 확장) */
+.inp select,.inp textarea{display:block;width:100%;border-radius:14px;border:1.5px solid var(--line);background:#F8FAFD;color:var(--ink);
+  font-weight:700;font-size:16px !important;outline:none;-webkit-appearance:none;appearance:none;margin:0;font-family:inherit;
+  transition:border-color .15s,box-shadow .15s,background .15s}
+.inp select{height:50px;padding:0 40px 0 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237B8798' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.inp textarea{min-height:74px;padding:12px 14px;resize:vertical;line-height:1.5}
+.inp select:focus,.inp textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t);background:#fff}
+.inp select.err-in,.inp textarea.err-in,.inp input.err-in{border-color:var(--red);box-shadow:0 0 0 4px var(--red-t)}
+.inp input[type=datetime-local]{padding-right:14px}
+.frm-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* ── 월간 회의 보고서 · 풀스크린 슬라이드 덱 ──────────────── */
+.btn-report{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 20px -12px rgba(10,20,36,.6)}
+html[data-theme="classic"] .btn-report{background:var(--blue-d);border-color:var(--blue-d)}
+.btn-report:hover{filter:brightness(1.12)}
+body.deck-open{overflow:hidden}
+.deck{position:fixed;inset:0;z-index:160;display:flex;background:#070E1C;color:#F2F6FC;opacity:0;transition:opacity .2s ease}
+.deck.on{opacity:1}
+.deck::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(800px 480px at 88% -8%, rgba(46,91,224,.34) 0%, rgba(46,91,224,0) 62%), radial-gradient(680px 420px at 0% 108%, rgba(29,78,216,.20) 0%, rgba(29,78,216,0) 60%)}
+.deck-inner{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;max-width:1180px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 26px calc(14px + env(safe-area-inset-bottom))}
+.deck-top{display:flex;align-items:center;gap:10px;flex:none}
+.deck-brand{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.16em;color:#8FB0FF}
+.deck-brand i{width:5px;height:5px;border-radius:50%;background:#8FB0FF}
+.deck-idx{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.08em;color:#9FB0C8;font-variant-numeric:tabular-nums}
+.deck-x{width:36px;height:36px;flex:none;border-radius:999px;background:rgba(255,255,255,.08);color:#DCE6F5;font-size:15px;display:flex;align-items:center;justify-content:center}
+.deck-x:hover{background:rgba(255,255,255,.16)}
+.deck-x:focus-visible,.deck-btn:focus-visible{outline:2px solid #8FB0FF;outline-offset:2px}
+.deck-stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 0 10px}
+.sl{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;justify-content:flex-start;overflow-y:auto;overscroll-behavior-y:contain;animation:slIn .28s cubic-bezier(.2,.8,.2,1) both;padding:2px}
+.sl:not(.sl-cover) > :first-child{margin-top:auto}
+.sl:not(.sl-cover) > :last-child{margin-bottom:auto}
+@keyframes slIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sl-eyebrow{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#8FB0FF;line-height:1.2}
+.sl-eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:#5B86EE}
+.sl-h{font-size:clamp(23px,3.2vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:#fff}
+.sl-sub{font-size:12.5px;font-weight:600;color:#9FB0C8;line-height:1.5}
+.sl-head{display:flex;flex-direction:column;gap:6px;flex:none}
+.sl-cover{position:relative;justify-content:flex-end;gap:10px;padding:6px 0 4px}
+.sl-cover-bg{position:absolute;inset:0;border-radius:24px;background:url('assets/showroom-songdo-atrium.webp') center 30%/cover no-repeat;opacity:.26;
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 70%, transparent 100%);mask-image:linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 70%, transparent 100%)}
+.sl-cover > *{position:relative}
+.sl-cover-title{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.055em;line-height:.98;color:#fff}
+.sl-cover-lead{font-size:clamp(14px,1.8vw,19px);font-weight:700;letter-spacing:-.02em;color:#DCE6F5}
+.sl-cover-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.sl-cover-meta span{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:11px;font-weight:700;color:#C9D8EA}
+.dk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dk-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dk-card{background:rgba(255,255,255,.055);border:1px solid rgba(143,176,255,.18);border-radius:18px;padding:14px 16px;min-width:0}
+.dk-lbl{font-size:11.5px;font-weight:700;color:#9FB0C8;letter-spacing:-.01em}
+.dk-val{margin-top:8px;font-size:clamp(25px,3.1vw,36px);font-weight:800;letter-spacing:-.045em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-val small{font-size:.52em;font-weight:700;color:#9FB0C8;letter-spacing:-.02em}
+.dk-val.good{color:#4ADE80}
+.dk-val.bad{color:#F87171}
+.dk-sub{margin-top:7px;font-size:11px;font-weight:650;color:#9FB0C8;line-height:1.45}
+.dk-sub b{color:#DCE6F5;font-weight:800}
+.dk-rows{display:flex;flex-direction:column;gap:8px}
+.dk-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(143,176,255,.14)}
+.dk-row.top1{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08)}
+.dk-av{width:30px;height:30px;border-radius:10px;background:linear-gradient(150deg,#5B86EE,#163AA8);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff}
+.dk-nm{min-width:0}
+.dk-nm b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-nm small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#9FB0C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-pct{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+.dk-pct.good{color:#4ADE80}
+.dk-pct.mid{color:#E2E8F0}
+.dk-pct.bad{color:#F87171}
+.dk-bar{grid-column:2/-1;height:4px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.dk-bar i{display:block;height:100%;border-radius:999px;background:#5B86EE}
+.dk-row.top1 .dk-bar i{background:#4ADE80}
+.dk-cols{display:grid;grid-template-columns:1fr;gap:10px}
+.dk-panel{background:rgba(255,255,255,.05);border:1px solid rgba(143,176,255,.16);border-radius:18px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dk-panel h4{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#8FB0FF}
+.dk-panel h4 em{font-style:normal;font-size:10.5px;font-weight:700;color:#9FB0C8}
+.dk-li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#E6EDF8;min-width:0}
+.dk-li span{color:#9FB0C8;font-weight:600;font-size:11px;white-space:nowrap}
+.dk-li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.dk-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dk-two{display:grid;grid-template-columns:1fr;gap:12px}
+.dk-rank-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(143,176,255,.12);font-size:12px;font-weight:650;color:#DCE6F5;min-width:0}
+.dk-rank-row b{font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-rank-row .no{font-size:11px;font-weight:800;color:#9FB0C8;text-align:center;font-variant-numeric:tabular-nums}
+.dk-rank-row .pt{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.dk-rank-row.us{border-color:#5B86EE;background:rgba(91,134,238,.18)}
+.dk-rank-row.us .no{color:#8FB0FF}
+.dk-plan{list-style:none;display:flex;flex-direction:column;gap:8px}
+.dk-plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(143,176,255,.14);font-size:12.5px;font-weight:650;color:#E6EDF8;line-height:1.45}
+.dk-plan li i{width:22px;height:22px;border-radius:8px;background:rgba(91,134,238,.28);color:#A9C4FF;font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dk-plan li b{color:#fff;font-weight:800}
+.dk-plan li small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#9FB0C8}
+.deck-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
+.deck-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#F2F6FC;font-size:13px;font-weight:750;white-space:nowrap;transition:background .15s,transform .1s}
+.deck-btn:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.deck-btn:active:not(:disabled){transform:scale(.97)}
+.deck-btn:disabled{opacity:.32;cursor:default}
+.deck-btn.primary{background:#2E5BE0;border-color:#2E5BE0}
+.deck-btn.primary:hover:not(:disabled){background:#3B68EE}
+.deck-dots{display:flex;gap:5px;align-items:center}
+.deck-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.24);transition:width .2s,background .2s}
+.deck-dots i.on{background:#8FB0FF;width:16px;border-radius:999px}
 
 /* ── 푸터 ─────────────────────────────────────────────────── */
 .foot{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 4px 2px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.01em;flex-wrap:wrap;text-align:center}
@@ -334,25 +519,55 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
   .kpi{padding:20px 20px 18px}
   .kpi::before{left:20px}
   .kpi-val{font-size:36px}
+  .fleet{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .dk-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .dk-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .dk-two{grid-template-columns:1.02fr .98fr;gap:14px}
+  .dk-row{grid-template-columns:34px minmax(0,1fr) auto;padding:11px 14px}
+  .dk-av{width:34px;height:34px;font-size:13.5px}
+  .dk-nm b{font-size:14.5px}
+  .dk-row small{font-size:11px}
 }
 
 /* ── 모바일 (≤640px) ──────────────────────────────────────── */
 @media (max-width:640px){
   .wrap{padding:10px 12px 28px}
-  .hero{padding:18px 16px 14px;border-radius:22px;gap:13px;margin-bottom:12px}
-  .hero::before{left:16px;width:44px}
-  .hero-deco{font-size:118px;right:6px;top:-18px}
-  .mark{width:42px;height:42px;border-radius:13px}
-  .mark svg{width:23px;height:23px}
-  .brand{gap:10px;flex:1 1 100%}
-  .hero h1{font-size:26px}
-  .hero-sub{font-size:12.5px}
-  .eyebrow{font-size:9.5px;letter-spacing:.13em}
-  .tools{width:100%;justify-content:space-between;margin-left:0}
-  .tool{height:36px;padding:0 13px;font-size:12px}
+  .hero{padding:11px 14px 10px;border-radius:20px;gap:7px;margin-bottom:12px}
+  .hero::before{left:14px;width:38px;height:3px}
+  .hero-deco{font-size:92px;right:8px;top:-18px}
+  .hero-bg{background-position:center 20%}
+  .mark{width:36px;height:36px;border-radius:9px}
+  .brand{gap:9px;flex:1 1 auto}
+  .eyebrow{font-size:8px;letter-spacing:.11em;gap:4px}
+  .eyebrow i{width:4px;height:4px}
+  .hero h1{font-size:21px;margin-top:1px;letter-spacing:-.045em;line-height:1.12}
+  .hero-sub{font-size:10.5px;margin-top:1px;line-height:1.35}
+  .tools{width:100%;justify-content:space-between;margin-left:0;gap:6px}
+  .tool{height:30px;padding:0 11px;font-size:11px;gap:5px}
+  .tool svg{width:12px;height:12px}
   .hero-date{display:none}
-  .sample-pill{font-size:11px;padding:6px 10px;width:100%;align-items:flex-start}
-  .sample-pill svg{margin-top:2px}
+  .sample-pill{font-size:10px;padding:4px 9px;width:100%;align-items:center;border-radius:10px;line-height:1.35}
+  .sample-pill svg{width:11px;height:11px;margin-top:0}
+  .sec-tools{gap:6px 8px}
+  .block-head h2{font-size:17px}
+  .ap-detail{margin-left:14px}
+  .deck-inner{padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+  .deck-stage{padding:8px 0}
+  .sl{gap:10px;justify-content:flex-start}
+  .sl-cover{justify-content:flex-end}  .dk-grid{gap:8px}
+  .dk-card{padding:11px 12px;border-radius:15px}
+  .dk-lbl{font-size:10.5px}
+  .dk-val{margin-top:6px}
+  .dk-sub{font-size:10px;margin-top:5px}
+  .dk-row{padding:8px 10px;column-gap:8px;row-gap:5px}
+  .dk-nm b{font-size:12.5px}
+  .dk-nm small{font-size:9.5px}
+  .dk-pct{font-size:15px}
+  .dk-panel{padding:11px 12px}
+  .dk-li{font-size:11.5px}
+  .dk-plan li{font-size:11.5px;padding:9px 10px}
+  .dk-rank-row{padding:7px 10px;font-size:11.5px}
+  .deck-btn{height:42px;padding:0 15px;font-size:12.5px}
   .tabsbar{top:6px;margin-bottom:12px}
   .tabs{padding:3px}
   .tab{height:36px;padding:0 19px;font-size:13px}
@@ -391,27 +606,21 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
 </style>
 </head>
 <body>
-<noscript><p class="noscript-note">JavaScript를 켜면 송도 신차2지점 운영 데스크가 표시됩니다. (샘플 프로토타입)</p></noscript>
+<noscript><p class="noscript-note">JavaScript를 켜면 Songdo NewCar 운영 데스크가 표시됩니다. (샘플 프로토타입)</p></noscript>
 
 <main class="wrap">
 
-  <!-- ═══ 히어로 헤더 ═══ -->
-  <header class="hero" aria-label="송도 신차2지점 운영 데스크">
-    <div class="hero-deco" aria-hidden="true">02</div>
+  <!-- ═══ 히어로 헤더 · 3안 은은한 갤러리 워터마크 (슬림) ═══ -->
+  <header class="hero" aria-label="Songdo NewCar 운영 데스크">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-deco" aria-hidden="true">SN</div>
     <div class="hero-top">
       <div class="brand">
-        <span class="mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3.2 16.6v-2l1.6-4.2A3 3 0 0 1 7.6 8.6h8.8a3 3 0 0 1 2.8 1.8l1.6 4.2v2h-1.4"/>
-            <path d="M5.2 16.6h13.6"/>
-            <circle cx="7.6" cy="16.6" r="1.9"/>
-            <circle cx="16.4" cy="16.6" r="1.9"/>
-            <path d="M11 8.6V14"/>
-          </svg>
-        </span>
+        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec02" alt="" width="46" height="46" decoding="async"></span>
         <div class="brand-tx">
-          <div class="eyebrow"><i aria-hidden="true"></i>MY BMW ATELIER · BRANCH 02</div>
-          <h1>송도 신차2지점</h1>
+          <div class="eyebrow"><i aria-hidden="true"></i>MY BMW ATELIER · SONGDO NEWCAR</div>
+          <h1>Songdo NewCar</h1>
           <p class="hero-sub">이홍석 지점장님 전용 운영 데스크</p>
         </div>
       </div>
@@ -443,7 +652,7 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       </button>
       <button type="button" class="tab" id="tab-team" role="tab" aria-selected="false" aria-controls="panel-team" data-tab="team" tabindex="-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.2a6 6 0 0 1 3.5 5.8"/></svg>
-        <span>팀원</span>
+        <span>지점원</span>
       </button>
       <button type="button" class="tab" id="tab-rank" role="tab" aria-selected="false" aria-controls="panel-rank" data-tab="rank" tabindex="-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5.5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.2A3.3 3.3 0 0 0 7.3 10.5"/><path d="M17 6h3v1.2a3.3 3.3 0 0 1-3.3 3.3"/></svg>
@@ -462,6 +671,10 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       </div>
       <div class="sec-tools">
         <span class="legend" aria-hidden="true"><span class="lg-up">▲ 초과</span><span class="lg-dn">▼ 미달</span></span>
+        <button type="button" class="btn-goal btn-report" id="deckOpen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M2 20h20"/></svg>
+          <span>월간 회의 보고서</span>
+        </button>
         <button type="button" class="btn-goal" id="goalOpen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>
           <span>목표 설정</span>
@@ -540,18 +753,60 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 6.1L21 9.7l-4.8 4.4 1.3 6.6L12 17.4l-5.5 3.3 1.3-6.6L3 9.7l6.6-.6z"/></svg>
       <span><b>한 줄 요약</b> 계약 1위 · 전환 2위 · 출고 3위 — 종합 2위(84.0점), 1위와 0.7pt 차. 남은 목표는 계약 4대 · 출고 6대.</span>
     </div>
+
+    <!-- ═══ 결재 · 승인 대기 (#54392) ═══ -->
+    <section class="block" id="approvalsBlock" aria-labelledby="apprTitle">
+      <div class="block-head">
+        <div>
+          <div class="sec-eyebrow">APPROVALS</div>
+          <h2 id="apprTitle">결재 · 승인 대기 <span class="cnt-badge" id="apprCount" aria-label="대기 건수">3</span></h2>
+          <p class="block-desc">출고 지원·시승차·프로모션 승인 요청 · 샘플 데이터</p>
+        </div>
+        <button type="button" class="lnk" id="apprReset">초기화</button>
+      </div>
+      <div class="appr-list" id="apprList"></div>
+    </section>
+
+    <!-- ═══ 시승차 현황 (#54445) ═══ -->
+    <section class="block" id="fleetBlock" aria-labelledby="fleetTitle">
+      <div class="block-head">
+        <div>
+          <div class="sec-eyebrow">DEMO FLEET</div>
+          <h2 id="fleetTitle">시승차 현황</h2>
+          <p class="block-desc">시승차 4대 운영 현황 · 샘플 데이터</p>
+        </div>
+        <span class="fleet-sum" id="fleetSummary" aria-hidden="true"></span>
+      </div>
+      <div class="fleet" id="fleetList"></div>
+    </section>
+
+    <!-- ═══ 서비스센터 예약 현황 + 예약 요청 (#54392) ═══ -->
+    <section class="block" id="serviceBlock" aria-labelledby="svcTitle">
+      <div class="block-head">
+        <div>
+          <div class="sec-eyebrow">SERVICE CENTER</div>
+          <h2 id="svcTitle">서비스센터 예약 현황</h2>
+          <p class="block-desc">PDI·출고 전 점검·고객 대차·정기점검 · 샘플 데이터</p>
+        </div>
+        <button type="button" class="btn-goal" id="bookOpen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>예약 요청</span>
+        </button>
+      </div>
+      <div class="svc-list" id="svcList"></div>
+    </section>
   </section>
 
-  <!-- ═══════════ 패널 2 · 팀원 ═══════════ -->
+  <!-- ═══════════ 패널 2 · 지점원 ═══════════ -->
   <section class="panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
     <div class="sec-head">
       <div>
-        <div class="sec-eyebrow">TEAM</div>
-        <h2>팀원별 목표 달성률</h2>
+        <div class="sec-eyebrow">BRANCH STAFF</div>
+        <h2>지점원별 목표 달성률</h2>
         <p class="sec-desc">샘플 조직도 · 연동 시 실제 지점 조직도·사원별 실적으로 자동 반영</p>
       </div>
     </div>
-    <div class="filters" role="group" aria-label="팀원 필터">
+    <div class="filters" role="group" aria-label="지점원 필터">
       <button type="button" class="fchip" data-f="all" aria-pressed="true">전체 <b>5</b></button>
       <button type="button" class="fchip" data-f="top" aria-pressed="false">상위 <b>2</b></button>
       <button type="button" class="fchip" data-f="focus" aria-pressed="false">집중관리 <b>2</b></button>
@@ -646,11 +901,79 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
   </div>
 </div>
 
+<!-- ═══ 서비스 예약 요청 바텀시트 ═══ -->
+<div class="ov" id="bookModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="sh-head">
+      <div>
+        <div class="sec-eyebrow">SERVICE BOOKING</div>
+        <h3 id="bookTitle">서비스센터 예약 요청</h3>
+      </div>
+      <button type="button" class="x" id="bookClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-desc">요청을 보내면 아래 예약 현황 맨 위에 추가돼요. (샘플 데이터 · 이 기기에만 저장)</p>
+    <form class="goal-form" id="bookForm" novalidate>
+      <div class="frm-row">
+        <label class="fld" for="bCar">
+          <span class="fl"><span>차종</span></span>
+          <span class="inp"><input id="bCar" name="bCar" type="text" placeholder="520i M 스포츠" maxlength="24" autocomplete="off"></span>
+        </label>
+        <label class="fld" for="bPlate">
+          <span class="fl"><span>차량번호</span></span>
+          <span class="inp"><input id="bPlate" name="bPlate" type="text" placeholder="12가 3456" maxlength="12" autocomplete="off"></span>
+        </label>
+      </div>
+      <label class="fld" for="bKind">
+        <span class="fl"><span>구분</span></span>
+        <span class="inp"><select id="bKind" name="bKind">
+          <option value="PDI">PDI</option>
+          <option value="출고 전 점검">출고 전 점검</option>
+          <option value="고객 대차">고객 대차</option>
+          <option value="정기점검">정기점검</option>
+        </select></span>
+      </label>
+      <label class="fld" for="bWhen">
+        <span class="fl"><span>희망 일시</span><em>오늘부터 30일 이내</em></span>
+        <span class="inp"><input id="bWhen" name="bWhen" type="datetime-local"></span>
+      </label>
+      <label class="fld" for="bNote">
+        <span class="fl"><span>메모</span><em>선택</em></span>
+        <span class="inp"><textarea id="bNote" name="bNote" maxlength="80" rows="2" placeholder="예: 고객 대차 2일 · 출고 1/2 예정"></textarea></span>
+      </label>
+      <div class="err" id="bookErr" role="alert" hidden></div>
+      <div class="sh-actions">
+        <button type="button" class="btn ghost" id="bookCancel">취소</button>
+        <button type="submit" class="btn primary" id="bookSave">예약 요청 보내기</button>
+      </div>
+    </form>
+    <p class="sh-foot">샘플 프로토타입 · 실제 서비스센터 접수는 연동 후 자동 전송됩니다</p>
+  </div>
+</div>
+
+<!-- ═══ 월간 회의 보고서 · 풀스크린 슬라이드 덱 (#54415) ═══ -->
+<div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="월간 지점장·사업부 회의 보고서">
+  <div class="deck-inner">
+    <header class="deck-top">
+      <span class="deck-brand"><i aria-hidden="true"></i>SONGDO NEWCAR · MONTHLY BRIEF</span>
+      <span class="deck-idx" id="deckIdx" aria-live="polite">1 / 5</span>
+      <button type="button" class="deck-x" id="deckClose" aria-label="보고서 닫기">✕</button>
+    </header>
+    <div class="deck-stage" id="deckStage"></div>
+    <footer class="deck-nav">
+      <button type="button" class="deck-btn" id="deckPrev" aria-label="이전 슬라이드">◀ 이전</button>
+      <span class="deck-dots" id="deckDots" aria-hidden="true"></span>
+      <button type="button" class="deck-btn primary" id="deckNext" aria-label="다음 슬라이드">다음 ▶</button>
+    </footer>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
   var THEME_KEY = 'fdp:theme:v1';
-  var GOAL_KEY  = 'fdp:songdo2-exec:goals:v1';
+  var GOAL_KEY  = 'fdp:songdo-newcar:goals:v1';
+  var APPR_KEY  = 'fdp:songdo-newcar:approvals:v1';
+  var SVC_KEY   = 'fdp:songdo-newcar:service:v1';
   var DEF_GOALS = { conv:25, contract:22, delivery:20, pipeline:50 };
   var root = document.documentElement;
 
@@ -684,7 +1007,35 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       { name:'샘플 C지점', c:14, cg:22, d:13, dg:20, cv:24.6 },
       { name:'샘플 D지점', c:12, cg:22, d:12, dg:20, cv:22.3 }
     ],
-    us: { name:'송도 신차2지점', c:18, d:14, cv:28.4 }
+    us: { name:'송도 신차', c:18, d:14, cv:28.4 },
+    approvals: [
+      { id:'a1', icon:'truck', title:'출고 특별조건 지원 승인', who:'샘플 매니저 A', meta:'520i M 스포츠 · 지원 120만 원', when:'12/30 요청', delay:'2일 지연', dcls:'late',
+        detail:'고객 출고 지연 보상으로 액세서리 지원 120만 원을 요청했습니다. 승인하면 계약 특별조건에 바로 반영됩니다.' },
+      { id:'a2', icon:'key', title:'시승차 장기 사용 승인', who:'샘플 매니저 B', meta:'X3 20i · 1/2까지 2일 연장', when:'12/30 요청', delay:'1일 지연', dcls:'warn',
+        detail:'시승차 X3 20i를 1/2까지 연장 사용합니다. 반납 예약 고객 2건은 MINI 컨트리맨으로 대체 배정할 예정입니다.' },
+      { id:'a3', icon:'tag', title:'프로모션 배분 승인', who:'샘플 매니저 C', meta:'i5 eDrive40 · 잔여 배분 2대', when:'12/31 요청', delay:'오늘 처리', dcls:'today',
+        detail:'12월 프로모션 잔여 배분 2대를 i5 eDrive40으로 지정합니다. 샘플 매니저 C의 계약 2건에 적용 예정입니다.' }
+    ],
+    fleet: [
+      { id:'f1', name:'520i M 스포츠', plate:'12가 3456', status:'ready', time:'복귀 13:40', who:'샘플 매니저 A' },
+      { id:'f2', name:'X3 20i', plate:'34나 5678', status:'drive', time:'반납 15:00', who:'샘플 매니저 B' },
+      { id:'f3', name:'i5 eDrive40', plate:'56다 7890', status:'drive', time:'반납 16:30', who:'샘플 매니저 C' },
+      { id:'f4', name:'MINI 컨트리맨', plate:'78라 1234', status:'check', time:'세차·점검', who:'샘플 매니저 D' }
+    ],
+    service: [
+      { id:'s1', kind:'PDI', car:'520i M 스포츠', plate:'12가 3456', when:'12/31 14:00', status:'confirmed', note:'신차 PDI · 출고 1/2 예정' },
+      { id:'s2', kind:'출고 전 점검', car:'X3 20i', plate:'34나 5678', when:'12/31 16:30', status:'in', note:'타이어 공기압·세차 후 인계' },
+      { id:'s3', kind:'고객 대차', car:'MINI 컨트리맨', plate:'78라 1234', when:'01/02 09:30', status:'confirmed', note:'고객 대차 2일' },
+      { id:'s4', kind:'정기점검', car:'i5 eDrive40', plate:'56다 7890', when:'12/30 11:00', status:'done', note:'정기점검 완료' }
+    ]
+  };
+  var FLEET_ST = { ready:{ label:'대기중', cls:'ready' }, drive:{ label:'시승중', cls:'drive' }, check:{ label:'점검·세차', cls:'check' } };
+  var SVC_ST = { confirmed:{ label:'예약확정', cls:'confirmed' }, in:{ label:'입고중', cls:'in' }, done:{ label:'완료', cls:'done' } };
+  var APPR_ST = { approved:{ label:'승인 완료', cls:'ok', mark:'✓' }, rejected:{ label:'반려됨', cls:'no', mark:'✕' } };
+  var AP_ICON = {
+    truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h10.5v9.5H3z"/><path d="M13.5 9.5H18l3 3.2V16h-7.5z"/><circle cx="7" cy="17.6" r="1.8"/><circle cx="16.8" cy="17.6" r="1.8"/></svg>',
+    key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/></svg>',
+    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>'
   };
   var STATUS = { top:{ label:'상위', cls:'top' }, stable:{ label:'안정', cls:'stable' }, focus:{ label:'집중관리', cls:'focus' } };
   var WEIGHTS = { c:.45, d:.35, v:.20 };
@@ -819,7 +1170,7 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     }
   }
 
-  /* ── 팀원 렌더 ─────────────────────────────────────────── */
+  /* ── 지점원 렌더 ─────────────────────────────────────────── */
   function teamStatus(m){
     var prog = pctOf(m.c, m.cg), conv = pctOf(m.drives, m.leads);
     if (prog >= 90 && conv >= goals.conv) return 'top';
@@ -840,7 +1191,7 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     });
     var shown = rows.filter(function(r){ return teamFilter === 'all' ? true : r.status === teamFilter; });
     var wrap = $('teamList');
-    if (!shown.length){ wrap.innerHTML = '<div class="empty">해당하는 팀원이 없어요.</div>'; return; }
+    if (!shown.length){ wrap.innerHTML = '<div class="empty">해당하는 지점원이 없어요.</div>'; return; }
     wrap.innerHTML = shown.map(function(r){
       var m = r.m, st = STATUS[r.status];
       var cOk = m.c >= m.cg, dOk = m.d >= m.dg, vOk = r.conv >= goals.conv;
@@ -890,7 +1241,101 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     $('rankInsight').querySelector('span').innerHTML = t;
   }
 
-  function renderAll(){ renderKpi(); renderTeam(); renderRanking(); }
+  /* ── 결재 · 승인 대기 렌더 ─────────────────────────────── */
+  var apprState = (function(){ try{ var o = JSON.parse(read(APPR_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
+  var openAppr = {};
+  function pendingApprs(){ return DATA.approvals.filter(function(a){ return !apprState[a.id]; }); }
+  function saveAppr(){ store(APPR_KEY, JSON.stringify(apprState)); }
+  function renderApprovals(){
+    var wrap = $('apprList'), pc = pendingApprs().length;
+    wrap.innerHTML = DATA.approvals.map(function(a){
+      var st = apprState[a.id] || '';
+      var isOpen = !!openAppr[a.id];
+      var h = '<article class="appr' + (isOpen ? ' open' : '') + '" data-id="' + a.id + '" data-state="' + (st || 'pending') + '">'
+        + '<button type="button" class="appr-sum" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+        +   '<span class="ap-ic" aria-hidden="true">' + (AP_ICON[a.icon] || '') + '</span>'
+        +   '<span class="ap-main">'
+        +     '<span class="ap-top"><b>' + esc(a.title) + '</b>' + (st ? '' : '<span class="dly ' + a.dcls + '">' + esc(a.delay) + '</span>') + '</span>'
+        +     '<span class="ap-meta">' + esc(a.who) + ' · ' + esc(a.meta) + ' · ' + esc(a.when) + '</span>'
+        +   '</span>'
+        +   '<span class="ap-chev" aria-hidden="true">›</span>'
+        + '</button>'
+        + '<div class="ap-detail"' + (isOpen ? '' : ' hidden') + '>' + esc(a.detail) + '</div>';
+      if (st){
+        h += '<div class="ap-result"><span class="ap-res ' + APPR_ST[st].cls + '">' + APPR_ST[st].mark + ' ' + APPR_ST[st].label + '</span><button type="button" class="ap-undo" data-act="undo">되돌리기</button></div>';
+      } else {
+        h += '<div class="ap-acts"><button type="button" class="ap-btn ok" data-act="approved">승인</button><button type="button" class="ap-btn no" data-act="rejected">반려</button></div>';
+      }
+      return h + '</article>';
+    }).join('');
+    var badge = $('apprCount');
+    badge.textContent = pc;
+    badge.classList.toggle('zero', pc === 0);
+    badge.setAttribute('aria-label', '결재 대기 ' + pc + '건');
+    $('apprTitle').setAttribute('data-pending', pc);
+  }
+  $('apprList').addEventListener('click', function(e){
+    var t = e.target;
+    var card = t.closest ? t.closest('.appr') : null;
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var actBtn = t.closest('[data-act]');
+    if (actBtn){
+      var act = actBtn.getAttribute('data-act');
+      var item = null; for (var i=0;i<DATA.approvals.length;i++){ if (DATA.approvals[i].id === id) item = DATA.approvals[i]; }
+      if (act === 'undo'){ delete apprState[id]; toast('결재를 되돌렸어요 · 대기 목록으로 복구'); }
+      else if (act === 'approved'){ apprState[id] = 'approved'; toast('승인 완료 · 결재 대기 ' + (pendingApprs().length) + '건'); }
+      else if (act === 'rejected'){ apprState[id] = 'rejected'; toast('반려 처리 · 결재 대기 ' + (pendingApprs().length) + '건'); }
+      saveAppr(); renderApprovals();
+      return;
+    }
+    var sum = t.closest('.appr-sum');
+    if (sum){
+      openAppr[id] = !openAppr[id];
+      card.classList.toggle('open', !!openAppr[id]);
+      sum.setAttribute('aria-expanded', openAppr[id] ? 'true' : 'false');
+      var d = card.querySelector('.ap-detail'); if (d) d.hidden = !openAppr[id];
+    }
+  });
+  $('apprReset').addEventListener('click', function(){
+    apprState = {}; openAppr = {}; saveAppr(); renderApprovals();
+    toast('결재 샘플을 초기 상태로 되돌렸어요');
+  });
+
+  /* ── 시승차 현황 렌더 ─────────────────────────────────── */
+  function renderFleet(){
+    $('fleetList').innerHTML = DATA.fleet.map(function(c){
+      var st = FLEET_ST[c.status] || FLEET_ST.ready;
+      var initial = String(c.who).slice(-1);
+      return '<article class="car" data-status="' + c.status + '">'
+        + '<div class="car-top"><span class="spill ' + st.cls + '">' + st.label + '</span><span class="car-time">' + esc(c.time) + '</span></div>'
+        + '<div class="car-name">' + esc(c.name) + '</div>'
+        + '<div class="car-plate">' + esc(c.plate) + '</div>'
+        + '<div class="car-who"><span class="mini" aria-hidden="true">' + esc(initial) + '</span><span>담당 ' + esc(c.who) + '</span></div>'
+        + '</article>';
+    }).join('');
+    var cnt = { ready:0, drive:0, check:0 };
+    DATA.fleet.forEach(function(c){ if (cnt[c.status] !== undefined) cnt[c.status]++; });
+    $('fleetSummary').innerHTML = '<span class="chip c-good">대기중 ' + cnt.ready + '</span><span class="chip">시승중 ' + cnt.drive + '</span><span class="chip">점검·세차 ' + cnt.check + '</span>';
+  }
+
+  /* ── 서비스센터 예약 현황 렌더 ─────────────────────────── */
+  var svcExtra = (function(){ try{ var a = JSON.parse(read(SVC_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } })();
+  function svcAll(){ return svcExtra.concat(DATA.service); }
+  function renderService(){
+    $('svcList').innerHTML = svcAll().map(function(s){
+      var st = SVC_ST[s.status] || SVC_ST.confirmed;
+      return '<article class="svc">'
+        + '<div class="svc-main">'
+        +   '<div class="svc-top"><span class="svc-kind">' + esc(s.kind) + '</span><b class="svc-car">' + esc(s.car) + '</b>' + (s.isNew ? '<span class="svc-new">신규</span>' : '') + '</div>'
+        +   '<div class="svc-meta">' + esc(s.plate) + ' · ' + esc(s.when) + (s.note ? ' · ' + esc(s.note) : '') + '</div>'
+        + '</div>'
+        + '<span class="svc-st ' + st.cls + '">' + st.label + '</span>'
+        + '</article>';
+    }).join('');
+  }
+
+  function renderAll(){ renderKpi(); renderTeam(); renderRanking(); renderApprovals(); renderFleet(); renderService(); }
 
   /* ── 테마 토글 (아틀리에 ↔ 클래식 · localStorage) ─────────── */
   function normTheme(t){ return t === 'classic' ? 'classic' : 'atelier'; }
@@ -942,11 +1387,18 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     setTimeout(function(){ ov.hidden = true; }, 200);
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){} }
   }
-  ['goalModal','installModal'].forEach(function(id){
+  ['goalModal','installModal','bookModal'].forEach(function(id){
     var ov = $(id);
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(ov); });
   });
   document.addEventListener('keydown', function(e){
+    if (deck && !deck.hidden){
+      if (e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); closeDeck(); return; }
+      if (e.key === 'ArrowRight'){ e.preventDefault(); deckGo(1); return; }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); deckGo(-1); return; }
+      if (e.key === 'Home'){ e.preventDefault(); deckIdx = 0; renderDeckSlide(); return; }
+      if (e.key === 'End'){ e.preventDefault(); deckIdx = deckSlides().length - 1; renderDeckSlide(); return; }
+    }
     if (e.key === 'Escape' || e.key === 'Esc'){
       Array.prototype.forEach.call(document.querySelectorAll('.ov.on'), function(ov){ closeModal(ov); });
     }
@@ -1085,6 +1537,188 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       renderTeam();
     });
   });
+
+  /* ── 서비스 예약 요청 시트 ─────────────────────────────── */
+  var bookModal = $('bookModal'), bookErr = $('bookErr');
+  var BOOK_IDS = ['bCar','bPlate','bKind','bWhen','bNote'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function toLocalInput(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function defaultBookWhen(){ var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); return toLocalInput(d); }
+  function fmtWhen(d){ return pad2(d.getMonth()+1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function clearBookErr(){ bookErr.hidden = true; bookErr.textContent = ''; BOOK_IDS.forEach(function(id){ $(id).classList.remove('err-in'); }); }
+  function showBookErr(msg, ids){
+    bookErr.textContent = msg; bookErr.hidden = false;
+    (ids || []).forEach(function(id){ $(id).classList.add('err-in'); });
+    var f = (ids && ids[0]) ? $(ids[0]) : null; if (f) { try { f.focus(); } catch(e){} }
+  }
+  $('bookOpen').addEventListener('click', function(){
+    $('bCar').value = ''; $('bPlate').value = ''; $('bKind').value = 'PDI'; $('bNote').value = '';
+    $('bWhen').value = defaultBookWhen();
+    clearBookErr();
+    openModal(bookModal);
+  });
+  $('bookClose').addEventListener('click', function(){ closeModal(bookModal); });
+  $('bookCancel').addEventListener('click', function(){ closeModal(bookModal); });
+  BOOK_IDS.forEach(function(id){ $(id).addEventListener('input', clearBookErr); });
+  $('bookForm').addEventListener('submit', function(e){
+    e.preventDefault(); clearBookErr();
+    var car = String($('bCar').value).trim(), plate = String($('bPlate').value).trim();
+    var kind = $('bKind').value || 'PDI';
+    var rawWhen = String($('bWhen').value).trim();
+    var note = String($('bNote').value).trim();
+    var bad = [];
+    if (car.length < 1) bad.push('bCar');
+    if (plate.replace(/\s/g, '').length < 4) bad.push('bPlate');
+    var wd = rawWhen ? new Date(rawWhen) : null;
+    var now = new Date(), max = new Date(now.getTime() + 30 * 86400000);
+    if (!wd || isNaN(wd.getTime()) || wd.getTime() < now.getTime() - 60000 || wd.getTime() > max.getTime()) bad.push('bWhen');
+    if (bad.length){
+      showBookErr('입력값을 확인해 주세요 — 차종·차량번호는 필수이고, 희망 일시는 지금부터 30일 이내로 골라 주세요.', bad);
+      return;
+    }
+    var rec = { id:'u' + Date.now(), kind:kind, car:car, plate:plate, when:fmtWhen(wd), status:'confirmed', note:note, isNew:true };
+    svcExtra.unshift(rec);
+    if (svcExtra.length > 12) svcExtra.length = 12;
+    store(SVC_KEY, JSON.stringify(svcExtra));
+    renderService();
+    closeModal(bookModal);
+    toast('예약 요청을 보냈어요 · 목록 맨 위에 추가됐어요');
+  });
+
+  /* ── 월간 회의 보고서 · 풀스크린 슬라이드 덱 ─────────────── */
+  var deck = $('deck'), deckIdx = 0, deckLastFocus = null;
+  function deckSlides(){
+    var g = goals, K = DATA.kpi, fr = factorRanks();
+    var rows = branchScores();
+    var usIdx = 0; for (var i=0;i<rows.length;i++){ if (rows[i].us){ usIdx = i; break; } }
+    var usRank = usIdx + 1, us = rows[usIdx];
+
+    /* ① 표지 */
+    var s1 = '<div class="sl sl-cover">'
+      + '<div class="sl-cover-bg" aria-hidden="true"></div>'
+      + '<div class="sl-eyebrow">MY BMW ATELIER · SONGDO NEWCAR</div>'
+      + '<div class="sl-cover-title">Songdo NewCar</div>'
+      + '<div class="sl-cover-lead">12월 운영 브리핑 · 이홍석 지점장님</div>'
+      + '<div class="sl-cover-meta"><span>2026. 12. 31</span><span>샘플 데이터</span><span>전 지점 종합 ' + usRank + '위 · ' + us.score.toFixed(1) + '점</span></div>'
+      + '</div>';
+
+    /* ② 핵심 KPI 4대 지표 */
+    function kc(label, val, cls, sub){
+      return '<div class="dk-card"><div class="dk-lbl">' + label + '</div><div class="dk-val ' + (cls || '') + '">' + val + '</div><div class="dk-sub">' + sub + '</div></div>';
+    }
+    var convDiff = round1(K.conv - g.conv);
+    var cPct = pctOf(K.contracts, g.contract), dPct = pctOf(K.deliveries, g.delivery), pPct = pctOf(K.pipeline.total, g.pipeline);
+    var s2 = '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">KEY METRICS</div><h2 class="sl-h">핵심 KPI 4대 지표</h2><p class="sl-sub">2026년 12월 스냅샷 · 목표 대비 달성률</p></div>'
+      + '<div class="dk-grid four">'
+      + kc('리드→시승 전환율', '+' + K.conv.toFixed(1) + '<small>%</small>', convDiff >= 0 ? 'good' : 'bad', '목표 ' + fmt1(g.conv) + '% 대비 <b>' + (convDiff >= 0 ? '+' : '') + convDiff.toFixed(1) + 'pt</b> · 전 지점 ' + fr.v + '위')
+      + kc('월간 계약 대수', K.contracts + '<small> / ' + g.contract + '대</small>', cPct >= 100 ? 'good' : cPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(cPct) + '%</b> · 전 지점 ' + fr.c + '위')
+      + kc('월간 출고 대수', K.deliveries + '<small> / ' + g.delivery + '대</small>', dPct >= 100 ? 'good' : dPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(dPct) + '%</b> · 전 지점 ' + fr.d + '위')
+      + kc('가망고객 파이프라인', K.pipeline.total + '<small> / ' + g.pipeline + '건</small>', pPct >= 100 ? 'good' : pPct < 70 ? 'bad' : '', '달성 <b>' + Math.round(pPct) + '%</b> · 핫리드 ' + K.pipeline.hot + ' · 시승대기 ' + K.pipeline.wait + ' · 계약진행 ' + K.pipeline.prog)
+      + '</div>'
+      + '<p class="sl-sub">한 줄 요약 — 계약 ' + fr.c + '위 · 전환 ' + fr.v + '위 · 출고 ' + fr.d + '위, 종합 ' + usRank + '위(' + us.score.toFixed(1) + '점)</p>'
+      + '</div>';
+
+    /* ③ 지점원별 목표 달성률 TOP */
+    var trows = DATA.team.map(function(m){
+      var prog = pctOf(m.c, m.cg), conv = pctOf(m.drives, m.leads);
+      return { m:m, prog:prog, conv:conv };
+    }).sort(function(a,b){ return b.prog - a.prog; });
+    var s3 = '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">BRANCH STAFF</div><h2 class="sl-h">지점원별 목표 달성률 TOP</h2><p class="sl-sub">계약 달성률 기준 · 시승 전환율 목표 ' + fmt1(g.conv) + '%</p></div>'
+      + '<div class="dk-rows">' + trows.map(function(r, i){
+          var m = r.m, cls = r.prog >= 100 ? 'good' : r.prog < 70 ? 'bad' : 'mid';
+          return '<div class="dk-row' + (i === 0 ? ' top1' : '') + '">'
+            + '<span class="dk-av" aria-hidden="true">' + esc(m.id) + '</span>'
+            + '<span class="dk-nm"><b>' + (i+1) + '위 · ' + esc(m.name) + '</b><small>계약 ' + m.c + '/' + m.cg + ' · 출고 ' + m.d + '/' + m.dg + ' · 시승 ' + r.conv.toFixed(1) + '%</small></span>'
+            + '<span class="dk-pct ' + cls + '">' + Math.round(r.prog) + '%</span>'
+            + '<span class="dk-bar"><i style="width:' + Math.min(100, r.prog).toFixed(1) + '%"></i></span>'
+            + '</div>';
+        }).join('') + '</div>'
+      + '</div>';
+
+    /* ④ 시승차 · 결재 · 서비스 현황 */
+    var fcnt = { ready:0, drive:0, check:0 }; DATA.fleet.forEach(function(c){ if (fcnt[c.status] !== undefined) fcnt[c.status]++; });
+    var pend = pendingApprs();
+    var sall = svcAll();
+    var scnt = { confirmed:0, in:0, done:0 }; sall.forEach(function(s){ if (scnt[s.status] !== undefined) scnt[s.status]++; });
+    var fcol = { ready:'#4ADE80', drive:'#8FB0FF', check:'#FBBF24' };
+    var p1 = '<div class="dk-panel"><h4>시승차 현황 <em>' + DATA.fleet.length + '대 · 대기 ' + fcnt.ready + '</em></h4>'
+      + DATA.fleet.map(function(c){ var st = FLEET_ST[c.status]; return '<div class="dk-li"><b>' + esc(c.name) + '</b><span style="color:' + fcol[c.status] + '">' + st.label + ' · ' + esc(c.time) + '</span></div>'; }).join('') + '</div>';
+    var p2 = '<div class="dk-panel"><h4>결재 · 승인 대기 <em>대기 ' + pend.length + '건</em></h4>'
+      + (pend.length ? pend.map(function(a){ return '<div class="dk-li"><b>' + esc(a.title) + '</b><span>' + esc(a.delay) + '</span></div>'; }).join('')
+                     : '<div class="dk-li"><b>모든 결재를 처리했습니다</b><span>대기 0건</span></div>')
+      + '</div>';
+    var p3 = '<div class="dk-panel"><h4>서비스센터 예약 <em>확정 ' + scnt.confirmed + ' · 입고 ' + scnt.in + ' · 완료 ' + scnt.done + '</em></h4>'
+      + sall.slice(0, 4).map(function(s){ var st = SVC_ST[s.status] || SVC_ST.confirmed; return '<div class="dk-li"><b>' + esc(s.kind) + ' · ' + esc(s.car) + '</b><span>' + esc(s.when) + ' ' + st.label + '</span></div>'; }).join('') + '</div>';
+    var s4 = '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">OPERATIONS</div><h2 class="sl-h">시승차 · 결재 · 서비스 현황</h2><p class="sl-sub">지점 운영 3대 축 · 샘플 데이터</p></div>'
+      + '<div class="dk-cols">' + p1 + p2 + p3 + '</div>'
+      + '</div>';
+
+    /* ⑤ 전 지점 순위 & 익월 액션 플랜 */
+    var s5 = '<div class="sl">'
+      + '<div class="sl-head"><div class="sl-eyebrow">RANKING &amp; NEXT MONTH</div><h2 class="sl-h">전 지점 순위 &amp; 익월 액션 플랜</h2><p class="sl-sub">종합 달성률 = 계약 45% + 출고 35% + 리드→시승 20%</p></div>'
+      + '<div class="dk-two">'
+      +  '<div class="dk-rows">' + rows.map(function(r, i){
+           return '<div class="dk-rank-row' + (r.us ? ' us' : '') + '"><span class="no">' + (i+1) + '</span><b>' + esc(r.name) + (r.us ? ' · 우리 지점' : '') + '</b><span class="pt">' + r.score.toFixed(1) + '</span></div>';
+         }).join('') + '</div>'
+      +  '<ul class="dk-plan">'
+      +   '<li><i>1</i><span><b>1월 목표 재설정</b> — 계약 ' + g.contract + '대 · 출고 ' + g.delivery + '대 · 전환율 ' + fmt1(g.conv) + '%+<small>12월 실적 ' + K.contracts + '/' + g.contract + ' · ' + K.deliveries + '/' + g.delivery + ' 기준</small></span></li>'
+      +   '<li><i>2</i><span><b>시승 회전율 극대화</b> — 대기 ' + fcnt.ready + '대 즉시 투입, 주말 시승 예약 선배정<small>시승중 ' + fcnt.drive + '대 · 점검·세차 ' + fcnt.check + '대</small></span></li>'
+      +   '<li><i>3</i><span><b>결재 지연 0건</b> — 당일 승인 원칙<small>현재 대기 ' + pend.length + '건 · 최대 2일 지연</small></span></li>'
+      +   '<li><i>4</i><span><b>서비스 슬롯 선확보</b> — PDI 주 2회, 출고 피크 대비<small>예약 현황 ' + sall.length + '건 · 확정 ' + scnt.confirmed + '건</small></span></li>'
+      +  '</ul>'
+      + '</div>'
+      + '</div>';
+
+    return [s1, s2, s3, s4, s5];
+  }
+  function renderDeckSlide(){
+    var slides = deckSlides(), n = slides.length;
+    if (deckIdx < 0) deckIdx = 0;
+    if (deckIdx > n - 1) deckIdx = n - 1;
+    $('deckStage').innerHTML = slides[deckIdx];
+    $('deckIdx').textContent = (deckIdx + 1) + ' / ' + n;
+    $('deckPrev').disabled = deckIdx === 0;
+    $('deckNext').disabled = deckIdx === n - 1;
+    $('deckDots').innerHTML = slides.map(function(_, i){ return '<i' + (i === deckIdx ? ' class="on"' : '') + '></i>'; }).join('');
+    $('deckStage').scrollTop = 0;
+  }
+  function deckGo(d){
+    var n = deckSlides().length;
+    var next = Math.min(n - 1, Math.max(0, deckIdx + d));
+    if (next === deckIdx) return;
+    deckIdx = next;
+    renderDeckSlide();
+  }
+  function openDeck(){
+    deckLastFocus = document.activeElement;
+    deckIdx = 0;
+    renderDeckSlide();
+    deck.hidden = false;
+    document.body.classList.add('deck-open');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ deck.classList.add('on'); }); });
+    try { $('deckClose').focus({ preventScroll: true }); }catch(e){}
+  }
+  function closeDeck(){
+    if (deck.hidden) return;
+    deck.classList.remove('on');
+    document.body.classList.remove('deck-open');
+    setTimeout(function(){ deck.hidden = true; }, 200);
+    if (deckLastFocus && deckLastFocus.focus){ try { deckLastFocus.focus({ preventScroll: true }); }catch(e){} }
+  }
+  $('deckOpen').addEventListener('click', openDeck);
+  $('deckClose').addEventListener('click', closeDeck);
+  $('deckPrev').addEventListener('click', function(){ deckGo(-1); });
+  $('deckNext').addEventListener('click', function(){ deckGo(1); });
+  var deckTx = null;
+  $('deckStage').addEventListener('touchstart', function(e){ deckTx = (e.touches && e.touches.length === 1) ? e.touches[0].clientX : null; }, { passive:true });
+  $('deckStage').addEventListener('touchend', function(e){
+    if (deckTx === null) return;
+    var dx = e.changedTouches[0].clientX - deckTx; deckTx = null;
+    if (Math.abs(dx) > 52) deckGo(dx < 0 ? 1 : -1);
+  }, { passive:true });
 
   /* ── 초기화 ────────────────────────────────────────────── */
   applyTheme(read(THEME_KEY), false);
