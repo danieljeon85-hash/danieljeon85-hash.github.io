@@ -1,5 +1,5 @@
 /* DaniL.J 찬양 콘티 v1 — 오프라인 캐시 (pages: network-first / assets: cache-first) */
-const V = 'danilj-worship-20261231-worship1';
+const V = 'danilj-worship-20261231-worship2';
 const CORE = [
   './',
   'index.html',
