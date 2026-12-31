@@ -406,6 +406,8 @@
     viewHome: $('view-home'),
     viewSell: $('view-sell'),
     viewBuy: $('view-buy'),
+    /* 20261231-bpsglass01 · 3안 — 판매·매입에서만 보이는 초슬림 상단 탭 (홈은 히어로 하단 글래스 탭) */
+    slimNav: $('slimNav'),
     navBtns: Array.from(document.querySelectorAll('.nav-btn')),
     viewBtns: Array.from(document.querySelectorAll('[data-view]')),
     subTabs: Array.from(document.querySelectorAll('.sub-tab')),
@@ -1556,6 +1558,7 @@
     els.viewHome.hidden = view !== 'home';
     els.viewSell.hidden = view !== 'sell';
     els.viewBuy.hidden = view !== 'buy';
+    if (els.slimNav) els.slimNav.hidden = view === 'home';
 
     els.navBtns.forEach((btn) => {
       if (btn.dataset.view === view) btn.setAttribute('aria-current', 'page');

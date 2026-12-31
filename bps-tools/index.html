@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsfinal02" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsglass01" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsfinal02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsfinal02">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsglass01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsglass01">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231-bpsfinal02">
+<link rel="stylesheet" href="styles.css?v=20261231-bpsglass01">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -1858,6 +1858,202 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
   .mstrip-send{ font-size:11.5px; padding:0 4px; }
 }
 </style>
+<style id="bpsglass-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsglass01 · 3안 — 히어로 하단 글래스 탭 (인천 BPS 데스크 · bps-tools)
+   ① 홈  — 상단 앱바 46px 한 줄 + 히어로(116px · 하단 리퀴드 글래스 [홈|판매|매입] 도킹)
+           중복 쇼룸 탭바 행(인천 BPS SHOWROOM) 제거 · 인천 BPS 3번 → 2번 · 전시장 사진 2번 → 1번
+   ② 판매 · 매입 — 초슬림 1행 [홈 | 판매 | 매입] 세그먼트 바 (44px · sticky)
+   ③ 클래식 테마 — 딥네이비 히어로 + 다크 글래스 탭으로 그대로 읽히게 유지
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 앱바 — 46px 한 줄 (브랜드 · 검색 · 테마 · 홈 화면 추가 · 프로필) ── */
+.top .appbar{ height:calc(46px + env(safe-area-inset-top)); padding:env(safe-area-inset-top) 16px 0;
+  display:flex; align-items:center; }
+.top .appbar .appbar-in{ width:100%; height:46px; }
+@media (max-width:767px){
+  .top .appbar{ padding:env(safe-area-inset-top) 12px 0; }
+}
+
+/* ── ② 판매 · 매입 — 초슬림 1행 세그먼트 바 (44px = 38 + 6) ────────────── */
+.top #slimNav.main-nav{ display:block; padding:0 12px 6px; border-top:0; background:transparent; }
+.slim-tabs{
+  width:100%; max-width:440px; height:38px; margin:0 auto; padding:3px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; border-radius:999px;
+  background:rgba(237,242,249,.88);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 2px rgba(10,20,36,.06), 0 10px 20px -18px rgba(10,20,36,.4);
+  -webkit-backdrop-filter:blur(10px) saturate(160%); backdrop-filter:blur(10px) saturate(160%);
+}
+.slim-tabs .nav-btn.slim-tab{
+  min-height:0; height:32px; padding:0 8px; border-radius:999px; background:transparent; box-shadow:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:750; letter-spacing:-.015em; color:#5B6878; white-space:nowrap;
+  transition:background .16s, color .16s, box-shadow .16s, transform .12s;
+}
+.slim-tabs .nav-btn.slim-tab .ico{ width:14px; height:14px; }
+.slim-tabs .nav-btn.slim-tab[aria-current="page"]{
+  background:rgba(255,255,255,.96); color:var(--ink);
+  box-shadow:0 1px 2px rgba(10,20,36,.06), 0 8px 16px -10px rgba(10,20,36,.32);
+}
+.slim-tabs .nav-btn.slim-tab[aria-current="page"] .ico{ color:var(--cobalt-ink); }
+.slim-tabs .nav-btn.slim-tab:active{ transform:scale(.985); }
+
+/* ── ③ 히어로 하단 도킹 · 리퀴드 글래스 세그먼트 탭 (모바일 390 기준) ── */
+#view-home .hero .hero-tabs{
+  position:absolute; left:8px; right:8px; bottom:8px; z-index:3;
+  height:40px; padding:3px; border-radius:999px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(180%); backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 12px 22px -16px rgba(10,20,36,.5);
+}
+#view-home .hero .hero-tabs .nav-btn.hero-tab{
+  min-height:0; height:32px; padding:0; border-radius:999px; background:transparent; box-shadow:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:750; letter-spacing:-.015em; color:#2D3E54; white-space:nowrap;
+  transition:background .16s, color .16s, box-shadow .16s, transform .12s;
+}
+#view-home .hero .hero-tabs .nav-btn.hero-tab .ico{ width:14px; height:14px; }
+#view-home .hero .hero-tabs .nav-btn.hero-tab[aria-current="page"]{
+  background:rgba(255,255,255,.95); color:var(--ink);
+  box-shadow:0 1px 2px rgba(10,20,36,.08), 0 8px 16px -10px rgba(10,20,36,.38);
+}
+#view-home .hero .hero-tabs .nav-btn.hero-tab[aria-current="page"] .ico{ color:var(--cobalt-ink); }
+#view-home .hero .hero-tabs .nav-btn.hero-tab:active{ transform:scale(.985); }
+
+/* ── ④ 홈 히어로 — 모바일(≤767px) · 116px 풀블리드 소프트 펄 (아틀리에) ── */
+@media (max-width:767px){
+  html[data-theme] #view-home .hero{
+    position:relative; display:flex; flex-direction:column;
+    height:116px !important; min-height:0 !important;
+    border-radius:20px; overflow:hidden; background:#F2F7FD;
+    box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 44px -36px rgba(10,20,36,.42);
+  }
+  html[data-theme] #view-home .hero > img:not(.hero-thumb-m){
+    display:block !important; position:absolute; left:0; right:0; top:0; bottom:0;
+    width:100%; height:100% !important; max-width:none;
+    object-fit:cover; object-position:right 54% !important; opacity:1;
+    filter:saturate(1.10) contrast(1.05) brightness(1.06);
+    -webkit-mask-image:none !important; mask-image:none !important;
+  }
+  html[data-theme] #view-home .hero > .hero-shade{
+    display:block !important; position:absolute; left:0; right:0; top:0; bottom:0;
+    width:100%; height:100% !important; z-index:1;
+    background:
+      linear-gradient(180deg, rgba(242,247,253,0) 58%, rgba(242,247,253,.20) 100%),
+      linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 46%, rgba(255,255,255,.18) 74%, rgba(255,255,255,.02) 100%);
+  }
+  html[data-theme] #view-home .hero > .hero-content{
+    position:relative; z-index:2; flex:none; width:100%; max-width:none;
+    height:auto !important; min-height:0 !important;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start !important;
+    padding:11px 14px 0 !important;
+  }
+  html[data-theme] #view-home .hero .hero-kicker{ display:none !important; }
+  html[data-theme] #view-home .hero h1{
+    margin:0; align-self:flex-start; font-family:'Inter Tight','Pretendard'; color:#0A1424; text-shadow:none;
+    font-size:23px; font-weight:800; line-height:1.02; letter-spacing:-.045em; white-space:nowrap;
+  }
+  html[data-theme] #view-home .hero .hero-sub{
+    margin-top:4px; max-width:230px; font-size:10.5px; line-height:1.32; font-weight:600;
+    color:#44546A; white-space:nowrap;
+  }
+  html[data-theme] #view-home .hero .hero-tags{ display:none !important; }
+  html[data-theme] #view-home .hero .hero-credit{ display:none !important; }
+  html[data-theme] #view-home .hero .hero-thumb-m{ display:none !important; }
+}
+
+/* ── ⑤ 홈 히어로 — 데스크톱(≥768px) · 188px · 반응형 ─────────────────── */
+@media (min-width:768px){
+  html[data-theme] #view-home .hero{
+    position:relative; display:flex; flex-direction:column;
+    height:188px; min-height:0; border-radius:24px; overflow:hidden; background:#F2F7FD;
+    box-shadow:0 1px 2px rgba(10,20,36,.03), 0 30px 60px -44px rgba(10,20,36,.45);
+  }
+  html[data-theme] #view-home .hero > img:not(.hero-thumb-m){
+    display:block; position:absolute; inset:0; width:100%; height:100%; max-width:none;
+    object-fit:cover; object-position:right 54%; opacity:1;
+    filter:saturate(1.08) contrast(1.04) brightness(1.05);
+    -webkit-mask-image:none; mask-image:none;
+  }
+  html[data-theme] #view-home .hero > .hero-shade{
+    display:block; position:absolute; inset:0; width:100%; height:100%; z-index:1;
+    background:
+      linear-gradient(180deg, rgba(242,247,253,0) 60%, rgba(242,247,253,.18) 100%),
+      linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 34%, rgba(255,255,255,.26) 58%, rgba(255,255,255,.02) 82%);
+  }
+  html[data-theme] #view-home .hero > .hero-content{
+    position:relative; z-index:2; flex:none; width:100%; max-width:none;
+    height:auto; min-height:0;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+    padding:18px 26px 0;
+  }
+  html[data-theme] #view-home .hero .hero-kicker{ display:flex; align-self:flex-start; font-size:10px; letter-spacing:.12em; }
+  html[data-theme] #view-home .hero h1{
+    margin-top:5px; align-self:flex-start; font-family:'Inter Tight','Pretendard'; color:#0A1424; text-shadow:none;
+    font-size:34px; font-weight:800; line-height:1.02; letter-spacing:-.045em; white-space:nowrap;
+  }
+  html[data-theme] #view-home .hero .hero-sub{
+    margin-top:6px; align-self:flex-start; max-width:none; font-size:12.5px; line-height:1.45;
+    font-weight:600; color:#3F4F63; white-space:nowrap;
+  }
+  html[data-theme] #view-home .hero .hero-tags{ display:none; }
+  html[data-theme] #view-home .hero .hero-credit{ display:block; top:16px; right:20px; bottom:auto; font-size:9px; max-width:280px; }
+  html[data-theme] #view-home .hero .hero-thumb-m{ display:none !important; }
+
+  html[data-theme] #view-home .hero .hero-tabs{
+    left:0; right:0; bottom:12px; margin:0 auto; width:min(460px, calc(100% - 40px));
+    height:44px; padding:4px; gap:3px;
+  }
+  html[data-theme] #view-home .hero .hero-tabs .nav-btn.hero-tab{ height:36px; font-size:13px; gap:6px; }
+  html[data-theme] #view-home .hero .hero-tabs .nav-btn.hero-tab .ico{ width:15px; height:15px; }
+}
+
+/* ── ⑥ 클래식 테마 — 딥네이비 히어로 + 다크 글래스 탭 (가독성 유지) ───── */
+html[data-theme="classic"] #view-home .hero{ background:#0B1628; }
+html[data-theme="classic"] #view-home .hero .hero-tabs{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 12px 22px -16px rgba(0,0,0,.55);
+}
+html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab{ color:rgba(255,255,255,.88); }
+html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab .ico{ color:rgba(255,255,255,.8); }
+html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-current="page"]{
+  background:rgba(255,255,255,.95); color:#0B1F3A;
+  box-shadow:0 1px 2px rgba(0,0,0,.18), 0 8px 16px -10px rgba(0,0,0,.45);
+}
+html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-current="page"] .ico{ color:#1D4ED8; }
+@media (max-width:767px){
+  html[data-theme="classic"] #view-home .hero > .hero-shade{
+    background:
+      linear-gradient(180deg, rgba(7,20,38,0) 56%, rgba(7,20,38,.34) 100%),
+      linear-gradient(90deg, rgba(7,20,38,.92) 0%, rgba(7,20,38,.74) 44%, rgba(7,20,38,.30) 72%, rgba(7,20,38,.08) 100%);
+  }
+  html[data-theme="classic"] #view-home .hero h1{ color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.28); }
+  html[data-theme="classic"] #view-home .hero .hero-sub{ color:#CBD9EB; }
+}
+@media (min-width:768px){
+  html[data-theme="classic"] #view-home .hero > .hero-shade{
+    background:
+      linear-gradient(180deg, rgba(7,20,38,0) 58%, rgba(7,20,38,.30) 100%),
+      linear-gradient(90deg, rgba(7,20,38,.94) 0%, rgba(7,20,38,.82) 36%, rgba(7,20,38,.30) 60%, rgba(7,20,38,.08) 84%);
+  }
+  html[data-theme="classic"] #view-home .hero .hero-kicker{ color:#B9D0EE; }
+  html[data-theme="classic"] #view-home .hero .hero-kicker .dot{ background:#60A5FA; box-shadow:0 0 0 4px rgba(96,165,250,.16); }
+  html[data-theme="classic"] #view-home .hero h1{ color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.28); }
+  html[data-theme="classic"] #view-home .hero .hero-sub{ color:#CBD9EB; }
+  html[data-theme="classic"] #view-home .hero .hero-credit{ color:rgba(235,243,255,.70); }
+  /* 아틀리에 — 사진 크레딧은 하늘 위에서도 읽히게 얇은 글래스 칩으로 */
+  html[data-theme="atelier"] #view-home .hero .hero-credit{
+    color:rgba(10,20,36,.66); background:rgba(255,255,255,.62);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    padding:3px 9px; border-radius:999px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.82), 0 8px 16px -12px rgba(10,20,36,.45);
+  }
+}
+</style>
 </head>
 <body>
 
@@ -1906,22 +2102,18 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
       </div>
     </header>
 
-    <!-- 20261231-bpsfinal01 · 2안 · 좌측 쇼룸 썸네일 + 우측 3탭 -->
-    <nav class="main-nav sr-nav sr2" aria-label="주요 메뉴">
-      <div class="sr2-left">
-        <span class="sr2-thumb" aria-hidden="true"><img src="assets/branch-incheon-1200.webp" alt="" width="58" height="46" decoding="async"></span>
-        <span class="sr2-mark"><b>인천 BPS</b><em>SHOWROOM</em></span>
-      </div>
-      <div class="sr2-tabs">
-        <button class="nav-btn sr2-tab" type="button" data-view="home" aria-current="page">
+    <!-- 20261231-bpsglass01 · 3안 · 판매·매입에서만 보이는 초슬림 1행 탭 (홈에서는 히어로 하단 글래스 탭) -->
+    <nav class="main-nav slim-nav" id="slimNav" aria-label="주요 메뉴" hidden>
+      <div class="slim-tabs">
+        <button class="nav-btn slim-tab" type="button" data-view="home">
           <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
           <span>홈</span>
         </button>
-        <button class="nav-btn sr2-tab" type="button" data-view="sell">
+        <button class="nav-btn slim-tab" type="button" data-view="sell">
           <svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg>
           <span>판매</span>
         </button>
-        <button class="nav-btn sr2-tab" type="button" data-view="buy">
+        <button class="nav-btn slim-tab" type="button" data-view="buy">
           <svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>
           <span>매입</span>
         </button>
@@ -1952,6 +2144,21 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
             <span>A4 인쇄</span>
           </div>
         </div>
+        <!-- 20261231-bpsglass01 · 3안 · 히어로 하단에 도킹된 리퀴드 글래스 세그먼트 탭 -->
+        <nav class="hero-tabs" id="heroTabs" aria-label="주요 메뉴">
+          <button class="nav-btn hero-tab" type="button" data-view="home" aria-current="page">
+            <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
+            <span>홈</span>
+          </button>
+          <button class="nav-btn hero-tab" type="button" data-view="sell">
+            <svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg>
+            <span>판매</span>
+          </button>
+          <button class="nav-btn hero-tab" type="button" data-view="buy">
+            <svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>
+            <span>매입</span>
+          </button>
+        </nav>
         <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
         <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
       </div>
@@ -3184,8 +3391,8 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
   </div>
 </div>
 
-<script src="cloud.js?v=20261231-bpsfinal02"></script>
-<script src="app.js?v=20261231-bpsfinal02"></script>
+<script src="cloud.js?v=20261231-bpsglass01"></script>
+<script src="app.js?v=20261231-bpsglass01"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -3224,7 +3431,7 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpsfinal02';
+  var BUILD = '20261231-bpsglass01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
