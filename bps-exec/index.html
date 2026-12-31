@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsexecb01" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsexec10" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2648,6 +2648,418 @@ html[data-theme="classic"] .hero-foot .seg.scope button[aria-pressed="true"]{ ba
   #execBar{ display:none !important; }
 }
 </style>
+<style id="pptb-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsexec10 · 맞춤 PPT 발표 빌더 (BPS 운영 · bps-exec/index.html)
+   · 2모드 세그먼트 [지점장 회의용 | 월간 사업부 회의용] · 체크박스 슬라이드 선택(10장)
+   · 회의실 도구: 📎 자료 올리기 · ＋ 발표 안건 · ✎ 표지 편집 · 📺 큰 화면 연결 · 3테마
+   · 순수 SVG 차트(막대 · 꺾은선 · 도넛 · 누적 비율 바 · 순위 비교 · 워터폴) — 외부 CDN 0
+   ═══════════════════════════════════════════════════════════════════════════ */
+.pptb{ position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; background:var(--pp-bg); color:var(--pp-ink);
+  /* ① 다크 네이비 (기본) */
+  --pp-bg:#070E1C; --pp-ink:#F2F6FC; --pp-strong:#FFFFFF; --pp-ink2:#DCE6F5; --pp-muted:#9FB0C8;
+  --pp-accent:#8FB0FF; --pp-accent2:#5B86EE;
+  --pp-bgfx:radial-gradient(800px 480px at 88% -8%, rgba(46,91,224,.34) 0%, rgba(46,91,224,0) 62%), radial-gradient(680px 420px at 0% 108%, rgba(29,78,216,.20) 0%, rgba(29,78,216,0) 60%);
+  --pp-card:rgba(255,255,255,.055); --pp-cardb:rgba(143,176,255,.18); --pp-cardsh:0 0 0 rgba(0,0,0,0);
+  --pp-row:rgba(255,255,255,.05); --pp-rowb:rgba(143,176,255,.14);
+  --pp-track:rgba(255,255,255,.10); --pp-line:rgba(255,255,255,.09);
+  --pp-good:#4ADE80; --pp-bad:#F87171; --pp-mid:#E2E8F0; --pp-warn:#FBBF24;
+  --pp-us-b:#5B86EE; --pp-us-bg:rgba(91,134,238,.18);
+  --pp-chip:rgba(255,255,255,.08); --pp-chipb:rgba(255,255,255,.16); --pp-chipt:#C9D8EA;
+  --pp-btn:rgba(255,255,255,.08); --pp-btnb:rgba(255,255,255,.14); --pp-btnh:rgba(255,255,255,.15);
+  --pp-primary:#2E5BE0; --pp-primaryh:#3B68EE; --pp-primaryink:#FFFFFF;
+  --pp-sw-bg:rgba(255,255,255,.06); --pp-sw-b:rgba(255,255,255,.14); --pp-sw-on:#2E5BE0; --pp-sw-onink:#FFFFFF; --pp-sw-ink:#C7D3E6;
+  --pp-c1:#5B86EE; --pp-c2:#34D399; --pp-c3:#FBBF24; --pp-c4:#F87171; --pp-c5:#A78BFA; --pp-c6:#22D3EE;
+  --pp-grid:rgba(255,255,255,.10); --pp-axis:rgba(255,255,255,.24);
+  --pp-av-a:#5B86EE; --pp-av-b:#163AA8; --pp-av-ink:#FFFFFF;
+  --pp-cover-op:.26; --pp-cover-filter:none;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em; font-variant-numeric:tabular-nums;
+}
+/* ② 펄 화이트 — 밝은 회의실·프로젝터 모드 */
+.pptb[data-pptb-theme="pearl"]{
+  --pp-bg:#F5F8FC; --pp-ink:#0B172A; --pp-strong:#0A1424; --pp-ink2:#334155; --pp-muted:#4A5A70;
+  --pp-accent:#1D4ED8; --pp-accent2:#1D4ED8;
+  --pp-bgfx:radial-gradient(900px 520px at 88% -10%, #E1ECFF 0%, rgba(225,236,255,0) 62%), radial-gradient(720px 440px at 0% 110%, #EAF1FB 0%, rgba(234,241,251,0) 60%);
+  --pp-card:#FFFFFF; --pp-cardb:#D7E2F0; --pp-cardsh:0 1px 2px rgba(10,20,36,.04), 0 16px 30px -24px rgba(10,20,36,.32);
+  --pp-row:#FFFFFF; --pp-rowb:#D7E2F0;
+  --pp-track:#E3EAF5; --pp-line:#D7E2F0;
+  --pp-good:#047857; --pp-bad:#B91C1C; --pp-mid:#0F172A; --pp-warn:#B45309;
+  --pp-us-b:#1D4ED8; --pp-us-bg:#E9F0FF;
+  --pp-chip:#FFFFFF; --pp-chipb:#CFDBEC; --pp-chipt:#334155;
+  --pp-btn:#FFFFFF; --pp-btnb:#CFDBEC; --pp-btnh:#EAF1FB;
+  --pp-primary:#1D4ED8; --pp-primaryh:#163AA8; --pp-primaryink:#FFFFFF;
+  --pp-sw-bg:#FFFFFF; --pp-sw-b:#CFDBEC; --pp-sw-on:#0A1424; --pp-sw-onink:#FFFFFF; --pp-sw-ink:#3B4A60;
+  --pp-c1:#3B6EF0; --pp-c2:#10B981; --pp-c3:#F59E0B; --pp-c4:#DC2626; --pp-c5:#7C3AED; --pp-c6:#0891B2;
+  --pp-grid:#E3EAF5; --pp-axis:#CBD5E1;
+  --pp-av-a:#3B6EF0; --pp-av-b:#163AA8; --pp-av-ink:#FFFFFF;
+  --pp-cover-op:.15; --pp-cover-filter:saturate(.9);
+}
+/* ③ 에디토리얼 슬레이트 — 매거진 감성 */
+.pptb[data-pptb-theme="slate"]{
+  --pp-bg:#1A202B; --pp-ink:#F4F1EA; --pp-strong:#FFFDF8; --pp-ink2:#E3DDD1; --pp-muted:#B3AFA5;
+  --pp-accent:#E0B055; --pp-accent2:#C9933A;
+  --pp-bgfx:radial-gradient(820px 480px at 90% -10%, rgba(217,164,65,.16) 0%, rgba(217,164,65,0) 62%), radial-gradient(680px 420px at 0% 110%, rgba(120,140,170,.14) 0%, rgba(120,140,170,0) 60%);
+  --pp-card:rgba(255,255,255,.045); --pp-cardb:rgba(224,176,85,.20); --pp-cardsh:0 0 0 rgba(0,0,0,0);
+  --pp-row:rgba(255,255,255,.04); --pp-rowb:rgba(224,176,85,.14);
+  --pp-track:rgba(255,255,255,.10); --pp-line:rgba(255,255,255,.10);
+  --pp-good:#7ED6A6; --pp-bad:#F28B82; --pp-mid:#EDE8DD; --pp-warn:#E9B44C;
+  --pp-us-b:#D9A441; --pp-us-bg:rgba(217,164,65,.13);
+  --pp-chip:rgba(255,255,255,.06); --pp-chipb:rgba(255,255,255,.16); --pp-chipt:#E3DDD1;
+  --pp-btn:rgba(255,255,255,.07); --pp-btnb:rgba(255,255,255,.16); --pp-btnh:rgba(255,255,255,.13);
+  --pp-primary:#D9A441; --pp-primaryh:#E6B65A; --pp-primaryink:#1B1A16;
+  --pp-sw-bg:rgba(255,255,255,.05); --pp-sw-b:rgba(255,255,255,.14); --pp-sw-on:#D9A441; --pp-sw-onink:#1B1A16; --pp-sw-ink:#D6D0C4;
+  --pp-c1:#6FA8FF; --pp-c2:#7ED6A6; --pp-c3:#E0B055; --pp-c4:#F28B82; --pp-c5:#C4A1FF; --pp-c6:#6FD3E8;
+  --pp-grid:rgba(255,255,255,.10); --pp-axis:rgba(255,255,255,.26);
+  --pp-av-a:#C9933A; --pp-av-b:#7A5320; --pp-av-ink:#FFFFFF;
+  --pp-cover-op:.22; --pp-cover-filter:saturate(.75) sepia(.12);
+}
+.pptb::before{ content:""; position:absolute; inset:0; pointer-events:none; background:var(--pp-bgfx); }
+.pptb > *{ position:relative; z-index:1; }
+body.pptb-open .toast{ z-index:1200; }
+.pptb-inner{ position:relative; z-index:1; display:flex; flex-direction:column; width:100%; max-width:1240px; margin:0 auto; height:100%;
+  padding:calc(10px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom)); gap:8px; }
+
+/* ── 상단 바 ─────────────────────────────────────────────── */
+.pptb-top{ flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+.pptb-brand{ order:1; display:inline-flex; align-items:center; gap:7px; font-size:9.5px; font-weight:800; letter-spacing:.13em; color:var(--pp-accent); white-space:nowrap; }
+.pptb-brand i{ width:5px; height:5px; border-radius:50%; background:var(--pp-accent); flex:none; }
+.pptb-idx-top{ order:2; margin-left:auto; font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--pp-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pptb-close{ order:3; flex:none; display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px;
+  background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink2); font-size:11.5px; font-weight:750; white-space:nowrap; }
+.pptb-close:hover{ background:var(--pp-btnh); }
+.pptb-close svg{ width:12px; height:12px; }
+.pptb-r2{ order:4; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; min-width:0; }
+.pptb-mode{ display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:var(--pp-sw-bg); border:1px solid var(--pp-sw-b);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); flex:none; }
+.pptb-modebtn{ display:inline-flex; align-items:center; justify-content:center; gap:5px; height:30px; padding:0 11px; border-radius:999px; font-size:11.5px; font-weight:750;
+  letter-spacing:-.01em; color:var(--pp-sw-ink); white-space:nowrap; transition:background .15s, color .15s; }
+.pptb-modebtn[aria-pressed="true"]{ background:var(--pp-sw-on); color:var(--pp-sw-onink); box-shadow:0 8px 16px -12px rgba(0,0,0,.5); }
+.pptb-modebtn:hover:not([aria-pressed="true"]){ background:var(--pp-btnh); }
+.pptb-tools{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-width:0; }
+.pptb-tool{ display:inline-flex; align-items:center; justify-content:center; gap:4px; height:30px; padding:0 9px; border-radius:999px;
+  background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink); font-size:10.5px; font-weight:750; letter-spacing:-.01em; white-space:nowrap;
+  transition:background .15s, transform .1s; flex:none; }
+.pptb-tool:hover{ background:var(--pp-btnh); }
+.pptb-tool:active{ transform:scale(.97); }
+.pptb-tool.cta{ background:var(--pp-primary); border-color:var(--pp-primary); color:var(--pp-primaryink); }
+.pptb-tool.cta:hover{ background:var(--pp-primaryh); }
+.pptb-themes{ display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:var(--pp-sw-bg); border:1px solid var(--pp-sw-b); flex:none; }
+.pptb-th{ display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 8px; border-radius:999px; font-size:10px; font-weight:750; color:var(--pp-sw-ink); white-space:nowrap; }
+.pptb-th i{ width:8px; height:8px; border-radius:50%; flex:none; border:1px solid transparent; }
+.pptb-th[data-ptheme="navy"] i{ background:#163A8A; border-color:#6C95F2; }
+.pptb-th[data-ptheme="pearl"] i{ background:#FFFFFF; border-color:#B9C8DC; }
+.pptb-th[data-ptheme="slate"] i{ background:#D9A441; border-color:#E6B65A; }
+.pptb-th[aria-pressed="true"]{ background:var(--pp-sw-on); color:var(--pp-sw-onink); }
+.pptb-th:hover:not([aria-pressed="true"]){ background:var(--pp-btnh); }
+.pptb-modebtn:focus-visible,.pptb-tool:focus-visible,.pptb-th:focus-visible,.pptb-btn:focus-visible,.pptb-bact:focus-visible,.pptb-close:focus-visible,.pptb-go:focus-visible,.pptb-mid:focus-visible,.pptb-shx:focus-visible{ outline:2px solid var(--pp-accent); outline-offset:2px; }
+
+/* ── 뷰 전환 ─────────────────────────────────────────────── */
+.pptb-view{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+.pptb-view[hidden]{ display:none !important; }
+
+/* ── 빌더(체크박스 선택) ─────────────────────────────────── */
+.pptb-build{ gap:8px; }
+.pptb-bhead{ flex:none; display:flex; align-items:flex-end; justify-content:space-between; gap:8px 10px; flex-wrap:wrap; }
+.pptb-bhead h2{ font-size:clamp(18px,2.4vw,24px); font-weight:800; letter-spacing:-.03em; color:var(--pp-strong); line-height:1.2; }
+.pptb-bhead p{ margin-top:3px; font-size:12px; font-weight:600; color:var(--pp-muted); line-height:1.45; }
+.pptb-bacts{ display:flex; gap:6px; flex:none; }
+.pptb-bact{ height:32px; padding:0 12px; border-radius:999px; background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink); font-size:12px; font-weight:750; white-space:nowrap; }
+.pptb-bact:hover{ background:var(--pp-btnh); }
+.pptb-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-content:start; padding:2px 2px 4px; }
+.pptb-item{ position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:4px 9px; padding:11px 12px; border-radius:14px;
+  background:var(--pp-card); border:1px solid var(--pp-cardb); box-shadow:var(--pp-cardsh); cursor:pointer; min-width:0;
+  transition:border-color .15s, background .15s; -webkit-tap-highlight-color:transparent; }
+.pptb-item:hover{ border-color:var(--pp-accent2); }
+.pptb-item.on{ border-color:var(--pp-accent2); }
+.pptb-item input{ position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+.pptb-chk{ width:22px; height:22px; border-radius:7px; border:1.5px solid var(--pp-axis); display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.pptb-item input:checked + .pptb-chk{ background:var(--pp-primary); border-color:var(--pp-primary); }
+.pptb-item input:checked + .pptb-chk::after{ content:""; width:5px; height:10px; border:solid var(--pp-primaryink); border-width:0 2.2px 2.2px 0; transform:rotate(45deg) translate(-1px,-1px); }
+.pptb-item input:focus-visible + .pptb-chk{ outline:2px solid var(--pp-accent); outline-offset:2px; }
+.pptb-no{ flex:none; min-width:22px; font-size:11px; font-weight:800; letter-spacing:.03em; color:var(--pp-accent); font-variant-numeric:tabular-nums; }
+.pptb-itx{ flex:1 1 130px; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.pptb-itx b{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--pp-strong); line-height:1.25; word-break:keep-all; }
+.pptb-itx small{ font-size:11px; font-weight:600; color:var(--pp-muted); line-height:1.35; word-break:keep-all; }
+.pptb-badge{ flex:none; font-size:9.5px; font-weight:800; letter-spacing:.03em; padding:3px 7px; border-radius:999px; background:var(--pp-us-bg); color:var(--pp-accent); border:1px solid var(--pp-us-b); }
+.pptb-ct{ flex:none; font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:999px; background:var(--pp-chip); border:1px solid var(--pp-chipb); color:var(--pp-chipt); white-space:nowrap; }
+.pptb-del{ flex:none; height:26px; padding:0 9px; border-radius:999px; background:transparent; border:1px solid var(--pp-btnb); color:var(--pp-muted); font-size:10.5px; font-weight:750; }
+.pptb-del:hover{ color:var(--pp-bad); border-color:var(--pp-bad); }
+.pptb-startbar{ flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--pp-line); }
+.pptb-pick{ font-size:12px; font-weight:700; color:var(--pp-muted); line-height:1.35; }
+.pptb-go{ flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:46px; padding:0 20px; border-radius:999px;
+  background:var(--pp-primary); color:var(--pp-primaryink); font-size:14px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  box-shadow:0 14px 24px -16px rgba(46,91,224,.7); transition:background .15s, transform .1s; }
+.pptb-go:hover:not(:disabled){ background:var(--pp-primaryh); }
+.pptb-go:active:not(:disabled){ transform:scale(.98); }
+.pptb-go:disabled{ opacity:.4; cursor:default; }
+
+/* ── 발표(슬라이드) ─────────────────────────────────────── */
+.pptb-show{ gap:0; }
+.pptb-stage{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:4px 2px 2px; }
+.pptb-nav{ flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--pp-line); }
+.pptb-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; height:44px; padding:0 18px; border-radius:999px;
+  background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink); font-size:13px; font-weight:750; white-space:nowrap; transition:background .15s, transform .1s; }
+.pptb-btn:hover:not(:disabled){ background:var(--pp-btnh); }
+.pptb-btn:active:not(:disabled){ transform:scale(.98); }
+.pptb-btn:disabled{ opacity:.32; cursor:default; }
+.pptb-btn.primary{ background:var(--pp-primary); border-color:var(--pp-primary); color:var(--pp-primaryink); }
+.pptb-btn.primary:hover:not(:disabled){ background:var(--pp-primaryh); }
+.pptb-mid{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:74px; height:44px; padding:0 8px; border-radius:14px; color:var(--pp-ink2); }
+.pptb-mid b{ font-size:12.5px; font-weight:800; letter-spacing:.06em; font-variant-numeric:tabular-nums; }
+.pptb-mid small{ font-size:9.5px; font-weight:700; color:var(--pp-muted); letter-spacing:.02em; }
+.pptb-mid:hover{ background:var(--pp-btnh); }
+
+/* ── 슬라이드 공통 ───────────────────────────────────────── */
+.pbs{ display:flex; flex-direction:column; gap:12px; flex:1 1 auto; min-height:0; padding:4px; animation:pptbIn .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pptbIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.pbs-eyebrow{ display:flex; align-items:center; gap:8px; font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--pp-accent); line-height:1.2; flex-wrap:wrap; }
+.pbs-eyebrow::before{ content:""; width:18px; height:2px; border-radius:2px; background:var(--pp-accent2); flex:none; }
+.pbs-head{ display:flex; flex-direction:column; gap:5px; flex:none; min-width:0; }
+.pbs-h{ font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-.04em; line-height:1.15; color:var(--pp-strong); word-break:keep-all; overflow-wrap:anywhere; }
+.pbs-sub{ font-size:12px; font-weight:600; color:var(--pp-muted); line-height:1.5; word-break:keep-all; }
+.pbs-body{ display:flex; flex-direction:column; gap:10px; margin:auto 0; min-width:0; }
+.pbs-foot{ flex:none; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:10.5px; font-weight:700; color:var(--pp-muted); padding-top:6px; border-top:1px solid var(--pp-line); }
+.pbs-foot .sp{ margin-left:auto; }
+.pbs-sample{ display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; background:var(--pp-chip); border:1px solid var(--pp-chipb); color:var(--pp-chipt); font-size:9.5px; font-weight:800; letter-spacing:.03em; }
+
+/* 표지 */
+.pbs-cover{ position:relative; flex:1 1 auto; min-height:100%; justify-content:flex-end; gap:10px; padding:6px 0 4px; }
+.pbs-cover-bg{ position:absolute; inset:0; border-radius:22px; background:url('assets/branch-incheon.webp') center 45%/cover no-repeat; opacity:var(--pp-cover-op); filter:var(--pp-cover-filter);
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 70%, transparent 100%); mask-image:linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 70%, transparent 100%); }
+.pbs-cover > *{ position:relative; }
+.pbs-cover-title{ font-size:clamp(38px,7vw,84px); font-weight:800; letter-spacing:-.055em; line-height:1; color:var(--pp-strong); word-break:keep-all; overflow-wrap:anywhere; }
+.pbs-cover-title.long{ font-size:clamp(28px,5vw,56px); letter-spacing:-.045em; }
+.pbs-cover-lead{ font-size:clamp(14px,1.8vw,19px); font-weight:700; letter-spacing:-.02em; color:var(--pp-ink2); word-break:keep-all; overflow-wrap:anywhere; }
+.pbs-cover-notes{ max-width:720px; font-size:clamp(11.5px,1.3vw,14px); font-weight:600; color:var(--pp-muted); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+.pbs-cover-meta{ display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:4px; }
+.pbs-cover-meta span{ display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; background:var(--pp-chip); border:1px solid var(--pp-chipb); font-size:11px; font-weight:700; color:var(--pp-chipt); }
+
+/* 카드 */
+.pbs-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.pbs-card{ background:var(--pp-card); border:1px solid var(--pp-cardb); box-shadow:var(--pp-cardsh); border-radius:16px; padding:12px 14px; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.pbs-lbl{ font-size:11px; font-weight:700; color:var(--pp-muted); letter-spacing:-.01em; }
+.pbs-val{ font-size:clamp(22px,2.7vw,32px); font-weight:800; letter-spacing:-.04em; line-height:1.05; color:var(--pp-strong); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pbs-val small{ font-size:.5em; font-weight:700; color:var(--pp-muted); letter-spacing:-.02em; }
+.pbs-val.good{ color:var(--pp-good); }
+.pbs-val.bad{ color:var(--pp-bad); }
+.pbs-sub2{ font-size:10.5px; font-weight:650; color:var(--pp-muted); line-height:1.45; word-break:keep-all; }
+.pbs-sub2 b{ color:var(--pp-ink2); font-weight:800; }
+.pbs-cols{ display:grid; grid-template-columns:1fr; gap:10px; min-width:0; }
+.pbs-panel{ background:var(--pp-card); border:1px solid var(--pp-cardb); box-shadow:var(--pp-cardsh); border-radius:16px; padding:11px 12px 8px; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.pbs-panel h4{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--pp-accent); flex-wrap:wrap; }
+.pbs-panel h4 em{ font-style:normal; font-size:10px; font-weight:700; color:var(--pp-muted); }
+.pbs-chart{ min-width:0; }
+.pbs-chart svg{ width:100%; height:auto; display:block; }
+.pbs-ratio{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.pbs-ratios{ display:grid; grid-template-columns:1fr; gap:9px 18px; min-width:0; }
+.pbs-chart-mid{ max-width:820px; width:100%; margin:0 auto; }
+@media (min-width:720px){ .pbs-ratios{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.pbs-ratio-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11px; font-weight:700; color:var(--pp-ink2); }
+.pbs-ratio-h b{ font-size:13px; font-weight:800; color:var(--pp-strong); font-variant-numeric:tabular-nums; }
+.pbs-ratio small{ font-size:10px; font-weight:600; color:var(--pp-muted); }
+
+/* 리스트 · 순위 · 플랜 */
+.pbs-rows{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+.pbs-row{ display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:4px 10px; align-items:center; padding:9px 11px; border-radius:13px; background:var(--pp-row); border:1px solid var(--pp-rowb); min-width:0; }
+.pbs-av{ width:28px; height:28px; border-radius:9px; background:linear-gradient(150deg,var(--pp-av-a),var(--pp-av-b)); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--pp-av-ink); flex:none; }
+.pbs-nm{ min-width:0; }
+.pbs-nm b{ display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--pp-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-nm small{ display:block; margin-top:1px; font-size:10.5px; font-weight:600; color:var(--pp-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-pct{ font-size:15.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; text-align:right; color:var(--pp-mid); white-space:nowrap; }
+.pbs-pct.good{ color:var(--pp-good); }
+.pbs-pct.bad{ color:var(--pp-bad); }
+.pbs-bar{ grid-column:2/-1; height:4px; border-radius:999px; background:var(--pp-track); overflow:hidden; }
+.pbs-bar i{ display:block; height:100%; border-radius:999px; background:var(--pp-c1); }
+.pbs-rank-row{ display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:3px 9px; align-items:center; padding:8px 11px; border-radius:12px; background:var(--pp-row); border:1px solid var(--pp-rowb); font-size:12px; font-weight:650; color:var(--pp-ink2); min-width:0; }
+.pbs-rank-row.us{ border-color:var(--pp-us-b); background:var(--pp-us-bg); }
+.pbs-rank-row .no{ font-size:11.5px; font-weight:800; color:var(--pp-muted); text-align:center; font-variant-numeric:tabular-nums; }
+.pbs-rank-row.us .no{ color:var(--pp-accent); }
+.pbs-rank-row b{ font-weight:800; color:var(--pp-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-rank-row .pt{ font-weight:800; color:var(--pp-strong); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pbs-rank-row .meta{ grid-column:2/-1; display:flex; gap:8px; flex-wrap:wrap; font-size:10.5px; font-weight:600; color:var(--pp-muted); }
+.pbs-rank-row .pbs-bar{ grid-column:2/-1; }
+.pbs-plan{ display:flex; flex-direction:column; gap:8px; }
+.pbs-plan li{ display:grid; grid-template-columns:24px minmax(0,1fr); gap:9px; align-items:start; padding:10px 12px; border-radius:14px; background:var(--pp-row); border:1px solid var(--pp-rowb); font-size:12.5px; font-weight:650; color:var(--pp-ink2); line-height:1.45; }
+.pbs-plan li i{ width:24px; height:24px; border-radius:8px; background:var(--pp-us-bg); color:var(--pp-accent); font-style:normal; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; }
+.pbs-plan li b{ color:var(--pp-strong); font-weight:800; }
+.pbs-plan li small{ display:block; margin-top:2px; font-size:11px; font-weight:600; color:var(--pp-muted); }
+.pbs-plan li span{ word-break:keep-all; overflow-wrap:anywhere; min-width:0; }
+.pbs-qtags{ display:flex; gap:6px; flex-wrap:wrap; }
+.pbs-qtag{ display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:var(--pp-chip); border:1px solid var(--pp-chipb); font-size:11px; font-weight:700; color:var(--pp-chipt); }
+.pbs-qtag b{ color:var(--pp-strong); font-weight:800; }
+.pbs-legend{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.pbs-leg{ display:grid; grid-template-columns:10px minmax(0,1fr) auto auto; gap:8px; align-items:center; font-size:11.5px; font-weight:700; color:var(--pp-ink2); }
+.pbs-leg i{ width:10px; height:10px; border-radius:3px; display:block; }
+.pbs-leg small{ font-size:10.5px; font-weight:600; color:var(--pp-muted); white-space:nowrap; }
+.pbs-leg b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pbs-donutwrap{ display:grid; grid-template-columns:minmax(0,180px) minmax(0,1fr); gap:10px; align-items:center; }
+.pbs-donutwrap .pbs-chart{ max-width:180px; width:100%; margin:0 auto; }
+.pbs-stagerows{ display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:6px; }
+.pbs-stagerow{ display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:12px; background:var(--pp-row); border:1px solid var(--pp-rowb); min-width:0; }
+.pbs-stagerow b{ font-size:11.5px; font-weight:800; color:var(--pp-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-stagerow small{ font-size:10.5px; font-weight:600; color:var(--pp-muted); white-space:nowrap; }
+.pbs-stagerow em{ font-style:normal; font-size:10.5px; font-weight:800; color:var(--pp-accent); }
+.pbs-qrow{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:2px 10px; align-items:center; padding:9px 11px; border-radius:13px; background:var(--pp-row); border:1px solid var(--pp-rowb); min-width:0; }
+.pbs-qrow .qt{ font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--pp-us-bg); color:var(--pp-accent); white-space:nowrap; }
+.pbs-qrow .qm{ min-width:0; }
+.pbs-qrow .qm b{ display:block; font-size:12.5px; font-weight:800; color:var(--pp-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-qrow .qm small{ display:block; font-size:10.5px; font-weight:600; color:var(--pp-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-qrow .qs{ text-align:right; font-size:11.5px; font-weight:800; white-space:nowrap; color:var(--pp-muted); }
+.pbs-qrow .qs.good{ color:var(--pp-good); }
+.pbs-qrow .qs.warn{ color:var(--pp-warn); }
+.pbs-qrow .qs.bad{ color:var(--pp-bad); }
+.pbs-qrow .qs small{ display:block; font-size:10px; font-weight:700; color:var(--pp-muted); }
+
+/* 자료(업로드 이미지 · PDF) 슬라이드 */
+.pbs.pbs-up{ justify-content:flex-start; gap:8px; overflow:hidden; }
+.pbs-up-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none; min-width:0; }
+.pbs-up-name{ display:inline-flex; align-items:center; gap:5px; min-width:0; font-size:11px; font-weight:750; color:var(--pp-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pbs-up-del{ flex:none; height:30px; padding:0 11px; border-radius:999px; background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink2); font-size:11px; font-weight:750; white-space:nowrap; }
+.pbs-up-del:hover{ background:var(--pp-btnh); }
+.pbs-up-stage{ flex:1 1 auto; min-height:200px; display:flex; align-items:center; justify-content:center; border-radius:16px; overflow:hidden; }
+.pbs-up-img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:12px; display:block;
+  max-height:calc(100vh - 250px); box-shadow:0 20px 40px -24px rgba(0,0,0,.55); }
+.pbs-up-stage.pbs-up-pdf{ align-items:stretch; justify-content:stretch; background:#FFFFFF; border:1px solid var(--pp-cardb); }
+.pbs-up-frame{ width:100%; height:100%; min-height:300px; border:0; border-radius:16px; background:#FFFFFF; display:block; }
+.pbs-up-note{ flex:none; text-align:center; font-size:10.5px; font-weight:600; color:var(--pp-muted); }
+.pbs-up-note a{ color:var(--pp-accent); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+.pbs-custom .pbs-plan li{ padding:12px 13px; }
+
+/* SVG 차트 색 클래스 (3테마 CSS 변수 연동) */
+.pptb .f-ink{ fill:var(--pp-strong); }
+.pptb .f-ink2{ fill:var(--pp-ink2); }
+.pptb .f-mut{ fill:var(--pp-muted); }
+.pptb .f-good{ fill:var(--pp-good); }
+.pptb .f-bad{ fill:var(--pp-bad); }
+.pptb .f-warn{ fill:var(--pp-warn); }
+.pptb .f-acc{ fill:var(--pp-accent); }
+.pptb .f-c1{ fill:var(--pp-c1); }
+.pptb .f-c2{ fill:var(--pp-c2); }
+.pptb .f-c3{ fill:var(--pp-c3); }
+.pptb .f-c4{ fill:var(--pp-c4); }
+.pptb .f-c5{ fill:var(--pp-c5); }
+.pptb .f-c6{ fill:var(--pp-c6); }
+.pptb .f-track{ fill:var(--pp-track); }
+.pptb .f-row{ fill:var(--pp-row); }
+.pptb .f-pri{ fill:var(--pp-primary); }
+.pptb .f-soft{ fill:var(--pp-accent2); opacity:.5; }
+.pptb .s-track{ stroke:var(--pp-track); }
+.pptb .s-grid{ stroke:var(--pp-grid); }
+.pptb .s-axis{ stroke:var(--pp-axis); }
+.pptb .s-line{ stroke:var(--pp-line); }
+.pptb .s-ink{ stroke:var(--pp-strong); }
+.pptb .s-good{ stroke:var(--pp-good); }
+.pptb .s-bad{ stroke:var(--pp-bad); }
+.pptb .s-c1{ stroke:var(--pp-c1); }
+.pptb .s-c2{ stroke:var(--pp-c2); }
+.pptb .s-c3{ stroke:var(--pp-c3); }
+.pptb .s-c4{ stroke:var(--pp-c4); }
+.pptb .s-c5{ stroke:var(--pp-c5); }
+.pptb .s-accent{ stroke:var(--pp-accent); }
+
+/* ── 시트(안건 · 표지 · 큰 화면) ─────────────────────────── */
+.pptb-sheet{ position:absolute; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(4,10,22,.62); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+.pptb-sheet[hidden]{ display:none !important; }
+.pptb-sheet-card{ width:100%; max-width:460px; max-height:100%; overflow-y:auto; overscroll-behavior:contain; background:var(--pp-bg); color:var(--pp-ink);
+  border:1px solid var(--pp-cardb); border-radius:20px; padding:16px 16px 14px; box-shadow:0 30px 60px -24px rgba(0,0,0,.75); }
+.pptb-sh{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.pptb-sh h3{ margin-top:6px; font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--pp-strong); line-height:1.25; }
+.pptb-shx{ width:32px; height:32px; border-radius:999px; background:var(--pp-btn); border:1px solid var(--pp-btnb); color:var(--pp-ink2); font-size:13px; flex:none; display:inline-flex; align-items:center; justify-content:center; }
+.pptb-shx:hover{ background:var(--pp-btnh); }
+.pptb-desc{ margin-top:8px; font-size:12px; font-weight:600; color:var(--pp-muted); line-height:1.55; word-break:keep-all; }
+.pptb-f{ display:flex; flex-direction:column; gap:5px; margin-top:10px; }
+.pptb-f > span{ display:flex; justify-content:space-between; gap:8px; font-size:11px; font-weight:750; color:var(--pp-muted); }
+.pptb-f > span em{ font-style:normal; font-weight:600; font-size:10px; color:var(--pp-muted); }
+.pptb-f input,.pptb-f textarea{ width:100%; font-family:inherit; font-size:16px; font-weight:600; color:var(--pp-strong); background:var(--pp-row); border:1px solid var(--pp-rowb); border-radius:12px; padding:10px 12px; outline:none; line-height:1.4; }
+.pptb-f textarea{ min-height:88px; resize:vertical; line-height:1.5; }
+.pptb-f input::placeholder,.pptb-f textarea::placeholder{ color:var(--pp-muted); opacity:.7; }
+.pptb-f input:focus,.pptb-f textarea:focus{ border-color:var(--pp-primary); box-shadow:0 0 0 3px rgba(59,110,240,.22); }
+.pptb-f input.err,.pptb-f textarea.err{ border-color:var(--pp-bad); }
+.pptb-err{ margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(248,113,113,.12); border:1px solid var(--pp-bad); font-size:11.5px; font-weight:700; color:var(--pp-bad); line-height:1.45; }
+.pptb-sact{ display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.pptb-sact .sp{ flex:1 1 auto; }
+.pptb-sact .pptb-btn{ height:42px; padding:0 16px; font-size:12.5px; }
+.pptb-note{ margin-top:10px; font-size:10.5px; font-weight:600; color:var(--pp-muted); line-height:1.45; }
+.pptb-aglisth{ display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid var(--pp-line); font-size:11.5px; font-weight:800; color:var(--pp-accent); }
+.pptb-aglisth span:last-child{ font-size:10.5px; font-weight:700; color:var(--pp-muted); }
+.pptb-aglist{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.pptb-agitem{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; background:var(--pp-row); border:1px solid var(--pp-rowb); }
+.pptb-agitem .m{ min-width:0; flex:1 1 auto; }
+.pptb-agitem b{ display:block; font-size:12.5px; font-weight:800; color:var(--pp-strong); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pptb-agitem small{ display:block; font-size:10.5px; font-weight:600; color:var(--pp-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pptb-agdel{ flex:none; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--pp-btnb); color:var(--pp-muted); font-size:10.5px; font-weight:750; }
+.pptb-agdel:hover{ color:var(--pp-bad); border-color:var(--pp-bad); }
+.pptb-agempty{ padding:12px; border-radius:12px; border:1px dashed var(--pp-rowb); font-size:11.5px; font-weight:600; color:var(--pp-muted); line-height:1.55; text-align:center; }
+.pptb-tvfs{ display:flex; align-items:center; gap:10px; width:100%; margin-top:12px; padding:11px 12px; border-radius:14px; background:var(--pp-row); border:1px solid var(--pp-rowb); text-align:left; }
+.pptb-tvfs:hover{ background:var(--pp-btnh); }
+.pptb-tvfs .ic{ width:34px; height:34px; border-radius:10px; background:var(--pp-us-bg); color:var(--pp-accent); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+.pptb-tvfs b{ display:block; font-size:13.5px; font-weight:800; color:var(--pp-strong); }
+.pptb-tvfs small{ display:block; font-size:11px; font-weight:600; color:var(--pp-muted); margin-top:1px; line-height:1.4; }
+.pptb-tabs{ display:flex; gap:4px; margin-top:12px; padding:4px; border-radius:14px; background:var(--pp-sw-bg); border:1px solid var(--pp-sw-b); }
+.pptb-tab{ flex:1; height:34px; border-radius:11px; font-size:11.5px; font-weight:750; color:var(--pp-sw-ink); white-space:nowrap; }
+.pptb-tab[aria-selected="true"]{ background:var(--pp-card); color:var(--pp-strong); box-shadow:0 4px 10px -6px rgba(0,0,0,.35); }
+.pptb-step{ display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; margin-top:9px; font-size:12.5px; font-weight:600; color:var(--pp-ink2); line-height:1.5; word-break:keep-all; }
+.pptb-step i{ width:22px; height:22px; border-radius:50%; background:var(--pp-us-bg); color:var(--pp-accent); font-style:normal; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.pptb-step b{ color:var(--pp-strong); font-weight:800; }
+.pptb-tip{ margin-top:8px; font-size:11px; font-weight:600; color:var(--pp-muted); line-height:1.5; word-break:keep-all; }
+
+/* ── 모바일 (≤ 899 / ≤ 640) ─────────────────────────────── */
+@media (max-width:899px){
+  .pptb-inner{ padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); gap:6px; }
+  .pptb-brand{ font-size:9px; letter-spacing:.12em; }
+  .pptb-close{ height:30px; padding:0 10px; }
+  .pptb-mode{ flex:1 1 100%; display:grid; grid-template-columns:1fr 1fr; }
+  .pptb-modebtn{ height:34px; padding:0 6px; font-size:12.5px; }
+  .pptb-tools{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; width:100%; padding-bottom:2px; scrollbar-width:none; }
+  .pptb-tools::-webkit-scrollbar{ display:none; }
+  .pptb-tool{ height:32px; padding:0 11px; font-size:11.5px; }
+  .pptb-th{ height:26px; }
+  .pptb-list{ grid-template-columns:1fr; }
+  .pptb-bhead h2{ font-size:18px; }
+  .pptb-item{ padding:10px 11px; }
+  .pptb-itx b{ font-size:13px; }
+  .pptb-go{ height:44px; padding:0 16px; font-size:13.5px; }
+  .pptb-pick{ font-size:11px; }
+  .pptb-btn{ height:42px; padding:0 15px; font-size:12.5px; }
+  .pbs-h{ font-size:21px; }
+  .pbs-sub{ font-size:11px; }
+  .pbs-grid{ gap:7px; }
+  .pbs-grid.three > .pbs-card:nth-child(3){ grid-column:1/-1; }
+  .pbs-card{ padding:10px 11px; border-radius:14px; }
+  .pbs-val{ font-size:21px; }
+  .pbs-panel{ padding:10px 10px 6px; border-radius:14px; }
+  .pbs-donutwrap{ grid-template-columns:minmax(0,130px) minmax(0,1fr); }
+  .pbs-donutwrap .pbs-chart{ max-width:130px; }
+  .pbs-up-img{ max-height:calc(100vh - 290px); }
+  .pptb-sheet{ padding:10px; align-items:flex-end; }
+  .pptb-sheet-card{ max-width:520px; border-radius:20px 20px 16px 16px; padding:16px 14px calc(14px + env(safe-area-inset-bottom)); max-height:calc(100% - 12px); }
+  .pptb-top{ gap:6px 8px; }
+}
+@media (min-width:900px){
+  .pptb-r2{ order:2; flex:1 1 auto; flex-wrap:nowrap; }
+  .pptb-idx-top{ order:3; margin-left:0; }
+  .pptb-close{ order:4; }
+  .pbs-grid.four{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .pbs-grid.three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .pbs-cols.two{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pbs-donutwrap{ grid-template-columns:minmax(0,190px) minmax(0,1fr); }
+  .pbs-donutwrap .pbs-chart{ max-width:190px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .pbs{ animation:none; }
+}
+
+/* 상단 바 PPT 발표 버튼 (실무 가이드 칸) */
+.xbctl .hbtn.deck{ background:#0B1220; color:#fff; border:1px solid rgba(251,146,60,.72); font-weight:800; box-shadow:0 10px 18px -12px rgba(0,0,0,.6); }
+.xbctl .hbtn.deck:hover{ background:#131d31; }
+.xbctl .hbtn.deck svg{ color:#FB923C; }
+@media (max-width:420px){
+  .xbctl .hbtn{ padding:0 8px; }
+  #pptbOpen svg{ display:none; }
+}
+</style>
 </head>
 <body>
 
@@ -2722,6 +3134,7 @@ html[data-theme="classic"] .hero-foot .seg.scope button[aria-pressed="true"]{ ba
       <button class="hero-tab" type="button" data-ejump="accBranch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>지점</span></button>
     </nav>
     <span class="xbctl-sp" aria-hidden="true"></span>
+    <button type="button" class="hbtn deck" id="pptbOpen" aria-label="맞춤 PPT 발표 빌더"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/></svg><span class="hb-l">PPT 발표</span><span class="hb-s">PPT</span></button>
     <button type="button" class="hbtn light" id="reportBtn" aria-label="월간 회의 보고서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="hb-l">월간 회의 보고서</span><span class="hb-s">보고서</span></button>
     <button type="button" class="hbtn obsidian" id="centerBtn" aria-label="센터 예약 · 대차 요청"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="hb-l">센터 예약 · 대차 요청</span><span class="hb-s">예약</span></button>
   </div>
@@ -3192,27 +3605,161 @@ html[data-theme="classic"] .hero-foot .seg.scope button[aria-pressed="true"]{ ba
     </div>
     <div class="rp-sheet" id="rpSheet"></div>
     <div class="rp-foot r-no-print">
-      <p class="rp-note">지금 바로 <b>16:9 발표용 슬라이드 6장</b>을 열 수 있고, 실제 연동 시 매월 말 쌓인 실적 데이터로 <b>.pptx</b> 발표자료를 자동 생성할 예정입니다. · 샘플 데이터 기준</p>
+      <p class="rp-note">지금 바로 <b>맞춤 PPT 발표 빌더</b>에서 필요한 슬라이드만 체크해 열 수 있고, 실제 연동 시 매월 말 쌓인 실적 데이터로 <b>.pptx</b> 발표자료를 자동 생성할 예정입니다. · 샘플 데이터 기준</p>
       <div class="rp-btns">
         <button type="button" class="m-btn ghost" id="rpCopy">발표 요약 복사</button>
         <button type="button" class="m-btn ghost" id="rpPdf">A4 1장 보고서 PDF</button>
-        <button type="button" class="m-btn deck" id="rpDeck">발표 슬라이드 (6장) →</button>
+        <button type="button" class="m-btn deck" id="rpDeck">맞춤 PPT 발표 빌더 →</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══ 발표 슬라이드 오버레이 (대시보드 안에서 전체화면 · 내장 iframe) ═══ -->
-<div class="deck-ov" id="deckOv" hidden role="dialog" aria-modal="true" aria-label="발표 슬라이드">
-  <div class="deck-bar">
-    <div class="deck-bar-l">
-      <i class="deck-bar-dot" aria-hidden="true"></i>
-      <b>발표 슬라이드</b>
-      <span id="deckBarSub">2026년 12월 · 지점장 회의용</span>
+<!-- ═══ 20261231-bpsexec10 · 맞춤 PPT 발표 빌더 오버레이 (2모드 · 체크박스 슬라이드 선택 · 3테마 · 순수 SVG 차트 · 회의실 도구) ═══ -->
+<div class="deck-ov pptb" id="deckOv" hidden role="dialog" aria-modal="true" aria-label="맞춤 PPT 발표 빌더" data-pptb-theme="navy" data-pptb-view="build">
+  <div class="pptb-inner">
+
+    <header class="pptb-top">
+      <span class="pptb-brand"><i aria-hidden="true"></i>INCHEON BPS · PPT BUILDER</span>
+      <span class="pptb-idx-top" id="pptbIdxTop" aria-live="polite"></span>
+      <button type="button" class="pptb-close" id="deckClose" aria-label="발표 빌더 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>닫기</button>
+      <div class="pptb-r2">
+        <div class="pptb-mode" role="tablist" aria-label="발표 모드 전환">
+          <button type="button" class="pptb-modebtn" id="pptbModeBranch" role="tab" data-pmode="branch" aria-selected="true" aria-pressed="true">지점장 회의용</button>
+          <button type="button" class="pptb-modebtn" id="pptbModeExec" role="tab" data-pmode="exec" aria-selected="false" aria-pressed="false">월간 사업부 회의용</button>
+        </div>
+        <div class="pptb-tools" role="group" aria-label="회의실 발표 도구">
+          <button type="button" class="pptb-tool cta" id="pptbAgendaBtn" aria-haspopup="dialog" title="발표 안건 추가 · 관리">＋ 발표 안건</button>
+          <button type="button" class="pptb-tool" id="pptbUploadBtn" title="이미지 · PDF를 발표 슬라이드로 불러오기">📎 자료 올리기</button>
+          <button type="button" class="pptb-tool" id="pptbCoverBtn" aria-haspopup="dialog" title="표지 제목 · 지점 라벨 · 부제/발표자 · 메모 편집">✎ 표지 편집</button>
+          <button type="button" class="pptb-tool" id="pptbTvBtn" aria-haspopup="dialog" title="전체화면 · 큰 화면 연결 가이드">📺 큰 화면 연결</button>
+          <input type="file" id="pptbFile" accept="image/*,.pdf" multiple hidden aria-label="발표할 이미지 또는 PDF 선택">
+          <div class="pptb-themes" role="group" aria-label="발표 테마">
+            <button type="button" class="pptb-th" data-ptheme="navy" aria-pressed="true" title="다크 네이비 — 기본 발표 테마"><i aria-hidden="true"></i>다크 네이비</button>
+            <button type="button" class="pptb-th" data-ptheme="pearl" aria-pressed="false" title="펄 화이트 — 밝은 회의실·프로젝터 모드"><i aria-hidden="true"></i>펄 화이트</button>
+            <button type="button" class="pptb-th" data-ptheme="slate" aria-pressed="false" title="에디토리얼 슬레이트 — 매거진 감성 테마"><i aria-hidden="true"></i>에디토리얼 슬레이트</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ 빌더 뷰 — 체크박스 슬라이드 선택 ═══ -->
+    <section class="pptb-view pptb-build" id="pptbBuild" aria-label="발표 슬라이드 구성">
+      <div class="pptb-bhead">
+        <div>
+          <h2>발표 슬라이드 구성</h2>
+          <p id="pptbModeDesc">실무 · 팀원 · 당일 이슈 · 개선안 중심 6장</p>
+        </div>
+        <div class="pptb-bacts">
+          <button type="button" class="pptb-bact" id="pptbAll">전체 선택</button>
+          <button type="button" class="pptb-bact" id="pptbReset">추천 복원</button>
+        </div>
+      </div>
+      <div class="pptb-list" id="pptbList" role="group" aria-label="슬라이드 후보 체크리스트"></div>
+      <div class="pptb-startbar">
+        <span class="pptb-pick" id="pptbPickCount">0 / 10장 선택</span>
+        <button type="button" class="pptb-go" id="pptbStart">▶ 0장 발표 시작</button>
+      </div>
+    </section>
+
+    <!-- ═══ 발표 뷰 — 체크된 슬라이드만 순서대로 ═══ -->
+    <section class="pptb-view pptb-show" id="pptbShow" hidden aria-label="발표 화면">
+      <div class="pptb-stage" id="pptbStage" aria-live="polite"></div>
+      <footer class="pptb-nav">
+        <button type="button" class="pptb-btn" id="pptbPrev" aria-label="이전 슬라이드">◀ 이전</button>
+        <button type="button" class="pptb-mid" id="pptbEditBtn" title="발표 구성 편집으로 돌아가기"><b id="pptbIdx">1 / 1</b><small>구성 편집</small></button>
+        <button type="button" class="pptb-btn primary" id="pptbNext" aria-label="다음 슬라이드">다음 ▶</button>
+      </footer>
+    </section>
+
+    <!-- ═══ 시트 ① ＋ 발표 안건 ═══ -->
+    <div class="pptb-sheet" id="pptbAgSheet" hidden>
+      <div class="pptb-sheet-card" role="dialog" aria-modal="true" aria-labelledby="pptbAgTitle">
+        <div class="pptb-sh">
+          <div><div class="pbs-eyebrow">MEETING AGENDA</div><h3 id="pptbAgTitle">발표 안건 추가</h3></div>
+          <button type="button" class="pptb-shx" id="pptbAgClose" aria-label="닫기">✕</button>
+        </div>
+        <p class="pptb-desc">발표 슬라이드로 바로 추가돼요. 제목과 핵심 내용을 2~4줄로 적어 주세요.</p>
+        <form id="pptbAgForm" novalidate>
+          <label class="pptb-f" for="pptbAgTitleIn"><span>제목<em>최대 60자</em></span>
+            <input id="pptbAgTitleIn" type="text" maxlength="60" placeholder="예: 1월 시승 프로모션 계획" autocomplete="off" enterkeyhint="next"></label>
+          <label class="pptb-f" for="pptbAgBody"><span>핵심 내용<em>한 줄에 하나 · 최대 4줄</em></span>
+            <textarea id="pptbAgBody" rows="4" maxlength="480" placeholder="한 줄에 하나씩 2~4줄로 적어 주세요&#10;예: 1/10~1/31 시승 고객 소정의 기프트 증정&#10;예: 주말 시승 예약 선배정"></textarea></label>
+          <div class="pptb-err" id="pptbAgErr" role="alert" hidden></div>
+          <div class="pptb-sact"><button type="submit" class="pptb-btn primary" id="pptbAgSave">＋ 안건 추가</button></div>
+        </form>
+        <div class="pptb-aglisth"><span>추가된 안건</span><span id="pptbAgCount">0개</span></div>
+        <div class="pptb-aglist" id="pptbAgList"></div>
+        <p class="pptb-note">이 기기에만 저장(localStorage) · 발표 구성 체크리스트에 자동으로 합류합니다</p>
+      </div>
     </div>
-    <button type="button" class="deck-close" id="deckClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>대시보드로</button>
+
+    <!-- ═══ 시트 ② ✎ 표지 편집 ═══ -->
+    <div class="pptb-sheet" id="pptbCvSheet" hidden>
+      <div class="pptb-sheet-card" role="dialog" aria-modal="true" aria-labelledby="pptbCvTitle">
+        <div class="pptb-sh">
+          <div><div class="pbs-eyebrow">COVER EDIT</div><h3 id="pptbCvTitle">발표 표지 편집</h3></div>
+          <button type="button" class="pptb-shx" id="pptbCvClose" aria-label="닫기">✕</button>
+        </div>
+        <p class="pptb-desc">발표 첫 장(표지)에 들어가는 문구예요. 지점장 회의·사업부 월간 회의 공식 표기로 맞춰 두었어요.</p>
+        <form id="pptbCvForm" novalidate>
+          <label class="pptb-f" for="pptbCvTitleIn"><span>표지 제목<em>최대 40자</em></span>
+            <input id="pptbCvTitleIn" type="text" maxlength="40" placeholder="인천 BPS 운영 보고" autocomplete="off"></label>
+          <label class="pptb-f" for="pptbCvBranch"><span>지점 라벨<em>공식 표기</em></span>
+            <input id="pptbCvBranch" type="text" maxlength="24" placeholder="인천 BPS" autocomplete="off"></label>
+          <label class="pptb-f" for="pptbCvLead"><span>부제 · 발표자<em>최대 80자</em></span>
+            <input id="pptbCvLead" type="text" maxlength="80" placeholder="12월 운영 브리핑 · 전영진" autocomplete="off"></label>
+          <label class="pptb-f" for="pptbCvNotes"><span>메모<em>선택 · 최대 200자</em></span>
+            <textarea id="pptbCvNotes" rows="2" maxlength="200" placeholder="예: 2026년 12월 실적 기준 · 지점장 회의 발표"></textarea></label>
+          <div class="pptb-err" id="pptbCvErr" role="alert" hidden></div>
+          <div class="pptb-sact">
+            <button type="button" class="pptb-btn" id="pptbCvReset">기본값</button>
+            <span class="sp"></span>
+            <button type="submit" class="pptb-btn primary" id="pptbCvSave">표지 저장</button>
+          </div>
+        </form>
+        <p class="pptb-note">이 기기에만 저장됩니다(localStorage) · 표지 슬라이드에 바로 반영</p>
+      </div>
+    </div>
+
+    <!-- ═══ 시트 ③ 📺 큰 화면 연결 ═══ -->
+    <div class="pptb-sheet" id="pptbTvSheet" hidden>
+      <div class="pptb-sheet-card" role="dialog" aria-modal="true" aria-labelledby="pptbTvTitle">
+        <div class="pptb-sh">
+          <div><div class="pbs-eyebrow">BIG SCREEN</div><h3 id="pptbTvTitle">큰 화면 연결</h3></div>
+          <button type="button" class="pptb-shx" id="pptbTvClose" aria-label="닫기">✕</button>
+        </div>
+        <p class="pptb-desc">회의실 TV·프로젝터에 발표 화면을 띄우는 3단계 도우미예요.</p>
+        <button type="button" class="pptb-tvfs" id="pptbTvFs" aria-pressed="false">
+          <span class="ic" aria-hidden="true">⛶</span>
+          <span><b id="pptbTvFsLabel">전체화면 켜기</b><small id="pptbTvFsSub">브라우저 전체 화면으로 발표 화면을 꽉 채워요</small></span>
+        </button>
+        <div class="pptb-tabs" role="tablist" aria-label="기기별 연결 방법">
+          <button type="button" class="pptb-tab" role="tab" id="pptbTvTabIos" data-ptv="ios" aria-selected="true" aria-controls="pptbTvPanelIos" tabindex="0">iPhone/iPad</button>
+          <button type="button" class="pptb-tab" role="tab" id="pptbTvTabGalaxy" data-ptv="galaxy" aria-selected="false" aria-controls="pptbTvPanelGalaxy" tabindex="-1">Galaxy</button>
+          <button type="button" class="pptb-tab" role="tab" id="pptbTvTabPc" data-ptv="pc" aria-selected="false" aria-controls="pptbTvPanelPc" tabindex="-1">Mac/PC</button>
+        </div>
+        <div class="pptb-tvpanel" id="pptbTvPanelIos" data-ptv-panel="ios" role="tabpanel" aria-labelledby="pptbTvTabIos">
+          <div class="pptb-step"><i aria-hidden="true">1</i><span>화면 오른쪽 위에서 아래로 쓸어내려 <b>제어센터</b> → <b>화면 미러링</b>(겹친 사각형)을 눌러요.</span></div>
+          <div class="pptb-step"><i aria-hidden="true">2</i><span>같은 Wi-Fi의 <b>Apple TV</b>(또는 AirPlay TV)를 고르면 끝!</span></div>
+          <p class="pptb-tip">유선으로도 돼요 — USB-C(C타입) → HDMI 케이블을 연결하면 바로 미러링됩니다.</p>
+        </div>
+        <div class="pptb-tvpanel" id="pptbTvPanelGalaxy" data-ptv-panel="galaxy" role="tabpanel" aria-labelledby="pptbTvTabGalaxy" hidden>
+          <div class="pptb-step"><i aria-hidden="true">1</i><span>맨 위에서 아래로 쓸어내려 <b>알림 패널</b> → <b>Smart View</b>(스마트 뷰)를 눌러요.</span></div>
+          <div class="pptb-step"><i aria-hidden="true">2</i><span>같은 Wi-Fi의 <b>TV</b>를 선택하면 끝!</span></div>
+          <p class="pptb-tip">유선으로도 돼요 — USB-C(C타입) → HDMI 케이블을 연결하면 바로 미러링됩니다.</p>
+        </div>
+        <div class="pptb-tvpanel" id="pptbTvPanelPc" data-ptv-panel="pc" role="tabpanel" aria-labelledby="pptbTvTabPc" hidden>
+          <div class="pptb-step"><i aria-hidden="true">1</i><span><b>Mac</b> — 메뉴 막대(오른쪽 위) <b>화면 미러링</b> → TV를 골라요.</span></div>
+          <div class="pptb-step"><i aria-hidden="true">2</i><span><b>Windows PC</b> — <b>Windows 키 + K</b> → 무선 디스플레이를 고르거나 HDMI 케이블로 연결해요.</span></div>
+          <p class="pptb-tip">브라우저 오른쪽 위 ⛶(전체화면) 또는 F11로도 발표 화면을 꽉 채울 수 있어요.</p>
+        </div>
+        <button type="button" class="pptb-btn" id="pptbTvCopy" style="width:100%;margin-top:10px">🔗 회의실 링크 복사</button>
+        <p class="pptb-note">브라우저 보안상 TV/AirPlay를 자동 실행할 수는 없어요 — 이 가이드로 3초 만에 연결합니다.</p>
+      </div>
+    </div>
+
   </div>
-  <iframe class="deck-frame" id="deckFrame" title="인천 BPS 월간 운영 보고 발표 슬라이드" allow="fullscreen"></iframe>
 </div>
 
 <!-- ═══ 센터 예약 · 대차 요청 모달 (적격 자동 판정 게이트) ═══ -->
@@ -3390,7 +3937,7 @@ html[data-theme="classic"] .hero-foot .seg.scope button[aria-pressed="true"]{ ba
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpsexecb01';
+var BUILD = '20261231-bpsexec10';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -5001,26 +5548,687 @@ function renderReport(){
   var dk = $('rpDeck');
   if(dk) dk.setAttribute('data-mode', state.aud === 'exec' ? 'exec' : 'branch');
 }
-/* ═══════════ 발표 슬라이드 오버레이 (대시보드 내장 · history/popstate) ═══════════ */
-var deckFrameSrc = '';
+/* ═══════════ 20261231-bpsexec10 · 맞춤 PPT 발표 빌더 (체크박스 슬라이드 선택 · 2모드 · 3테마 · 순수 SVG 차트 · 회의실 도구) ═══════════ */
 var deckLastFocus = null;
-function deckAudLabel(){ return state.aud === 'exec' ? '사업부·회장님 보고용' : '지점장 회의용'; }
-function deckUrl(){
-  return 'deck.html?mode=' + (state.aud === 'exec' ? 'exec' : 'branch') + '&month=' + encodeURIComponent(state.month) + '&embed=1';
+var PPTB_KEY = 'fdp:exec:pptb:v1';
+var PPTB_THEMES = ['navy', 'pearl', 'slate'];
+var PPTB_MODES = {
+  branch: { name:'지점장 회의용', desc:'실무 · 팀원 · 당일 이슈 · 개선안 중심 6장 추천 (표지 · KPI · 결재 · 리드타임 · 팀 성과 · 익월 액션)',
+            preset:['cover', 'kpi', 'approval', 'lead', 'team', 'next'] },
+  exec: { name:'월간 사업부 회의용', desc:'본부 보고 · KPI · 순위 · 마진 · 전략 요약 7장 추천 (표지 · KPI · 순위 · 추이 · 재고 · 워터폴 · 익월 액션)',
+          preset:['cover', 'kpi', 'rank', 'trend', 'inv', 'profit', 'next'] }
+};
+var PPTB_DEFS = [
+  { id:'cover',    no:'01', t:'표지',                      d:'인천 BPS · 전영진 · 회의명 · 표지 편집',        ct:'' },
+  { id:'kpi',      no:'02', t:'핵심 KPI 4칸',              d:'마진율 · 매입 · 판매 · 재고 + 목표 게이지',     ct:'누적 비율 바' },
+  { id:'rank',     no:'03', t:'지점 순위 비교',            d:'전체 4개 지점 목표 달성률 · 평균 마진율',       ct:'순위 비교 보드' },
+  { id:'trend',    no:'04', t:'매입/판매 월간 추이',       d:'최근 6개월 매입·판매 대수와 평균 마진율',       ct:'막대 + 꺾은선' },
+  { id:'inv',      no:'05', t:'보유 재고 구성',            d:'BMW · MINI · 타사 비중과 재고 연령',           ct:'도넛 2종' },
+  { id:'profit',   no:'06', t:'차종·채널별 수익성 워터폴', d:'전월 → 당월 예상 순마진 증감 요인',           ct:'워터폴' },
+  { id:'approval', no:'07', t:'결재·승인 현황',            d:'대기 · 지연 · 승인 완료와 결재 목록',          ct:'처리율 비율 바' },
+  { id:'lead',     no:'08', t:'매입→상품화→판매 리드타임', d:'입고부터 촬영·광고까지 단계별 소요일',        ct:'적층 막대' },
+  { id:'team',     no:'09', t:'담당자/팀별 성과',          d:'팀원 4명 매입·판매 대수와 마진 기여',          ct:'그룹 막대' },
+  { id:'next',     no:'10', t:'익월 전략 & 액션',          d:'다음 달 중점 실행 과제 · 목표 제안',           ct:'액션 카드' }
+];
+var PPTB_DEF_COVER = { title:'인천 BPS 운영 보고', branch:'인천 BPS', lead:'12월 운영 브리핑 · 전영진', notes:'' };
+/* 샘플 데이터 — 입사 후 실데이터 연결 시 이 표만 교체하면 차트가 그대로 바인딩된다 */
+var PPTB_MIX = { inc:{ '2026-12':[9, 4, 3], '2026-11':[8, 4, 2] }, all:{ '2026-12':[27, 13, 9], '2026-11':[25, 12, 7] } };
+var PPTB_TREND = {
+  inc:{ months:['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], buy:[8, 9, 11, 10, 10, 12], sell:[7, 9, 10, 11, 11, 9], rate:[7.4, 7.8, 8.0, 8.1, 8.3, 9.2] },
+  all:{ months:['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'], buy:[26, 28, 31, 29, 30, 34], sell:[25, 27, 30, 31, 33, 32], rate:[7.6, 7.9, 8.1, 8.1, 8.2, 8.8] }
+};
+var PPTB_LEAD_BASE = { '입고':1.2, '점검':2.6, '도장/판금':4.1, '광택':1.4, '촬영/광고':2.9 };
+
+function pptbPad2(n){ return (n < 10 ? '0' : '') + n; }
+function pptbR1(n){ return Math.round(n * 10) / 10; }
+function pptbRead(){ try{ return JSON.parse(localStorage.getItem(PPTB_KEY) || 'null'); }catch(e){ return null; } }
+function pptbSanitizeCover(c){
+  var out = { title:PPTB_DEF_COVER.title, branch:PPTB_DEF_COVER.branch, lead:PPTB_DEF_COVER.lead, notes:PPTB_DEF_COVER.notes };
+  if(!c || typeof c !== 'object') return out;
+  if(typeof c.title === 'string' && c.title.trim()) out.title = c.title.trim().slice(0, 40);
+  if(typeof c.branch === 'string' && c.branch.trim()) out.branch = c.branch.trim().slice(0, 24);
+  if(typeof c.lead === 'string' && c.lead.trim()) out.lead = c.lead.trim().slice(0, 80);
+  if(typeof c.notes === 'string') out.notes = c.notes.trim().slice(0, 200);
+  return out;
 }
-function deckSetFrame(url){
-  if(deckFrameSrc === url) return;
-  deckFrameSrc = url;
-  var f = $('deckFrame');
-  /* location.replace 로 불러 iframe 이동이 브라우저 방문 기록(뒤로가기)을 오염시키지 않게 한다 */
+function pptbSanitizeCustom(arr){
+  var out = [];
+  if(!Array.isArray(arr)) return out;
+  arr.forEach(function(it){
+    if(!it || typeof it !== 'object') return;
+    var title = typeof it.title === 'string' ? it.title.trim().slice(0, 60) : '';
+    var raw = Array.isArray(it.lines) ? it.lines : (typeof it.text === 'string' ? it.text.split(/\r?\n/) : []);
+    var lines = raw.map(function(l){ return String(l == null ? '' : l).trim().slice(0, 120); }).filter(function(l){ return l; }).slice(0, 4);
+    if(!title || !lines.length) return;
+    var id = (typeof it.id === 'string' && it.id) ? it.id.slice(0, 40) : ('c' + out.length + Date.now().toString(36));
+    out.push({ id:id, title:title, lines:lines });
+  });
+  return out.slice(0, 12);
+}
+function pptbSanitize(o){
+  var out = { mode:(o && (o.mode === 'exec' || o.mode === 'branch')) ? o.mode : null,
+              theme:(o && PPTB_THEMES.indexOf(o.theme) >= 0) ? o.theme : 'navy',
+              checked:{}, cover:pptbSanitizeCover(o && o.cover), custom:pptbSanitizeCustom(o && o.custom) };
+  if(o && o.checked && typeof o.checked === 'object'){
+    Object.keys(o.checked).forEach(function(k){ if(k.length < 40){ if(o.checked[k] === true || o.checked[k] === false) out.checked[k] = o.checked[k]; } });
+  }
+  return out;
+}
+var pptb = pptbSanitize(pptbRead());
+var pptbUploads = [], pptbUploadSeq = 0, pptbIdx = 0;
+
+function pptbSave(){
   try{
-    if(f.contentWindow && f.contentWindow.location){ f.contentWindow.location.replace(url); return; }
+    var ck = {};
+    Object.keys(pptb.checked).forEach(function(k){ if(k.indexOf('u:') !== 0) ck[k] = !!pptb.checked[k]; });
+    localStorage.setItem(PPTB_KEY, JSON.stringify({ mode:pptb.mode, theme:pptb.theme, checked:ck, cover:pptb.cover, custom:pptb.custom }));
   }catch(e){}
-  f.src = url;
 }
-function deckRelabel(){
-  var el = $('deckBarSub');
-  if(el) el.textContent = D[state.month].label + ' · ' + deckAudLabel();
+function pptbIsShow(){ var ov = $('deckOv'); return !!ov && ov.getAttribute('data-pptb-view') === 'show'; }
+function pptbSheetOpen(){ return !$('pptbAgSheet').hidden || !$('pptbCvSheet').hidden || !$('pptbTvSheet').hidden; }
+function pptbCloseSheets(){
+  ['pptbAgSheet', 'pptbCvSheet', 'pptbTvSheet'].forEach(function(id){ var el = $(id); if(el) el.hidden = true; });
+}
+function pptbEsc(){ if(!pptbSheetOpen()) return false; pptbCloseSheets(); return true; }
+
+function pptbGoalT(month, scope, key){
+  if(scope === 'inc') return incGoal(month)[key];
+  var t = 0;
+  BRANCHES.forEach(function(b){
+    if(b.key === 'inc'){ t += incGoal(month)[key] || 0; }
+    else { var x = b[month] || {}; t += (x[key] || 0); }
+  });
+  return t || (key === 'sellT' ? 36 : 35);
+}
+function pptbCtx(){
+  var month = state.month;
+  var scope = state.role === 'lead' ? 'inc' : state.scope;
+  var d = D[month][scope], pm = prevOf(month), pd = pm ? D[pm][scope] : null;
+  return { month:month, scope:scope, d:d, m:d.m, pm:pm, pd:pd, p:pd ? pd.m : null,
+           scopeName:scope === 'all' ? '전체 BPS' : '인천 BPS', label:D[month].label,
+           sellT:pptbGoalT(month, scope, 'sellT'), buyT:pptbGoalT(month, scope, 'buyT'), marT:incGoal(month).marT };
+}
+
+/* ── 순수 SVG 차트 빌더 (외부 CDN 0 · 3테마 CSS 변수 클래스) ── */
+function pptbSvgOpen(w, h, label, extra){
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '"' + (extra || '') + '>';
+}
+function svgRatio(pct, label){
+  var W = 560, H = 14;
+  var p = Math.max(0, Math.min(100, pct));
+  var cls = pct >= 100 ? 'f-good' : (pct < 70 ? 'f-bad' : 'f-c1');
+  var s = pptbSvgOpen(W, H, label + ' ' + Math.round(pct) + '%', ' preserveAspectRatio="none"');
+  s += '<rect x="0" y="3" width="' + W + '" height="8" rx="4" class="f-track"/>';
+  s += '<rect x="0" y="3" width="' + (W * p / 100).toFixed(1) + '" height="8" rx="4" class="' + cls + '"/>';
+  if(pct >= 100){
+    var tx = W * 100 / pct;
+    s += '<line class="s-ink" x1="' + tx.toFixed(1) + '" y1="0" x2="' + tx.toFixed(1) + '" y2="14" stroke-width="1.6"/>';
+  }
+  s += '</svg>';
+  return s;
+}
+function svgGroupedBars(labels, a, b, optA, optB, aria){
+  var W = 640, H = 236, padL = 30, padR = 8, padT = 28, padB = 26;
+  var mx = 0; a.concat(b).forEach(function(v){ if(v > mx) mx = v; });
+  mx = Math.max(4, Math.ceil(mx * 1.16 / 4) * 4);
+  var plotW = W - padL - padR, plotH = H - padT - padB, gw = plotW / labels.length;
+  var bw = Math.min(17, gw * 0.25), gap = 4;
+  var s = pptbSvgOpen(W, H, aria || '그룹 막대 차트');
+  for(var g = 0; g <= 4; g++){
+    var y = padT + plotH - plotH * g / 4;
+    s += '<line class="s-grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke-width="1"/>';
+    s += '<text class="f-mut" x="' + (padL - 5) + '" y="' + (y + 3.4).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="600">' + Math.round(mx * g / 4) + '</text>';
+  }
+  labels.forEach(function(lb, i){
+    var cx = padL + gw * i + gw / 2, ha = plotH * a[i] / mx, hb = plotH * b[i] / mx;
+    var xa = cx - gap / 2 - bw, xb = cx + gap / 2;
+    s += '<rect class="' + optA.cls + '" x="' + xa.toFixed(1) + '" y="' + (padT + plotH - ha).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, ha).toFixed(1) + '" rx="3.5"/>';
+    s += '<rect class="' + optB.cls + '" x="' + xb.toFixed(1) + '" y="' + (padT + plotH - hb).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, hb).toFixed(1) + '" rx="3.5"/>';
+    s += '<text class="f-ink2" x="' + (xa + bw / 2).toFixed(1) + '" y="' + (padT + plotH - ha - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="750">' + a[i] + '</text>';
+    s += '<text class="f-ink2" x="' + (xb + bw / 2).toFixed(1) + '" y="' + (padT + plotH - hb - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="750">' + b[i] + '</text>';
+    s += '<text class="f-mut" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" font-weight="700">' + esc(lb) + '</text>';
+  });
+  s += '<rect class="' + optA.cls + '" x="' + padL + '" y="6" width="10" height="10" rx="3"/><text class="f-ink2" x="' + (padL + 14) + '" y="15" font-size="10.5" font-weight="750">' + esc(optA.name) + '</text>';
+  s += '<rect class="' + optB.cls + '" x="' + (padL + 82) + '" y="6" width="10" height="10" rx="3"/><text class="f-ink2" x="' + (padL + 96) + '" y="15" font-size="10.5" font-weight="750">' + esc(optB.name) + '</text>';
+  s += '</svg>';
+  return s;
+}
+function svgLine(labels, vals, opt){
+  var W = 640, H = 236, padL = 38, padR = 16, padT = 28, padB = 26;
+  var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+  var lo = Math.floor((mn - 0.4) * 2) / 2, hi = Math.ceil((mx + 0.4) * 2) / 2;
+  if(hi <= lo) hi = lo + 1;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  function X(i){ return padL + (labels.length === 1 ? plotW / 2 : plotW * i / (labels.length - 1)); }
+  function Y(v){ return padT + plotH - plotH * (v - lo) / (hi - lo); }
+  var s = pptbSvgOpen(W, H, opt.name + ' 꺾은선 추이 차트');
+  for(var g = 0; g <= 4; g++){
+    var v = lo + (hi - lo) * g / 4, y = Y(v);
+    s += '<line class="s-grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke-width="1"/>';
+    s += '<text class="f-mut" x="' + (padL - 5) + '" y="' + (y + 3.4).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="600">' + v.toFixed(1) + '</text>';
+  }
+  var d = vals.map(function(v, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' ');
+  var area = d + ' L ' + X(vals.length - 1).toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' Z';
+  s += '<path d="' + area + '" class="f-c3" opacity=".13"/>';
+  s += '<path d="' + d + '" fill="none" class="s-c3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  vals.forEach(function(v, i){
+    s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="4.2" class="f-c3"/>';
+    s += '<text class="f-ink" x="' + X(i).toFixed(1) + '" y="' + (Y(v) - 9).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800">' + v.toFixed(1) + opt.unit + '</text>';
+    s += '<text class="f-mut" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" font-weight="700">' + esc(labels[i]) + '</text>';
+  });
+  s += '<circle cx="' + (padL + 4) + '" cy="11" r="4.2" class="f-c3"/><text class="f-ink2" x="' + (padL + 14) + '" y="15" font-size="10.5" font-weight="750">' + esc(opt.name) + '</text>';
+  s += '</svg>';
+  return s;
+}
+function svgDonut(segs, centerVal, centerSub, aria){
+  var total = 0; segs.forEach(function(g){ total += g.v; });
+  if(!total) total = 1;
+  var r = 70, C = 2 * Math.PI * r, cx = 100, cy = 100;
+  var s = pptbSvgOpen(200, 200, aria || '도넛 차트');
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" class="s-track" stroke-width="24"/>';
+  var off = 0;
+  segs.forEach(function(g){
+    var dash = C * g.v / total;
+    if(dash > 0){
+      var len = Math.max(0, dash - 2.5);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" class="s-' + g.cls + '" stroke-width="24" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+    }
+    off += dash;
+  });
+  s += '<text class="f-ink" x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="36" font-weight="800" letter-spacing="-1.5">' + esc(centerVal) + '</text>';
+  s += '<text class="f-mut" x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle" font-size="10.5" font-weight="700">' + esc(centerSub) + '</text>';
+  s += '</svg>';
+  return s;
+}
+function svgHBars(rows, maxV, fmt, aria){
+  var W = 560, rowH = 44, top = 6, H = top + rows.length * rowH;
+  var s = pptbSvgOpen(W, H, aria || '가로 막대 차트');
+  rows.forEach(function(r, i){
+    var y = top + i * rowH;
+    s += '<text class="' + (r.cur ? 'f-acc' : 'f-ink2') + '" x="0" y="' + (y + 13) + '" font-size="12.5" font-weight="' + (r.cur ? 800 : 650) + '">' + esc(r.name) + (r.cur ? ' · 우리 지점' : '') + '</text>';
+    s += '<text class="' + (r.cur ? 'f-acc' : 'f-ink') + '" x="' + W + '" y="' + (y + 13) + '" text-anchor="end" font-size="14" font-weight="800">' + esc(fmt(r.v)) + '</text>';
+    s += '<rect x="0" y="' + (y + 21) + '" width="' + W + '" height="12" rx="6" class="f-track"/>';
+    var w = Math.max(12, Math.round(W * Math.min(1, maxV ? r.v / maxV : 0)));
+    s += '<rect x="0" y="' + (y + 21) + '" width="' + w + '" height="12" rx="6" class="' + (r.cur ? 'f-c1' : 'f-soft') + '"/>';
+  });
+  s += '</svg>';
+  return s;
+}
+function svgWaterfall(items){
+  var W = 720, H = 240, padL = 8, padR = 8, padT = 30, padB = 30;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxV = 0, run = 0;
+  items.forEach(function(it){
+    if(it.type === 'total'){ run = it.v; if(run > maxV) maxV = run; }
+    else { var nx = run + it.v; if(run > maxV) maxV = run; if(nx > maxV) maxV = nx; run = nx; }
+  });
+  maxV = (maxV > 0 ? maxV : 1) * 1.16;
+  var n = items.length, gap = 9, bw = (plotW - gap * (n + 1)) / n;
+  function Y(v){ return padT + plotH - plotH * Math.max(0, v) / maxV; }
+  var s = pptbSvgOpen(W, H, '차종·채널별 수익성 워터폴 차트');
+  s += '<line class="s-axis" x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke-width="1.2"/>';
+  run = 0;
+  items.forEach(function(it, i){
+    var x = padL + gap + i * (bw + gap);
+    var y0, y1, cls, valTxt, connV;
+    if(it.type === 'total'){
+      y0 = Y(0); y1 = Y(it.v); cls = 'f-c1'; valTxt = fmtMan(it.v); run = it.v; connV = it.v;
+    } else {
+      var from = run, to = run + it.v; run = to;
+      y0 = Y(from); y1 = Y(to); cls = it.v >= 0 ? 'f-good' : 'f-bad';
+      valTxt = (it.v >= 0 ? '+' : '−') + Math.abs(it.v).toLocaleString('ko-KR') + '만'; connV = to;
+    }
+    var top = Math.min(y0, y1), h = Math.max(3, Math.abs(y1 - y0));
+    s += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" class="' + cls + '"/>';
+    s += '<text class="f-ink" x="' + (x + bw / 2).toFixed(1) + '" y="' + (top - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800">' + valTxt + '</text>';
+    if(i < n - 1){
+      s += '<line class="s-grid" x1="' + (x + bw).toFixed(1) + '" x2="' + (x + bw + gap).toFixed(1) + '" y1="' + Y(connV).toFixed(1) + '" y2="' + Y(connV).toFixed(1) + '" stroke-width="1.6" stroke-dasharray="2 2"/>';
+    }
+    s += '<text class="f-mut" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10.5" font-weight="700">' + esc(it.k) + '</text>';
+  });
+  s += '</svg>';
+  return s;
+}
+function svgLeadBar(stages, target){
+  var W = 640, H = 98, x0 = 8, y0 = 36, h = 26, barW = W - 16;
+  var total = 0; stages.forEach(function(x){ total += x.days; });
+  var maxV = Math.max(total, target || 0) * 1.06;
+  var x = x0;
+  var s = pptbSvgOpen(W, H, '매입→상품화→판매 단계별 리드타임 적층 막대 차트');
+  stages.forEach(function(st){
+    var w = barW * st.days / maxV;
+    s += '<rect x="' + x.toFixed(1) + '" y="' + y0 + '" width="' + Math.max(2, w - 2).toFixed(1) + '" height="' + h + '" rx="6" class="f-c' + st.c + '"/>';
+    s += '<text class="f-ink" x="' + (x + w / 2).toFixed(1) + '" y="' + (y0 - 8) + '" text-anchor="middle" font-size="10.5" font-weight="800">' + st.days.toFixed(1) + '일</text>';
+    s += '<text class="f-mut" x="' + (x + w / 2).toFixed(1) + '" y="' + (y0 + h + 17) + '" text-anchor="middle" font-size="10" font-weight="700">' + esc(st.k) + '</text>';
+    x += w;
+  });
+  if(target){
+    var tx = x0 + barW * target / maxV;
+    s += '<line class="s-good" x1="' + tx.toFixed(1) + '" y1="' + (y0 - 14) + '" x2="' + tx.toFixed(1) + '" y2="' + (y0 + h + 4) + '" stroke-width="1.6" stroke-dasharray="3 3"/>';
+    s += '<text class="f-good" x="' + tx.toFixed(1) + '" y="' + (y0 - 19) + '" text-anchor="middle" font-size="9.5" font-weight="800">목표 ' + target + '일</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+/* ── 슬라이드 템플릿 (10장 + 커스텀 안건 + 업로드 자료) ── */
+function pptbHead(kick, title, sub){
+  return '<div class="pbs-head"><div class="pbs-eyebrow">' + kick + '</div><h2 class="pbs-h">' + title + '</h2>'
+    + (sub ? '<p class="pbs-sub">' + sub + '</p>' : '') + '</div>';
+}
+function pptbFoot(ctx, n, total){
+  return '<footer class="pbs-foot"><span>인천 BPS · 맞춤 PPT 발표</span><span>·</span><span>' + esc(PPTB_MODES[pptb.mode].name) + '</span>'
+    + '<span class="sp"></span><span class="pbs-sample">샘플 데이터</span><span>' + esc(ctx.label) + '</span><span>' + pptbPad2(n) + ' / ' + pptbPad2(total) + '</span></footer>';
+}
+function pbsCover(ctx, n, total){
+  var cv = pptb.cover;
+  var w = cv.title.replace(/[^\x00-\xff]/g, 'xx').length;
+  return '<div class="pbs pbs-cover">'
+    + '<div class="pbs-cover-bg" aria-hidden="true"></div>'
+    + '<div class="pbs-eyebrow">' + esc(cv.branch) + ' · MONTHLY BRIEF</div>'
+    + '<div class="pbs-cover-title' + (w > 18 ? ' long' : '') + '">' + esc(cv.title) + '</div>'
+    + '<div class="pbs-cover-lead">' + esc(cv.lead) + '</div>'
+    + (cv.notes ? '<p class="pbs-cover-notes">' + esc(cv.notes) + '</p>' : '')
+    + '<div class="pbs-cover-meta"><span>' + esc(ctx.label) + '</span><span>' + esc(PPTB_MODES[pptb.mode].name) + '</span><span>샘플 데이터</span><span>' + esc(ctx.scopeName) + '</span></div>'
+    + '<footer class="pbs-foot"><span>인천 BPS · Built by 전영진</span><span class="sp"></span><span class="pbs-sample">샘플 데이터</span><span>' + pptbPad2(n) + ' / ' + pptbPad2(total) + '</span></footer>'
+    + '</div>';
+}
+function pbsKpi(ctx, n, total){
+  var m = ctx.m, p = ctx.p, ag = ctx.d.aging;
+  var sellPct = ctx.sellT ? m.sellN / ctx.sellT * 100 : 0;
+  var buyPct = ctx.buyT ? m.buyN / ctx.buyT * 100 : 0;
+  var marDiff = ctx.marT ? pptbR1(m.rate - ctx.marT) : 0;
+  var prevDiff = p ? pptbR1(m.rate - p.rate) : null;
+  function card(lbl, val, cls, sub){
+    return '<div class="pbs-card"><div class="pbs-lbl">' + lbl + '</div><div class="pbs-val ' + (cls || '') + '">' + val + '</div><div class="pbs-sub2">' + sub + '</div></div>';
+  }
+  var c1 = card('예상 평균 마진율', m.rate + '<small>%</small>', m.margin >= 0 ? 'good' : 'bad',
+    '예상 순마진 <b>' + fmtMan(m.margin) + '</b> · 목표 ' + ctx.marT.toFixed(1) + '% 대비 <b>' + (marDiff >= 0 ? '+' : '−') + Math.abs(marDiff).toFixed(1) + '%p</b>' + (prevDiff != null ? ' · 전월 ' + p.rate + '%' : ''));
+  var c2 = card('판매 대수', m.sellN + '<small> / ' + ctx.sellT + '대</small>', sellPct >= 100 ? 'good' : sellPct < 70 ? 'bad' : '',
+    '목표 달성률 <b>' + Math.round(sellPct) + '%</b> · 판매액 ' + fmtEok(m.sellAmt));
+  var c3 = card('매입 대수', m.buyN + '<small> / ' + ctx.buyT + '대</small>', buyPct >= 100 ? 'good' : buyPct < 70 ? 'bad' : '',
+    '목표 달성률 <b>' + Math.round(buyPct) + '%</b> · 매입액 ' + fmtEok(m.buyAmt));
+  var c4 = card('보유 재고', m.stock + '<small>대</small>', m.over > 0 ? '' : 'good',
+    '정상 <b>' + ag.normal + '</b> · 주의 <b>' + ag.warn + '</b> · 60일↑ <b>' + ag.over + '대</b>');
+  var ratios = [
+    { k:'판매 목표 달성률', v:sellPct, t:m.sellN + ' / ' + ctx.sellT + '대' },
+    { k:'매입 목표 달성률', v:buyPct, t:m.buyN + ' / ' + ctx.buyT + '대' },
+    { k:'목표 마진율 도달', v:ctx.marT > 0 ? Math.max(0, m.rate / ctx.marT * 100) : 100, t:m.rate + '% / ' + ctx.marT.toFixed(1) + '%' },
+    { k:'재고 회전 — 정상 비중', v:m.stock ? ag.normal / m.stock * 100 : 0, t:'정상 ' + ag.normal + ' / ' + m.stock + '대' }
+  ];
+  var ratioHtml = ratios.map(function(r){
+    return '<div class="pbs-ratio"><div class="pbs-ratio-h"><span>' + r.k + '</span><b>' + Math.round(r.v) + '%</b></div>'
+      + '<div class="pbs-chart">' + svgRatio(r.v, r.k) + '</div><small>' + r.t + '</small></div>';
+  }).join('');
+  return '<div class="pbs">' + pptbHead('KEY METRICS', '핵심 KPI 4칸', esc(ctx.label) + ' · ' + esc(ctx.scopeName) + ' · 목표 대비 달성률')
+    + '<div class="pbs-body"><div class="pbs-grid four">' + c1 + c2 + c3 + c4 + '</div>'
+    + '<div class="pbs-panel"><h4>목표 달성률 · 재고 회전 <em>누적 비율 바 · 100% 기준선</em></h4><div class="pbs-ratios">' + ratioHtml + '</div></div></div>'
+    + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsRank(ctx, n, total){
+  var month = ctx.month;
+  var rows = BRANCHES.map(function(b){ var x = b[month] || {}; return { name:b.name, cur:!!b.current, sell:x.sell || 0, buy:x.buy || 0, stock:x.stock || 0, over:x.over || 0, rate:parseFloat(x.rate) || 0, goal:x.goal || 0 }; })
+    .sort(function(a, b){ return b.goal - a.goal || b.sell - a.sell; });
+  var board = rows.map(function(r, i){
+    return '<div class="pbs-rank-row' + (r.cur ? ' us' : '') + '">'
+      + '<span class="no">' + (i + 1) + '</span><b>' + esc(r.name) + (r.cur ? ' · 우리 지점' : '') + '</b><span class="pt">' + r.goal + '%</span>'
+      + '<span class="pbs-bar"><i style="width:' + Math.min(100, r.goal).toFixed(1) + '%"></i></span>'
+      + '<span class="meta"><span>평균 마진율 ' + r.rate.toFixed(1) + '%</span><span>판매 ' + r.sell + '건</span><span>매입 ' + r.buy + '건</span><span>60일↑ ' + r.over + '대</span></span>'
+      + '</div>';
+  }).join('');
+  var hb = svgHBars(rows.map(function(r){ return { name:r.name, v:r.rate, cur:r.cur }; }), 12, function(v){ return v.toFixed(1) + '%'; }, '지점별 평균 마진율 가로 막대 차트');
+  var usIdx = 0; rows.forEach(function(r, i){ if(r.cur) usIdx = i; });
+  var byRate = rows.slice().sort(function(a, b){ return b.rate - a.rate; });
+  var byOver = rows.slice().sort(function(a, b){ return b.over - a.over; });
+  return '<div class="pbs">' + pptbHead('BRANCH RANKING', '지점 순위 비교', esc(ctx.label) + ' · 전체 4개 지점 · 목표 달성률 순 · ' + esc(ctx.scopeName) + ' 종합 ' + (usIdx + 1) + '위')
+    + '<div class="pbs-body"><div class="pbs-cols two">'
+    + '<div class="pbs-panel"><h4>목표 달성률 순위 보드 <em>판매 목표 대비</em></h4><div class="pbs-rows">' + board + '</div></div>'
+    + '<div class="pbs-panel"><h4>평균 마진율 비교 <em>가로 막대</em></h4><div class="pbs-chart">' + hb + '</div>'
+    + '<p class="pbs-sub2">마진율 1위 <b>' + esc(byRate[0].name) + '</b> ' + byRate[0].rate.toFixed(1) + '% · 60일↑ 최다 <b>' + esc(byOver[0].name) + '</b> ' + byOver[0].over + '대 · 목표 달성률 1위 <b>' + esc(rows[0].name) + '</b> ' + rows[0].goal + '%</p>'
+    + '</div></div></div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsTrend(ctx, n, total){
+  var tr = PPTB_TREND[ctx.scope] || PPTB_TREND.inc;
+  var labels = tr.months.map(function(m){ return parseInt(m.slice(5), 10) + '월'; });
+  var bars = svgGroupedBars(labels, tr.buy, tr.sell, { name:'매입 대수', cls:'f-c1' }, { name:'판매 대수', cls:'f-c2' }, '월별 매입·판매 대수 그룹 막대 차트');
+  var line = svgLine(labels, tr.rate, { name:'평균 마진율', unit:'%' });
+  return '<div class="pbs">' + pptbHead('MONTHLY TREND', '매입/판매 월간 추이', '최근 6개월 샘플 시계열 — 11·12월 값은 현재 월간 데이터와 일치 · ' + esc(ctx.scopeName))
+    + '<div class="pbs-body"><div class="pbs-cols two">'
+    + '<div class="pbs-panel"><h4>월별 매입 · 판매 대수 <em>그룹 막대</em></h4><div class="pbs-chart">' + bars + '</div></div>'
+    + '<div class="pbs-panel"><h4>월별 평균 마진율 <em>꺾은선</em></h4><div class="pbs-chart">' + line + '</div></div>'
+    + '</div>'
+    + '<p class="pbs-sub2">12월 매입 <b>' + tr.buy[5] + '건</b> · 판매 <b>' + tr.sell[5] + '건</b> · 평균 마진율 <b>' + tr.rate[5].toFixed(1) + '%</b> — 11월 대비 마진율 ' + (tr.rate[5] >= tr.rate[4] ? '+' : '−') + Math.abs(tr.rate[5] - tr.rate[4]).toFixed(1) + '%p</p>'
+    + '</div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsInv(ctx, n, total){
+  var mix = (PPTB_MIX[ctx.scope] && PPTB_MIX[ctx.scope][ctx.month]) || [0, 0, 0];
+  var tot = mix[0] + mix[1] + mix[2] || 1;
+  var ag = ctx.d.aging;
+  var agTot = ag.normal + ag.warn + ag.over || 1;
+  var d1 = svgDonut([{ v:mix[0], cls:'c1' }, { v:mix[1], cls:'c3' }, { v:mix[2], cls:'c5' }], String(tot), '대 · 보유 재고', '브랜드별 재고 비중 도넛 차트');
+  var d2 = svgDonut([{ v:ag.normal, cls:'c2' }, { v:ag.warn, cls:'c3' }, { v:ag.over, cls:'c4' }], String(ag.over), '대 · 60일 초과', '재고 연령 도넛 차트');
+  function legs(arr, base){
+    return arr.map(function(r){
+      return '<div class="pbs-leg"><i style="background:' + r[0] + '"></i><span>' + r[1] + '</span><b>' + r[2] + '대</b><small>' + Math.round(r[2] / base * 100) + '%</small></div>';
+    }).join('');
+  }
+  var l1 = legs([['var(--pp-c1)', 'BMW', mix[0]], ['var(--pp-c3)', 'MINI', mix[1]], ['var(--pp-c5)', '타사 (벤츠·아우디 등)', mix[2]]], tot);
+  var l2 = legs([['var(--pp-c2)', '정상 (45일 미만)', ag.normal], ['var(--pp-c3)', '주의 (45~60일)', ag.warn], ['var(--pp-c4)', '60일 초과', ag.over]], agTot);
+  return '<div class="pbs">' + pptbHead('INVENTORY MIX', '보유 재고 구성', esc(ctx.label) + ' · ' + esc(ctx.scopeName) + ' 보유 ' + ctx.m.stock + '대 · 브랜드 비중과 재고 연령')
+    + '<div class="pbs-body"><div class="pbs-cols two">'
+    + '<div class="pbs-panel"><h4>브랜드별 재고 비중 <em>도넛</em></h4><div class="pbs-donutwrap"><div class="pbs-chart">' + d1 + '</div><div class="pbs-legend">' + l1 + '</div></div></div>'
+    + '<div class="pbs-panel"><h4>재고 연령 구성 <em>도넛</em></h4><div class="pbs-donutwrap"><div class="pbs-chart">' + d2 + '</div><div class="pbs-legend">' + l2 + '</div></div></div>'
+    + '</div>'
+    + '<p class="pbs-sub2">60일 초과 <b>' + ag.over + '대</b>(' + Math.round(ag.over / agTot * 100) + '%) — 장기재고 정리 대상 · 4대장 광고 미등록 <b>' + ctx.d.risk.ad + '대</b> · 정산서 미수신 <b>' + ctx.d.risk.settle + '건</b></p>'
+    + '</div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsProfit(ctx, n, total){
+  var cur = ctx.m.margin, prev = ctx.p ? ctx.p.margin : Math.round(cur * 0.9);
+  var delta = cur - prev;
+  var defs = [ { k:'BMW 5·7', w:0.42 }, { k:'MINI', w:-0.12 }, { k:'리스·법인', w:0.28 }, { k:'직거래', w:0.19 }, { k:'상품화·광고', w:-0.25 }, { k:'단가·기타', w:0.48 } ];
+  var items = [{ k:'전월 마진', v:prev, type:'total' }], acc = 0;
+  defs.forEach(function(f, i){
+    var v = (i === defs.length - 1) ? (delta - acc) : Math.round(delta * f.w);
+    if(i !== defs.length - 1) acc += v;
+    items.push({ k:f.k, v:v, type:v >= 0 ? 'up' : 'down' });
+  });
+  items.push({ k:'당월 마진', v:cur, type:'total' });
+  var wf = svgWaterfall(items);
+  var mid = items.slice(1, -1);
+  var ups = mid.filter(function(x){ return x.v > 0; }).sort(function(a, b){ return b.v - a.v; })[0] || { k:'—', v:0 };
+  var downs = mid.filter(function(x){ return x.v < 0; }).sort(function(a, b){ return a.v - b.v; })[0] || { k:'—', v:0 };
+  var pct = prev ? delta / prev * 100 : 0;
+  return '<div class="pbs">' + pptbHead('PROFIT WATERFALL', '차종·채널별 수익성 워터폴', esc(ctx.label) + ' · ' + esc(ctx.scopeName) + ' 전월 → 당월 예상 순마진 증감 요인 (샘플 분해)')
+    + '<div class="pbs-body"><div class="pbs-grid three">'
+    + '<div class="pbs-card"><div class="pbs-lbl">당월 예상 순마진</div><div class="pbs-val ' + (cur >= 0 ? 'good' : 'bad') + '">' + fmtMan(cur) + '</div><div class="pbs-sub2">전월 ' + fmtMan(prev) + ' 대비 <b>' + (delta >= 0 ? '+' : '−') + fmtMan(Math.abs(delta)) + '</b> (' + (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%)</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">가장 큰 플러스 요인</div><div class="pbs-val good">+' + fmtMan(ups.v).replace('만 원', '만') + '</div><div class="pbs-sub2"><b>' + esc(ups.k) + '</b> — 차종·채널 믹스 개선</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">가장 큰 마이너스 요인</div><div class="pbs-val bad">' + (downs.v < 0 ? '−' : '') + fmtMan(Math.abs(downs.v)).replace('만 원', '만') + '</div><div class="pbs-sub2"><b>' + esc(downs.k) + '</b> — 비용·약한 차종 만회 필요</div></div>'
+    + '</div>'
+    + '<div class="pbs-panel"><h4>전월 → 당월 마진 증감 워터폴 <em>단위: 만 원 · 초록 증가 / 빨강 감소</em></h4><div class="pbs-chart pbs-chart-mid">' + wf + '</div></div>'
+    + (ctx.p ? '' : '<p class="pbs-sub2">전월 데이터가 없어 시작값은 <b>샘플 추정치(당월 × 90%)</b>로 표시합니다.</p>')
+    + '</div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsApproval(ctx, n, total){
+  var st = queueState(), tot = QUEUE.length, done = tot - st.pending;
+  var pct = tot ? done / tot * 100 : 100;
+  var rows = QUEUE.map(function(q){
+    var dec = state.decisions[q.id], ei = elapsedInfo(elapsedMin(q));
+    var stateTxt, cls;
+    if(dec === 'approved'){ stateTxt = '승인 완료'; cls = 'good'; }
+    else if(dec === 'rejected'){ stateTxt = '반려'; cls = 'bad'; }
+    else { stateTxt = (ei.cls === 'red' ? '지연 · ' : '대기 · ') + ei.text; cls = ei.cls === 'red' ? 'bad' : (ei.cls === 'amb' ? 'warn' : ''); }
+    return '<div class="pbs-qrow"><span class="qt">' + esc(q.tag) + '</span><span class="qm"><b>' + esc(q.title) + '</b><small>' + esc(q.who) + ' · ' + esc(q.atText.slice(5)) + ' 상신 · ' + esc(q.amt) + '</small></span>'
+      + '<span class="qs ' + cls + '">' + stateTxt + '<small>' + (dec ? '처리됨' : '회사 전산에서 승인') + '</small></span></div>';
+  }).join('');
+  return '<div class="pbs">' + pptbHead('APPROVALS', '결재·승인 현황', esc(ctx.label) + ' · 인천 BPS 결재 대기 ' + st.pending + '건 · 지연 ' + st.delayed + '건')
+    + '<div class="pbs-body"><div class="pbs-grid">'
+    + '<div class="pbs-card"><div class="pbs-lbl">대기 중</div><div class="pbs-val ' + (st.pending ? '' : 'good') + '">' + st.pending + '<small>건</small></div><div class="pbs-sub2">즉시 · 30분 · 1시간 알림 기준</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">지연 (30분↑)</div><div class="pbs-val ' + (st.delayed ? 'bad' : 'good') + '">' + st.delayed + '<small>건</small></div><div class="pbs-sub2">30분↑ 앰버 · 1시간↑ 레드</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">처리 완료</div><div class="pbs-val good">' + done + '<small> / ' + tot + '건</small></div><div class="pbs-sub2">처리율 <b>' + Math.round(pct) + '%</b></div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">결재 처리율</div><div class="pbs-val">' + Math.round(pct) + '<small>%</small></div><div class="pbs-chart">' + svgRatio(pct, '결재 처리율') + '</div></div>'
+    + '</div>'
+    + '<div class="pbs-panel"><h4>결재 대기 목록 <em>상세 · 회사 전산에서 승인</em></h4><div class="pbs-rows">' + rows + '</div></div>'
+    + '</div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsLead(ctx, n, total){
+  var bn = ctx.d.bottleneck;
+  var stages = bn.map(function(x, i){
+    var base = PPTB_LEAD_BASE[x.k] != null ? PPTB_LEAD_BASE[x.k] : 2;
+    return { k:x.k, days:pptbR1(base + (x.d || 0) * 0.35), n:x.n || 0, d:x.d || 0, c:(i % 5) + 1 };
+  });
+  var sumDays = 0, sumN = 0, sumD = 0;
+  stages.forEach(function(s){ sumDays += s.days; sumN += s.n; sumD += s.d; });
+  var bar = svgLeadBar(stages, 10);
+  var stageRows = stages.map(function(s){
+    return '<div class="pbs-stagerow"><b>' + esc(s.k) + '</b><small>진행 ' + s.n + '대 · 지연 ' + s.d + '건</small><em>' + s.days.toFixed(1) + '일</em></div>';
+  }).join('');
+  var worst = stages.slice().sort(function(a, b){ return b.days - a.days; })[0];
+  var pct = sumDays ? Math.round(10 / sumDays * 100) : 100;
+  return '<div class="pbs">' + pptbHead('LEAD TIME', '매입→상품화→판매 리드타임', esc(ctx.label) + ' · ' + esc(ctx.scopeName) + ' 매입 후 판매 준비까지 단계별 평균 소요일 (샘플)')
+    + '<div class="pbs-body"><div class="pbs-grid three">'
+    + '<div class="pbs-card"><div class="pbs-lbl">평균 총 리드타임</div><div class="pbs-val">' + sumDays.toFixed(1) + '<small>일</small></div><div class="pbs-sub2">목표 <b>10일</b> 대비 <b>' + Math.round(sumDays / 10 * 100) + '%</b> · 병목 <b>' + esc(worst.k) + '</b> ' + worst.days.toFixed(1) + '일</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">상품화 진행 대수</div><div class="pbs-val">' + sumN + '<small>대</small></div><div class="pbs-sub2">지연 <b>' + sumD + '건</b> · 입고→촬영·광고 5단계</div></div>'
+    + '<div class="pbs-card"><div class="pbs-lbl">리드타임 목표 달성</div><div class="pbs-val ' + (pct >= 100 ? 'good' : '') + '">' + pct + '<small>%</small></div><div class="pbs-chart">' + svgRatio(pct, '리드타임 목표 달성') + '</div><div class="pbs-sub2">목표 10일 ÷ 현재 ' + sumDays.toFixed(1) + '일 — ' + (pct >= 100 ? '목표 이내' : (sumDays - 10).toFixed(1) + '일 단축 필요') + '</div></div>'
+    + '</div>'
+    + '<div class="pbs-panel"><h4>단계별 소요일 · 목표 10일 <em>적층 막대 · 누적 비율 바</em></h4><div class="pbs-chart pbs-chart-mid">' + bar + '</div>'
+    + '<div class="pbs-stagerows" style="margin-top:6px">' + stageRows + '</div></div>'
+    + '</div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsTeam(ctx, n, total){
+  var team = TEAM[ctx.month];
+  var labels = team.map(function(x){ return x.name; });
+  var buys = team.map(function(x){ return x.buy; }), sells = team.map(function(x){ return x.sell; });
+  var bars = svgGroupedBars(labels, buys, sells, { name:'매입 건', cls:'f-c1' }, { name:'판매 건', cls:'f-c2' }, '담당자별 매입·판매 대수 그룹 막대 차트');
+  var tm = 0, tb = 0, ts = 0, tp = 0;
+  team.forEach(function(x){ tm += x.margin; tb += x.buy; ts += x.sell; tp += x.prog; });
+  var topM = team.slice().sort(function(a, b){ return b.margin - a.margin; })[0];
+  var rows = team.slice().sort(function(a, b){ return b.margin - a.margin; }).map(function(x){
+    var share = tm ? x.margin / tm * 100 : 0;
+    return '<div class="pbs-row"><span class="pbs-av" aria-hidden="true">' + esc(x.ini) + '</span>'
+      + '<span class="pbs-nm"><b>' + esc(x.name) + '</b><small>매입 ' + x.buy + ' · 판매 ' + x.sell + ' · 진행 ' + x.prog + '건</small></span>'
+      + '<span class="pbs-pct good">' + esc(fmtMan(x.margin)) + '</span>'
+      + '<span class="pbs-bar"><i style="width:' + Math.max(4, Math.min(100, share)).toFixed(1) + '%"></i></span></div>';
+  }).join('');
+  return '<div class="pbs">' + pptbHead('TEAM PERFORMANCE', '담당자 / 팀별 성과', esc(ctx.label) + ' · 인천 BPS 팀 ' + team.length + '명 · 합계 매입 ' + tb + ' · 판매 ' + ts + ' · 진행 ' + tp + '건 · 마진 기여 ' + fmtMan(tm))
+    + '<div class="pbs-body"><div class="pbs-cols two">'
+    + '<div class="pbs-panel"><h4>담당자별 매입 · 판매 대수 <em>그룹 막대</em></h4><div class="pbs-chart">' + bars + '</div></div>'
+    + '<div class="pbs-panel"><h4>마진 기여 순위 <em>만 원 · 기여율 막대</em></h4><div class="pbs-rows">' + rows + '</div>'
+    + '<p class="pbs-sub2">마진 기여 1위 <b>' + esc(topM.name) + '</b> ' + fmtMan(topM.margin) + ' (기여 ' + Math.round(topM.margin / (tm || 1) * 100) + '%)</p></div>'
+    + '</div></div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsNext(ctx, n, total){
+  var d = ctx.d, m = ctx.m;
+  var topOver = d.over[0];
+  var bn = d.bottleneck, bnDly = 0;
+  bn.forEach(function(x){ bnDly += (x.d || 0); });
+  var worstStage = bn.slice().sort(function(a, b){ return (b.d || 0) - (a.d || 0) || (b.n || 0) - (a.n || 0); })[0];
+  var r = d.risk, need = (r.ad > 0 ? 1 : 0) + (r.crm > 0 ? 1 : 0) + (r.settle > 0 ? 1 : 0);
+  var qst = queueState();
+  var tasks = [];
+  if(m.over > 0){
+    tasks.push({ t:'60일 초과 ' + m.over + '대 집중 정리', d:'최장 보유 ' + (topOver.br ? topOver.br + ' ' : '') + topOver.name + '(' + topOver.days + '일) — ' + topOver.adv + '로 월내 소진' });
+  } else {
+    tasks.push({ t:'장기재고 60일 초과 0대 유지', d:'주간 재고 회전 점검 지속' });
+  }
+  if(ctx.scope === 'all'){
+    var rk = BRANCHES.map(function(b){ var x = b[ctx.month] || {}; return { name:b.name, goal:x.goal || 0, sell:x.sell || 0 }; }).sort(function(a, b){ return a.goal - b.goal; });
+    if(rk[0].goal < 100) tasks.push({ t:rk[0].name + ' 목표 달성률 ' + rk[0].goal + '% 회복', d:'주간 판매 파이프라인 점검 · 우수 지점 운영 노하우 공유' });
+    else tasks.push({ t:'전 지점 목표 달성 유지', d:'우수 지점 운영 방식을 전사 공유' });
+  } else {
+    tasks.push({ t:'인천 BPS 목표 달성률 ' + m.goal + '% → 다음 달 100% 회복', d:'판매 파이프라인 주간 점검 · 미결재 즉시 승인' });
+  }
+  if(bnDly > 0 || need > 0){
+    tasks.push({ t:'상품화 지연 ' + bnDly + '건 · 누락 리스크 ' + need + '건 해소', d:(worstStage && worstStage.d > 0 ? worstStage.k + ' 병목 · ' : '') + (r.ad > 0 ? '광고 미등록 ' + r.ad + '대부터' : '상품화 지연부터') + ' 이번 주 내 마감' });
+  } else {
+    tasks.push({ t:'상품화·누락 리스크 0건 유지', d:'주간 점검 루틴 계속' });
+  }
+  tasks.push({ t:'결재 대기 ' + qst.pending + '건 · 지연 ' + qst.delayed + '건 즉시 처리', d:'당일 승인 원칙 · 30분↑ 앰버 · 1시간↑ 레드 알림' });
+  var planHtml = tasks.map(function(x, i){
+    return '<li><i>' + (i + 1) + '</i><span><b>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span></li>';
+  }).join('');
+  return '<div class="pbs">' + pptbHead('NEXT MONTH ACTION', '익월 전략 &amp; 액션', esc(ctx.label) + ' 리뷰 → 다음 달 중점 실행 과제 · ' + esc(PPTB_MODES[pptb.mode].name))
+    + '<div class="pbs-body"><div class="pbs-qtags">'
+    + '<span class="pbs-qtag">다음 달 목표 제안 · 판매 <b>' + ctx.sellT + '대</b></span>'
+    + '<span class="pbs-qtag">매입 <b>' + ctx.buyT + '대</b></span>'
+    + '<span class="pbs-qtag">목표 마진율 <b>' + ctx.marT.toFixed(1) + '%</b></span>'
+    + '<span class="pbs-qtag">이번 달 실적 · 판매 <b>' + m.sellN + '</b> · 매입 <b>' + m.buyN + '</b> · 마진율 <b>' + m.rate + '%</b></span>'
+    + '</div><ul class="pbs-plan">' + planHtml + '</ul></div>' + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsCustom(cs, i, n, total, ctx){
+  return '<div class="pbs pbs-custom">'
+    + pptbHead('CUSTOM AGENDA · ' + pptbPad2(i + 1), esc(cs.title), '추가 발표 안건 · ' + esc(pptb.cover.branch))
+    + '<div class="pbs-body"><ul class="pbs-plan">' + cs.lines.map(function(l, j){ return '<li><i>' + (j + 1) + '</i><span>' + esc(l) + '</span></li>'; }).join('') + '</ul></div>'
+    + pptbFoot(ctx, n, total) + '</div>';
+}
+function pbsUpload(u, n, total, ctx){
+  var stage;
+  if(u.kind === 'image'){
+    stage = '<div class="pbs-up-stage"><img class="pbs-up-img" src="' + u.url + '" alt="' + esc(u.name) + '"></div>';
+  } else {
+    stage = '<div class="pbs-up-stage pbs-up-pdf"><iframe class="pbs-up-frame" src="' + u.url + '" title="' + esc(u.name) + '"></iframe></div>'
+          + '<p class="pbs-up-note">PDF가 안 보이면 <a href="' + u.url + '" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></p>';
+  }
+  return '<div class="pbs pbs-up" data-upload-id="' + esc(u.id) + '">'
+    + '<div class="pbs-up-bar"><span class="pbs-up-name">📎 ' + esc(u.name) + '</span>'
+    + '<button type="button" class="pbs-up-del" data-pup-remove="' + esc(u.id) + '" aria-label="이 자료 슬라이드 닫기">✕ 자료 닫기</button></div>'
+    + stage
+    + '<footer class="pbs-foot"><span>인천 BPS · 맞춤 PPT 발표</span><span class="sp"></span><span>이번 발표에만 · 기기 밖으로 전송 안 됨</span><span>' + pptbPad2(n) + ' / ' + pptbPad2(total) + '</span></footer>'
+    + '</div>';
+}
+function pptbOrder(){
+  var keys = [];
+  PPTB_DEFS.forEach(function(s){ if(pptb.checked[s.id]) keys.push(s.id); });
+  pptb.custom.forEach(function(cs){ if(pptb.checked['c:' + cs.id] !== false) keys.push('c:' + cs.id); });
+  pptbUploads.forEach(function(u){ if(pptb.checked['u:' + u.id] !== false) keys.push('u:' + u.id); });
+  return keys;
+}
+function pptbSlideHtml(key, ctx, n, total){
+  if(key.indexOf('c:') === 0){
+    var cid = key.slice(2), ci = -1;
+    pptb.custom.forEach(function(cs, i){ if(cs.id === cid) ci = i; });
+    if(ci >= 0) return pbsCustom(pptb.custom[ci], ci, n, total, ctx);
+    return '';
+  }
+  if(key.indexOf('u:') === 0){
+    var uid = key.slice(2), u = null;
+    pptbUploads.forEach(function(x){ if(x.id === uid) u = x; });
+    if(u) return pbsUpload(u, n, total, ctx);
+    return '';
+  }
+  switch(key){
+    case 'cover': return pbsCover(ctx, n, total);
+    case 'kpi': return pbsKpi(ctx, n, total);
+    case 'rank': return pbsRank(ctx, n, total);
+    case 'trend': return pbsTrend(ctx, n, total);
+    case 'inv': return pbsInv(ctx, n, total);
+    case 'profit': return pbsProfit(ctx, n, total);
+    case 'approval': return pbsApproval(ctx, n, total);
+    case 'lead': return pbsLead(ctx, n, total);
+    case 'team': return pbsTeam(ctx, n, total);
+    case 'next': return pbsNext(ctx, n, total);
+  }
+  return '';
+}
+function pptbSlides(){
+  var ctx = pptbCtx(), keys = pptbOrder(), total = keys.length;
+  return keys.map(function(k, i){ return pptbSlideHtml(k, ctx, i + 1, total); });
+}
+
+/* ── 빌더 · 발표 뷰 ─────────────────────────────────────── */
+function pptbApplyPreset(mode){
+  mode = (mode === 'exec') ? 'exec' : 'branch';
+  pptb.mode = mode;
+  var preset = PPTB_MODES[mode].preset, c = {};
+  PPTB_DEFS.forEach(function(s){ if(preset.indexOf(s.id) >= 0) c[s.id] = true; });
+  pptb.custom.forEach(function(cs){ c['c:' + cs.id] = pptb.checked['c:' + cs.id] !== false; });
+  pptb.checked = c;
+  pptbSave();
+}
+function pptbApplyTheme(t, persist){
+  t = PPTB_THEMES.indexOf(t) >= 0 ? t : 'navy';
+  pptb.theme = t;
+  $('deckOv').setAttribute('data-pptb-theme', t);
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-th'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-ptheme') === t ? 'true' : 'false');
+  });
+  if(persist) pptbSave();
+}
+function pptbCount(){
+  var n = 0;
+  PPTB_DEFS.forEach(function(s){ if(pptb.checked[s.id]) n++; });
+  pptb.custom.forEach(function(cs){ if(pptb.checked['c:' + cs.id] !== false) n++; });
+  pptbUploads.forEach(function(u){ if(pptb.checked['u:' + u.id] !== false) n++; });
+  return n;
+}
+function pptbSyncCount(){
+  var n = pptbCount(), total = PPTB_DEFS.length + pptb.custom.length + pptbUploads.length;
+  if($('pptbPickCount')) $('pptbPickCount').textContent = n + ' / ' + total + '장 선택';
+  var go = $('pptbStart');
+  if(go){ go.disabled = n === 0; go.textContent = '▶ ' + n + '장 발표 시작'; }
+  if($('pptbModeDesc')) $('pptbModeDesc').textContent = PPTB_MODES[pptb.mode].desc;
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-modebtn'), function(b){
+    var on = b.getAttribute('data-pmode') === pptb.mode;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function pptbRenderList(){
+  var list = $('pptbList');
+  if(!list) return;
+  var preset = PPTB_MODES[pptb.mode].preset;
+  var html = PPTB_DEFS.map(function(s){
+    var on = !!pptb.checked[s.id], rec = preset.indexOf(s.id) >= 0;
+    return '<label class="pptb-item' + (on ? ' on' : '') + '" data-pitem="' + s.id + '">'
+      + '<input type="checkbox" data-pslide="' + s.id + '"' + (on ? ' checked' : '') + '>'
+      + '<span class="pptb-chk" aria-hidden="true"></span>'
+      + '<span class="pptb-no">' + s.no + '</span>'
+      + '<span class="pptb-itx"><b>' + esc(s.t) + '</b><small>' + esc(s.d) + '</small></span>'
+      + (rec ? '<span class="pptb-badge">추천</span>' : '')
+      + (s.ct ? '<span class="pptb-ct">' + esc(s.ct) + '</span>' : '')
+      + '</label>';
+  }).join('');
+  pptb.custom.forEach(function(cs){
+    var key = 'c:' + cs.id, on = pptb.checked[key] !== false;
+    html += '<label class="pptb-item pptb-extra' + (on ? ' on' : '') + '" data-pitem="' + esc(key) + '">'
+      + '<input type="checkbox" data-pslide="' + esc(key) + '"' + (on ? ' checked' : '') + '>'
+      + '<span class="pptb-chk" aria-hidden="true"></span>'
+      + '<span class="pptb-no">안건</span>'
+      + '<span class="pptb-itx"><b>' + esc(cs.title) + '</b><small>＋ 발표 안건 · 직접 추가</small></span>'
+      + '<span class="pptb-ct">' + cs.lines.length + '줄</span>'
+      + '<button type="button" class="pptb-del" data-pdel-custom="' + esc(cs.id) + '" aria-label="' + esc(cs.title) + ' 안건 삭제">삭제</button>'
+      + '</label>';
+  });
+  pptbUploads.forEach(function(u){
+    var key = 'u:' + u.id, on = pptb.checked[key] !== false;
+    html += '<label class="pptb-item pptb-extra' + (on ? ' on' : '') + '" data-pitem="' + esc(key) + '">'
+      + '<input type="checkbox" data-pslide="' + esc(key) + '"' + (on ? ' checked' : '') + '>'
+      + '<span class="pptb-chk" aria-hidden="true"></span>'
+      + '<span class="pptb-no">자료</span>'
+      + '<span class="pptb-itx"><b>📎 ' + esc(u.name) + '</b><small>' + (u.kind === 'image' ? '이미지' : 'PDF') + ' · 이번 발표에만</small></span>'
+      + '<button type="button" class="pptb-del" data-pdel-upload="' + esc(u.id) + '" aria-label="' + esc(u.name) + ' 자료 닫기">닫기</button>'
+      + '</label>';
+  });
+  list.innerHTML = html;
+  pptbSyncCount();
+}
+function pptbRenderShow(){
+  var slides = pptbSlides(), n = slides.length;
+  if(!n){ pptbSetView('build'); return; }
+  if(pptbIdx > n - 1) pptbIdx = n - 1;
+  if(pptbIdx < 0) pptbIdx = 0;
+  var stage = $('pptbStage');
+  stage.innerHTML = slides[pptbIdx];
+  stage.scrollTop = 0;
+  $('pptbIdxTop').textContent = (pptbIdx + 1) + ' / ' + n;
+  $('pptbIdx').textContent = (pptbIdx + 1) + ' / ' + n;
+  $('pptbPrev').disabled = pptbIdx === 0;
+  $('pptbNext').disabled = pptbIdx === n - 1;
+}
+function pptbGo(d){
+  var n = pptbOrder().length;
+  if(!n) return;
+  var next = Math.min(n - 1, Math.max(0, pptbIdx + d));
+  if(next === pptbIdx) return;
+  pptbIdx = next;
+  pptbRenderShow();
+}
+function pptbSetView(v){
+  var show = v === 'show';
+  $('pptbBuild').hidden = show;
+  $('pptbShow').hidden = !show;
+  $('deckOv').setAttribute('data-pptb-view', show ? 'show' : 'build');
+  if(show){ pptbIdx = 0; pptbRenderShow(); }
+  else { $('pptbIdxTop').textContent = ''; pptbRenderList(); }
+}
+function pptbOnOpen(){
+  if(!pptb.mode) pptb.mode = state.aud === 'exec' ? 'exec' : 'branch';
+  var hasBase = false;
+  Object.keys(pptb.checked).forEach(function(k){ if(k.indexOf(':') < 0 && pptb.checked[k]) hasBase = true; });
+  if(!hasBase) pptbApplyPreset(pptb.mode);
+  pptbApplyTheme(pptb.theme, false);
+  pptbCloseSheets();
+  pptbSetView('build');
+  pptbRenderList();
 }
 function openDeck(){
   if(!$('deckOv').hidden) return;
@@ -5029,24 +6237,337 @@ function openDeck(){
     $('reportMask').hidden = true;
     try{ if(history.state) history.replaceState(Object.assign({}, history.state, {report:0}), ''); }catch(e){}
   }
-  deckRelabel();
-  deckSetFrame(deckUrl());
   $('deckOv').hidden = false;
   document.body.classList.add('modal-open');
+  document.body.classList.add('pptb-open');
+  pptbOnOpen();
   try{ $('deckClose').focus(); }catch(e){}
   pushSnap();
 }
 function closeDeck(viaHistory){
   if($('deckOv').hidden) return;
   if(!viaHistory && history.state && history.state.deck){ history.back(); return; }
+  pptbCloseSheets();
   $('deckOv').hidden = true;
-  deckFrameSrc = '';
+  document.body.classList.remove('pptb-open');
   if($('modalMask').hidden && $('reportMask').hidden && $('centerMask').hidden) document.body.classList.remove('modal-open');
   if(deckLastFocus && deckLastFocus.focus){ try{ deckLastFocus.focus(); }catch(e){} }
 }
-window.addEventListener('message', function(e){
-  if(e && e.data && e.data.type === 'bps-deck-close') closeDeck();
-});
+
+/* ── 자료 올리기 (ObjectURL · 기기 밖 전송 없음) ─────────── */
+function pptbHandleFiles(fileList){
+  var files = Array.prototype.slice.call(fileList || []);
+  if(!files.length) return;
+  var added = 0, skipped = 0, firstKey = '';
+  files.forEach(function(f){
+    var isImg = /^image\//i.test(f.type || '') || /\.(png|jpe?g|gif|webp|bmp|svg|avif|heic|heif)$/i.test(f.name || '');
+    var isPdf = (f.type === 'application/pdf') || /\.pdf$/i.test(f.name || '');
+    if(!isImg && !isPdf){ skipped++; return; }
+    var url;
+    try{ url = URL.createObjectURL(f); }catch(e){ skipped++; return; }
+    var id = 'u' + Date.now().toString(36) + (++pptbUploadSeq);
+    pptbUploads.push({ id:id, kind:isImg ? 'image' : 'pdf', name:f.name || (isImg ? '이미지' : 'PDF'), url:url });
+    pptb.checked['u:' + id] = true;
+    if(!firstKey) firstKey = 'u:' + id;
+    added++;
+  });
+  if(!added){ showToast('이미지나 PDF 파일만 발표 슬라이드에 올릴 수 있어요'); return; }
+  pptbRenderList();
+  if(pptbIsShow()){
+    var keys = pptbOrder(), at = keys.indexOf(firstKey);
+    pptbIdx = at >= 0 ? at : keys.length - 1;
+    pptbRenderShow();
+  }
+  showToast('자료 ' + added + '개를 발표 슬라이드에 불러왔어요' + (skipped ? ' · ' + skipped + '개 제외' : '') + (pptbIsShow() ? '' : ' · 체크리스트에 합류'));
+}
+function pptbRemoveUpload(id){
+  var idx = -1;
+  for(var i = 0; i < pptbUploads.length; i++){ if(pptbUploads[i].id === id){ idx = i; break; } }
+  if(idx < 0) return;
+  try{ URL.revokeObjectURL(pptbUploads[idx].url); }catch(e){}
+  pptbUploads.splice(idx, 1);
+  delete pptb.checked['u:' + id];
+  if(pptbIsShow()){
+    var n = pptbOrder().length;
+    if(!n){ pptbSetView('build'); }
+    else { if(pptbIdx > n - 1) pptbIdx = n - 1; pptbRenderShow(); }
+    pptbRenderList();
+  } else pptbRenderList();
+  showToast('자료를 발표에서 닫았어요');
+}
+
+/* ── ＋ 발표 안건 시트 ─────────────────────────────────── */
+function pptbRenderAgList(){
+  var list = $('pptbAgList'), cnt = $('pptbAgCount');
+  if(cnt) cnt.textContent = pptb.custom.length + '개';
+  if(!list) return;
+  if(!pptb.custom.length){
+    list.innerHTML = '<div class="pptb-agempty">아직 추가한 안건이 없어요.<br>위에서 제목과 핵심 내용을 적고 <b>＋ 안건 추가</b>를 눌러 보세요.</div>';
+    return;
+  }
+  list.innerHTML = pptb.custom.map(function(cs){
+    return '<div class="pptb-agitem"><span class="m"><b>' + esc(cs.title) + '</b><small>' + esc(cs.lines.join(' · ')) + '</small></span>'
+      + '<button type="button" class="pptb-agdel" data-pptb-agdel="' + esc(cs.id) + '" aria-label="' + esc(cs.title) + ' 안건 삭제">✕ 삭제</button></div>';
+  }).join('');
+}
+function pptbOpenAgenda(){
+  var err = $('pptbAgErr');
+  err.hidden = true; err.textContent = '';
+  $('pptbAgTitleIn').classList.remove('err'); $('pptbAgBody').classList.remove('err');
+  pptbRenderAgList();
+  $('pptbAgSheet').hidden = false;
+  setTimeout(function(){ try{ $('pptbAgTitleIn').focus(); }catch(e){} }, 30);
+}
+function pptbOpenCover(){
+  var err = $('pptbCvErr');
+  err.hidden = true; err.textContent = '';
+  $('pptbCvTitleIn').value = pptb.cover.title;
+  $('pptbCvBranch').value = pptb.cover.branch;
+  $('pptbCvLead').value = pptb.cover.lead;
+  $('pptbCvNotes').value = pptb.cover.notes;
+  ['pptbCvTitleIn', 'pptbCvBranch', 'pptbCvLead', 'pptbCvNotes'].forEach(function(id){ $(id).classList.remove('err'); });
+  $('pptbCvSheet').hidden = false;
+  setTimeout(function(){ try{ $('pptbCvTitleIn').focus(); }catch(e){} }, 30);
+}
+
+/* ── 📺 큰 화면 연결 시트 ─────────────────────────────── */
+function pptbTvShow(which){
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-tab'), function(t){
+    var on = t.getAttribute('data-ptv') === which;
+    t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ptv-panel]'), function(p){
+    p.hidden = p.getAttribute('data-ptv-panel') !== which;
+  });
+}
+function pptbGuessTv(){
+  var ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if(/Android/.test(ua)) return 'galaxy';
+  return 'pc';
+}
+function pptbFsEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function pptbSyncFs(){
+  var on = !!pptbFsEl(), b = $('pptbTvFs');
+  if(b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  var lb = $('pptbTvFsLabel'), sub = $('pptbTvFsSub');
+  if(lb) lb.textContent = on ? '전체화면 끄기' : '전체화면 켜기';
+  if(sub) sub.textContent = on ? '전체화면 발표 중 · 다시 누르면 원래 화면으로 돌아와요' : '브라우저 전체 화면으로 발표 화면을 꽉 채워요';
+}
+
+/* ── 이벤트 배선 ──────────────────────────────────────── */
+(function pptbWire(){
+  if(!$('deckOv') || !$('pptbList')) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-modebtn'), function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-pmode');
+      if(m === pptb.mode){ pptbSyncCount(); return; }
+      pptbApplyPreset(m);
+      pptbRenderList();
+      if(pptbIsShow()){
+        var n = pptbOrder().length;
+        if(!n) pptbSetView('build'); else { if(pptbIdx > n - 1) pptbIdx = n - 1; pptbRenderShow(); }
+      }
+      showToast(PPTB_MODES[m].name + ' 추천 구성 ' + PPTB_MODES[m].preset.length + '장으로 전환했어요');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-th'), function(b){
+    b.addEventListener('click', function(){ pptbApplyTheme(b.getAttribute('data-ptheme'), true); });
+  });
+  $('pptbAll').addEventListener('click', function(){
+    PPTB_DEFS.forEach(function(s){ pptb.checked[s.id] = true; });
+    pptb.custom.forEach(function(cs){ pptb.checked['c:' + cs.id] = true; });
+    pptbUploads.forEach(function(u){ pptb.checked['u:' + u.id] = true; });
+    pptbSave(); pptbRenderList();
+    showToast('슬라이드를 모두 선택했어요 · ' + pptbCount() + '장');
+  });
+  $('pptbReset').addEventListener('click', function(){
+    pptbApplyPreset(pptb.mode);
+    pptbRenderList();
+    showToast(PPTB_MODES[pptb.mode].name + ' 추천 구성으로 되돌렸어요 · ' + PPTB_MODES[pptb.mode].preset.length + '장');
+  });
+  $('pptbList').addEventListener('change', function(e){
+    var el = e.target;
+    if(!el || !el.getAttribute || !el.getAttribute('data-pslide')) return;
+    var key = el.getAttribute('data-pslide');
+    pptb.checked[key] = !!el.checked;
+    var item = el.closest ? el.closest('.pptb-item') : null;
+    if(item) item.classList.toggle('on', !!el.checked);
+    pptbSave();
+    pptbSyncCount();
+  });
+  $('pptbList').addEventListener('click', function(e){
+    var dc = e.target && e.target.closest ? e.target.closest('[data-pdel-custom]') : null;
+    if(dc){
+      e.preventDefault();
+      var id = dc.getAttribute('data-pdel-custom');
+      var before = pptb.custom.length;
+      pptb.custom = pptb.custom.filter(function(c){ return c.id !== id; });
+      if(pptb.custom.length !== before){
+        delete pptb.checked['c:' + id];
+        pptbSave(); pptbRenderList(); pptbRenderAgList();
+        showToast('발표 안건을 삭제했어요');
+      }
+      return;
+    }
+    var du = e.target && e.target.closest ? e.target.closest('[data-pdel-upload]') : null;
+    if(du){ e.preventDefault(); pptbRemoveUpload(du.getAttribute('data-pdel-upload')); return; }
+  });
+  $('pptbStart').addEventListener('click', function(){
+    if(!pptbCount()){ showToast('발표할 슬라이드를 하나 이상 선택해 주세요'); return; }
+    pptbSetView('show');
+  });
+  $('pptbPrev').addEventListener('click', function(){ pptbGo(-1); });
+  $('pptbNext').addEventListener('click', function(){ pptbGo(1); });
+  $('pptbEditBtn').addEventListener('click', function(){ pptbSetView('build'); });
+  $('pptbUploadBtn').addEventListener('click', function(){ try{ $('pptbFile').click(); }catch(e){} });
+  $('pptbFile').addEventListener('change', function(){
+    pptbHandleFiles($('pptbFile').files);
+    try{ $('pptbFile').value = ''; }catch(e){}
+  });
+  $('pptbStage').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-pup-remove]') : null;
+    if(!btn) return;
+    pptbRemoveUpload(btn.getAttribute('data-pup-remove'));
+  });
+  var pTx = null, pTy = null;
+  $('pptbStage').addEventListener('touchstart', function(e){
+    if(!e.touches || e.touches.length !== 1){ pTx = null; pTy = null; return; }
+    pTx = e.touches[0].clientX; pTy = e.touches[0].clientY;
+  }, { passive:true });
+  $('pptbStage').addEventListener('touchend', function(e){
+    if(pTx === null || pTy === null) return;
+    var t0 = e.changedTouches && e.changedTouches[0];
+    if(!t0){ pTx = null; pTy = null; return; }
+    var dx = t0.clientX - pTx, dy = t0.clientY - pTy;
+    pTx = null; pTy = null;
+    if(pptbSheetOpen()) return;
+    if(Math.abs(dy) > Math.abs(dx)) return;
+    if(Math.abs(dx) < 55) return;
+    pptbGo(dx < 0 ? 1 : -1);
+  }, { passive:true });
+  document.addEventListener('keydown', function(e){
+    if($('deckOv').hidden || pptbSheetOpen() || !pptbIsShow()) return;
+    var tg = e.target && e.target.tagName ? e.target.tagName : '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tg)) return;
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); pptbGo(1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); pptbGo(-1); }
+    else if(e.key === 'Home'){ e.preventDefault(); pptbIdx = 0; pptbRenderShow(); }
+    else if(e.key === 'End'){ e.preventDefault(); pptbIdx = 999; pptbRenderShow(); }
+  });
+  /* ＋ 발표 안건 시트 */
+  $('pptbAgendaBtn').addEventListener('click', pptbOpenAgenda);
+  $('pptbAgClose').addEventListener('click', function(){ $('pptbAgSheet').hidden = true; });
+  $('pptbAgSheet').addEventListener('click', function(e){ if(e.target === $('pptbAgSheet')) $('pptbAgSheet').hidden = true; });
+  $('pptbAgForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('pptbAgErr'), ti = $('pptbAgTitleIn'), bd = $('pptbAgBody');
+    err.hidden = true; err.textContent = '';
+    ti.classList.remove('err'); bd.classList.remove('err');
+    var title = String(ti.value).trim();
+    var lines = String(bd.value).replace(/\r/g, '').split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l; });
+    if(!title){ err.textContent = '제목을 입력해 주세요.'; err.hidden = false; ti.classList.add('err'); ti.focus(); return; }
+    if(!lines.length){ err.textContent = '핵심 내용을 한 줄 이상 입력해 주세요 — 한 줄에 하나씩 2~4줄로 적으면 돼요.'; err.hidden = false; bd.classList.add('err'); bd.focus(); return; }
+    if(lines.length > 4){ err.textContent = '핵심 내용은 최대 4줄까지 넣을 수 있어요 — ' + (lines.length - 4) + '줄을 줄여 주세요.'; err.hidden = false; bd.classList.add('err'); bd.focus(); return; }
+    if(pptb.custom.length >= 12){ err.textContent = '발표 안건은 최대 12개까지 추가할 수 있어요 — 기존 안건을 삭제하고 추가해 주세요.'; err.hidden = false; return; }
+    var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+    pptb.custom.push({ id:id, title:title.slice(0, 60), lines:lines.map(function(l){ return l.slice(0, 120); }) });
+    pptb.checked['c:' + id] = true;
+    pptbSave();
+    ti.value = ''; bd.value = '';
+    pptbRenderAgList(); pptbRenderList();
+    if(pptbIsShow()){
+      var keys = pptbOrder(), at = keys.indexOf('c:' + id);
+      if(at >= 0){ pptbIdx = at; pptbRenderShow(); }
+    }
+    showToast('발표 안건을 추가했어요 · 발표 구성에 새 슬라이드로 반영');
+  });
+  $('pptbAgList').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-pptb-agdel]') : null;
+    if(!btn) return;
+    var id = btn.getAttribute('data-pptb-agdel');
+    var before = pptb.custom.length;
+    pptb.custom = pptb.custom.filter(function(c){ return c.id !== id; });
+    if(pptb.custom.length === before) return;
+    delete pptb.checked['c:' + id];
+    pptbSave(); pptbRenderAgList(); pptbRenderList();
+    showToast('발표 안건을 삭제했어요');
+  });
+  ['pptbAgTitleIn', 'pptbAgBody'].forEach(function(id){
+    $(id).addEventListener('input', function(){ $('pptbAgErr').hidden = true; $(id).classList.remove('err'); });
+  });
+  /* ✎ 표지 편집 시트 */
+  $('pptbCoverBtn').addEventListener('click', pptbOpenCover);
+  $('pptbCvClose').addEventListener('click', function(){ $('pptbCvSheet').hidden = true; });
+  $('pptbCvSheet').addEventListener('click', function(e){ if(e.target === $('pptbCvSheet')) $('pptbCvSheet').hidden = true; });
+  $('pptbCvReset').addEventListener('click', function(){
+    $('pptbCvTitleIn').value = PPTB_DEF_COVER.title;
+    $('pptbCvBranch').value = PPTB_DEF_COVER.branch;
+    $('pptbCvLead').value = PPTB_DEF_COVER.lead;
+    $('pptbCvNotes').value = PPTB_DEF_COVER.notes;
+    $('pptbCvErr').hidden = true;
+    showToast('기본 표지를 불러왔어요 — 저장을 누르면 반영돼요');
+  });
+  ['pptbCvTitleIn', 'pptbCvBranch', 'pptbCvLead', 'pptbCvNotes'].forEach(function(id){
+    $(id).addEventListener('input', function(){ $('pptbCvErr').hidden = true; $(id).classList.remove('err'); });
+  });
+  $('pptbCvForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('pptbCvErr');
+    err.hidden = true; err.textContent = '';
+    var t = String($('pptbCvTitleIn').value).trim(), b = String($('pptbCvBranch').value).trim(), l = String($('pptbCvLead').value).trim(), nt = String($('pptbCvNotes').value).trim();
+    var bad = [];
+    if(!t){ bad.push('pptbCvTitleIn'); }
+    if(!b){ bad.push('pptbCvBranch'); }
+    if(!l){ bad.push('pptbCvLead'); }
+    if(bad.length){
+      err.textContent = '표지 제목 · 지점 라벨 · 부제/발표자는 필수예요. (메모는 비워도 돼요)';
+      err.hidden = false;
+      bad.forEach(function(id){ $(id).classList.add('err'); });
+      try{ $(bad[0]).focus(); }catch(e2){}
+      return;
+    }
+    pptb.cover = pptbSanitizeCover({ title:t, branch:b, lead:l, notes:nt });
+    pptbSave();
+    $('pptbCvSheet').hidden = true;
+    if(pptbIsShow()) pptbRenderShow();
+    showToast('표지를 저장했어요 · 발표 표지에 반영했습니다');
+  });
+  /* 📺 큰 화면 연결 시트 */
+  $('pptbTvBtn').addEventListener('click', function(){
+    pptbTvShow(pptbGuessTv());
+    pptbSyncFs();
+    $('pptbTvSheet').hidden = false;
+  });
+  $('pptbTvClose').addEventListener('click', function(){ $('pptbTvSheet').hidden = true; });
+  $('pptbTvSheet').addEventListener('click', function(e){ if(e.target === $('pptbTvSheet')) $('pptbTvSheet').hidden = true; });
+  Array.prototype.forEach.call(document.querySelectorAll('.pptb-tab'), function(t){
+    t.addEventListener('click', function(){ pptbTvShow(t.getAttribute('data-ptv')); });
+  });
+  document.addEventListener('fullscreenchange', pptbSyncFs);
+  document.addEventListener('webkitfullscreenchange', pptbSyncFs);
+  $('pptbTvFs').addEventListener('click', function(){
+    try{
+      if(pptbFsEl()){
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if(ex){ var pe = ex.call(document); if(pe && pe.catch) pe.catch(function(){}); }
+        return;
+      }
+      var el = $('deckOv');
+      var rq = el.requestFullscreen || el.webkitRequestFullscreen;
+      if(!rq){ showToast('이 브라우저는 전체화면 버튼을 지원하지 않아요 · 기기 미러링을 이용해 주세요'); return; }
+      var pr = rq.call(el);
+      if(pr && pr.catch) pr.catch(function(){ showToast('전체화면을 켤 수 없어요 · 브라우저가 막은 경우예요'); });
+    }catch(e){ showToast('전체화면을 켤 수 없어요 · 브라우저가 막은 경우예요'); }
+  });
+  $('pptbTvCopy').addEventListener('click', function(){
+    var link = location.href.split('#')[0];
+    copyText(link).then(function(ok){
+      showToast(ok ? '회의실 링크를 복사했어요 · 큰 화면에서 붙여넣기' : '복사에 실패했어요 — 주소창의 링크를 길게 눌러 복사해 주세요');
+    });
+  });
+  if($('pptbOpen')) $('pptbOpen').addEventListener('click', function(){ openDeck(); });
+})();
 
 var reportTextCache = '';
 function openReport(){
@@ -5137,12 +6658,10 @@ function applySnap(sn){
     $('centerMask').hidden = true;
   }
   if(sn.deck){
-    deckRelabel();
-    deckSetFrame(deckUrl());
-    $('deckOv').hidden = false;
+    if($('deckOv').hidden){ $('deckOv').hidden = false; document.body.classList.add('pptb-open'); pptbOnOpen(); }
   } else if(!$('deckOv').hidden){
     $('deckOv').hidden = true;
-    deckFrameSrc = '';
+    document.body.classList.remove('pptb-open');
   }
   if(!$('goalMask').hidden){ $('goalMask').hidden = true; }
   var anyOpen = !$('modalMask').hidden || !$('reportMask').hidden || !$('centerMask').hidden || !$('deckOv').hidden;
@@ -5313,7 +6832,7 @@ $('mErp').addEventListener('click', function(){
 });
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
-    if(!$('deckOv').hidden) closeDeck();
+    if(!$('deckOv').hidden){ if(!pptbEsc()) closeDeck(); }
     else if(!$('reportMask').hidden) closeReport();
     else if(!$('modalMask').hidden) closeModal();
     else if(!$('centerMask').hidden) closeCenter();
