@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsglass01" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpstoolsb01" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsglass01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsglass01">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpstoolsb01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpstoolsb01">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231-bpsglass01">
+<link rel="stylesheet" href="styles.css?v=20261231-bpstoolsb01">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -1860,7 +1860,7 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
 </style>
 <style id="bpsglass-20261231">
 /* ═══════════════════════════════════════════════════════════════════════════
-   20261231-bpsglass01 · 3안 — 히어로 하단 글래스 탭 (인천 BPS 데스크 · bps-tools)
+   20261231-bpstoolsb01 · 3안 — 히어로 하단 글래스 탭 (인천 BPS 데스크 · bps-tools)
    ① 홈  — 상단 앱바 46px 한 줄 + 히어로(116px · 하단 리퀴드 글래스 [홈|판매|매입] 도킹)
            중복 쇼룸 탭바 행(인천 BPS SHOWROOM) 제거 · 인천 BPS 3번 → 2번 · 전시장 사진 2번 → 1번
    ② 판매 · 매입 — 초슬림 1행 [홈 | 판매 | 매입] 세그먼트 바 (44px · sticky)
@@ -2053,6 +2053,63 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
     box-shadow:inset 0 1px 0 rgba(255,255,255,.82), 0 8px 16px -12px rgba(10,20,36,.45);
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   20261231-bpstoolsb01 · B안 — 초슬림 116px 히어로(사진 활짝) + 흰 3탭 바 (BPS 운영 B안 1:1)
+   · 히어로 안 글래스 탭 제거 → 전시장 사진 100% 오픈
+   · 히어로 바로 아래 48px 흰 바: [홈|판매|매입] 세그먼트 + ? 가이드 칩
+   ══════════════════════════════════════════════════════════════════════ */
+#view-home .home-bar{
+  position:relative; flex:none; width:100%; height:48px; margin:0;
+  display:flex; align-items:center; gap:8px; padding:0 8px;
+  border-radius:18px; background:#fff; box-sizing:border-box;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+}
+#view-home .home-seg{
+  flex:1 1 auto; min-width:0; height:36px; padding:3px; border-radius:999px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px;
+  background:#EDF2F9; border:0; box-sizing:border-box;
+}
+#view-home .home-bar .nav-btn.hero-tab{
+  min-height:0; height:30px; padding:0 8px; border-radius:999px; background:transparent; box-shadow:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:750; letter-spacing:-.015em; color:#5B6878; white-space:nowrap;
+  transition:background .16s, color .16s, box-shadow .16s, transform .12s;
+}
+#view-home .home-bar .nav-btn.hero-tab .ico{ width:14px; height:14px; color:currentColor; }
+#view-home .home-bar .nav-btn.hero-tab[aria-current="page"]{
+  background:#fff; color:#0A1424;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+#view-home .home-bar .nav-btn.hero-tab[aria-current="page"] .ico{ color:#2563EB; }
+#view-home .home-bar .nav-btn.hero-tab:active{ transform:scale(.985); }
+
+/* ? 가이드 칩 — 같은 바 오른쪽 (zero extra height) */
+#view-home .lc-chip{
+  flex:none; height:32px; padding:0 11px 0 4px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+  background:#fff; color:#0A1424; border:1px solid #D6E0EE;
+  box-shadow:0 1px 2px rgba(10,20,36,.04);
+  font-size:11.5px; font-weight:800; letter-spacing:-.015em;
+  transition:background .15s, color .15s, border-color .15s;
+}
+#view-home .lc-chip .lc-q{
+  width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:#EFF6FF; color:#1D4ED8; font-family:'Inter Tight','Pretendard';
+  font-size:13px; font-weight:900; line-height:1; letter-spacing:0;
+}
+#view-home .lc-chip:hover{ border-color:#B7C8E2; }
+#view-home .lc-chip[aria-expanded="true"]{ background:#0A1424; color:#fff; border-color:#0A1424; }
+#view-home .lc-chip[aria-expanded="true"] .lc-q{ background:#2563EB; color:#fff; }
+#view-home .lc-chip:focus-visible{ outline:2px solid #2563EB; outline-offset:2px; }
+@media (min-width:768px){
+  #view-home .home-bar{ padding:0 10px; }
+  #view-home .home-seg{ flex:0 1 440px; }
+  #view-home .lc-chip{ margin-left:auto; }
+}
+/* 클래식 테마 · 흰 바는 유지, 세그먼트/칩 톤만 딥네이비에 맞춤 */
+html[data-theme="classic"] #view-home .home-seg{ background:#EEF2F8; }
+html[data-theme="classic"] #view-home .lc-chip[aria-expanded="true"]{ background:#0B1F3A; border-color:#0B1F3A; }
 </style>
 </head>
 <body>
@@ -2098,11 +2155,11 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
         <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
         <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (아틀리에 ↔ 클래식)"><span id="themeShort">아틀리에</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">아틀리에</span></button>
         <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
-        <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
+        <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 과장</span></button>
       </div>
     </header>
 
-    <!-- 20261231-bpsglass01 · 3안 · 판매·매입에서만 보이는 초슬림 1행 탭 (홈에서는 히어로 하단 글래스 탭) -->
+    <!-- 20261231-bpstoolsb01 · 3안 · 판매·매입에서만 보이는 초슬림 1행 탭 (홈에서는 히어로 하단 글래스 탭) -->
     <nav class="main-nav slim-nav" id="slimNav" aria-label="주요 메뉴" hidden>
       <div class="slim-tabs">
         <button class="nav-btn slim-tab" type="button" data-view="home">
@@ -2144,8 +2201,13 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
             <span>A4 인쇄</span>
           </div>
         </div>
-        <!-- 20261231-bpsglass01 · 3안 · 히어로 하단에 도킹된 리퀴드 글래스 세그먼트 탭 -->
-        <nav class="hero-tabs" id="heroTabs" aria-label="주요 메뉴">
+        <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
+        <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
+      </div>
+
+      <!-- 20261231-bpstoolsb01 · B안 — 히어로 바로 아래 흰 48px 바: [홈|판매|매입] 세그먼트 + ? 가이드 칩 (BPS 운영 B안 1:1) -->
+      <nav class="home-bar" id="heroTabs" aria-label="주요 메뉴">
+        <div class="home-seg" role="group" aria-label="홈 · 판매 · 매입">
           <button class="nav-btn hero-tab" type="button" data-view="home" aria-current="page">
             <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
             <span>홈</span>
@@ -2158,19 +2220,12 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
             <svg class="ico" aria-hidden="true"><use href="#i-calc"></use></svg>
             <span>매입</span>
           </button>
-        </nav>
-        <span class="hero-credit">바바리안 모터스 인천 BPS·MINI NEXT 전시장 공식 사진</span>
-        <img class="hero-thumb-m" src="assets/branch-incheon-1200.webp" alt="인천 BPS 전시장 쇼룸" width="112" height="76" loading="eager" decoding="async">
-      </div>
-
-      <!-- 20261231-bpsfinal01 · 사용 가이드 바 — 히어로 아래 독립 카드 -->
-      <button type="button" class="lc-bar lc-a-bar" id="lcBar" aria-controls="userGuide" aria-expanded="false" aria-label="사용 가이드 — 5단계 흐름 펼쳐 보기">
-        <span class="lc-badge" aria-hidden="true">실무 가이드</span>
-        <span class="lc-title">사용 가이드 · 5단계 흐름</span>
-        <span class="lc-desc lc-desc-full">문의 접수 · 시세·마진 · 결재상신 · 상품화·광고 · 판매 완료</span>
-        <span class="lc-desc-short">문의 → 마진 → 결재 → 광고 → 판매</span>
-        <span class="lc-go">열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-      </button>
+        </div>
+        <button type="button" class="lc-chip" id="lcBar" aria-controls="userGuide" aria-expanded="false" aria-label="사용 가이드 — 5단계 흐름 펼쳐 보기">
+          <span class="lc-q" aria-hidden="true">?</span>
+          <span class="lc-tx">가이드</span>
+        </button>
+      </nav>
 
       <!-- 20261231 · master 전용 원탭 바로가기 (전영진 · 과장 로그인에서만 노출 · 기본 hidden · 일반 직원 0%) -->
       <section class="mstrip" id="masterStrip" data-role-only="master" hidden aria-labelledby="mstripTitle">
@@ -3353,7 +3408,7 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
     <h3 id="authTitle">내 프로필 · 로그인</h3>
     <div class="lg-prof">
       <span class="lg-av" id="authAv">전</span>
-      <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">팀장 · 인천 BPS</span></div>
+      <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">과장 · 인천 BPS</span></div>
     </div>
     <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 이메일 매직링크로 비밀번호 없이 로그인합니다.</p>
     <div class="lg-methods" role="group" aria-label="로그인 방법 3종">
@@ -3375,7 +3430,7 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
       <div class="lg-edit-h">내 프로필 (이 기기에만 저장)</div>
       <div class="lg-row">
         <label class="lg-f"><span>이름</span><input id="profNameIn" type="text" maxlength="16" placeholder="전영진" autocomplete="off"></label>
-        <label class="lg-f"><span>직급</span><input id="profRoleIn" type="text" maxlength="16" placeholder="팀장" autocomplete="off"></label>
+        <label class="lg-f"><span>직급</span><input id="profRoleIn" type="text" maxlength="16" placeholder="과장" autocomplete="off"></label>
       </div>
       <button type="button" class="lg-save" id="profSave">프로필 저장</button>
     </div>
@@ -3391,8 +3446,8 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
   </div>
 </div>
 
-<script src="cloud.js?v=20261231-bpsglass01"></script>
-<script src="app.js?v=20261231-bpsglass01"></script>
+<script src="cloud.js?v=20261231-bpstoolsb01"></script>
+<script src="app.js?v=20261231-bpstoolsb01"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -3431,7 +3486,7 @@ html[data-theme="classic"] #view-home .hero .hero-tabs .nav-btn.hero-tab[aria-cu
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpsglass01';
+  var BUILD = '20261231-bpstoolsb01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -3816,7 +3871,7 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   'use strict';
   var THEME_KEY = 'fdp:theme:v1';
   var PROF_KEY  = 'fdp:profile:v1';
-  var DEF_PROF  = { name: '전영진', role: '팀장' };
+  var DEF_PROF  = { name: '전영진', role: '과장' };
   var root = document.documentElement;
   function $(id){ return document.getElementById(id); }
   function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
@@ -3989,7 +4044,8 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
   var bar = document.getElementById('lcBar');
   var ug = document.getElementById('userGuide');
   if (!bar || !ug) return;
-  var go = bar.querySelector('.lc-go');
+  var go = bar.querySelector('.lc-tx') || bar.querySelector('.lc-go');
+  var compact = bar.classList.contains('lc-chip');
   var OPEN_HTML = '열기 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>';
   var CLOSE_HTML = '닫기 <span class="lc-x" aria-hidden="true">✕</span>';
   var isOpen = false;
@@ -3999,7 +4055,10 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
     isOpen = !!open;
     bar.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     bar.setAttribute('aria-label', isOpen ? '사용 가이드 — 5단계 흐름 접기' : '사용 가이드 — 5단계 흐름 펼쳐 보기');
-    if (go) go.innerHTML = isOpen ? CLOSE_HTML : OPEN_HTML;
+    if (go){
+      if (compact) go.textContent = isOpen ? '닫기' : '가이드';
+      else go.innerHTML = isOpen ? CLOSE_HTML : OPEN_HTML;
+    }
     ug.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     if (isOpen) ug.removeAttribute('inert'); else ug.setAttribute('inert', '');
   }
