@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsfinal01" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsfinal02" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1809,7 +1809,7 @@ html.ps-lock, html.ps-lock body{ overflow:hidden !important; }
 .wrap{ gap:12px; }
 .wrap > .hero{ order:2; }
 .wrap > .auto{ order:3; }
-.wrap > .kpis{ order:4; }
+.wrap > .kpis, .wrap > .kpi-sec{ order:4; }
 .wrap > #accQueue{ order:5; }
 .wrap > #accBranch{ order:6; }
 .wrap > #accBoard{ order:7; }
@@ -2340,6 +2340,102 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
   .wrap > .sr-nav.sr2, .foot-built{ display:none !important; }
 }
 </style>
+<style id="kpi1an-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsfinal02 · BPS 운영 핵심 KPI 1안 — 글로벌 재무 표준 (+에메랄드 / -크림슨)
+   ① 섹션 헤더 `핵심 KPI` + 캡션 + `✎ 목표 설정`  ② 2×2 4칸 벤토 (마진율 · 판매 · 매입 · 재고)
+   ③ 목표 설정 모달(localStorage fdp:exec:goals:v1) → % · 바 · +/- 색 즉시 재계산
+   ═══════════════════════════════════════════════════════════════════════════ */
+.kpi-sec{ display:flex; flex-direction:column; gap:9px; min-width:0; }
+.kpi-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:1px 4px 0; }
+.kpi-top-h{ min-width:0; }
+.kpi-top-h h2{ margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.2; }
+.kpi-top-h p{ margin:2px 0 0; font-size:10.5px; font-weight:600; letter-spacing:-.01em; color:var(--sub); line-height:1.3; }
+.kpi-goal{ flex:none; display:inline-flex; align-items:center; gap:3px; height:32px; padding:0 12px; border-radius:999px;
+  background:#fff; border:1px solid #D9E3F0; color:#0A1424; font-size:11.5px; font-weight:750; letter-spacing:-.015em; white-space:nowrap;
+  box-shadow:0 1px 2px rgba(10,20,36,.04); cursor:pointer; transition:background .15s, border-color .15s, transform .1s; }
+.kpi-goal:hover{ background:#F5F9FF; border-color:#C6D5EA; }
+.kpi-goal:active{ transform:scale(.97); }
+.kpi-goal:focus-visible{ outline:2px solid #1D4ED8; outline-offset:1px; }
+.kpi-goal .kg-i{ font-size:12px; line-height:1; color:#1D4ED8; }
+
+.kpi{ display:flex; flex-direction:column; }
+.kpi-bigrow{ display:flex; align-items:baseline; gap:5px; margin-top:8px; min-width:0; }
+.kpi-big{ font-family:'Inter Tight','Pretendard',-apple-system,sans-serif; font-variant-numeric:tabular-nums; font-size:33px; font-weight:800; letter-spacing:-.045em; line-height:1.02; color:#0A1424; white-space:nowrap; }
+.kpi-big small{ font-size:15px; font-weight:800; margin-left:1px; letter-spacing:-.01em; }
+.kpi-unit{ font-size:12.5px; font-weight:700; letter-spacing:-.02em; color:#5B6878; white-space:nowrap; }
+.kpi-pct{ margin-left:auto; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:#2563EB; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.kpi-pct.hit{ color:#059669; }
+.kpi-rank{ align-self:flex-start; display:inline-flex; align-items:center; margin-top:6px; padding:2px 7px; border-radius:999px;
+  background:#F1F5FB; border:1px solid #E1E9F4; color:#3E5A80; font-size:9.5px; font-weight:800; letter-spacing:-.01em; line-height:1.4; white-space:nowrap; }
+.kpi-bar{ margin-top:7px; height:6px; border-radius:999px; background:#E7EDF6; overflow:hidden; }
+.kpi-bar i{ display:block; height:100%; border-radius:999px; background:#2563EB; max-width:100%; transition:width .3s ease; }
+.kpi-bar.hit i{ background:#059669; }
+.kpi-amt{ margin:5px 0 0; font-size:11.5px; font-weight:750; letter-spacing:-.015em; color:#0A1424; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kpi-sub2{ margin:2px 0 0; font-size:10.5px; font-weight:600; letter-spacing:-.01em; color:#7B8798; line-height:1.4; word-break:keep-all; }
+.kpi-sub2 b{ font-weight:800; }
+.kpi-sub2 b.up{ color:#047857; }
+.kpi-sub2 b.down{ color:#DC2626; }
+.kpi-mar .kpi-amt{ margin-top:auto; padding-top:5px; }
+.kpi-stock .kpi-sub{ margin-top:auto; padding-top:6px; }
+
+/* 1안 · 글로벌 재무 표준 — + 수익 에메랄드 #059669 / − 손실 크림슨 #DC2626 */
+.kpi.kpi-mar{ --acc:#059669; --tint:#ECFDF5; --accd:#047857; background:linear-gradient(180deg,#EAFBF2 0%,#FFFFFF 56%); border-color:#D2EFE0; }
+.kpi.kpi-mar::before{ background:#059669; }
+.kpi.kpi-mar .kpi-ic{ background:#D9F5E7; color:#047857; }
+.kpi.kpi-mar .kpi-big, .kpi.kpi-mar .kpi-big small{ color:#059669; }
+.kpi.kpi-mar .kpi-rank{ background:#ECFDF5; border-color:#C9EEDD; color:#047857; }
+.kpi.kpi-mar.is-neg{ --acc:#DC2626; --tint:#FEF2F2; --accd:#B91C1C; background:linear-gradient(180deg,#FDECEC 0%,#FFFFFF 56%); border-color:#F8D2D2; }
+.kpi.kpi-mar.is-neg::before{ background:#DC2626; }
+.kpi.kpi-mar.is-neg .kpi-ic{ background:#FEE2E2; color:#B91C1C; }
+.kpi.kpi-mar.is-neg .kpi-big, .kpi.kpi-mar.is-neg .kpi-big small{ color:#DC2626; }
+.kpi.kpi-mar.is-neg .kpi-rank{ background:#FEF2F2; border-color:#FBD5D5; color:#B91C1C; }
+
+/* 매입 카드 — 100% 이상이면 에메랄드 */
+.kpi.kpi-buy.is-hit{ --acc:#059669; --tint:#ECFDF5; --accd:#047857; }
+html[data-theme="atelier"] .kpi.kpi-buy.is-hit{ --acc:#059669; --tint:#ECFDF5; --accd:#047857; }
+html[data-theme="atelier"] .kpi.kpi-buy.is-hit::before{ background:#059669; }
+html[data-theme="atelier"] .kpi.kpi-buy.is-hit .kpi-ic{ background:#ECFDF5; color:#047857; }
+
+/* 아틀리에 테마 덮어쓰기 — 1안 색 규칙은 테마와 무관하게 유지 */
+html[data-theme="atelier"] .kpi.kpi-mar{ --acc:#059669; --tint:#ECFDF5; --accd:#047857; border:0; }
+html[data-theme="atelier"] .kpi.kpi-mar.is-neg{ --acc:#DC2626; --tint:#FEF2F2; --accd:#B91C1C; }
+html[data-theme="atelier"] .kpi.kpi-mar::before{ left:-1px; right:-1px; top:-1px; width:auto; height:3px; border-radius:21px 21px 0 0; background:var(--acc); }
+html[data-theme="atelier"] .kpi.kpi-mar .kpi-ic{ background:var(--tint); color:var(--accd); }
+html[data-theme="atelier"] .kpi.kpi-mar .kpi-big{ font-size:35px; color:#059669; }
+html[data-theme="atelier"] .kpi.kpi-mar .kpi-big small{ color:inherit; }
+html[data-theme="atelier"] .kpi.kpi-mar.is-neg .kpi-big{ color:#DC2626; }
+html[data-theme="atelier"] .kpi.kpi-mar.is-pos .kpi-rank{ background:#ECFDF5; border-color:#C9EEDD; color:#047857; }
+html[data-theme="atelier"] .kpi.kpi-mar.is-neg .kpi-rank{ background:#FEF2F2; border-color:#FBD5D5; color:#B91C1C; }
+
+/* 목표 설정 모달 */
+.goal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.goal-f{ display:flex; flex-direction:column; gap:5px; min-width:0; padding:9px 10px 10px; border-radius:12px; background:#F8FAFC; border:1px solid #EEF2F7; }
+.goal-f > span:first-child{ font-size:11px; font-weight:700; color:#516075; letter-spacing:-.01em; }
+.goal-box{ display:flex; align-items:center; gap:4px; padding:0 10px; border-radius:10px; background:#fff; border:1px solid #D9E2EE; }
+.goal-box:focus-within{ border-color:#1D4ED8; box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+.goal-box input{ flex:1; width:100%; min-width:0; height:44px; padding:0; border:0; outline:0; background:transparent; text-align:right;
+  font-family:inherit; font-size:16px; font-weight:750; color:#0A1424; font-variant-numeric:tabular-nums; -moz-appearance:textfield; }
+.goal-box input::-webkit-outer-spin-button, .goal-box input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.goal-box em{ flex:none; font-style:normal; font-size:12px; font-weight:700; color:#7B8798; }
+.goal-f-wide{ grid-column:1 / -1; }
+
+@media (max-width:640px){
+  .kpi-top-h h2{ font-size:14px; }
+  .kpi-big{ font-size:29px; }
+  html[data-theme="atelier"] .kpi.kpi-mar .kpi-big{ font-size:30px; }
+  .kpi-big small{ font-size:13px; }
+  .kpi-amt{ font-size:11px; }
+  .kpi-sub2{ font-size:10px; }
+  .kpi-goal{ height:30px; padding:0 10px; font-size:11px; }
+}
+@media print{
+  .kpi-top{ display:none !important; }
+  .kpi-big{ font-size:15.5pt !important; }
+  .kpi-bar{ height:4px !important; }
+  .kpi-rank{ font-size:5.6pt !important; }
+}
+</style>
 </head>
 <body>
 
@@ -2567,8 +2663,17 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
     </div>
   </details>
 
-  <!-- ② 핵심 KPI 4카드 -->
-  <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+  <!-- ② 핵심 KPI 4카드 — 20261231-bpsfinal02 · 1안 글로벌 재무 표준 (+에메랄드 / -크림슨) -->
+  <section class="kpi-sec" id="kpis" aria-labelledby="kpiH">
+    <div class="kpi-top">
+      <div class="kpi-top-h">
+        <h2 id="kpiH">핵심 KPI</h2>
+        <p>입사 후 매월 초 공지·메일 자동 반영</p>
+      </div>
+      <button type="button" class="kpi-goal" id="kpiGoalBtn" aria-haspopup="dialog" aria-controls="goalMask"><span class="kg-i" aria-hidden="true">✎</span> 목표 설정</button>
+    </div>
+    <div class="kpis" id="kpiGrid" aria-label="핵심 지표 — 마진율 · 판매 · 매입 · 재고"></div>
+  </section>
 
   <!-- ③-2 팀장 모드: 팀원별 재고 · 가격 조정 권고 (접힘) -->
   <details class="acc" id="accLead">
@@ -3039,17 +3144,42 @@ html[data-theme="atelier"] .lg-magic .lg-magic-send{ background:#163AA8; border-
   </div>
 </div>
 
+<!-- ═══ 20261231-bpsfinal02 · KPI 목표 설정 모달 (월간 판매·매입 목표 대수 · 목표 마진율) ═══ -->
+<div class="modal-mask" id="goalMask" hidden>
+  <div class="modal goal-modal" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+    <div class="m-head">
+      <span class="q-tag blue">KPI 목표</span>
+      <span class="demo-badge">이 기기에 저장</span>
+      <button type="button" class="m-x" id="goalClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="m-title-row"><h3 id="goalTitle">월간 목표 설정</h3></div>
+    <p class="m-meta" id="goalMeta">인천 BPS · 2026년 12월 · 판매·매입 목표 대수와 목표 마진율</p>
+    <div class="goal-grid">
+      <label class="goal-f" for="goalSell"><span>판매 목표</span><span class="goal-box"><input id="goalSell" type="number" inputmode="numeric" min="1" max="999" step="1" autocomplete="off"><em>대</em></span></label>
+      <label class="goal-f" for="goalBuy"><span>매입 목표</span><span class="goal-box"><input id="goalBuy" type="number" inputmode="numeric" min="1" max="999" step="1" autocomplete="off"><em>대</em></span></label>
+      <label class="goal-f goal-f-wide" for="goalMar"><span>목표 마진율</span><span class="goal-box"><input id="goalMar" type="number" inputmode="decimal" min="-20" max="40" step="0.1" autocomplete="off"><em>%</em></span></label>
+    </div>
+    <p class="m-note">입사 후 매월 초 회사 공지·메일로 오는 지점 목표가 들어오면 자동 반영됩니다. 지금은 직접 넣어 이 기기에서 미리볼 수 있어요. (+ 수익 에메랄드 · − 손실 크림슨 · 목표 대비 ±%p)</p>
+    <div class="m-foot">
+      <button type="button" class="m-btn ghost" id="goalReset">기본값</button>
+      <span class="m-sp"></span>
+      <button type="button" class="m-btn ghost" id="goalCancel">취소</button>
+      <button type="button" class="m-btn primary" id="goalSave">저장 · 적용</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261231-bpsfinal01"></script>
+<script src="cloud.js?v=20261231-bpsfinal02"></script>
 
 <script>
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpsfinal01';
+var BUILD = '20261231-bpsfinal02';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -3165,17 +3295,17 @@ var TEAM = {
 
 var BRANCHES = [
   {key:'inc', name:'인천 BPS', current:true,
-   '2026-12':{buy:12, sell:9,  stock:16, over:3, rate:'9.2', goal:90},
-   '2026-11':{buy:10, sell:11, stock:14, over:2, rate:'8.3', goal:110}},
+   '2026-12':{buy:12, sell:9,  stock:16, over:3, rate:'9.2', goal:90, sellT:10, buyT:10},
+   '2026-11':{buy:10, sell:11, stock:14, over:2, rate:'8.3', goal:110, sellT:10, buyT:9}},
   {key:'a', name:'송도',
-   '2026-12':{buy:9, sell:10, stock:13, over:2, rate:'8.6', goal:100},
-   '2026-11':{buy:8, sell:9,  stock:12, over:1, rate:'8.3', goal:90}},
+   '2026-12':{buy:9, sell:10, stock:13, over:2, rate:'8.6', goal:100, sellT:10, buyT:10},
+   '2026-11':{buy:8, sell:9,  stock:12, over:1, rate:'8.3', goal:90, sellT:10, buyT:9}},
   {key:'b', name:'일산',
-   '2026-12':{buy:7, sell:8,  stock:11, over:1, rate:'8.9', goal:89},
-   '2026-11':{buy:7, sell:7,  stock:10, over:2, rate:'8.3', goal:78}},
+   '2026-12':{buy:7, sell:8,  stock:11, over:1, rate:'8.9', goal:89, sellT:9, buyT:8},
+   '2026-11':{buy:7, sell:7,  stock:10, over:2, rate:'8.3', goal:78, sellT:9, buyT:7}},
   {key:'c', name:'김포',
-   '2026-12':{buy:6, sell:5,  stock:9,  over:1, rate:'7.8', goal:71},
-   '2026-11':{buy:5, sell:6,  stock:8,  over:1, rate:'7.5', goal:86}}
+   '2026-12':{buy:6, sell:5,  stock:9,  over:1, rate:'7.8', goal:71, sellT:7, buyT:7},
+   '2026-11':{buy:5, sell:6,  stock:8,  over:1, rate:'7.5', goal:86, sellT:7, buyT:6}}
 ];
 var BR_TOTALS = {
   '2026-12':{buy:34, sell:32, stock:49, over:7, rate:'8.8', goal:89},
@@ -3304,7 +3434,7 @@ var TMEM = {
 };
 
 /* ═══════════ state ═══════════ */
-var state = { month:'2026-12', scope:'inc', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), moek:loadMoek(), aud:'branch', center:loadCenter(), ivFreq:'month' };
+var state = { month:'2026-12', scope:'inc', role:'exec', decisions:{}, ev:loadEv(), team:loadTeam(), moek:loadMoek(), aud:'branch', center:loadCenter(), ivFreq:'month', goals:loadGoals() };
 var openId = null, lastFocus = null, lastFocusReport = null, lastFocusCenter = null;
 var evDetail = {};   /* '2026-12|0' → true : 담당자별 상세보기 펼침 */
 var evFormOpen = false;
@@ -3413,6 +3543,62 @@ function stampNow(){
   return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
+/* ═══════════ 20261231-bpsfinal02 · KPI 1안 (글로벌 재무 표준: +에메랄드 / -크림슨) ═══════════ */
+var GOAL_KEY = 'fdp:exec:goals:v1';
+var DEF_MAR_T = 8.0;
+function loadGoals(){
+  try{
+    var o = JSON.parse(localStorage.getItem('fdp:exec:goals:v1') || '{}'), out = {};
+    if(o && typeof o === 'object'){
+      MONTHS.forEach(function(m){
+        var g = o[m];
+        if(!g || typeof g !== 'object') return;
+        var x = {};
+        if(g.sellT != null && Number(g.sellT) > 0) x.sellT = Math.min(999, Math.round(Number(g.sellT)));
+        if(g.buyT != null && Number(g.buyT) > 0) x.buyT = Math.min(999, Math.round(Number(g.buyT)));
+        if(g.marT != null && isFinite(Number(g.marT))) x.marT = Math.max(-20, Math.min(40, Math.round(Number(g.marT) * 10) / 10));
+        if(Object.keys(x).length) out[m] = x;
+      });
+    }
+    return out;
+  }catch(e){ return {}; }
+}
+function saveGoals(){
+  try{
+    var o = {};
+    MONTHS.forEach(function(m){ if(state.goals[m] && Object.keys(state.goals[m]).length) o[m] = state.goals[m]; });
+    if(Object.keys(o).length) localStorage.setItem('fdp:exec:goals:v1', JSON.stringify(o));
+    else localStorage.removeItem('fdp:exec:goals:v1');
+  }catch(e){}
+}
+function incGoal(month){
+  var g = (state.goals && state.goals[month]) || {};
+  var b = (BRANCHES[0] && BRANCHES[0][month]) || {};
+  return {
+    sellT: (g.sellT != null && g.sellT > 0) ? g.sellT : (b.sellT || 10),
+    buyT: (g.buyT != null && g.buyT > 0) ? g.buyT : (b.buyT || 10),
+    marT: (g.marT != null) ? g.marT : DEF_MAR_T
+  };
+}
+function kpiRankList(month){
+  return BRANCHES.map(function(b){
+    var x = b[month] || {};
+    var g = b.key === 'inc' ? incGoal(month) : { sellT: x.sellT || 1, buyT: x.buyT || 1 };
+    return {
+      key: b.key,
+      rate: parseFloat(x.rate) || 0,
+      sellPct: (x.sell || 0) / g.sellT * 100,
+      buyPct: (x.buy || 0) / g.buyT * 100
+    };
+  });
+}
+function rankIn(list, key, val){
+  var r = 1;
+  list.forEach(function(x){ if(x[key] > val + 1e-9) r++; });
+  return r;
+}
+function sgnPct(v){ return (v >= 0 ? '+' : '') + v.toFixed(1); }
+
 /* ═══════════ render: KPI ═══════════ */
 function kpiCard(tone, icon, label, x, mod){
   mod = mod || {};
@@ -3427,17 +3613,73 @@ function kpiCard(tone, icon, label, x, mod){
     + '</article>';
 }
 function renderKpis(d, scope){
-  var k = d.kpi;
-  var pos = d.m.margin >= 0;
-  var marTone = pos ? 'orange' : 'red';
-  var marCls = pos ? 'orange' : 'neg';
-  var marLabel = pos ? '흑자' : '적자';
-  var km = {val:k.margin.val, unit:k.margin.unit, sub:k.margin.sub, badge:k.margin.badge, bcls:(pos ? 'orange' : 'warn')};
-  $('kpis').innerHTML =
-      kpiCard(marTone, IC.trend, '<span class="kl-long">예상 순마진 · 평균 마진율</span><span class="kl-short">예상 평균 마진율</span>', km, {cls:'lead', valCls:marCls, state:marLabel, stateCls:marCls, box:true, boxCls:(pos ? 'orange' : 'neg'), labelHtml:true})
-    + kpiCard('em', IC.sell, '월간 판매', k.sell)
-    + kpiCard('blue', IC.buy, '월간 매입', k.buy)
-    + kpiCard('navy', IC.car, scope==='all' ? '전체 보유 재고' : '지점 보유 재고', k.stock);
+  var month = state.month, k = d.kpi, m = d.m;
+  var ig = incGoal(month);
+  var sellT, buyT, marT = ig.marT;
+  if(scope === 'all'){
+    sellT = 0; buyT = 0;
+    BRANCHES.forEach(function(b){
+      var x = b[month] || {};
+      if(b.key === 'inc'){ sellT += ig.sellT; buyT += ig.buyT; }
+      else { sellT += (x.sellT || 0); buyT += (x.buyT || 0); }
+    });
+  } else { sellT = ig.sellT; buyT = ig.buyT; }
+
+  var rate = Number(m.rate) || 0;
+  var pos = rate >= 0;
+  var sellPct = sellT > 0 ? m.sellN / sellT * 100 : 0;
+  var buyPct = buyT > 0 ? m.buyN / buyT * 100 : 0;
+  var buyHit = buyPct >= 100;
+  var rl = kpiRankList(month);
+  var sumTxt = '전체 4지점 합산';
+  var marRank = scope === 'all' ? sumTxt : ('전체 ' + rl.length + '지점 중 ' + rankIn(rl, 'rate', rate) + '위');
+  var sellRank = scope === 'all' ? sumTxt : ('전체 ' + rl.length + '지점 중 ' + rankIn(rl, 'sellPct', sellPct) + '위');
+  var buyRank = scope === 'all' ? sumTxt : ('전체 ' + rl.length + '지점 중 ' + rankIn(rl, 'buyPct', buyPct) + '위');
+
+  var pm = prevOf(month), pmD = pm ? D[pm][scope] : null;
+  var pmRate = pmD ? (Number(pmD.m.rate) || 0) : 0;
+  var dRate = pmD ? (rate - pmRate) : null;
+  var dSell = pmD ? (m.sellN - pmD.m.sellN) : null;
+  var dBuy = pmD ? (m.buyN - pmD.m.buyN) : null;
+  var rateDeltaTxt = dRate == null ? '전월 비교 데이터 없음'
+      : ('전월 ' + pmRate.toFixed(1) + '% 대비 <b class="' + (dRate >= 0 ? 'up' : 'down') + '">' + sgnPct(dRate) + '%p</b>');
+  var goalGap = rate - marT;
+  var goalTxt = '목표 ' + marT.toFixed(1) + '% 대비 <b class="' + (goalGap >= 0 ? 'up' : 'down') + '">' + sgnPct(goalGap) + '%p</b>';
+  var sellDeltaTxt = dSell == null ? '전월 비교 없음'
+      : ('전월 ' + pmD.m.sellN + '건 대비 <b class="' + (dSell >= 0 ? 'up' : 'down') + '">' + (dSell > 0 ? '+' : '') + dSell + '건</b>');
+  var buyDeltaTxt = dBuy == null ? '전월 비교 없음'
+      : ('전월 ' + pmD.m.buyN + '건 대비 <b class="' + (dBuy >= 0 ? 'up' : 'down') + '">' + (dBuy > 0 ? '+' : '') + dBuy + '건</b>');
+
+  var marCard = '<article class="kpi kpi-mar lead ' + (pos ? 'is-pos' : 'is-neg') + '">'
+    + '<div class="kpi-head"><span class="kpi-ic">' + IC.trend + '</span><span class="kpi-lbl">예상 평균 마진율</span></div>'
+    + '<div class="kpi-bigrow"><span class="kpi-big">' + sgnPct(rate) + '<small>%</small></span></div>'
+    + '<span class="kpi-rank">' + esc(marRank) + '</span>'
+    + '<p class="kpi-sub2">' + rateDeltaTxt + '</p>'
+    + '<p class="kpi-sub2">' + goalTxt + '</p>'
+    + '<p class="kpi-amt">예상 순마진 ' + esc(k.margin.val) + ' ' + esc(k.margin.unit) + '</p>'
+    + '</article>';
+
+  var sellCard = '<article class="kpi em kpi-sell">'
+    + '<div class="kpi-head"><span class="kpi-ic">' + IC.sell + '</span><span class="kpi-lbl">월간 판매</span></div>'
+    + '<div class="kpi-bigrow"><span class="kpi-big">' + m.sellN + '</span><span class="kpi-unit">/ ' + sellT + '대</span><span class="kpi-pct">' + Math.round(sellPct) + '%</span></div>'
+    + '<div class="kpi-bar"><i style="width:' + Math.min(100, Math.max(0, sellPct)).toFixed(1) + '%"></i></div>'
+    + '<span class="kpi-rank">' + esc(sellRank) + '</span>'
+    + '<p class="kpi-amt">' + esc(k.sell.val) + ' ' + esc(k.sell.unit) + '</p>'
+    + '<p class="kpi-sub2">' + sellDeltaTxt + '</p>'
+    + '</article>';
+
+  var buyCard = '<article class="kpi blue kpi-buy' + (buyHit ? ' is-hit' : '') + '">'
+    + '<div class="kpi-head"><span class="kpi-ic">' + IC.buy + '</span><span class="kpi-lbl">월간 매입</span></div>'
+    + '<div class="kpi-bigrow"><span class="kpi-big">' + m.buyN + '</span><span class="kpi-unit">/ ' + buyT + '대</span><span class="kpi-pct' + (buyHit ? ' hit' : '') + '">' + Math.round(buyPct) + '%' + (buyHit ? ' 달성' : '') + '</span></div>'
+    + '<div class="kpi-bar' + (buyHit ? ' hit' : '') + '"><i style="width:' + Math.min(100, Math.max(0, buyPct)).toFixed(1) + '%"></i></div>'
+    + '<span class="kpi-rank">' + esc(buyRank) + '</span>'
+    + '<p class="kpi-amt">' + esc(k.buy.val) + ' ' + esc(k.buy.unit) + '</p>'
+    + '<p class="kpi-sub2">' + buyDeltaTxt + '</p>'
+    + '</article>';
+
+  var stockCard = kpiCard('navy', IC.car, scope === 'all' ? '전체 보유 재고' : '지점 보유 재고', k.stock, {cls:'kpi-stock'});
+
+  $('kpiGrid').innerHTML = marCard + sellCard + buyCard + stockCard;
 }
 
 /* ═══════════ render: 재고 회전 · 장기재고 ═══════════ */
@@ -3887,7 +4129,7 @@ function renderLeadKpis(month){
   var ms = TMEM[month];
   var pending = ms.filter(function(m){ return m.report !== 'done'; }).map(function(m){ return m.name; });
   var maxDays = d.over.reduce(function(a,o){ return Math.max(a, o.days); }, 0);
-  $('kpis').innerHTML =
+  $('kpiGrid').innerHTML =
       kpiCard('navy', IC.car, '우리 팀 보유 재고', {val:String(s.stock), unit:'대', sub:'정상 ' + s.normal + ' · 주의 ' + s.warn + ' · 초과 ' + s.crit + ' · 평균 보유 ' + s.avg + '일', badge:'60일↑ ' + s.crit + '대', bcls:'warn'})
     + kpiCard('amb', IC.clock, '일일 리스료/이자 합계', {val:'−' + s.daily.toFixed(1) + '만', unit:'원/일', sub:'D-15 이내 ' + s.near + '대 · 적자 전환 ' + s.loss + '대', badge:'집중관리 ' + s.over + '대', bcls:'amb'}, {valCls:'amb'})
     + kpiCard('red', IC.alert, '가격 조정 권고 대상', {val:String(s.over), unit:'대', sub:'집중관리 ' + s.over + '대 · 최장 보유 ' + maxDays + '일', badge:'가격 조정 필요', bcls:'warn'}, {state:'조치 필요', stateCls:'neg', tint:'60일↑ ' + s.over + '대 · D-15 이내 ' + s.near + '대 · 적자 ' + s.loss + '대', tintCls:'neg'})
@@ -4180,7 +4422,7 @@ function closeModal(viaHistory){
   if($('modalMask').hidden) return;
   if(!viaHistory && history.state && history.state.modal){ history.back(); return; }
   $('modalMask').hidden = true; openId = null;
-  if($('reportMask').hidden && $('centerMask').hidden && $('deckOv').hidden) document.body.classList.remove('modal-open');
+  if($('reportMask').hidden && $('centerMask').hidden && $('deckOv').hidden && $('goalMask').hidden) document.body.classList.remove('modal-open');
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function renderModal(){
@@ -4322,7 +4564,7 @@ function closeCenter(viaHistory){
   if($('centerMask').hidden) return;
   if(!viaHistory && history.state && history.state.center){ history.back(); return; }
   $('centerMask').hidden = true;
-  if($('modalMask').hidden && $('reportMask').hidden && $('deckOv').hidden) document.body.classList.remove('modal-open');
+  if($('modalMask').hidden && $('reportMask').hidden && $('deckOv').hidden && $('centerMask').hidden && $('goalMask').hidden) document.body.classList.remove('modal-open');
   if(lastFocusCenter && lastFocusCenter.focus) lastFocusCenter.focus();
 }
 function centerAdd(){
@@ -4607,7 +4849,7 @@ function closeReport(viaHistory){
   if($('reportMask').hidden) return;
   if(!viaHistory && history.state && history.state.report){ history.back(); return; }
   $('reportMask').hidden = true;
-  if($('modalMask').hidden && $('centerMask').hidden && $('deckOv').hidden) document.body.classList.remove('modal-open');
+  if($('modalMask').hidden && $('centerMask').hidden && $('deckOv').hidden && $('goalMask').hidden) document.body.classList.remove('modal-open');
   if(lastFocusReport && lastFocusReport.focus) lastFocusReport.focus();
 }
 function copyText(t){
@@ -4690,6 +4932,7 @@ function applySnap(sn){
     $('deckOv').hidden = true;
     deckFrameSrc = '';
   }
+  if(!$('goalMask').hidden){ $('goalMask').hidden = true; }
   var anyOpen = !$('modalMask').hidden || !$('reportMask').hidden || !$('centerMask').hidden || !$('deckOv').hidden;
   document.body.classList.toggle('modal-open', anyOpen);
 }
@@ -4862,7 +5105,58 @@ document.addEventListener('keydown', function(e){
     else if(!$('reportMask').hidden) closeReport();
     else if(!$('modalMask').hidden) closeModal();
     else if(!$('centerMask').hidden) closeCenter();
+    else if(!$('goalMask').hidden) closeGoalModal();
   }
+});
+
+/* ═══════════ KPI 목표 설정 모달 ═══════════ */
+function openGoalModal(){
+  var g = incGoal(state.month);
+  $('goalSell').value = g.sellT;
+  $('goalBuy').value = g.buyT;
+  $('goalMar').value = Number(g.marT).toFixed(1);
+  $('goalMeta').textContent = '인천 BPS · ' + D[state.month].label + ' · 판매·매입 목표 대수와 목표 마진율 (이 기기에 저장)';
+  $('goalMask').hidden = false;
+  document.body.classList.add('modal-open');
+  setTimeout(function(){ try{ $('goalSell').focus(); $('goalSell').select(); }catch(e){} }, 30);
+}
+function closeGoalModal(){
+  if($('goalMask').hidden) return;
+  $('goalMask').hidden = true;
+  var anyOpen = !$('modalMask').hidden || !$('reportMask').hidden || !$('centerMask').hidden || !$('deckOv').hidden;
+  document.body.classList.toggle('modal-open', anyOpen);
+}
+function applyGoalForm(){
+  var s = Math.round(Number($('goalSell').value));
+  var b = Math.round(Number($('goalBuy').value));
+  var r = Number($('goalMar').value);
+  if(!(s >= 1)){ showToast('판매 목표는 1대 이상으로 넣어 주세요'); try{ $('goalSell').focus(); }catch(e){} return; }
+  if(!(b >= 1)){ showToast('매입 목표는 1대 이상으로 넣어 주세요'); try{ $('goalBuy').focus(); }catch(e){} return; }
+  if(!isFinite(r)){ showToast('목표 마진율을 숫자로 넣어 주세요'); try{ $('goalMar').focus(); }catch(e){} return; }
+  s = Math.min(999, s); b = Math.min(999, b); r = Math.max(-20, Math.min(40, Math.round(r * 10) / 10));
+  state.goals[state.month] = { sellT: s, buyT: b, marT: r };
+  saveGoals();
+  closeGoalModal();
+  var scope = state.role === 'lead' ? 'inc' : state.scope;
+  renderKpis(D[state.month][scope], scope);
+  pulse($('kpiGrid'));
+  showToast('목표를 저장했어요 · 판매 ' + s + '대 · 매입 ' + b + '대 · 목표 마진율 ' + r.toFixed(1) + '%');
+}
+if($('kpiGoalBtn')) $('kpiGoalBtn').addEventListener('click', openGoalModal);
+if($('goalClose')) $('goalClose').addEventListener('click', closeGoalModal);
+if($('goalCancel')) $('goalCancel').addEventListener('click', closeGoalModal);
+if($('goalMask')) $('goalMask').addEventListener('click', function(e){ if(e.target === $('goalMask')) closeGoalModal(); });
+if($('goalSave')) $('goalSave').addEventListener('click', applyGoalForm);
+if($('goalReset')) $('goalReset').addEventListener('click', function(){
+  var b = BRANCHES[0][state.month] || {};
+  $('goalSell').value = b.sellT || 10;
+  $('goalBuy').value = b.buyT || 10;
+  $('goalMar').value = DEF_MAR_T.toFixed(1);
+  showToast('기본값을 불러왔어요 — 저장을 누르면 적용됩니다');
+});
+['goalSell','goalBuy','goalMar'].forEach(function(id){
+  var el = $(id); if(!el) return;
+  el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyGoalForm(); } });
 });
 
 renderAll(false);

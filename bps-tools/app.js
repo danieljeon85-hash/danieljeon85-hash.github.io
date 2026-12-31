@@ -323,7 +323,7 @@
   const TERM_MAX = 60;
   /* 잔존가치 기준점(24·36·48·60개월) — 사이 개월은 구간별 선형 보간 · 간이 예시 */
   const MODES = [
-    { id: 'lease', label: '운용리스', rate: 0.065, residual: 0.45, maxDepositRate: 0.30, anchors: [[24, 0.58], [36, 0.50], [48, 0.45], [60, 0.38]] },
+    { id: 'lease', label: '운용리스', rate: 0.065, residual: 0.40, maxDepositRate: 0.30, anchors: [[24, 0.46], [36, 0.43], [48, 0.40], [60, 0.35]] },
     { id: 'finance', label: '금융리스', rate: 0.062, residual: 0.30, maxDepositRate: 0.30, anchors: [[24, 0.42], [36, 0.36], [48, 0.30], [60, 0.24]] },
     { id: 'installment', label: '할부', rate: 0.058, residual: 0, maxDepositRate: 0.50, anchors: null },
     { id: 'cash', label: '현금', rate: 0, residual: 0, maxDepositRate: 0, anchors: null }
@@ -2548,7 +2548,7 @@
     const customRes = state.residualPct !== null && state.residualPct !== undefined && state.residualPct !== '';
     if (els.residualPills) {
       els.residualPills.forEach((btn) => {
-        const on = q.hasResidual && customRes && Math.abs(Number(btn.dataset.residualPct) - rPct) < 0.05;
+        const on = q.hasResidual && Math.abs(Number(btn.dataset.residualPct) - rPct) < 0.05;
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }

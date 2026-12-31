@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsfinal01" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsfinal02" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsfinal01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsfinal01">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsfinal02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsfinal02">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231-bpsfinal01">
+<link rel="stylesheet" href="styles.css?v=20261231-bpsfinal02">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -1842,6 +1842,22 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
 .qacc-body .summary-rows{ margin-top:0; }
 .site-foot .site-wm{ color:#96A1B0; font-weight:650; letter-spacing:.01em; }
 </style>
+<style id="bpsfinal2-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsfinal02 · 인천 BPS 데스크 마무리 — 마스터 바로가기 1탭 전송 (신차직원 / 관리자)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.mstrip-share{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.mstrip-send{ display:inline-flex; align-items:center; justify-content:center; gap:5px; height:42px; padding:0 8px; border-radius:12px;
+  background:#0A1424; border:1px solid #0A1424; color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  cursor:pointer; box-shadow:0 8px 16px -12px rgba(10,20,36,.55); transition:background .15s, transform .1s; -webkit-tap-highlight-color:transparent; }
+.mstrip-send:hover{ background:#15253D; }
+.mstrip-send:active{ transform:scale(.985); }
+.mstrip-send:focus-visible{ outline:2px solid #2563EB; outline-offset:1px; }
+.mstrip-send .ms-ic{ font-size:13px; line-height:1; }
+@media (max-width:374px){
+  .mstrip-send{ font-size:11.5px; padding:0 4px; }
+}
+</style>
 </head>
 <body>
 
@@ -1975,6 +1991,10 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
             <span class="mstrip-sub">매입 · 판매 · 케어 3기둥</span>
           </a>
         </nav>
+        <div class="mstrip-share" role="group" aria-label="1탭 링크 전송">
+          <button type="button" class="mstrip-send" data-share-url="https://danieljeon85-hash.github.io/bps/new/" data-share-title="For Daniel's Partners · 신차직원용" data-share-text="BMW·MINI 신차 트레이드인 접수 링크예요 — 열어서 바로 접수하면 돼요!"><span class="ms-ic" aria-hidden="true">📤</span><span>신차직원 전송</span></button>
+          <button type="button" class="mstrip-send" data-share-url="https://danieljeon85-hash.github.io/bps-exec/" data-share-title="인천 BPS 운영 · 관리자용" data-share-text="인천 BPS 운영 현황 링크예요 — 열고 [📲 홈 화면 추가]만 누르면 끝!"><span class="ms-ic" aria-hidden="true">📤</span><span>관리자 전송</span></button>
+        </div>
       </section>
 
       <!-- 20261230-bpspolish02 · 사용 가이드 — 히어로 배너 [열기 →] 인라인 펼침 (배너 바로 아래 · 기본 접힘) -->
@@ -2311,7 +2331,7 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
               <p class="cond-note">실제 차종·캐피탈별 최대 잔존율은 추후 실제 견적서 기준 반영</p>
             </div>
             <div class="cash-note" id="cashNote" hidden>현금 구매는 선납금·기간 없이 차량가에 취득세와 등록 실비를 더해 계산합니다.</div>
-            <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 45% 가정</p>
+            <p class="fine" id="modeFine">운용리스 간이 예시 · 연 6.5% · 만기 잔가 40% 가정</p>
           </section>
 
           <!-- ③ 결과 바 — 첫 화면에 월 납입금 + [＋ 비교안 담기] -->
@@ -3044,7 +3064,7 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
         <span class="ps-hero-label" id="printHeroLabel">월 납입 예상</span>
         <strong class="ps-hero-amount" id="printHeroAmount">751,000원</strong>
       </div>
-      <span class="ps-hero-note" id="printHeroNote">운용리스 · 연 6.5% · 만기 잔가 45% 가정</span>
+      <span class="ps-hero-note" id="printHeroNote">운용리스 · 연 6.5% · 만기 잔가 40% 가정</span>
     </div>
     <div class="ps-grid4">
       <div><span>구매 방식</span><strong id="printGMode">운용리스</strong></div>
@@ -3164,8 +3184,8 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
   </div>
 </div>
 
-<script src="cloud.js?v=20261231-bpsfinal01"></script>
-<script src="app.js?v=20261231-bpsfinal01"></script>
+<script src="cloud.js?v=20261231-bpsfinal02"></script>
+<script src="app.js?v=20261231-bpsfinal02"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -3204,7 +3224,7 @@ details.qacc[open] > summary .qacc-chev{ transform:rotate(180deg); }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpsfinal01';
+  var BUILD = '20261231-bpsfinal02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -3881,5 +3901,52 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 })();
 </script>
 
+<script id="bpsfinal2-share-20261231">
+/* 20261231-bpsfinal02 · 마스터 바로가기 1탭 전송 — navigator.share 우선 · 클립보드 복사 폴백 + 토스트 */
+(function(){
+  'use strict';
+  var tEl = null, tTimer = null;
+  function toast(msg){
+    if (!tEl){
+      tEl = document.createElement('div');
+      tEl.className = 'toast-ps'; tEl.setAttribute('role', 'status'); tEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.classList.add('on');
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ tEl.classList.remove('on'); }, 2800);
+  }
+  function legacyCopy(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch(e){ return false; }
+  }
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }).catch(function(){ return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+  var btns = document.querySelectorAll('[data-share-url]');
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-share-url');
+      var title = btn.getAttribute('data-share-title') || '';
+      var line = btn.getAttribute('data-share-text') || '';
+      var full = line ? (line + '\n' + url) : url;
+      if (navigator.share){
+        navigator.share({ title: title, text: line, url: url }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyText(full).then(function(ok){ toast(ok ? '링크가 복사됐어요! 카톡·문자에 붙여넣기만 하세요' : '공유를 지원하지 않아요 — 링크를 길게 눌러 복사해 주세요'); });
+        });
+      } else {
+        copyText(full).then(function(ok){ toast(ok ? '링크가 복사됐어요! 카톡·문자에 붙여넣기만 하세요' : '복사에 실패했어요 — 다시 시도해 주세요'); });
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261229-clean02">
+<html lang="ko" data-build="20261231-bpsfinal02" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#0B1F3A">
+<script>(function(){try{var t=localStorage.getItem('fdp:theme:v1');document.documentElement.setAttribute('data-theme',t==='classic'?'classic':'atelier');}catch(e){document.documentElement.setAttribute('data-theme','atelier');}})();</script>
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1765,7 +1766,65 @@ body[data-view="lookup"][data-step="1"] .hero::after{ display:none; }
 .dbs-wm{ margin:16px 0 4px; text-align:center; font-size:10px; font-weight:600; letter-spacing:.01em; color:#A1ACBC; }
 @media print{ .dbs-wm{ display:none !important; } }
 </style>
+<style id="bpsfinal2-new-20261231">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20261231-bpsfinal02 · 신차직원용 — 테마 2종 1탭 토글 (#54195)
+   ① 아틀리에(기본 · 현재 블루 팔레트) ↔ ② 클래식(보조 · 딥 네이비 + 코퍼)
+   · localStorage 'fdp:theme:v1' (bps-tools · bps-exec 와 같은 키) · 기기별 저장
+   ═══════════════════════════════════════════════════════════════════════════ */
+.theme-pill{ display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:999px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.24); color:#F2F7FF;
+  font-size:10.5px; line-height:1; font-weight:750; letter-spacing:.005em; white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -14px rgba(0,0,0,.6);
+  cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .15s, transform .1s; }
+.theme-pill:hover{ background:rgba(255,255,255,.16); }
+.theme-pill:active{ transform:scale(.97); }
+.theme-pill:focus-visible{ outline:2px solid #7FB3FF; outline-offset:2px; }
+.theme-pill i{ width:6px; height:6px; border-radius:50%; background:#7FB3FF; flex:none; }
+@media (min-width:680px){ .theme-pill{ height:28px; font-size:11px; padding:0 12px; } }
 
+/* ── 클래식(보조) — 딥 네이비 + 코퍼 (#C0763F) · bps-tools·bps-exec 클래식과 같은 팔레트 ── */
+html[data-theme="classic"]{ --cobalt:#C0763F; --cobalt-ink:#A2622F; --cobalt-weak:#FBF1E8; --blue:#C0763F; --blue-ink:#A2622F; --blue-weak:#FBF1E8; }
+html[data-theme="classic"] .theme-pill i{ background:#E8A06A; }
+html[data-theme="classic"] body[data-view="lookup"][data-step="1"] .hero,
+html[data-theme="classic"] .hero{ background:linear-gradient(135deg,#14273F 0%,#0B1F3A 58%); }
+html[data-theme="classic"] body[data-view="lookup"][data-step="1"] .hero::before{ background:
+  radial-gradient(46% 130% at 92% -20%, rgba(192,118,63,.36) 0%, rgba(192,118,63,0) 62%),
+  radial-gradient(60% 120% at 4% -30%, rgba(192,118,63,.18) 0%, rgba(192,118,63,0) 60%),
+  linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 26%); }
+html[data-theme="classic"] .hero-badge .dot{ background:#E8A06A; box-shadow:0 0 0 3px rgba(232,160,106,.18); }
+html[data-theme="classic"] .hero h1 .soft{ color:#E7CFAF; }
+html[data-theme="classic"] .id-ava{ box-shadow:0 0 0 1.5px rgba(240,200,160,.7), 0 2px 6px rgba(0,0,0,.35); }
+html[data-theme="classic"] .v2-field:focus-within{ border-color:#C0763F; box-shadow:0 0 0 4px rgba(192,118,63,.13), inset 0 1px 2px rgba(15,23,42,.04); }
+html[data-theme="classic"] .v2-fic{ background:linear-gradient(180deg,#FBF1E8 0%,#F5E3D2 100%); border-color:#EDD6C2; color:#A2622F; }
+html[data-theme="classic"] .v2-form .btn.primary.big{
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(232,160,106,.34) 0%, rgba(232,160,106,0) 55%),
+    linear-gradient(135deg,#8F5A33 0%,#6E4426 52%,#4E3019 100%) !important; }
+html[data-theme="classic"] .v2-form .btn.primary.big:hover{
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(232,160,106,.44) 0%, rgba(232,160,106,0) 58%),
+    linear-gradient(135deg,#9A6238 0%,#77492A 52%,#56351C 100%) !important; }
+html[data-theme="classic"] .btn.primary{ background:linear-gradient(135deg,#C0763F 0%,#A2622F 100%); }
+html[data-theme="classic"] .btn.primary:hover{ background:#8F5329; }
+html[data-theme="classic"] .tiny-link:hover{ color:#A2622F; }
+html[data-theme="classic"] .v2-ti{ background:
+  radial-gradient(92% 170% at 100% 0%, rgba(192,118,63,.34) 0%, rgba(192,118,63,0) 58%),
+  radial-gradient(60% 120% at 0% 100%, rgba(192,118,63,.18) 0%, rgba(192,118,63,0) 60%),
+  linear-gradient(180deg,#1A2A44 0%,#0B1F3A 100%); border-color:rgba(210,170,130,.28); }
+html[data-theme="classic"] .v2-stat{ border-color:rgba(210,170,130,.20); }
+html[data-theme="classic"] .v2-stat span{ color:#C9B49C; }
+html[data-theme="classic"] .v2-stat b em{ color:#D8C4AC; }
+html[data-theme="classic"] .v2-faq-k span{ color:#A2622F; }
+html[data-theme="classic"] .v2-fq-n{ background:#F5EEE6; color:#8A7767; }
+html[data-theme="classic"] .v2-fq[open] > summary .v2-fq-n{ background:#C0763F; color:#FFFFFF; }
+html[data-theme="classic"] .v2-fq-a b{ color:#8F5A33; }
+html[data-theme="classic"] .bottomnav button.on svg{ color:#C0763F; }
+html[data-theme="classic"] .bottomnav button.on::before{ background:#C0763F; box-shadow:none; }
+html[data-theme="classic"] input:focus, html[data-theme="classic"] select:focus, html[data-theme="classic"] textarea:focus{ border-color:#C0763F; box-shadow:0 0 0 3px rgba(192,118,63,.14); }
+html[data-theme="classic"] .hero-input:focus{ border-color:#C0763F !important; box-shadow:0 0 0 3px rgba(192,118,63,.14) !important; }
+html[data-theme="classic"] .fold-badge{ color:#A2622F; background:#FBF1E8; border-color:#EDD6C2; }
+</style>
 </head>
 <body data-view="lookup" data-step="1">
 
@@ -1775,6 +1834,7 @@ body[data-view="lookup"][data-step="1"] .hero::after{ display:none; }
       <div class="hs-idrow">
         <span class="id-pill"><img class="id-ava" src="daniel-avatar.jpg" alt="전영진 프로필" width="28" height="28"><span>전영진 · 인천 BPS</span></span>
         <span class="hero-badge"><i class="dot"></i>BMW · MINI BPS</span>
+        <button type="button" class="theme-pill" id="themeBtn" aria-label="테마 전환 (아틀리에 ↔ 클래식)" aria-pressed="true"><i aria-hidden="true"></i><span id="themeLbl">아틀리에</span></button>
       </div>
       <h1>For Daniel's <br><span class="soft">Partners</span></h1>
       <p class="hero-sub">신차 파트너 전용 · 국산·수입 전 차종 접수</p>
@@ -4994,7 +5054,7 @@ body[data-view="lookup"][data-step="1"] .hero::after{ display:none; }
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261229-clean02';
+  var BUILD = '20261231-bpsfinal02';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){
@@ -5253,5 +5313,34 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
 })();
 </script>
 
+<script id="bpsfinal2-new-theme-20261231">
+/* 20261231-bpsfinal02 · 신차직원용 테마 1탭 토글 — 아틀리에(기본) ↔ 클래식(보조) · localStorage fdp:theme:v1 */
+(function(){
+  'use strict';
+  var KEY = 'fdp:theme:v1';
+  var root = document.documentElement;
+  function read(){ try { return localStorage.getItem(KEY) === 'classic' ? 'classic' : 'atelier'; } catch(e){ return 'atelier'; } }
+  function apply(t, persist){
+    t = t === 'classic' ? 'classic' : 'atelier';
+    root.setAttribute('data-theme', t);
+    if (persist){ try { localStorage.setItem(KEY, t); } catch(e){} }
+    var lbl = document.getElementById('themeLbl');
+    var btn = document.getElementById('themeBtn');
+    if (lbl) lbl.textContent = t === 'atelier' ? '아틀리에' : '클래식';
+    if (btn){
+      btn.setAttribute('aria-pressed', t === 'atelier' ? 'true' : 'false');
+      btn.setAttribute('aria-label', t === 'atelier' ? '테마: 아틀리에 (누르면 클래식)' : '테마: 클래식 (누르면 아틀리에)');
+    }
+  }
+  apply(read(), false);
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.addEventListener('click', function(){
+    var next = read() === 'atelier' ? 'classic' : 'atelier';
+    apply(next, true);
+    var msg = next === 'atelier' ? '아틀리에 테마로 바꿨어요' : '클래식 테마로 바꿨어요';
+    try { if (window.FDP && FDP.toast) FDP.toast(msg); } catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
