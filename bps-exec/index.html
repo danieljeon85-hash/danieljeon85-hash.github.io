@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsexecglass01" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20261231-bpsexecb01" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsexecglass01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsexecglass01">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsexecb01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsexecb01">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -2436,16 +2436,15 @@ html[data-theme="atelier"] .kpi.kpi-mar.is-neg .kpi-rank{ background:#FEF2F2; bo
   .kpi-rank{ font-size:5.6pt !important; }
 }
 </style>
-<style id="bpsglass-exec-20261231">
+<style id="bpsexec-b-20261231">
 /* ═══════════════════════════════════════════════════════════════════════════
-   20261231-bpsexecglass01 · 3안 — 히어로 하단 글래스 탭 (BPS 운영 · bps-exec)
-   인천 BPS 데스크(efcb7bf) 1:1 패밀리
-   ① 상단 앱바 46px 한 줄 · 모바일 간격 압축 · 프로필 이름 잘림 0
-   ② 중복 쇼룸 탭바 행 제거 → [현황 | 결재 | 지점] 리퀴드 글래스 탭을 히어로 하단에 도킹
-   ③ 클래식 테마 — 딥네이비 히어로 + 다크 글래스 탭
+   20261231-bpsexecb01 · B안 — 초슬림 히어로(116px) + 실무 가이드 칸 3탭 바 (BPS 운영 · bps-exec)
+   · Row 1 상단 앱바 46px 한 줄 — [BPS] BPS 운영 · 검색 · 아틀리에/클래식 · 홈 화면 추가 · 전영진 · 팀장
+   · Row 2 히어로 116px — 전시장 실사(right 54%) + 펄 화이트 스크림 + 하단 글래스 칩(‹ 2026.12 › · 인천|전체)
+   · Row 3 실무 가이드 자리 48px 흰 라운드 바 — [현황|결재|지점] 3탭 + 보고서 · 예약
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── ① 상단 앱바 — 46px 한 줄 ─────────────────────────────────────── */
+/* ── Row 1 · 상단 앱바 46px ─────────────────────────────────────────── */
 .xbar{ min-height:46px; }
 .xb-pn .pn-short{ display:none; }
 @media (max-width:640px){
@@ -2464,70 +2463,189 @@ html[data-theme="atelier"] .kpi.kpi-mar.is-neg .kpi-rank{ background:#FEF2F2; bo
   .xb-pn .pn-full{ display:none; }
 }
 
-/* ── ② 히어로 하단 도킹 · 리퀴드 글래스 세그먼트 탭 ──────────────── */
-.hero{ position:relative; }
-.hero .hero-foot{ height:auto !important; }
-#execNav.hero-tabs{
-  position:absolute; left:8px; right:8px; bottom:8px; z-index:4;
-  height:40px; padding:3px; border-radius:999px;
-  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px;
-  background:rgba(255,255,255,.58);
-  border:1px solid rgba(255,255,255,.86);
-  -webkit-backdrop-filter:blur(14px) saturate(180%); backdrop-filter:blur(14px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 12px 22px -16px rgba(10,20,36,.5);
-}
-#execNav.hero-tabs .hero-tab{
-  min-height:0; height:32px; padding:0 6px; border-radius:999px; background:transparent; box-shadow:none; border:0;
-  display:inline-flex; align-items:center; justify-content:center; gap:5px;
-  font-size:12.5px; font-weight:750; letter-spacing:-.015em; color:#2D3E54; white-space:nowrap; cursor:pointer;
-  transition:background .16s, color .16s, box-shadow .16s, transform .12s;
-}
-#execNav.hero-tabs .hero-tab .ico{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-#execNav.hero-tabs .hero-tab[aria-current="page"]{
-  background:rgba(255,255,255,.95); color:var(--ink,#0A1424);
-  box-shadow:0 1px 2px rgba(10,20,36,.08), 0 8px 16px -10px rgba(10,20,36,.38);
-}
-#execNav.hero-tabs .hero-tab[aria-current="page"] .ico{ color:#1D4ED8; }
-#execNav.hero-tabs .hero-tab:active{ transform:scale(.985); }
-#execNav.hero-tabs .hero-tab:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
-
-/* 탭을 위한 히어로 하단 여백 — 컨트롤은 그대로, 탭이 카드 맨 아래에 도킹 */
-@media (max-width:767px){
-  .hero .hero-foot{ padding-bottom:58px !important; }
-}
-@media (min-width:768px){
-  .hero .hero-foot{ padding-top:10px !important; padding-bottom:70px !important; }
-  #execNav.hero-tabs{
-    left:0; right:0; bottom:12px; margin:0 auto; width:min(460px, calc(100% - 40px));
-    height:44px; padding:4px; gap:3px;
-  }
-  #execNav.hero-tabs .hero-tab{ height:36px; font-size:13px; gap:6px; }
-  #execNav.hero-tabs .hero-tab .ico{ width:15px; height:15px; }
+/* ── 행 간격 — 앱바 46 → 히어로 116 → 컨트롤 바 48 → KPI (첫 화면 844 안에 4카드) ── */
+@media (max-width:640px){
+  .wrap{ row-gap:8px; }
+  .kpi-sec{ margin-top:2px; }
 }
 
-/* 아틀리에 — 흰 히어로 하단을 쿨 틴트로 마감해 글래스 탭이 또렷하게 */
-html[data-theme="atelier"] .hero .hero-foot{
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 46%,#EDF3FB 100%);
+/* ── Row 2 · 116px 초슬림 히어로 ───────────────────────────────────── */
+.hero{
+  position:relative; height:116px !important; min-height:0 !important; border-radius:20px; overflow:hidden;
+  display:block !important; background:#F2F7FD !important;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 44px -36px rgba(10,20,36,.42) !important;
+}
+html[data-theme="atelier"] .hero{ background:#F2F7FD !important; border-radius:20px; }
+.hero-topwrap{
+  position:absolute !important; inset:0 !important; height:116px !important; min-height:0 !important;
+  padding:0 !important; display:block !important; color:#0A1424 !important;
+}
+.hero-topwrap::before{
+  content:''; display:block !important; position:absolute !important; inset:0 !important; z-index:0; opacity:1 !important;
+  height:auto !important; bottom:0 !important;
+  background:url('assets/branch-incheon.webp') right 54% / cover no-repeat !important;
+  filter:saturate(1.10) contrast(1.05) brightness(1.06) !important;
+  -webkit-mask-image:none !important; mask-image:none !important;
+}
+.hero-topwrap::after{
+  content:''; display:block !important; position:absolute !important; inset:0 !important; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(242,247,253,0) 58%, rgba(242,247,253,.20) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 46%, rgba(255,255,255,.18) 74%, rgba(255,255,255,.02) 100%) !important;
+}
+.hero-copy{ position:relative; z-index:2; padding:11px 14px 0 !important; display:block !important; width:100%; min-width:0; }
+.hero-top{ display:none !important; }
+.hero h1{
+  margin:0 !important; font-family:'Inter Tight','Pretendard',sans-serif;
+  font-size:23px !important; font-weight:800 !important; line-height:1.02 !important; letter-spacing:-.045em !important;
+  color:#0A1424 !important; white-space:nowrap; text-shadow:none !important;
+}
+.hero-sub{
+  margin:4px 0 0 !important; font-size:10.5px !important; font-weight:600 !important; line-height:1.32 !important; letter-spacing:-.01em;
+  color:#44546A !important; white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; text-shadow:none !important;
+}
+.hero-sub .hs-long{ display:inline !important; }
+.hero-sub .hs-short{ display:none !important; }
+.hero-thumb-m{ display:none !important; }
+
+/* 히어로 하단 도킹 — 컴팩트 글래스 칩 (‹ 2026.12 › · 인천|전체) */
+.hero-foot{
+  position:absolute !important; left:10px; bottom:8px; z-index:5;
+  height:auto !important; display:block !important; padding:0 !important; margin:0 !important;
+  background:transparent !important; border:0 !important; gap:0 !important; flex-direction:row !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+.hero-fl{ display:flex !important; align-items:center; gap:5px !important; flex-wrap:nowrap !important; width:auto !important; grid-template-columns:none !important; }
+.hero-fr{ display:none !important; }
+.hero-foot .mnav, .hero-foot .seg.scope{
+  display:inline-flex !important; align-items:center; width:auto !important; grid-template-columns:none !important; flex:none !important;
+  height:24px !important; padding:2px !important; border-radius:999px !important; gap:1px !important;
+  background:rgba(255,255,255,.62) !important; border:1px solid rgba(255,255,255,.9) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.86), 0 10px 18px -14px rgba(10,20,36,.55) !important;
+}
+.hero-foot .mnav{ padding:0 3px !important; justify-content:flex-start !important; }
+.hero-foot .mnav button{ width:20px !important; height:20px !important; padding:0; border-radius:999px !important; display:grid; place-items:center; color:#2D3E54 !important; flex:none; }
+.hero-foot .mnav button:hover:not(:disabled){ background:rgba(255,255,255,.55) !important; }
+.hero-foot .mnav button:disabled{ opacity:.28; cursor:default; }
+.hero-foot .mnav svg{ width:11px !important; height:11px !important; stroke-width:2.4; }
+.hero-foot .mnav .mnav-mid{ display:inline-flex !important; align-items:center; justify-content:center; gap:0 !important; min-width:0 !important; flex:none !important; }
+.mnav .ym-wrap{ position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.mnav .ym-txt{ font-family:'Inter Tight','Pretendard',sans-serif; font-size:11px; font-weight:800; letter-spacing:-.02em; line-height:1; color:#0A1424; padding:0 3px; white-space:nowrap; pointer-events:none; }
+.mnav .year-sel{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; opacity:0; margin:0; padding:0 !important; border:0; cursor:pointer; background-image:none !important; }
+.mnav .year-sel option{ color:#0F172A; background:#fff; }
+.hero-foot .mnav .year-print, .hero-foot .mnav #monthLbl{ display:none !important; }
+.hero-foot .seg.scope button{
+  height:18px !important; padding:0 6px !important; border-radius:999px !important; font-size:10px !important; font-weight:750 !important; letter-spacing:-.01em;
+  display:inline-flex; align-items:center; color:#2D3E54 !important; background:transparent !important; box-shadow:none !important; white-space:nowrap; width:auto !important;
+}
+.hero-foot .seg.scope button[aria-pressed="true"]{
+  background:rgba(255,255,255,.95) !important; color:#163AA8 !important;
+  box-shadow:0 1px 2px rgba(10,20,36,.1), 0 6px 12px -8px rgba(10,20,36,.35) !important;
+}
+.seg.scope .sc-long{ display:none !important; }
+.seg.scope .sc-short{ display:inline !important; }
+
+/* ── Row 3 · 실무 가이드 칸 — 48px 흰 라운드 바 ───────────────────── */
+.xbctl{
+  order:3; display:flex; align-items:center; gap:4px; height:48px; padding:0 8px; border-radius:18px;
+  background:#fff; min-width:0;
+  box-shadow:0 1px 2px rgba(10,20,36,.03), 0 22px 40px -32px rgba(10,20,36,.32);
+}
+.xbctl-sp{ margin-left:auto; }
+#execNav.xbseg{
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; flex:0 0 auto;
+  height:36px; padding:3px; border-radius:999px; background:#EDF2F9; border:0;
+}
+#execNav.xbseg .hero-tab{
+  height:30px; padding:0 10px; border-radius:999px; background:transparent; box-shadow:none; border:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  font-size:11.5px; font-weight:750; letter-spacing:-.015em; color:#5B6878; white-space:nowrap; cursor:pointer;
+  transition:background .15s, color .15s, box-shadow .15s, transform .12s;
+}
+#execNav.xbseg .hero-tab .ico{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+#execNav.xbseg .hero-tab[aria-current="page"]{
+  background:#fff; color:#0A1424;
+  box-shadow:0 1px 2px rgba(10,20,36,.05), 0 8px 16px -10px rgba(10,20,36,.30);
+}
+#execNav.xbseg .hero-tab[aria-current="page"] .ico{ color:#2563EB; }
+#execNav.xbseg .hero-tab:active{ transform:scale(.985); }
+#execNav.xbseg .hero-tab:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
+.xbctl .hbtn{
+  flex:none; height:32px; padding:0 10px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  font-size:11.5px; letter-spacing:-.015em; white-space:nowrap; transition:background .15s, border-color .15s;
+}
+.xbctl .hbtn svg{ width:13px; height:13px; flex:none; }
+.xbctl .hbtn .hb-l{ display:none; }
+.xbctl .hbtn .hb-s{ display:inline; }
+.xbctl .hbtn.light{ background:#0A1424; color:#fff; border:1px solid #0A1424; font-weight:800; box-shadow:0 10px 18px -12px rgba(10,20,36,.6); }
+.xbctl .hbtn.light:hover{ background:#15253D; }
+.xbctl .hbtn.light svg{ color:#8FB6FF; }
+.xbctl .hbtn.obsidian{ background:#fff; color:#0A1424; border:1px solid #D6E0EE; font-weight:750; box-shadow:0 1px 2px rgba(10,20,36,.04); }
+.xbctl .hbtn.obsidian:hover{ background:#F6F9FE; border-color:#C9D7EA; }
+.xbctl .hbtn.obsidian svg{ color:#1D4ED8; }
+
+/* ── 클래식 테마 — 딥 네이비 히어로 + 다크 글래스 칩 ─────────────── */
+html[data-theme="classic"] .hero{ background:#0B1F3A !important; box-shadow:0 18px 40px -28px rgba(11,31,58,.6) !important; }
+html[data-theme="classic"] .hero-topwrap{ color:#fff !important; }
+html[data-theme="classic"] .hero-topwrap::before{ filter:saturate(1.04) contrast(1.05) brightness(.76) !important; }
+html[data-theme="classic"] .hero-topwrap::after{
+  background:
+    linear-gradient(180deg, rgba(11,31,58,0) 52%, rgba(11,31,58,.5) 100%),
+    linear-gradient(90deg, rgba(11,31,58,.97) 0%, rgba(11,31,58,.90) 42%, rgba(11,31,58,.46) 72%, rgba(11,31,58,.10) 100%) !important;
+}
+html[data-theme="classic"] .hero h1{ color:#fff !important; }
+html[data-theme="classic"] .hero-sub{ color:#D3E0F0 !important; }
+html[data-theme="classic"] .hero-foot .mnav,
+html[data-theme="classic"] .hero-foot .seg.scope{
+  background:rgba(255,255,255,.14) !important; border-color:rgba(255,255,255,.30) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 12px 22px -16px rgba(0,0,0,.55) !important;
+}
+html[data-theme="classic"] .hero-foot .mnav button{ color:#fff !important; }
+html[data-theme="classic"] .hero-foot .mnav button:hover:not(:disabled){ background:rgba(255,255,255,.12) !important; }
+html[data-theme="classic"] .mnav .ym-txt{ color:#fff; }
+html[data-theme="classic"] .hero-foot .seg.scope button{ color:rgba(255,255,255,.88) !important; }
+html[data-theme="classic"] .hero-foot .seg.scope button[aria-pressed="true"]{ background:rgba(255,255,255,.95) !important; color:#0B1F3A !important; }
+
+/* ── 태블릿 · 데스크톱 — 같은 골격, 비율만 키움 ──────────────────── */
+@media (min-width:641px){
+  .hero{ height:132px !important; border-radius:24px; }
+  html[data-theme="atelier"] .hero{ border-radius:24px; }
+  .hero-topwrap{ height:132px !important; }
+  .hero-copy{ padding:20px 24px 0 !important; }
+  .hero h1{ font-size:30px !important; }
+  .hero-sub{ font-size:12.5px !important; margin-top:5px !important; }
+  .hero-foot{ left:16px; bottom:12px; }
+  .hero-fl{ gap:6px !important; }
+  .hero-foot .mnav, .hero-foot .seg.scope{ height:28px !important; }
+  .hero-foot .mnav{ padding:0 4px !important; }
+  .hero-foot .mnav button{ width:24px !important; height:24px !important; }
+  .hero-foot .mnav svg{ width:13px !important; height:13px !important; }
+  .mnav .ym-txt{ font-size:12.5px; padding:0 4px; }
+  .hero-foot .seg.scope button{ height:22px !important; padding:0 9px !important; font-size:11.5px !important; }
+  .xbctl{ height:52px; padding:0 10px; gap:6px; border-radius:18px; }
+  #execNav.xbseg{ height:38px; }
+  #execNav.xbseg .hero-tab{ height:32px; padding:0 14px; font-size:12.5px; gap:5px; }
+  #execNav.xbseg .hero-tab .ico{ width:14px; height:14px; }
+  .xbctl .hbtn{ height:34px; padding:0 14px; font-size:12.5px; gap:5px; }
+  .xbctl .hbtn svg{ width:14px; height:14px; }
+  .xbctl .hbtn .hb-l{ display:inline; }
+  .xbctl .hbtn .hb-s{ display:none; }
 }
 
-/* ── ③ 클래식 테마 — 딥네이비 히어로 + 다크 글래스 탭 ─────────────── */
-html[data-theme="classic"] .hero .hero-foot{ background:linear-gradient(180deg,#0F1B2E 0%,#0C1626 100%); }
-html[data-theme="classic"] #execNav.hero-tabs{
-  background:rgba(255,255,255,.14);
-  border-color:rgba(255,255,255,.30);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 12px 22px -16px rgba(0,0,0,.55);
-}
-html[data-theme="classic"] #execNav.hero-tabs .hero-tab{ color:rgba(255,255,255,.88); }
-html[data-theme="classic"] #execNav.hero-tabs .hero-tab .ico{ color:rgba(255,255,255,.8); }
-html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"]{
-  background:rgba(255,255,255,.95); color:#0B1F3A;
-  box-shadow:0 1px 2px rgba(0,0,0,.18), 0 8px 16px -10px rgba(0,0,0,.45);
-}
-html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"] .ico{ color:#1D4ED8; }
-
+/* ── 인쇄 — 히어로는 원래의 인라인 요약으로 복귀, 컨트롤 바는 숨김 ── */
 @media print{
-  #execNav.hero-tabs{ display:none !important; }
-  .hero .hero-foot{ padding-bottom:0 !important; }
+  .hero{ height:auto !important; background:#fff !important; border-radius:9px !important; box-shadow:none !important; }
+  .hero-topwrap{ position:relative !important; inset:auto !important; height:auto !important; min-height:0 !important; padding:7px 12px !important; color:#0F172A !important; }
+  .hero-topwrap::before, .hero-topwrap::after{ display:none !important; }
+  .hero-copy{ padding:0 !important; }
+  .hero h1{ color:#0F172A !important; font-size:16.5pt !important; }
+  .hero-sub{ color:#334155 !important; font-size:8.2pt !important; }
+  .hero-foot{ position:static !important; display:block !important; margin-top:4px !important; }
+  .hero-foot .mnav, .hero-foot .seg.scope{ height:20px !important; background:#F1F5F9 !important; border:1px solid #CBD5E1 !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .mnav .ym-txt{ color:#0B1F3A !important; font-size:8pt !important; }
+  .hero-foot .seg.scope button{ font-size:6.6pt !important; height:14px !important; }
+  #execBar{ display:none !important; }
 }
 </style>
 </head>
@@ -2553,10 +2671,10 @@ html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"] .ic
     </div>
   </header>
 
-  <!-- 20261231-bpsexecglass01 · 3안 — 중복 쇼룸 탭바 행 제거, [현황 | 결재 | 지점] 글래스 탭은 히어로 하단에 도킹 -->
+  <!-- 20261231-bpsexecb01 · B안 — 실무 가이드 칸에 [현황 | 결재 | 지점] 3탭 바, 히어로 하단엔 글래스 칩 -->
   <p class="sample-note">샘플 데이터 · 입사 후 전산 연동 예정<span class="sig-chip" title="Built by 전영진 · 인천 BPS"><img src="assets/daniel-avatar.jpg" alt="" width="20" height="20" decoding="async"><span>Built by 전영진 · 인천 BPS</span></span></p>
 
-  <!-- ① 히어로 -->
+  <!-- ① 히어로 — 20261231-bpsexecb01 · B안 116px 초슬림 실사 + 하단 도킹 글래스 칩 (‹ 2026.12 › · 인천|전체) -->
   <section class="hero" aria-label="인천 BPS 운영 현황">
     <div class="hero-topwrap">
       <div class="hero-copy">
@@ -2565,7 +2683,7 @@ html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"] .ic
           <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
         </div>
         <h1>인천 BPS 운영 현황</h1>
-        <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점 · 매입 · 판매 · 재고 회전 · 결재 대기</span><span class="hs-short">2026년 12월 · 4개 지점 · 매입·판매·결재</span></p>
+        <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점</span><span class="hs-short">2026년 12월 · 전체 4개 지점</span></p>
       </div>
       <img class="hero-thumb-m" src="assets/branch-incheon.webp" alt="" aria-hidden="true" decoding="async">
     </div>
@@ -2574,34 +2692,39 @@ html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"] .ic
         <div class="mnav" role="group" aria-label="조회 월">
           <button type="button" id="prevM" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
           <span class="mnav-mid">
-            <select id="yearSel" class="year-sel" aria-label="연도 선택">
-              <option value="2024">2024년</option>
-              <option value="2025">2025년</option>
-              <option value="2026" selected>2026년</option>
-              <option value="2027">2027년</option>
-            </select>
+            <span class="ym-wrap">
+              <select id="yearSel" class="year-sel" aria-label="연도 선택">
+                <option value="2024">2024년</option>
+                <option value="2025">2025년</option>
+                <option value="2026" selected>2026년</option>
+                <option value="2027">2027년</option>
+              </select>
+              <span class="ym-txt" id="ymTxt" aria-hidden="true">2026.12</span>
+            </span>
             <span class="year-print" id="yearPrint" aria-hidden="true">2026년</span>
             <b id="monthLbl">12월</b>
           </span>
           <button type="button" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <div class="seg scope" role="group" aria-label="조회 범위">
-          <button type="button" data-scope="inc" id="scopeInc" aria-pressed="true">인천 BPS</button>
-          <button type="button" data-scope="all" id="scopeAll" aria-pressed="false">전체 BPS</button>
+          <button type="button" data-scope="inc" id="scopeInc" aria-pressed="true"><span class="sc-long">인천 BPS</span><span class="sc-short">인천</span></button>
+          <button type="button" data-scope="all" id="scopeAll" aria-pressed="false"><span class="sc-long">전체 BPS</span><span class="sc-short">전체</span></button>
         </div>
       </div>
-      <div class="hero-fr">
-        <button type="button" class="hbtn light" id="reportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>월간 회의 보고서</button>
-        <button type="button" class="hbtn obsidian" id="centerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>센터 예약 · 대차 요청</button>
-      </div>
     </div>
-    <!-- 20261231-bpsexecglass01 · 3안 · 히어로 하단에 도킹된 리퀴드 글래스 세그먼트 탭 (현황 · 결재 · 지점) -->
-    <nav class="hero-tabs" id="execNav" aria-label="운영 화면 바로가기">
+  </section>
+
+  <!-- ② 실무 가이드 칸 — 20261231-bpsexecb01 · B안 48px 흰 라운드 바 : [현황 | 결재 | 지점] 3탭 + 보고서 · 예약 -->
+  <div class="xbctl" id="execBar">
+    <nav class="xbseg" id="execNav" aria-label="운영 화면 바로가기">
       <button class="hero-tab" type="button" data-ejump="kpis" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>현황</span></button>
       <button class="hero-tab" type="button" data-ejump="accQueue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>결재</span></button>
       <button class="hero-tab" type="button" data-ejump="accBranch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>지점</span></button>
     </nav>
-  </section>
+    <span class="xbctl-sp" aria-hidden="true"></span>
+    <button type="button" class="hbtn light" id="reportBtn" aria-label="월간 회의 보고서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="hb-l">월간 회의 보고서</span><span class="hb-s">보고서</span></button>
+    <button type="button" class="hbtn obsidian" id="centerBtn" aria-label="센터 예약 · 대차 요청"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="hb-l">센터 예약 · 대차 요청</span><span class="hb-s">예약</span></button>
+  </div>
 
   <!-- ①-3 내 자동화 신호등 현황판 — 20261230-bpspolish02 · master 전용 (공개 화면 기본 숨김)
        · 대표님·지점장 공유용 /bps-exec/ 에서는 절대 노출하지 않는다.
@@ -3261,13 +3384,13 @@ html[data-theme="classic"] #execNav.hero-tabs .hero-tab[aria-current="page"] .ic
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=20261231-bpsexecglass01"></script>
+<script src="cloud.js?v=20261231-bpsexecb01"></script>
 
 <script>
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpsexecglass01';
+var BUILD = '20261231-bpsexecb01';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -4460,6 +4583,7 @@ function renderAll(animate){
   $('scopeInc').setAttribute('aria-pressed', state.scope === 'inc' ? 'true' : 'false');
   var mNum = parseInt(month.slice(5, 7), 10);
   $('monthLbl').textContent = mNum + '월';
+  if ($('ymTxt')) $('ymTxt').textContent = month.slice(0, 4) + '.' + month.slice(5, 7);
   if ($('yearSel')) $('yearSel').value = month.slice(0, 4);
   if ($('yearPrint')) $('yearPrint').textContent = month.slice(0, 4) + '년';
   $('prevM').disabled = MONTHS.indexOf(month) === 0;
@@ -4484,8 +4608,8 @@ function renderAll(animate){
     renderWeekly(month);
   } else {
     $('heroBrand').textContent = 'INCHEON BPS · BRANCH OVERVIEW';
-    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS') + ' · 매입 · 판매 · 재고 · 결재 대기') + '</span>'
-      + '<span class="hs-short">' + esc(mLabel + ' · ' + (scope === 'all' ? '4개 지점' : '인천 BPS') + ' · 매입·판매·결재') + '</span>';
+    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS')) + '</span>'
+      + '<span class="hs-short">' + esc(mLabel + ' · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS')) + '</span>';
     $('evH').textContent = '모객행사 · 센터예약 연동';
     $('bnH').textContent = '상품화 병목 현황';
     renderKpis(d, scope);
