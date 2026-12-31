@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-newexec02" data-theme="atelier">
+<html lang="ko" data-build="20261231-newexec03" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Songdo NewCar">
 <meta name="application-name" content="Songdo NewCar">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec02">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec02">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec02">
+<link rel="manifest" href="manifest.webmanifest?v=20261231-newexec03">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-newexec03">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-newexec03">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-newexec03">
 <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/showroom-songdo-atrium.webp" as="image" type="image/webp">
 <style>
@@ -96,7 +96,7 @@ html[data-theme="classic"] body{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 svg{display:block}
-input, textarea, select{font-size:16px !important}
+input, textarea, select{font-family:inherit;font-size:16px !important}
 body.modal-open{overflow:hidden}
 
 /* ── 레이아웃 ─────────────────────────────────────────────── */
@@ -503,6 +503,39 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
 .mine-chip{display:inline-flex;margin-left:5px;padding:1px 7px;border-radius:999px;background:var(--blue-d);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.03em;vertical-align:1px}
 .install-ok{margin-top:12px;width:100%;height:48px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:750}
 
+/* ── 첫 방문 온보딩 위저드 · 설정 · 전산 연동 ─────────────── */
+.ob-top{display:flex;align-items:center;gap:10px}
+.ob-steps{display:flex;gap:5px;align-items:center}
+.ob-steps i{width:16px;height:4px;border-radius:999px;background:var(--line);transition:background .2s,width .2s}
+.ob-steps i.on{background:var(--blue);width:28px}
+.ob-count{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob-skip{margin-left:auto;height:32px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:650;color:var(--muted);transition:background .15s,color .15s}
+.ob-skip:hover{background:var(--chip-bg);color:var(--sub)}
+.ob-skip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ob-step.rise{animation:rise .28s cubic-bezier(.2,.8,.2,1) both}
+.ob-step .sec-eyebrow{margin-top:14px}
+.ob-step h3{margin-top:5px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.ob-step h3 small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+.ob-step .sh-desc{margin-top:6px}
+.ob-step .goal-form{margin-top:14px}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border-radius:14px;background:var(--tabs-bg);border:1px solid var(--tabs-b)}
+.seg-opt{position:relative;display:block;cursor:pointer}
+.seg-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.seg-opt span{display:flex;align-items:center;justify-content:center;height:40px;padding:0 6px;border-radius:11px;font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--tabs-ink);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.seg-opt input:checked + span{background:var(--blue-d);color:#fff;box-shadow:0 8px 16px -12px rgba(22,58,168,.75)}
+html[data-theme="classic"] .seg-opt input:checked + span{background:#0B1F3A;box-shadow:0 8px 16px -12px rgba(11,31,58,.7)}
+.seg-opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.secbox{display:flex;align-items:flex-start;gap:6px;padding:12px 13px;border-radius:16px;background:var(--blue-t);border:1.5px solid var(--blue-b);font-size:12px;font-weight:600;color:var(--sub);line-height:1.6;word-break:keep-all}
+.secbox .nw{white-space:nowrap}
+.secbox b{color:var(--blue-d);font-weight:800}
+.ob-sum{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.ob-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:7px 11px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);font-size:12px;font-weight:700;color:var(--ink)}
+.ob-pill small{flex:none;font-size:10px;font-weight:750;color:var(--muted);letter-spacing:.02em}
+.ob-pill b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.ob-start{width:100%;margin-top:14px}
+.st-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-b);font-size:10.5px;font-weight:750;color:var(--sub);white-space:nowrap}
+.st-chip i{width:6px;height:6px;flex:none;border-radius:50%;background:#D97706}
+
 /* ── 토스트 ───────────────────────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;max-width:calc(100vw - 32px);
   background:#0A1424;color:#fff;font-size:12.5px;font-weight:650;padding:10px 16px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -617,17 +650,20 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     <div class="hero-deco" aria-hidden="true">SN</div>
     <div class="hero-top">
       <div class="brand">
-        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec02" alt="" width="46" height="46" decoding="async"></span>
+        <span class="mark" aria-hidden="true"><img src="icon-192.png?v=20261231-newexec03" alt="" width="46" height="46" decoding="async"></span>
         <div class="brand-tx">
           <div class="eyebrow"><i aria-hidden="true"></i>MY BMW ATELIER · SONGDO NEWCAR</div>
           <h1>Songdo NewCar</h1>
-          <p class="hero-sub">이홍석 지점장님 전용 운영 데스크</p>
+          <p class="hero-sub" id="heroSub">송도 신차 · 이홍석 지점장님 전용 운영 데스크</p>
         </div>
       </div>
       <div class="tools">
         <button type="button" class="tool tgl" id="themeBtn" aria-label="테마: 아틀리에 (누르면 클래식으로 전환)" aria-pressed="true" title="테마 전환 (아틀리에 ↔ 클래식)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
           <span id="themeName">아틀리에</span>
+        </button>
+        <button type="button" class="tool" id="settingsBtn" aria-label="설정 · 전산 연동">
+          <b>⚙ 설정</b>
         </button>
         <button type="button" class="tool inst" id="installBtn" aria-label="홈 화면 추가">
           <span aria-hidden="true">📲</span><b>홈 화면 추가</b>
@@ -950,6 +986,122 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
   </div>
 </div>
 
+<!-- ═══ 첫 방문 3스텝 온보딩 위저드 (#54576) ═══ -->
+<div class="ov" id="onboardModal" hidden>
+  <div class="sheet" id="onboardSheet" role="dialog" aria-modal="true" aria-labelledby="obT1">
+    <div class="ob-top">
+      <div class="ob-steps" id="obDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <span class="ob-count" id="obCount">1 / 3</span>
+      <button type="button" class="ob-skip" id="obSkip">건너뛰기</button>
+    </div>
+
+    <!-- Step 1 · 지점·지점장 확인 -->
+    <div class="ob-step" id="obStep1">
+      <div class="sec-eyebrow">STEP 1 · 지점·지점장 확인</div>
+      <h3 id="obT1">지점·지점장을 확인해 주세요</h3>
+      <p class="sh-desc">운영 데스크에 표시될 지점명과 지점장 성함이에요. 나중에 ⚙ 설정에서 언제든 바꿀 수 있어요.</p>
+      <div class="goal-form">
+        <label class="fld" for="obBranch">
+          <span class="fl"><span>지점명</span><em>기본 송도 신차</em></span>
+          <span class="inp"><input id="obBranch" name="obBranch" type="text" value="송도 신차" maxlength="30" placeholder="송도 신차" autocomplete="organization" enterkeyhint="next"></span>
+        </label>
+        <label class="fld" for="obManager">
+          <span class="fl"><span>지점장 성함</span><em>기본 이홍석</em></span>
+          <span class="inp"><input id="obManager" name="obManager" type="text" value="이홍석" maxlength="20" placeholder="이홍석" autocomplete="name" enterkeyhint="done"></span>
+        </label>
+        <div class="err" id="obErr1" role="alert" hidden></div>
+        <div class="sh-actions">
+          <button type="button" class="btn primary" id="obNext1">다음 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 · 전산 연동 설정 (안내) -->
+    <div class="ob-step" id="obStep2" hidden>
+      <div class="sec-eyebrow">STEP 2 · 전산 연동 설정 (안내)</div>
+      <h3 id="obT2">전산 연동 설정 <small>안내</small></h3>
+      <p class="sh-desc">연동할 전산 주소와 희망 동기화 주기를 미리 적어 두는 단계예요. 지금은 선택 사항이고, 실제 자동 동기화는 사규 확인 후 연결됩니다.</p>
+      <div class="goal-form">
+        <label class="fld" for="obUrl">
+          <span class="fl"><span>연동할 전산 주소 URL</span><em>선택</em></span>
+          <span class="inp"><input id="obUrl" name="obUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://" maxlength="300"></span>
+        </label>
+        <div class="fld">
+          <span class="fl"><span>희망 동기화 주기</span><em>설정값만 저장</em></span>
+          <div class="seg3" id="obSync" role="radiogroup" aria-label="희망 동기화 주기">
+            <label class="seg-opt"><input type="radio" name="obSync" value="30" checked><span>30분마다</span></label>
+            <label class="seg-opt"><input type="radio" name="obSync" value="60"><span>1시간마다</span></label>
+            <label class="seg-opt"><input type="radio" name="obSync" value="manual"><span>수동</span></label>
+          </div>
+        </div>
+        <div class="secbox" role="note">
+          <span>🔒 <b>회사 비밀번호는 이 브라우저 화면에 절대 저장하지 않습니다.</b> 실제 <span class="nw">30분/1시간</span> 자동 동기화는 사규 확인 후 별도 암호화 중계 서버로 연결됩니다.</span>
+        </div>
+        <div class="err" id="obErr2" role="alert" hidden></div>
+        <div class="sh-actions">
+          <button type="button" class="btn ghost" id="obBack2">← 이전</button>
+          <button type="button" class="btn primary" id="obNext2">다음 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 · 완료 -->
+    <div class="ob-step" id="obStep3" hidden>
+      <div class="sec-eyebrow">STEP 3 · 완료!</div>
+      <h3 id="obT3">준비가 끝났어요!</h3>
+      <p class="sh-desc">아래 설정으로 Songdo NewCar 운영 데스크를 시작합니다. ⚙ 설정에서 언제든 다시 바꿀 수 있어요.</p>
+      <div class="ob-sum" id="obSummary"></div>
+      <button type="button" class="btn primary ob-start" id="obDone">대시보드 시작하기 →</button>
+      <p class="sh-foot">이 기기에만 저장됩니다 (localStorage) · 샘플 모드 · 서버 연동 대기</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 설정 · 전산 연동 시트 (#54581) ═══ -->
+<div class="ov" id="settingsModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sh-head">
+      <div>
+        <div class="sec-eyebrow">SETTINGS · INTEGRATION</div>
+        <h3 id="settingsTitle">설정 · 전산 연동</h3>
+      </div>
+      <button type="button" class="x" id="settingsClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="st-chip" id="settingsStatus"><i aria-hidden="true"></i>샘플 모드 · 서버 연동 대기</div>
+    <form class="goal-form" id="settingsForm" novalidate>
+      <label class="fld" for="stBranch">
+        <span class="fl"><span>지점명</span></span>
+        <span class="inp"><input id="stBranch" name="stBranch" type="text" maxlength="30" placeholder="송도 신차" autocomplete="organization"></span>
+      </label>
+      <label class="fld" for="stManager">
+        <span class="fl"><span>지점장명</span></span>
+        <span class="inp"><input id="stManager" name="stManager" type="text" maxlength="20" placeholder="이홍석" autocomplete="name"></span>
+      </label>
+      <label class="fld" for="stUrl">
+        <span class="fl"><span>전산 URL</span><em>선택</em></span>
+        <span class="inp"><input id="stUrl" name="stUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://" maxlength="300"></span>
+      </label>
+      <div class="fld">
+        <span class="fl"><span>동기화 주기</span><em>설정값만 저장</em></span>
+        <div class="seg3" id="stSync" role="radiogroup" aria-label="동기화 주기">
+          <label class="seg-opt"><input type="radio" name="stSync" value="30" checked><span>30분</span></label>
+          <label class="seg-opt"><input type="radio" name="stSync" value="60"><span>1시간</span></label>
+          <label class="seg-opt"><input type="radio" name="stSync" value="manual"><span>수동</span></label>
+        </div>
+      </div>
+      <div class="secbox" role="note">
+        <span>🔒 <b>회사 비밀번호는 이 브라우저 화면에 절대 저장하지 않습니다.</b> 실제 <span class="nw">30분/1시간</span> 자동 동기화는 사규 확인 후 별도 암호화 중계 서버로 연결됩니다.</span>
+      </div>
+      <div class="err" id="stErr" role="alert" hidden></div>
+      <div class="sh-actions">
+        <button type="button" class="btn ghost" id="stOnboard">온보딩 가이드 다시 보기</button>
+        <button type="submit" class="btn primary" id="stSave">저장</button>
+      </div>
+    </form>
+    <p class="sh-foot">이 기기에만 저장됩니다 (localStorage) · 샘플 모드 · 서버 연동 대기</p>
+  </div>
+</div>
+
 <!-- ═══ 월간 회의 보고서 · 풀스크린 슬라이드 덱 (#54415) ═══ -->
 <div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="월간 지점장·사업부 회의 보고서">
   <div class="deck-inner">
@@ -974,6 +1126,9 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
   var GOAL_KEY  = 'fdp:songdo-newcar:goals:v1';
   var APPR_KEY  = 'fdp:songdo-newcar:approvals:v1';
   var SVC_KEY   = 'fdp:songdo-newcar:service:v1';
+  var SET_KEY   = 'fdp:songdo-newcar:settings:v1';
+  var ONB_KEY   = 'fdp:songdo-newcar:onboarded:v1';
+  var DEF_SET   = { branch:'송도 신차', manager:'이홍석', url:'', sync:'30' };
   var DEF_GOALS = { conv:25, contract:22, delivery:20, pipeline:50 };
   var root = document.documentElement;
 
@@ -1058,6 +1213,31 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
   }
   var goals = loadGoals();
   var teamFilter = 'all';
+
+  /* ── 지점·지점장·전산 연동 설정 (localStorage) ─────────── */
+  function sanitizeSettings(s){
+    var out = { branch:DEF_SET.branch, manager:DEF_SET.manager, url:'', sync:DEF_SET.sync };
+    if (!s || typeof s !== 'object') return out;
+    if (typeof s.branch === 'string' && s.branch.trim()) out.branch = s.branch.trim().slice(0, 30);
+    if (typeof s.manager === 'string' && s.manager.trim()) out.manager = s.manager.trim().slice(0, 20);
+    if (typeof s.url === 'string') out.url = s.url.trim().slice(0, 300);
+    if (s.sync === '30' || s.sync === '60' || s.sync === 'manual') out.sync = s.sync;
+    return out;
+  }
+  function loadSettings(){
+    var raw = read(SET_KEY);
+    if (!raw) return sanitizeSettings(null);
+    try { return sanitizeSettings(JSON.parse(raw)); } catch(e){ return sanitizeSettings(null); }
+  }
+  var settings = loadSettings();
+  function applyIdentity(){
+    DATA.us.name = settings.branch;
+    var sub = $('heroSub');
+    if (sub) sub.textContent = settings.branch + ' · ' + settings.manager + ' 지점장님 전용 운영 데스크';
+    document.title = 'Songdo NewCar · ' + settings.manager + ' 지점장님 전용 운영 데스크';
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', 'Songdo NewCar(' + settings.branch + ') ' + settings.manager + ' 지점장님 전용 운영 데스크 (샘플 프로토타입). 지표·지점원·지점 순위는 모두 샘플 데이터입니다.');
+  }
 
   /* ── 순위 계산 도우미 ──────────────────────────────────── */
   function factorRanks(){
@@ -1387,7 +1567,7 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     setTimeout(function(){ ov.hidden = true; }, 200);
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){} }
   }
-  ['goalModal','installModal','bookModal'].forEach(function(id){
+  ['goalModal','installModal','bookModal','settingsModal'].forEach(function(id){
     var ov = $(id);
     ov.addEventListener('click', function(e){ if (e.target === ov) closeModal(ov); });
   });
@@ -1400,6 +1580,8 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       if (e.key === 'End'){ e.preventDefault(); deckIdx = deckSlides().length - 1; renderDeckSlide(); return; }
     }
     if (e.key === 'Escape' || e.key === 'Esc'){
+      var obOv = $('onboardModal');
+      if (obOv && !obOv.hidden && obOv.classList.contains('on')){ skipOnboarding(); return; }
       Array.prototype.forEach.call(document.querySelectorAll('.ov.on'), function(ov){ closeModal(ov); });
     }
   });
@@ -1598,7 +1780,7 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
       + '<div class="sl-cover-bg" aria-hidden="true"></div>'
       + '<div class="sl-eyebrow">MY BMW ATELIER · SONGDO NEWCAR</div>'
       + '<div class="sl-cover-title">Songdo NewCar</div>'
-      + '<div class="sl-cover-lead">12월 운영 브리핑 · 이홍석 지점장님</div>'
+      + '<div class="sl-cover-lead">12월 운영 브리핑 · ' + esc(settings.manager) + ' 지점장님</div>'
       + '<div class="sl-cover-meta"><span>2026. 12. 31</span><span>샘플 데이터</span><span>전 지점 종합 ' + usRank + '위 · ' + us.score.toFixed(1) + '점</span></div>'
       + '</div>';
 
@@ -1720,10 +1902,150 @@ html[data-theme="classic"] .btn.primary{background:#0B1F3A;box-shadow:0 12px 22p
     if (Math.abs(dx) > 52) deckGo(dx < 0 ? 1 : -1);
   }, { passive:true });
 
-  /* ── 초기화 ────────────────────────────────────────────── */
+  /* ── 설정 · 전산 연동 시트 (#54581) ────────────────────── */
+  var settingsModal = $('settingsModal'), settingsErr = $('stErr');
+  var ST_IDS = ['stBranch','stManager','stUrl'];
+  function setSeg(name, val){
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function(r){ r.checked = (r.value === val); });
+  }
+  function getSeg(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : DEF_SET.sync;
+  }
+  function urlOk(u){ return !u || /^https?:\/\/[^\s]+$/i.test(u); }
+  function syncLabel(v){ return v === '60' ? '1시간마다' : v === 'manual' ? '수동' : '30분마다'; }
+  function clearErr(box, ids){
+    box.hidden = true; box.textContent = '';
+    (ids || []).forEach(function(id){ $(id).classList.remove('err-in'); });
+  }
+  function showErr(box, msg, ids){
+    box.textContent = msg; box.hidden = false;
+    (ids || []).forEach(function(id){ $(id).classList.add('err-in'); });
+    var f = (ids && ids[0]) ? $(ids[0]) : null; if (f) { try { f.focus(); } catch(e){} }
+  }
+  function fillSettingsForm(){
+    $('stBranch').value = settings.branch;
+    $('stManager').value = settings.manager;
+    $('stUrl').value = settings.url;
+    setSeg('stSync', settings.sync);
+    clearErr(settingsErr, ST_IDS);
+  }
+  function openSettings(){
+    fillSettingsForm();
+    openModal(settingsModal);
+  }
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('settingsClose').addEventListener('click', function(){ closeModal(settingsModal); });
+  ST_IDS.forEach(function(id){ $(id).addEventListener('input', function(){ clearErr(settingsErr, ST_IDS); }); });
+  $('settingsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErr(settingsErr, ST_IDS);
+    var branch = String($('stBranch').value).trim(), manager = String($('stManager').value).trim(), url = String($('stUrl').value).trim();
+    var bad = [];
+    if (!branch) bad.push('stBranch');
+    if (!manager) bad.push('stManager');
+    if (!urlOk(url)) bad.push('stUrl');
+    if (bad.length){
+      showErr(settingsErr, '값을 확인해 주세요 — 지점명·지점장명은 필수, 전산 주소는 https://로 시작하는 주소 형식으로 넣어 주세요.', bad);
+      return;
+    }
+    settings = sanitizeSettings({ branch:branch, manager:manager, url:url, sync:getSeg('stSync') });
+    store(SET_KEY, JSON.stringify(settings));
+    applyIdentity(); renderAll();
+    closeModal(settingsModal);
+    toast('설정을 저장했어요 · 지점·지점장 이름에 반영했습니다');
+  });
+  $('stOnboard').addEventListener('click', function(){
+    closeModal(settingsModal);
+    setTimeout(function(){ openOnboarding(); }, 210);
+  });
+
+  /* ── 첫 방문 3스텝 온보딩 위저드 (#54576) ───────────────── */
+  var onboardModal = $('onboardModal'), obErr1 = $('obErr1'), obErr2 = $('obErr2');
+  var obDraft = { branch: settings.branch, manager: settings.manager, url: settings.url, sync: settings.sync };
+  function obShow(step){
+    [1,2,3].forEach(function(n){
+      var el = $('obStep' + n);
+      if (!el) return;
+      el.hidden = (n !== step);
+      if (n === step){ el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise'); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#obDots i'), function(el, i){ el.classList.toggle('on', i < step); });
+    $('obCount').textContent = step + ' / 3';
+    $('onboardSheet').setAttribute('aria-labelledby', 'obT' + step);
+    if (step === 3) renderObSummary();
+    var sh = onboardModal.querySelector('.sheet'); if (sh) sh.scrollTop = 0;
+  }
+  function renderObSummary(){
+    var urlTx = obDraft.url ? obDraft.url : '미입력 (나중에 설정)';
+    $('obSummary').innerHTML = ''
+      + '<span class="ob-pill"><small>지점</small><b>' + esc(obDraft.branch) + '</b></span>'
+      + '<span class="ob-pill"><small>지점장</small><b>' + esc(obDraft.manager) + ' 지점장님</b></span>'
+      + '<span class="ob-pill"><small>전산 URL</small><b>' + esc(urlTx) + '</b></span>'
+      + '<span class="ob-pill"><small>동기화 주기</small><b>' + esc(syncLabel(obDraft.sync)) + '</b></span>'
+      + '<span class="st-chip"><i aria-hidden="true"></i>샘플 모드 · 서버 연동 대기</span>';
+  }
+  function openOnboarding(){
+    obDraft = { branch: settings.branch, manager: settings.manager, url: settings.url, sync: settings.sync };
+    $('obBranch').value = obDraft.branch;
+    $('obManager').value = obDraft.manager;
+    $('obUrl').value = obDraft.url;
+    setSeg('obSync', obDraft.sync);
+    clearErr(obErr1, ['obBranch','obManager']);
+    clearErr(obErr2, ['obUrl']);
+    obShow(1);
+    openModal(onboardModal);
+  }
+  function finishOnboarding(){
+    settings = sanitizeSettings(obDraft);
+    store(SET_KEY, JSON.stringify(settings));
+    store(ONB_KEY, '1');
+    applyIdentity(); renderAll();
+    closeModal(onboardModal);
+    toast('설정을 저장했어요 · Songdo NewCar 대시보드를 시작합니다');
+  }
+  function skipOnboarding(){
+    var first = !read(ONB_KEY);
+    store(ONB_KEY, '1');
+    closeModal(onboardModal);
+    if (first) toast('건너뛰기 · 언제든 ⚙ 설정에서 지점·전산 연동을 설정할 수 있어요');
+  }
+  $('obSkip').addEventListener('click', skipOnboarding);
+  $('obNext1').addEventListener('click', function(){
+    clearErr(obErr1, ['obBranch','obManager']);
+    var b = String($('obBranch').value).trim(), m = String($('obManager').value).trim();
+    var bad = [];
+    if (!b) bad.push('obBranch');
+    if (!m) bad.push('obManager');
+    if (bad.length){ showErr(obErr1, '지점명과 지점장 성함을 모두 입력해 주세요.', bad); return; }
+    obDraft.branch = b.slice(0, 30); obDraft.manager = m.slice(0, 20);
+    obShow(2);
+  });
+  $('obBack2').addEventListener('click', function(){ obShow(1); });
+  $('obNext2').addEventListener('click', function(){
+    clearErr(obErr2, ['obUrl']);
+    var u = String($('obUrl').value).trim();
+    if (!urlOk(u)){ showErr(obErr2, '전산 주소는 https://로 시작하는 주소 형식으로 넣어 주세요. (비워 두면 나중에 입력)', ['obUrl']); return; }
+    obDraft.url = u.slice(0, 300);
+    obDraft.sync = getSeg('obSync');
+    obShow(3);
+  });
+  $('obDone').addEventListener('click', finishOnboarding);
+  ['obBranch','obManager'].forEach(function(id){ $(id).addEventListener('input', function(){ clearErr(obErr1, ['obBranch','obManager']); }); });
+  $('obUrl').addEventListener('input', function(){ clearErr(obErr2, ['obUrl']); });
+  onboardModal.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || !e.target) return;
+    var id = e.target.id;
+    if (id === 'obBranch' || id === 'obManager'){ e.preventDefault(); $('obNext1').click(); }
+    else if (id === 'obUrl'){ e.preventDefault(); $('obNext2').click(); }
+  });
+
+  /* ── 초기화 ────────────────────────────────────────── */
   applyTheme(read(THEME_KEY), false);
+  applyIdentity();
   renderAll();
   fillGoalForm();
+  if (!read(ONB_KEY)) openOnboarding();
 })();
 </script>
 </body>
