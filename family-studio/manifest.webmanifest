@@ -1,7 +1,7 @@
 {
-  "name": "Clipko",
+  "name": "Clipko — 고르면, 영상이 됩니다",
   "short_name": "Clipko",
-  "description": "클립코(Clipko) — 우리 아이들 영상을 예쁜 제목·문구로 다듬고, 가족만 보기로 안전하게 올리기 요청을 남기는 원클릭 AI 영상 스튜디오. AI 영상 기획안도 만들어 줍니다.",
+  "description": "사진·영상을 고르고 테마를 누르면 한 편의 영상이 됩니다. 가족 기록은 가족 모드에서, 가게 홍보는 Biz 모드에서.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -13,8 +13,8 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#FFFBF8",
-  "theme_color": "#FFFBF8",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "categories": [
     "lifestyle",
     "photo",
@@ -22,25 +22,19 @@
   ],
   "icons": [
     {
-      "src": "icons/apple-touch-icon.png?v=20261230clipko15",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-192.png?v=20261230clipko15",
+      "src": "icons/icon-192.png?v=v2a",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png?v=20261230clipko15",
+      "src": "icons/icon-512.png?v=v2a",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png?v=20261230clipko15",
+      "src": "icons/icon-512.png?v=v2a",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

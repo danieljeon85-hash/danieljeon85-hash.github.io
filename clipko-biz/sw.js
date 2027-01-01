@@ -1,36 +1,37 @@
-/* Clipko Biz · B2B 마케팅 자동완성 · 오프라인 캐시 (network-first for pages, cache-first for assets) */
-const V = 'clipko-biz-20261231biz23';
-const Q = '?v=20261231biz23';
+/* Clipko v2 · 서비스워커 — 페이지는 네트워크 우선, 자산은 캐시 우선(뒤에서 갱신) */
+const V = 'clipko-20270101-v2a';
+const Q = '?v=v2a';
 const CORE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'cloud.js',
-  'assets/brand-b1-icon.png' + Q,
-  'splash/splash-icon.png',
+  'app.css' + Q,
+  'renderer.js' + Q,
+  'core.js' + Q,
+  'family.js' + Q,
+  'biz.js' + Q,
+  'assets/example-reel.mp4',
+  'assets/example-reel.jpg',
   'assets/hero-winter-latte.jpg',
-  'assets/demo-showreel-biz.jpg',
-  'assets/shield-demo.jpg',
-  'assets/fonts/SUIT-Variable.woff2',
-  'assets/fonts/InstrumentSerif-Italic.woff2',
-  'assets/fonts/InstrumentSerif-Regular.woff2',
+  'assets/sample-snow.webp',
+  'assets/fonts/PretendardVariable.woff2',
   'assets/fonts/Gaegu-Bold.woff2',
   'icons/icon-192.png' + Q,
   'icons/icon-512.png' + Q,
   'icons/apple-touch-icon.png' + Q,
-  'icons/favicon.png' + Q
+  'icons/favicon-32.png' + Q,
+  'icons/favicon.svg' + Q
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== V).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== V && k.indexOf('clipko-') === 0).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,11 +39,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  if (req.headers.get('range')) return; /* 영상 Range 요청은 캐시하지 않고 네트워크로 */
+  if (req.headers.get('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/clipko-biz/') || url.pathname.endsWith('/clipko-biz/index.html');
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
   if (isPage) {
     e.respondWith(
       fetch(req)
