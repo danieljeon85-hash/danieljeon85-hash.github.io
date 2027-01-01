@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J Desk — styles.css
+   DaniL.J · 단 12:3 — styles.css
    팔레트: 화이트-세이지 #F6F8FC → #EAF2EE · 딥그린 #124E3B · 차콜 #1F242B · 네이비 #162338
            코랄 #FF542E 는 점 · 밀린 일 · 번호에만 5% 이하
    글꼴  : Plus Jakarta Sans (숫자 · 라틴) + Pretendard (한글) — 산세리프
@@ -94,11 +94,7 @@ textarea { resize: vertical; }
   font-family: var(--font-en); font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap;
 }
 .brand-j { color: var(--coral); }
-.brand-sub {
-  font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--green);
-  padding: 2px 7px; border-radius: 999px; background: var(--green-tint); white-space: nowrap;
-}
-.brand-verse { font-size: 11px; font-weight: 500; letter-spacing: .01em; color: #6B7785; white-space: nowrap; align-self: center; }
+.brand-verse { font-size: 12px; font-weight: 500; letter-spacing: .01em; color: #6B7785; white-space: nowrap; align-self: center; }
 .top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .today-chip { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; display: none; }
 .sync-pill {
@@ -390,8 +386,6 @@ textarea { resize: vertical; }
   .topbar-in { padding: 0 28px; }
   .brand-star { font-size: 16px; }
   .brand-mark { font-size: 21px; }
-  .brand-sub { font-size: 12px; }
-  .brand-verse { font-size: 12px; }
   .wrap { padding: 24px 28px 56px; }
 
   .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
