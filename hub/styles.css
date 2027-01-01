@@ -89,6 +89,7 @@ textarea { resize: vertical; }
   padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .brand { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.brand-star { font-size: 15px; line-height: 1; color: var(--coral); align-self: center; }
 .brand-mark {
   font-family: var(--font-en); font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap;
 }
@@ -97,6 +98,7 @@ textarea { resize: vertical; }
   font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--green);
   padding: 2px 7px; border-radius: 999px; background: var(--green-tint); white-space: nowrap;
 }
+.brand-verse { font-size: 11px; font-weight: 500; letter-spacing: .01em; color: #6B7785; white-space: nowrap; align-self: center; }
 .top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .today-chip { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; display: none; }
 .sync-pill {
@@ -386,8 +388,10 @@ textarea { resize: vertical; }
 @media (min-width: 1080px) {
   :root { --top-h: 64px; }
   .topbar-in { padding: 0 28px; }
+  .brand-star { font-size: 16px; }
   .brand-mark { font-size: 21px; }
   .brand-sub { font-size: 12px; }
+  .brand-verse { font-size: 12px; }
   .wrap { padding: 24px 28px 56px; }
 
   .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
