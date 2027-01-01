@@ -20,51 +20,23 @@
 
   function RD() { return window.ClipkoRender; }
 
-  /* ── 파일 읽기 ── */
-  function loadImage(file) {
-    return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () { resolve({ img: img, kind: 'image' }); };
-      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('image')); };
-      img.src = url;
-    });
-  }
-  function captureVideoFrame(file) {
-    return new Promise(function (resolve) {
-      var url = URL.createObjectURL(file), done = false;
-      var v = document.createElement('video');
-      function finish(val) { if (done) return; done = true; try { URL.revokeObjectURL(url); } catch (e) {} resolve(val); }
-      v.preload = 'auto'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
-      v.addEventListener('loadeddata', function () { try { v.currentTime = Math.min(0.4, (v.duration || 1) * 0.25); } catch (e) { finish(null); } });
-      v.addEventListener('seeked', function () {
-        try {
-          var w = v.videoWidth || 720, h = v.videoHeight || 1280, s = Math.min(1, 1280 / Math.max(w, h));
-          var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
-          c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-          finish({ img: c, kind: 'video' });
-        } catch (e) { finish(null); }
-      });
-      v.addEventListener('error', function () { finish(null); });
-      setTimeout(function () { finish(null); }, 8000);
-      v.src = url;
-    });
-  }
-
+  /* ── 파일 읽기 (v2.1.1 — 판별·읽기는 core.js 의 CK.readMediaFile 이 맡는다) ── */
   function shopName() { return String(B.settings.shop || '').trim(); }
   function captionTitle() { return String(B.line || '').trim() || shopName() || '우리 가게'; }
   function captionSub() { return shopName() && String(B.line || '').trim() ? shopName() : ''; }
 
   /* ── 홍보 영상 만들기: 파일 고르기 ── */
   function bizOnFiles(fileList) {
-    var list = fileList.filter(function (f) { return /^image\//.test(f.type) || /^video\//.test(f.type); });
+    var list = fileList.filter(function (f) { return CK.isImageFile(f) || CK.isVideoFile(f); });
     if (!list.length) { CK.toast('사진이나 영상 파일을 골라 주세요'); return; }
     list = list.slice(0, MAX_PHOTOS);
-    CK.load.show('사진을 불러오고 있어요', '이 기기 안에서만 읽어요');
-    Promise.all(list.map(function (f) { return /^video\//.test(f.type) ? captureVideoFrame(f) : loadImage(f).catch(function () { return null; }); })).then(function (res) {
+    var hasVid = list.some(function (f) { return CK.isVideoFile(f); });
+    if (hasVid) CK.load.show('영상을 읽고 있어요', '대용량이면 몇 초 걸려요');
+    else CK.load.show('사진을 불러오고 있어요', '이 기기 안에서만 읽어요');
+    Promise.all(list.map(function (f) { return CK.readMediaFile(f); })).then(function (res) {
       CK.load.hide();
-      var ok = res.filter(Boolean);
-      if (!ok.length) { CK.toast('사진을 읽지 못했어요. 다른 파일로 해 보세요'); return; }
+      var ok = res.filter(function (r) { return r && r.ok; });
+      if (!ok.length) { CK.toast(CK.mediaFailMessage(res) || '사진을 읽지 못했어요 · 다른 파일로 다시 시도해 주세요', 4200); return; }
       stopPreview(); stopResultVideo();
       B.files = list; B.photos = ok.map(function (r) { return r.img; });
       B.hasVideo = ok.some(function (r) { return r.kind === 'video'; });
@@ -77,6 +49,11 @@
       $('#bizW2').hidden = false; $('#bizW3').hidden = true;
       CK.go('scrBizWizard');
       startPreview();
+      /* 일부만 읽혔을 때도 어떤 파일이 왜 빠졌는지 알린다 */
+      if (ok.length < list.length) { var msg = CK.mediaFailMessage(res); if (msg) CK.toast(msg, 4200); }
+    }).catch(function () {
+      CK.load.hide();
+      CK.toast('사진을 읽지 못했어요 · 다른 파일로 다시 시도해 주세요', 4200);
     });
   }
 

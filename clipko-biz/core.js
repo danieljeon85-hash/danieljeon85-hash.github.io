@@ -409,13 +409,195 @@
     inp.click();
   };
 
+  /* ══════════════════════════════════════════════════════════════════════════
+     파일 종류 판별 · 사진/영상 읽기 (v2.1.1 — iOS Safari 핫픽스)
+     · 아이폰 HEIC·MOV 은 f.type === '' 로 들어오는 경우가 있어 MIME 이 없으면
+       파일 확장자로 판별한다 (예전에는 /^image\// 만 봐서 그냥 탈락했다)
+     · iOS Safari 는 DOM 에 붙지 않았거나 load() 를 부르지 않은 <video> 에서는
+       프레임을 만들지 않는다 → 화면 밖에 붙이고 preload='auto' + load() 로 읽는다
+     ══════════════════════════════════════════════════════════════════════════ */
+  var RX_IMG_EXT = /\.(jpe?g|png|webp|gif|heic|heif|avif|bmp|tiff?)$/i;
+  var RX_VID_EXT = /\.(mp4|mov|m4v|webm|3gp|3g2|mkv)$/i;
+  var RX_HEIC_EXT = /\.(heic|heif)$/i;
+  var READ_IMAGE_MS = 12000;   /* 사진이 onload/onerror 없이 멈춰도 로딩이 영원히 돌지 않게 */
+  var READ_VIDEO_MS = 15000;   /* 아이폰 HEVC 4K/대용량 MOV 는 10초 넘게 걸릴 수 있다 */
+  var SEEK_FALLBACK_MS = 3000; /* seeked 가 3초 안에 안 오면 현재 프레임을 바로 캡처 */
+
+  CK.isHeicFile = function (f) {
+    if (!f) return false;
+    return /^image\/hei[cf]/i.test(String(f.type || '')) || RX_HEIC_EXT.test(String(f.name || ''));
+  };
+  CK.fileKind = function (f) {
+    if (!f) return '';
+    var t = String(f.type || '').toLowerCase();
+    var n = String(f.name || '');
+    if (/^image\//.test(t)) return 'image';
+    if (/^video\//.test(t)) return 'video';
+    if (CK.isHeicFile(f) || RX_IMG_EXT.test(n)) return 'image';
+    if (RX_VID_EXT.test(n)) return 'video';
+    return '';
+  };
+  CK.isImageFile = function (f) { return CK.fileKind(f) === 'image'; };
+  CK.isVideoFile = function (f) { return CK.fileKind(f) === 'video'; };
+
+  function readImageFile(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file), img = new Image(), done = false, timer = 0;
+      function end(ok) {
+        if (done) return; done = true;
+        clearTimeout(timer);
+        if (ok) { resolve({ ok: true, kind: 'image', img: img, name: file.name, file: file }); return; }
+        try { img.onload = null; img.onerror = null; } catch (e) {}
+        try { img.removeAttribute('src'); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        resolve({ ok: false, kind: 'image', reason: CK.isHeicFile(file) ? 'heic' : 'image' });
+      }
+      img.onload = function () { end(img.naturalWidth > 0); };
+      img.onerror = function () { end(false); };
+      timer = setTimeout(function () { end(false); }, READ_IMAGE_MS);
+      img.src = url;
+    });
+  }
+
+  function grabVideoFrame(v, file) {
+    try {
+      var w = v.videoWidth || 0, h = v.videoHeight || 0;
+      if (!w || !h) return null;
+      var s = Math.min(1, 1280 / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      return { ok: true, kind: 'video', img: c, name: file.name, file: file };
+    } catch (e) { return null; }
+  }
+
+  function readVideoAttempt(file, useCors) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file), v = document.createElement('video');
+      var done = false, seekTried = false, seekTarget = 0, seekAt = 0, nudged = false;
+      var hardTimer = 0, seekTimer = 0, pollTimer = 0;
+
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('muted', '');
+      if (useCors) v.crossOrigin = 'anonymous';
+      v.preload = 'auto';
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      /* iOS Safari 는 DOM 밖의 <video> 를 디코드하지 않는다 — 화면 밖 2px 로 붙여 둔다 */
+      v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
+      try { document.body.appendChild(v); } catch (e) {}
+
+      function off() {
+        clearTimeout(hardTimer); clearTimeout(seekTimer); clearInterval(pollTimer);
+        v.removeEventListener('loadedmetadata', onReady);
+        v.removeEventListener('loadeddata', onReady);
+        v.removeEventListener('canplay', onReady);
+        v.removeEventListener('progress', onReady);
+        v.removeEventListener('seeked', onSeeked);
+        v.removeEventListener('timeupdate', onTime);
+        v.removeEventListener('error', onErr);
+        try { v.pause(); } catch (e) {}
+        try { v.removeAttribute('src'); v.load(); } catch (e) {}
+        try { if (v.parentNode) v.parentNode.removeChild(v); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
+      function finish(val, reason) {
+        if (done) return; done = true;
+        off();
+        resolve(val || { ok: false, kind: 'video', reason: reason || 'video' });
+      }
+      function tryGrab() {
+        if (done) return true;
+        if (v.readyState < 2) return false;
+        var g = grabVideoFrame(v, file);
+        if (!g) return false;
+        finish(g);
+        return true;
+      }
+      function onReady() {
+        if (done || seekTried) return;
+        if (v.readyState < 2) return;
+        seekTried = true;
+        var d = 0;
+        try { d = isFinite(v.duration) ? v.duration : 0; } catch (e) {}
+        seekTarget = Math.min(0.4, (d || 1) * 0.25);
+        seekAt = Date.now();
+        try { v.currentTime = seekTarget; } catch (e) {}
+        /* seeked 가 3초 안에 안 오면 readyState>=2 인 현재 프레임을 그대로 캡처 */
+        seekTimer = setTimeout(function () { if (!done && v.readyState >= 2) tryGrab(); }, SEEK_FALLBACK_MS);
+        pollTimer = setInterval(function () {
+          if (done) return;
+          /* iOS 는 재생 중일 때만 프레임을 그리는 경우가 있어 한 번만 살짝 재생을 걸어 본다(무음) */
+          if (!nudged && v.readyState >= 2 && Date.now() - seekAt > 1200) {
+            nudged = true;
+            try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+          }
+          if (v.readyState >= 2 && Date.now() - seekAt > SEEK_FALLBACK_MS) tryGrab();
+        }, 150);
+      }
+      function onSeeked() { if (!done) tryGrab(); }
+      function onTime() {
+        if (done || !seekTried) return;
+        /* seeked 가 오지 않는 브라우저용 — 시크 위치에 닿았거나 3초가 지났으면 캡처 */
+        if (v.readyState >= 2 && (Math.abs(v.currentTime - seekTarget) <= 0.25 || Date.now() - seekAt > SEEK_FALLBACK_MS)) tryGrab();
+      }
+      function onErr() { finish(null, useCors ? 'retry' : 'video'); }
+
+      v.addEventListener('loadedmetadata', onReady);
+      v.addEventListener('loadeddata', onReady);
+      v.addEventListener('canplay', onReady);
+      v.addEventListener('progress', onReady);
+      v.addEventListener('seeked', onSeeked);
+      v.addEventListener('timeupdate', onTime);
+      v.addEventListener('error', onErr);
+      hardTimer = setTimeout(function () { finish(null, 'timeout'); }, READ_VIDEO_MS);
+      try { v.src = url; v.load(); } catch (e) { finish(null, useCors ? 'retry' : 'video'); }
+    });
+  }
+
+  function readVideoFile(file) {
+    return readVideoAttempt(file, true).then(function (r) {
+      if (r.ok || r.reason !== 'retry') return r;
+      /* crossOrigin 을 건 요청이 거부된 일부 Safari — 한 번 더, 이번엔 없이 */
+      return readVideoAttempt(file, false);
+    });
+  }
+
+  /* 결과: { ok:true, kind:'image'|'video', img, name } · { ok:false, kind, reason:'heic'|'image'|'video'|'timeout' } */
+  CK.readMediaFile = function (file) {
+    try {
+      var kind = CK.fileKind(file);
+      if (kind === 'video') return readVideoFile(file);
+      if (kind === 'image') return readImageFile(file);
+      return Promise.resolve({ ok: false, kind: '', reason: 'type' });
+    } catch (e) { return Promise.resolve({ ok: false, kind: CK.fileKind(file), reason: 'video' }); }
+  };
+
+  /* 실패한 파일의 실제 사유를 구분해 안내한다 — '사진을 읽지 못했어요' 한 줄로 뭉뚱그리지 않는다 */
+  CK.mediaFailMessage = function (results) {
+    var v = 0, h = 0, i = 0;
+    (results || []).forEach(function (r) {
+      if (r && r.ok) return;
+      if (r && r.kind === 'video') v++;
+      else if (r && r.reason === 'heic') h++;
+      else i++;
+    });
+    if (!v && !h && !i) return '';
+    if (v && !h && !i) return '영상을 읽지 못했어요 · 짧은 영상이나 MP4로 다시 시도해 주세요';
+    if (h && !v && !i) return 'HEIC 사진이 변환되지 않았어요 · 스크린샷 또는 JPEG로 시도해 주세요';
+    if (v && h) return '영상 ' + v + '개와 HEIC 사진 ' + h + '장을 읽지 못했어요 · MP4와 JPEG로 다시 시도해 주세요';
+    if (v && i) return '영상 ' + v + '개와 사진 ' + i + '장을 읽지 못했어요 · 다른 사진이나 MP4로 다시 시도해 주세요';
+    if (h && i) return '사진 ' + (h + i) + '장을 읽지 못했어요 · HEIC은 스크린샷이나 JPEG로 시도해 주세요';
+    return '사진을 읽지 못했어요 · 다른 파일로 다시 시도해 주세요';
+  };
+
   /* ── 부팅 ── */
   CK.boot = function () {
     /* 서비스워커 (오프라인 캐시) */
     try {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=' + 'v21a').catch(function () {});
+          navigator.serviceWorker.register('sw.js?v=' + 'v21b').catch(function () {});
         });
       }
     } catch (e) {}
