@@ -1,0 +1,233 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01",
+ "note": "원클릭 업무 숏컷 — 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order. 개인 핀은 브라우저 hub.pins.v1.",
+ "shortcuts": [
+  {
+   "id": "byd-crm",
+   "label": "BYD CRM",
+   "group": "work",
+   "href": "https://crm.bydauto.kr/02/02/01/list.asp",
+   "icon": "B",
+   "pinned": true,
+   "order": 10
+  },
+  {
+   "id": "groupware",
+   "label": "그룹웨어",
+   "group": "work",
+   "href": "https://gw.samchully.co.kr/ekp/main/home/homGwMain",
+   "icon": "G",
+   "pinned": true,
+   "order": 20
+  },
+  {
+   "id": "blog-write",
+   "label": "블로그 글쓰기",
+   "group": "channel",
+   "href": "https://m.blog.naver.com/PostWriteForm.naver?blogId=danieljeon-",
+   "icon": "N",
+   "pinned": true,
+   "order": 30,
+   "badge": "blog"
+  },
+  {
+   "id": "songdo-shift",
+   "label": "송도 근무표",
+   "group": "work",
+   "href": "https://docs.google.com/spreadsheets/d/14fGOAY24hU5AZFjGfikmE2MIU6savF2giUlQDwbfpPQ/edit?gid=1675400641",
+   "icon": "근",
+   "pinned": true,
+   "order": 40
+  },
+  {
+   "id": "autocrm",
+   "label": "AutoCRM 재고",
+   "group": "work",
+   "href": "https://crm.samchullyev.co.kr/byd/sm/rm/smrm06.do",
+   "icon": "A",
+   "pinned": true,
+   "order": 50
+  },
+  {
+   "id": "yt-bmw",
+   "label": "YT @bmwminiguide",
+   "group": "channel",
+   "href": "https://studio.youtube.com/channel/UCGPyj3GkCXX0FtLnPBxzfQw",
+   "icon": "Y",
+   "pinned": true,
+   "order": 60
+  },
+  {
+   "id": "yt-softhour",
+   "label": "YT @softhourfm",
+   "group": "channel",
+   "href": "https://studio.youtube.com/channel/UCMPRt2WA-8WA9cAkIl3hWKg",
+   "icon": "Y",
+   "pinned": false,
+   "order": 70
+  },
+  {
+   "id": "yt-abide",
+   "label": "YT @abidehour (공개)",
+   "group": "channel",
+   "href": "https://www.youtube.com/@abidehour",
+   "icon": "Y",
+   "pinned": false,
+   "order": 80
+  },
+  {
+   "id": "yt-lifehour",
+   "label": "YT @lifehour (공개)",
+   "group": "channel",
+   "href": "https://www.youtube.com/@lifehour",
+   "icon": "Y",
+   "pinned": false,
+   "order": 90
+  },
+  {
+   "id": "yt-danilj",
+   "label": "YT @danilj.studio (공개)",
+   "group": "channel",
+   "href": "https://www.youtube.com/@danilj.studio",
+   "icon": "Y",
+   "pinned": false,
+   "order": 100
+  },
+  {
+   "id": "ig-bmw",
+   "label": "IG @bmwmini.guide",
+   "group": "channel",
+   "href": "https://www.instagram.com/bmwmini.guide/",
+   "icon": "I",
+   "pinned": false,
+   "order": 110
+  },
+  {
+   "id": "ig-softhour",
+   "label": "IG @softhourfm",
+   "group": "channel",
+   "href": "https://www.instagram.com/softhourfm/",
+   "icon": "I",
+   "pinned": false,
+   "order": 120
+  },
+  {
+   "id": "ig-lifehour",
+   "label": "IG @lifehour.mag",
+   "group": "channel",
+   "href": "https://www.instagram.com/lifehour.mag/",
+   "icon": "I",
+   "pinned": false,
+   "order": 130
+  },
+  {
+   "id": "bps-desk",
+   "label": "인천 BPS 데스크",
+   "group": "bps",
+   "href": "../bps-tools/",
+   "icon": "D",
+   "pinned": false,
+   "order": 150
+  },
+  {
+   "id": "bps-exec",
+   "label": "BPS 운영",
+   "group": "bps",
+   "href": "../bps-exec/",
+   "icon": "O",
+   "pinned": false,
+   "order": 160
+  },
+  {
+   "id": "bps-new",
+   "label": "신차직원용",
+   "group": "bps",
+   "href": "../bps/new/",
+   "icon": "신",
+   "pinned": false,
+   "order": 170
+  },
+  {
+   "id": "songdo-exec",
+   "label": "송도 운영",
+   "group": "bps",
+   "href": "../bps/new-exec/",
+   "icon": "S",
+   "pinned": false,
+   "order": 180
+  },
+  {
+   "id": "suno",
+   "label": "Suno Studio",
+   "group": "tools",
+   "href": "https://suno.com/",
+   "icon": "S",
+   "pinned": false,
+   "order": 190
+  },
+  {
+   "id": "elevenlabs",
+   "label": "ElevenLabs",
+   "group": "tools",
+   "href": "https://elevenlabs.io/app/",
+   "icon": "E",
+   "pinned": false,
+   "order": 200
+  },
+  {
+   "id": "anthropic",
+   "label": "Anthropic Console",
+   "group": "tools",
+   "href": "https://platform.claude.com/",
+   "icon": "A",
+   "pinned": false,
+   "order": 210
+  },
+  {
+   "id": "supabase",
+   "label": "Supabase",
+   "group": "tools",
+   "href": "https://supabase.com/dashboard/project/biafggoqmogxfqnveouw",
+   "icon": "S",
+   "pinned": false,
+   "order": 220
+  },
+  {
+   "id": "github",
+   "label": "GitHub",
+   "group": "tools",
+   "href": "https://github.com/danieljeon85-hash",
+   "icon": "G",
+   "pinned": false,
+   "order": 230
+  },
+  {
+   "id": "kmong",
+   "label": "크몽",
+   "group": "tools",
+   "href": "https://www.kmong.com/",
+   "icon": "크",
+   "pinned": false,
+   "order": 240
+  },
+  {
+   "id": "objist",
+   "label": "OBJIST",
+   "group": "tools",
+   "href": "https://danieljeon85-hash.github.io/objist/",
+   "icon": "O",
+   "pinned": false,
+   "order": 250
+  },
+  {
+   "id": "worship",
+   "label": "찬양 콘티",
+   "group": "tools",
+   "href": "../worship/",
+   "icon": "찬",
+   "pinned": false,
+   "order": 260
+  }
+ ]
+}

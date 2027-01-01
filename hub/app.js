@@ -1,32 +1,34 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (2027-01-01 · MVP 1단계)
-   · 공개 정적 시드(tasks.json) + localStorage = 로그인 없이 바로 동작
-   · 로그인(이메일 매직링크 → Supabase bps-incheon-free)하면 hub_* 4테이블과 동기화
-     (hub_tasks · hub_done · hub_proposals · hub_public_summary — 소유자 RLS)
+   DaniL.J · 단 12:3 — app.js  (v2 · 2027-01-01)
+   · 비로그인 = 매직링크 로그인 게이트만 (정적 파일에 개인 데이터 없음)
+   · 로그인 후 Supabase bps-incheon-free 의 hub_tasks · hub_done · hub_proposals ·
+     hub_public_summary (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
    · 브라우저에는 anon 공개 키만 사용 (service_role · ANTHROPIC_API_KEY 없음)
    · 고객 실명·전화번호·계약 금액·개인 잔고는 어디에도 저장하지 않습니다.
    ════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
-  /* ── Supabase 연결 정보 (work/bps-supabase/README.md · bps-tools/cloud.js 와 동일) ── */
   var CFG = {
     url: 'https://biafggoqmogxfqnveouw.supabase.co',
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpYWZnZ29xbW9neGZxbnZlb3V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTUyNzgsImV4cCI6MjExNDIzMTI3OH0.Ejhmw_b1On9X0d5FggaELLVfithHuv3xs9AqLODQEg8',
     project: 'bps-incheon-free',
     projectRef: 'biafggoqmogxfqnveouw',
-    seed: './tasks.json',
+    shortcuts: './shortcuts.json',
     sqlFile: './001_hub_tables_rls.sql'
   };
 
   var LS = {
-    tasksCache: 'hub.tasks.v1', done: 'hub.done.v1', proposals: 'hub.proposals.v1', summary: 'hub.summary.v1',
-    session: 'hub.session.v1', ai: 'hub.ai.v1', ui: 'hub.ui.v1', dirty: 'hub.dirty.v1', seedAt: 'hub.seedAt.v1', email: 'hub.email.v1'
+    session: 'hub.session.v1', ai: 'hub.ai.v1', ui: 'hub.ui.v1', dirty: 'hub.dirty.v1', email: 'hub.email.v1',
+    cache: 'hub.cache.v1', pins: 'hub.pins.v1', dockGroup: 'hub.dock.group', dockOpen: 'hub.dock.open',
+    report: 'hub.report.v1'
   };
 
   var DOMAIN_LABEL = { work: '업무', content: '콘텐츠', project: '프로젝트', life: '생활' };
   var CADENCE_LABEL = { once: '1회', daily: '매일', weekly: '매주', monthly: '매월' };
   var STATUS_LABEL = { pending: '승인 대기', approved: '승인됨', hold: '보류', rejected: '거절' };
+  var TAB_LABEL = { today: '오늘', work: '업무', content: '콘텐츠', project: '프로젝트', proposal: '제안' };
+  var GROUP_IDS = ['work', 'channel', 'bps', 'tools'];
   var AI_NAMES = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', claude: 'Claude' };
   var AI_URL = {
     chatgpt: function (q) { return 'https://chatgpt.com/?q=' + encodeURIComponent(q); },
@@ -34,27 +36,20 @@
     gemini: function () { return 'https://gemini.google.com/app'; },
     claude: function (q) { return 'https://claude.ai/new?q=' + encodeURIComponent(q); }
   };
-  var LEADS = {
-    today: '밀린 일 → 오늘 → 이번 주 순서. 체크하면 바로 저장됩니다.',
-    work: '회사 업무 · 일정 — 기한이 지나면 자동으로 밀린 일로 올라옵니다.',
-    content: '채널 · 블로그 — 원고, 예약 공개, 계정 설정.',
-    project: '빌드업 프로젝트의 단계와 다음 마일스톤.',
-    proposal: '피클 · Claude 개선 제안 — 효과와 비용을 보고 승인 · 보류 · 거절.'
-  };
 
-  /* ── 상태 ── */
-  var seedTasks = [], seedProposals = [], seedUpdatedAt = '', seedLoaded = false;
-  var serverTasks = [];
-  var tasks = [];
-  var doneMap = {};        /* 'taskId|occ' → {task_id, occurrence_key, done_at, note} */
-  var proposals = [];
-  var summaryMap = {};     /* key → {key, summary, source, updated_at} */
-  var session = null;
-  var ui = { tab: 'today', period: 'd' };
+  /* 회사 보고 복사 — 엄격 필터: domain==='work' 중에서도 아래 단어가 제목에 있으면 제외 */
+  var REPORT_EXCLUDE = /(BPS|비피에스|클립코|clipko|OBJIST|objist|Belongs|belongs|Calm|calm little|유튜브|YouTube|\bYT\b|블로그|인스타|찬양|예배|당직|교회|신앙|성경|부업|크몽|Suno|ElevenLabs|사업|프로젝트|이직|면접|입사|퇴사|연봉|헤드헌|개인)/i;
+
+  /* ── 상태 ─────────────────────────────────────────────────────────── */
+  var tasks = [], proposals = [], doneMap = {}, summaryMap = {}, session = null;
+  var ui = { tab: 'today', period: 'd', weekOpen: false, doneOpen: false, upMore: false };
   var ai = { q: '', answers: { chatgpt: '', perplexity: '', gemini: '', claude: '' }, src: 'chatgpt' };
+  var dock = { all: [], loaded: false, group: 'work', more: false, ytOpen: false, sheetGroup: 'work', pinIds: null };
+  var report = null;
   var dirty = { done: {}, prop: {} };
-  var sync = { state: 'local', error: '', lastSync: null, busy: false };
-  var syncTimer = null, toastTimer = null;
+  var sync = { state: 'signedout', error: '', lastSync: null, busy: false };
+  var syncTimer = null, toastTimer = null, clockTimer = null;
+  var sheetMsg = { text: '', cls: '' };
 
   /* ── 작은 도구 ─────────────────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
@@ -66,11 +61,12 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function isDesktop() { try { return window.matchMedia('(min-width: 1080px)').matches; } catch (e) { return false; } }
   function toast(msg) {
     var el = $('toast'); if (!el) return;
+    var host = document.querySelector('dialog[open]') || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
     el.textContent = msg; el.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2300);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2400);
   }
 
   /* ── 날짜 (모두 Asia/Seoul 기준 · YYYY-MM-DD 문자열) ────────────────── */
@@ -87,8 +83,9 @@
   function monthEndOf(s) { var p = s.split('-'); var last = new Date(Date.UTC(+p[0], +p[1], 0)).getUTCDate(); return p[0] + '-' + p[1] + '-' + ('0' + last).slice(-2); }
   function fmtMD(s) { var p = String(s).split('-'); return (+p[1]) + '/' + (+p[2]); }
   function fmtWD(s) { return ['일', '월', '화', '수', '목', '금', '토'][dow(s)]; }
-  function kstHM(iso) { try { return _hFmt.format(new Date(iso)); } catch (e) { return ''; } }
-  function fmtDateTime(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; return fmtMD(kstDate(d)) + ' ' + kstHM(iso); }
+  function kstHM(d) { try { return _hFmt.format(d instanceof Date ? d : new Date(d)); } catch (e) { return ''; } }
+  function fmtDateTime(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; return fmtMD(kstDate(d)) + ' ' + kstHM(d); }
+  function kstHour() { return Number(kstHM(new Date()).slice(0, 2)); }
 
   /* ── 반복 회차 키 ──────────────────────────────────────────────────── */
   function occKey(tk, t) {
@@ -101,14 +98,14 @@
   function isDone(tk, t) { return !!doneMap[dKey(tk.id, occKey(tk, t))]; }
   function effDue(tk, t) { return tk.cadence === 'once' ? (tk.due || null) : t; }
 
-  /* ── 시드 · 병합 ───────────────────────────────────────────────────── */
+  /* ── 서버 행 ↔ 앱 객체 ─────────────────────────────────────────────── */
   function normTask(x) {
     return {
       id: String(x.id), kind: x.kind || 'task', title: String(x.title || ''), domain: x.domain || 'work',
       cadence: x.cadence || 'once', due: x.due || null, time: x.time || null, status: x.status || 'active',
       priority: Number(x.priority || 2), action: x.action || { type: 'none' }, guide: x.guide || '',
-      link: x.link || '', evidence: x.evidence || {}, source: x.source || 'seed',
-      sensitivity: x.sensitivity || 'public', sort: Number(x.sort || 100)
+      link: x.link || '', evidence: x.evidence || {}, source: x.source || 'pickle',
+      sensitivity: x.sensitivity || 'private', sort: Number(x.sort || 100)
     };
   }
   function rowToTask(r) {
@@ -119,15 +116,6 @@
       source: r.source || 'pickle', sensitivity: r.sensitivity || 'private', sort: r.sort_order
     });
   }
-  function taskToRow(tk, uid) {
-    return {
-      owner_id: uid, id: tk.id, kind: tk.kind || 'task', title: tk.title, domain: tk.domain || 'work',
-      cadence: tk.cadence || 'once', due_date: tk.due || null, due_time: tk.time || null,
-      status: tk.status || 'active', priority: tk.priority || 2, action: tk.action || { type: 'none' },
-      guide: tk.guide || null, link: tk.link || null, evidence: tk.evidence || {},
-      source: tk.source || 'seed', sensitivity: tk.sensitivity || 'public', sort_order: tk.sort || 100
-    };
-  }
   function rowToProp(r) {
     return {
       id: String(r.id), ref: r.ref || '', title: r.title, area: r.area || '', body: r.body || '',
@@ -135,22 +123,9 @@
       decision_note: r.decision_note || '', decided_at: r.decided_at || null, source: r.source || 'pickle'
     };
   }
+  function applyServerTasks(rows) { tasks = rows.map(rowToTask).filter(function (x) { return x.status !== 'archived'; }); }
 
-  function mergeTasks() {
-    var out = seedTasks.map(clone);
-    var idx = {};
-    out.forEach(function (x) { idx[x.id] = x; });
-    serverTasks.forEach(function (st) {
-      if (idx[st.id]) {                       /* 공개 시드가 정본 · 서버의 보관(status)만 반영 */
-        if (st.status && st.status !== 'active') idx[st.id].status = st.status;
-        return;
-      }
-      out.push(st);                           /* 비공개 · 추가 항목은 서버에만 존재 */
-    });
-    tasks = out.filter(function (x) { return x.status !== 'archived'; });
-  }
-
-  /* ── 복사 (서식 텍스트/HTML + 평문 폴백) ───────────────────────────── */
+  /* ── 클립보드 ─────────────────────────────────────────────────────── */
   function legacyCopy(text, html) {
     try {
       var holder = document.createElement('div');
@@ -165,6 +140,24 @@
       return ok;
     } catch (e) { return false; }
   }
+  function legacyCopyPlain(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    text = String(text || '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopyPlain(text); });
+    }
+    return Promise.resolve(legacyCopyPlain(text));
+  }
   function copyRich(text, html) {
     text = String(text || '');
     if (navigator.clipboard && window.ClipboardItem) {
@@ -178,7 +171,7 @@
     return Promise.resolve(legacyCopy(text, html));
   }
 
-  /* ── 인증 (이메일 매직링크 · bps-tools cloud.js 와 같은 방식) ──────── */
+  /* ── 인증 (이메일 매직링크) ────────────────────────────────────────── */
   function b64jwt(token) {
     try {
       var part = String(token || '').split('.')[1]; if (!part) return null;
@@ -200,7 +193,7 @@
       p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
     });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    if (p.error_description || p.error || p.error_code) return { error: p.error_description || p.error_code || p.error || '로그인 링크가 만료됐어요' };
+    if (p.error_description || p.error || p.error_code) return { error: '로그인 링크가 만료됐어요. 다시 보내 주세요.' };
     if (!p.access_token) return null;
     var c = b64jwt(p.access_token) || {};
     saveSession({
@@ -267,10 +260,29 @@
         if (res.ok) return { ok: true };
         var msg = (j && (j.msg || j.message || j.error_description || j.error)) || ('오류 ' + res.status);
         if (res.status === 429) msg = '잠시 후 다시 시도해 주세요 (메일 발송 한도).';
-        if (res.status === 422) msg = '지금은 이 주소로 로그인 링크를 보낼 수 없어요. (' + msg + ')';
+        else if (res.status === 422) msg = '지금은 이 주소로 로그인 링크를 보낼 수 없어요. (' + msg + ')';
         return { ok: false, status: res.status, message: msg };
       });
     }).catch(function () { return { ok: false, message: '네트워크 오류 — 연결을 확인해 주세요.' }; });
+  }
+
+  /* ── 캐시 (로그인 상태에서만 읽는다 · 로그아웃/만료 시 삭제) ───────── */
+  function cacheSave() {
+    if (!isLoggedIn()) return;
+    lsSet(LS.cache, { at: Date.now(), tasks: tasks, done: doneMap, proposals: proposals, summary: summaryMap });
+  }
+  function loadCache() {
+    var c = lsGet(LS.cache, null); if (!c || !Array.isArray(c.tasks)) return false;
+    tasks = c.tasks.map(normTask);
+    doneMap = c.done || {};
+    proposals = Array.isArray(c.proposals) ? c.proposals : [];
+    summaryMap = c.summary || {};
+    return true;
+  }
+  function clearData() {
+    tasks = []; proposals = []; doneMap = {}; summaryMap = {};
+    lsSet(LS.cache, null); lsSet(LS.dirty, null);
+    dirty = { done: {}, prop: {} };
   }
 
   /* ── 동기화 ────────────────────────────────────────────────────────── */
@@ -313,7 +325,7 @@
   }
 
   async function fullSync() {
-    if (!isLoggedIn()) { sync.state = 'local'; paintSync(); return false; }
+    if (!isLoggedIn()) return false;
     if (sync.busy) return false;
     sync.busy = true; sync.state = 'syncing'; sync.error = ''; paintSync();
     try {
@@ -325,62 +337,51 @@
       } catch (err) {
         sync.busy = false;
         if (isMissingTable(err)) { sync.state = 'needs_sql'; sync.error = 'hub_* 테이블이 아직 없습니다.'; }
-        else if (err.status === 401 || err.status === 403) { sync.state = 'error'; sync.error = '로그인이 만료됐어요. 다시 로그인해 주세요.'; }
+        else if (err.status === 401 || err.status === 403) { expireSession(); return false; }
         else { sync.state = 'error'; sync.error = err.message || '동기화 오류'; }
         paintSync(); renderSheet();
         return false;
-      }
-
-      /* 첫 로그인: 서버가 비어 있으면 공개 시드(할 일 · 제안)를 hub_* 로 올립니다 */
-      if (!srvTasks.length && seedTasks.length) {
-        await api('/rest/v1/hub_tasks?on_conflict=owner_id,id', {
-          method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: seedTasks.map(function (t) { return taskToRow(t, uid); })
-        });
-        srvTasks = await api('/rest/v1/hub_tasks?select=*&order=sort_order.asc');
-      }
-      var srvProps = await api('/rest/v1/hub_proposals?select=*&order=id.asc');
-      if (!srvProps.length && seedProposals.length) {
-        await api('/rest/v1/hub_proposals?on_conflict=owner_id,id', {
-          method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: seedProposals.map(function (p) {
-            return { owner_id: uid, id: p.id, ref: p.ref || null, title: p.title, area: p.area || null, body: p.body || null,
-              benefit: p.benefit || null, cost: p.cost || null, status: p.status || 'pending', source: p.source || 'seed' };
-          })
-        });
-        srvProps = await api('/rest/v1/hub_proposals?select=*&order=id.asc');
       }
 
       /* 로그인 전 · 오프라인에 쌓인 완료 체크 / 제안 결정을 먼저 올립니다 */
       await flushDirty(uid);
 
       var srvDone = await api('/rest/v1/hub_done?select=*&order=done_at.desc');
-      srvProps = await api('/rest/v1/hub_proposals?select=*&order=id.asc');
+      var srvProps = await api('/rest/v1/hub_proposals?select=*&order=id.asc');
       var srvSummary = await api('/rest/v1/hub_public_summary?select=*');
 
-      serverTasks = srvTasks.map(rowToTask); mergeTasks();
+      applyServerTasks(srvTasks);
 
       var dm = {};
       srvDone.forEach(function (r) { dm[dKey(r.task_id, r.occurrence_key)] = { task_id: r.task_id, occurrence_key: r.occurrence_key, done_at: r.done_at, note: r.note || '' }; });
-      doneMap = dm; lsSet(LS.done, doneMap);
+      doneMap = dm;
 
-      proposals = srvProps.map(rowToProp); lsSet(LS.proposals, proposals);
-
+      proposals = srvProps.map(rowToProp);
       var sm = {};
       srvSummary.forEach(function (r) { sm[r.key] = { key: r.key, summary: r.summary || {}, source: r.source || '', updated_at: r.updated_at || null }; });
-      summaryMap = sm; lsSet(LS.summary, summaryMap);
+      summaryMap = sm;
 
       sync.state = 'synced'; sync.error = ''; sync.lastSync = new Date().toISOString();
       sync.busy = false;
       sheetMsg = { text: '', cls: '' };
+      cacheSave();
       paintAll(); renderSheet();
       return true;
     } catch (err) {
-      sync.busy = false; sync.state = 'error'; sync.error = (err && err.message) || '동기화 오류';
+      sync.busy = false;
+      if (err && (err.status === 401 || err.status === 403)) { expireSession(); return false; }
+      sync.state = 'error'; sync.error = (err && err.message) || '동기화 오류';
       sheetMsg = { text: '', cls: '' };
       paintSync(); renderSheet();
       return false;
     }
+  }
+
+  function expireSession() {
+    saveSession(null);
+    clearData();
+    sync.busy = false; sync.state = 'signedout'; sync.error = ''; sync.lastSync = null;
+    showGate('로그인이 만료됐어요. 다시 로그인해 주세요.', 'err');
   }
 
   function signOut() {
@@ -388,254 +389,324 @@
       try { fetch(CFG.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.anonKey, Authorization: 'Bearer ' + session.accessToken } }).catch(function () {}); } catch (e) {}
     }
     saveSession(null);
-    dirty = { done: {}, prop: {} }; lsSet(LS.dirty, dirty);
-    serverTasks = []; summaryMap = {}; lsSet(LS.summary, null);
-    mergeTasks();
-    sync.state = 'local'; sync.error = ''; sync.lastSync = null;
-    paintAll(); renderSheet();
-    toast('로그아웃했어요. 이 기기 로컬 모드로 계속 동작합니다.');
+    clearData();
+    sync.state = 'signedout'; sync.error = ''; sync.lastSync = null;
+    closeSheet();
+    showGate('로그아웃했어요.', 'ok');
   }
 
-  /* ── 완료 체크 · 되돌리기 ──────────────────────────────────────────── */
-  function findTask(id) { for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) return tasks[i]; return null; }
-
-  function setDone(id, want) {
-    var tk = findTask(id); if (!tk) return;
-    var t = today(), occ = occKey(tk, t), k = dKey(id, occ);
-    if (want) {
-      doneMap[k] = { task_id: id, occurrence_key: occ, done_at: new Date().toISOString(), note: '' };
-      dirty.done[k] = 'set';
-    } else {
-      delete doneMap[k];
-      dirty.done[k] = 'del';
-    }
-    lsSet(LS.done, doneMap); lsSet(LS.dirty, dirty);
+  /* ── 게이트 / 앱 전환 ─────────────────────────────────────────────── */
+  function gateMsg(text, cls) {
+    var el = $('gateMsg'); if (!el) return;
+    el.textContent = text || ''; el.className = 'gate-msg' + (cls ? ' ' + cls : '');
+  }
+  function showGate(msg, cls) {
+    $('app').hidden = true; $('gate').hidden = false;
+    document.body.classList.add('gated');
+    var em = lsGet(LS.email, '') || '';
+    if ($('gateEmail') && !$('gateEmail').value) $('gateEmail').value = em;
+    gateMsg(msg || '', cls || '');
+  }
+  function enterApp(freshLogin) {
+    $('gate').hidden = true; $('app').hidden = false;
+    document.body.classList.remove('gated');
+    if (sync.state === 'signedout') sync.state = 'syncing';
+    paintClock();
+    paintChrome();
+    loadCache();
     paintAll();
-    if (isLoggedIn()) scheduleSync();
-    toast(want ? '완료 — 저장했어요' + (isLoggedIn() ? ' · 동기화 중' : '') : '되돌렸어요');
-  }
-
-  function decideProposal(id, status) {
-    var p = null;
-    for (var i = 0; i < proposals.length; i++) if (proposals[i].id === id) p = proposals[i];
-    if (!p) return;
-    p.status = status;
-    p.decided_at = status === 'pending' ? null : new Date().toISOString();
-    lsSet(LS.proposals, proposals);
-    if (isLoggedIn()) { dirty.prop[id] = true; lsSet(LS.dirty, dirty); scheduleSync(); }
-    paintAll();
-    toast(status === 'pending' ? '다시 검토로 되돌렸어요' : STATUS_LABEL[status] + ' — 저장했어요' + (isLoggedIn() ? ' · 동기화 중' : ''));
-  }
-
-  /* ── 요약 4칸 ──────────────────────────────────────────────────────── */
-  function counts() {
-    var t = today();
-    var pool = tasks.filter(function (x) { return x.kind === 'task'; });
-    var pending = pool.filter(function (x) { return !isDone(x, t); });
-    var overdue = pending.filter(function (x) { return x.cadence === 'once' && x.due && x.due < t; });
-    var todayL = pending.filter(function (x) { return effDue(x, t) === t && !(x.cadence === 'once' && x.due && x.due < t); });
-    return { pool: pool, pending: pending, overdue: overdue, today: todayL };
-  }
-
-  function paintSummary() {
-    var c = counts(), t = today();
-    var domCount = {};
-    c.today.forEach(function (x) { domCount[x.domain] = (domCount[x.domain] || 0) + 1; });
-    var domStr = Object.keys(domCount).map(function (d) { return (DOMAIN_LABEL[d] || d) + ' ' + domCount[d]; }).join(' · ');
-
-    $('numToday').textContent = String(c.today.length);
-    $('subToday').textContent = c.today.length ? domStr : '오늘 몫은 다 했어요';
-    $('statToday').setAttribute('data-tone', c.today.length ? 'active' : 'calm');
-
-    $('numOverdue').textContent = String(c.overdue.length);
-    if (c.overdue.length) {
-      var oldest = c.overdue.slice().sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); })[0];
-      $('subOverdue').textContent = diffDays(t, oldest.due) + '일 밀림 · ' + oldest.title;
-      $('statOverdue').setAttribute('data-tone', 'alert');
-    } else {
-      $('subOverdue').textContent = '밀린 일 없음';
-      $('statOverdue').setAttribute('data-tone', 'calm');
-    }
-
-    var pend = proposals.filter(function (p) { return p.status === 'pending'; }).length;
-    $('numPending').textContent = String(pend);
-    $('subPending').textContent = pend ? '제안 ' + pend + '건 검토' : '검토할 제안 없음';
-    $('statPending').setAttribute('data-tone', pend ? 'active' : 'calm');
-
-    var crm = summaryMap && summaryMap.crm;
-    var num = $('numCustomers'), sub = $('subCustomers'), tone = 'calm';
-    if (crm && crm.updated_at) {
-      var s = crm.summary || {};
-      if (s.status === 'failed') { num.textContent = '!'; sub.textContent = 'CRM 점검 실패 · 확인 필요'; tone = 'alert'; }
-      else {
-        var w = Number(typeof s.waiting === 'number' ? s.waiting : ((s.followups || 0) + (s.new || 0)));
-        num.textContent = String(w);
-        sub.textContent = '마지막 갱신 ' + fmtDateTime(crm.updated_at);
-        tone = w > 0 ? 'active' : 'calm';
-      }
-    } else { num.textContent = '–'; sub.textContent = 'CRM 적재 전 (2단계)'; }
-    num.classList.toggle('is-empty', num.textContent === '–');
-    $('statCustomers').setAttribute('data-tone', tone);
-  }
-
-  function paintTabs() {
-    var c = counts();
-    var tabBtn = document.querySelectorAll('#tabs .tab');
-    var cur = ui.tab === 'ai' && isDesktop() ? '' : ui.tab;
-    for (var i = 0; i < tabBtn.length; i++) tabBtn[i].classList.toggle('on', tabBtn[i].getAttribute('data-tab') === cur);
-    var counts_ = {
-      today: c.overdue.length + c.today.length,
-      work: c.pending.filter(function (x) { return x.domain === 'work'; }).length,
-      content: c.pending.filter(function (x) { return x.domain === 'content'; }).length,
-      project: tasks.filter(function (x) { return x.kind === 'project'; }).length,
-      proposal: proposals.filter(function (p) { return p.status === 'pending'; }).length
-    };
-    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
-      var k = el.getAttribute('data-count'); var v = counts_[k] || 0;
-      el.textContent = (k === 'project' || v > 0) ? String(v) : '';
+    loadShortcuts();
+    fullSync().then(function (ok) {
+      if (freshLogin && ok) toast('로그인 완료 — ' + (session.email || '') + ' 동기화됐어요');
+      else if (!ok && sync.state === 'synced') paintAll();
     });
   }
 
-  function paintSync() {
-    var st = sync.state;
-    var text = st === 'synced' ? '동기화됨' : st === 'syncing' ? '동기화 중…' : st === 'needs_sql' ? '서버 준비 전' : st === 'error' ? '동기화 오류' : '로컬 모드';
-    var btn = $('syncBtn'), lbl = $('syncLabel'), foot = $('footSync');
-    if (btn) btn.setAttribute('data-state', st);
-    if (lbl) lbl.textContent = text;
-    if (foot) foot.textContent = text;
-    var crm = summaryMap && summaryMap.crm, fc = $('footCrm');
-    if (fc) fc.textContent = (crm && crm.updated_at) ? fmtDateTime(crm.updated_at) + (crm.summary && crm.summary.status === 'failed' ? ' · 실패' : '') : '아직 없음';
-    var fs = $('footSeed'); if (fs) fs.textContent = seedUpdatedAt ? fmtDateTime(seedUpdatedAt) : '–';
+  /* ── 우선순위 (날짜 기반 levelOf — 스트립·섹션·탭 숫자가 모두 이 값을 씁니다) ── */
+  function isLate(tk, t) { return tk.cadence === 'once' && !!tk.due && tk.due < t; }
+  function levelOf(tk, t) {
+    if (tk.cadence !== 'once') return 'p1';
+    if (!tk.due) return 'p1';
+    var d = diffDays(tk.due, t);
+    if (d <= 0) return 'p0';
+    if (d === 1) return 'p1';
+    if (d === 2 && Number(tk.priority || 2) === 1) return 'p1';
+    if (d <= 7) return 'p2';
+    return 'later';
+  }
+  function byDuePriority(t, list) {
+    return list.slice().sort(function (a, b) {
+      var da = effDue(a, t) || '9999', db = effDue(b, t) || '9999';
+      return String(da).localeCompare(String(db)) || (a.priority || 2) - (b.priority || 2) || (a.sort || 100) - (b.sort || 100);
+    });
+  }
+  function sortP0(t, list) {
+    return list.slice().sort(function (a, b) {
+      var la = isLate(a, t) ? 0 : 1, lb = isLate(b, t) ? 0 : 1;
+      if (la !== lb) return la - lb;
+      return String(a.due || '9999').localeCompare(String(b.due || '9999')) || (a.priority || 2) - (b.priority || 2) || (a.sort || 100) - (b.sort || 100);
+    });
   }
 
-  /* ── 카드 조각 ─────────────────────────────────────────────────────── */
-  function byPriority(a, b) {
-    return (a.priority || 2) - (b.priority || 2) || String(a.due || '9999').localeCompare(String(b.due || '9999')) || (a.sort || 100) - (b.sort || 100);
-  }
-  function byDue(a, b) {
-    return String(a.due || '9999').localeCompare(String(b.due || '9999')) || byPriority(a, b);
+  function todayScope(t) {
+    var pool = tasks.filter(function (x) { return x.kind === 'task'; });
+    var out = { p0: [], p1: [], p2: [], later: [], doneToday: [], total: 0, done: 0 };
+    pool.forEach(function (tk) {
+      var lv = levelOf(tk, t), dn = isDone(tk, t);
+      if (lv === 'p0' || lv === 'p1') { out.total++; if (dn) out.done++; }
+      if (dn) { out.doneToday.push(tk); return; }
+      if (lv === 'p0') out.p0.push(tk);
+      else if (lv === 'p1') out.p1.push(tk);
+      else if (lv === 'p2') out.p2.push(tk);
+      else out.later.push(tk);
+    });
+    out.p0 = sortP0(t, out.p0);
+    out.p1 = out.p1.slice().sort(function (a, b) {
+      var oa = a.cadence === 'once' ? 0 : 1, ob = b.cadence === 'once' ? 0 : 1;
+      if (oa !== ob) return oa - ob;
+      var da = effDue(a, t) || '9999', db = effDue(b, t) || '9999';
+      return String(da).localeCompare(String(db)) || (a.priority || 2) - (b.priority || 2) || (a.sort || 100) - (b.sort || 100);
+    });
+    out.p2 = byDuePriority(t, out.p2);
+    out.later = byDuePriority(t, out.later);
+    out.doneToday = byDuePriority(t, out.doneToday);
+    return out;
   }
 
-  function dueBadge(tk, t) {
-    if (tk.cadence !== 'once') return '<span class="due today">' + esc(CADENCE_LABEL[tk.cadence] || '반복') + '</span>';
-    if (!tk.due) return '';
-    if (tk.due < t) return '<span class="due overdue">' + diffDays(t, tk.due) + '일 밀림</span>';
-    if (tk.due === t) return '<span class="due today">오늘' + (tk.time ? ' ' + esc(tk.time) : '') + '</span>';
-    return '<span class="due">' + esc(fmtMD(tk.due)) + (tk.time ? ' ' + esc(tk.time) : '') + '</span>';
+  function navCounts() {
+    var t = today(), sc = todayScope(t);
+    var pend = tasks.filter(function (x) { return x.kind === 'task' && !isDone(x, t); });
+    return {
+      today: sc.total - sc.done,
+      work: pend.filter(function (x) { return x.domain === 'work'; }).length,
+      content: pend.filter(function (x) { return x.domain === 'content'; }).length,
+      project: tasks.filter(function (x) { return x.kind === 'project'; }).length,
+      proposal: proposals.filter(function (p) { return p.status === 'pending'; }).length
+    };
+  }
+
+  /* ── 브리핑 스트립 ─────────────────────────────────────────────────── */
+  function briefModel(t) {
+    var sc = todayScope(t);
+    var remain = sc.total - sc.done;
+    var late = sc.p0.filter(function (x) { return isLate(x, t); });
+    var p0Today = sc.p0.filter(function (x) { return !isLate(x, t); });
+    var nextP1 = sc.p1.filter(function (x) { return x.cadence === 'once'; })[0] || sc.p1[0];
+    var nextUp = sc.p2[0] || sc.later[0];
+    var m = { state: 'today', b1: '', b2: '', done: sc.done, total: sc.total, remain: remain };
+    if (late.length) {
+      var oldest = late.slice().sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); })[0];
+      m.state = 'late';
+      m.b1 = '밀린 일 ' + late.length + '건부터 끝내세요';
+      m.b2 = '가장 오래됨: ' + oldest.title + ' · D+' + diffDays(t, oldest.due);
+    } else if (p0Today.length) {
+      m.state = 'today';
+      m.b1 = '오늘 꼭 ' + p0Today.length + '건 · 먼저 ' + p0Today[0].title;
+      if (nextP1) m.b2 = (nextP1.cadence === 'once' && diffDays(nextP1.due, t) === 1 ? '내일까지: ' : '다음: ') + nextP1.title;
+      else m.b2 = '남은 루틴 ' + sc.p1.length + '건';
+    } else if (remain > 0 && kstHour() >= 18) {
+      m.state = 'routine';
+      m.b1 = '자기 전 ' + remain + '건 남았어요';
+      m.b2 = '먼저: ' + (sc.p1[0] ? sc.p1[0].title : '');
+    } else if (remain > 0) {
+      m.state = 'routine';
+      m.b1 = '마감 업무 끝. 루틴 ' + remain + '건 남음';
+      m.b2 = '다음: ' + (sc.p1[0] ? sc.p1[0].title : '');
+    } else if (sc.total > 0) {
+      m.state = 'done';
+      m.b1 = '오늘 끝 ✦';
+      m.b2 = nextUp ? '다음: ' + nextUp.title + ' · ' + fmtMD(effDue(nextUp, t) || t) : '내일 예정된 일도 없어요';
+    } else {
+      m.state = 'empty';
+      m.b1 = '오늘 예정된 할 일이 없어요';
+      m.b2 = nextUp ? '다음: ' + nextUp.title + ' · ' + fmtMD(effDue(nextUp, t) || t) : '여유로운 하루';
+    }
+    return m;
+  }
+
+  function briefHtml(t) {
+    var m = briefModel(t);
+    var pct = m.total ? Math.round(m.done / m.total * 100) : 0;
+    var count = m.total ? '<span class="brief-count" aria-label="' + m.total + '건 중 ' + m.done + '건 완료"><b>' + m.done + '</b>/' + m.total + '</span>' : '<span class="brief-count is-none" aria-hidden="true"></span>';
+    return '<section class="brief" data-state="' + m.state + '" aria-live="polite">' +
+      '<span class="brief-dot" aria-hidden="true"></span>' +
+      '<div class="brief-body"><strong class="brief-1">' + esc(m.b1) + '</strong>' +
+      (m.b2 ? '<span class="brief-2">' + esc(m.b2) + '</span>' : '') + '</div>' +
+      count +
+      '<i class="brief-bar" aria-hidden="true" style="--done:' + pct + '%"></i></section>';
+  }
+
+  /* ── 카드 ──────────────────────────────────────────────────────────── */
+  function metaLine(tk, t) {
+    var parts = [DOMAIN_LABEL[tk.domain] || tk.domain];
+    var cad = tk.cadence !== 'once' ? (CADENCE_LABEL[tk.cadence] || tk.cadence) : '';
+    if (cad) parts.push(cad);
+    var b = tk.evidence && tk.evidence.badge;
+    if (b && !/^D[-+]\d/.test(String(b)) && String(b) !== cad) parts.push(String(b));
+    if (tk.cadence === 'once' && tk.due && diffDays(tk.due, t) === 1) parts.push('내일 마감');
+    if (tk.time) parts.push(tk.time);
+    return parts.join(' · ');
+  }
+  function dchipHtml(tk, t, none) {
+    if (none || tk.cadence !== 'once' || !tk.due) return '<span class="dchip is-none" data-v="later" aria-hidden="true">·</span>';
+    var d = diffDays(tk.due, t);
+    if (d < 0) return '<span class="dchip" data-v="late">D+' + (-d) + ' 밀림</span>';
+    if (d === 0) return '<span class="dchip" data-v="today">오늘' + (tk.time ? ' ' + esc(tk.time) : '') + '</span>';
+    if (d === 1) return '<span class="dchip" data-v="d1">D-1</span>';
+    if (d <= 7) return '<span class="dchip" data-v="later">D-' + d + ' · ' + fmtWD(tk.due) + '</span>';
+    return '<span class="dchip" data-v="later">D-' + d + '</span>';
   }
 
   function taskCard(tk, t, opts) {
     opts = opts || {};
     var occ = occKey(tk, t), rec = doneMap[dKey(tk.id, occ)], done = !!rec;
-    var over = !done && tk.cadence === 'once' && tk.due && tk.due < t;
+    var lv = levelOf(tk, t), late = isLate(tk, t);
     var id = esc(tk.id);
-    var html = '<article class="task' + (done ? ' done' : '') + (over ? ' overdue' : '') + '" data-id="' + id + '">';
+    var hasLink = !!(tk.link && (tk.action || {}).type !== 'copy');
+    var hasCopy = (tk.action || {}).type === 'copy' && !!(tk.evidence && (tk.evidence.copy_text || tk.evidence.copy_html));
+    var html = '<article class="task' + (done ? ' done' : '') + '" data-id="' + id + '" data-priority="' + lv + '" data-due="' + (late ? 'late' : (tk.due === t ? 'today' : 'later')) + '">';
     html += '<button class="check" type="button" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" aria-label="' + esc(tk.title) + ' ' + (done ? '되돌리기' : '완료') + '" data-act="toggle" data-id="' + id + '"></button>';
-    html += '<div class="task-body">';
-    html += '<div class="t-row"><h3 class="t-title">' + esc(tk.title) + '</h3>' + (done ? '' : dueBadge(tk, t)) + '</div>';
+    html += '<button class="task-main" type="button" data-act="open" data-id="' + id + '" aria-expanded="false" aria-controls="det-' + id + '">' +
+      '<span class="t-title">' + esc(tk.title) + '</span>' +
+      '<span class="t-meta">' + esc(metaLine(tk, t)) + '</span></button>';
+    html += dchipHtml(tk, t, done);
+    if (done) {
+      html += '<span class="task-go ghost" aria-hidden="true" style="visibility:hidden"></span>';
+    } else if (hasLink) {
+      html += '<a class="task-go ' + (opts.primary ? 'primary' : 'ghost') + '" href="' + esc(tk.link) + '" target="_blank" rel="noopener" aria-label="' + esc(tk.action.label || '열기') + ' — 새 탭에서 열림">열기 <span class="arr">↗</span></a>';
+    } else {
+      html += '<button class="task-go ghost" type="button" data-act="open" data-id="' + id + '" aria-label="' + esc(tk.title) + ' 상세 열기">열기 <span class="arr">↗</span></button>';
+    }
 
-    var chips = '';
-    if (opts.showDomain) chips += '<span class="chip domain">' + esc(DOMAIN_LABEL[tk.domain] || tk.domain) + '</span>';
-    if (tk.cadence !== 'once') chips += '<span class="chip recur">' + esc(CADENCE_LABEL[tk.cadence]) + '</span>';
-    if (tk.source && tk.source !== 'seed') chips += '<span class="chip">' + esc(tk.source) + '</span>';
-    if (chips) html += '<div class="meta">' + chips + '</div>';
-
-    if (tk.guide) html += '<p class="guide">' + esc(tk.guide) + '</p>';
-
+    /* 상세 (탭 시 펼침) */
+    var det = '';
+    if (tk.guide) det += '<p class="guide">' + esc(tk.guide) + '</p>';
     var acts = '';
     if (done) {
       acts += '<div class="done-line"><b>' + esc(fmtDateTime(rec.done_at)) + '</b> 완료 <button class="link-btn" type="button" data-act="undo" data-id="' + id + '">되돌리기</button></div>';
     } else {
-      var a = tk.action || {};
       var ev = tk.evidence || {};
-      if (a.type === 'copy' && (ev.copy_text || ev.copy_html)) {
-        acts += '<button class="btn btn-primary" type="button" data-act="copy" data-id="' + id + '">' + esc(a.label || '복사') + '</button>';
-        if (tk.link) acts += '<a class="btn btn-outline" href="' + esc(tk.link) + '" target="_blank" rel="noopener">' + esc(ev.link_label || '링크 열기') + '<span class="btn-arrow">↗</span></a>';
-      } else if (a.type === 'link' && tk.link) {
-        acts += '<a class="btn btn-primary" href="' + esc(tk.link) + '" target="_blank" rel="noopener">' + esc(a.label || '열기') + '<span class="btn-arrow">↗</span></a>';
+      if (hasCopy) {
+        acts += '<button class="btn-fill" type="button" data-act="copy" data-id="' + id + '">' + esc((tk.action || {}).label || '복사') + '</button>';
+        if (tk.link) acts += '<a class="btn-line" href="' + esc(tk.link) + '" target="_blank" rel="noopener">' + esc(ev.link_label || '링크 열기') + ' <span class="arr">↗</span></a>';
+      } else if (tk.link && !hasLink) {
+        acts += '<a class="btn-line" href="' + esc(tk.link) + '" target="_blank" rel="noopener">' + esc((tk.action || {}).label || '링크 열기') + ' <span class="arr">↗</span></a>';
       }
     }
-    if (acts) html += '<div class="acts">' + acts + '</div>';
-    html += '</div></article>';
+    if (det || acts) html += '<div class="task-detail" id="det-' + id + '" hidden>' + det + (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+    html += '</article>';
     return html;
   }
 
-  function secHtml(label, list, cls, inner) {
-    return '<section class="sec ' + cls + '"><div class="sec-h"><span class="sec-dot" aria-hidden="true"></span><span class="sec-t">' + esc(label) + '</span><span class="sec-n">' + list.length + '</span></div>' + inner + '</section>';
+  function cards(list, t, opts, startIdx) {
+    startIdx = startIdx || 0;
+    return '<div class="sec-list">' + list.map(function (tk, i) {
+      var o = {}; if (opts) Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+      if (o.primaryFirst && i === startIdx) o.primary = true;
+      return taskCard(tk, t, o);
+    }).join('') + '</div>';
   }
-  function cards(list, t, opts) {
-    return '<div class="sec-list">' + list.map(function (tk) { return taskCard(tk, t, opts); }).join('') + '</div>';
+
+  function secHead(code, label, n) {
+    return '<h3 class="sec-head" data-sec="' + code + '"><span>' + esc(label) + '</span><b>' + n + '</b></h3>';
+  }
+  function secHeadToggle(code, label, n, act, open, controls) {
+    return '<h3 class="sec-head" data-sec="' + code + '"><button type="button" data-act="' + act + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + controls + '"><span>' + esc(label) + '</span><b>' + n + '</b></button></h3>';
   }
 
-  /* ── 본문 렌더 ─────────────────────────────────────────────────────── */
-  function renderTaskView(tab) {
-    var t = today();
-    var dom = tab === 'today' ? null : tab;
-    var period = ui.period;
-    var pool = tasks.filter(function (x) { return x.kind === 'task' && (!dom || x.domain === dom); });
-    var pending = [], doneItems = [];
-    pool.forEach(function (x) { if (isDone(x, t)) doneItems.push(x); else pending.push(x); });
+  /* ── 오늘 탭 ───────────────────────────────────────────────────────── */
+  function renderToday() {
+    var t = today(), sc = todayScope(t);
+    var html = briefHtml(t);
 
-    var overdue = pending.filter(function (x) { return x.cadence === 'once' && x.due && x.due < t; }).sort(byPriority);
-    var todayL = pending.filter(function (x) { return effDue(x, t) === t && !(x.cadence === 'once' && x.due && x.due < t); }).sort(byPriority);
-    var future = pending.filter(function (x) { var d = effDue(x, t); return d && d > t; }).sort(byDue);
-    var wEnd = weekEndOf(t), mEnd = monthEndOf(t), wStart = mondayOf(t);
-
-    var html = '<div class="content-head"><div><h1>' + esc({ today: '오늘', work: '업무', content: '콘텐츠' }[tab]) + '</h1>';
-    if (tab === 'today') {
-      var wk = future.filter(function (x) { return x.due <= wEnd; }).length;
-      html += '<p class="content-lead"><b>오늘 ' + todayL.length + '건</b> · 밀림 ' + overdue.length + '건 · 이번 주 ' + wk + '건</p>';
-    } else {
-      html += '<p class="content-lead">' + esc(LEADS[tab]) + ' · 이번 달 남은 일 ' + (overdue.length + todayL.length + future.filter(function (x) { return x.due <= mEnd; }).length) + '건</p>';
+    if (sc.p0.length) {
+      html += secHead('p0', '지금', sc.p0.length) + cards(sc.p0, t, { primaryFirst: true });
     }
-    html += '</div><div class="seg" role="tablist" aria-label="기간 필터">' +
-      '<button type="button" class="seg-b' + (period === 'd' ? ' on' : '') + '" data-act="period" data-period="d">일간</button>' +
-      '<button type="button" class="seg-b' + (period === 'w' ? ' on' : '') + '" data-act="period" data-period="w">주간</button>' +
-      '<button type="button" class="seg-b' + (period === 'm' ? ' on' : '') + '" data-act="period" data-period="m">월간</button>' +
-      '</div></div>';
-
-    var opts = { showDomain: !dom };
-    var body = '';
-
-    if (overdue.length) body += secHtml('밀린 일', overdue, 'is-overdue', cards(overdue, t, opts));
-
-    if (period === 'd') {
-      if (todayL.length) body += secHtml('오늘', todayL, 'is-today', cards(todayL, t, opts));
-      var doneD = doneItems.filter(function (x) { var r = doneMap[dKey(x.id, occKey(x, t))]; return r && kstDate(new Date(r.done_at)) === t; }).sort(byPriority);
-      if (doneD.length) body += secHtml('오늘 완료', doneD, 'is-done', cards(doneD, t, opts));
-      var up = future.filter(function (x) { return x.due <= addDays(t, 7); });
-      if (up.length) {
-        var rows = up.slice(0, 4).map(function (x) {
-          return '<button class="up-row" type="button" data-act="period" data-period="w"><span class="up-date">' + esc(fmtMD(x.due)) + ' ' + fmtWD(x.due) + '</span><span class="up-title">' + esc(x.title) + '</span><span class="up-dom">' + esc(DOMAIN_LABEL[x.domain] || '') + '</span></button>';
-        }).join('');
-        if (up.length > 4) rows += '<button class="link-btn up-more" type="button" data-act="period" data-period="w">이번 주 전체 ' + up.length + '건 보기 →</button>';
-        body += '<section class="sec"><div class="sec-h"><span class="sec-dot" aria-hidden="true"></span><span class="sec-t">이번 주 예고</span><span class="sec-n">' + up.length + '</span></div><div class="up-list">' + rows + '</div></section>';
+    if (sc.p1.length) {
+      html += secHead('p1', '오늘 집중', sc.p1.length) + cards(sc.p1, t, {});
+    }
+    if (sc.p2.length || (ui.period === 'm' && sc.later.length)) {
+      var showList = ui.period !== 'd' || ui.weekOpen;
+      var wrapClass = ui.period === 'd' ? 'main-week' : 'main-inweek';
+      if (sc.p2.length) {
+        html += '<div class="' + wrapClass + '">' +
+          secHeadToggle('p2', '이번 주', sc.p2.length, 'toggle-week', showList, 'sec-week') +
+          '<div id="sec-week" class="sec-list"' + (showList ? '' : ' hidden') + '>' +
+          sc.p2.map(function (tk) { return taskCard(tk, t, {}); }).join('') + '</div></div>';
       }
-    } else if (period === 'w') {
-      if (todayL.length) body += secHtml('오늘', todayL, 'is-today', cards(todayL, t, opts));
-      var thisWeek = future.filter(function (x) { return x.due <= wEnd; });
-      if (thisWeek.length) body += secHtml('이번 주 (' + fmtMD(wStart) + '–' + fmtMD(wEnd) + ')', thisWeek, '', cards(thisWeek, t, opts));
-      var doneW = doneItems.filter(function (x) { var r = doneMap[dKey(x.id, occKey(x, t))]; return r && kstDate(new Date(r.done_at)) >= wStart; }).sort(byPriority);
-      if (doneW.length) body += secHtml('이번 주 완료', doneW, 'is-done', cards(doneW, t, opts));
-    } else {
-      if (todayL.length) body += secHtml('오늘', todayL, 'is-today', cards(todayL, t, opts));
-      var thisWeek2 = future.filter(function (x) { return x.due <= wEnd; });
-      if (thisWeek2.length) body += secHtml('이번 주', thisWeek2, '', cards(thisWeek2, t, opts));
-      var restMonth = future.filter(function (x) { return x.due > wEnd && x.due <= mEnd; });
-      if (restMonth.length) body += secHtml('이번 달', restMonth, '', cards(restMonth, t, opts));
-      var later = future.filter(function (x) { return x.due > mEnd; });
-      if (later.length) body += secHtml('다음 달 이후', later, '', cards(later, t, opts));
-      var doneM = doneItems.filter(function (x) { var r = doneMap[dKey(x.id, occKey(x, t))]; return r && kstDate(new Date(r.done_at)).slice(0, 7) === t.slice(0, 7); }).sort(byPriority);
-      if (doneM.length) body += secHtml('이번 달 완료', doneM, 'is-done', cards(doneM, t, opts));
+      if (ui.period === 'm' && sc.later.length) {
+        html += '<div class="main-inmonth">' + secHead('later', '이번 달', sc.later.length) +
+          '<div class="sec-list">' + sc.later.map(function (tk) { return taskCard(tk, t, {}); }).join('') + '</div></div>';
+      }
     }
-
-    if (!body) body = '<div class="empty"><b>이 기간에 할 일이 없습니다</b><span>다른 기간을 골라 보거나, 새 할 일이 생기면 알려 주세요.</span></div>';
-    return html + body;
+    if (sc.doneToday.length) {
+      html += secHeadToggle('done', '완료', sc.doneToday.length, 'toggle-done', ui.doneOpen, 'sec-done') +
+        '<div id="sec-done" class="sec-list"' + (ui.doneOpen ? '' : ' hidden') + '>' +
+        sc.doneToday.map(function (tk) { return taskCard(tk, t, {}); }).join('') + '</div>';
+    }
+    if (!sc.p0.length && !sc.p1.length && !sc.p2.length && !sc.doneToday.length) {
+      html += '<div class="view-empty"><b>오늘 할 일이 없습니다</b><span>주간 · 월간에서 다가오는 일을 볼 수 있어요.</span></div>';
+    }
+    return html;
   }
 
+  /* ── 업무 · 콘텐츠 탭 ──────────────────────────────────────────────── */
+  function renderDomain(dom) {
+    var t = today(), wEnd = weekEndOf(t), mEnd = monthEndOf(t);
+    var pool = tasks.filter(function (x) { return x.kind === 'task' && x.domain === dom; });
+    var late = [], dueToday = [], thisWeek = [], thisMonth = [], doneNow = [];
+    pool.forEach(function (tk) {
+      if (isDone(tk, t)) { doneNow.push(tk); return; }
+      if (isLate(tk, t)) { late.push(tk); return; }
+      if (tk.cadence !== 'once' || !tk.due || tk.due === t) { dueToday.push(tk); return; }
+      if (tk.due <= wEnd) { thisWeek.push(tk); return; }
+      if (tk.due <= mEnd) thisMonth.push(tk);
+    });
+    late = sortP0(t, late); dueToday = byDuePriority(t, dueToday); thisWeek = byDuePriority(t, thisWeek); thisMonth = byDuePriority(t, thisMonth);
+
+    var head = '';
+    if (dom === 'work') {
+      head += '<div class="work-head"><div class="wh-l"><b>업무</b><span class="c">' + (late.length + dueToday.length + thisWeek.length + thisMonth.length) + '</span></div>' +
+        '<span class="wh-hint">회사 업무만 자동 집계 · 개인·채널 제외</span>' +
+        '<button class="report-chip" type="button" data-act="report">회사 보고 복사</button></div>';
+    } else {
+      head += '<div class="tab-head"><h2>' + esc(TAB_LABEL[dom]) + '</h2><span class="c">' + (late.length + dueToday.length + thisWeek.length + thisMonth.length) + '</span></div>';
+    }
+
+    var html = head;
+    var opts = { showDomain: false };
+    if (ui.period === 'd') {
+      if (late.length) html += secHead('late', '밀린 일', late.length) + cards(late, t, opts);
+      if (dueToday.length) html += secHead('p1', '오늘', dueToday.length) + cards(dueToday, t, opts);
+    } else if (ui.period === 'w') {
+      if (late.length) html += secHead('late', '밀린 일', late.length) + cards(late, t, opts);
+      if (dueToday.length) html += secHead('p1', '오늘', dueToday.length) + cards(dueToday, t, opts);
+      if (thisWeek.length) html += secHead('p2', '이번 주', thisWeek.length) + cards(thisWeek, t, opts);
+    } else {
+      if (late.length) html += secHead('late', '밀린 일', late.length) + cards(late, t, opts);
+      if (dueToday.length) html += secHead('p1', '오늘', dueToday.length) + cards(dueToday, t, opts);
+      if (thisWeek.length) html += secHead('p2', '이번 주', thisWeek.length) + cards(thisWeek, t, opts);
+      if (thisMonth.length) html += secHead('later', '이번 달', thisMonth.length) + cards(thisMonth, t, opts);
+    }
+    if (!late.length && !dueToday.length && !thisWeek.length && !thisMonth.length) {
+      if (ui.period === 'd' && !dueToday.length) {
+        html += '<div class="view-empty"><b>오늘 마감 업무가 없습니다</b><span>주간 · 월간에서 다가오는 일을 볼 수 있어요.</span></div>';
+      } else if (ui.period !== 'd') {
+        html += '<div class="view-empty"><b>이 기간에 할 일이 없습니다</b><span>다른 기간을 골라 보세요.</span></div>';
+      }
+    }
+    if (doneNow.length) {
+      html += secHeadToggle('done', '완료', doneNow.length, 'toggle-done', ui.doneOpen, 'sec-done') +
+        '<div id="sec-done" class="sec-list"' + (ui.doneOpen ? '' : ' hidden') + '>' +
+        doneNow.map(function (tk) { return taskCard(tk, t, opts); }).join('') + '</div>';
+    }
+    return html;
+  }
+
+  /* ── 프로젝트 ─────────────────────────────────────────────────────── */
   function renderProjects() {
     var list = tasks.filter(function (x) { return x.kind === 'project'; });
-    var html = '<div class="content-head"><div><h1>프로젝트</h1><p class="content-lead"><b>' + list.length + '개</b> · ' + esc(LEADS.project) + '</p></div></div>';
+    var html = '<div class="tab-head"><h2>프로젝트</h2><span class="c">' + list.length + '</span></div>';
     html += '<div class="proj-grid">' + list.map(function (p) {
       var ev = p.evidence || {};
       var out = '<article class="proj" data-id="' + esc(p.id) + '">';
@@ -647,17 +718,18 @@
       }
       if (p.guide) out += '<p class="guide">' + esc(p.guide) + '</p>';
       if (ev.links && ev.links.length) {
-        out += '<div class="p-links">' + ev.links.map(function (l) { return '<a class="btn btn-outline" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span class="btn-arrow">↗</span></a>'; }).join('') + '</div>';
+        out += '<div class="p-links">' + ev.links.map(function (l) { return '<a class="btn-line" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' <span class="arr">↗</span></a>'; }).join('') + '</div>';
       }
       return out + '</article>';
     }).join('') + '</div>';
     return html;
   }
 
+  /* ── 제안 ─────────────────────────────────────────────────────────── */
   function renderProposals() {
     var pend = proposals.filter(function (p) { return p.status === 'pending'; });
     var rest = proposals.filter(function (p) { return p.status !== 'pending'; });
-    var html = '<div class="content-head"><div><h1>제안</h1><p class="content-lead"><b>승인 대기 ' + pend.length + '건</b> · ' + esc(LEADS.proposal) + '</p></div></div>';
+    var html = '<div class="tab-head"><h2>제안</h2><span class="c">' + pend.length + '</span></div>';
     html += '<div class="prop-list">' + pend.concat(rest).map(function (p) {
       var decided = p.status !== 'pending';
       var out = '<article class="prop' + (decided ? ' decided' : '') + '" data-id="' + esc(p.id) + '">';
@@ -673,37 +745,336 @@
       }
       var id = esc(p.id);
       if (!decided) {
-        out += '<div class="acts"><button class="btn btn-primary" type="button" data-act="decide" data-decision="approved" data-id="' + id + '">승인</button>' +
-          '<button class="btn btn-outline" type="button" data-act="decide" data-decision="hold" data-id="' + id + '">보류</button>' +
-          '<button class="btn btn-ghost" type="button" data-act="decide" data-decision="rejected" data-id="' + id + '">거절</button></div>';
+        out += '<div class="acts"><button class="btn-fill" type="button" data-act="decide" data-decision="approved" data-id="' + id + '">승인</button>' +
+          '<button class="btn-line" type="button" data-act="decide" data-decision="hold" data-id="' + id + '">보류</button>' +
+          '<button class="btn-ghost-b" type="button" data-act="decide" data-decision="rejected" data-id="' + id + '">거절</button></div>';
       } else {
         out += '<div class="acts"><span class="done-line">' + (p.decided_at ? '<b>' + esc(fmtDateTime(p.decided_at)) + '</b> 결정' : '결정됨') +
           ' <button class="link-btn" type="button" data-act="decide" data-decision="pending" data-id="' + id + '">다시 검토</button></span></div>';
       }
       return out + '</article>';
     }).join('') + '</div>';
+    if (!proposals.length) html += '<div class="view-empty"><b>제안이 없습니다</b><span>피클이 올린 개선 제안이 여기에 쌓입니다.</span></div>';
     return html;
   }
 
-  function renderContent() {
-    var el = $('content'); if (!el) return;
-    var tab = ui.tab;
-    if (tab === 'ai') { if (isDesktop()) tab = 'today'; else return; }
-    if (tab === 'project') el.innerHTML = renderProjects();
-    else if (tab === 'proposal') el.innerHTML = renderProposals();
-    else el.innerHTML = renderTaskView(tab);
+  /* ── SIDE (다가오는 일 · 결정 대기) ────────────────────────────────── */
+  function upcomingList(t) {
+    var start = addDays(t, 2), end = addDays(t, 7);
+    return tasks.filter(function (x) { return x.kind === 'task' && !isDone(x, t) && x.cadence === 'once' && x.due && x.due >= start && x.due <= end; })
+      .sort(function (a, b) { return String(a.due).localeCompare(String(b.due)) || (a.priority || 2) - (b.priority || 2) || (a.sort || 100) - (b.sort || 100); });
   }
 
-  function applyLayout() {
-    var lay = $('layout');
-    lay.classList.toggle('show-ai', ui.tab === 'ai' && !isDesktop());
+  function paintSide() {
+    var t = today();
+    var cardUp = $('cardUp'), cardDec = $('cardDec'), note = $('localNote');
+    if (!cardUp) return;
+    var up = upcomingList(t);
+    var upHtml = '<h2><span>다가오는 일</span><span class="c">' + up.length + '</span></h2>';
+    if (up.length) {
+      var shown = ui.upMore ? up : up.slice(0, 4);
+      upHtml += '<div class="up">' + shown.map(function (tk) {
+        return '<button class="up-row" type="button" data-act="goto-up" aria-label="' + esc(tk.title) + ' — 오늘 탭에서 보기"><span class="dt">D-' + diffDays(tk.due, t) + '</span><span class="tt">' + esc(tk.title) + '</span></button>';
+      }).join('') + '</div>';
+      if (up.length > 4) upHtml += '<button class="up-more" type="button" data-act="toggle-up">' + (ui.upMore ? '접기' : '더보기 ' + (up.length - 4)) + '</button>';
+    } else {
+      upHtml += '<p class="view-lead" style="margin:10px 0 2px">7일 안에 예정된 일이 없어요</p>';
+    }
+    cardUp.innerHTML = upHtml;
+
+    var pend = proposals.filter(function (p) { return p.status === 'pending'; });
+    var decHtml = '<h2><span>결정 대기</span><span class="c">' + pend.length + '</span></h2>';
+    if (pend.length) {
+      decHtml += '<div class="dec">' + pend.slice(0, 4).map(function (p) {
+        return '<button class="dec-row" type="button" data-act="goto-proposal"><span class="dec-ref">' + esc(p.ref || p.id) + '</span><p>' + esc(p.title) + '</p></button>';
+      }).join('') + '</div><button class="dec-btn" type="button" data-act="goto-proposal">검토하기</button>';
+    } else {
+      decHtml += '<p class="view-lead" style="margin:10px 0 2px">검토할 제안이 없어요</p>';
+    }
+    cardDec.innerHTML = decHtml;
+
+    if (note) {
+      var st = sync.state;
+      var dot = st === 'synced' ? '' : ' off';
+      var txt = st === 'synced' ? '서버에 저장됨' + (sync.lastSync ? ' · ' + kstHM(new Date(sync.lastSync)) : '')
+        : st === 'syncing' ? '동기화 중…'
+        : st === 'needs_sql' ? '서버 준비 전'
+        : '오프라인 · 이 기기에 저장 중';
+      note.innerHTML = '<span class="d' + dot + '" aria-hidden="true"></span>' + esc(txt) + ' · <button type="button" data-act="open-sheet">연결</button>';
+    }
   }
 
-  function paintAll() {
-    paintSummary(); paintTabs(); paintSync(); renderContent(); applyLayout();
+  /* ── 동기화 시트 ──────────────────────────────────────────────────── */
+  function openSheet() { sheetMsg = { text: '', cls: '' }; $('sheet').hidden = false; renderSheet(); }
+  function closeSheet() { $('sheet').hidden = true; }
+
+  function renderSheet() {
+    var body = $('sheetBody'); if (!body || $('sheet').hidden) return;
+    var html = '';
+    if (isLoggedIn()) {
+      var st = sync.state;
+      var cls = st === 'synced' ? 'ok' : st === 'error' ? 'err' : 'warn';
+      var label = st === 'synced' ? '동기화됨' : st === 'syncing' ? '동기화 중…' : st === 'needs_sql' ? '로그인됨 · 서버 테이블 준비 전' : st === 'error' ? '오프라인 · 동기화 오류' : '로그인됨';
+      html += '<div class="sheet-state ' + cls + '"><span class="dot"></span><span>' + esc(label) + '</span></div>';
+      if (st === 'needs_sql') {
+        html += '<p style="margin-top:10px">로그인은 됐지만 <b>hub_*</b> 테이블이 아직 없습니다. Supabase SQL Editor에서 <b>001_hub_tables_rls.sql</b>을 한 번 실행해 주세요.</p>';
+        html += '<div class="sheet-acts"><a class="btn-fill" href="https://supabase.com/dashboard/project/' + CFG.projectRef + '/sql/new" target="_blank" rel="noopener">SQL Editor 열기 ↗</a>' +
+          '<a class="btn-line" href="' + CFG.sqlFile + '" target="_blank" rel="noopener">SQL 파일 보기</a>' +
+          '<button class="btn-line" type="button" id="syncNow">다시 확인</button></div>';
+      } else if (st === 'error') {
+        html += '<p style="margin-top:10px">' + esc(sync.error || '동기화에 실패했어요.') + ' — 이 기기에 있는 마지막 내용을 그대로 보여 주고 있습니다.</p>';
+        html += '<div class="sheet-acts"><button class="btn-fill" type="button" id="syncNow">다시 시도</button><button class="btn-line" type="button" id="signOut">로그아웃</button></div>';
+      }
+      if (st !== 'error') {
+        html += '<div class="sheet-kv"><div><span>계정</span><b>' + esc(session.email || '로그인됨') + '</b></div>' +
+          '<div><span>마지막 동기화</span><b>' + esc(sync.lastSync ? fmtDateTime(sync.lastSync) : '–') + '</b></div>' +
+          '<div><span>불러온 항목</span><b>할 일 ' + tasks.filter(function (x) { return x.kind === 'task'; }).length + ' · 완료 ' + Object.keys(doneMap).length + ' · 제안 ' + proposals.length + '</b></div></div>';
+      }
+      if (st === 'needs_sql') html += '<div class="sheet-acts" style="margin-top:12px"><button class="btn-line" type="button" id="signOut">로그아웃</button></div>';
+      else if (st !== 'error') html += '<div class="sheet-acts"><button class="btn-fill" type="button" id="syncNow">지금 동기화</button><button class="btn-line" type="button" id="signOut">로그아웃</button></div>';
+      html += '<p class="sheet-msg" id="sheetMsg"></p>';
+      body.innerHTML = html;
+    } else {
+      body.innerHTML = '<div class="sheet-state"><span class="dot"></span><span>로그인이 필요합니다</span></div>';
+    }
+    var msg = $('sheetMsg');
+    if (msg && sheetMsg && sheetMsg.text) { msg.textContent = sheetMsg.text; msg.className = 'sheet-msg ' + (sheetMsg.cls || ''); }
+  }
+  function setSheetMsg(text, cls) { sheetMsg = { text: text || '', cls: cls || '' }; var el = $('sheetMsg'); if (el) { el.textContent = sheetMsg.text; el.className = 'sheet-msg ' + sheetMsg.cls; } }
+
+  /* ── 숏컷 독 (shortcuts.json · 4그룹 · hub.pins.v1) ───────────────── */
+  function loadShortcuts() {
+    return fetch(CFG.shortcuts, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('shortcuts ' + r.status)); })
+      .then(function (d) {
+        dock.all = (d.shortcuts || []).filter(function (s) { return s && s.id && s.href && s.href.indexOf('__') !== 0; })
+          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+        dock.loaded = true;
+        var savedPins = lsGet(LS.pins, null);
+        dock.pinIds = Array.isArray(savedPins) ? savedPins.slice(0, 6) : null;
+        var sg = lsGet(LS.dockGroup, null); if (GROUP_IDS.indexOf(sg) >= 0) dock.group = sg;
+        var so = lsGet(LS.dockOpen, null); if (typeof so === 'boolean') setDockOpen(so);
+        renderDock();
+      })
+      .catch(function () { dock.all = []; dock.loaded = false; renderDock(); });
   }
 
-  /* ── AI 질문 패널 ──────────────────────────────────────────────────── */
+  function dockPins() {
+    if (!dock.all.length) return [];
+    if (Array.isArray(dock.pinIds)) {
+      return dock.pinIds.map(function (id) { return dock.all.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean).slice(0, 6);
+    }
+    return dock.all.filter(function (s) { return s.pinned; }).slice(0, 6);
+  }
+
+  function blogDue(t) {
+    return tasks.some(function (tk) {
+      return tk.kind === 'task' && tk.domain === 'content' && !isDone(tk, t) && /블로그/.test(tk.title || '') && (levelOf(tk, t) === 'p0' || levelOf(tk, t) === 'p1');
+    });
+  }
+
+  function chipHtml(s, withDot) {
+    var dot = withDot ? '<b class="chip-dot" aria-hidden="true"></b>' : '';
+    return '<a class="chip" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + ', 새 탭에서 열림">' +
+      '<span class="chip-face"><i aria-hidden="true">' + esc(s.icon || '·') + '</i><span class="chip-label">' + esc(s.label) + '</span>' + dot + '</span></a>';
+  }
+
+  function groupHTML(t) {
+    var pins = dockPins().map(function (s) { return s.id; });
+    var all = dock.all;
+    var items = all.filter(function (s) { return s.group === dock.group && (s.id.indexOf('yt-') === 0 || pins.indexOf(s.id) < 0); });
+    var yt = items.filter(function (s) { return s.id.indexOf('yt-') === 0; });
+    var others = items.filter(function (s) { return s.id.indexOf('yt-') !== 0; });
+    var rows = others.map(function (s) { return chipHtml(s, s.badge === 'blog' && blogDue(t)); });
+    if (yt.length) rows.unshift(ytRowHtml(yt, t));
+    var hidden = Math.max(0, rows.length - 6);
+    var out = rows.slice(0, dock.more ? rows.length : 6).join('');
+    if (hidden) out += '<button type="button" class="dock-row dock-more-link" data-act="dock-more" aria-expanded="' + (dock.more ? 'true' : 'false') + '">' + (dock.more ? '접기' : '더보기 ' + hidden) + '</button>';
+    if (!rows.length) out = '<p class="dock-empty">이 그룹의 숏컷은 모두 위에 고정돼 있어요</p>';
+    return out;
+  }
+
+  function ytRowHtml(yt, t) {
+    return '<div class="dock-yt"><button type="button" class="dock-row" data-act="yt-toggle" aria-expanded="' + (dock.ytOpen ? 'true' : 'false') + '"><span>YT Studio</span><span aria-hidden="true">' + (dock.ytOpen ? '▾' : '▸') + '</span></button>' +
+      (dock.ytOpen ? '<div class="dock-sub">' + yt.map(function (s) {
+        var lab = String(s.label || '').replace(/^YT\s*/, '');
+        return chipHtml({ href: s.href, label: lab, icon: s.icon || 'Y' }, false);
+      }).join('') + '</div>' : '') + '</div>';
+  }
+
+  function renderDock() {
+    if (!$('dockNavPins')) return;
+    var t = today(), dotOn = blogDue(t);
+    var pins = dockPins();
+    var ph = pins.map(function (s) { return chipHtml(s, s.badge === 'blog' && dotOn); }).join('');
+    $('dockNavPins').innerHTML = ph;
+    if ($('dockBarScroll')) $('dockBarScroll').innerHTML = ph;
+    if ($('dockNavGroup')) $('dockNavGroup').innerHTML = dock.loaded ? groupHTML(t) : '';
+    Array.prototype.forEach.call(document.querySelectorAll('.dock-seg button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-group') === dock.group ? 'true' : 'false');
+    });
+    if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
+  }
+
+  function setDockOpen(open) {
+    dock.open = !!open;
+    var body = $('dockBody'), btn = $('dockToggle');
+    if (body) body.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lsSet(LS.dockOpen, open);
+  }
+
+  function renderSheetDock() {
+    var g = dock.sheetGroup || 'work';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sheet-group]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sheet-group') === g ? 'true' : 'false');
+    });
+    var pins = dockPins().map(function (s) { return s.id; });
+    var items = dock.all.filter(function (s) { return s.group === g; });
+    var t = today();
+    var list = items.map(function (s) {
+      var isPin = pins.indexOf(s.id) >= 0;
+      return '<li>' + chipHtml(s, s.badge === 'blog' && blogDue(t)) +
+        '<button type="button" data-pin="' + esc(s.id) + '" aria-pressed="' + (isPin ? 'true' : 'false') + '" aria-label="' + esc(s.label) + (isPin ? ' 고정 해제' : ' 고정') + '">' + (isPin ? '고정됨' : '고정') + '</button></li>';
+    }).join('');
+    if ($('sheetList')) $('sheetList').innerHTML = list || '<li><span class="view-lead">이 그룹에 숏컷이 없습니다</span></li>';
+    if ($('dsPinCount')) $('dsPinCount').textContent = String(dockPins().length);
+  }
+
+  function openDockSheet(edit) {
+    var d = $('dockSheet'); if (!d) return;
+    if (!dock.sheetGroup || GROUP_IDS.indexOf(dock.sheetGroup) < 0) dock.sheetGroup = dock.group;
+    renderSheetDock();
+    if (!d.open) d.showModal();
+  }
+
+  function togglePin(id) {
+    var pins = dockPins().map(function (s) { return s.id; });
+    var i = pins.indexOf(id);
+    if (i >= 0) pins.splice(i, 1);
+    else {
+      if (pins.length >= 6) { toast('고정은 6개까지 — 하나를 먼저 해제해 주세요'); return; }
+      pins.push(id);
+    }
+    dock.pinIds = pins;
+    lsSet(LS.pins, pins);
+    renderDock();
+    if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
+  }
+
+  /* ── 회사 보고 복사 (미니 KPI 6칸 · localStorage 자동 저장) ─────────── */
+  function reportMonth(t) { return t.slice(0, 7); }
+  function newFigures() { return { delivered: 0, purchased: 0, contracted: 0, cancelled: 0, ads: 0, stock: 0 }; }
+  function newReport(period) {
+    return { v: 1, period: period, scope: 'solo', unit: '대', figures: newFigures(), members: [], updatedAt: null };
+  }
+  function loadReport() {
+    var r = lsGet(LS.report, null);
+    var cur = reportMonth(today());
+    if (!r || typeof r !== 'object' || !r.figures) return newReport(cur);
+    /* 단일 객체 구조 정규화 — 팀장 모드 확장: scope:'team' + members[].figures 합산 */
+    var out = newReport(r.period || cur);
+    out.scope = r.scope === 'team' ? 'team' : 'solo';
+    out.unit = r.unit || '대';
+    out.members = Array.isArray(r.members) ? r.members : [];
+    out.updatedAt = r.updatedAt || null;
+    Object.keys(out.figures).forEach(function (k) { out.figures[k] = numOr0(r.figures[k]); });
+    if (out.period !== cur) { out.period = cur; out.figures = newFigures(); out.updatedAt = new Date().toISOString(); }
+    return out;
+  }
+  function numOr0(v) { var n = Number(v); return isFinite(n) && n > 0 ? Math.floor(n) : 0; }
+  function reportTotals(r) {
+    /* 팀장 모드(scope:'team')면 members 합산, 기본(solo)은 내 figures */
+    var base = newFigures();
+    if (r.scope === 'team' && Array.isArray(r.members) && r.members.length) {
+      r.members.forEach(function (m) { Object.keys(base).forEach(function (k) { base[k] += numOr0(m && m.figures && m.figures[k]); }); });
+    } else {
+      Object.keys(base).forEach(function (k) { base[k] = numOr0(r.figures[k]); });
+    }
+    return base;
+  }
+  function saveReport() { report.updatedAt = new Date().toISOString(); lsSet(LS.report, report); }
+
+  function reportKpiLine() {
+    var f = reportTotals(report);
+    return '■ 출고 ' + f.delivered + ' · 매입 ' + f.purchased + ' · 계약 ' + f.contracted + ' · 해약 ' + f.cancelled + ' · 광고 ' + f.ads + ' · 재고 ' + f.stock;
+  }
+  function reportHeader(t) {
+    var p = t.split('-'), m = +p[1], d = +p[2];
+    return d === 1 ? '[현재 업무현황 | ' + m + '/1 기준]' : '[현재 업무현황 | ' + m + '/1 ~ ' + m + '/' + d + ' 누적]';
+  }
+
+  function workReportItems(t) {
+    var mStart = t.slice(0, 8) + '01', mEnd = monthEndOf(t);
+    var work = tasks.filter(function (tk) {
+      return tk.kind === 'task' && tk.domain === 'work' && !REPORT_EXCLUDE.test(tk.title || '');
+    });
+    var doneList = [], todoList = [];
+    work.forEach(function (tk) {
+      var recs = [];
+      Object.keys(doneMap).forEach(function (k) {
+        var rec = doneMap[k];
+        if (rec && rec.task_id === tk.id && rec.done_at) {
+          var d = kstDate(new Date(rec.done_at));
+          if (d >= mStart && d <= t) recs.push(rec);
+        }
+      });
+      if (recs.length) {
+        recs.sort(function (a, b) { return String(b.done_at).localeCompare(String(a.done_at)); });
+        doneList.push({ tk: tk, at: recs[0].done_at, n: recs.length });
+      }
+      var pendingToday = !isDone(tk, t);
+      var dueInScope = tk.cadence !== 'once' ? true : (!tk.due || tk.due <= mEnd);
+      if (pendingToday && dueInScope) todoList.push(tk);
+    });
+    doneList.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    todoList = byDuePriority(t, todoList);
+    return { done: doneList, todo: todoList };
+  }
+
+  function buildReport(t) {
+    var r = workReportItems(t);
+    var lines = [];
+    lines.push(reportHeader(t));
+    lines.push(reportKpiLine());
+    lines.push('■ 완료 (' + r.done.length + '건)');
+    if (r.done.length) r.done.forEach(function (x) { lines.push('- ' + x.tk.title); });
+    else lines.push('- 없음');
+    lines.push('■ 진행 예정 (' + r.todo.length + '건)');
+    if (r.todo.length) {
+      r.todo.forEach(function (tk) {
+        var suffix = '';
+        if (tk.cadence === 'once' && tk.due && tk.due > t) suffix = ' · ' + fmtMD(tk.due) + ' 예정';
+        lines.push('- ' + tk.title + suffix);
+      });
+    } else lines.push('- 없음');
+    return lines.join('\n');
+  }
+
+  function openReport() {
+    var dlg = $('reportDlg'); if (!dlg) return;
+    report = loadReport();
+    var t = today();
+    Object.keys(report.figures).forEach(function (k) {
+      var el = document.querySelector('#rdKpi [data-kpi="' + k + '"]');
+      if (el) el.value = String(report.figures[k]);
+    });
+    paintReport();
+    dlg.showModal();
+  }
+  function paintReport() {
+    var t = today(), p = t.split('-'), m = +p[1], d = +p[2];
+    if ($('rdMonth')) $('rdMonth').textContent = p[0] + '년 ' + m + '월 · ' + (d === 1 ? m + '/1 기준' : m + '/1 ~ ' + m + '/' + d + ' 누적') + ' · 입력값은 이 기기에 자동 저장됩니다';
+    if ($('rdPreview')) $('rdPreview').textContent = buildReport(t);
+  }
+  function setReportFigure(key, raw) {
+    var v = raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0));
+    report.figures[key] = v;
+    saveReport();
+    paintReport();
+  }
+
+  /* ── AI 질문 ──────────────────────────────────────────────────────── */
   function paintAi() {
     var q = $('aiQ'), ans = $('aiAns'); if (!q || !ans) return;
     if (q.value !== ai.q) q.value = ai.q;
@@ -717,6 +1088,12 @@
     $('aiFilled').textContent = filled.length ? '붙여넣음: ' + filled.map(function (k) { return AI_NAMES[k]; }).join(' · ') : '아직 붙여넣은 답변이 없습니다.';
   }
   function saveAi() { lsSet(LS.ai, ai); }
+
+  function openAiDrawer() {
+    var dlg = $('aiDrawer'); if (!dlg) return;
+    paintAi();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
 
   function openAi(id) {
     var q = (ai.q || '').trim();
@@ -742,84 +1119,167 @@
     return out;
   }
 
-  /* ── 연결 · 동기화 시트 ───────────────────────────────────────────── */
-  function openSheet() { sheetMsg = { text: '', cls: '' }; $('sheet').hidden = false; renderSheet(); }
-  function closeSheet() { $('sheet').hidden = true; }
-
-  function renderSheet() {
-    var body = $('sheetBody'); if (!body || $('sheet').hidden) return;
-    var html = '';
-    if (isLoggedIn()) {
-      var st = sync.state;
-      var cls = st === 'synced' ? 'ok' : st === 'error' ? 'err' : 'warn';
-      var label = st === 'synced' ? '동기화됨' : st === 'syncing' ? '동기화 중…' : st === 'needs_sql' ? '로그인됨 · 서버 테이블 준비 전' : st === 'error' ? '동기화 오류' : '로그인됨';
-      html += '<div class="sheet-state ' + cls + '"><span class="dot"></span><span>' + esc(label) + '</span></div>';
-      if (st === 'needs_sql') {
-        html += '<p style="margin-top:10px">로그인은 됐지만 <b>hub_*</b> 테이블이 아직 없습니다. Supabase SQL Editor에서 <b>001_hub_tables_rls.sql</b>을 한 번 실행하면 동기화가 켜집니다. 그때까지는 이 기기 로컬 모드로 계속 동작합니다.</p>';
-        html += '<div class="sheet-acts"><a class="btn btn-primary btn-sm" href="https://supabase.com/dashboard/project/' + CFG.projectRef + '/sql/new" target="_blank" rel="noopener">SQL Editor 열기 ↗</a>' +
-          '<a class="btn btn-outline btn-sm" href="' + CFG.sqlFile + '" target="_blank" rel="noopener">SQL 파일 보기</a>' +
-          '<button class="btn btn-ghost btn-sm" type="button" id="syncNow">다시 확인</button></div>';
-      } else if (st === 'error') {
-        html += '<p style="margin-top:10px">' + esc(sync.error || '동기화에 실패했어요.') + ' — 이 기기 로컬에는 그대로 저장돼 있습니다.</p>';
-        html += '<div class="sheet-acts"><button class="btn btn-primary btn-sm" type="button" id="syncNow">다시 시도</button><button class="btn btn-outline btn-sm" type="button" id="signOut">로그아웃</button></div>';
-      }
-      if (st !== 'error') {
-        html += '<div class="sheet-kv"><div><span>계정</span><b>' + esc(session.email || '로그인됨') + '</b></div>' +
-          '<div><span>마지막 동기화</span><b>' + esc(sync.lastSync ? fmtDateTime(sync.lastSync) : '–') + '</b></div>' +
-          '<div><span>서버 행</span><b>할 일 ' + serverTasks.length + ' · 완료 ' + Object.keys(doneMap).length + ' · 제안 ' + proposals.length + '</b></div></div>';
-      }
-      if (st === 'needs_sql') html += '<div class="sheet-acts" style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" id="signOut">로그아웃</button></div>';
-      else if (st !== 'error') html += '<div class="sheet-acts"><button class="btn btn-primary btn-sm" type="button" id="syncNow">지금 동기화</button><button class="btn btn-outline btn-sm" type="button" id="signOut">로그아웃</button></div>';
-      html += '<p class="sheet-msg" id="sheetMsg"></p>';
-      body.innerHTML = html;
-    } else {
-      var lastEmail = lsGet(LS.email, '') || '';
-      html += '<div class="sheet-state"><span class="dot"></span><span>로컬 모드 — 이 기기에만 저장</span></div>';
-      html += '<p style="margin-top:10px">지금은 이 브라우저에만 저장됩니다. 이메일로 로그인하면 PC·폰이 <b>같은 완료 상태</b>를 봅니다. <span class="muted">(Supabase · ' + esc(CFG.project) + ' · 소유자 RLS)</span></p>';
-      html += '<div class="sheet-form"><label class="sr-only" for="loginEmail">이메일</label>' +
-        '<input class="fld" id="loginEmail" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" value="' + esc(lastEmail) + '">' +
-        '<button class="btn btn-primary" type="button" id="sendLink" style="height:46px">매직링크 보내기</button></div>';
-      html += '<p class="sheet-msg" id="sheetMsg"></p>';
-      html += '<p class="muted">메일함에 온 링크를 누르면 이 페이지로 돌아옵니다. 아이폰 홈 화면 앱에서는 Safari 탭으로 열어 로그인하세요.</p>';
-      html += '<a class="sheet-link" href="' + CFG.sqlFile + '" target="_blank" rel="noopener">처음 한 번: Supabase에 hub_* 테이블 만들기 (SQL 파일)</a>';
-      body.innerHTML = html;
-    }
-    var msg = $('sheetMsg');
-    if (msg && sheetMsg && sheetMsg.text) { msg.textContent = sheetMsg.text; msg.className = 'sheet-msg ' + (sheetMsg.cls || ''); }
+  function picklePrompt() {
+    var t = today(), sc = todayScope(t);
+    var q = (ai.q || '').trim();
+    var lines = [];
+    lines.push('DaniL.J 허브 — ' + t + ' (' + fmtWD(t) + ') 현황을 참고해서 도와줘.');
+    lines.push('오늘 현황: 완료 ' + sc.done + '/' + sc.total + ' · 남음 ' + (sc.total - sc.done));
+    function names(list) { return list.map(function (tk) { return tk.title; }).join(' / '); }
+    if (sc.p0.length) lines.push('지금: ' + names(sc.p0));
+    if (sc.p1.length) lines.push('오늘 집중: ' + names(sc.p1));
+    if (sc.p2.length) lines.push('이번 주: ' + names(sc.p2.slice(0, 6)));
+    lines.push('질문: ' + (q || '(질문을 적어 주세요)'));
+    return lines.join('\n');
   }
-  var sheetMsg = { text: '', cls: '' };
-  function setSheetMsg(text, cls) { sheetMsg = { text: text || '', cls: cls || '' }; var el = $('sheetMsg'); if (el) { el.textContent = sheetMsg.text; el.className = 'sheet-msg ' + sheetMsg.cls; } }
 
-  /* ── 정적 이벤트 바인딩 ────────────────────────────────────────────── */
-  function bindStatic() {
-    $('tabs').addEventListener('click', function (ev) {
-      var b = ev.target.closest('.tab'); if (!b) return;
-      var name = b.getAttribute('data-tab');
+  /* ── 이벤트 ────────────────────────────────────────────────────────── */
+  function setPeriod(p) {
+    ui.period = p; lsSet(LS.ui, ui);
+    renderView(); paintChrome();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function setTab(name) {
+    if (!TAB_LABEL[name]) return;
+    ui.tab = name;
+    if (name === 'today') ui.period = 'd';
+    else if (name === 'work' || name === 'content') ui.period = 'm';
+    lsSet(LS.ui, ui);
+    paintChrome(); renderView();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
 
-      if (name === 'ai') {
-        if (isDesktop()) {
-          var q = $('aiQ');
-          if (q) { try { q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} q.focus(); }
-          toast('AI 질문은 오른쪽 패널에 있어요');
-          return;
-        }
-        ui.tab = 'ai'; lsSet(LS.ui, ui); applyLayout(); paintTabs(); paintAi();
-        window.scrollTo(0, 0);
-        return;
+  function toggleDetail(id) {
+    var art = null;
+    var all = document.querySelectorAll('#view .task');
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute('data-id') === id) art = all[i];
+    if (!art) return;
+    var det = art.querySelector('.task-detail');
+    var main = art.querySelector('.task-main');
+    var btn = art.querySelector('button.task-go[data-act="open"]');
+    if (!det && !btn) return;
+    var willOpen = !(main && main.getAttribute('aria-expanded') === 'true');
+    if (main) main.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    art.classList.toggle('open', willOpen);
+    if (det) det.hidden = !willOpen;
+    /* 같은 화면의 다른 행은 접기 (한 번에 하나만) */
+    for (var j = 0; j < all.length; j++) {
+      if (all[j] === art) continue;
+      if (all[j].classList.contains('open')) {
+        all[j].classList.remove('open');
+        var d2 = all[j].querySelector('.task-detail'); if (d2) d2.hidden = true;
+        var m2 = all[j].querySelector('.task-main'); if (m2) m2.setAttribute('aria-expanded', 'false');
       }
-      ui.tab = name;
-      if (name === 'today') ui.period = 'd';
-      else if (name === 'work' || name === 'content') ui.period = 'm';
-      lsSet(LS.ui, ui);
-      applyLayout(); paintTabs(); renderContent();
-      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  function findTask(id) { for (var i = 0; i < tasks.length; i++) if (tasks[i].id === id) return tasks[i]; return null; }
+
+  function setDone(id, want) {
+    var tk = findTask(id); if (!tk) return;
+    var t = today(), occ = occKey(tk, t), k = dKey(id, occ);
+    if (want) {
+      doneMap[k] = { task_id: id, occurrence_key: occ, done_at: new Date().toISOString(), note: '' };
+      dirty.done[k] = 'set';
+    } else {
+      delete doneMap[k];
+      dirty.done[k] = 'del';
+    }
+    lsSet(LS.dirty, dirty);
+    paintAll();
+    if (isLoggedIn()) scheduleSync();
+    toast(want ? '완료 — 저장했어요' + (isLoggedIn() ? ' · 동기화 중' : '') : '되돌렸어요');
+  }
+
+  function decideProposal(id, status) {
+    var p = null;
+    for (var i = 0; i < proposals.length; i++) if (proposals[i].id === id) p = proposals[i];
+    if (!p) return;
+    p.status = status;
+    p.decided_at = status === 'pending' ? null : new Date().toISOString();
+    if (isLoggedIn()) { dirty.prop[id] = true; lsSet(LS.dirty, dirty); scheduleSync(); }
+    paintAll();
+    toast(status === 'pending' ? '다시 검토로 되돌렸어요' : STATUS_LABEL[status] + ' — 저장했어요' + (isLoggedIn() ? ' · 동기화 중' : ''));
+  }
+
+  function renderView() {
+    var el = $('view'); if (!el) return;
+    var tab = ui.tab;
+    if ($('viewTitle')) $('viewTitle').textContent = TAB_LABEL[tab] || '';
+    if (tab === 'project') el.innerHTML = renderProjects();
+    else if (tab === 'proposal') el.innerHTML = renderProposals();
+    else if (tab === 'today') el.innerHTML = renderToday();
+    else el.innerHTML = renderDomain(tab);
+  }
+
+  function paintClock() {
+    var d = new Date(), t = kstDate(d), p = t.split('-');
+    if ($('tcDate')) $('tcDate').textContent = p[0] + '.' + p[1] + '.' + p[2] + ' ' + fmtWD(t);
+    if ($('tcTime')) $('tcTime').textContent = kstHM(d);
+    var md = $('mDate');
+    if (md) md.textContent = (+p[1]) + '월 ' + (+p[2]) + '일 ' + fmtWD(t) + '요일';
+  }
+
+  function paintChrome() {
+    var c = navCounts();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
+      var name = b.getAttribute('data-tab');
+      b.classList.toggle('on', name === ui.tab);
+      if (name === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+      var k = el.getAttribute('data-count'); var v = c[k] || 0;
+      el.textContent = (k === 'project' || v > 0) ? String(v) : '';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.seg [data-period]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-period') === ui.period);
+    });
+  }
+
+  function paintSync() {
+    var st = sync.state;
+    var text = st === 'synced' ? '동기화됨' : st === 'syncing' ? '동기화 중…' : st === 'needs_sql' ? '서버 준비 전' : st === 'error' ? '오프라인' : '로그인';
+    var btn = $('syncBtn'), lbl = $('syncLabel');
+    if (btn) btn.setAttribute('data-state', st);
+    if (lbl) lbl.textContent = text;
+  }
+
+  function paintAll() {
+    paintClock(); paintChrome(); paintSync(); renderView(); paintSide(); renderDock();
+  }
+
+  function bindStatic() {
+    /* 게이트 폼 */
+    $('gateForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var em = ($('gateEmail') && $('gateEmail').value || '').trim();
+      var btn = $('gateSend');
+      if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
+      gateMsg('', '');
+      sendMagicLink(em).then(function (r) {
+        if (btn) { btn.disabled = false; btn.textContent = '매직링크 보내기'; }
+        if (r.ok) { lsSet(LS.email, em.toLowerCase()); gateMsg('메일함을 확인하세요 — 링크를 누르면 이 화면으로 돌아옵니다.', 'ok'); }
+        else gateMsg(r.message || '보내지 못했어요', 'err');
+      });
     });
 
-    $('content').addEventListener('click', function (ev) {
+    /* 탭 (NAV + 하단 탭바) */
+    document.addEventListener('click', function (ev) {
+      var tb = ev.target.closest('[data-tab]');
+      if (tb && !tb.hasAttribute('data-act')) { setTab(tb.getAttribute('data-tab')); return; }
+    });
+
+    /* 본문 클릭 위임 */
+    $('view').addEventListener('click', function (ev) {
       var el = ev.target.closest('[data-act]'); if (!el) return;
       var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
-      if (act === 'toggle') { setDone(id, !el.getAttribute('aria-checked').includes('true')); return; }
+      if (act === 'toggle') {
+        var want = !el.getAttribute('aria-checked').includes('true');
+        setDone(id, want); return;
+      }
       if (act === 'undo') { setDone(id, false); return; }
+      if (act === 'open') { toggleDetail(id); return; }
       if (act === 'copy') {
         var tk = findTask(id); if (!tk) return;
         var evd = tk.evidence || {};
@@ -829,36 +1289,77 @@
         return;
       }
       if (act === 'decide') { decideProposal(id, el.getAttribute('data-decision')); return; }
-      if (act === 'period') {
-        ui.period = el.getAttribute('data-period'); lsSet(LS.ui, ui); renderContent();
-        try { window.scrollTo(0, 0); } catch (e) {}
-      }
+      if (act === 'period') { setPeriod(el.getAttribute('data-period')); return; }
+      if (act === 'report') { openReport(); return; }
+      if (act === 'toggle-week') { ui.weekOpen = !ui.weekOpen; renderView(); return; }
+      if (act === 'toggle-done') { ui.doneOpen = !ui.doneOpen; renderView(); return; }
     });
 
-    $('syncBtn').addEventListener('click', openSheet);
-    $('sheet').addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-close]')) { closeSheet(); return; }
-      var t = ev.target.closest('#sendLink, #syncNow, #signOut'); if (!t) return;
-      var id = t.id;
-      if (id === 'sendLink') {
-        var em = ($('loginEmail') && $('loginEmail').value) || '';
-        setSheetMsg('보내는 중…', '');
-        sendMagicLink(em).then(function (r) {
-          if (r.ok) { lsSet(LS.email, String(em).trim().toLowerCase()); setSheetMsg('메일함을 확인하세요 — 링크를 누르면 이 페이지로 돌아옵니다.', 'ok'); }
-          else setSheetMsg(r.message || '보내지 못했어요', 'err');
+    /* 기간 seg (main-head · m-date — #view 밖) */
+    document.addEventListener('click', function (ev) {
+      var p = ev.target.closest('[data-act="period"]'); if (p) { setPeriod(p.getAttribute('data-period')); }
+    });
+
+    /* SIDE 위임 */
+    $('side').addEventListener('click', function (ev) {
+      var el = ev.target.closest('[data-act]'); if (!el) return;
+      var act = el.getAttribute('data-act');
+      if (act === 'toggle-up') { ui.upMore = !ui.upMore; paintSide(); return; }
+      if (act === 'goto-proposal') { setTab('proposal'); return; }
+      if (act === 'goto-up') { ui.tab = 'today'; ui.period = 'w'; lsSet(LS.ui, ui); paintChrome(); renderView(); return; }
+      if (act === 'open-sheet') { openSheet(); return; }
+    });
+
+    /* NAV 숏컷 독 */
+    $('nav').addEventListener('click', function (ev) {
+      var g = ev.target.closest('.dock-seg button[data-group]');
+      if (g) { dock.group = g.getAttribute('data-group'); dock.more = false; lsSet(LS.dockGroup, dock.group); renderDock(); return; }
+      var el = ev.target.closest('[data-act]'); if (!el) return;
+      var act = el.getAttribute('data-act');
+      if (act === 'yt-toggle') { dock.ytOpen = !dock.ytOpen; renderDock(); return; }
+      if (act === 'dock-more') { dock.more = !dock.more; renderDock(); return; }
+    });
+    $('dockToggle').addEventListener('click', function () { setDockOpen(!(dock.open !== false)); });
+
+    /* 숏컷 시트 */
+    $('dockSheet').addEventListener('click', function (ev) {
+      if (ev.target === $('dockSheet')) { $('dockSheet').close(); return; }
+      if (ev.target.closest('[data-sheet-close]')) { $('dockSheet').close(); return; }
+      var g = ev.target.closest('[data-sheet-group]'); if (g) { dock.sheetGroup = g.getAttribute('data-sheet-group'); renderSheetDock(); return; }
+      var p = ev.target.closest('[data-pin]'); if (p) { togglePin(p.getAttribute('data-pin')); return; }
+    });
+    document.addEventListener('click', function (ev) {
+      var e = ev.target.closest('[data-dock-edit]');
+      if (e) { ev.preventDefault(); openDockSheet(true); }
+    });
+
+    /* 회사 보고 모달 */
+    $('reportDlg').addEventListener('click', function (ev) {
+      if (ev.target === $('reportDlg')) { $('reportDlg').close(); return; }
+      if (ev.target.closest('[data-report-close]')) { $('reportDlg').close(); return; }
+      if (ev.target.closest('#rdCopy')) {
+        var text = buildReport(today());
+        copyText(text).then(function (ok) {
+          if (ok) toast('회사 보고 문구가 복사되었어요');
+          else toast('복사하지 못했어요. 미리보기를 길게 눌러 직접 복사해 주세요');
         });
-      } else if (id === 'syncNow') {
-        setSheetMsg('동기화 중…', '');
-        fullSync().then(function () { renderSheet(); });
-      } else if (id === 'signOut') {
-        signOut();
+        return;
       }
     });
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+    $('rdKpi').addEventListener('input', function (ev) {
+      var inp = ev.target.closest('[data-kpi]'); if (!inp) return;
+      setReportFigure(inp.getAttribute('data-kpi'), inp.value);
+    });
 
-    /* AI 패널 */
+    /* AI 드로어 */
+    $('aiOpen').addEventListener('click', openAiDrawer);
+    $('aiBtnMobile').addEventListener('click', openAiDrawer);
+    $('aiDrawer').addEventListener('click', function (ev) {
+      if (ev.target === $('aiDrawer')) { $('aiDrawer').close(); return; }
+      if (ev.target.closest('[data-ai-close]')) { $('aiDrawer').close(); return; }
+    });
     $('aiQ').addEventListener('input', function () { ai.q = this.value; saveAi(); });
-    Array.prototype.forEach.call(document.querySelectorAll('.ai-btn'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.ai-b'), function (b) {
       b.addEventListener('click', function () { openAi(b.getAttribute('data-ai')); });
     });
     Array.prototype.forEach.call(document.querySelectorAll('.ai-src-b'), function (b) {
@@ -873,17 +1374,22 @@
       if (any && !window.confirm('붙여넣은 답변 4칸을 모두 지울까요?')) return;
       ai.answers = { chatgpt: '', perplexity: '', gemini: '', claude: '' }; saveAi(); paintAi(); toast('답변 칸을 비웠어요');
     });
-
-    /* 화면 크기 전환 · 복귀 · 온라인 */
-    var wasDesk = isDesktop();
-    window.addEventListener('resize', function () {
-      var d = isDesktop();
-      if (d !== wasDesk) {
-        wasDesk = d;
-        if (d && ui.tab === 'ai') { ui.tab = 'today'; ui.period = 'd'; lsSet(LS.ui, ui); }
-        paintAll();
-      }
+    $('aiToPickle').addEventListener('click', function () {
+      copyText(picklePrompt()).then(function (ok) {
+        toast(ok ? '피클에게 보낼 맥락을 복사했어요 — 피클 앱에 붙여넣기' : '복사하지 못했어요');
+      });
     });
+
+    /* 동기화 시트 */
+    $('syncBtn').addEventListener('click', openSheet);
+    $('sheet').addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-close]')) { closeSheet(); return; }
+      var t = ev.target.closest('#syncNow, #signOut'); if (!t) return;
+      if (t.id === 'syncNow') { setSheetMsg('동기화 중…', ''); fullSync().then(function () { renderSheet(); }); }
+      else if (t.id === 'signOut') signOut();
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+
     document.addEventListener('visibilitychange', function () { if (!document.hidden && isLoggedIn()) fullSync(); });
     window.addEventListener('online', function () { if (isLoggedIn()) fullSync(); });
   }
@@ -892,57 +1398,24 @@
   function boot() {
     session = lsGet(LS.session, null);
     var savedUi = lsGet(LS.ui, null);
-    if (savedUi && savedUi.tab) { ui.tab = savedUi.tab; ui.period = savedUi.period || 'd'; }
+    if (savedUi && TAB_LABEL[savedUi.tab]) { ui.tab = savedUi.tab; ui.period = savedUi.period === 'w' || savedUi.period === 'm' ? savedUi.period : 'd'; }
     var savedAi = lsGet(LS.ai, null);
     if (savedAi) {
       ai.q = savedAi.q || '';
       ai.src = AI_NAMES[savedAi.src] ? savedAi.src : 'chatgpt';
       ai.answers = Object.assign({ chatgpt: '', perplexity: '', gemini: '', claude: '' }, savedAi.answers || {});
     }
-    doneMap = lsGet(LS.done, {}) || {};
     var d0 = lsGet(LS.dirty, null); if (d0) dirty = { done: d0.done || {}, prop: d0.prop || {} };
-    summaryMap = lsGet(LS.summary, {}) || {};
-    var cachedProps = lsGet(LS.proposals, null);
-    if (Array.isArray(cachedProps)) proposals = cachedProps;
-
-    var t = today(), p = t.split('-');
-    $('todayChip').textContent = p[0] + '.' + p[1] + '.' + p[2] + ' ' + fmtWD(t) + '요일';
+    report = loadReport();
 
     bindStatic();
+    paintClock();
     paintAi();
+    clockTimer = setInterval(function () { paintClock(); }, 30000);
 
     var redir = handleAuthRedirect();
-
-    fetch(CFG.seed, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('seed ' + r.status);
-      return r.json();
-    }).then(function (j) {
-      seedTasks = (j.tasks || []).map(normTask);
-      seedProposals = (j.proposals || []).map(function (x) { return rowToProp(x); });
-      seedUpdatedAt = j.updated_at || '';
-      lsSet(LS.tasksCache, j); lsSet(LS.seedAt, seedUpdatedAt);
-      seedLoaded = true;
-    }).catch(function () {
-      var c = lsGet(LS.tasksCache, null);
-      if (c) { seedTasks = (c.tasks || []).map(normTask); seedProposals = (c.proposals || []).map(function (x) { return rowToProp(x); }); seedUpdatedAt = c.updated_at || ''; seedLoaded = true; }
-    }).then(function () {
-      /* 시드 제안 중 로컬에 없는 새 항목은 더합니다 */
-      seedProposals.forEach(function (sp) {
-        if (!proposals.some(function (x) { return x.id === sp.id; })) proposals.push(clone(sp));
-      });
-      lsSet(LS.proposals, proposals);
-      mergeTasks();
-      paintAll();
-
-      if (redir && redir.error) { sync.state = 'error'; sync.error = redir.error; paintSync(); openSheet(); }
-      else if (redir && redir.ok) {
-        sync.state = 'syncing'; paintSync();
-        fullSync().then(function (ok) { if (ok) toast('로그인 완료 — ' + (session.email || '') + ' 동기화됐어요'); });
-      } else if (isLoggedIn()) {
-        fullSync();
-      }
-      if (!seedLoaded) toast('할 일 목록을 불러오지 못했어요 — 연결을 확인해 주세요');
-    });
+    if (isLoggedIn()) enterApp(!!(redir && redir.ok));
+    else showGate(redir && redir.error ? redir.error : '', redir && redir.error ? 'err' : '');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
