@@ -199,19 +199,19 @@
     var out = {};
     if (B.tone === 'fun') {
       out.insta = { k: '인스타그램 릴스', t: core + '\n' + (shop ? shop + '의 ' : '가게 ') + '오늘 모습을 짧게 담았어요! 마음에 들면 저장·공유해 주세요 ✨\n\n' + tags + ' #오늘의가게' };
-      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: core + ' — ' + (shop ? shop + '의 ' : '') + '가게 이야기를 짧은 영상으로 담았습니다. ' + tags };
+      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: (shop ? shop + '의 ' : '가게 ') + '이야기를 짧은 영상으로 담았습니다. ' + tags };
       out.tiktok = { k: '틱톡', t: core + ' ✨ ' + (shop || '') + '\n' + tags + ' #틱톡추천' };
       out.blog = { k: '네이버 블로그', t: (shop ? shop + ' ' : '') + core + ' 이야기\n\n안녕하세요' + (shop ? ', ' + shop + '입니다.' : '입니다.') + ' 이번 글에는 ' + core + ' 모습을 담았어요. 궁금하신 점은 댓글로 남겨 주세요.\n\n' + tags };
       out.danggun = { k: '당근 동네소식', t: (shop ? shop + ' · ' : '') + core + '\n동네 이웃님들께 먼저 알려요! 궁금한 점은 댓글이나 채팅으로 편하게 물어봐 주세요.' };
     } else if (B.tone === 'cozy') {
       out.insta = { k: '인스타그램 릴스', t: core + '\n' + (shop ? shop + '에서 ' : '') + '천천히 둘러보실 수 있어요. 편한 마음으로 들러 주세요.\n\n' + tags };
-      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: core + ' — ' + (shop ? shop + '의 ' : '') + '한쪽을 조용히 담았습니다. ' + tags };
+      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: (shop ? shop + '의 ' : '가게 ') + '한쪽을 조용히 담았습니다. ' + tags };
       out.tiktok = { k: '틱톡', t: core + '\n' + (shop || '') + ' ' + tags };
       out.blog = { k: '네이버 블로그', t: (shop ? shop + ' ' : '') + core + ' 이야기\n\n안녕하세요' + (shop ? ', ' + shop + '입니다.' : '입니다.') + ' 오늘은 ' + core + ' 모습을 천천히 담아 보았어요. 편하실 때 들러 주세요.\n\n' + tags };
       out.danggun = { k: '당근 동네소식', t: (shop ? shop + ' · ' : '') + core + '\n가까이 사시는 이웃님들께 조용히 알려요. 궁금하신 점은 편하게 물어봐 주세요.' };
     } else {
       out.insta = { k: '인스타그램 릴스', t: core + '\n' + (shop ? shop + '의 ' : '가게 ') + '소식을 한 편에 담았어요. 자세한 안내는 매장에서 확인해 주세요.\n\n' + tags };
-      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: core + ' — ' + (shop ? shop + '의 ' : '') + '이야기를 짧은 영상으로 담았습니다. ' + tags };
+      out.youtube = { k: '유튜브 쇼츠 제목', t: (core + (shop ? ' | ' + shop : '')).slice(0, 40), t2: (shop ? shop + '의 ' : '가게 ') + '이야기를 짧은 영상으로 담았습니다. ' + tags };
       out.tiktok = { k: '틱톡', t: core + ' · ' + (shop || '') + '\n' + tags };
       out.blog = { k: '네이버 블로그', t: (shop ? shop + ' ' : '') + core + ' 이야기\n\n안녕하세요' + (shop ? ', ' + shop + '입니다.' : '입니다.') + ' 이번 글에서는 ' + core + ' 내용을 정리했습니다. 자세한 안내는 매장에서 확인해 주세요.\n\n' + tags };
       out.danggun = { k: '당근 동네소식', t: (shop ? shop + ' · ' : '') + core + '\n동네 이웃님들께 먼저 알려요. 궁금하신 점은 댓글이나 채팅으로 문의해 주세요.' };
