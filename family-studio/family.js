@@ -14,7 +14,7 @@
     face: false, facePos: { x: 0.5, y: 0.34, r: 0.2 },
     title: '', sub: '', titleTouched: false, subTouched: false,
     vis: 'family', publicWarned: false,
-    composer: null, raf: 0, t0: 0, soundOn: false,
+    composer: null, raf: 0, t0: 0, soundOn: false, reelSound: false,
     blob: null, blobUrl: '', recExt: '', recId: '',
     settings: { ai: false }, records: []
   };
@@ -160,6 +160,7 @@
 
   /* ── 자막 시트 ── */
   function openCapSheet() {
+    CK.stopAllMedia();
     $('#capTitle').value = F.title || '';
     $('#capSub').value = F.sub || '';
     $('#capBack').hidden = false;
@@ -234,11 +235,16 @@
         face: F.face ? F.facePos : null
       });
     } catch (e) { CK.load.hide(); startPreview(); CK.toast('영상을 만들지 못했어요'); return; }
-    var audioStream = null;
+    var audioStream = null, audioReady = Promise.resolve(false);
     if (F.music) {
-      try { CK.BGM.play(F.theme); audioStream = CK.BGM.capture(); } catch (e) { audioStream = null; }
+      try {
+        audioStream = CK.BGM.capture();
+        audioReady = CK.BGM.play(F.theme, { duration: comp.duration, fadeIn: 0.5, gain: 1.3 });
+      } catch (e) { audioStream = null; }
     }
-    RD().record(comp, function (p) { CK.load.progress(p); }, audioStream).then(function (res) {
+    audioReady.catch(function () {}).then(function () {
+      return RD().record(comp, function (p) { CK.load.progress(p); }, audioStream);
+    }).then(function (res) {
       try { CK.BGM.stop(); } catch (e) {}
       CK.load.hide();
       F.blob = res.blob; F.recExt = res.ext; F.recMime = res.mime;
@@ -265,17 +271,17 @@
 
   function showDone(noVideo) {
     var v = $('#famResultVideo'), cv = $('#famDoneCanvas');
+    F.vis = 'family'; $('#famVis').value = 'family'; updateVisNote();
+    CK.go('scrFamDone');
     if (F.blobUrl && !noVideo) {
       v.src = F.blobUrl; v.hidden = false; cv.hidden = true;
-      try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
       v.loop = true; v.muted = true;
+      try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
     } else {
       v.hidden = true; cv.hidden = true;
       if (F.composer) { F.composer.drawFrame(0.8); mountFamCanvas('#famDoneStage'); }
       CK.toast('이 브라우저는 영상 저장을 지원하지 않아 사진과 문구로 저장할게요');
     }
-    F.vis = 'family'; $('#famVis').value = 'family'; updateVisNote();
-    CK.go('scrFamDone');
     saveRecord(noVideo);
   }
 
@@ -413,21 +419,59 @@
     CK.renderAccount(); CK.renderInstall();
   }
 
-  /* ── 예시 쇼릴 소리 ── */
-  function setSound(on) {
-    F.soundOn = on;
-    var v = $('#famReelVideo');
-    if (v) { v.muted = !on; if (on) v.play().catch(function () {}); }
+  /* ── 소리: 홈 예시 쇼릴은 그 영상의 소리만, 테마 화면은 배경음악 미리듣기만 ── */
+  function syncSoundBtns() {
     var b = $('#famSound'), tx = $('#famSoundTx');
-    if (b) { b.setAttribute('aria-pressed', String(on)); var x = b.querySelector('.snd-x'), w = b.querySelector('.snd-w'); if (x) x.toggleAttribute('hidden', on); if (w) w.toggleAttribute('hidden', !on); }
-    if (tx) tx.textContent = on ? '소리 끄기' : '소리 켜기';
-    var b2 = $('#famSnd2'); if (b2) { b2.setAttribute('aria-pressed', String(on)); $('#famSnd2Tx').textContent = on ? '소리 끄기' : '소리 켜기'; }
-    if (on) CK.BGM.play(F.theme); else CK.BGM.stop();
+    if (b) {
+      b.setAttribute('aria-pressed', String(!!F.reelSound));
+      var x = b.querySelector('.snd-x'), w = b.querySelector('.snd-w');
+      if (x) x.toggleAttribute('hidden', !!F.reelSound);
+      if (w) w.toggleAttribute('hidden', !F.reelSound);
+    }
+    if (tx) tx.textContent = F.reelSound ? '소리 끄기' : '소리 켜기';
+    var b2 = $('#famSnd2');
+    if (b2) {
+      b2.setAttribute('aria-pressed', String(!!F.soundOn));
+      var t2 = $('#famSnd2Tx'); if (t2) t2.textContent = F.soundOn ? '소리 끄기' : '소리 켜기';
+    }
   }
-  function toggleSound() { setSound(!F.soundOn); }
+  function toggleReelSound() {
+    F.reelSound = !F.reelSound;
+    var v = $('#famReelVideo');
+    if (v) {
+      v.muted = !F.reelSound;
+      if (F.reelSound) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    syncSoundBtns();
+  }
+  function toggleThemeSound() {
+    F.soundOn = !F.soundOn;
+    try { if (F.soundOn && F.music) CK.BGM.play(F.theme); else CK.BGM.stop(); } catch (e) {}
+    syncSoundBtns();
+  }
 
   function stopVideo() {
-    var v = $('#famResultVideo'); if (v && !v.hidden) { try { v.pause(); } catch (e) {} }
+    var v = $('#famResultVideo'); if (v && !v.hidden) { try { v.pause(); } catch (e) {} try { v.muted = true; } catch (e) {} }
+  }
+
+  /* 홈 예시 쇼릴을 '무음'으로만 다시 재생 — 소리 버튼 상태는 켜지 않는다 */
+  function startReelMuted() {
+    var v = $('#famReelVideo');
+    if (!v) return;
+    try { v.muted = true; } catch (e) {}
+    if (F.reelSound) { F.reelSound = false; syncSoundBtns(); }
+    try { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+  }
+  function resumeQuiet() {
+    if (CK.screen === 'scrFamHome') startReelMuted();
+  }
+  /* 무엇이든 소리를 멈출 때 — 상태 표시도 '꺼짐'으로 되돌린다 */
+  function onMediaStop() {
+    stopPreview();
+    if (F.soundOn || F.reelSound) { F.soundOn = false; F.reelSound = false; }
+    var v = $('#famReelVideo'); if (v) { try { v.muted = true; } catch (e) {} }
+    var v2 = $('#famResultVideo'); if (v2) { try { v2.muted = true; } catch (e) {} }
+    syncSoundBtns();
   }
 
   function fresh() {
@@ -437,8 +481,9 @@
     F.files = []; F.photos = []; F.hasVideo = false; F.blob = null; F.blobUrl = ''; F.recExt = ''; F.recId = '';
     F.title = ''; F.sub = ''; F.titleTouched = false; F.subTouched = false;
     F.theme = 'cozy'; F.ratio = '4:5'; F.quality = 'hd'; F.font = 'auto'; F.frame = 'none'; F.zoom16 = false; F.music = true; F.face = false;
-    F.soundOn = false; F.publicWarned = false;
-    var v = $('#famReelVideo'); if (v) { v.muted = true; try { v.play().catch(function () {}); } catch (e) {} }
+    F.soundOn = false; F.reelSound = false; F.publicWarned = false;
+    syncSoundBtns();
+    CK.go('scrFamHome');
   }
 
   /* ── 이벤트 바인딩 ── */
@@ -447,16 +492,16 @@
 
     $('#famPick').addEventListener('click', function () { CK.pickFiles(onFiles); });
     $('#famRecStart').addEventListener('click', function () { CK.go('scrFamHome'); CK.pickFiles(onFiles); });
-    $('#famSound').addEventListener('click', toggleSound);
-    $('#famSnd2').addEventListener('click', toggleSound);
-    $('#famBackPick').addEventListener('click', function () { stopPreview(); stopVideo(); CK.BGM.stop(); F.soundOn = false; CK.pickFiles(onFiles); });
+    $('#famSound').addEventListener('click', toggleReelSound);
+    $('#famSnd2').addEventListener('click', toggleThemeSound);
+    $('#famBackPick').addEventListener('click', function () { CK.stopAllMedia(); F.soundOn = false; F.reelSound = false; syncSoundBtns(); CK.pickFiles(onFiles); });
 
     $$('#famThemes .theme').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme')); }); });
     $('#famCapEdit').addEventListener('click', openCapSheet);
     $('#capApply').addEventListener('click', applyCap);
     $('#capReset').addEventListener('click', resetCap);
 
-    $('#famDetailOpen').addEventListener('click', function () { syncDetailUi(); $('#detailBack').hidden = false; document.body.classList.add('sheet-open'); });
+    $('#famDetailOpen').addEventListener('click', function () { CK.stopAllMedia(); syncDetailUi(); $('#detailBack').hidden = false; document.body.classList.add('sheet-open'); });
     $('#detailClose').addEventListener('click', CK.closeSheets);
     bindSeg('segFont', function (v) { F.font = v; if (F.composer) F.composer.set('font', v); syncDetailUi(); });
     bindSeg('segFrame', function (v) { F.frame = v; if (F.composer) F.composer.set('frame', v); syncDetailUi(); });
@@ -490,7 +535,7 @@
     });
     $('#famSave').addEventListener('click', doSave);
     $('#famCopyCap').addEventListener('click', copyCap);
-    $('#famNew').addEventListener('click', function () { fresh(); CK.go('scrFamHome'); });
+    $('#famNew').addEventListener('click', function () { fresh(); });
 
     $('#famAiSw').addEventListener('click', function () {
       F.settings.ai = !F.settings.ai; saveSettings(); renderSettings();
@@ -509,31 +554,30 @@
     });
 
     renderRecords(); renderSettings();
-    $('#famSnd2').setAttribute('aria-pressed', 'false');
+    syncSoundBtns();
 
-    /* 첫 방문 자동재생 실패 대비 */
-    var v = $('#famReelVideo');
-    if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    /* 첫 방문 자동재생 실패 대비 — 반드시 무음 */
+    startReelMuted();
   }
 
   CK.Family.init = init;
   CK.Family.onModeShow = function (mode) {
     if (mode !== 'family') {
-      /* Biz 모드로 나갈 때는 가족 기록을 화면(DOM)에서도 지운다 — 가족 데이터가 Biz 화면에 남지 않게 */
+      /* Biz 모드로 나갈 때는 가족 기록을 화면(DOM)에서도 지운다 — 가족 데이터가 Biz 화면에 남기지 않게 */
       stopPreview(); stopVideo(); CK.BGM.stop();
       CK.releaseVideo($('#famResultVideo'));
       var rl = $('#famRecList'); if (rl) rl.innerHTML = '';
       return;
     }
-    F.soundOn = false;
-    var v = $('#famReelVideo'); if (v) { v.muted = true; try { v.play().catch(function () {}); } catch (e) {} }
-    var b = $('#famSound'), tx = $('#famSoundTx');
-    if (b) { b.setAttribute('aria-pressed', 'false'); var x = b.querySelector('.snd-x'), w = b.querySelector('.snd-w'); if (x) x.removeAttribute('hidden'); if (w) w.setAttribute('hidden', ''); }
-    if (tx) tx.textContent = '소리 켜기';
-    $('#famSnd2').setAttribute('aria-pressed', 'false'); $('#famSnd2Tx').textContent = '소리 켜기';
+    F.soundOn = false; F.reelSound = false;
+    syncSoundBtns();
+    startReelMuted();
     renderRecords();
   };
   CK.Family.onTabCreate = function () { stopPreview(); stopVideo(); CK.BGM.stop(); };
+  CK.Family.onMediaStop = onMediaStop;
+  CK.Family.resumeQuiet = resumeQuiet;
+  CK.Family.startReelMuted = startReelMuted;
   CK.Family.renderRecords = renderRecords;
   CK.Family.renderSettings = renderSettings;
 })();

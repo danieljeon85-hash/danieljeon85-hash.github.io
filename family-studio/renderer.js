@@ -10,13 +10,18 @@
   var RATIOS = { '4:5': [4, 5], '1:1': [1, 1], '9:16': [9, 16], '16:9': [16, 9] };
 
   /* 자막 스타일 종류: shadow(포근) · box(신남) · bubble(귀여움) · line(잔잔) · bar(깔끔) */
+  /* transKinds: 장면이 바뀔 때마다 번갈아 쓰는 전환 — fade(겹침) · slide(오른→왼) · slideup(아래→위) · zoomin(빠르게 다가옴) · pop(살짝 튀어 오름) */
   var THEMES = {
-    cozy: { id: 'cozy', name: '포근한 날', per: 2.8, trans: 0.9, kb: 1.12, capStyle: 'shadow', font: 'sans', subDefault: '포근한 하루였어요', scrim: 0.46 },
-    fun: { id: 'fun', name: '신나는 하루', per: 1.9, trans: 0.32, kb: 1.2, capStyle: 'box', font: 'sans', subDefault: '신나는 하루!', scrim: 0.3 },
-    cute: { id: 'cute', name: '귀여운 순간', per: 2.4, trans: 0.38, kb: 1.1, capStyle: 'bubble', font: 'hand', subDefault: '귀여운 순간 발견', scrim: 0.14 },
-    calm: { id: 'calm', name: '잔잔한 기록', per: 3.2, trans: 1.15, kb: 1.06, capStyle: 'line', font: 'sans', subDefault: '', scrim: 0.34 },
-    clean: { id: 'clean', name: '깔끔하게', per: 2.4, trans: 0.45, kb: 1.1, capStyle: 'bar', font: 'sans', subDefault: '', scrim: 0.5 }
+    cozy: { id: 'cozy', name: '포근한 날', per: 2.8, trans: 0.9, kb: 1.12, capStyle: 'shadow', font: 'sans', subDefault: '포근한 하루였어요', scrim: 0.46, transKinds: ['fade', 'slideup', 'zoomin'] },
+    fun: { id: 'fun', name: '신나는 하루', per: 1.9, trans: 0.34, kb: 1.2, capStyle: 'box', font: 'sans', subDefault: '신나는 하루!', scrim: 0.3, transKinds: ['slide', 'fade', 'slide'] },
+    cute: { id: 'cute', name: '귀여운 순간', per: 2.4, trans: 0.4, kb: 1.1, capStyle: 'bubble', font: 'hand', subDefault: '귀여운 순간 발견', scrim: 0.14, transKinds: ['pop', 'slideup', 'pop'] },
+    calm: { id: 'calm', name: '잔잔한 기록', per: 3.2, trans: 1.15, kb: 1.06, capStyle: 'line', font: 'sans', subDefault: '', scrim: 0.34, transKinds: ['fade', 'zoomin', 'fade'] },
+    clean: { id: 'clean', name: '깔끔하게', per: 2.4, trans: 0.45, kb: 1.1, capStyle: 'bar', font: 'sans', subDefault: '', scrim: 0.5, transKinds: ['slide', 'fade', 'slide'] }
   };
+
+  /* 자막 세이프존 — 아래 14%(숏폼 UI·카드 크롭)와 좌우 6.8% 안쪽에만 자막을 그린다 */
+  var SAFE_BOTTOM = 0.14;
+  var SAFE_SIDE = 0.068;
 
   var MAX_TOTAL = 28; /* 한 편 최대 길이(초) */
 
@@ -70,6 +75,28 @@
       if (line) out.push(line);
     });
     return out;
+  }
+
+  /* 자막 자동 맞춤 — maxLines 안에 들어올 때까지 글자 크기를 줄이고, 그래도 넘치면 마지막 줄을 말줄임 */
+  function fitBlock(ctx, text, maxWFor, fontFn, startFs, minFs, maxLines) {
+    var fs = startFs, lines = [], step = Math.max(1, Math.round(startFs * 0.03));
+    var wOf = function (k) { return typeof maxWFor === 'function' ? maxWFor(k) : maxWFor; };
+    for (; fs >= minFs; fs -= step) {
+      ctx.font = fontFn(fs);
+      lines = wrapLines(ctx, text, wOf(fs));
+      if (lines.length <= maxLines) break;
+    }
+    if (fs < minFs) fs = minFs;
+    ctx.font = fontFn(fs);
+    lines = wrapLines(ctx, text, wOf(fs));
+    if (!lines.length) lines = [''];
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1], w = wOf(fs);
+      while (last.length > 1 && ctx.measureText(last + '…').width > w) last = last.slice(0, -1);
+      lines[maxLines - 1] = last.replace(/\s+$/, '') + '…';
+    }
+    return { fs: fs, lines: lines };
   }
 
   function themeFont(theme, fontOpt, size, weight) {
@@ -157,19 +184,23 @@
       var p = clamp01((t - i * per) / per);
       var kbTarget = (st.zoomTo && st.zoomTo > 1.001) ? st.zoomTo : theme.kb;
       var kbOn = st.zoom && kbTarget > 1.001;
-      var zoom = kbOn ? 1 + (kbTarget - 1) * easeInOut(p) : 1.0;
-      /* 방향 번갈아 — 0: 왼→오른쪽, 1: 오른→왼쪽 */
+      var e = easeInOut(p);
+      /* 켄번즈: 짝수 장은 천천히 다가가고(확대), 홀수 장은 빠져나가며(축소) — 장마다 방향이 번갈아 단조롭지 않다 */
+      var zoomIn = (i % 2 === 0) || (st.zoomTo > 1.001);
+      var zoom = kbOn ? (zoomIn ? 1 + (kbTarget - 1) * e : kbTarget - (kbTarget - 1) * e) : 1.0;
       var dir = (i % 2 === 0) ? 1 : -1;
-      var drift = kbOn ? (0.018 * (p - 0.5) * dir) : 0;
-      drawPhoto(ctx, photos[i], box, zoom, drift, 0);
+      var drift = kbOn ? (0.02 * (zoomIn ? (e - 0.5) : (0.5 - e)) * dir) : 0;
+      var driftY = kbOn ? (0.008 * (zoomIn ? (e - 0.5) : (0.5 - e)) * (i % 3 === 0 ? -1 : 1)) : 0;
+      drawPhoto(ctx, photos[i], box, zoom, drift, driftY);
       drawFace(box);
-      /* 자막 가독성 그라데이션 */
+      /* 자막 가독성 그라데이션 — 자막이 놓이는 세이프존 위(아래 14% 위)까지 충분히 어둡게 */
       var sc = theme.scrim;
       if (sc > 0) {
-        var g = ctx.createLinearGradient(0, box.y + box.h * 0.42, 0, box.y + box.h);
+        var g = ctx.createLinearGradient(0, box.y + box.h * 0.34, 0, box.y + box.h);
         g.addColorStop(0, 'rgba(8,12,20,0)');
-        g.addColorStop(0.62, 'rgba(8,12,20,' + (sc * 0.55).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(8,12,20,' + sc.toFixed(3) + ')');
+        g.addColorStop(0.46, 'rgba(8,12,20,' + (sc * 0.42).toFixed(3) + ')');
+        g.addColorStop(0.78, 'rgba(8,12,20,' + sc.toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(8,12,20,' + (Math.min(1, sc * 1.05)).toFixed(3) + ')');
         ctx.fillStyle = g;
         ctx.fillRect(box.x, box.y, box.w, box.h);
       }
@@ -203,142 +234,157 @@
       ctx.restore();
     }
 
+    /* 자막 — 모든 스타일이 '아래 14% 세이프존 위 · 좌우 6.8% 안쪽' 안에만 그려지도록
+       글자 크기를 자동으로 맞추고(fitBlock) 박스·그림자·말풍선 꼬리까지 최하단을 계산한다. */
     function drawCaption(box, p, i) {
       var c = captionText();
       if (!c.title && !c.sub) return;
-      var pad = box.w * 0.068;
-      var maxW = box.w - pad * 2;
+      var safeB = Math.round(box.h * SAFE_BOTTOM);
+      var padX = Math.round(box.w * SAFE_SIDE);
+      var maxW = box.w - padX * 2;
+      var bottomY = box.y + box.h - safeB;      /* 자막(글자·박스·그림자·꼬리)의 최하단 한계선 */
+      var x0 = box.x + padX;
       var style = theme.capStyle;
+      var titleText = c.title || c.sub;
+      var hasSub = !!(c.title && c.sub);
+      var fSans = function (wgt) { return function (k) { return themeFont(theme, st.font, k, wgt); }; };
+      var fHand = function (wgt) { return function (k) { return themeFont(theme, 'hand', k, wgt); }; };
       ctx.save();
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'left';
       ctx.letterSpacing = '-0.02em';
 
       if (style === 'shadow') {
-        var fs = Math.round(box.w * 0.082);
-        ctx.font = themeFont(theme, st.font, fs, 800);
-        var lines = wrapLines(ctx, c.title || c.sub, maxW).slice(0, 2);
-        var lh = fs * 1.18;
-        var baseY = box.y + box.h - pad - (c.sub ? fs * 0.9 : 0);
-        ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = fs * 0.28; ctx.shadowOffsetY = fs * 0.05;
-        ctx.fillStyle = '#FFFFFF';
-        lines.forEach(function (ln, k) {
-          ctx.fillText(ln, box.x + pad, baseY - (lines.length - 1 - k) * lh);
-        });
-        if (c.sub) {
-          var sfs = Math.round(box.w * 0.048);
-          ctx.font = themeFont(theme, st.font, sfs, 600);
-          ctx.shadowBlur = sfs * 0.3;
-          ctx.globalAlpha = 0.92;
-          ctx.fillText(c.sub, box.x + pad, box.y + box.h - pad + sfs * 0.1 - 0);
+        var T = fitBlock(ctx, titleText, maxW, fSans(800), box.w * 0.082, box.w * 0.050, 2);
+        var S = hasSub ? fitBlock(ctx, c.sub, maxW, fSans(600), box.w * 0.048, box.w * 0.030, 2) : null;
+        var lh = T.fs * 1.18;
+        var yBase = bottomY - T.fs * 0.50;
+        if (S) {
+          var slh = S.fs * 1.36, sLast = bottomY - S.fs * 0.36;
+          ctx.font = fSans(600)(S.fs);
+          ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.94;
+          ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = S.fs * 0.28; ctx.shadowOffsetY = S.fs * 0.05;
+          S.lines.forEach(function (ln, k) { ctx.fillText(ln, x0, sLast - (S.lines.length - 1 - k) * slh); });
+          yBase = sLast - (S.lines.length - 1) * slh - S.fs * 1.65;
+          ctx.globalAlpha = 1;
         }
+        ctx.font = fSans(800)(T.fs);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = T.fs * 0.26; ctx.shadowOffsetY = T.fs * 0.04;
+        T.lines.forEach(function (ln, k) { ctx.fillText(ln, x0, yBase - (T.lines.length - 1 - k) * lh); });
         ctx.restore(); return;
       }
 
       if (style === 'box') {
-        var fs2 = Math.round(box.w * 0.092);
-        var sfs2 = Math.round(box.w * 0.05);
-        ctx.font = themeFont(theme, st.font, fs2, 800);
-        var lines2 = wrapLines(ctx, c.title || c.sub, maxW).slice(0, 2);
-        var lh2 = fs2 * 1.16;
-        var subH2 = c.sub ? sfs2 * 1.75 : 0;
-        var y2 = box.y + box.h - pad - subH2;
-        /* 줄마다 네이비 박스 하이라이트 */
-        lines2.forEach(function (ln, k) {
-          var ly = y2 - (lines2.length - 1 - k) * lh2;
+        var T2 = fitBlock(ctx, titleText, function (k) { return maxW - k * 0.72; }, fSans(800), box.w * 0.092, box.w * 0.056, 2);
+        var fsB = T2.fs, lh2 = fsB * 1.16;
+        var boxBottom = bottomY;
+        var S2 = null, sLast2 = 0, slh2 = 0;
+        if (hasSub) {
+          S2 = fitBlock(ctx, c.sub, maxW, fSans(700), box.w * 0.050, box.w * 0.030, 1);
+          slh2 = S2.fs * 1.34;
+          sLast2 = bottomY - S2.fs * 0.34;
+          boxBottom = sLast2 - (S2.lines.length - 1) * slh2 - S2.fs * 1.05;
+        }
+        var lastBase2 = boxBottom - fsB * 0.30;
+        ctx.font = fSans(800)(fsB);
+        T2.lines.forEach(function (ln, k) {
+          var ly = lastBase2 - (T2.lines.length - 1 - k) * lh2;
           var tw = ctx.measureText(ln).width;
-          roundRect(ctx, box.x + pad - fs2 * 0.34, ly - fs2 * 0.86, tw + fs2 * 0.68, fs2 * 1.16, fs2 * 0.26);
-          ctx.fillStyle = '#14213D';
-          ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(ln, box.x + pad, ly);
+          roundRect(ctx, x0 - fsB * 0.34, ly - fsB * 0.86, tw + fsB * 0.68, fsB * 1.16, fsB * 0.26);
+          ctx.fillStyle = '#14213D'; ctx.fill();
+          ctx.fillStyle = '#FFFFFF'; ctx.fillText(ln, x0, ly);
         });
-        if (c.sub) {
-          ctx.font = themeFont(theme, st.font, sfs2, 700);
+        if (S2) {
+          ctx.font = fSans(700)(S2.fs);
           ctx.fillStyle = '#FFFFFF';
-          ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = sfs2 * 0.4;
-          ctx.fillText(c.sub, box.x + pad, box.y + box.h - pad);
+          ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = S2.fs * 0.4;
+          S2.lines.forEach(function (ln, k) { ctx.fillText(ln, x0, sLast2 - (S2.lines.length - 1 - k) * slh2); });
         }
         ctx.restore(); return;
       }
 
       if (style === 'bubble') {
-        var fs3 = Math.round(box.w * 0.086);
-        ctx.font = themeFont(theme, 'hand', fs3, 700);
-        var lines3 = wrapLines(ctx, c.title || c.sub, maxW * 0.82).slice(0, 3);
-        var lh3 = fs3 * 1.16;
+        var T3 = fitBlock(ctx, titleText, function (k) { return maxW - k * 1.7; }, fHand(700), box.w * 0.086, box.w * 0.050, 3);
+        var fs3 = T3.fs, lh3 = fs3 * 1.16;
+        var bh = T3.lines.length * lh3 + fs3 * 0.62;
+        var bx = x0, by = bottomY - fs3 * 0.60 - bh;
+        ctx.font = fHand(700)(fs3);
         var maxLine = 0;
-        lines3.forEach(function (ln) { maxLine = Math.max(maxLine, ctx.measureText(ln).width); });
-        var bw = maxLine + fs3 * 1.1, bh = lines3.length * lh3 + fs3 * 0.62;
-        var bx = box.x + pad, by = box.y + box.h - pad - bh - fs3 * 0.55;
+        T3.lines.forEach(function (ln) { maxLine = Math.max(maxLine, ctx.measureText(ln).width); });
+        var bw = maxLine + fs3 * 1.1;
         ctx.fillStyle = 'rgba(255,255,255,0.96)';
         roundRect(ctx, bx, by, bw, bh, fs3 * 0.62); ctx.fill();
-        /* 말풍선 꼬리 */
+        /* 말풍선 꼬리 — 꼬리 끝까지 세이프존 위 */
         ctx.beginPath();
         ctx.moveTo(bx + fs3 * 0.9, by + bh - 2);
-        ctx.lineTo(bx + fs3 * 0.55, by + bh + fs3 * 0.62);
+        ctx.lineTo(bx + fs3 * 0.55, by + bh + fs3 * 0.58);
         ctx.lineTo(bx + fs3 * 1.6, by + bh - 2);
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#14213D';
-        lines3.forEach(function (ln, k) {
-          ctx.fillText(ln, bx + fs3 * 0.55, by + fs3 * 0.82 + k * lh3);
-        });
+        T3.lines.forEach(function (ln, k) { ctx.fillText(ln, bx + fs3 * 0.55, by + fs3 * 0.86 + k * lh3); });
         /* 살구 점 2개 (귀여움 포인트) */
         ctx.fillStyle = '#F4966A';
-        ctx.beginPath(); ctx.arc(bx + bw + fs3 * 0.3, by + fs3 * 0.2, fs3 * 0.16, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(bx + bw - fs3 * 0.2, by - fs3 * 0.34, fs3 * 0.11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + bw + fs3 * 0.28, by + fs3 * 0.2, fs3 * 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + bw - fs3 * 0.2, by - fs3 * 0.34, fs3 * 0.10, 0, Math.PI * 2); ctx.fill();
         ctx.restore(); return;
       }
 
       if (style === 'line') {
-        var fs4 = Math.round(box.w * 0.052);
-        ctx.font = themeFont(theme, st.font, fs4, 700);
-        var lines4 = wrapLines(ctx, c.title || c.sub, maxW).slice(0, 2);
-        var lh4 = fs4 * 1.5;
-        var yb = box.y + box.h - pad - (c.sub ? fs4 * 1.5 : 0);
+        var T4 = fitBlock(ctx, titleText, maxW, fSans(700), box.w * 0.052, box.w * 0.034, 2);
+        var S4 = hasSub ? fitBlock(ctx, c.sub, maxW, fSans(500), box.w * 0.036, box.w * 0.026, 1) : null;
+        var fs4 = T4.fs, lh4 = fs4 * 1.42;
+        var lineY, yb, sLast4 = 0;
+        if (S4) {
+          sLast4 = bottomY - S4.fs * 0.34;
+          lineY = sLast4 - S4.fs * 1.62;
+          yb = lineY - fs4 * 0.7;
+        } else { lineY = bottomY - 1; yb = lineY - fs4 * 0.7; }
         ctx.textAlign = 'center';
         ctx.fillStyle = '#FFFFFF';
         ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = fs4 * 0.4;
-        lines4.forEach(function (ln, k) { ctx.fillText(ln, box.x + box.w / 2, yb - (lines4.length - 1 - k) * lh4); });
-        /* 얇은 선 + 날짜 느낌의 작은 글씨 */
+        ctx.font = fSans(700)(fs4);
+        T4.lines.forEach(function (ln, k) { ctx.fillText(ln, box.x + box.w / 2, yb - (T4.lines.length - 1 - k) * lh4); });
         ctx.shadowBlur = 0;
         ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = Math.max(1.5, box.w * 0.003);
         var lw = box.w * 0.12;
-        var lineY = yb + fs4 * 0.62;
         ctx.beginPath(); ctx.moveTo(box.x + box.w / 2 - lw / 2, lineY); ctx.lineTo(box.x + box.w / 2 + lw / 2, lineY); ctx.stroke();
-        if (c.sub) {
-          var sfs4 = Math.round(box.w * 0.036);
-          ctx.font = themeFont(theme, st.font, sfs4, 500);
+        if (S4) {
+          ctx.font = fSans(500)(S4.fs);
           ctx.globalAlpha = 0.86;
-          ctx.fillText(c.sub, box.x + box.w / 2, lineY + sfs4 * 1.75);
+          ctx.fillText(S4.lines[0], box.x + box.w / 2, sLast4);
         }
         ctx.restore(); return;
       }
 
       /* bar — Biz 깔끔 톤: 왼쪽 포인트 바 + 굵은 제목 + 작은 설명 */
-      var fs5 = Math.round(box.w * 0.084);
-      var sfs5 = Math.round(box.w * 0.046);
-      ctx.font = themeFont(theme, st.font, fs5, 800);
-      var lines5 = wrapLines(ctx, c.title || c.sub, maxW - fs5 * 0.6).slice(0, 2);
-      var lh5 = fs5 * 1.2;
-      var subH5 = c.sub ? sfs5 * 1.8 : 0;
-      var y5 = box.y + box.h - pad - subH5;
-      var firstBase5 = y5 - (lines5.length - 1) * lh5;
-      var barW = Math.max(6, box.w * 0.012);
+      var barW2 = Math.max(6, box.w * 0.012);
+      var T5 = fitBlock(ctx, titleText, function (k) { return maxW - barW2 - k * 0.36; }, fSans(800), box.w * 0.084, box.w * 0.052, 2);
+      var fs5 = T5.fs, lh5 = fs5 * 1.2;
+      var S5 = hasSub ? fitBlock(ctx, c.sub, function (k) { return maxW - barW2 - k * 0.36; }, fSans(600), box.w * 0.046, box.w * 0.030, 2) : null;
+      var slh5 = S5 ? S5.fs * 1.36 : 0;
+      var sLast5 = S5 ? bottomY - S5.fs * 0.34 : 0;
+      var lastBase5 = S5 ? sLast5 - (S5.lines.length - 1) * slh5 - S5.fs * 1.55 : bottomY - fs5 * 0.20;
+      var firstBase5 = lastBase5 - (T5.lines.length - 1) * lh5;
       var barTop = firstBase5 - fs5 * 0.84;
-      var barBot = y5 + fs5 * 0.16;
-      roundRect(ctx, box.x + pad, barTop, barW, barBot - barTop, barW / 2);
+      var barBot = lastBase5 + fs5 * 0.16;
+      roundRect(ctx, x0, barTop, barW2, barBot - barTop, barW2 / 2);
       ctx.fillStyle = '#FF6B45'; ctx.fill();
+      ctx.font = fSans(800)(fs5);
       ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = fs5 * 0.25;
       ctx.fillStyle = '#FFFFFF';
-      lines5.forEach(function (ln, k) { ctx.fillText(ln, box.x + pad + barW + fs5 * 0.34, firstBase5 + k * lh5); });
-      if (c.sub) {
-        ctx.font = themeFont(theme, st.font, sfs5, 600);
-        ctx.shadowBlur = sfs5 * 0.35;
-        ctx.globalAlpha = 0.95;
-        ctx.fillText(c.sub, box.x + pad + barW + fs5 * 0.34, box.y + box.h - pad);
+      T5.lines.forEach(function (ln, k) { ctx.fillText(ln, x0 + barW2 + fs5 * 0.34, firstBase5 + k * lh5); });
+      if (S5) {
+        ctx.font = fSans(600)(S5.fs);
+        ctx.shadowBlur = S5.fs * 0.35; ctx.globalAlpha = 0.95;
+        S5.lines.forEach(function (ln, k) { ctx.fillText(ln, x0 + barW2 + fs5 * 0.34, sLast5 - (S5.lines.length - 1 - k) * slh5); });
       }
       ctx.restore();
+    }
+
+    function transKind(i) {
+      var list = theme.transKinds || ['fade'];
+      return list[((i - 1) % list.length + list.length) % list.length];
     }
 
     function drawFrame(t) {
@@ -350,11 +396,30 @@
       var local = t - i * per;
       var trans = Math.min(theme.trans, per * 0.6);
       if (i > 0 && local < trans) {
-        drawSlide(i - 1, t);
-        ctx.save();
-        ctx.globalAlpha = easeOut(local / trans);
-        drawSlide(i, t);
-        ctx.restore();
+        var raw = local / trans;
+        var q = easeOut(raw);
+        var kind = transKind(i);
+        if (kind === 'slide') {
+          /* 새 장면이 오른쪽에서 매끄럽게 밀고 들어온다 */
+          drawSlide(i - 1, t);
+          ctx.save(); ctx.translate((1 - q) * W, 0); drawSlide(i, t); ctx.restore();
+        } else if (kind === 'slideup') {
+          /* 아래에서 위로 올라오며 덮는다 */
+          drawSlide(i - 1, t);
+          ctx.save(); ctx.translate(0, (1 - q) * H); drawSlide(i, t); ctx.restore();
+        } else if (kind === 'zoomin') {
+          /* 이전 장면은 살짝 밀려나며 어두워지고, 새 장면은 다가오며 드러난다 */
+          ctx.save(); var s0 = 1 + 0.06 * q; ctx.translate(W / 2, H / 2); ctx.scale(s0, s0); ctx.translate(-W / 2, -H / 2); drawSlide(i - 1, t); ctx.restore();
+          ctx.save(); ctx.globalAlpha = q; var s1 = 1.07 - 0.07 * q; ctx.translate(W / 2, H / 2); ctx.scale(s1, s1); ctx.translate(-W / 2, -H / 2); drawSlide(i, t); ctx.restore();
+        } else if (kind === 'pop') {
+          /* 살짝 작게 시작해 부풀며 나타난다 */
+          drawSlide(i - 1, t);
+          ctx.save(); ctx.globalAlpha = Math.min(1, q * 1.1); var s2 = 0.9 + 0.1 * q; ctx.translate(W / 2, H / 2); ctx.scale(s2, s2); ctx.translate(-W / 2, -H / 2); drawSlide(i, t); ctx.restore();
+        } else {
+          /* crossfade */
+          drawSlide(i - 1, t);
+          ctx.save(); ctx.globalAlpha = q; drawSlide(i, t); ctx.restore();
+        }
       } else {
         drawSlide(i, t);
       }
@@ -422,5 +487,5 @@
     });
   }
 
-  window.ClipkoRender = { THEMES: THEMES, RATIOS: RATIOS, sizeFor: sizeFor, create: create, record: record, pickMime: pickMime, wrapLines: wrapLines };
+  window.ClipkoRender = { THEMES: THEMES, RATIOS: RATIOS, sizeFor: sizeFor, create: create, record: record, pickMime: pickMime, wrapLines: wrapLines, SAFE_BOTTOM: SAFE_BOTTOM, SAFE_SIDE: SAFE_SIDE };
 })();

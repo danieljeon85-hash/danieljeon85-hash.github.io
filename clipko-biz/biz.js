@@ -143,9 +143,13 @@
         zoomTo: 0, title: captionTitle(), sub: captionSub(), badge: ''
       });
     } catch (e) { CK.load.hide(); startPreview(); CK.toast('영상을 만들지 못했어요'); return; }
-    var audioStream = null;
-    if (B.music) { try { CK.BGM.play(B.tone); audioStream = CK.BGM.capture(); } catch (e) { audioStream = null; } }
-    RD().record(comp, function (p) { CK.load.progress(p); }, audioStream).then(function (res) {
+    var audioStream = null, audioReady = Promise.resolve(false);
+    if (B.music) {
+      try { audioStream = CK.BGM.capture(); audioReady = CK.BGM.play(B.tone, { duration: comp.duration, fadeIn: 0.5, gain: 1.3 }); } catch (e) { audioStream = null; }
+    }
+    audioReady.catch(function () {}).then(function () {
+      return RD().record(comp, function (p) { CK.load.progress(p); }, audioStream);
+    }).then(function (res) {
       try { CK.BGM.stop(); } catch (e) {}
       CK.load.hide();
       B.blob = res.blob; B.recExt = res.ext;
@@ -162,12 +166,13 @@
 
   function showResult(noVideo) {
     $('#bizW2').hidden = true; $('#bizW3').hidden = false;
+    CK.go('scrBizWizard');
     var v = $('#bizResultVideo');
     if (B.blobUrl && !noVideo) {
       v.src = B.blobUrl; v.hidden = false;
       if (B.composer && B.composer.canvas.parentNode) B.composer.canvas.hidden = true;
-      try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
       v.loop = true; v.muted = true;
+      try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
     } else {
       CK.toast('이 브라우저는 영상 저장을 지원하지 않아 문구와 사진으로 저장할게요');
       startResultPreview();
@@ -175,7 +180,6 @@
     $('#bizToneName').textContent = TONE_NAME[B.tone] || '깔끔하게';
     $('#bizResTitle').textContent = captionTitle();
     renderChannels();
-    CK.go('scrBizWizard');
     saveRecord(noVideo);
   }
 
@@ -301,9 +305,13 @@
     try {
       comp = RD().create({ photos: B.photos, theme: B.tone, ratio: B.ratio, quality: B.quality, font: 'auto', frame: 'none', zoomTo: 0, title: captionTitle(), sub: captionSub(), badge: '' });
     } catch (e) { CK.load.hide(); CK.toast('영상을 만들지 못했어요'); return; }
-    var audioStream = null;
-    if (B.music) { try { CK.BGM.play(B.tone); audioStream = CK.BGM.capture(); } catch (e) { audioStream = null; } }
-    RD().record(comp, function (p) { CK.load.progress(p); }, audioStream).then(function (res) {
+    var audioStream = null, audioReady = Promise.resolve(false);
+    if (B.music) {
+      try { audioStream = CK.BGM.capture(); audioReady = CK.BGM.play(B.tone, { duration: comp.duration, fadeIn: 0.5, gain: 1.3 }); } catch (e) { audioStream = null; }
+    }
+    audioReady.catch(function () {}).then(function () {
+      return RD().record(comp, function (p) { CK.load.progress(p); }, audioStream);
+    }).then(function (res) {
       try { CK.BGM.stop(); } catch (e) {}
       CK.load.hide();
       if (B.blobUrl) { CK.releaseVideo($('#bizResultVideo')); CK.revokeLater(B.blobUrl); }
@@ -556,6 +564,16 @@
   CK.Biz.onModeShow = function (mode) {
     if (mode !== 'biz') { stopPreview(); stopResultVideo(); CK.BGM.stop(); CK.releaseVideo($('#bizResultVideo')); return; }
     renderCreate();
+  };
+  CK.Biz.onMediaStop = function () {
+    stopPreview(); stopResultVideo(); CK.BGM.stop();
+    var v = $('#bizResultVideo'); if (v) { try { v.muted = true; } catch (e) {} }
+  };
+  CK.Biz.resumeQuiet = function () {
+    if (CK.screen === 'scrBizWizard' && !$('#bizW3').hidden) {
+      var v = $('#bizResultVideo');
+      if (v && !v.hidden && v.paused) { try { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
   };
   CK.Biz.closeWizard = function () { stopPreview(); stopResultVideo(); CK.BGM.stop(); CK.releaseVideo($('#bizResultVideo')); $('#bizW2').hidden = false; $('#bizW3').hidden = true; };
   CK.Biz.renderContents = renderContents;

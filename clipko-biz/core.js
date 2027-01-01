@@ -58,8 +58,11 @@
   CK.closeSheets = function () {
     ['modeBack', 'capBack', 'detailBack', 'sheetBack'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
     document.body.classList.remove('sheet-open');
+    CK.stopAllMedia();
+    CK.resumeQuiet();
   };
   CK.openSheet = function (html) {
+    CK.stopAllMedia();
     var box = $('#sheetBox');
     box.innerHTML = html;
     $('#sheetBack').hidden = false;
@@ -67,7 +70,7 @@
     var f = box.querySelector('button, [href], input');
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   };
-  CK.closeSheet = function () { $('#sheetBack').hidden = true; if (!anySheetOpen()) document.body.classList.remove('sheet-open'); };
+  CK.closeSheet = function () { $('#sheetBack').hidden = true; if (!anySheetOpen()) document.body.classList.remove('sheet-open'); CK.stopAllMedia(); CK.resumeQuiet(); };
 
   /* 범용 안내 시트: {title, sub, body(html), acts:[{label, primary, act}]} */
   CK.notice = function (o) {
@@ -97,75 +100,136 @@
     ] });
   };
 
-  /* ── BGM: 테마별 소리를 브라우저 안에서 직접 합성(웹 오디오) ── */
+  /* ── BGM: 직접 만든 따뜻한 실제 음원(피아노·기타 루프)을 이 기기 안에서만 재생·녹음한다 ──
+     · 예전의 짧은 합성 비프를 없애고, 0원으로 보유한 실제 곡을 등파워 루프로 잘라 넣었다
+     · 부드러운 페이드 인 / 페이드 아웃으로 시작·종료(영상 길이에 맞춰 자동 페이드 아웃)
+     · 소리는 절대 밖으로 나가지 않는다 — 파일은 앱의 assets/bgm/*.m4a */
   CK.BGM = (function () {
-    var ctx = null, bus = null, out = null, timer = null, nextT = 0, idx = 0, playing = false, cur = null, recDest = null;
-    var N = { C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0 };
-    var PRESETS = {
-      fun: { bpm: 116, wave: 'triangle', gain: 0.05, decay: 0.24, seq: ['C5', 'E5', 'G5', 'C6', 'G5', 'E5', 'G5', 'C6', 'A4', 'C5', 'E5', 'A5', 'G5', 'E5', 'C5', 'E5'], chords: [['C4', 'E4', 'G4'], ['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['G3', 'B3', 'D4']] },
-      cozy: { bpm: 84, wave: 'sine', gain: 0.065, decay: 0.5, seq: ['F4', 'A4', 'C5', 'E5', null, 'C5', 'A4', null, 'C4', 'E4', 'G4', 'B4', null, 'G4', 'E4', null], chords: [['F3', 'A3', 'C4'], ['C4', 'E4', 'G4'], ['G3', 'B3', 'D4'], ['A3', 'C4', 'E4']] },
-      cute: { bpm: 104, wave: 'sine', gain: 0.055, decay: 0.18, seq: ['E6', 'G6', 'A6', 'G6', 'E6', 'C6', 'D6', 'E6', 'G6', 'A6', 'C6', null, 'E6', 'D6', 'C6', null], chords: [['C4', 'E4', 'G4'], ['F4', 'A4', 'C5'], ['G4', 'B4', 'D5'], ['C4', 'E4', 'G4']] },
-      calm: { bpm: 70, wave: 'triangle', gain: 0.055, decay: 0.7, seq: ['C4', 'E4', 'G4', 'B4', null, null, 'G4', 'E4', 'A3', 'C4', 'E4', 'G4', null, null, 'E4', 'C4'], chords: [['C3', 'G3', 'E4'], ['A3', 'E4', 'C4'], ['F3', 'C4', 'A4'], ['G3', 'D4', 'B4']] },
-      clean: { bpm: 96, wave: 'sine', gain: 0.06, decay: 0.34, seq: ['C5', 'E5', 'G5', 'E5', 'A4', 'C5', 'E5', 'C5', 'F4', 'A4', 'C5', 'A4', 'G4', 'B4', 'D5', 'B4'], chords: [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']] }
-    };
+    var ctx = null, master = null, recDest = null, src = null, nodeGain = null;
+    var playing = false, cur = '', token = 0;
+    var buffers = {}, loading = {};
+    var TRACK = { cozy: 'warm', calm: 'warm', clean: 'warm', cute: 'bright', fun: 'bright' };
+    var FILE = { warm: 'assets/bgm/warm.m4a', bright: 'assets/bgm/bright.m4a' };
+    var TRACK_GAIN = { warm: 1.0, bright: 0.9 };
+
     function ensure() {
       if (ctx) return ctx;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
         ctx = new AC();
-        bus = ctx.createGain(); bus.gain.value = 0.9;
-        out = ctx.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = 2600;
-        bus.connect(out); out.connect(ctx.destination);
+        master = ctx.createGain();
+        master.gain.value = 1;
+        master.connect(ctx.destination);
       } catch (e) { ctx = null; }
       return ctx;
     }
-    function tone(freq, t, dur, wave, vol) {
-      if (!ctx) return;
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = wave; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.025); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.06);
+    function load(track) {
+      if (buffers[track]) return Promise.resolve(buffers[track]);
+      if (loading[track]) return loading[track];
+      loading[track] = fetch(FILE[track], { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('bgm ' + r.status); return r.arrayBuffer(); })
+        .then(function (ab) {
+          return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); });
+        })
+        .then(function (buf) { buffers[track] = buf; return buf; })
+        .catch(function () { delete loading[track]; return null; });
+      return loading[track];
     }
-    function schedule() {
-      if (!ctx || !playing) return;
-      var p = PRESETS[cur] || PRESETS.cozy;
-      var stepDur = 60 / p.bpm / 2;
-      while (nextT < ctx.currentTime + 0.28) {
-        var barLen = p.seq.length / p.chords.length;
-        var i = idx % p.seq.length;
-        if (i % barLen === 0) {
-          var ch = p.chords[Math.floor(idx / barLen) % p.chords.length];
-          ch.forEach(function (n) { tone(N[n], nextT, stepDur * barLen * 0.95, 'sine', p.gain * 0.55); });
-        }
-        var nn = p.seq[i];
-        if (nn) tone(N[nn], nextT, p.decay + stepDur, p.wave, p.gain);
-        nextT += stepDur; idx++;
-      }
+    function fadeOut(fade) {
+      var s = src, g = nodeGain;
+      src = null; nodeGain = null;
+      if (!s) return;
+      try {
+        var now = ctx.currentTime;
+        try { g.gain.cancelScheduledValues(now); } catch (e) {}
+        try {
+          var v0 = Math.max(0.0001, g.gain.value);
+          g.gain.setValueAtTime(v0, now);
+          g.gain.linearRampToValueAtTime(0.0001, now + fade);
+        } catch (e) {}
+        s.onended = null;
+        try { s.stop(now + fade + 0.03); } catch (e) {}
+      } catch (e) {}
     }
-    return {
-      play: function (id) {
-        var c = ensure(); if (!c) return false;
-        cur = PRESETS[id] ? id : 'cozy';
+
+    /* start(id, opts) — opts: { duration(초) 있으면 그 길이에 맞춰 페이드 아웃, fadeIn, gain } */
+    function start(id, opts) {
+      opts = opts || {};
+      var c = ensure(); if (!c) return Promise.resolve(false);
+      var key = TRACK[id] ? id : 'cozy';
+      var track = TRACK[key];
+      if (!opts.duration && playing && cur === key) return Promise.resolve(true);
+      cur = key;
+      /* 사용자 손짓(클릭) 안에서 곧바로 resume — iOS 사파리의 오디오 잠금 해제 */
+      try { if (c.state === 'suspended' && c.resume) c.resume(); } catch (e) {}
+      var my = ++token;
+      return load(track).then(function (buf) {
+        if (!buf || my !== token) return false;
         if (c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} }
-        if (playing) return true;
-        playing = true; idx = 0; nextT = c.currentTime + 0.08;
-        timer = setInterval(schedule, 55); schedule();
+        fadeOut(0.05);
+        var s = c.createBufferSource();
+        s.buffer = buf; s.loop = true; s.loopStart = 0; s.loopEnd = buf.duration;
+        var g = c.createGain();
+        var gv = (opts.gain == null ? 1 : opts.gain) * (TRACK_GAIN[track] || 1);
+        var t0 = c.currentTime + 0.06;
+        var fi = (opts.fadeIn == null ? 0.55 : opts.fadeIn);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gv, t0 + Math.max(0.05, fi));
+        if (opts.duration && opts.duration > 0.8) {
+          var fo = Math.min(1.3, Math.max(0.4, opts.duration * 0.16));
+          var endAt = Math.max(fi + 0.15, opts.duration - fo);
+          g.gain.setValueAtTime(gv, t0 + endAt);
+          g.gain.linearRampToValueAtTime(0.0001, t0 + opts.duration - 0.04);
+          s.start(t0, 0); s.stop(t0 + opts.duration + 0.01);
+        } else {
+          s.start(t0, 0);
+        }
+        s.connect(g); g.connect(master);
+        src = s; nodeGain = g; playing = true;
+        s.onended = function () { if (src === s) { playing = false; src = null; nodeGain = null; } };
         return true;
+      }).catch(function () { return false; });
+    }
+
+    return {
+      play: function (id, opts) { return start(id, opts); },
+      stop: function (fast) { token++; playing = false; fadeOut(fast ? 0.03 : 0.32); },
+      /* 어떤 모드·화면·탭으로 옮겨도 소리가 새지 않도록 즉시 끊는다 (오디오 컨텍스트까지 잠금) */
+      hardStop: function () {
+        token++; playing = false; fadeOut(0.04);
+        try { if (ctx && ctx.state === 'running' && ctx.suspend) ctx.suspend(); } catch (e) {}
       },
-      stop: function () { playing = false; if (timer) { clearInterval(timer); timer = null; } },
       isPlaying: function () { return playing; },
       current: function () { return cur; },
+      state: function () { return ctx ? ctx.state : 'none'; },
       /* 녹화용 오디오 스트림 — 같은 소리를 MediaRecorder에도 흘려보낸다 */
       capture: function () {
         var c = ensure(); if (!c) return null;
         try {
-          if (!recDest) { recDest = c.createMediaStreamDestination(); out.connect(recDest); }
+          if (!recDest) { recDest = c.createMediaStreamDestination(); master.connect(recDest); }
           return recDest.stream;
         } catch (e) { return null; }
       }
     };
   })();
+
+  /* ── 숨은 소리 차단 — 모든 <video>·<audio>·AudioContext를 즉시 pause + currentTime 정리 + 음소거 ── */
+  CK.stopAllMedia = function () {
+    try { CK.BGM.hardStop(); } catch (e) {}
+    $$('video, audio').forEach(function (m) {
+      try { m.pause(); } catch (e) {}
+      try { m.muted = true; } catch (e) {}
+      try { if (m.currentTime) m.currentTime = 0; } catch (e) {}
+      try { m.autoplay = false; } catch (e) {}
+    });
+    try { if (CK.Family && CK.Family.onMediaStop) CK.Family.onMediaStop(); } catch (e) {}
+    try { if (CK.Biz && CK.Biz.onMediaStop) CK.Biz.onMediaStop(); } catch (e) {}
+  };
+  /* 화면에 보이는 '무음' 미리보기(홈 예시 쇼릴)만 다시 조용히 재생 — 소리는 절대 켜지 않는다 */
+  CK.resumeQuiet = function () {
+    try { if (CK.mode === 'family' && CK.Family && CK.Family.resumeQuiet) CK.Family.resumeQuiet(); } catch (e) {}
+  };
 
   /* ── 계정 (Supabase · cloud.js) ── */
   CK.cloud = {
@@ -245,6 +309,7 @@
   CK.screen = 'scrFamHome';
   CK.go = function (id, opts) {
     opts = opts || {};
+    if (id !== CK.screen) CK.stopAllMedia();   /* 탭·화면 이동: 숨은 소리·영상 즉시 정지 */
     CK.screen = id;
     document.body.dataset.screen = id;
     CK.SCREENS.forEach(function (s) { var el = document.getElementById(s); if (el) el.hidden = (s !== id); });
@@ -256,6 +321,8 @@
     $$('#bizNav [data-btab], #bizTabs [data-btab]').forEach(function (b) { b.classList.toggle('on', t[0] === 'b' && b.getAttribute('data-btab') === t[1]); });
     if (!opts.keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
     if (opts.focus) { var f = document.getElementById(opts.focus); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }
+    /* 가족 첫 화면에 돌아오면 예시 쇼릴을 '무음'으로만 다시 튼다 */
+    if (id === 'scrFamHome' && CK.mode === 'family' && CK.Family && CK.Family.resumeQuiet) { try { CK.Family.resumeQuiet(); } catch (e) {} }
   };
 
   /* ── 모드 전환 ── */
@@ -280,6 +347,7 @@
   }
   CK.applyMode = function (mode, opts) {
     opts = opts || {};
+    CK.stopAllMedia();   /* 모드 전환: 숨은 숏릴·BGM·결과 영상의 소리를 전부 즉시 끊는다 */
     CK.mode = mode;
     document.body.dataset.mode = mode;
     var lab = $('#chipLabel'); if (lab) lab.textContent = (mode === 'biz') ? 'Biz' : '가족';
@@ -300,6 +368,7 @@
   /* 모드 선택 시트 */
   var pickedMode = null;
   CK.openModeSheet = function () {
+    CK.stopAllMedia();   /* 모드 시트가 열리면 뒤의 영상·음악을 먼저 멈춘다 */
     pickedMode = null;
     $$('#modeBack .mcard').forEach(function (c) {
       var m = c.getAttribute('data-mode-pick');
@@ -326,6 +395,8 @@
   CK.releaseVideo = function (v) {
     if (!v) return;
     try { v.pause(); } catch (e) {}
+    try { v.muted = true; } catch (e) {}
+    try { v.removeAttribute('src'); v.load(); } catch (e) {}
     v.hidden = true;
   };
 
@@ -344,7 +415,7 @@
     try {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=' + 'v2a').catch(function () {});
+          navigator.serviceWorker.register('sw.js?v=' + 'v21a').catch(function () {});
         });
       }
     } catch (e) {}
@@ -384,6 +455,15 @@
       if (el) el.addEventListener('click', function (ev) { if (ev.target === el) CK.closeSheets(); });
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') CK.closeSheets(); });
+
+    /* 페이지가 가려지거나 닫힐 때 — 탭 뒤에서 소리가 이어지지 않게 전부 정지 */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) CK.stopAllMedia();
+      else CK.resumeQuiet();
+    });
+    window.addEventListener('pagehide', function () { CK.stopAllMedia(); });
+    /* 창이 다른 앱으로 가려질 때도 숨은 소리를 멈춘다 */
+    window.addEventListener('blur', function () { CK.stopAllMedia(); });
 
     /* 탭 */
     $$('[data-ftab]').forEach(function (b) {
