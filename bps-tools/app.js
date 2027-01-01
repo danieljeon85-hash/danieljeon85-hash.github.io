@@ -373,6 +373,8 @@
     priceMan: 5980,
     year: 2024,
     region: '인천',
+    acqKind: 'ice',
+    acqDate: '',
     mode: 'lease',
     deposit: null,
     depositMan: null,
@@ -450,6 +452,11 @@
     yearInput: $('yearInput'),
     regionSelect: $('regionSelect'),
     taxPreview: $('taxPreview'),
+    taxBasisLabel: $('taxBasisLabel'),
+    acqKindChips: Array.from(document.querySelectorAll('#acqKindChips [data-acq-kind]')),
+    acqDateInput: $('acqDateInput'),
+    acqCreditLabel: $('acqCreditLabel'),
+    acqNote: $('acqNote'),
     regionLabel: $('regionLabel'),
     regPreview: $('regPreview'),
     modeBtns: Array.from(document.querySelectorAll('.mode-btn')),
@@ -1345,6 +1352,8 @@
 
     if (REGIONS.some((r) => r.name === raw.region)) base.region = raw.region;
     if (MODES.some((m) => m.id === raw.mode)) base.mode = raw.mode;
+    if (['ice', 'hybrid', 'ev'].includes(raw.acqKind)) base.acqKind = raw.acqKind;
+    if (typeof raw.acqDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.acqDate)) base.acqDate = raw.acqDate;
 
     const rawDepositMan = Number(raw.depositMan);
     if (Number.isFinite(rawDepositMan) && rawDepositMan >= 0) {
@@ -2248,12 +2257,29 @@
     scrollTopSmooth();
   }
 
+  function kstToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function acqTaxSub(q) {
+    if (!q || !q.acq) return '';
+    if (q.acq.kind === 'ev') return q.acq.credit > 0 ? '전기 · 감면 −' + formatWon(q.acq.credit) : '전기 · 감면 0원';
+    return q.acq.kind === 'hybrid' ? '하이브리드 · 감면 없음' : '과세표준 ' + formatWon(q.acq.taxable) + ' × 7%';
+  }
+
   function calcQuote() {
     const priceMan = Math.max(0, Number(state.priceMan) || 0);
     const price = Math.round(priceMan * 10000);
     const region = REGIONS.find((r) => r.name === state.region) || REGIONS[0];
     const mode = MODES.find((m) => m.id === state.mode) || MODES[0];
-    const tax = Math.round(price * 0.07 / 1000) * 1000;
+    /* 2027-01-01 · 취득세 = 과세표준(부가세 뺀 차값)×7% − 전기차 감면(2027 취득분 90만) — facts-2027.js F3 */
+    const acqKind = ['ice', 'hybrid', 'ev'].includes(state.acqKind) ? state.acqKind : 'ice';
+    const acqDate = /^\d{4}-\d{2}-\d{2}$/.test(state.acqDate || '') ? state.acqDate : kstToday();
+    const FACT17 = window.FACTS_2027;
+    const acq = FACT17 && typeof FACT17.acqTax === 'function'
+      ? FACT17.acqTax(price, acqKind, acqDate)
+      : { kind: acqKind, acqDate, taxable: Math.round(price / 1.1), gross: Math.round(price / 1.1 * 0.07 / 1000) * 1000, cap: 0, credit: 0, tax: Math.round(price / 1.1 * 0.07 / 1000) * 1000 };
+    const tax = acq.tax;
     const reg = region.fee;
     const totalCost = price + tax + reg;
     const months = Math.min(TERM_MAX, Math.max(TERM_MIN, Math.round(Number(state.term) || 48)));
@@ -2289,7 +2315,7 @@
     }
 
     return {
-      priceMan, price, region, mode, tax, reg, totalCost,
+      priceMan, price, region, mode, tax, reg, totalCost, acq, acqKind, acqDate,
       months, depositPct, deposit, depositMan, maxDepositMan, residualRate, autoResidualRate, hasResidual, residual, monthly, totalPeriod
     };
   }
@@ -2297,7 +2323,7 @@
   function getQuoteRows(q) {
     const rows = [
       { k: '차량가', v: formatWon(q.price) },
-      { k: '취득세 (7%)', v: formatWon(q.tax) },
+      { k: '취득세 예상', s: acqTaxSub(q), v: formatWon(q.tax) },
       { k: '등록 실비 예시', s: q.region.name, v: formatWon(q.reg) }
     ];
 
@@ -2459,7 +2485,7 @@
     /* 2열 상세 내역 표 — 왼쪽: 차량가 · 취득세 · 등록 실비 · 선납금 / 오른쪽: 구매 방식 · 기간 · 만기 잔가 · 총 납입 예상 */
     const leftRows = [
       { k: '차량가', v: formatWon(q.price) },
-      { k: '취득세 (7%)', s: '간이율', v: formatWon(q.tax) },
+      { k: '취득세 예상', s: q.acq && q.acq.kind === 'ev' ? '과표×7% − 감면' : '과표×7%', v: formatWon(q.tax) },
       { k: '등록 실비', s: q.region.name, v: formatWon(q.reg) },
       { k: '선납금', s: isCash ? '현금 결제' : `${pctText(q.depositPct)}%`, v: isCash ? '—' : formatWon(q.deposit) }
     ];
@@ -2625,6 +2651,13 @@
     renderVehiclePreview();
 
     els.taxPreview.textContent = formatWon(q.tax);
+    if (els.acqKindChips) els.acqKindChips.forEach((b) => b.setAttribute('aria-pressed', b.dataset.acqKind === q.acqKind ? 'true' : 'false'));
+    if (els.acqDateInput && document.activeElement !== els.acqDateInput) els.acqDateInput.value = q.acqDate;
+    if (els.acqCreditLabel) {
+      els.acqCreditLabel.textContent = q.acq.kind === 'ev'
+        ? (q.acq.credit > 0 ? '전기차 감면 −' + formatWon(q.acq.credit) + ' (' + q.acq.acqDate.slice(0, 4) + ' 취득분)' : q.acq.acqDate.slice(0, 4) + '년 취득분은 전기차 감면 0원')
+        : (q.acq.kind === 'hybrid' ? '하이브리드 취득세 감면 없음 (2024년 말 종료)' : '과세표준 ' + formatWon(q.acq.taxable));
+    }
     els.regionLabel.textContent = q.region.name;
     els.regPreview.textContent = `약 ${formatWon(q.reg)}`;
 
@@ -4125,6 +4158,22 @@
 
     els.regionSelect.addEventListener('change', () => {
       state.region = els.regionSelect.value;
+      updateQuoteOutputs();
+      saveState();
+      markSaved();
+    });
+
+    /* 2027-01-01 · 취득세 기준 — 차종 · 취득일 (facts-2027.js F3) */
+    if (els.acqKindChips) els.acqKindChips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.acqKind = btn.dataset.acqKind || 'ice';
+        updateQuoteOutputs();
+        saveState();
+        markSaved();
+      });
+    });
+    if (els.acqDateInput) els.acqDateInput.addEventListener('change', () => {
+      state.acqDate = /^\d{4}-\d{2}-\d{2}$/.test(els.acqDateInput.value) ? els.acqDateInput.value : '';
       updateQuoteOutputs();
       saveState();
       markSaved();

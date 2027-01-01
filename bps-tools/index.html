@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpssafe01" data-theme="atelier">
+<html lang="ko" data-build="20270101-bpsv3a01" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS 데스크">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpssafe01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpssafe01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
+<link rel="manifest" href="manifest.webmanifest?v=v3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=v3">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=v3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=v3">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261231-bpssafe01">
+<link rel="stylesheet" href="styles.css?v=v3">
 <style>
 html{ overscroll-behavior-y:contain; }
 /* ---------- Pull-to-Refresh (공통 · bps 허브와 동일 엔진) ---------- */
@@ -2143,7 +2143,7 @@ html[data-theme="classic"] #view-home .lc-chip[aria-expanded="true"]{ background
     <header class="appbar">
       <div class="appbar-in">
         <button class="brand" type="button" data-view="home" aria-label="홈으로 이동">
-          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=20261231-bpsfinal01" alt="" width="33" height="33" decoding="async"></span>
+          <span class="brand-mark" aria-hidden="true"><img src="icon-192.png?v=v3" alt="" width="33" height="33" decoding="async"></span>
           <span class="brand-copy">
             <span class="brand-name">인천 BPS</span>
           </span>
@@ -2645,17 +2645,33 @@ html[data-theme="classic"] #view-home .lc-chip[aria-expanded="true"]{ background
             <div class="qacc-body">
               <div class="tax-band">
                 <div class="tax-item">
-                  <span class="k">간이 취득세 7%</span>
-                  <strong id="taxPreview">4,186,000원</strong>
+                  <span class="k">취득세 예상 <i class="acq-basis-tag">비영업 승용 · 과표×7%</i></span>
+                  <strong id="taxPreview">3,805,000원</strong>
                 </div>
                 <div class="tax-item second">
                   <span class="k">등록 실비 예시 · <span id="regionLabel">인천</span></span>
                   <strong id="regPreview">약 400,000원</strong>
                 </div>
               </div>
+              <div class="acq-opts" id="acqOpts">
+                <div class="acq-row">
+                  <span class="acq-lab">차종</span>
+                  <div class="acq-chips" id="acqKindChips" role="group" aria-label="취득세 차종">
+                    <button type="button" class="acq-chip" data-acq-kind="ice" aria-pressed="true">일반</button>
+                    <button type="button" class="acq-chip" data-acq-kind="hybrid" aria-pressed="false">하이브리드</button>
+                    <button type="button" class="acq-chip" data-acq-kind="ev" aria-pressed="false">전기</button>
+                  </div>
+                </div>
+                <div class="acq-row">
+                  <label class="acq-date" for="acqDateInput"><span class="acq-lab">취득일</span>
+                    <input type="date" id="acqDateInput" aria-label="취득일 (인도일·잔금일 중 빠른 날)">
+                  </label>
+                  <span class="acq-credit" id="acqCreditLabel"></span>
+                </div>
+              </div>
               <dl class="summary-rows" id="summaryRows"></dl>
               <p class="summary-disclaimer">간이 예시 · 심사 후 확정. 실제 금리·잔가·수수료·취득세·등록 비용은 심사와 지자체 기준에 따라 달라질 수 있습니다.</p>
-              <p class="fine">간이 취득세 7% 기준 · 실제 취득세와 등록 비용은 지자체 고시 및 차량 조건에 따라 달라질 수 있습니다.</p>
+              <p class="fine" id="acqNote">취득세 예상 — 비영업 승용 · 과세표준(부가세 뺀 차값)×7% · 전기차 감면 2027 취득분 90만 원(확정 · 2027-01-01 검증). 실제 취득세·등록 비용은 지자체 고시와 차량 조건에 따라 달라집니다.</p>
               <div class="q-detail-actions">
                 <button class="print-btn" id="printQuoteBtn" type="button">
                   <svg class="ico" aria-hidden="true"><use href="#i-printer"></use></svg>
@@ -3446,8 +3462,9 @@ html[data-theme="classic"] #view-home .lc-chip[aria-expanded="true"]{ background
   </div>
 </div>
 
+<script src="../facts-2027.js?v=v3"></script>
 <script src="cloud.js?v=20261231-bpssafe01"></script>
-<script src="app.js?v=20261231-bpssafe01"></script>
+<script src="app.js?v=v3"></script>
 <script id="region-default-20261229-bundle01">
 /* 2026-12-29 · 등록지역 기본값 = 인천 · 인천에서 가까운 순으로 옵션 정렬 (app.js 는 그대로) */
 (function(){
@@ -3486,7 +3503,7 @@ html[data-theme="classic"] #view-home .lc-chip[aria-expanded="true"]{ background
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 <script>
 (function ptrRefresh(){
-  var BUILD = '20261231-bpssafe01';
+  var BUILD = '20270101-bpsv3a01';
   var ptr = document.getElementById('ptr'), tx = document.getElementById('ptrTx'), ic = document.getElementById('ptrIc');
   if (!ptr || !tx) return;
   function visOpen(sel){

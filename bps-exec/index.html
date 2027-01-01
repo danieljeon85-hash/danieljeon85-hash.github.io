@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20261231-bpsexec10" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20270101-bpsexec11" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="인천 BPS">
-<link rel="manifest" href="manifest.webmanifest?v=20261231-bpsexecb01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261231-bpsexecb01">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=20261231-bpsfinal01">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261231-bpsfinal01">
+<link rel="manifest" href="manifest.webmanifest?v=v3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=v3">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=v3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=v3">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -384,6 +384,7 @@ button.evm[aria-expanded="true"] .evm-chev{transform:rotate(180deg);color:#1D4ED
 .pill-q.ok{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
 .pill-q.del{background:#FEF2F2;color:#DC2626;border-color:#FECACA}
 .q-note{margin:-5px 0 9px 40px;font-size:11px;color:var(--sub);line-height:1.5}
+.q-basis{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:rgba(100,116,139,.10);font-weight:700;white-space:nowrap}
 .q-list{display:flex;flex-direction:column;gap:7px}
 .q-item{width:100%;display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:10px;
   padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:left;
@@ -537,6 +538,8 @@ button.evm[aria-expanded="true"] .evm-chev{transform:rotate(180deg);color:#1D4ED
 .rp-tasks li::before{counter-increment:rpt;content:counter(rpt);flex:none;width:18px;height:18px;border-radius:6px;background:#0B1F3A;color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
 .rp-foot{margin-top:14px;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rp-note{flex:1 1 100%;font-size:10.5px;color:var(--muted);line-height:1.5}
+.rp-facts27{margin-top:4px;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid #E2E8F0;color:#475569;font-size:10.5px;line-height:1.55}
+.rp-facts27:empty{display:none}
 .rp-note b{font-weight:700;color:#64748B}
 .rp-btns{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
 a.m-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -3070,7 +3073,7 @@ body.pptb-open .toast{ z-index:1200; }
   <!-- 20261230 · 슬림 상단바: 브랜드 · 내 자동화 · 검색 · 테마 · 홈 화면 추가 · 미니 프로필 -->
   <header class="xbar" id="xbar" aria-label="상단 도구모음">
     <div class="xb-l">
-      <img class="xb-logo" src="apple-touch-icon.png?v=20261231-bpsfinal01" alt="" width="28" height="28" decoding="async">
+      <img class="xb-logo" src="apple-touch-icon.png?v=v3" alt="" width="28" height="28" decoding="async">
       <span class="xb-name">BPS 운영</span>
     </div>
     <div class="xb-r">
@@ -3095,7 +3098,7 @@ body.pptb-open .toast{ z-index:1200; }
           <span class="hero-brand" id="heroBrand">INCHEON BPS · BRANCH OVERVIEW</span>
         </div>
         <h1>인천 BPS 운영 현황</h1>
-        <p class="hero-sub" id="heroSub"><span class="hs-long">2026년 12월 기준 · 전체 4개 지점</span><span class="hs-short">2026년 12월 · 전체 4개 지점</span></p>
+        <p class="hero-sub" id="heroSub"><span class="hs-long">2027년 1월 · 샘플 데이터 · 전체 4개 지점</span><span class="hs-short">2027년 1월 · 샘플 데이터</span></p>
       </div>
       <img class="hero-thumb-m" src="assets/branch-incheon.webp" alt="" aria-hidden="true" decoding="async">
     </div>
@@ -3304,7 +3307,7 @@ body.pptb-open .toast{ z-index:1200; }
     <summary>
       <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
       <span class="acc-t">팀원별 재고 · 가격 조정 권고</span>
-      <span class="acc-meta">팀원 4명 · 2026년 12월</span>
+      <span class="acc-meta">팀원 4명 · 샘플 데이터 기준</span>
       <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </summary>
     <div class="acc-body">
@@ -3313,7 +3316,7 @@ body.pptb-open .toast{ z-index:1200; }
     <div class="card-head">
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <h2 id="lbH">팀원별 재고 · 가격 조정 권고</h2>
-      <span class="card-note" id="lbNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
+      <span class="card-note" id="lbNote">인천 BPS · 팀원 4명 · 샘플 데이터 기준</span>
     </div>
     <div class="lb-grid" id="lbGrid"></div>
     <p class="lb-fine">가격 조정 권고 = 보유 60일 초과 또는 손익분기 D-15 이내 · 일할 비용은 리스료·재고이자 기준(샘플)</p>
@@ -3326,7 +3329,7 @@ body.pptb-open .toast{ z-index:1200; }
     <summary>
       <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
       <span class="acc-t">지점별 토탈 현황</span>
-      <span class="acc-meta" data-acc-meta>전체 4개 지점 · 2026년 12월</span>
+      <span class="acc-meta" data-acc-meta>전체 4개 지점 · 샘플 데이터 기준</span>
       <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </summary>
     <div class="acc-body">
@@ -3336,7 +3339,7 @@ body.pptb-open .toast{ z-index:1200; }
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
       <h2 id="branchH">지점별 토탈 현황</h2>
       <span class="ref-badge" id="branchRef" hidden>참고</span>
-      <span class="card-note" id="branchNote">전체 4개 지점 · 2026년 12월</span>
+      <span class="card-note" id="branchNote">전체 4개 지점 · 샘플 데이터 기준</span>
     </div>
     <div class="b-table" role="table" aria-label="지점별 토탈 현황">
       <div class="b-row b-head" role="row">
@@ -3402,7 +3405,7 @@ body.pptb-open .toast{ z-index:1200; }
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
       <h2 id="adsH">광고 현황</h2>
       <span class="ev-rule">SK엔카 · BMW BPS · K Car · 바바리안 BPS</span>
-      <span class="card-note" id="adsNote">인천 BPS · 2026년 12월</span>
+      <span class="card-note" id="adsNote">인천 BPS · 샘플 데이터 기준</span>
     </div>
     <div class="brandcards" id="brandCards" aria-label="4대장 브랜드별 등록 현황"></div>
     <div class="ads-kpis" id="adsKpis"></div>
@@ -3438,7 +3441,7 @@ body.pptb-open .toast{ z-index:1200; }
     <summary>
       <span class="acc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
       <span class="acc-t">영업 활동 · 모객행사 · 주간 보고</span>
-      <span class="acc-meta">팀원 4명 · 2026년 12월</span>
+      <span class="acc-meta">팀원 4명 · 샘플 데이터 기준</span>
       <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </summary>
     <div class="acc-body">
@@ -3452,7 +3455,7 @@ body.pptb-open .toast{ z-index:1200; }
         <button type="button" data-freq="week" id="ivWeek" aria-pressed="false">주간</button>
         <button type="button" data-freq="month" id="ivMonth" aria-pressed="true">월간</button>
       </div>
-      <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 2026년 12월</span>
+      <span class="card-note" id="ivNote">인천 BPS · 팀원 4명 · 샘플 데이터 기준</span>
     </div>
     <p class="iv-guide no-print"><span class="iv-orgb">조직도 연동 · 퇴사 자동 제외</span><span>신차직원 파트너는 조직도에서 퇴사 처리되면 자동으로 개인 파트너 명단에서 빠집니다.</span><b>이번 달 퇴사 제외 1명</b><span class="iv-link-guide">링크 등록 시 자동 집계 — 직원이 블로그·SNS 주소만 입력해 두면 업로드 수·최근 업로드일이 자동으로 반영됩니다.</span></p>
     <div id="ivBody"></div>
@@ -3465,7 +3468,7 @@ body.pptb-open .toast{ z-index:1200; }
       <span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 9h18"/><circle cx="9" cy="14" r="1.3"/><circle cx="15" cy="14" r="1.3"/></svg></span>
       <h2 id="evH">모객행사 · 센터예약 연동</h2>
       <span class="ev-rule">1인당 5명 목표</span>
-      <span class="card-note" id="evNote">인천 BPS · 담당 4명 · 2026년 12월</span>
+      <span class="card-note" id="evNote">인천 BPS · 담당 4명 · 샘플 데이터 기준</span>
     </div>
     <div class="ev-top">
       <div class="ev-stat">
@@ -3550,7 +3553,7 @@ body.pptb-open .toast{ z-index:1200; }
         <button type="button" class="notify-btn" id="notifyBtn">🔔 브라우저 알림 미리보기</button>
       </span>
     </div>
-    <p class="q-note">최초 상신 즉시 · 30분 미결재 · 1시간 초과 시 브라우저·문자·카톡 알림(연동 시)</p>
+    <p class="q-note">최초 상신 즉시 · 30분 미결재 · 1시간 초과 시 브라우저·문자·카톡 알림(연동 시) <span class="q-basis" id="qBasis">샘플 기준 시각 2026-12-29 10:00</span></p>
     <ul class="q-list" id="qList"></ul>
   </section>
     </div>
@@ -3594,7 +3597,7 @@ body.pptb-open .toast{ z-index:1200; }
       <span class="rp-ic" aria-hidden="true">📊</span>
       <div>
         <h3 id="rpTitle">월간 회의 보고서 자동 생성</h3>
-        <p id="rpSub">2026년 12월 · 전체 BPS</p>
+        <p id="rpSub">샘플 데이터 · 전체 BPS</p>
       </div>
       <span class="demo-badge">샘플 데이터</span>
       <button type="button" class="m-x" id="rpClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -3606,6 +3609,7 @@ body.pptb-open .toast{ z-index:1200; }
     <div class="rp-sheet" id="rpSheet"></div>
     <div class="rp-foot r-no-print">
       <p class="rp-note">지금 바로 <b>맞춤 PPT 발표 빌더</b>에서 필요한 슬라이드만 체크해 열 수 있고, 실제 연동 시 매월 말 쌓인 실적 데이터로 <b>.pptx</b> 발표자료를 자동 생성할 예정입니다. · 샘플 데이터 기준</p>
+      <p class="rp-note rp-facts27" id="rpFacts27"></p>
       <div class="rp-btns">
         <button type="button" class="m-btn ghost" id="rpCopy">발표 요약 복사</button>
         <button type="button" class="m-btn ghost" id="rpPdf">A4 1장 보고서 PDF</button>
@@ -3710,7 +3714,7 @@ body.pptb-open .toast{ z-index:1200; }
           <label class="pptb-f" for="pptbCvLead"><span>부제 · 발표자<em>최대 80자</em></span>
             <input id="pptbCvLead" type="text" maxlength="80" placeholder="12월 운영 브리핑 · 전영진" autocomplete="off"></label>
           <label class="pptb-f" for="pptbCvNotes"><span>메모<em>선택 · 최대 200자</em></span>
-            <textarea id="pptbCvNotes" rows="2" maxlength="200" placeholder="예: 2026년 12월 실적 기준 · 지점장 회의 발표"></textarea></label>
+            <textarea id="pptbCvNotes" rows="2" maxlength="200" placeholder="예: 이번 달 실적 기준 · 지점장 회의 발표"></textarea></label>
           <div class="pptb-err" id="pptbCvErr" role="alert" hidden></div>
           <div class="pptb-sact">
             <button type="button" class="pptb-btn" id="pptbCvReset">기본값</button>
@@ -3911,7 +3915,7 @@ body.pptb-open .toast{ z-index:1200; }
       <button type="button" class="m-x" id="goalClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="m-title-row"><h3 id="goalTitle">월간 목표 설정</h3></div>
-    <p class="m-meta" id="goalMeta">인천 BPS · 2026년 12월 · 판매·매입 목표 대수와 목표 마진율</p>
+    <p class="m-meta" id="goalMeta">인천 BPS · 샘플 데이터 기준 · 판매·매입 목표 대수와 목표 마진율</p>
     <div class="goal-grid">
       <label class="goal-f" for="goalSell"><span>판매 목표</span><span class="goal-box"><input id="goalSell" type="number" inputmode="numeric" min="1" max="999" step="1" autocomplete="off"><em>대</em></span></label>
       <label class="goal-f" for="goalBuy"><span>매입 목표</span><span class="goal-box"><input id="goalBuy" type="number" inputmode="numeric" min="1" max="999" step="1" autocomplete="off"><em>대</em></span></label>
@@ -3931,16 +3935,31 @@ body.pptb-open .toast{ z-index:1200; }
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ic" id="ptrIc">↻</span><span class="ptr-tx" id="ptrTx">당겨서 새로고침</span></div>
 <div class="ptr-toast" id="ptrToast" role="status" aria-live="polite"></div>
 
+<script src="../facts-2027.js?v=v3"></script>
+<script id="facts-2027-notes">
+(function(){
+  try{
+    var F = window.FACTS_2027; if(!F) return;
+    function w(n){ return Math.round(Number(n)/10000).toLocaleString('ko-KR') + '만 원'; }
+    var el = document.getElementById('rpFacts27');
+    if (el) el.textContent = '2027 세제 참고(확정 · ' + F.verifiedAt + ' 검증) — ' + F.hybridExciseEnd.title + ' · ' + F.evExcise.title + ' · ' + F.evAcqTax.title + ' · 전기차 최대 세제혜택 ' + w(F.evMaxBenefit.won);
+    var qb = document.getElementById('qBasis');
+    if (qb && typeof SAMPLE_BASIS !== 'undefined') qb.textContent = '샘플 기준 시각 ' + SAMPLE_BASIS;
+  }catch(e){}
+})();
+</script>
 <script src="cloud.js?v=20261231-bpsexecb01"></script>
 
 <script>
 (function(){
 'use strict';
 
-var BUILD = '20261231-bpsexec10';
+var BUILD = '20270101-bpsexec11';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
+var SAMPLE_BASIS = '2026-12-29 10:00';  /* 샘플 상신 시각의 기준 시각 — 실제 현재 시각이 아님 */
+var HERO_MONTH = (function(){ var d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월'; })();
 var ALERT_MIN = 30;  /* 30분 이상 = 앰버 알림 */
 var DELAY_MIN = 60;  /* 1시간 이상 = 레드 알림 */
 
@@ -5146,8 +5165,8 @@ function renderAll(animate){
   renderQueue();
   if(role === 'lead'){
     $('heroBrand').textContent = 'INCHEON BPS · TEAM LEAD VIEW';
-    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · 인천 BPS 팀 · 재고 · 가격 조정 권고 · 주간 보고') + '</span>'
-      + '<span class="hs-short">' + esc(mLabel + ' · 인천 BPS 팀 · 재고·가격조정·주간 보고') + '</span>';
+    $('heroSub').innerHTML = '<span class="hs-long">' + esc(HERO_MONTH + ' · 샘플 데이터 · ' + mLabel + ' 예시 · 인천 BPS 팀 · 재고 · 가격 조정 권고 · 주간 보고') + '</span>'
+      + '<span class="hs-short">' + esc(HERO_MONTH + ' · 샘플 데이터 · ' + mLabel + ' 예시') + '</span>';
     $('evH').textContent = '우리 팀 월간 모객행사 진척';
     $('bnH').textContent = '상품화 병목 · 우리 팀 담당 차량';
     renderLeadKpis(month);
@@ -5155,8 +5174,8 @@ function renderAll(animate){
     renderWeekly(month);
   } else {
     $('heroBrand').textContent = 'INCHEON BPS · BRANCH OVERVIEW';
-    $('heroSub').innerHTML = '<span class="hs-long">' + esc(mLabel + ' 기준 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS')) + '</span>'
-      + '<span class="hs-short">' + esc(mLabel + ' · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS')) + '</span>';
+    $('heroSub').innerHTML = '<span class="hs-long">' + esc(HERO_MONTH + ' · 샘플 데이터 · ' + mLabel + ' 예시 · ' + (scope === 'all' ? '전체 4개 지점' : '인천 BPS')) + '</span>'
+      + '<span class="hs-short">' + esc(HERO_MONTH + ' · 샘플 데이터 · ' + mLabel + ' 예시') + '</span>';
     $('evH').textContent = '모객행사 · 센터예약 연동';
     $('bnH').textContent = '상품화 병목 현황';
     renderKpis(d, scope);

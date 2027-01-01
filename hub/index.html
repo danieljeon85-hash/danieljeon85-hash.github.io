@@ -8,13 +8,17 @@
 <meta name="theme-color" content="#F6F8FC">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="./favicon.svg?v=dj3" type="image/svg+xml">
-<link rel="icon" href="./favicon.png?v=dj3" type="image/png" sizes="32x32">
-<link rel="icon" href="./assets/icon-192.png?v=dj3" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="./assets/icon-180.png?v=dj3">
-<link rel="manifest" href="./manifest.webmanifest?v=dj3">
+<link rel="icon" href="./favicon.png?v=v3" type="image/png" sizes="32x32">
+<link rel="icon" href="./assets/icon-192.png?v=v3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/icon-180.png?v=v3">
+<meta name="apple-mobile-web-app-title" content="My Desk">
+<meta name="application-name" content="My Desk">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest?v=v3">
 <link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=dj5">
+<link rel="stylesheet" href="./styles.css?v=dj6">
 </head>
 <body>
 
@@ -95,6 +99,11 @@
 
       <!-- MAIN -->
       <main id="main">
+        <!-- 한 줄 주간 스트립 (월~일 · 오늘 강조 · 마감일 점 · 날짜 클릭 = 그 날만 보기) + [캘린더 ↗] -->
+        <div class="wk-strip" id="wkStrip">
+          <div class="wk-days" id="wkDays" role="group" aria-label="이번 주 날짜 — 날짜를 누르면 그 날 마감만 봅니다"></div>
+          <a class="wk-cal" id="wkCal" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener" aria-label="구글 캘린더 열기 — 새 탭">캘린더 <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
         <div class="m-date">
           <span class="d en" id="mDate"></span>
           <div class="seg" role="group" aria-label="기간">
@@ -292,6 +301,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=dj5"></script>
+<script src="./app.js?v=dj6"></script>
 </body>
 </html>

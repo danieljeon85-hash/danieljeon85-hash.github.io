@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3 · 2027-01-01)
+   DaniL.J · 단 12:3 — app.js  (v3.2 · 2027-01-01 — 한 줄 주간 스트립 + 캘린더 ↗ · 홈 라벨 My Desk)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -44,7 +44,7 @@
 
   /* ── 상태 ─────────────────────────────────────────────────────────── */
   var tasks = [], proposals = [], doneMap = {}, summaryMap = {}, session = null;
-  var ui = { tab: 'today', period: 'd', weekOpen: false, doneOpen: false, upMore: false };
+  var ui = { tab: 'today', period: 'd', weekOpen: false, doneOpen: false, upMore: false, day: null };
   var ai = { q: '', answers: { chatgpt: '', perplexity: '', gemini: '', claude: '' }, src: 'chatgpt' };
   var dock = { all: [], loaded: false, group: 'work', more: false, ytOpen: false, sheetGroup: 'work', pinIds: null, privState: '' };
   var report = null;
@@ -652,8 +652,72 @@
     return '<h3 class="sec-head" data-sec="' + code + '"><button type="button" data-act="' + act + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + controls + '"><span>' + esc(label) + '</span><b>' + n + '</b></button></h3>';
   }
 
+  /* ── 한 줄 주간 스트립 (월~일 · 오늘 강조 · 마감일 점 · 날짜 클릭 = 그 날만 보기) ── */
+  function weekDaysOf(t) {
+    var mon = mondayOf(t), out = [];
+    for (var i = 0; i < 7; i++) out.push(addDays(mon, i));
+    return out;
+  }
+  function dueCountByDate(t) {
+    var map = {};
+    tasks.forEach(function (tk) {
+      if (tk.kind !== 'task' || tk.cadence !== 'once' || !tk.due) return;
+      if (isDone(tk, t)) return;
+      map[tk.due] = (map[tk.due] || 0) + 1;
+    });
+    return map;
+  }
+  function dayTitle(d) { return (+d.slice(5, 7)) + '월 ' + (+d.slice(8, 10)) + '일 ' + fmtWD(d) + '요일'; }
+  function renderStrip() {
+    var host = $('wkDays'); if (!host) return;
+    var t = today(), dm = dueCountByDate(t);
+    host.innerHTML = weekDaysOf(t).map(function (d) {
+      var n = dm[d] || 0;
+      var cls = 'wk-day' + (d === t ? ' is-today' : '') + (ui.day === d ? ' is-sel' : '');
+      var label = dayTitle(d) + (d === t ? ' · 오늘' : '') + (n ? ' · 마감 ' + n + '건' : '') + (ui.day === d ? ' · 선택됨, 다시 누르면 해제' : '');
+      return '<button type="button" class="' + cls + '" data-act="day" data-day="' + d + '" aria-pressed="' + (ui.day === d ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
+        '<span class="wk-w">' + fmtWD(d) + '</span>' +
+        '<span class="wk-n en">' + (+d.slice(8, 10)) + '</span>' +
+        '<span class="wk-dot' + (n ? ' on' : '') + '" aria-hidden="true"></span>' +
+        '</button>';
+    }).join('');
+  }
+  function toggleDay(d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return;
+    if (ui.day === d) ui.day = null;
+    else { ui.day = d; ui.tab = 'today'; }
+    paintClock(); paintChrome(); renderView();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  /* 선택한 날짜만 보기 — 그 날 마감(1회) · 그 날 반복 · 밀린 일 · 완료 */
+  function renderDay(day) {
+    var t = today();
+    var pool = tasks.filter(function (x) { return x.kind === 'task'; });
+    var due = [], repeat = [], late = [], done = [];
+    pool.forEach(function (tk) {
+      var dn = isDone(tk, t);
+      if (tk.cadence !== 'once') { if (dn) done.push(tk); else repeat.push(tk); return; }
+      if (!tk.due) { if (day === t) { if (dn) done.push(tk); else repeat.push(tk); } return; }
+      if (tk.due === day) { if (dn) done.push(tk); else due.push(tk); return; }
+      if (tk.due < day && !dn) late.push(tk);
+    });
+    due = byDuePriority(t, due); repeat = byDuePriority(t, repeat); late = sortP0(t, late); done = byDuePriority(t, done);
+    var totalOpen = due.length + repeat.length + late.length;
+    var html = '<div class="tab-head day-head"><h2>' + esc(dayTitle(day)) + '</h2><span class="c">' + totalOpen + '</span>' +
+      '<button class="day-clear" type="button" data-act="day-clear">오늘로</button></div>';
+    if (late.length) html += secHead('late', day > t ? '이전 마감' : '밀린 일', late.length) + cards(late, t, {});
+    if (due.length) html += secHead('due', '그 날 마감', due.length) + cards(due, t, { primaryFirst: true });
+    if (repeat.length) html += secHead('repeat', '반복', repeat.length) + cards(repeat, t, {});
+    if (done.length) html += secHead('done', '완료', done.length) + cards(done, t, {});
+    if (!totalOpen && !done.length) {
+      html += '<div class="view-empty"><b>' + esc(dayTitle(day)) + '에는 마감이 없어요</b><span>다른 날짜를 누르거나 [오늘로] 돌아가세요.</span></div>';
+    }
+    return html;
+  }
+
   /* ── 오늘 탭 ───────────────────────────────────────────────────────── */
   function renderToday() {
+    if (ui.day) return renderDay(ui.day);
     var t = today(), sc = todayScope(t);
     var html = briefHtml(t);
 
@@ -1605,10 +1669,11 @@
   function setTab(name) {
     if (!TAB_LABEL[name]) return;
     ui.tab = name;
+    ui.day = null;
     if (name === 'today') ui.period = 'd';
     else if (name === 'work' || name === 'content') ui.period = 'm';
     lsSet(LS.ui, ui);
-    paintChrome(); renderView();
+    paintClock(); paintChrome(); renderView();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1669,7 +1734,7 @@
   function renderView() {
     var el = $('view'); if (!el) return;
     var tab = ui.tab;
-    if ($('viewTitle')) $('viewTitle').textContent = TAB_LABEL[tab] || '';
+    if ($('viewTitle')) $('viewTitle').textContent = (tab === 'today' && ui.day) ? dayTitle(ui.day) : (TAB_LABEL[tab] || '');
     if (tab === 'project') el.innerHTML = renderProjects();
     else if (tab === 'proposal') el.innerHTML = renderProposals();
     else if (tab === 'today') el.innerHTML = renderToday();
@@ -1681,7 +1746,7 @@
     if ($('tcDate')) $('tcDate').textContent = p[0] + '.' + p[1] + '.' + p[2] + ' ' + fmtWD(t);
     if ($('tcTime')) $('tcTime').textContent = kstHM(d);
     var md = $('mDate');
-    if (md) md.textContent = (+p[1]) + '월 ' + (+p[2]) + '일 ' + fmtWD(t) + '요일';
+    if (md) md.textContent = ui.day ? ((+ui.day.slice(5, 7)) + '월 ' + (+ui.day.slice(8, 10)) + '일 ' + fmtWD(ui.day) + '요일') : ((+p[1]) + '월 ' + (+p[2]) + '일 ' + fmtWD(t) + '요일');
   }
 
   function paintChrome() {
@@ -1698,6 +1763,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.seg [data-period]'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-period') === ui.period);
     });
+    renderStrip();
   }
 
   function paintSync() {
@@ -1763,6 +1829,7 @@
       if (act === 'period') { setPeriod(el.getAttribute('data-period')); return; }
       if (act === 'report') { openReport(); return; }
       if (act === 'toggle-week') { ui.weekOpen = !ui.weekOpen; renderView(); return; }
+      if (act === 'day-clear') { ui.day = null; paintClock(); paintChrome(); renderView(); return; }
       if (act === 'toggle-done') { ui.doneOpen = !ui.doneOpen; renderView(); return; }
     });
 
@@ -1771,13 +1838,19 @@
       var p = ev.target.closest('[data-act="period"]'); if (p) { setPeriod(p.getAttribute('data-period')); }
     });
 
+    /* 주간 스트립 — 날짜 클릭 = 그 날만 보기 · 재클릭 = 해제 (캘린더 ↗ 는 <a target=_blank>) */
+    if ($('wkStrip')) $('wkStrip').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-act="day"]'); if (!b) return;
+      toggleDay(b.getAttribute('data-day'));
+    });
+
     /* SIDE 위임 */
     $('side').addEventListener('click', function (ev) {
       var el = ev.target.closest('[data-act]'); if (!el) return;
       var act = el.getAttribute('data-act');
       if (act === 'toggle-up') { ui.upMore = !ui.upMore; paintSide(); return; }
       if (act === 'goto-proposal') { setTab('proposal'); return; }
-      if (act === 'goto-up') { ui.tab = 'today'; ui.period = 'w'; lsSet(LS.ui, ui); paintChrome(); renderView(); return; }
+      if (act === 'goto-up') { ui.tab = 'today'; ui.period = 'w'; ui.day = null; lsSet(LS.ui, ui); paintChrome(); renderView(); return; }
       if (act === 'open-sheet') { openSheet(); return; }
     });
 
@@ -1880,6 +1953,7 @@
     session = lsGet(LS.session, null);
     var savedUi = lsGet(LS.ui, null);
     if (savedUi && TAB_LABEL[savedUi.tab]) { ui.tab = savedUi.tab; ui.period = savedUi.period === 'w' || savedUi.period === 'm' ? savedUi.period : 'd'; }
+    ui.day = null;
     var savedAi = lsGet(LS.ai, null);
     if (savedAi) {
       ai.q = savedAi.q || '';
