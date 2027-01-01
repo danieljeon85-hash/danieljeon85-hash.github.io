@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v2 · 2027-01-01)
-   · 비로그인 = 매직링크 로그인 게이트만 (정적 파일에 개인 데이터 없음)
-   · 로그인 후 Supabase bps-incheon-free 의 hub_tasks · hub_done · hub_proposals ·
-     hub_public_summary (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
+   DaniL.J · 단 12:3 — app.js  (v3 · 2027-01-01)
+   · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
+   · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
+     hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
    · 브라우저에는 anon 공개 키만 사용 (service_role · ANTHROPIC_API_KEY 없음)
    · 고객 실명·전화번호·계약 금액·개인 잔고는 어디에도 저장하지 않습니다.
    ════════════════════════════════════════════════════════════════════════ */
@@ -14,7 +14,9 @@
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpYWZnZ29xbW9neGZxbnZlb3V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTUyNzgsImV4cCI6MjExNDIzMTI3OH0.Ejhmw_b1On9X0d5FggaELLVfithHuv3xs9AqLODQEg8',
     project: 'bps-incheon-free',
     projectRef: 'biafggoqmogxfqnveouw',
+    ownerEmail: 'daniel.jeon85@gmail.com',
     shortcuts: './shortcuts.json',
+    shortcutsRest: '/rest/v1/hub_shortcuts?select=*&order=sort_order.asc',
     sqlFile: './001_hub_tables_rls.sql'
   };
 
@@ -44,7 +46,7 @@
   var tasks = [], proposals = [], doneMap = {}, summaryMap = {}, session = null;
   var ui = { tab: 'today', period: 'd', weekOpen: false, doneOpen: false, upMore: false };
   var ai = { q: '', answers: { chatgpt: '', perplexity: '', gemini: '', claude: '' }, src: 'chatgpt' };
-  var dock = { all: [], loaded: false, group: 'work', more: false, ytOpen: false, sheetGroup: 'work', pinIds: null };
+  var dock = { all: [], loaded: false, group: 'work', more: false, ytOpen: false, sheetGroup: 'work', pinIds: null, privState: '' };
   var report = null;
   var dirty = { done: {}, prop: {} };
   var sync = { state: 'signedout', error: '', lastSync: null, busy: false };
@@ -171,7 +173,9 @@
     return Promise.resolve(legacyCopy(text, html));
   }
 
-  /* ── 인증 (이메일 매직링크) ────────────────────────────────────────── */
+  /* ── 인증 (Google OAuth 원클릭 + 보조 매직링크 · 소유자 이메일만 통과) ── */
+  function normEmail(s) { return String(s || '').trim().toLowerCase(); }
+  function isOwnerSession(s) { return !!s && normEmail(s.email) === OWNER_EMAIL; }
   function b64jwt(token) {
     try {
       var part = String(token || '').split('.')[1]; if (!part) return null;
@@ -181,8 +185,12 @@
       return JSON.parse(decodeURIComponent(bytes.join('')));
     } catch (e) { return null; }
   }
+  var OWNER_EMAIL = normEmail(CFG.ownerEmail);
   function isLoggedIn() { return !!(session && session.accessToken && session.userId); }
   function saveSession(s) { session = s || null; lsSet(LS.session, session); }
+  function logoutToken(token) {
+    try { fetch(CFG.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.anonKey, Authorization: 'Bearer ' + token } }).catch(function () {}); } catch (e) {}
+  }
 
   function handleAuthRedirect() {
     var h = location.hash || '';
@@ -193,9 +201,19 @@
       p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
     });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    if (p.error_description || p.error || p.error_code) return { error: '로그인 링크가 만료됐어요. 다시 보내 주세요.' };
+    if (p.error_description || p.error || p.error_code) {
+      if (p.error === 'access_denied') return { error: '로그인이 취소됐어요.' };
+      return { error: '로그인에 실패했어요. 다시 시도해 주세요.' };
+    }
     if (!p.access_token) return null;
     var c = b64jwt(p.access_token) || {};
+    var em = normEmail(c.email || '');
+    if (em !== OWNER_EMAIL) {
+      /* 다른 Google 계정으로 들어오면 즉시 세션 폐기 + "접근 권한 없음" */
+      logoutToken(p.access_token);
+      saveSession(null);
+      return { denied: true, error: '접근 권한 없음 — 이 허브는 ' + OWNER_EMAIL + ' 계정만 사용할 수 있어요.' };
+    }
     saveSession({
       accessToken: p.access_token, refreshToken: p.refresh_token || '',
       expiresAt: p.expires_at ? Number(p.expires_at) * 1000 : (Date.now() + 3600 * 1000),
@@ -203,6 +221,12 @@
     });
     if (session.email) lsSet(LS.email, session.email);
     return { ok: true };
+  }
+
+  function signInWithGoogle() {
+    var redirect = location.origin + location.pathname;
+    if (location.search) redirect += location.search;
+    location.href = CFG.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
   }
 
   function refreshSession() {
@@ -377,19 +401,33 @@
     }
   }
 
+  function clearDock() {
+    dock.all = []; dock.loaded = false; dock.privState = '';
+    renderDock();
+  }
+
   function expireSession() {
     saveSession(null);
     clearData();
+    clearDock();
     sync.busy = false; sync.state = 'signedout'; sync.error = ''; sync.lastSync = null;
     showGate('로그인이 만료됐어요. 다시 로그인해 주세요.', 'err');
   }
 
-  function signOut() {
-    if (isLoggedIn()) {
-      try { fetch(CFG.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.anonKey, Authorization: 'Bearer ' + session.accessToken } }).catch(function () {}); } catch (e) {}
-    }
+  function rejectNonOwner() {
+    if (session && session.accessToken) logoutToken(session.accessToken);
     saveSession(null);
     clearData();
+    clearDock();
+    sync.busy = false; sync.state = 'signedout'; sync.error = ''; sync.lastSync = null;
+    showGate('접근 권한 없음 — 이 허브는 ' + OWNER_EMAIL + ' 계정만 사용할 수 있어요.', 'err');
+  }
+
+  function signOut() {
+    if (isLoggedIn()) logoutToken(session.accessToken);
+    saveSession(null);
+    clearData();
+    clearDock();
     sync.state = 'signedout'; sync.error = ''; sync.lastSync = null;
     closeSheet();
     showGate('로그아웃했어요.', 'ok');
@@ -832,6 +870,8 @@
       }
       if (st === 'needs_sql') html += '<div class="sheet-acts" style="margin-top:12px"><button class="btn-line" type="button" id="signOut">로그아웃</button></div>';
       else if (st !== 'error') html += '<div class="sheet-acts"><button class="btn-fill" type="button" id="syncNow">지금 동기화</button><button class="btn-line" type="button" id="signOut">로그아웃</button></div>';
+      if (dock.privState === 'missing') html += '<p class="sheet-msg warn">회사 숏컷 4개는 아직 불러오지 못했어요 — Supabase SQL Editor에서 <b>hub_shortcuts</b> SQL을 한 번 실행해 주세요.</p>';
+      else if (dock.privState === 'error') html += '<p class="sheet-msg err">회사 숏컷을 불러오지 못했어요. 잠시 후 다시 동기화해 주세요.</p>';
       html += '<p class="sheet-msg" id="sheetMsg"></p>';
       body.innerHTML = html;
     } else {
@@ -842,21 +882,39 @@
   }
   function setSheetMsg(text, cls) { sheetMsg = { text: text || '', cls: cls || '' }; var el = $('sheetMsg'); if (el) { el.textContent = sheetMsg.text; el.className = 'sheet-msg ' + sheetMsg.cls; } }
 
-  /* ── 숏컷 독 (shortcuts.json · 4그룹 · hub.pins.v1) ───────────────── */
+  /* ── 숏컷 독 (공개 shortcuts.json + 로그인 후 hub_shortcuts 비공개 4개 · 4그룹 · hub.pins.v1) ── */
+  function rowToShortcut(r) {
+    return {
+      id: String(r.id), label: String(r.label || ''), group: r.grp || 'work', href: String(r.href || ''),
+      icon: r.icon || '·', pinned: !!r.pinned, order: Number(r.sort_order || 100), badge: r.badge || null
+    };
+  }
   function loadShortcuts() {
-    return fetch(CFG.shortcuts, { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('shortcuts ' + r.status)); })
-      .then(function (d) {
-        dock.all = (d.shortcuts || []).filter(function (s) { return s && s.id && s.href && s.href.indexOf('__') !== 0; })
-          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-        dock.loaded = true;
-        var savedPins = lsGet(LS.pins, null);
-        dock.pinIds = Array.isArray(savedPins) ? savedPins.slice(0, 6) : null;
-        var sg = lsGet(LS.dockGroup, null); if (GROUP_IDS.indexOf(sg) >= 0) dock.group = sg;
-        var so = lsGet(LS.dockOpen, null); if (typeof so === 'boolean') setDockOpen(so);
-        renderDock();
-      })
-      .catch(function () { dock.all = []; dock.loaded = false; renderDock(); });
+    var pub = fetch(CFG.shortcuts, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : { shortcuts: [] }; })
+      .then(function (d) { return (d && d.shortcuts) || []; })
+      .catch(function () { return []; });
+    var priv = (isLoggedIn() && isOwnerSession(session))
+      ? api(CFG.shortcutsRest)
+          .then(function (rows) { dock.privState = 'ok'; return (rows || []).map(rowToShortcut); })
+          .catch(function (err) { dock.privState = isMissingTable(err) ? 'missing' : 'error'; return []; })
+      : Promise.resolve([]);
+    return Promise.all([pub, priv]).then(function (parts) {
+      var seen = {};
+      dock.all = parts[0].concat(parts[1]).filter(function (s) {
+        if (!s || !s.id || !s.href || s.href.indexOf('__') === 0) return false;
+        if (seen[s.id]) return false;
+        seen[s.id] = true;
+        return true;
+      }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      dock.loaded = dock.all.length > 0;
+      var savedPins = lsGet(LS.pins, null);
+      dock.pinIds = Array.isArray(savedPins) ? savedPins.slice(0, 6) : null;
+      var sg = lsGet(LS.dockGroup, null); if (GROUP_IDS.indexOf(sg) >= 0) dock.group = sg;
+      var so = lsGet(LS.dockOpen, null); if (typeof so === 'boolean') setDockOpen(so);
+      renderDock();
+      if ($('sheet') && !$('sheet').hidden) renderSheet();
+    });
   }
 
   function dockPins() {
@@ -1250,7 +1308,15 @@
   }
 
   function bindStatic() {
-    /* 게이트 폼 */
+    /* 게이트 — 구글 원클릭 */
+    $('gateGoogle').addEventListener('click', function () {
+      var btn = $('gateGoogle');
+      if (btn) { btn.disabled = true; }
+      gateMsg('Google 로그인으로 이동 중…', '');
+      signInWithGoogle();
+    });
+
+    /* 게이트 — 보조 매직링크 */
     $('gateForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var em = ($('gateEmail') && $('gateEmail').value || '').trim();
@@ -1414,6 +1480,8 @@
     clockTimer = setInterval(function () { paintClock(); }, 30000);
 
     var redir = handleAuthRedirect();
+    if (redir && redir.denied) { showGate(redir.error, 'err'); return; }
+    if (isLoggedIn() && !isOwnerSession(session)) { rejectNonOwner(); return; }
     if (isLoggedIn()) enterApp(!!(redir && redir.ok));
     else showGate(redir && redir.error ? redir.error : '', redir && redir.error ? 'err' : '');
   }

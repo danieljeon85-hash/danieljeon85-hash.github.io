@@ -1,26 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "updated_at": "2027-01-01",
- "note": "원클릭 업무 숏컷 — 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order. 개인 핀은 브라우저 hub.pins.v1.",
+ "note": "원클릭 업무 숏컷(공개) — 회사 내부 링크 4개는 로그인 뒤 Supabase hub_shortcuts(소유자 RLS)에서만 불러옵니다. 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order. 개인 핀은 브라우저 hub.pins.v1.",
  "shortcuts": [
-  {
-   "id": "byd-crm",
-   "label": "BYD CRM",
-   "group": "work",
-   "href": "https://crm.bydauto.kr/02/02/01/list.asp",
-   "icon": "B",
-   "pinned": true,
-   "order": 10
-  },
-  {
-   "id": "groupware",
-   "label": "그룹웨어",
-   "group": "work",
-   "href": "https://gw.samchully.co.kr/ekp/main/home/homGwMain",
-   "icon": "G",
-   "pinned": true,
-   "order": 20
-  },
   {
    "id": "blog-write",
    "label": "블로그 글쓰기",
@@ -30,24 +12,6 @@
    "pinned": true,
    "order": 30,
    "badge": "blog"
-  },
-  {
-   "id": "songdo-shift",
-   "label": "송도 근무표",
-   "group": "work",
-   "href": "https://docs.google.com/spreadsheets/d/14fGOAY24hU5AZFjGfikmE2MIU6savF2giUlQDwbfpPQ/edit?gid=1675400641",
-   "icon": "근",
-   "pinned": true,
-   "order": 40
-  },
-  {
-   "id": "autocrm",
-   "label": "AutoCRM 재고",
-   "group": "work",
-   "href": "https://crm.samchullyev.co.kr/byd/sm/rm/smrm06.do",
-   "icon": "A",
-   "pinned": true,
-   "order": 50
   },
   {
    "id": "yt-bmw",
