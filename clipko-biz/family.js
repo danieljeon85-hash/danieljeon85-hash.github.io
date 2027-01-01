@@ -36,7 +36,7 @@
       CK.load.hide();
       var ok = res.filter(function (r) { return r && r.ok; });
       if (!ok.length) { CK.toast(CK.mediaFailMessage(res) || '사진을 읽지 못했어요 · 다른 파일로 다시 시도해 주세요', 4200); return; }
-      stopPreview(); stopVideo();
+      stopPreview(); stopVideo(); closeDetail();   /* 사진을 새로 고르면 세부 디자인 트레이는 닫는다 */
       F.files = list; F.photos = ok.map(function (r) { return r.img; });
       F.hasVideo = ok.some(function (r) { return r.kind === 'video'; });
       F.blob = null; F.recId = '';
@@ -48,6 +48,7 @@
       ensureComposer();
       syncThemeUi(); syncDetailUi(); updateCapText();
       CK.go('scrFamTheme');
+      layoutFamStage();
       startPreview();
       /* 일부만 읽혔을 때도 어떤 파일이 왜 빠졌는지 알린다 */
       if (ok.length < list.length) { var msg = CK.mediaFailMessage(res); if (msg) CK.toast(msg, 4200); }
@@ -146,13 +147,71 @@
     updateCapText();
   }
 
-  /* ── 세부 디자인 ── */
+  /* ── 세부 디자인 — 컴팩트 하단 트레이 (v2.1.2) ── */
+  var AR = { '4:5': 0.8, '1:1': 1, '9:16': 0.5625, '16:9': 16 / 9 };
+  var detailTab = 'font';
+
+  function setStageRatio(st) { if (st) st.style.setProperty('--ar', String(AR[F.ratio] || AR['4:5'])); }
+  /* 미리보기 상자 아래에 이어지는 요소들의 높이 합 (여백 포함) */
+  function belowHeight(stage) {
+    var h = 0, n = stage.nextElementSibling;
+    while (n) {
+      var cs = getComputedStyle(n);
+      if (cs.display !== 'none') h += n.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      n = n.nextElementSibling;
+    }
+    return h;
+  }
+  /* 지금 화면에서 미리보기 상자가 쓸 수 있는 세로 높이를 실측해 --avail-h 에 넣는다.
+     상자 폭 = min(100%, --avail-h × 비율) → 화면을 넘치지도, 세로로 잘리지도 않는다.
+     트레이가 열려 있으면 트레이 위까지만 쓴다 — 미리보기 100% + 트레이 100%가 한 화면에 같이 보인다 */
+  function layoutFamStage() {
+    var st = CK.screen === 'scrFamTheme' ? $('#famStage') : (CK.screen === 'scrFamDone' ? $('#famDoneStage') : null);
+    if (!st || st.offsetParent === null) return;
+    setStageRatio(st);
+    var r = st.getBoundingClientRect();
+    var docTop = r.top + (window.pageYOffset || 0);
+    var avail = 0;
+    if (CK.screen === 'scrFamTheme' && document.body.classList.contains('tray-open')) {
+      var tray = $('#detailBack');
+      if (tray && !tray.hidden) avail = tray.getBoundingClientRect().top - docTop - 8;
+    }
+    if (!avail) avail = window.innerHeight - docTop - belowHeight(st) - 8;
+    avail = Math.max(180, Math.min(Math.round(avail), 820));
+    st.style.setProperty('--avail-h', avail + 'px');
+  }
+
   function syncDetailUi() {
     var setSeg = function (id, v) { $$('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === v)); }); };
     setSeg('segFont', F.font); setSeg('segFrame', F.frame); setSeg('segRatio', F.ratio); setSeg('segQuality', F.quality);
     $('#swZoom').setAttribute('aria-checked', String(!!F.zoom16));
     $('#swMusic').setAttribute('aria-checked', String(!!F.music));
     $('#swFace').setAttribute('aria-checked', String(!!F.face));
+    layoutFamStage();
+  }
+  function selectDetailTab(name) {
+    if (!name) name = 'font';
+    detailTab = name;
+    $$('#detailTabs .tt').forEach(function (b) { var on = b.getAttribute('data-dtab') === name; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    $$('#detailBack .tray-pane').forEach(function (p) { p.hidden = p.getAttribute('data-dpane') !== name; });
+    layoutFamStage();
+  }
+  function openDetail() {
+    CK.stopAllMedia();   /* 소리(BGM·미리듣기)는 멈추지만 — 아래 미리보기 그림은 계속 돌아야 한다 (트레이 위에서 바로바로 바뀌는 게 보이게) */
+    syncDetailUi();
+    selectDetailTab(detailTab);
+    $('#detailBack').hidden = false;
+    document.body.classList.add('tray-open');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    layoutFamStage();
+    if (CK.screen === 'scrFamTheme' && !F.raf) startPreview();
+  }
+  function closeDetail() {
+    var t = $('#detailBack'); if (!t || t.hidden) return;
+    t.hidden = true;
+    document.body.classList.remove('tray-open');
+    layoutFamStage();
+    if (CK.screen === 'scrFamTheme' && !F.raf) startPreview();
   }
   function bindSeg(id, cb) {
     var seg = $('#' + id);
@@ -238,6 +297,7 @@
     var v = $('#famResultVideo'), cv = $('#famDoneCanvas');
     F.vis = 'family'; $('#famVis').value = 'family'; updateVisNote();
     CK.go('scrFamDone');
+    layoutFamStage();
     if (F.blobUrl && !noVideo) {
       v.src = F.blobUrl; v.hidden = false; cv.hidden = true;
       v.loop = true; v.muted = true;
@@ -466,8 +526,9 @@
     $('#capApply').addEventListener('click', applyCap);
     $('#capReset').addEventListener('click', resetCap);
 
-    $('#famDetailOpen').addEventListener('click', function () { CK.stopAllMedia(); syncDetailUi(); $('#detailBack').hidden = false; document.body.classList.add('sheet-open'); });
-    $('#detailClose').addEventListener('click', CK.closeSheets);
+    $('#famDetailOpen').addEventListener('click', openDetail);
+    $('#detailClose').addEventListener('click', closeDetail);
+    $('#detailTabs').addEventListener('click', function (ev) { var b = ev.target.closest('[data-dtab]'); if (b) selectDetailTab(b.getAttribute('data-dtab')); });
     bindSeg('segFont', function (v) { F.font = v; if (F.composer) F.composer.set('font', v); syncDetailUi(); });
     bindSeg('segFrame', function (v) { F.frame = v; if (F.composer) F.composer.set('frame', v); syncDetailUi(); });
     bindSeg('segRatio', function (v) { F.ratio = v; if (F.composer) F.composer.set('ratio', v); syncDetailUi(); });
@@ -484,12 +545,16 @@
     });
     initFacePointer();
 
+    window.addEventListener('resize', function () { layoutFamStage(); });
+    window.addEventListener('orientationchange', function () { setTimeout(layoutFamStage, 250); });
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutFamStage(); }); } catch (e) {}
+
     $('#famMake').addEventListener('click', makeVideo);
     $('#famDoneBack').addEventListener('click', function () {
       stopVideo(); CK.releaseVideo($('#famResultVideo'));
       if (F.blobUrl) { CK.revokeLater(F.blobUrl); F.blobUrl = ''; }
       F.blob = null; F.recId = '';
-      applyToComposer(); CK.go('scrFamTheme'); mountFamCanvas('#famStage'); startPreview();
+      applyToComposer(); CK.go('scrFamTheme'); layoutFamStage(); mountFamCanvas('#famStage'); startPreview();
     });
     $('#famVis').addEventListener('change', function () {
       var v = $('#famVis').value; F.vis = v; updateVisNote();
@@ -541,6 +606,8 @@
   };
   CK.Family.onTabCreate = function () { stopPreview(); stopVideo(); CK.BGM.stop(); };
   CK.Family.onMediaStop = onMediaStop;
+  CK.Family.onTrayClosed = function () { document.body.classList.remove('tray-open'); layoutFamStage(); };
+  CK.Family.layoutStage = layoutFamStage;
   CK.Family.resumeQuiet = resumeQuiet;
   CK.Family.startReelMuted = startReelMuted;
   CK.Family.renderRecords = renderRecords;

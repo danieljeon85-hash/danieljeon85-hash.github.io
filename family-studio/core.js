@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var CK = window.CK = window.CK || {};
-  CK.BUILD = '20270101-v21f';   /* 빌드 표식 — HTML 의 data-build 와 다르면 옛 서비스워커 캐시가 옛 JS 를 내려준 것 */
+  CK.BUILD = '20270101-v21g';   /* 빌드 표식 — HTML 의 data-build 와 다르면 옛 서비스워커 캐시가 옛 JS 를 내려준 것 */
   var $ = CK.$ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = CK.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   CK.esc = function (s) {
@@ -59,8 +59,10 @@
   CK.closeSheets = function () {
     ['modeBack', 'capBack', 'detailBack', 'sheetBack'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
     document.body.classList.remove('sheet-open');
+    document.body.classList.remove('tray-open');
     CK.stopAllMedia();
     CK.resumeQuiet();
+    if (CK.Family && CK.Family.onTrayClosed) { try { CK.Family.onTrayClosed(); } catch (e) {} }
   };
   CK.openSheet = function (html) {
     CK.stopAllMedia();
@@ -311,6 +313,11 @@
   CK.go = function (id, opts) {
     opts = opts || {};
     if (id !== CK.screen) CK.stopAllMedia();   /* 탭·화면 이동: 숨은 소리·영상 즉시 정지 */
+    if (id !== 'scrFamTheme') {
+      var tb = $('#detailBack');
+      if (tb) tb.hidden = true;
+      document.body.classList.remove('tray-open');
+    }
     CK.screen = id;
     document.body.dataset.screen = id;
     CK.SCREENS.forEach(function (s) { var el = document.getElementById(s); if (el) el.hidden = (s !== id); });

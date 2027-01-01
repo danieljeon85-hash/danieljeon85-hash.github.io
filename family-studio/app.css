@@ -132,6 +132,13 @@ body[data-screen="scrFamTheme"] .tabbar, body[data-screen="scrFamDone"] .tabbar,
 .stage { position: relative; flex: none; background: #0E1420; border-radius: 22px; height: min(420px, calc(100dvh - 440px)); min-height: 240px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .stage canvas, .stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .stage video { background: #0E1420; }
+/* 가족 2/3·3/3 미리보기 (v2.1.2) — 상자 모양을 선택한 비율(4:5·1:1·9:16·16:9)과 똑같이 맞춘다.
+   그래서 영상 양옆에 굵은 검은 띠(pillarbox)가 생기지 않고, 밝은 배경(#F6F8FC)만 남는다.
+   --ar: 가로÷세로 비율 숫자 · --avail-h: 이 화면에서 상자가 쓸 수 있는 세로 높이(family.js 가 실측해 넣는다) */
+.fstep .stage { --ar: 0.8; --avail-h: 404px; background: #F6F8FC; width: min(100%, calc(var(--avail-h) * var(--ar))); height: auto; aspect-ratio: var(--ar); min-height: 0; margin-left: auto; margin-right: auto; }
+.fstep .stage canvas, .fstep .stage video { background: transparent; }
+body.tray-open #scrFamTheme .capline, body.tray-open #scrFamTheme .themes, body.tray-open #scrFamTheme #famDetailOpen, body.tray-open #scrFamTheme .fbottom { display: none; }
+.fstep .st-snd, .fstep .st-note { z-index: 2; }
 .st-snd { position: absolute; right: 8px; top: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(17, 24, 39, .55); color: #fff; font-size: 13px; font-weight: 650; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .st-note { position: absolute; left: 8px; bottom: 8px; min-height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(17, 24, 39, .55); color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; }
 
@@ -316,15 +323,31 @@ textarea.tin { line-height: 24px; resize: vertical; }
 .capacts .btn { flex: 1; }
 .sheet .fl { margin-top: 12px; }
 
-.dsec { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-.dsec.row { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
-.dk { font-size: 14px; font-weight: 750; color: var(--ink); }
-.dk small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted); }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button { min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 650; color: var(--ink); }
 .seg button[aria-checked="true"] { border-color: var(--primary); background: var(--apricot-tint); font-weight: 750; }
 body[data-mode="biz"] .seg button[aria-checked="true"] { background: var(--biz-tint); }
-#detailClose { margin-top: 16px; }
+
+/* ══════════════════════════ 세부 디자인 — 컴팩트 하단 트레이 (v2.1.2) ══════════════════════════
+   딤(어두운 막) 없음 · 화면 아래 ~20%만 차지 · 위 미리보기는 100% 그대로 보인다 */
+.tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: #fff; border-radius: 22px 22px 0 0; padding: 6px 14px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -1px 0 rgba(17, 24, 39, .07), 0 -14px 34px -18px rgba(17, 24, 39, .38); display: flex; flex-direction: column; }
+.tray-grab { width: 38px; height: 4px; border-radius: 2px; background: #D5DAE3; margin: 0 auto 4px; flex: none; }
+.tray-hd { display: flex; align-items: center; gap: 8px; flex: none; }
+.tray-tabs { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tray-tabs::-webkit-scrollbar { display: none; }
+.tt { flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: -0.02em; white-space: nowrap; }
+.tt[aria-selected="true"] { background: var(--apricot-tint); color: var(--em); font-weight: 800; }
+body[data-mode="biz"] .tt[aria-selected="true"] { background: var(--biz-tint); color: var(--biz); }
+.tray-done { flex: none; width: auto; min-width: 62px; height: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; box-shadow: none; }
+.tray-body { display: flex; align-items: center; min-height: 102px; }
+.tray-pane { width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.tray .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100%; }
+.tray .seg button { padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tgrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.tgchip { min-height: 44px; padding: 0 4px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-size: 13px; font-weight: 650; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tgchip[aria-checked="true"] { border-color: var(--primary); background: var(--apricot-tint); font-weight: 750; color: var(--primary); }
+body[data-mode="biz"] .tgchip[aria-checked="true"] { background: var(--biz-tint); border-color: var(--biz); color: var(--biz); }
 
 /* 안내 시트 내부 (JS 생성) */
 .sh-body { font-size: 15px; line-height: 24px; color: var(--ink); }
@@ -394,8 +417,9 @@ body[data-mode="biz"] .seg button[aria-checked="true"] { background: var(--biz-t
   .fhome { padding-top: 20px; }
   .reel { width: min(100%, calc((100vh - 320px) * 0.8)); }
   .fstep { padding: 0 16px 20px; }
-  .stage { height: min(440px, calc(100vh - 400px)); }
   .page, .fpage { padding-top: 20px; }
+  /* PC: 트레이는 아래 가운데 둥둥 뜨는 컴팩트 바 */
+  .tray { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); border-radius: 22px; padding-bottom: 8px; box-shadow: 0 -1px 0 rgba(17, 24, 39, .07), 0 18px 40px -18px rgba(17, 24, 39, .42); }
 
   /* Biz PC */
   .bcreate { padding: 32px 40px 36px; flex: 1; min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); }
@@ -436,7 +460,6 @@ body[data-mode="biz"] .seg button[aria-checked="true"] { background: var(--biz-t
   /* 시트: PC는 가운데 대화상자 */
   .sheetback { align-items: center; padding: 24px; }
   .sheet { border-radius: 26px; max-width: 480px; max-height: 84vh; max-height: 84dvh; padding: 22px 24px 24px; }
-  .sheet.wide { max-width: 560px; }
   .grab { display: none; }
   .toast { bottom: 32px; }
 }

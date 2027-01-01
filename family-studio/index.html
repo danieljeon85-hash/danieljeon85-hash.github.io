@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20270101-v21f" data-entry="family">
+<html lang="ko" data-build="20270101-v21g" data-entry="family">
 <head>
 <meta charset="utf-8">
 <title>Clipko — 고르면, 영상이 됩니다.</title>
@@ -12,18 +12,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=v21f">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=v21f">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=v21f">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=v21f">
-<link rel="stylesheet" href="app.css?v=v21f">
+<link rel="manifest" href="manifest.webmanifest?v=v21g">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=v21g">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=v21g">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=v21g">
+<link rel="stylesheet" href="app.css?v=v21g">
 </head>
 <body data-mode="family" data-screen="famHome">
 
 <!-- ══ 스플래시 (세션당 1회 · 탭하면 바로 닫힘) ══ -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-core">
-    <img src="icons/icon-192.png?v=v21f" width="76" height="76" alt="">
+    <img src="icons/icon-192.png?v=v21g" width="76" height="76" alt="">
     <span class="splash-word">Clipko<i>.</i></span>
   </div>
 </div>
@@ -43,7 +43,7 @@
       <button class="snav" type="button" data-btab="more"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5.4" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.6" cy="12" r="1.6" fill="currentColor"/></svg>더보기</button>
     </nav>
     <div class="side-sp"></div>
-    <div class="side-foot"><b>Powered by Daniel's Studio</b><br>Clipko v2.1.1</div>
+    <div class="side-foot"><b>Powered by Daniel's Studio</b><br>Clipko v2.1.2</div>
   </aside>
 
   <div class="main">
@@ -106,7 +106,7 @@
         <button class="theme" type="button" role="radio" aria-checked="false" data-theme="cute"><span class="tnum">3</span><span class="tsw t-cute" aria-hidden="true"></span><span class="tname">귀여운<br>순간</span></button>
         <button class="theme" type="button" role="radio" aria-checked="false" data-theme="calm"><span class="tnum">4</span><span class="tsw t-calm" aria-hidden="true"></span><span class="tname">잔잔한<br>기록</span></button>
       </div>
-      <button class="rowlink" id="famDetailOpen" type="button"><span>세부 디자인 <em>폰트 · 비율 · 화질 · 소리 · 얼굴 가리기</em></span><span aria-hidden="true">›</span></button>
+      <button class="rowlink" id="famDetailOpen" type="button"><span>세부 디자인 <em>폰트 · 프레임 · 비율 · 화질·옵션</em></span><span aria-hidden="true">›</span></button>
       <div class="fbottom"><button class="cta" id="famMake" type="button">이대로 영상 만들기</button></div>
     </section>
 
@@ -183,7 +183,7 @@
           <span class="setmuted" id="famInstallNa">브라우저 메뉴에서 추가</span>
         </div>
       </div>
-      <p class="ver">Clipko v2.1.1 · 20270101-v21f</p>
+      <p class="ver">Clipko v2.1.2 · 20270101-v21g</p>
     </section>
 
   </div>
@@ -330,7 +330,7 @@
           <button class="btn small" id="bizWipe" type="button">모두 지우기</button>
         </div>
       </div>
-      <p class="ver">Clipko v2.1.1 · 20270101-v21f · Powered by Daniel's Studio</p>
+      <p class="ver">Clipko v2.1.2 · 20270101-v21g · Powered by Daniel's Studio</p>
     </section>
 
   </div>
@@ -402,29 +402,34 @@
   </div>
 </div>
 
-<!-- ══ 세부 디자인 시트 ══ -->
-<div class="sheetback" id="detailBack" hidden>
-  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="detailH">
-    <div class="grab" aria-hidden="true"></div>
-    <h3 id="detailH">세부 디자인</h3>
-    <div class="dsec">
-      <span class="dk">폰트</span>
+<!-- ══ 세부 디자인 — 컴팩트 하단 트레이 (v2.1.2 · 딤 없음 · 위 미리보기를 가리지 않는다) ══ -->
+<div class="tray" id="detailBack" role="dialog" aria-label="세부 디자인" hidden>
+  <div class="tray-grab" aria-hidden="true"></div>
+  <div class="tray-hd">
+    <div class="tray-tabs" id="detailTabs" role="tablist" aria-label="세부 디자인 항목">
+      <button class="tt" type="button" role="tab" id="dtFont" data-dtab="font" aria-controls="dpFont" aria-selected="true">폰트</button>
+      <button class="tt" type="button" role="tab" id="dtFrame" data-dtab="frame" aria-controls="dpFrame" aria-selected="false">프레임</button>
+      <button class="tt" type="button" role="tab" id="dtRatio" data-dtab="ratio" aria-controls="dpRatio" aria-selected="false">비율</button>
+      <button class="tt" type="button" role="tab" id="dtOpt" data-dtab="opt" aria-controls="dpOpt" aria-selected="false">화질·옵션</button>
+    </div>
+    <button class="btn primary tray-done" id="detailClose" type="button">완료</button>
+  </div>
+  <div class="tray-body">
+    <div class="tray-pane" id="dpFont" role="tabpanel" aria-labelledby="dtFont" data-dpane="font">
       <div class="seg" id="segFont" role="radiogroup" aria-label="폰트">
         <button type="button" role="radio" aria-checked="true" data-v="auto">테마 추천</button>
         <button type="button" role="radio" aria-checked="false" data-v="sans">고딕</button>
         <button type="button" role="radio" aria-checked="false" data-v="hand">손글씨</button>
       </div>
     </div>
-    <div class="dsec">
-      <span class="dk">프레임</span>
+    <div class="tray-pane" id="dpFrame" role="tabpanel" aria-labelledby="dtFrame" data-dpane="frame" hidden>
       <div class="seg" id="segFrame" role="radiogroup" aria-label="프레임">
         <button type="button" role="radio" aria-checked="true" data-v="none">꽉 차게</button>
         <button type="button" role="radio" aria-checked="false" data-v="white">흰 여백</button>
         <button type="button" role="radio" aria-checked="false" data-v="round">둥근 모서리</button>
       </div>
     </div>
-    <div class="dsec">
-      <span class="dk">비율</span>
+    <div class="tray-pane" id="dpRatio" role="tabpanel" aria-labelledby="dtRatio" data-dpane="ratio" hidden>
       <div class="seg" id="segRatio" role="radiogroup" aria-label="비율">
         <button type="button" role="radio" aria-checked="true" data-v="4:5">4:5</button>
         <button type="button" role="radio" aria-checked="false" data-v="1:1">1:1</button>
@@ -432,27 +437,17 @@
         <button type="button" role="radio" aria-checked="false" data-v="16:9">16:9</button>
       </div>
     </div>
-    <div class="dsec">
-      <span class="dk">화질</span>
+    <div class="tray-pane" id="dpOpt" role="tabpanel" aria-labelledby="dtOpt" data-dpane="opt" hidden>
       <div class="seg" id="segQuality" role="radiogroup" aria-label="화질">
         <button type="button" role="radio" aria-checked="true" data-v="hd">고화질 1080</button>
         <button type="button" role="radio" aria-checked="false" data-v="std">표준 720</button>
       </div>
+      <div class="tgrow" role="group" aria-label="옵션">
+        <button class="tgchip" id="swZoom" type="button" role="switch" aria-checked="false">천천히 확대 1.6×</button>
+        <button class="tgchip" id="swMusic" type="button" role="switch" aria-checked="true">배경음악</button>
+        <button class="tgchip" id="swFace" type="button" role="switch" aria-checked="false">얼굴 가리기</button>
+      </div>
     </div>
-    <div class="dsec row">
-      <span class="dk">천천히 확대 1.6×</span>
-      <button class="switch" id="swZoom" type="button" role="switch" aria-checked="false" aria-label="천천히 확대 1.6배"><span></span></button>
-    </div>
-    <div class="dsec row">
-      <span class="dk">배경음악<small>직접 만든 따뜻한 피아노·기타 연주가 영상에 들어가요</small></span>
-      <button class="switch" id="swMusic" type="button" role="switch" aria-checked="true" aria-label="배경음악"><span></span></button>
-    </div>
-    <div class="dsec row">
-      <span class="dk">얼굴 가리기<small>사진 속 얼굴 위에 흐림 처리를 얹어요 · 직접 위치를 옮길 수 있어요</small></span>
-      <button class="switch" id="swFace" type="button" role="switch" aria-checked="false" aria-label="얼굴 가리기"><span></span></button>
-    </div>
-    <p class="fine" id="detailFine">바꾸면 미리보기에 바로 반영돼요.</p>
-    <button class="btn primary wide" id="detailClose" type="button">다 됐어요</button>
   </div>
 </div>
 
@@ -473,11 +468,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=v21f"></script>
-<script src="renderer.js?v=v21f"></script>
-<script src="core.js?v=v21f"></script>
-<script src="family.js?v=v21f"></script>
-<script src="biz.js?v=v21f"></script>
+<script src="cloud.js?v=v21g"></script>
+<script src="renderer.js?v=v21g"></script>
+<script src="core.js?v=v21g"></script>
+<script src="family.js?v=v21g"></script>
+<script src="biz.js?v=v21g"></script>
 <script>
 /* v2.1.1 — 옛 서비스워커 캐시가 옛 JS 를 내려 주면(빌드 불일치) 새 서비스워커가 자리를 잡는 즉시 한 번만 새로고침한다 */
 (function () {
