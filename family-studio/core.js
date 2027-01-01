@@ -597,7 +597,7 @@
     try {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=' + 'v21b').catch(function () {});
+          navigator.serviceWorker.register('sw.js?v=' + 'v21c').catch(function () {});
         });
       }
     } catch (e) {}
