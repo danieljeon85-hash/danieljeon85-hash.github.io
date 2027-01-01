@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DaniL.J CEO 허브</title>
+<meta name="description" content="DaniL.J CEO 허브 — 오늘 할 일, 승인 대기, 프로젝트, AI 질문을 한 화면에서. 공개 화면에는 개인정보가 없습니다.">
+<meta name="theme-color" content="#F6F8FC">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23124E3B'/%3E%3Ctext%20x='13'%20y='45'%20font-family='Arial,Helvetica,sans-serif'%20font-weight='800'%20font-size='38'%20fill='%23F6F8FC'%3ED%3C/text%3E%3Ccircle%20cx='47'%20cy='42'%20r='5.5'%20fill='%23FF542E'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── 상단 바 ─────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./" aria-label="DaniL.J CEO 허브">
+        <span class="brand-mark">DaniL<span class="brand-j">.</span>J</span>
+        <span class="brand-sub">CEO 허브</span>
+      </a>
+      <div class="top-right">
+        <span class="today-chip" id="todayChip"></span>
+        <button class="sync-pill" id="syncBtn" type="button" data-state="local" aria-haspopup="dialog">
+          <span class="dot" aria-hidden="true"></span><span id="syncLabel">로컬 모드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ── 요약 4칸 ──────────────────────────────────────────── -->
+    <section class="summary" aria-label="오늘 요약">
+      <article class="stat" id="statToday" data-tone="calm">
+        <span class="stat-label">오늘 남은 일</span>
+        <strong class="stat-num" id="numToday">0</strong>
+        <span class="stat-sub" id="subToday">&nbsp;</span>
+      </article>
+      <article class="stat" id="statOverdue" data-tone="calm">
+        <span class="stat-label"><span class="stat-dot" aria-hidden="true"></span>밀린 일</span>
+        <strong class="stat-num" id="numOverdue">0</strong>
+        <span class="stat-sub" id="subOverdue">&nbsp;</span>
+      </article>
+      <article class="stat" id="statPending" data-tone="calm">
+        <span class="stat-label">승인 대기</span>
+        <strong class="stat-num" id="numPending">0</strong>
+        <span class="stat-sub" id="subPending">&nbsp;</span>
+      </article>
+      <article class="stat" id="statCustomers" data-tone="calm">
+        <span class="stat-label">고객 대기</span>
+        <strong class="stat-num" id="numCustomers">–</strong>
+        <span class="stat-sub" id="subCustomers">&nbsp;</span>
+      </article>
+    </section>
+
+    <div class="layout" id="layout">
+
+      <!-- ── 탭 (PC 왼쪽 · 모바일 가로 스크롤) ─────────────── -->
+      <nav class="tabs" id="tabs" aria-label="허브 탭">
+        <button class="tab" type="button" data-tab="today"><span class="tab-t">오늘</span><span class="tab-n" data-count="today"></span></button>
+        <button class="tab" type="button" data-tab="work"><span class="tab-t">업무</span><span class="tab-n" data-count="work"></span></button>
+        <button class="tab" type="button" data-tab="content"><span class="tab-t">콘텐츠</span><span class="tab-n" data-count="content"></span></button>
+        <button class="tab" type="button" data-tab="project"><span class="tab-t">프로젝트</span><span class="tab-n" data-count="project"></span></button>
+        <button class="tab" type="button" data-tab="proposal"><span class="tab-t">제안</span><span class="tab-n tab-n-alert" data-count="proposal"></span></button>
+        <button class="tab tab-ai" type="button" data-tab="ai"><span class="tab-t"><span class="ai-star" aria-hidden="true">✦</span> AI 질문</span></button>
+
+        <div class="tabs-foot" id="tabsFoot">
+          <div class="foot-row"><span class="foot-k">연결</span><span class="foot-v" id="footSync">로컬 모드</span></div>
+          <div class="foot-row"><span class="foot-k">CRM 갱신</span><span class="foot-v" id="footCrm">아직 없음</span></div>
+          <div class="foot-row"><span class="foot-k">시드</span><span class="foot-v" id="footSeed">–</span></div>
+        </div>
+      </nav>
+
+      <!-- ── 본문 ─────────────────────────────────────────────── -->
+      <section class="content" id="content" aria-live="polite"></section>
+
+      <!-- ── AI 질문 (PC 오른쪽 레일 · 모바일은 AI 탭) ──────── -->
+      <aside class="rail" id="rail" aria-label="AI 질문">
+        <section class="ai-panel" id="aiPanel">
+          <div class="ai-head">
+            <span class="ai-kicker"><span class="ai-star" aria-hidden="true">✦</span> AI 질문</span>
+            <h2>한 번 묻고, 네 곳에서 비교</h2>
+            <p class="ai-lead">질문을 적고 AI 버튼을 누르면 <b>질문 복사 + 새 탭</b>이 한 번에 됩니다. 받은 답은 아래에 붙여넣어 모아 두세요.</p>
+          </div>
+
+          <label class="sr-only" for="aiQ">질문</label>
+          <textarea id="aiQ" class="ai-q" rows="3" placeholder="예: 2027 전기차 보조금 개편이 중고 전기차 매입·판매에 어떤 영향을 줄까?"></textarea>
+
+          <div class="ai-btns" role="group" aria-label="AI 새 탭으로 열기">
+            <button class="ai-btn" type="button" data-ai="chatgpt"><b>ChatGPT</b><span class="ai-btn-sub">복사 + 새 탭</span></button>
+            <button class="ai-btn" type="button" data-ai="perplexity"><b>Perplexity</b><span class="ai-btn-sub">검색 + 새 탭</span></button>
+            <button class="ai-btn" type="button" data-ai="gemini"><b>Gemini</b><span class="ai-btn-sub">복사 + 새 탭</span></button>
+            <button class="ai-btn" type="button" data-ai="claude"><b>Claude</b><span class="ai-btn-sub">복사 + 새 탭</span></button>
+          </div>
+
+          <div class="ai-answers">
+            <div class="ai-ans-head">
+              <span class="ai-ans-title">답변 비교</span>
+              <div class="ai-src" role="tablist" aria-label="답변 출처">
+                <button type="button" class="ai-src-b" data-src="chatgpt">ChatGPT</button>
+                <button type="button" class="ai-src-b" data-src="perplexity">Perplexity</button>
+                <button type="button" class="ai-src-b" data-src="gemini">Gemini</button>
+                <button type="button" class="ai-src-b" data-src="claude">Claude</button>
+              </div>
+            </div>
+            <label class="sr-only" for="aiAns">답변 붙여넣기</label>
+            <textarea id="aiAns" class="ai-ans" rows="4" placeholder="선택한 AI의 답변을 여기에 붙여넣으세요. 출처별로 따로 보관됩니다."></textarea>
+            <div class="ai-ans-foot">
+              <button class="btn btn-primary btn-sm" type="button" id="aiMerge">통합 프롬프트 복사</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="aiClear">모두 지우기</button>
+            </div>
+            <p class="ai-filled" id="aiFilled"></p>
+          </div>
+
+          <p class="ai-note">Claude API 즉답 · 자동 통합은 2단계(Edge Function)에서 연결합니다. 지금은 무료 웹 4곳 런처 · 복사 · 비교만으로 동작하고 비용은 0원입니다.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ── 연결 · 동기화 시트 ───────────────────────────────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">연결 · 동기화</h2>
+      <button class="icon-btn" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

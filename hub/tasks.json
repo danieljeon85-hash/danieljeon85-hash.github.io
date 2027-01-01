@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "updated_at": "2027-01-01T13:40:00+09:00",
+  "meta": {
+    "timezone": "Asia/Seoul",
+    "app": "DaniL.J CEO 허브",
+    "note": "공개 정적 시드 — 고객 실명·전화번호·계약 금액·개인 잔고·비공개 일정 0건. 비공개 항목은 Supabase hub_tasks(소유자 RLS)에만 둡니다."
+  },
+  "tasks": [
+    {
+      "id": "c-lifehour-blog1",
+      "kind": "task",
+      "title": "lifehour. 블로그 1호 발행 체크",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-01",
+      "priority": 1,
+      "action": { "type": "link", "label": "블로그 글쓰기 열기" },
+      "link": "https://m.blog.naver.com/PostWriteForm.naver?blogId=danieljeon-",
+      "guide": "13:00에 전달된 1호 원고를 발행함에서 복사 → 글쓰기 붙여넣기 → [사진 1] 대표 커버 1:1(1080×1080) · [사진 2] 본문 요약표 4:3(1200×900) 넣기 → 제목·태그 확인 → 발행 → URL 기록.",
+      "evidence": { "badge": "1호" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 10
+    },
+    {
+      "id": "w-ethics-oath",
+      "kind": "task",
+      "title": "삼천리 그룹웨어 「2027년 윤리경영 실천서약서」 서명",
+      "domain": "work",
+      "cadence": "once",
+      "due": "2027-01-01",
+      "priority": 1,
+      "action": { "type": "link", "label": "그룹웨어 열기" },
+      "link": "https://gw.samchully.co.kr/ekp/main/home/homGwMain",
+      "guide": "로그인하면 뜨는 「2027년 윤리경영 실천서약서」 팝업에서 직접 서명 → 완료 화면 확인. (그룹웨어 쪽지도 함께 확인)",
+      "evidence": { "badge": "올해 첫날" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 20
+    },
+    {
+      "id": "l-openai-goyang",
+      "kind": "task",
+      "title": "OpenAI 고양시(Goyang-si) Chrome 로그인 확인",
+      "domain": "life",
+      "cadence": "once",
+      "due": "2027-01-01",
+      "priority": 1,
+      "action": { "type": "link", "label": "ChatGPT 열기" },
+      "link": "https://chatgpt.com/",
+      "guide": "설정 → 보안 → 활성 세션에서 Goyang-si Chrome 로그인이 본인 것인지 확인. 모르는 세션이면 로그아웃하고 비밀번호를 바꾸세요.",
+      "evidence": { "badge": "보안" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 30
+    },
+    {
+      "id": "w-crm-todo",
+      "kind": "task",
+      "title": "BYD CRM 오늘 To-Do 확인",
+      "domain": "work",
+      "cadence": "daily",
+      "priority": 2,
+      "action": { "type": "link", "label": "CRM To-Do 열기" },
+      "link": "https://crm.bydauto.kr/02/02/01/list.asp",
+      "guide": "4시간 간격 자동 점검은 따로 돌고 있습니다. 직접 열어 신규 상담·시승·재연락 To-Do만 처리하고 체크.",
+      "evidence": { "badge": "매일" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 40
+    },
+    {
+      "id": "l-duty-worship-0103",
+      "kind": "task",
+      "title": "1/3(일) 당직 × 1부 예배 90분 겹침 조율",
+      "domain": "life",
+      "cadence": "once",
+      "due": "2027-01-02",
+      "priority": 1,
+      "action": { "type": "copy", "label": "조율 문구 복사" },
+      "guide": "당직 09:00~19:00 · 1부 예배 08:45 리허설 / 09:30 예배 → 09:00~10:30이 90분 겹칩니다. 문구를 복사해 담당자에게 조율 요청 → 결과를 캘린더·당직표에 반영.",
+      "evidence": {
+        "badge": "D-1",
+        "copy_text": "안녕하세요, 1월 3일(일) 1부 예배 인도 건으로 연락드려요.\n그날 09:00~19:00 당직과 1부 예배(08:45 리허설 · 09:30 예배)가 90분 겹칩니다. 리허설(08:45)은 참석하고 예배는 09:30~10:30까지 인도하면 당직 시작 시간을 놓치게 됩니다.\n혹시 1부 인도를 다른 분께 부탁하거나, 제가 1부만 인도하고 중간에 이동하는 방식으로 조율할 수 있을지 여쭙고 싶습니다. 편하실 때 답 주세요.",
+        "copy_html": "<p>안녕하세요, 1월 3일(일) 1부 예배 인도 건으로 연락드려요.</p><p>그날 <b>09:00~19:00 당직</b>과 1부 예배(<b>08:45 리허설 · 09:30 예배</b>)가 <b>90분 겹칩니다</b>. 리허설(08:45)은 참석하고 예배는 09:30~10:30까지 인도하면 당직 시작 시간을 놓치게 됩니다.</p><p>혹시 1부 인도를 다른 분께 부탁하거나, 제가 1부만 인도하고 중간에 이동하는 방식으로 조율할 수 있을지 여쭙고 싶습니다. 편하실 때 답 주세요.</p>"
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 50
+    },
+    {
+      "id": "c-ig-lifehour-link",
+      "kind": "task",
+      "title": "인스타 @lifehour.mag 외부 링크 교체",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-03",
+      "priority": 2,
+      "action": { "type": "link", "label": "인스타 열기" },
+      "link": "https://www.instagram.com/lifehour.mag/",
+      "guide": "외부 링크가 아직 litt.ly/glownote입니다 → https://www.youtube.com/@lifehour 로 변경. 인스타 앱(모바일)에서만 링크 수정이 됩니다: 프로필 편집 → 링크 → 붙여넣기 → 저장.",
+      "evidence": { "badge": "링크" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 60
+    },
+    {
+      "id": "c-abidehour-mood",
+      "kind": "task",
+      "title": "abidehour. 4컬러 무드 최종 선택",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-03",
+      "priority": 2,
+      "action": { "type": "none" },
+      "guide": "추천 2안 · 딥 포레스트 그린. 아바타+배너 세트를 이 무드로 확정할지 정하면 라이브 반영.",
+      "evidence": { "badge": "결정" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 70
+    },
+    {
+      "id": "l-tiger-sp500-0104",
+      "kind": "task",
+      "title": "1/4(월) TIGER 미국S&P500 익절 체크",
+      "domain": "life",
+      "cadence": "once",
+      "due": "2027-01-04",
+      "priority": 2,
+      "action": { "type": "none" },
+      "guide": "12/30 종가 24,510원으로 익절권(+5.6%)에 닿았습니다. 1/4(월) 개장 후 분할 익절 여부를 정하고 결과를 기록.",
+      "evidence": { "badge": "시장" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 80
+    },
+    {
+      "id": "c-yt-verify-bmwmini",
+      "kind": "task",
+      "title": "@bmwminiguide 유튜브 전화 인증 (youtube.com/verify)",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-04",
+      "priority": 2,
+      "action": { "type": "link", "label": "인증 페이지 열기" },
+      "link": "https://www.youtube.com/verify",
+      "guide": "브랜드 계정 @bmwminiguide 상태에서 SMS 1회 인증 → 완료되면 EP.01·EP.02 댓글 고정 + 커스텀 썸네일이 열립니다. 아이폰 사파리 PC 화면으로 열면 편해요.",
+      "evidence": { "badge": "채널" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 90
+    },
+    {
+      "id": "w-mss-edu-0106",
+      "kind": "task",
+      "title": "MSS Core Point · OJEC 교육 참석 (1/6 수 13:00–14:00)",
+      "domain": "work",
+      "cadence": "once",
+      "due": "2027-01-06",
+      "time": "13:00",
+      "priority": 2,
+      "action": { "type": "link", "label": "캘린더에서 보기" },
+      "link": "https://calendar.google.com/calendar/r/day/2027/1/6",
+      "guide": "캘린더 등록 완료 · 13:00–14:00. 장소·준비물 확인.",
+      "evidence": { "badge": "교육" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 100
+    },
+    {
+      "id": "c-ep02-scheduled",
+      "kind": "task",
+      "title": "EP.02 「BMW 배터리 경고등」 19:00 예약 공개 확인",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-06",
+      "time": "19:00",
+      "priority": 2,
+      "action": { "type": "link", "label": "예약 영상 열기" },
+      "link": "https://youtube.com/shorts/azN0WCtKX60",
+      "guide": "1/6(수) 19:00 예약 완료 상태. 공개 후 고정 댓글 · 재생목록(BMW · MINI 가이드) · AI 라벨 확인.",
+      "evidence": { "badge": "EP.02" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 110
+    },
+    {
+      "id": "w-ev-subsidy-0108",
+      "kind": "task",
+      "title": "2027 전기차 보조금 지침 확인 (기후에너지환경부)",
+      "domain": "work",
+      "cadence": "once",
+      "due": "2027-01-08",
+      "priority": 2,
+      "action": { "type": "link", "label": "무공해차 누리집 열기" },
+      "link": "https://www.ev.or.kr/",
+      "guide": "지침이 발표되면 확인 → 세금·보조금 콘텐츠(A1)와 인천 BPS · Songdo NewCar 상수표에 한 번에 반영(#21 단일 팩트 소스).",
+      "evidence": { "badge": "지침" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 120
+    },
+    {
+      "id": "c-ep03-scheduled",
+      "kind": "task",
+      "title": "EP.03 「전방 카메라 · KAFAS」 18:00 예약 공개 확인",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-08",
+      "time": "18:00",
+      "priority": 2,
+      "action": { "type": "link", "label": "예약 영상 열기" },
+      "link": "https://youtube.com/shorts/vRGu7JlO7YY",
+      "guide": "1/8(금) 18:00 예약 완료 상태. 공개 후 고정 댓글 · 재생목록 · AI 라벨 확인.",
+      "evidence": { "badge": "EP.03" },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 130
+    },
+    {
+      "id": "c-ig-bmwmini-displayname",
+      "kind": "task",
+      "title": "@bmwmini.guide 인스타 표시 이름 변경 (1/10 이후)",
+      "domain": "content",
+      "cadence": "once",
+      "due": "2027-01-10",
+      "priority": 3,
+      "action": { "type": "copy", "label": "표시 이름 복사" },
+      "link": "https://www.instagram.com/bmwmini.guide/",
+      "guide": "인스타 표시 이름 14일 제한이 풀리는 1/10 이후 적용. 프로필 편집 → 이름 칸에 붙여넣기 → 저장.",
+      "evidence": {
+        "badge": "D-9",
+        "copy_text": "BMW · MINI | DaniL.J",
+        "link_label": "인스타 열기"
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 140
+    },
+    {
+      "id": "p-clipko-biz",
+      "kind": "project",
+      "title": "Clipko Biz — B2B 5채널 바이럴 스튜디오",
+      "domain": "project",
+      "cadence": "once",
+      "priority": 1,
+      "action": { "type": "none" },
+      "guide": "2027년 최우선 북극성. 1순위 Clipko Biz 원클릭 파이프라인 → 2순위 인천 BPS 4종 가이드·출고 패키지 → 3순위 VIP 오너 앱.",
+      "evidence": {
+        "stage": "엔진 코어 v1.1 · 원클릭 렌더 0원 실증",
+        "next": "1/25(월) 무료 베타 결산 → 2월 스토어 출시",
+        "metrics": [
+          { "label": "엔진", "value": "HARD 24/24" },
+          { "label": "베타", "value": "무료 운영 중" }
+        ],
+        "links": [
+          { "label": "Clipko Biz", "url": "https://danieljeon85-hash.github.io/clipko-biz/" },
+          { "label": "Clipko 개인용", "url": "https://danieljeon85-hash.github.io/family-studio/" }
+        ]
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 200
+    },
+    {
+      "id": "p-bps-apps",
+      "kind": "project",
+      "title": "인천 BPS 4종 — 매입·판매 업무 앱",
+      "domain": "project",
+      "cadence": "once",
+      "priority": 1,
+      "action": { "type": "none" },
+      "guide": "기존 bps_* · sn_* 테이블은 그대로. hub_* 는 같은 Supabase(bps-incheon-free)에 추가형으로만 붙습니다.",
+      "evidence": {
+        "stage": "앱 4종 라이브 · Supabase RLS 22/22 PASS",
+        "next": "1/8 보조금 지침 → 세제 상수표 일괄 반영",
+        "metrics": [
+          { "label": "앱", "value": "4종 라이브" },
+          { "label": "DB", "value": "bps-incheon-free" }
+        ],
+        "links": [
+          { "label": "인천 BPS 데스크", "url": "https://danieljeon85-hash.github.io/bps-tools/" },
+          { "label": "BPS 운영", "url": "https://danieljeon85-hash.github.io/bps-exec/" },
+          { "label": "신차직원용", "url": "https://danieljeon85-hash.github.io/bps/new/" },
+          { "label": "Songdo NewCar", "url": "https://danieljeon85-hash.github.io/bps/new-exec/" }
+        ]
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 210
+    },
+    {
+      "id": "p-objist",
+      "kind": "project",
+      "title": "OBJIST — 라이프스타일 오브제 매거진",
+      "domain": "project",
+      "cadence": "once",
+      "priority": 3,
+      "action": { "type": "none" },
+      "guide": "주간 발굴은 매주 수요일 20:30. 새 오브제·브랜드가 나오면 백로그에만 적립하고 흐름을 끊지 않습니다.",
+      "evidence": {
+        "stage": "v2 모던 산세리프 · 라이브",
+        "next": "주간 발굴 매주 수(20:30)",
+        "metrics": [
+          { "label": "톤", "value": "모던 산세리프" }
+        ],
+        "links": [
+          { "label": "OBJIST 열기", "url": "https://danieljeon85-hash.github.io/objist/" }
+        ]
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 220
+    },
+    {
+      "id": "p-belongs",
+      "kind": "project",
+      "title": "Belongs — 토론토 정착 플랫폼",
+      "domain": "project",
+      "cadence": "once",
+      "priority": 4,
+      "action": { "type": "none" },
+      "guide": "도메인 · MVP 보류 중. Clipko 엔진 완료 뒤에 다시 꺼냅니다.",
+      "evidence": {
+        "stage": "보류",
+        "next": "Clipko 엔진 완료 후 재개",
+        "metrics": [
+          { "label": "상태", "value": "보류" }
+        ],
+        "links": []
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 230
+    },
+    {
+      "id": "p-calm-little-days",
+      "kind": "project",
+      "title": "Calm Little Days — 유아교육 콘텐츠",
+      "domain": "project",
+      "cadence": "once",
+      "priority": 4,
+      "action": { "type": "none" },
+      "guide": "PDF 번들 운영 중 → 월 구독 유아 루틴 앱 전환 검토(아침·저녁 루틴 보드 + 하루 5분 놀이·감정 카드 + 한·영 이중언어).",
+      "evidence": {
+        "stage": "PDF 번들 운영",
+        "next": "월 구독 유아 루틴 앱 전환 검토",
+        "metrics": [
+          { "label": "형태", "value": "PDF 번들" }
+        ],
+        "links": []
+      },
+      "source": "seed",
+      "sensitivity": "public",
+      "sort": 240
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P-20",
+      "ref": "#20",
+      "title": "비주얼 로테이션 — 커버 배경 4무드 · 컷 0 앵글 로테이션",
+      "area": "BMW · MINI | DaniL.J",
+      "benefit": "피드가 복제품처럼 보이지 않게 → 저장·팔로우 상승",
+      "cost": "0원 · 렌더 규칙만 (A2 · EP.04부터 적용)",
+      "body": "화이트-세이지 스튜디오 + 전면 3/4 각도를 2편 연속 반복하지 않습니다. 배경 4무드(화이트-세이지 갤러리 / 어반 글래스·콘크리트 / 모던 클린 실내·충전 베이 / 미니멀 매크로) + 컷 0 앵글 6종(전면 3/4 → 사이드 → 리어 테일라이트 → 실내 대시보드 → 오브제 클로즈업 → 타이포 표지)을 주제에 맞춰 돌립니다. 팔레트·폰트·코랄 닷 DNA는 유지.",
+      "status": "pending",
+      "source": "pickle"
+    },
+    {
+      "id": "P-24",
+      "ref": "#24",
+      "title": "Clipko Biz 댓글 케어·대응 자동화",
+      "area": "Clipko Biz",
+      "benefit": "B2B 유료 킬러 기능 — \"사장님 대신 악플·시비에 감정 0%로 대응\"",
+      "cost": "개발 시간 + 댓글 조회 호출 소액 (2단계 Edge Function)",
+      "body": "평소 댓글은 브랜드 톤 자동 답글, 태클·불만은 담백·유쾌한 팩트 초안 + 1탭 승인, 구매·시승 문의는 상담 링크 유도, 욕설·허위사실·법적 분쟁 소지 건만 즉시 알림. 2027-01-01 확정 · 구현 승인 대기.",
+      "status": "pending",
+      "source": "pickle"
+    },
+    {
+      "id": "P-29",
+      "ref": "#29",
+      "title": "네이버 블로그 이미지 정석 비율 파이프라인 (커버 1:1 · 요약표 4:3)",
+      "area": "lifehour. 블로그",
+      "benefit": "쇼츠 9:16 재활용을 없애 글의 완성도·전문성 상승",
+      "cost": "0원 · 렌더 템플릿 2종 고정",
+      "body": "모든 블로그 글은 전용 레이아웃으로 대표 커버 1:1(1080×1080) + 본문 요약표 4:3(1200×900)을 새로 렌더링해 넣습니다. 쇼츠 프레임 재사용 금지. 2027-01-01 확정 · 파이프라인 고정 승인 대기.",
+      "status": "pending",
+      "source": "pickle"
+    }
+  ]
+}
