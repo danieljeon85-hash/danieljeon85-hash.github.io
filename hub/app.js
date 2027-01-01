@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J CEO 허브 — app.js  (2027-01-01 · MVP 1단계)
+   DaniL.J Desk — app.js  (2027-01-01 · MVP 1단계)
    · 공개 정적 시드(tasks.json) + localStorage = 로그인 없이 바로 동작
    · 로그인(이메일 매직링크 → Supabase bps-incheon-free)하면 hub_* 4테이블과 동기화
      (hub_tasks · hub_done · hub_proposals · hub_public_summary — 소유자 RLS)

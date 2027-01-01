@@ -3,7 +3,7 @@
   "updated_at": "2027-01-01T13:40:00+09:00",
   "meta": {
     "timezone": "Asia/Seoul",
-    "app": "DaniL.J CEO 허브",
+    "app": "DaniL.J Desk",
     "note": "공개 정적 시드 — 고객 실명·전화번호·계약 금액·개인 잔고·비공개 일정 0건. 비공개 항목은 Supabase hub_tasks(소유자 RLS)에만 둡니다."
   },
   "tasks": [
