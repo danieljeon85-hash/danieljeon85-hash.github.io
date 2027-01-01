@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=dj3">
 <link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=dj4">
+<link rel="stylesheet" href="./styles.css?v=dj5">
 </head>
 <body>
 
@@ -207,26 +207,73 @@
   </div>
 </dialog>
 
-<!-- ══════════ 회사 보고 복사 (미니 KPI 6칸 · localStorage 자동 저장) ══════════ -->
+<!-- ══════════ 회사 보고 (KPI 8칸 · 문구 복사 + 1080×1350 리포트 이미지 · localStorage 자동 저장) ══════════ -->
 <dialog class="report-dlg" id="reportDlg" aria-labelledby="reportTitle">
   <div class="rd-in">
     <header class="rd-head">
-      <h2 id="reportTitle">회사 보고 복사</h2>
+      <h2 id="reportTitle">회사 보고</h2>
       <button class="icon-btn" type="button" data-report-close aria-label="닫기">×</button>
     </header>
     <div class="rd-body">
-      <p class="rd-hint">회사 업무(<b>업무</b> 탭)만 자동 집계합니다. 개인 · 신앙 · 채널 · 사업 · 이직 항목은 들어가지 않습니다.</p>
-      <div class="rd-kpi" id="rdKpi">
-        <label><span>출고</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="delivered" id="kpiDelivered"></label>
-        <label><span>매입</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="purchased" id="kpiPurchased"></label>
-        <label><span>계약</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="contracted" id="kpiContracted"></label>
-        <label><span>해약</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="cancelled" id="kpiCancelled"></label>
-        <label><span>광고</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="ads" id="kpiAds"></label>
-        <label><span>재고</span><input type="number" inputmode="numeric" min="0" step="1" data-kpi="stock" id="kpiStock"></label>
+      <p class="rd-hint">숫자·메모·이미지는 이 기기에서만 만들어지고 저장됩니다. 개인 · 신앙 · 채널 · 사업 · 이직 항목은 들어가지 않습니다.</p>
+      <div class="rd-period">
+        <label class="rd-date" for="rdDate"><span>기준일</span><input type="date" id="rdDate" aria-label="보고 기준일"></label>
+        <p class="rd-month" id="rdMonth"></p>
       </div>
-      <p class="rd-month" id="rdMonth"></p>
-      <pre class="rd-preview" id="rdPreview" tabindex="0"></pre>
-      <button class="btn-fill rd-copy" type="button" id="rdCopy">보고 문구 복사</button>
+      <div class="rd-kpi" id="rdKpi">
+        <div class="rd-cell">
+          <label class="rd-num"><span>출고 <i>대</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="delivered" id="kpiDelivered" aria-label="출고 (대)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="delivered" placeholder="예: G60 520i 외 2건" aria-label="출고 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>매입 <i>대</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="purchased" id="kpiPurchased" aria-label="매입 (대)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="purchased" placeholder="예: 당근·엔카 매입 2대" aria-label="매입 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>계약 <i>대</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="contracted" id="kpiContracted" aria-label="계약 (대)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="contracted" placeholder="예: iX1 신규 2 · 재계약 1" aria-label="계약 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>해약 <i>대</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="cancelled" id="kpiCancelled" aria-label="해약 (대)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="cancelled" placeholder="예: 썬팅 취소 1건" aria-label="해약 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>가망고객 <i>명</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="prospects" id="kpiProspects" aria-label="가망고객 (명)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="prospects" placeholder="예: 이번 주 시승 예정 3명" aria-label="가망고객 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>상담중 <i>명</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="consulting" id="kpiConsulting" aria-label="상담중 (명)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="consulting" placeholder="예: 520i 금융 조건 조율중" aria-label="상담중 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>광고 <i>건</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="ads" id="kpiAds" aria-label="광고 (건)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="ads" placeholder="예: 당근·엔카 문의 12건" aria-label="광고 세부 메모">
+        </div>
+        <div class="rd-cell">
+          <label class="rd-num"><span>재고 <i>대</i></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-kpi="stock" id="kpiStock" aria-label="재고 (대)"></label>
+          <input class="rd-note" type="text" maxlength="30" autocomplete="off" data-note="stock" placeholder="예: 전시장 8대" aria-label="재고 세부 메모">
+        </div>
+      </div>
+      <label class="rd-memo"><span>특이사항 · 마감 예상 <i>선택</i></span>
+        <textarea id="rdMemo" rows="2" maxlength="120" placeholder="예: 이번 주 시승 3명 예정 · 520i 금융 조건 회신 대기"></textarea>
+      </label>
+      <section class="rd-shot" aria-label="리포트 이미지 미리보기">
+        <div class="rd-shot-head"><span>리포트 이미지</span><b>1080 × 1350</b></div>
+        <div class="rd-shot-frame" id="rdShotFrame">
+          <img id="rdImg" alt="업무현황 리포트 이미지 미리보기" width="1080" height="1350">
+          <span class="rd-shot-wait">이미지를 만드는 중…</span>
+        </div>
+      </section>
+      <div class="rd-actions" id="rdActions">
+        <button class="btn-fill rd-act" type="button" id="rdImgCopy">이미지 복사</button>
+        <button class="btn-line rd-act rd-share" type="button" id="rdImgShare" hidden>전송 / 공유</button>
+        <button class="btn-line rd-act" type="button" id="rdImgSave">이미지 저장</button>
+        <button class="btn-line rd-act" type="button" id="rdCopy">문구 복사</button>
+      </div>
+      <details class="rd-textwrap">
+        <summary>보고 문구 미리보기 <span>직접 복사용</span></summary>
+        <pre class="rd-preview" id="rdPreview" tabindex="0"></pre>
+      </details>
     </div>
   </div>
 </dialog>
@@ -245,6 +292,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=dj4"></script>
+<script src="./app.js?v=dj5"></script>
 </body>
 </html>

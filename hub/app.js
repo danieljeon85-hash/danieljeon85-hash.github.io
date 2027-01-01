@@ -1020,12 +1020,36 @@
     if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
   }
 
-  /* ── 회사 보고 복사 (미니 KPI 6칸 · localStorage 자동 저장) ─────────── */
+  /* ── 회사 보고 (KPI 8칸 · 문구 복사 + 1080×1350 리포트 이미지 · localStorage 자동 저장) ── */
+  var REPORT_KPI = [
+    { key: 'delivered', label: '출고', unit: '대', ph: '예: G60 520i 외 2건' },
+    { key: 'purchased', label: '매입', unit: '대', ph: '예: 당근·엔카 매입 2대' },
+    { key: 'contracted', label: '계약', unit: '대', ph: '예: iX1 신규 2 · 재계약 1' },
+    { key: 'cancelled', label: '해약', unit: '대', ph: '예: 썬팅 취소 1건' },
+    { key: 'prospects', label: '가망고객', unit: '명', ph: '예: 이번 주 시승 예정 3명' },
+    { key: 'consulting', label: '상담중', unit: '명', ph: '예: 520i 금융 조건 조율중' },
+    { key: 'ads', label: '광고', unit: '건', ph: '예: 당근·엔카 문의 12건' },
+    { key: 'stock', label: '재고', unit: '대', ph: '예: 전시장 8대' }
+  ];
+  var REPORT_KPI_KEYS = REPORT_KPI.map(function (c) { return c.key; });
+  var REPORT_NOTE_MAX = 30, REPORT_MEMO_MAX = 120;
+
   function reportMonth(t) { return t.slice(0, 7); }
-  function newFigures() { return { delivered: 0, purchased: 0, contracted: 0, cancelled: 0, ads: 0, stock: 0 }; }
+  function newFigures() { var o = {}; REPORT_KPI_KEYS.forEach(function (k) { o[k] = 0; }); return o; }
+  function newNotes() { var o = {}; REPORT_KPI_KEYS.forEach(function (k) { o[k] = ''; }); return o; }
+  function cleanLine(s, max) { return String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max || REPORT_NOTE_MAX); }
+  function cleanMemo(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/ {2,}/g, ' ').replace(/\n{2,}/g, '\n').trim().slice(0, REPORT_MEMO_MAX); }
   function newReport(period) {
-    return { v: 1, period: period, scope: 'solo', unit: '대', figures: newFigures(), members: [], updatedAt: null };
+    return { v: 2, period: period, scope: 'solo', unit: '대', figures: newFigures(), notes: newNotes(), memo: '', asOf: '', members: [], updatedAt: null };
   }
+  function reportClampDate(d, period) {
+    d = String(d || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d.slice(0, 7) !== period) return '';
+    if (d < period + '-01') return period + '-01';
+    var t = today();
+    return d > t ? t : d;
+  }
+  function numOr0(v) { var n = Number(v); return isFinite(n) && n > 0 ? Math.floor(n) : 0; }
   function loadReport() {
     var r = lsGet(LS.report, null);
     var cur = reportMonth(today());
@@ -1037,17 +1061,23 @@
     out.members = Array.isArray(r.members) ? r.members : [];
     out.updatedAt = r.updatedAt || null;
     Object.keys(out.figures).forEach(function (k) { out.figures[k] = numOr0(r.figures[k]); });
-    if (out.period !== cur) { out.period = cur; out.figures = newFigures(); out.updatedAt = new Date().toISOString(); }
+    Object.keys(out.notes).forEach(function (k) { out.notes[k] = cleanLine(r.notes && r.notes[k], REPORT_NOTE_MAX); });
+    out.memo = cleanMemo(r.memo || '');
+    if (out.period !== cur) {
+      out.period = cur; out.figures = newFigures(); out.notes = newNotes(); out.memo = '';
+      out.updatedAt = new Date().toISOString();
+    }
+    out.asOf = reportClampDate(r.asOf, out.period) || today();
     return out;
   }
-  function numOr0(v) { var n = Number(v); return isFinite(n) && n > 0 ? Math.floor(n) : 0; }
+  function reportDate() { return (report && report.asOf) ? report.asOf : today(); }
   function reportTotals(r) {
     /* 팀장 모드(scope:'team')면 members 합산, 기본(solo)은 내 figures */
     var base = newFigures();
     if (r.scope === 'team' && Array.isArray(r.members) && r.members.length) {
-      r.members.forEach(function (m) { Object.keys(base).forEach(function (k) { base[k] += numOr0(m && m.figures && m.figures[k]); }); });
+      r.members.forEach(function (m) { REPORT_KPI_KEYS.forEach(function (k) { base[k] += numOr0(m && m.figures && m.figures[k]); }); });
     } else {
-      Object.keys(base).forEach(function (k) { base[k] = numOr0(r.figures[k]); });
+      REPORT_KPI_KEYS.forEach(function (k) { base[k] = numOr0(r.figures[k]); });
     }
     return base;
   }
@@ -1055,7 +1085,11 @@
 
   function reportKpiLine() {
     var f = reportTotals(report);
-    return '■ 출고 ' + f.delivered + ' · 매입 ' + f.purchased + ' · 계약 ' + f.contracted + ' · 해약 ' + f.cancelled + ' · 광고 ' + f.ads + ' · 재고 ' + f.stock;
+    return '■ ' + REPORT_KPI.map(function (c) { return c.label + ' ' + f[c.key]; }).join(' · ');
+  }
+  function reportPeriodLabel(t) {
+    var p = t.split('-'), m = +p[1], d = +p[2];
+    return d === 1 ? m + '/1 기준' : m + '/1 ~ ' + m + '/' + d + ' 기준';
   }
   function reportHeader(t) {
     var p = t.split('-'), m = +p[1], d = +p[2];
@@ -1109,21 +1143,33 @@
     return lines.join('\n');
   }
 
+  /* ── 모달 UI ──────────────────────────────────────────────────────── */
+  function fillReportInputs() {
+    REPORT_KPI.forEach(function (c) {
+      var el = document.querySelector('#rdKpi [data-kpi="' + c.key + '"]');
+      if (el) el.value = report.figures[c.key] ? String(report.figures[c.key]) : '';
+      var nb = document.querySelector('#rdKpi [data-note="' + c.key + '"]');
+      if (nb) nb.value = report.notes[c.key] || '';
+    });
+    if ($('rdMemo')) $('rdMemo').value = report.memo || '';
+  }
   function openReport() {
     var dlg = $('reportDlg'); if (!dlg) return;
     report = loadReport();
-    var t = today();
-    Object.keys(report.figures).forEach(function (k) {
-      var el = document.querySelector('#rdKpi [data-kpi="' + k + '"]');
-      if (el) el.value = String(report.figures[k]);
-    });
+    if (!report.asOf) report.asOf = today();
+    fillReportInputs();
+    syncReportShare();
     paintReport();
-    dlg.showModal();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    scheduleReportImage(0);
   }
   function paintReport() {
-    var t = today(), p = t.split('-'), m = +p[1], d = +p[2];
-    if ($('rdMonth')) $('rdMonth').textContent = p[0] + '년 ' + m + '월 · ' + (d === 1 ? m + '/1 기준' : m + '/1 ~ ' + m + '/' + d + ' 누적') + ' · 입력값은 이 기기에 자동 저장됩니다';
+    var t = reportDate(), p = t.split('-'), m = +p[1];
+    if ($('rdMonth')) $('rdMonth').textContent = p[0] + '년 ' + m + '월 · ' + reportPeriodLabel(t);
+    var dt = $('rdDate');
+    if (dt) { dt.min = report.period + '-01'; dt.max = today(); dt.value = t; }
     if ($('rdPreview')) $('rdPreview').textContent = buildReport(t);
+    scheduleReportImage(160);
   }
   function setReportFigure(key, raw) {
     var v = raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0));
@@ -1131,7 +1177,366 @@
     saveReport();
     paintReport();
   }
+  function setReportNote(key, raw) {
+    report.notes[key] = cleanLine(raw, REPORT_NOTE_MAX);
+    saveReport();
+    paintReport();
+  }
+  function setReportMemo(raw) {
+    report.memo = cleanMemo(raw);
+    saveReport();
+    paintReport();
+  }
+  function setReportDate(v) {
+    v = String(v || '');
+    var cur = report.period, t = today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v.slice(0, 7) !== cur) { if ($('rdDate')) $('rdDate').value = reportDate(); return; }
+    if (v < cur + '-01') v = cur + '-01';
+    if (v > t) v = t;
+    report.asOf = v;
+    saveReport();
+    paintReport();
+  }
 
+  /* ── 리포트 카드 이미지 (1080×1350 · 2x 슈퍼샘플링 · 외부 CDN 0) ─────── */
+  var REPORT_W = 1080, REPORT_H = 1350, REPORT_SS = 2;
+  var RF_KR = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  var RF_EN = '"Plus Jakarta Sans","Pretendard",sans-serif';
+  var RC = { bg: '#F6F8FC', ink: '#14213D', ink2: '#1F242B', sub: '#5F6A78', line: '#E1E8F1', coral: '#FF542E' };
+  var reportImg = { blob: null, url: '', seq: 0, timer: null, dirty: true, busy: false };
+
+  function ensureReportFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var want = ['500 21px Pretendard', '600 26px Pretendard', '700 25px Pretendard', '800 78px Pretendard', '500 22px "Plus Jakarta Sans"', '800 76px "Plus Jakarta Sans"'];
+    return Promise.all(want.map(function (f) { return document.fonts.load(f, '현재 업무현황 0123').catch(function () {}); }))
+      .then(function () { return document.fonts.ready; }).catch(function () {});
+  }
+  function setLS(ctx, v) { try { if ('letterSpacing' in ctx) ctx.letterSpacing = v; } catch (e) {} }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitFont(ctx, text, maxW, weight, size, minSize, family) {
+    var s = size;
+    ctx.font = weight + ' ' + s + 'px ' + family;
+    while (s > minSize && ctx.measureText(text).width > maxW) { s -= 1; ctx.font = weight + ' ' + s + 'px ' + family; }
+    var out = text;
+    if (ctx.measureText(out).width > maxW) {
+      while (out.length > 1 && ctx.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+      out = out.replace(/\s+$/, '') + '…';
+    }
+    return { text: out, size: s };
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var paras = String(text || '').split('\n');
+    var lines = [], truncated = false;
+    for (var pi = 0; pi < paras.length; pi++) {
+      if (lines.length >= maxLines) { truncated = true; break; }
+      var words = paras[pi].split(' ');
+      var cur = '';
+      for (var wi = 0; wi < words.length; wi++) {
+        var wd = words[wi];
+        var test = cur ? cur + ' ' + wd : wd;
+        if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+        if (cur) {
+          lines.push(cur); cur = '';
+          if (lines.length >= maxLines) { truncated = true; break; }
+        }
+        if (ctx.measureText(wd).width <= maxW) { cur = wd; continue; }
+        var chunk = '';
+        for (var ci = 0; ci < wd.length; ci++) {
+          var t2 = chunk + wd[ci];
+          if (ctx.measureText(t2).width > maxW && chunk) {
+            lines.push(chunk);
+            if (lines.length >= maxLines) { truncated = true; break; }
+            chunk = wd[ci];
+          } else chunk = t2;
+        }
+        if (truncated) break;
+        cur = chunk;
+      }
+      if (truncated) break;
+      if (cur) { lines.push(cur); if (lines.length >= maxLines) { if (pi < paras.length - 1) truncated = true; break; } }
+    }
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); truncated = true; }
+    if (truncated && lines.length) {
+      var last = lines[lines.length - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[lines.length - 1] = last.replace(/\s+$/, '') + '…';
+    }
+    return lines;
+  }
+
+  function reportImageModel() {
+    var now = new Date(), t = reportDate(), p = t.split('-'), m = +p[1];
+    return {
+      date: t, ym: p[0] + '년 ' + m + '월', period: reportPeriodLabel(t),
+      issued: kstDate(now).replace(/-/g, '.') + ' ' + kstHM(now),
+      figures: reportTotals(report), notes: report.notes || {}, memo: report.memo || ''
+    };
+  }
+
+  function drawKpiCard(ctx, x, y, w, h, c, idx, val, note) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(20,33,61,0.10)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, x, y, w, h, 24); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(20,33,61,0.07)'; ctx.lineWidth = 1.5;
+    rr(ctx, x + 0.75, y + 0.75, w - 1.5, h - 1.5, 23.25); ctx.stroke();
+
+    var PAD = 30;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    /* 항목 이름 */
+    setLS(ctx, '0.4px'); ctx.fillStyle = RC.sub; ctx.font = '700 25px ' + RF_KR;
+    ctx.fillText(c.label, x + PAD, y + 46);
+    /* 순번 (01–08) */
+    setLS(ctx, '1px'); ctx.textAlign = 'right'; ctx.fillStyle = '#C5CEDB'; ctx.font = '700 20px ' + RF_EN;
+    ctx.fillText(('0' + (idx + 1)).slice(-2), x + w - PAD, y + 44);
+    setLS(ctx, '0px');
+    /* 큰 숫자 + 단위 */
+    ctx.textAlign = 'left';
+    var unitFont = '600 26px ' + RF_KR;
+    ctx.font = unitFont; var unitW = ctx.measureText(c.unit).width;
+    var maxNumW = w - PAD * 2 - unitW - 14;
+    var numStr = String(val), size = 76;
+    ctx.font = '800 ' + size + 'px ' + RF_EN;
+    while (size > 46 && ctx.measureText(numStr).width > maxNumW) { size -= 2; ctx.font = '800 ' + size + 'px ' + RF_EN; }
+    var numW = ctx.measureText(numStr).width;
+    var baseY = y + 121;
+    ctx.fillStyle = val ? RC.ink : '#C0C9D6';
+    ctx.fillText(numStr, x + PAD - 1, baseY);
+    ctx.fillStyle = RC.sub; ctx.font = unitFont;
+    ctx.fillText(c.unit, x + PAD + numW + 7, baseY - 1);
+    /* 세부 한 줄 메모 */
+    if (note) {
+      var fit = fitFont(ctx, note, w - PAD * 2, '500', 21, 16, RF_KR);
+      ctx.fillStyle = RC.sub; ctx.font = '500 ' + fit.size + 'px ' + RF_KR;
+      ctx.fillText(fit.text, x + PAD, y + 155);
+    }
+  }
+
+  function drawReportCard(ctx, M) {
+    var W = REPORT_W, H = REPORT_H, MX = 64;
+    ctx.fillStyle = RC.bg; ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+
+    /* ── 헤더: BMW 카본블랙 (#14213D → #0F1A2E) ── */
+    var HEAD_H = 336, HR = 40;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, HEAD_H - HR);
+    ctx.quadraticCurveTo(W, HEAD_H, W - HR, HEAD_H);
+    ctx.lineTo(HR, HEAD_H);
+    ctx.quadraticCurveTo(0, HEAD_H, 0, HEAD_H - HR);
+    ctx.closePath();
+    var hg = ctx.createLinearGradient(W, 0, 0, HEAD_H);
+    hg.addColorStop(0, '#14213D'); hg.addColorStop(1, '#0F1A2E');
+    ctx.fillStyle = hg; ctx.fill();
+    ctx.clip();
+    var glow = ctx.createRadialGradient(980, -40, 0, 980, -40, 660);
+    glow.addColorStop(0, 'rgba(86,124,188,0.28)'); glow.addColorStop(1, 'rgba(86,124,188,0)');
+    ctx.fillStyle = glow; ctx.fillRect(W - 760, 0, 760, HEAD_H);
+    ctx.restore();
+
+    /* 코랄 포인트 점 — 이미지 전체에서 유일한 코랄 */
+    ctx.fillStyle = RC.coral;
+    ctx.beginPath(); ctx.arc(MX + 7, 67, 5.5, 0, Math.PI * 2); ctx.fill();
+    /* 상단 라벨 */
+    ctx.textAlign = 'left';
+    setLS(ctx, '2.5px'); ctx.fillStyle = '#9DB0CB'; ctx.font = '600 21px ' + RF_KR;
+    ctx.fillText('업무현황 리포트', MX + 27, 74);
+    /* 발행 시각 */
+    setLS(ctx, '0.4px'); ctx.textAlign = 'right'; ctx.fillStyle = '#8399B9'; ctx.font = '500 21px ' + RF_EN;
+    ctx.fillText('발행  ' + M.issued.replace(' ', '  '), W - MX, 74);
+    /* 제목 */
+    setLS(ctx, '-1.6px'); ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 78px ' + RF_KR;
+    ctx.fillText('현재 업무현황', MX - 3, 181);
+    /* 기간 칩 */
+    setLS(ctx, '0px');
+    var chipY = 214, chipH = 56, chipPad = 26, chipGap = 15, sepW, aW, bW;
+    var sep = '·';
+    ctx.font = '700 27px ' + RF_KR; aW = ctx.measureText(M.ym).width;
+    ctx.font = '700 27px ' + RF_KR; sepW = ctx.measureText(sep).width;
+    ctx.font = '500 27px ' + RF_KR; bW = ctx.measureText(M.period).width;
+    var chipW = chipPad + aW + chipGap + sepW + chipGap + bW + chipPad;
+    ctx.fillStyle = 'rgba(255,255,255,0.085)';
+    rr(ctx, MX, chipY, chipW, chipH, chipH / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.20)'; ctx.lineWidth = 1.5;
+    rr(ctx, MX + 0.75, chipY + 0.75, chipW - 1.5, chipH - 1.5, chipH / 2); ctx.stroke();
+    var chipBase = chipY + 37, cx = MX + chipPad;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 27px ' + RF_KR; ctx.fillText(M.ym, cx, chipBase);
+    cx += aW + chipGap;
+    ctx.fillStyle = '#7F93B2'; ctx.font = '700 27px ' + RF_KR; ctx.fillText(sep, cx, chipBase);
+    cx += sepW + chipGap;
+    ctx.fillStyle = '#C9D6E8'; ctx.font = '500 27px ' + RF_KR; ctx.fillText(M.period, cx, chipBase);
+
+    /* ── 2×4 KPI 카드 ── */
+    var CW = 465, CH = 172, GX = 22, GY = 14, TOP = 370;
+    for (var i = 0; i < REPORT_KPI.length; i++) {
+      var c = REPORT_KPI[i];
+      var col = i % 2, row = (i / 2) | 0;
+      drawKpiCard(ctx, MX + col * (CW + GX), TOP + row * (CH + GY), CW, CH, c, i,
+        numOr0(M.figures[c.key]), cleanLine(M.notes[c.key], REPORT_NOTE_MAX));
+    }
+
+    /* ── 특이사항 · 마감 예상 ── */
+    var MB_Y = 1124, MB_H = 140, MB_W = W - MX * 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(20,33,61,0.07)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, MX, MB_Y, MB_W, MB_H, 24); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(20,33,61,0.07)'; ctx.lineWidth = 1.5;
+    rr(ctx, MX + 0.75, MB_Y + 0.75, MB_W - 1.5, MB_H - 1.5, 23.25); ctx.stroke();
+    ctx.textAlign = 'left';
+    setLS(ctx, '0.5px'); ctx.fillStyle = RC.sub; ctx.font = '700 21px ' + RF_KR;
+    ctx.fillText('특이사항 · 마감 예상', MX + 32, MB_Y + 43);
+    setLS(ctx, '0px');
+    var memo = String(M.memo || '').replace(/\s+$/, '');
+    if (memo) {
+      ctx.font = '500 26px ' + RF_KR;
+      var lines = wrapLines(ctx, memo, MB_W - 64, 2);
+      ctx.fillStyle = RC.ink2;
+      lines.forEach(function (ln, li) { ctx.fillText(ln, MX + 32, MB_Y + 82 + li * 36); });
+    } else {
+      ctx.font = '500 26px ' + RF_KR; ctx.fillStyle = '#A9B3C1';
+      ctx.fillText('별도 특이사항 없음', MX + 32, MB_Y + 82);
+    }
+
+    /* ── 푸터 ── */
+    ctx.strokeStyle = '#DCE4EE'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(MX, 1290); ctx.lineTo(W - MX, 1290); ctx.stroke();
+    ctx.textAlign = 'left';
+    setLS(ctx, '0.2px'); ctx.fillStyle = '#7E8A99'; ctx.font = '600 22px ' + RF_KR;
+    ctx.fillText('전영진 · 업무현황 요약', MX, 1326);
+    setLS(ctx, '0.4px'); ctx.textAlign = 'right'; ctx.fillStyle = RC.ink; ctx.font = '800 24px ' + RF_EN;
+    ctx.fillText('DaniL.J', W - MX, 1327);
+    setLS(ctx, '0px'); ctx.textAlign = 'left';
+  }
+
+  function reportDrawCanvas(M) {
+    return ensureReportFonts().then(function () {
+      var big = document.createElement('canvas');
+      big.width = REPORT_W * REPORT_SS; big.height = REPORT_H * REPORT_SS;
+      var bc = big.getContext('2d'); bc.scale(REPORT_SS, REPORT_SS);
+      drawReportCard(bc, M);
+      var out = document.createElement('canvas');
+      out.width = REPORT_W; out.height = REPORT_H;
+      var oc = out.getContext('2d');
+      oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high';
+      oc.drawImage(big, 0, 0, REPORT_W, REPORT_H);
+      return out;
+    });
+  }
+  function canvasToPngBlob(canvas) {
+    return new Promise(function (resolve) {
+      if (!canvas || !canvas.toBlob) { resolve(null); return; }
+      canvas.toBlob(function (b) { resolve(b); }, 'image/png');
+    });
+  }
+  function scheduleReportImage(delay) {
+    reportImg.dirty = true;
+    if (reportImg.timer) clearTimeout(reportImg.timer);
+    reportImg.timer = setTimeout(function () { reportImg.timer = null; paintReportImage(); }, delay === undefined ? 160 : delay);
+  }
+  function paintReportImage() {
+    if (reportImg.timer) { clearTimeout(reportImg.timer); reportImg.timer = null; }
+    reportImg.dirty = false;
+    var seq = ++reportImg.seq;
+    reportImg.busy = true;
+    return reportDrawCanvas(reportImageModel()).then(canvasToPngBlob).then(function (blob) {
+      reportImg.busy = false;
+      if (!blob || seq !== reportImg.seq) return reportImg.blob;
+      try { if (reportImg.url) URL.revokeObjectURL(reportImg.url); } catch (e) {}
+      reportImg.blob = blob; reportImg.url = URL.createObjectURL(blob);
+      var im = $('rdImg'); if (im) im.src = reportImg.url;
+      var fr = $('rdShotFrame'); if (fr) fr.classList.add('ready');
+      return blob;
+    }).catch(function () { reportImg.busy = false; return reportImg.blob; });
+  }
+  function currentReportBlob() {
+    if (reportImg.timer) { clearTimeout(reportImg.timer); reportImg.timer = null; }
+    if (!reportImg.dirty && reportImg.blob) return Promise.resolve(reportImg.blob);
+    return paintReportImage();
+  }
+
+  /* ── 원탭 동작 4종 (문구 복사 · 이미지 복사 · 이미지 저장 · 전송/공유) ── */
+  function reportFileName() { return reportDate() + '-work-report.png'; }
+  function saveReportBlob(blob) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = reportFileName(); a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function canShareFiles() {
+    try {
+      if (!navigator.share || !navigator.canShare || typeof File === 'undefined') return false;
+      var f = new File([new Blob(['x'], { type: 'image/png' })], 'x.png', { type: 'image/png' });
+      return !!navigator.canShare({ files: [f] });
+    } catch (e) { return false; }
+  }
+  function syncReportShare() {
+    var b = $('rdImgShare'); if (!b) return;
+    var ok = canShareFiles();
+    b.hidden = !ok;
+    if ($('rdCopy')) $('rdCopy').classList.toggle('rd-span', !ok);
+  }
+  function actReportCopyText() {
+    copyText(buildReport(reportDate())).then(function (ok) {
+      if (ok) toast('회사 보고 문구가 복사되었어요');
+      else toast('복사하지 못했어요. 보고 문구 미리보기를 길게 눌러 직접 복사해 주세요');
+    });
+  }
+  function actReportCopyImage() {
+    currentReportBlob().then(function (blob) {
+      if (!blob) { toast('이미지를 만들지 못했어요'); return; }
+      if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) {
+        var saved = saveReportBlob(blob);
+        toast(saved ? '이 브라우저는 이미지 복사를 지원하지 않아 PNG로 저장했어요' : '이 브라우저는 이미지 복사를 지원하지 않아요. 이미지 저장을 눌러 주세요');
+        return;
+      }
+      var item = {}; item['image/png'] = blob;
+      var p;
+      try { p = navigator.clipboard.write([new ClipboardItem(item)]); } catch (e) { p = Promise.reject(e); }
+      p.then(function () { toast('리포트 이미지를 복사했어요 — 카톡·메일에 붙여넣기'); })
+        .catch(function () {
+          var saved2 = saveReportBlob(blob);
+          toast(saved2 ? '이 브라우저는 이미지 복사가 막혀 있어 PNG로 저장했어요' : '이미지 복사가 안 돼요. 이미지 저장을 눌러 주세요');
+        });
+    });
+  }
+  function actReportSaveImage() {
+    currentReportBlob().then(function (blob) {
+      if (!blob) { toast('이미지를 만들지 못했어요'); return; }
+      if (saveReportBlob(blob)) toast('리포트 이미지를 저장했어요 · ' + reportFileName());
+      else toast('저장을 시작하지 못했어요. 이미지를 길게 눌러 사진에 저장해 주세요');
+    });
+  }
+  function actReportShareImage() {
+    currentReportBlob().then(function (blob) {
+      if (!blob) { toast('이미지를 만들지 못했어요'); return; }
+      var file = null;
+      try { file = new File([blob], reportFileName(), { type: 'image/png' }); } catch (e) {}
+      if (!file || !navigator.share) { toast('이 기기는 공유 시트를 지원하지 않아요. 이미지 복사나 저장을 눌러 주세요'); return; }
+      var t = reportDate();
+      navigator.share({ files: [file], title: '현재 업무현황 ' + reportPeriodLabel(t) }).then(function () {
+        toast('공유 시트를 열었어요');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        toast('공유하지 못했어요 — 이미지 저장을 이용해 주세요');
+      });
+    });
+  }
   /* ── AI 질문 ──────────────────────────────────────────────────────── */
   function paintAi() {
     var q = $('aiQ'), ans = $('aiAns'); if (!q || !ans) return;
@@ -1399,22 +1804,32 @@
       if (e) { ev.preventDefault(); openDockSheet(true); }
     });
 
-    /* 회사 보고 모달 */
-    $('reportDlg').addEventListener('click', function (ev) {
-      if (ev.target === $('reportDlg')) { $('reportDlg').close(); return; }
-      if (ev.target.closest('[data-report-close]')) { $('reportDlg').close(); return; }
-      if (ev.target.closest('#rdCopy')) {
-        var text = buildReport(today());
-        copyText(text).then(function (ok) {
-          if (ok) toast('회사 보고 문구가 복사되었어요');
-          else toast('복사하지 못했어요. 미리보기를 길게 눌러 직접 복사해 주세요');
-        });
-        return;
-      }
+    /* 회사 보고 모달 (문구 · 이미지 복사/저장/공유) */
+    var rdlg = $('reportDlg');
+    rdlg.addEventListener('click', function (ev) {
+      if (ev.target === rdlg) { rdlg.close(); return; }
+      if (ev.target.closest('[data-report-close]')) { rdlg.close(); return; }
+      if (ev.target.closest('#rdCopy')) { actReportCopyText(); return; }
+      if (ev.target.closest('#rdImgCopy')) { actReportCopyImage(); return; }
+      if (ev.target.closest('#rdImgSave')) { actReportSaveImage(); return; }
+      if (ev.target.closest('#rdImgShare')) { actReportShareImage(); return; }
     });
-    $('rdKpi').addEventListener('input', function (ev) {
-      var inp = ev.target.closest('[data-kpi]'); if (!inp) return;
-      setReportFigure(inp.getAttribute('data-kpi'), inp.value);
+    rdlg.addEventListener('input', function (ev) {
+      var inp = ev.target; if (!inp || !inp.getAttribute) return;
+      if (inp.hasAttribute('data-kpi')) { setReportFigure(inp.getAttribute('data-kpi'), inp.value); return; }
+      if (inp.hasAttribute('data-note')) { setReportNote(inp.getAttribute('data-note'), inp.value); return; }
+      if (inp.id === 'rdMemo') { setReportMemo(inp.value); return; }
+      if (inp.id === 'rdDate') { setReportDate(inp.value); return; }
+    });
+    rdlg.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.id === 'rdDate') setReportDate(ev.target.value);
+    });
+    rdlg.addEventListener('close', function () {
+      if (reportImg.timer) { clearTimeout(reportImg.timer); reportImg.timer = null; }
+    });
+    if ($('rdActions')) $('rdActions').addEventListener('pointerdown', function () {
+      /* iOS Safari 는 클립보드 쓰기가 사용자 제스처 안에서 바로 시작돼야 해서 미리 그려 둔다 */
+      if (reportImg.dirty || !reportImg.blob) paintReportImage();
     });
 
     /* AI 드로어 */

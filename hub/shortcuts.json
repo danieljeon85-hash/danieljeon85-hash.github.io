@@ -17,7 +17,7 @@
    "id": "yt-bmw",
    "label": "YT @bmwminiguide",
    "group": "channel",
-   "href": "https://studio.youtube.com/channel/UCGPyj3GkCXX0FtLnPBxzfQw",
+   "href": "https://studio.youtube.com/channel/UCGPyj3GkCXX0FtLnPBxzfQw/",
    "icon": "Y",
    "pinned": true,
    "order": 60
@@ -26,34 +26,34 @@
    "id": "yt-softhour",
    "label": "YT @softhourfm",
    "group": "channel",
-   "href": "https://studio.youtube.com/channel/UCMPRt2WA-8WA9cAkIl3hWKg",
+   "href": "https://studio.youtube.com/channel/UCMPRt2WA-8WA9cAkIl3hWKg/",
    "icon": "Y",
    "pinned": false,
    "order": 70
   },
   {
    "id": "yt-abide",
-   "label": "YT @abidehour (공개)",
+   "label": "YT @abidehour",
    "group": "channel",
-   "href": "https://www.youtube.com/@abidehour",
+   "href": "https://studio.youtube.com/channel/UCJP7cl36jSDegWBO1Pjxypg/",
    "icon": "Y",
    "pinned": false,
    "order": 80
   },
   {
    "id": "yt-lifehour",
-   "label": "YT @lifehour (공개)",
+   "label": "YT @lifehour",
    "group": "channel",
-   "href": "https://www.youtube.com/@lifehour",
+   "href": "https://studio.youtube.com/channel/UCHS0K9p6QLgcSnlfvo2_CUw/",
    "icon": "Y",
    "pinned": false,
    "order": 90
   },
   {
    "id": "yt-danilj",
-   "label": "YT @danilj.studio (공개)",
+   "label": "YT @danilj.studio",
    "group": "channel",
-   "href": "https://www.youtube.com/@danilj.studio",
+   "href": "https://studio.youtube.com/channel/UCx6R64xvt0p8L1t-ERVQChg/",
    "icon": "Y",
    "pinned": false,
    "order": 100
