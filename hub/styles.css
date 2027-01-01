@@ -89,12 +89,10 @@ textarea { resize: vertical; }
   padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .brand { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
-.brand-star { font-size: 15px; line-height: 1; color: var(--coral); align-self: center; }
 .brand-mark {
   font-family: var(--font-en); font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap;
 }
 .brand-j { color: var(--coral); }
-.brand-verse { font-size: 12px; font-weight: 500; letter-spacing: .01em; color: #6B7785; white-space: nowrap; align-self: center; }
 .top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .today-chip { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; display: none; }
 .sync-pill {
@@ -111,6 +109,12 @@ textarea { resize: vertical; }
 
 /* ── 바탕 ───────────────────────────────────────────────────────────── */
 .wrap { max-width: 1360px; margin: 0 auto; padding: 14px 16px 56px; }
+
+/* ── 푸터 (조용한 1줄) ─────────────────────────────────────────────── */
+.site-foot {
+  padding: 0 16px calc(26px + var(--safe-b));
+  text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .01em; color: #6B7785;
+}
 
 /* ── 요약 4칸 ───────────────────────────────────────────────────────── */
 .summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -384,7 +388,6 @@ textarea { resize: vertical; }
 @media (min-width: 1080px) {
   :root { --top-h: 64px; }
   .topbar-in { padding: 0 28px; }
-  .brand-star { font-size: 16px; }
   .brand-mark { font-size: 21px; }
   .wrap { padding: 24px 28px 56px; }
 

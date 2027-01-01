@@ -1,5 +1,5 @@
 {
-  "name": "DaniL.J · 단 12:3",
+  "name": "DaniL.J",
   "short_name": "DaniL.J",
   "description": "오늘 할 일 · 승인 대기 · 프로젝트 · AI 질문을 한 화면에서.",
   "start_url": "./",
@@ -11,6 +11,7 @@
   "lang": "ko",
   "icons": [
     { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
