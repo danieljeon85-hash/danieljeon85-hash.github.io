@@ -92,6 +92,23 @@
   function stopPreview() { if (B.raf) { cancelAnimationFrame(B.raf); B.raf = 0; } }
   function stopResultVideo() { var v = $('#bizResultVideo'); if (v && !v.hidden) { try { v.pause(); } catch (e) {} } }
 
+  /* ── 실제로 올린 영상: BMW 620d GT 예시 영상 — 9:16 모달에서 소리와 함께 바로 재생 ── */
+  function openProofModal() {
+    var m = $('#bizProofModal'), v = $('#bizProofVideo'); if (!m || !v) return;
+    CK.stopAllMedia();   /* 뒤에 떠 있던 다른 미리보기의 소리를 먼저 끊는다 */
+    m.hidden = false;
+    document.body.classList.add('vmodal-open');
+    try { v.muted = false; v.volume = 1; v.currentTime = 0; } catch (e) {}
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    var x = $('#bizProofClose'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeProofModal() {
+    var m = $('#bizProofModal'), v = $('#bizProofVideo'); if (!m || m.hidden) return;
+    try { v.pause(); v.currentTime = 0; } catch (e) {}
+    m.hidden = true;
+    document.body.classList.remove('vmodal-open');
+  }
+
   /* ── 결과 미리보기(캔버스 애니메이션) ── */
   function startResultPreview() {
     stopResultVideo();
@@ -470,9 +487,12 @@
     $('#bizContentStart').addEventListener('click', function () { CK.go('scrBizCreate'); CK.pickFiles(bizOnFiles); });
 
     var pr = $('#bizProofThumb');
-    if (pr) pr.addEventListener('click', function () {
-      CK.notice({ title: '실제로 올린 영상은 준비 중이에요', sub: '실제 사례와 성과는 권리 확인을 마친 뒤에 공개할게요.', body: '<p>지금 보시는 그림은 예시 이미지예요. 광고에 쓰는 실제 사례는 확인된 것만 올릴게요.</p>' });
-    });
+    if (pr) pr.addEventListener('click', openProofModal);
+    var proofM = $('#bizProofModal');
+    if (proofM) proofM.addEventListener('click', function (ev) { if (ev.target === proofM) closeProofModal(); });
+    var proofX = $('#bizProofClose');
+    if (proofX) proofX.addEventListener('click', closeProofModal);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeProofModal(); });
 
     $('#bizW2Back').addEventListener('click', function () { stopPreview(); CK.pickFiles(bizOnFiles); });
     $('#bizLine').addEventListener('input', function () {
@@ -539,12 +559,14 @@
 
   CK.Biz.init = init;
   CK.Biz.onModeShow = function (mode) {
+    closeProofModal();
     if (mode !== 'biz') { stopPreview(); stopResultVideo(); CK.BGM.stop(); CK.releaseVideo($('#bizResultVideo')); return; }
     renderCreate();
   };
   CK.Biz.onMediaStop = function () {
     stopPreview(); stopResultVideo(); CK.BGM.stop();
     var v = $('#bizResultVideo'); if (v) { try { v.muted = true; } catch (e) {} }
+    var pv = $('#bizProofVideo'); if (pv) { try { pv.pause(); } catch (e) {} }
   };
   CK.Biz.resumeQuiet = function () {
     if (CK.screen === 'scrBizWizard' && !$('#bizW3').hidden) {

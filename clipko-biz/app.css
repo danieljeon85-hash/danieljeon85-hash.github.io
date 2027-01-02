@@ -241,11 +241,13 @@ body[data-mode="biz"] .pgsub b { color: var(--biz); }
 .phead strong { font-size: 15px; font-weight: 750; letter-spacing: -0.02em; }
 .pbadge { font-size: 13px; font-weight: 700; color: var(--biz); background: var(--biz-tint); border-radius: 6px; padding: 2px 6px; flex: none; }
 .pthumb { grid-area: thumb; position: relative; width: 64px; height: 60px; border-radius: 12px; overflow: hidden; background: #EDE7DF; display: block; flex: none; }
-.pthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pthumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
 .pthumb .play { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(17, 24, 39, .55); display: flex; align-items: center; justify-content: center; }
 .pthumb .play svg { width: 9px; height: 9px; }
 .pthumb .dur { position: absolute; right: 5px; bottom: 5px; height: 20px; padding: 0 5px; border-radius: 6px; background: rgba(17, 24, 39, .62); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; }
 .pmeta { grid-area: meta; margin: 0; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--muted); align-self: start; }
+.pmeta b { display: block; font-size: 14px; line-height: 20px; font-weight: 750; color: var(--ink); letter-spacing: -0.02em; }
+.pmeta span { display: block; margin-top: 1px; word-break: keep-all; overflow-wrap: anywhere; }
 
 .recent { margin-top: 22px; display: flex; flex-direction: column; }
 .rh { display: flex; align-items: baseline; justify-content: space-between; }
@@ -359,6 +361,19 @@ body[data-mode="biz"] .tgchip[aria-checked="true"] { background: var(--biz-tint)
 .sh-draft { margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); padding: 12px 14px; font-size: 15px; line-height: 24px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
 .sh-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .sh-list li { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 21px; }
+
+/* ── 실제로 올린 영상 — 세로 9:16 영상 모달 ── */
+.vmodal { position: fixed; inset: 0; z-index: 110; background: rgba(8, 12, 20, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); }
+.vmodal-card { width: min(100%, 420px, calc((100vh - 130px) * 0.5625)); width: min(100%, 420px, calc((100dvh - 130px) * 0.5625)); display: flex; flex-direction: column; gap: 10px; }
+.vmodal-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; flex: none; }
+.vmodal-tx { min-width: 0; }
+.vmodal-tx strong { display: block; color: #fff; font-size: 16px; line-height: 22px; font-weight: 800; letter-spacing: -0.025em; word-break: keep-all; }
+.vmodal-tx small { display: block; color: rgba(255, 255, 255, .7); font-size: 12.5px; line-height: 18px; font-weight: 550; letter-spacing: -0.01em; word-break: keep-all; }
+.vmodal-x { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.vmodal-x:active { background: rgba(255, 255, 255, .26); }
+.vmodal-stage { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #0B0F17; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85); }
+.vmodal-stage video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+body.vmodal-open { overflow: hidden; }
 
 /* 로딩 오버레이 */
 .loadov { position: fixed; inset: 0; z-index: 120; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; }

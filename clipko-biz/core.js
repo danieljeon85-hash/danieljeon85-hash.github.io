@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var CK = window.CK = window.CK || {};
-  CK.BUILD = '20270102-v21i';   /* 빌드 표식 — HTML 의 data-build 와 다르면 옛 서비스워커 캐시가 옛 JS 를 내려준 것 */
+  CK.BUILD = '20270102-v21j';   /* 빌드 표식 — HTML 의 data-build 와 다르면 옛 서비스워커 캐시가 옛 JS 를 내려준 것 */
   var $ = CK.$ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = CK.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   CK.esc = function (s) {
@@ -605,7 +605,7 @@
     try {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=' + 'v21i').catch(function () {});
+          navigator.serviceWorker.register('sw.js?v=' + 'v21j').catch(function () {});
         });
       }
     } catch (e) {}
