@@ -1,6 +1,6 @@
 /* Clipko v2 · 서비스워커 — 페이지는 네트워크 우선, 자산은 캐시 우선(뒤에서 갱신) */
-const V = 'clipko-20270102-v21k';
-const Q = '?v=v21k';
+const V = 'clipko-20270102-v21l';
+const Q = '?v=v21l';
 const CORE = [
   './',
   'index.html',
@@ -13,6 +13,8 @@ const CORE = [
   'biz.js' + Q,
   'assets/example-reel.mp4',
   'assets/example-reel.jpg',
+  'assets/family-example-reel.mp4',
+  'assets/family-example-reel.jpg',
   'assets/hero-winter-latte.jpg',
   'assets/sample-snow.webp',
   'assets/bgm/warm.m4a',
