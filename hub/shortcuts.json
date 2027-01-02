@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2027-01-01",
- "note": "원클릭 업무 숏컷(공개) — 회사 내부 링크 4개는 로그인 뒤 Supabase hub_shortcuts(소유자 RLS)에서만 불러옵니다. 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order. 개인 핀은 브라우저 hub.pins.v1.",
+ "updated_at": "2027-01-02",
+ "note": "원클릭 업무 숏컷(공개) — 회사 내부 링크 4개는 로그인 뒤 Supabase hub_shortcuts(소유자 RLS)에서만 불러옵니다. 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order · 아이콘은 ikey(18px 브랜드 심볼). 개인 핀은 브라우저 hub.pins.v1.",
  "shortcuts": [
   {
    "id": "blog-write",
@@ -9,6 +9,7 @@
    "group": "channel",
    "href": "https://m.blog.naver.com/PostWriteForm.naver?blogId=danieljeon-",
    "icon": "N",
+   "ikey": "blog",
    "pinned": true,
    "order": 30,
    "badge": "blog"
@@ -19,6 +20,7 @@
    "group": "channel",
    "href": "https://studio.youtube.com/channel/UCGPyj3GkCXX0FtLnPBxzfQw/",
    "icon": "Y",
+   "ikey": "yt",
    "pinned": true,
    "order": 60
   },
@@ -28,6 +30,7 @@
    "group": "channel",
    "href": "https://studio.youtube.com/channel/UCMPRt2WA-8WA9cAkIl3hWKg/",
    "icon": "Y",
+   "ikey": "yt",
    "pinned": false,
    "order": 70
   },
@@ -37,6 +40,7 @@
    "group": "channel",
    "href": "https://studio.youtube.com/channel/UCJP7cl36jSDegWBO1Pjxypg/",
    "icon": "Y",
+   "ikey": "yt",
    "pinned": false,
    "order": 80
   },
@@ -46,6 +50,7 @@
    "group": "channel",
    "href": "https://studio.youtube.com/channel/UCHS0K9p6QLgcSnlfvo2_CUw/",
    "icon": "Y",
+   "ikey": "yt",
    "pinned": false,
    "order": 90
   },
@@ -55,6 +60,7 @@
    "group": "channel",
    "href": "https://studio.youtube.com/channel/UCx6R64xvt0p8L1t-ERVQChg/",
    "icon": "Y",
+   "ikey": "yt",
    "pinned": false,
    "order": 100
   },
@@ -64,7 +70,8 @@
    "group": "channel",
    "href": "https://www.instagram.com/bmwmini.guide/",
    "icon": "I",
-   "pinned": false,
+   "ikey": "ig",
+   "pinned": true,
    "order": 110
   },
   {
@@ -73,6 +80,7 @@
    "group": "channel",
    "href": "https://www.instagram.com/softhourfm/",
    "icon": "I",
+   "ikey": "ig",
    "pinned": false,
    "order": 120
   },
@@ -82,6 +90,7 @@
    "group": "channel",
    "href": "https://www.instagram.com/lifehour.mag/",
    "icon": "I",
+   "ikey": "ig",
    "pinned": false,
    "order": 130
   },
@@ -91,6 +100,7 @@
    "group": "bps",
    "href": "../bps-tools/",
    "icon": "D",
+   "ikey": "bps",
    "pinned": false,
    "order": 150
   },
@@ -100,15 +110,17 @@
    "group": "bps",
    "href": "../bps-exec/",
    "icon": "O",
+   "ikey": "ops",
    "pinned": false,
    "order": 160
   },
   {
    "id": "bps-new",
-   "label": "신차직원용",
+   "label": "송도New",
    "group": "bps",
    "href": "../bps/new/",
    "icon": "신",
+   "ikey": "new",
    "pinned": false,
    "order": 170
   },
@@ -118,6 +130,7 @@
    "group": "bps",
    "href": "../bps/new-exec/",
    "icon": "S",
+   "ikey": "sd",
    "pinned": false,
    "order": 180
   },
@@ -127,6 +140,7 @@
    "group": "tools",
    "href": "https://suno.com/",
    "icon": "S",
+   "ikey": "suno",
    "pinned": false,
    "order": 190
   },
@@ -136,6 +150,7 @@
    "group": "tools",
    "href": "https://elevenlabs.io/app/",
    "icon": "E",
+   "ikey": "eleven",
    "pinned": false,
    "order": 200
   },
@@ -145,6 +160,7 @@
    "group": "tools",
    "href": "https://platform.claude.com/",
    "icon": "A",
+   "ikey": "anthropic",
    "pinned": false,
    "order": 210
   },
@@ -154,6 +170,7 @@
    "group": "tools",
    "href": "https://supabase.com/dashboard/project/biafggoqmogxfqnveouw",
    "icon": "S",
+   "ikey": "supabase",
    "pinned": false,
    "order": 220
   },
@@ -163,6 +180,7 @@
    "group": "tools",
    "href": "https://github.com/danieljeon85-hash",
    "icon": "G",
+   "ikey": "github",
    "pinned": false,
    "order": 230
   },
@@ -172,6 +190,7 @@
    "group": "tools",
    "href": "https://www.kmong.com/",
    "icon": "크",
+   "ikey": "kmong",
    "pinned": false,
    "order": 240
   },
@@ -181,6 +200,7 @@
    "group": "tools",
    "href": "https://danieljeon85-hash.github.io/objist/",
    "icon": "O",
+   "ikey": "objist",
    "pinned": false,
    "order": 250
   },
@@ -190,6 +210,7 @@
    "group": "tools",
    "href": "../worship/",
    "icon": "찬",
+   "ikey": "worship",
    "pinned": false,
    "order": 260
   }
