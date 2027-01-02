@@ -200,6 +200,16 @@
    "order": 240
   },
   {
+   "id": "clipko",
+   "label": "Clipko",
+   "group": "tools",
+   "href": "https://danieljeon85-hash.github.io/clipko-biz/",
+   "icon": "C",
+   "ikey": "clipko",
+   "pinned": false,
+   "order": 245
+  },
+  {
    "id": "objist",
    "label": "OBJIST",
    "group": "tools",
