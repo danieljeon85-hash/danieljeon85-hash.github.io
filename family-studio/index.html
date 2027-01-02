@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20270101-v21h" data-entry="family">
+<html lang="ko" data-build="20270102-v21m" data-entry="family">
 <head>
 <meta charset="utf-8">
 <title>Clipko — 고르면, 영상이 됩니다.</title>
@@ -12,18 +12,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clipko">
-<link rel="manifest" href="manifest.webmanifest?v=v21h">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=v21h">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=v21h">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=v21h">
-<link rel="stylesheet" href="app.css?v=v21h">
+<link rel="manifest" href="manifest.webmanifest?v=v21m">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=v21m">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=v21m">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=v21m">
+<link rel="stylesheet" href="app.css?v=v21m">
 </head>
 <body data-mode="family" data-screen="famHome">
 
 <!-- ══ 스플래시 (세션당 1회 · 탭하면 바로 닫힘) ══ -->
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-core">
-    <img src="icons/icon-192.png?v=v21h" width="76" height="76" alt="">
+    <img src="icons/icon-192.png?v=v21m" width="76" height="76" alt="">
     <span class="splash-word">Clipko<i>.</i></span>
   </div>
 </div>
@@ -84,6 +84,12 @@
         <button class="reel-snd" id="famSound" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.4 6.1v3.8h2.5L8.4 12.6V3.4L4.9 6.1H2.4Z" fill="#fff"/><path class="snd-x" d="m10.8 6.2 3 3.6m0-3.6-3 3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/><path class="snd-w" d="M10.6 5.4a4.2 4.2 0 0 1 0 5.2m1.9-6.9a6.6 6.6 0 0 1 0 8.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" hidden/></svg><span id="famSoundTx">소리 켜기</span></button>
       </div>
       <p class="privline"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>사진·영상은 내 기기에서만 다듬어요 · 서버 전송 없음</p>
+      <!-- (v21m) ?family=1 로 들어온 사람에게만 보인다 — 기본은 hidden, family.js 가 켠다 · 아이들 영상은 git 이 아니라 Drive 에만 있다 -->
+      <button class="famsmp" id="famSmpOpen" type="button" aria-haspopup="dialog" aria-controls="famSmpBack" hidden>
+        <span class="fs-ico" aria-hidden="true">🎬</span>
+        <span class="fs-tx"><strong>실제 편집 샘플 2개 보기</strong><small>아이들 일상 영상·사진으로 직접 만든 예시예요</small></span>
+        <span class="fs-go" aria-hidden="true"><svg viewBox="0 0 10 10" width="12" height="12"><path d="M3.4 1.6 6.8 5 3.4 8.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
       <button class="cta" id="famPick" type="button"><span class="plus"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 2.4v9.2M2.4 7h9.2" stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>사진·영상 고르기</button>
     </section>
 
@@ -183,7 +189,7 @@
           <span class="setmuted" id="famInstallNa">브라우저 메뉴에서 추가</span>
         </div>
       </div>
-      <p class="ver">Clipko v2.1.2 · 20270101-v21h</p>
+      <p class="ver">Clipko v2.1.2 · 20270102-v21m</p>
     </section>
 
   </div>
@@ -330,7 +336,7 @@
           <button class="btn small" id="bizWipe" type="button">모두 지우기</button>
         </div>
       </div>
-      <p class="ver">Clipko v2.1.2 · 20270101-v21h · Powered by Daniel's Studio</p>
+      <p class="ver">Clipko v2.1.2 · 20270102-v21m · Powered by Daniel's Studio</p>
     </section>
 
   </div>
@@ -456,6 +462,53 @@
   <div class="sheet" id="sheetBox" role="dialog" aria-modal="true"></div>
 </div>
 
+<!-- ══ 실제 편집 샘플 (?family=1 전용 · v21m) — 카드 2장 → Google Drive /preview 재생 · 아이들 사진·영상은 저장소에 없다 ══ -->
+<div class="fsm-back" id="famSmpBack" hidden>
+  <div class="fsm" id="famSmpSheet" role="dialog" aria-modal="true" aria-labelledby="famSmpTitle">
+    <div class="fsm-hd">
+      <div class="fsm-hd-tx">
+        <span class="fsm-k">Clipko 가족 모드 · 실제 예시</span>
+        <h3 id="famSmpTitle">직접 만든 샘플 2개</h3>
+      </div>
+      <button class="fsm-x" id="famSmpClose" type="button" aria-label="닫기"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    </div>
+    <div class="fsm-list" id="famSmpList">
+      <p class="fsm-sub">아이들 일상 영상·사진으로 직접 만든 예시예요. 카드를 누르면 여기서 바로 재생돼요.</p>
+      <button class="fsc" type="button" data-smp="0" data-file="1XaG1gQRZgpg7g6xMaM6RBz1BIETrLkCY" data-now="01 · 피리부는 소녀 (v2)">
+        <span class="fsc-badge" aria-hidden="true"><b>01</b><i></i><em>0:14</em></span>
+        <span class="fsc-tx">
+          <strong>피리부는 소녀 (v2)</strong>
+          <span class="fsc-meta">0:14 · 영상 편집</span>
+          <span class="fsc-quote">"긴 방학 시작! 아침부터 피리부는 소녀?!"</span>
+          <span class="fsc-tech">콜드오픈 + 코믹 피치카토</span>
+        </span>
+        <span class="fsc-play" aria-hidden="true"><svg viewBox="0 0 14 14" width="13" height="13"><path d="M4.2 2.2 11.2 7l-7 4.8V2.2Z" fill="currentColor"/></svg></span>
+      </button>
+      <button class="fsc" type="button" data-smp="1" data-file="1SmQGenCo6t24xtevSumVKWr82SfQ8p_k" data-now="02 · 거대 고양이 HEY HEY (v2)">
+        <span class="fsc-badge" aria-hidden="true"><b>02</b><i></i><em>0:16</em></span>
+        <span class="fsc-tx">
+          <strong>거대 고양이 HEY HEY (v2)</strong>
+          <span class="fsc-meta">0:16 · 사진 릴스</span>
+          <span class="fsc-quote">"추운 겨울, 고양이를 만났다? 그런데 너무 커!"</span>
+          <span class="fsc-tech">120BPM 정박 + 스톱모션</span>
+        </span>
+        <span class="fsc-play" aria-hidden="true"><svg viewBox="0 0 14 14" width="13" height="13"><path d="M4.2 2.2 11.2 7l-7 4.8V2.2Z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+    <div class="fsm-stage" id="famSmpStage" hidden>
+      <div class="fsm-bar">
+        <button class="fsm-backbtn" id="famSmpBackBtn" type="button"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M12 4.2 6.2 10l5.8 5.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>샘플 2개</button>
+        <span class="fsm-now" id="famSmpNow"></span>
+      </div>
+      <div class="fsm-frame" id="famSmpFrame"></div>
+      <div class="fsm-foot">
+        <a class="fsm-open" id="famSmpNew" href="#" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a>
+        <span class="fsm-tip">영상이 안 나오면 새 창으로 열어 주세요</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ 영상 만드는 중 ══ -->
 <div class="loadov" id="loadOv" hidden>
   <div class="loadbox" role="status" aria-live="polite">
@@ -468,11 +521,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="cloud.js?v=v21h"></script>
-<script src="renderer.js?v=v21h"></script>
-<script src="core.js?v=v21h"></script>
-<script src="family.js?v=v21h"></script>
-<script src="biz.js?v=v21h"></script>
+<script src="cloud.js?v=v21m"></script>
+<script src="renderer.js?v=v21m"></script>
+<script src="core.js?v=v21m"></script>
+<script src="family.js?v=v21m"></script>
+<script src="biz.js?v=v21m"></script>
 <script>
 /* v2.1.1 — 옛 서비스워커 캐시가 옛 JS 를 내려 주면(빌드 불일치) 새 서비스워커가 자리를 잡는 즉시 한 번만 새로고침한다 */
 (function () {

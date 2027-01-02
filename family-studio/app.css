@@ -467,3 +467,53 @@ body[data-mode="biz"] .tgchip[aria-checked="true"] { background: var(--biz-tint)
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
+
+/* ══════════════════════════ 가족 편집 샘플 (?family=1 전용 · v21m) ══════════════════════════
+   · 일반 방문자에게는 없다 — #famSmpOpen 은 hidden, .has-samples 가 붙을 때만 모양이 바뀐다
+   · 카드 2장은 글만 있다 (아이들 사진·영상은 저장소에 두지 않는다) · 재생은 Drive /preview iframe */
+.famsmp { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 10px 10px 10px 10px; border: 1.5px solid #F8D8C4; border-radius: 18px; background: linear-gradient(180deg, #FFF8F3 0%, #FFFFFF 100%); text-align: left; flex: none; }
+.famsmp:active { transform: translateY(1px); }
+.famsmp .fs-ico { width: 42px; height: 42px; border-radius: 13px; background: var(--apricot-tint); border: 1px solid #F8D3BC; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; flex: none; }
+.famsmp .fs-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.famsmp strong { display: block; font-size: 15px; line-height: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.famsmp small { display: block; font-size: 12.5px; line-height: 18px; font-weight: 550; color: var(--muted); letter-spacing: -0.01em; }
+.famsmp .fs-go { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--em); }
+/* 샘플 줄이 보일 때는 쇼릴을 조금 줄여 한 화면 안에 다 들어오게 한다 (일반 방문자 레이아웃은 그대로) */
+.fhome.has-samples .reel { width: min(100%, calc((100dvh - 446px) * 0.8)); min-width: 200px; }
+
+.fsm-back { position: fixed; inset: 0; z-index: 90; background: rgba(17, 24, 39, .5); display: flex; align-items: flex-end; justify-content: center; }
+.fsm { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 18px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px -20px rgba(17, 24, 39, .5); }
+.fsm-hd { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.fsm-k { display: block; font-size: 12px; line-height: 16px; font-weight: 750; color: var(--em); letter-spacing: 0.01em; }
+.fsm-hd h3 { margin: 3px 0 0; font-size: 22px; line-height: 28px; font-weight: 850; letter-spacing: -0.03em; color: var(--ink); }
+.fsm-x { width: 44px; height: 44px; margin: -8px -8px 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex: none; }
+.fsm-sub { margin: 0 0 12px; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--muted); }
+.fsm-list { display: flex; flex-direction: column; gap: 10px; }
+.fsc { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 1.5px solid var(--line); border-radius: 20px; background: #fff; text-align: left; }
+.fsc:active { transform: translateY(1px); border-color: #F1C7AC; }
+.fsc-badge { flex: none; align-self: stretch; width: 54px; min-height: 92px; border-radius: 16px; background: linear-gradient(160deg, #FFE3D2 0%, #FFF3EA 100%); border: 1px solid #F9D3BB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.fsc-badge b { font-size: 21px; line-height: 22px; font-weight: 850; letter-spacing: -0.03em; color: var(--em); font-variant-numeric: tabular-nums; }
+.fsc-badge i { display: block; width: 14px; height: 1.5px; border-radius: 2px; background: #F0B08F; margin: 4px 0 3px; }
+.fsc-badge em { font-style: normal; font-size: 12px; line-height: 15px; font-weight: 750; color: #B4532A; font-variant-numeric: tabular-nums; }
+.fsc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fsc-tx strong { font-size: 16px; line-height: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.fsc-meta { font-size: 12.5px; line-height: 18px; font-weight: 650; color: var(--muted); }
+.fsc-quote { margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 650; color: var(--ink); letter-spacing: -0.015em; word-break: keep-all; overflow-wrap: anywhere; }
+.fsc-tech { margin-top: 1px; font-size: 12.5px; line-height: 18px; font-weight: 550; color: #8A93A3; }
+.fsc-play { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--apricot); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+.fsm-bar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; }
+.fsm-backbtn { height: 40px; padding: 0 13px 0 8px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.fsm-now { flex: 1; min-width: 0; text-align: right; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fsm-frame { position: relative; height: min(58dvh, 480px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #0E1420; box-shadow: 0 18px 36px -24px rgba(17, 24, 39, .55); }
+.fsm-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.fsm-foot { margin-top: 10px; text-align: center; }
+.fsm-open { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 750; text-decoration: none; }
+.fsm-tip { display: block; margin-top: 7px; font-size: 12.5px; line-height: 18px; color: #8A93A3; }
+
+@media (min-width: 1024px) {
+  .fhome.has-samples .reel { width: min(100%, calc((100vh - 394px) * 0.8)); }
+  .fsm-back { align-items: center; padding: 24px; }
+  .fsm { border-radius: 26px; max-height: 88dvh; padding: 22px 24px 24px; }
+  .fsm-frame { height: min(54dvh, 460px); }
+}

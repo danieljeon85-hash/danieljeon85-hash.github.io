@@ -511,6 +511,91 @@
     CK.go('scrFamHome');
   }
 
+  /* ── (?family=1 전용 · v21m) 실제 편집 샘플 2개 ──
+     · 아이들 영상은 이 저장소(git)에 없다 — Drive 비공개 폴더의 '링크가 있는 사용자 보기' 파일을 /preview 로만 띄운다
+     · 주소에 ?family=1 이 있을 때만 보이고, 이 탭 세션(sessionStorage) 안에서만 유지된다. 일반 방문자에게는 절대 켜지지 않는다 */
+  var SMP = { on: false, idx: -1, down: null, lastFocus: null };
+  function samplesAllowed() {
+    var on = false;
+    try { on = new URLSearchParams(location.search).get('family') === '1'; }
+    catch (e) { on = /[?&]family=1(?:&|$)/.test(location.search || ''); }
+    try {
+      if (on) sessionStorage.setItem('clipko.familySamples.v1', '1');
+      else on = sessionStorage.getItem('clipko.familySamples.v1') === '1';
+    } catch (e) {}
+    return on;
+  }
+  function smpDrive(file, kind) { return 'https://drive.google.com/file/d/' + encodeURIComponent(file) + '/' + kind; }
+  /* 재생·소리 즉시 정지 — iframe 을 통째로 지운다 */
+  function smpStop() {
+    var fr = $('#famSmpFrame'); if (fr) fr.innerHTML = '';
+    SMP.idx = -1;
+    var st = $('#famSmpStage'), li = $('#famSmpList');
+    if (st) st.hidden = true;
+    if (li) li.hidden = false;
+  }
+  function smpPlay(card) {
+    var file = card.getAttribute('data-file');
+    var fr = $('#famSmpFrame'); if (!file || !fr) return;
+    fr.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.src = smpDrive(file, 'preview');
+    f.title = (card.getAttribute('data-now') || '가족 편집 샘플') + ' · Clipko 실제 편집 샘플';
+    f.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('loading', 'eager');
+    f.setAttribute('referrerpolicy', 'origin');
+    fr.appendChild(f);
+    SMP.idx = Number(card.getAttribute('data-smp')) || 0;
+    $('#famSmpNow').textContent = card.getAttribute('data-now') || '';
+    var a = $('#famSmpNew'); if (a) a.href = smpDrive(file, 'view') + '?usp=sharing';
+    $('#famSmpList').hidden = true;
+    $('#famSmpStage').hidden = false;
+    try { $('#famSmpSheet').scrollTop = 0; } catch (e) {}
+  }
+  function smpOpen() {
+    var back = $('#famSmpBack'); if (!SMP.on || !back) return;
+    SMP.lastFocus = document.activeElement;
+    smpStop();
+    CK.stopAllMedia();
+    back.hidden = false;
+    try { $('#famSmpClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function smpClose() {
+    var back = $('#famSmpBack'); if (!back || back.hidden) return;
+    smpStop();
+    back.hidden = true;
+    CK.stopAllMedia();
+    CK.resumeQuiet();   /* 홈 예시 쇼릴만 다시 무음으로 조용히 */
+    var lf = SMP.lastFocus; SMP.lastFocus = null;
+    if (lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function initSamples() {
+    if (!samplesAllowed()) return;
+    SMP.on = true;
+    var btn = $('#famSmpOpen'), home = $('#scrFamHome'), back = $('#famSmpBack');
+    if (!btn || !back) return;
+    btn.hidden = false;
+    if (home) home.classList.add('has-samples');
+    btn.addEventListener('click', smpOpen);
+    $('#famSmpClose').addEventListener('click', smpClose);
+    $('#famSmpBackBtn').addEventListener('click', smpStop);
+    $('#famSmpList').addEventListener('click', function (ev) {
+      var c = ev.target.closest('.fsc'); if (c) smpPlay(c);
+    });
+    /* 바깥을 눌러 닫기 — pointerdown 이 바깥에서 시작됐을 때만 (안에서 끌다 놓은 건 닫지 않는다) */
+    back.addEventListener('pointerdown', function (ev) { SMP.down = ev.target; });
+    back.addEventListener('pointerup', function (ev) {
+      var outside = SMP.down === back && ev.target === back;
+      SMP.down = null;
+      if (outside) smpClose();
+    });
+    back.addEventListener('pointercancel', function () { SMP.down = null; });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !back.hidden) { ev.preventDefault(); smpClose(); }
+    });
+  }
+
   /* ── 이벤트 바인딩 ── */
   function init() {
     loadRecords(); loadSettings();
@@ -585,6 +670,7 @@
 
     renderRecords(); renderSettings();
     syncSoundBtns();
+    initSamples();
 
     /* 첫 방문 자동재생 실패 대비 — 반드시 무음 */
     startReelMuted();
