@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J Desk — 집중·휴식 · 찬양 콘티 링크 데이터 (2027-01-02 · 정적 · 0원)
+   DaniL.J Desk — 집중·휴식 · 찬양 콘티 링크 데이터 (2027-01-02 · dj16 · 정적 · 0원)
    · 출처: @danilj.studio 구독 129개 · 재생목록 · 좋아요 · 최근 시청 조사
      (work/yt-subs-danilj-2027-01-02.txt · work/yt-music-relax-notes.md)
    · 모든 주소는 실제 확인한 것만 수록:
@@ -7,7 +7,8 @@
        (구독 목록의 핸들 + 미구독 채널은 공개 채널 페이지에서 확인한 핸들)
      - 영상: Softhour 01·02·03 = watch?v=… (oEmbed 제목 일치 확인)
      - 재생목록: 내 채널 @danilj.studio 공개 재생목록 페이지에서 확인한 ID
-       + 힐링 재생목록 PLfr_ArKJnRv0 (저장해 둔 "90's Cozy Rain Café")
+   · dj16 (2027-01-02): 집중·휴식 채널 전수 점검(work/_yt-audit-20270102/AUDIT.md·전부 HTTP 200 확인)
+     — 비공개·낡음·초소형 6곳 교체 + 지브리 메가채널 2곳 추가 (20 → 22항목)
    · 추측 URL 없음. 새 항목은 검증한 주소만 이 파일에 추가하면 시트에 자동 반영됩니다.
    ════════════════════════════════════════════════════════════════════════ */
 window.HUB_AUDIO = {
@@ -30,10 +31,12 @@ window.HUB_AUDIO = {
       {
         label: '비 · 카페 · 지브리 로파이',
         items: [
-          { n: 'Night in Osaka', s: "90's Cozy Rain Café · 힐링 재생목록", u: 'https://www.youtube.com/playlist?list=PLfr_ArKJnRv0' },
-          { n: 'Miyuki Studies', s: '지브리 lo-fi jazz · 3시간 32분', u: 'https://www.youtube.com/@miyukistudies5050' },
+          { n: 'Night in Osaka', s: "90's Cozy Rain Café · 3시간 38분", u: 'https://www.youtube.com/watch?v=dXQPfERSCFo' },
+          { n: 'kno Music', s: '지브리·디즈니 딥슬립 피아노 · 35만', u: 'https://www.youtube.com/@knomusic' },
+          { n: 'Cafe Music BGM channel', s: '지브리 재즈·보사노바 · 1,510만', u: 'https://www.youtube.com/@cafemusicbgmchannel' },
+          { n: 'JazzNe', s: 'GHIBLI Jazz · 39만', u: 'https://www.youtube.com/@MOODISJAZZ' },
           { n: 'Healing Comma', u: 'https://www.youtube.com/@HealingComma' },
-          { n: 'lofi night calm', u: 'https://www.youtube.com/@lofinightcalm' },
+          { n: 'Lofi Girl', s: 'lofi hip hop · 1,580만 정본', u: 'https://www.youtube.com/@LofiGirl' },
           { n: 'JazzVintage92', s: '숲속 작은 카페 · 3시간 28분', u: 'https://www.youtube.com/@JazzVintage92' },
           { n: '문득 재즈', s: '맨해튼 · 도쿄 저녁 재즈', u: 'https://www.youtube.com/@%EB%AC%B8%EB%93%9D%EC%9E%AC%EC%A6%88' }
         ]
@@ -42,9 +45,9 @@ window.HUB_AUDIO = {
         label: '4K 자연 · 영화음악',
         items: [
           { n: 'Ending Credits', s: '푸른 봄 보리밭 옆에서 듣는 영화음악', u: 'https://www.youtube.com/@EndingCredits-ov2fs' },
-          { n: 'NtvStudio', u: 'https://www.youtube.com/@NtvStudio' },
+          { n: 'Rambalac', s: '일본 4K 도보 산책 · 62만', u: 'https://www.youtube.com/@Rambalac' },
           { n: 'Harmen Hoek', u: 'https://www.youtube.com/@HarmenHoek' },
-          { n: 'World Travel 8K', s: 'Lapland 8K · 오로라', u: 'https://www.youtube.com/@WorldTravel8K' }
+          { n: 'Scenic Relaxation', s: '일본·북미 4K 자연 · 180만', u: 'https://www.youtube.com/@ScenicRelaxationFilms' }
         ]
       },
       {
@@ -52,7 +55,7 @@ window.HUB_AUDIO = {
         items: [
           { n: 'Cozy Dream Window', s: '겨울 피아노 + 장작 타는 소리 · 10시간', u: 'https://www.youtube.com/@CozyDreamWindow' },
           { n: 'OBSIDIAN SOUNDFIELDS', u: 'https://www.youtube.com/@OBSIDIANSOUNDFIELDS' },
-          { n: 'Serene Chords', s: '장작 · 별빛 재즈 · 2시간', u: 'https://www.youtube.com/@SereneChords' },
+          { n: 'Relax with TV Backgrounds', s: '장작 타는 소리 + 재즈 · 22만', u: 'https://www.youtube.com/@RelaxwithTVBackgrounds' },
           { n: 'Therapy Sound', s: 'Piano x ASMR 겨울 · 1시간', u: 'https://www.youtube.com/@therapysound' }
         ]
       },
