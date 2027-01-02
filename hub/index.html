@@ -18,7 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=v5">
 <link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=dj13">
+<link rel="stylesheet" href="./styles.css?v=dj14">
 </head>
 <body>
 
@@ -57,6 +57,7 @@
       <a class="brand" href="./" aria-label="DaniL.J">DaniL<b>.</b>J</a>
       <div class="top-right">
         <span class="today-chip" id="todayChip"><span class="tc-date en" id="tcDate"></span><i class="tc-sep" aria-hidden="true">|</i><b class="tc-time en" id="tcTime"></b></span>
+        <button class="strategy-btn" id="strategyOpen" type="button" data-strategy-open aria-haspopup="dialog" aria-label="전략·결정 보기"><span class="st-ic" aria-hidden="true">🧠</span><span class="st-tx">전략·결정</span></button>
         <button class="ai-btn" id="aiBtnMobile" type="button" aria-label="AI 질문 열기" aria-haspopup="dialog">✦</button>
         <button class="sync-pill" id="syncBtn" type="button" data-state="synced" aria-haspopup="dialog">
           <span class="dot" aria-hidden="true"></span><span id="syncLabel">동기화됨</span>
@@ -365,6 +366,20 @@
   </div>
 </dialog>
 
+<!-- ══════════ 🧠 전략·결정 보드 (strategy-board.json · 5탭 · dj14) ══════════ -->
+<dialog class="strategy-dlg" id="strategyDlg" aria-labelledby="strategyTitle">
+  <div class="st-in">
+    <header class="st-head">
+      <div class="st-head-top">
+        <h2 id="strategyTitle"><span aria-hidden="true">🧠</span> 전략·결정 <em id="stUpdated" hidden></em></h2>
+        <button class="icon-btn" type="button" data-strategy-close aria-label="닫기">×</button>
+      </div>
+      <div class="st-tabs" role="tablist" aria-label="전략 보드 탭" id="stTabs"></div>
+    </header>
+    <div class="st-body" id="strategyBody" role="tabpanel"></div>
+  </div>
+</dialog>
+
 <!-- ══════════ 연결 · 동기화 시트 ══════════ -->
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" data-close="1"></div>
@@ -381,6 +396,6 @@
 
 <script src="./verses.js?v=dj13"></script>
 <script src="./audio-links.js?v=dj13"></script>
-<script src="./app.js?v=dj13"></script>
+<script src="./app.js?v=dj14"></script>
 </body>
 </html>

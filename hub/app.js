@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3.9 · 2027-01-02 — + 📖 성경 통독(개역한글 1961 · 66권 1,189장 · bible/*.json 지연 로딩 · 책갈피 hub.bible.bookmark.v1 · 읽음 hub.bible.read.v1 · 3색 형광펜 hub.bible.highlights.v1 · 찬양 소재 복사) · v3.8: 상단 말씀 에디토리얼(?v=dj12) · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · 아이콘 20×20 1자 정렬 · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
+   DaniL.J · 단 12:3 — app.js  (v4.0 · 2027-01-02 — + 🧠 전략·결정 보드(strategy-board.json 5탭 · 탑바 1버튼 · ?v=dj14) · v3.9: 📖 성경 통독(개역한글 1961 · bible/*.json 지연 로딩 · 책갈피·읽음·3색 형광펜) · v3.8: 상단 말씀 에디토리얼 · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -2764,6 +2764,152 @@
     renderNews();
   }
 
+  /* ── 🧠 전략·결정 보드 (strategy-board.json 5탭 · 상단 바 1버튼 · dj14) ──
+     · 데이터는 strategy-board.json 하나만 갱신하면 된다 (카드: tab·kicker·title·lead·blocks)
+     · block type: pillars · callout · quote · notes · kv · steps · scores · channels · log */
+  var strategy = { data: null, loading: false, error: '', tab: lsGet('hub.strategy.tab.v1', '') || '' };
+  function stTone(t) { return (t === 'coral' || t === 'green' || t === 'navy' || t === 'gray' || t === 'amber') ? t : 'gray'; }
+
+  function strategyCard(id) {
+    var cs = strategy.data ? strategy.data.cards : [];
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
+    return null;
+  }
+
+  function strategyLoad(force) {
+    if (strategy.loading) return;
+    if (strategy.data && !force) return;
+    strategy.loading = true; strategy.error = '';
+    if ($('strategyDlg') && $('strategyDlg').open) renderStrategy();
+    fetch('./strategy-board.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.cards || !d.cards.length) throw new Error('empty');
+        strategy.loading = false; strategy.data = d;
+        if (!strategyCard(strategy.tab)) strategy.tab = d.cards[0].id;
+        if ($('strategyDlg') && $('strategyDlg').open) renderStrategy();
+      })
+      .catch(function () {
+        strategy.loading = false;
+        if (!strategy.data) strategy.error = '전략 보드를 불러오지 못했어요';
+        if ($('strategyDlg') && $('strategyDlg').open) renderStrategy();
+      });
+  }
+
+  function stBlock(b) {
+    if (!b || !b.type) return '';
+    var i, j, s = '', it, items;
+    if (b.type === 'pillars') {
+      items = b.items || [];
+      s = '<div class="st-pillars">';
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        var lines = '';
+        for (j = 0; j < (it.lines || []).length; j++) lines += '<li>' + esc(it.lines[j]) + '</li>';
+        s += '<div class="st-pillar tone-' + stTone(it.tone) + '"><div class="st-pillar-top"><span class="st-badge" aria-hidden="true">' + esc(it.badge || '') + '</span><div class="st-pillar-h"><b>' + esc(it.title || '') + '</b>' + (it.meta ? '<span class="st-meta">' + esc(it.meta) + '</span>' : '') + '</div></div>' + (lines ? '<ul class="st-lines">' + lines + '</ul>' : '') + '</div>';
+      }
+      return s + '</div>';
+    }
+    if (b.type === 'callout') {
+      return '<div class="st-callout tone-' + stTone(b.tone) + '">' + (b.label ? '<span class="st-callout-k">' + esc(b.label) + '</span>' : '') + '<p>' + esc(b.text || '') + '</p></div>';
+    }
+    if (b.type === 'quote') {
+      return '<blockquote class="st-quote">' + (b.label ? '<span class="st-quote-k">' + esc(b.label) + '</span>' : '') + '<p>' + esc(b.text || '') + '</p></blockquote>';
+    }
+    if (b.type === 'notes') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) s += '<li>' + esc(items[i]) + '</li>';
+      return '<section class="st-block">' + (b.title ? '<h3 class="st-h">' + esc(b.title) + '</h3>' : '') + '<ul class="st-notes">' + s + '</ul></section>';
+    }
+    if (b.type === 'kv') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        s += '<div class="st-kv-row tone-' + stTone(it.tone) + '"><dt>' + esc(it.k || '') + '</dt><dd>' + esc(it.v || '') + '</dd></div>';
+      }
+      return '<section class="st-block">' + (b.title ? '<h3 class="st-h">' + esc(b.title) + '</h3>' : '') + '<dl class="st-kv">' + s + '</dl></section>';
+    }
+    if (b.type === 'steps') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        s += '<li><span class="st-step-n" aria-hidden="true">' + esc(it.n || (i + 1)) + '</span><div><b>' + esc(it.title || '') + '</b>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + (it.kpi ? '<span class="st-kpi">' + esc(it.kpi) + '</span>' : '') + '</div></li>';
+      }
+      return '<section class="st-block">' + (b.title ? '<h3 class="st-h">' + esc(b.title) + '</h3>' : '') + '<ol class="st-steps">' + s + '</ol></section>';
+    }
+    if (b.type === 'scores') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        var sc = Number(it.score) || 0, mx = Number(it.max) || 100, pct = Math.max(0, Math.min(100, Math.round(sc / mx * 100)));
+        s += '<li class="st-score tone-' + stTone(it.tone) + '"><div class="st-score-top"><b>' + esc(it.name || '') + '</b>' + (it.tag ? '<span class="st-tag ' + stTone(it.tagTone) + '">' + esc(it.tag) + '</span>' : '') + '<span class="st-score-num en">' + esc(sc) + '</span></div><div class="st-score-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' + (it.note ? '<p class="st-score-note">' + esc(it.note) + '</p>' : '') + '</li>';
+      }
+      return '<ul class="st-scores">' + s + '</ul>';
+    }
+    if (b.type === 'channels') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        s += '<li class="st-chan tone-' + stTone(it.tone) + '"><div class="st-chan-top"><span class="st-chan-name">' + esc(it.name || '') + '</span>' + (it.rank ? '<span class="st-tag ' + stTone(it.tone) + '">' + esc(it.rank) + '</span>' : '') + (it.rhythm ? '<span class="st-chan-rhythm">' + esc(it.rhythm) + '</span>' : '') + '</div>' + (it.role ? '<p class="st-chan-role">' + esc(it.role) + '</p>' : '') + (it.when ? '<span class="st-chan-when">' + esc(it.when) + '</span>' : '') + (it.note ? '<p class="st-chan-note">' + esc(it.note) + '</p>' : '') + (it.gate ? '<div class="st-chan-gate">' + esc(it.gate) + '</div>' : '') + '</li>';
+      }
+      return '<ul class="st-chans">' + s + '</ul>';
+    }
+    if (b.type === 'log') {
+      items = b.items || [];
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        s += '<li><span class="st-status tone-' + stTone(it.tone) + '">' + esc(it.status || '') + '</span><div><b>' + esc(it.title || '') + '</b>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + '</div></li>';
+      }
+      return '<ul class="st-log">' + s + '</ul>';
+    }
+    return '';
+  }
+
+  function renderStrategy() {
+    var dlg = $('strategyDlg'); if (!dlg) return;
+    var tabs = $('stTabs'), body = $('strategyBody'), em = $('stUpdated');
+    if (strategy.error) {
+      if (tabs) tabs.innerHTML = '';
+      if (body) body.innerHTML = '<div class="st-load"><span>⚠️ ' + esc(strategy.error) + '</span><button type="button" data-st-retry>다시 불러오기</button></div>';
+      return;
+    }
+    if (!strategy.data) {
+      if (tabs) tabs.innerHTML = '';
+      if (body) body.innerHTML = '<div class="st-load"><span class="st-spin" aria-hidden="true"></span><span>전략 보드를 불러오는 중…</span></div>';
+      return;
+    }
+    var d = strategy.data, cs = d.cards, i, ts = '';
+    var cur = strategyCard(strategy.tab) || cs[0];
+    strategy.tab = cur.id;
+    for (i = 0; i < cs.length; i++) {
+      ts += '<button class="st-tab' + (cs[i].id === cur.id ? ' on' : '') + '" type="button" role="tab" data-st-tab="' + esc(cs[i].id) + '" aria-selected="' + (cs[i].id === cur.id ? 'true' : 'false') + '">' + esc(cs[i].tab || cs[i].id) + '</button>';
+    }
+    if (tabs) tabs.innerHTML = ts;
+    if (em) {
+      if (d.updated_label || d.updated) { em.textContent = d.updated_label || d.updated; em.hidden = false; }
+      else em.hidden = true;
+    }
+    var h = '<div class="st-card"><header>' + (cur.kicker ? '<p class="st-kick">' + esc(cur.kicker) + '</p>' : '') + '<h3 class="st-title">' + esc(cur.title || '') + '</h3>' + (cur.lead ? '<p class="st-lead">' + esc(cur.lead) + '</p>' : '') + '</header>';
+    for (i = 0; i < (cur.blocks || []).length; i++) h += stBlock(cur.blocks[i]);
+    h += '</div><p class="st-foot">' + esc(d.source || '') + ' · ' + esc(d.updated || '') + ' 기준 · 회의 뒤 strategy-board.json만 갱신</p>';
+    if (body) body.innerHTML = h;
+  }
+
+  function openStrategy() {
+    var dlg = $('strategyDlg'); if (!dlg) return;
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    renderStrategy();
+    if (!strategy.loading) strategyLoad(true);
+  }
+
+  function strategySetTab(id) {
+    if (!strategyCard(id)) return;
+    strategy.tab = id;
+    lsSet('hub.strategy.tab.v1', id);
+    renderStrategy();
+    var b = $('strategyBody'); if (b) b.scrollTop = 0;
+  }
+
   /* ── 이벤트 ────────────────────────────────────────────────────────── */
   function setPeriod(p) {
     ui.period = p; lsSet(LS.ui, ui);
@@ -3121,6 +3267,23 @@
       }
       if (ev.target.closest('[data-news-copy]')) { copyNewsVotes(); return; }
     });
+
+    /* 🧠 전략·결정 보드 (탑바 🧠 버튼 · strategy-board.json 5탭 · dj14) */
+    document.addEventListener('click', function (ev) {
+      var so = ev.target.closest && ev.target.closest('[data-strategy-open]');
+      if (so) { openStrategy(); return; }
+    });
+    var sdlg = $('strategyDlg');
+    if (sdlg) {
+      var strategyBackdrop = backdropGuard(sdlg);
+      sdlg.addEventListener('click', function (ev) {
+        if (strategyBackdrop(ev)) { sdlg.close(); return; }
+        if (ev.target.closest('[data-strategy-close]')) { sdlg.close(); return; }
+        var tb = ev.target.closest('[data-st-tab]');
+        if (tb) { strategySetTab(tb.getAttribute('data-st-tab')); return; }
+        if (ev.target.closest('[data-st-retry]')) { strategyLoad(true); return; }
+      });
+    }
 
     /* 성경 통독 (말씀 줄 📖 통독 · 읽기/형광펜 2탭 · bible/*.json 지연 로딩 · dj13) */
     var bdlg = $('bibleDlg');

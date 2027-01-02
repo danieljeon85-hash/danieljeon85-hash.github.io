@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "updated": "2027-01-02",
+  "updated_label": "2027-01-02 기준",
+  "source": "AI 회의실 (Claude Sonnet 5.6 × Gemini 3.5 Flash-Lite) · 라이브 앱 6종 전수검수",
+  "cards": [
+    {
+      "id": "big-picture",
+      "tab": "큰그림",
+      "kicker": "5 → 10 → 세분화 → 리빌딩",
+      "title": "큰그림 — 3/31까지 R·G 2개만, 7개 동결",
+      "lead": "10개 후보를 다 만들지 않는다. 남은 14주는 리빌딩 1개(R)와 접목 2개(G)에만 쓴다.",
+      "blocks": [
+        {
+          "type": "pillars",
+          "items": [
+            {
+              "badge": "R",
+              "tone": "coral",
+              "title": "Clipko Biz",
+              "meta": "리빌딩 · 주 120분",
+              "lines": [
+                "1번 시공점 사진 가이드 + 2번 20초 화보를 묶어 첫 화면을 ‘사진 → 20초 샘플’ 전달용으로 재구성",
+                "1/9 시공점 30곳에 직접 전달 — 겸업 확인 후",
+                "샘플은 동의 사진 + 0원 core CLI만"
+              ]
+            },
+            {
+              "badge": "G",
+              "tone": "green",
+              "title": "@bmwminiguide · @abidehour",
+              "meta": "접목 · 주 60분 (각 30분)",
+              "lines": [
+                "@bmwminiguide ← 8번 숨은 버튼 (EP.03 다음 편, 연식·현장 확인 후)",
+                "@abidehour ← 6번 기도 음악 (완성 EP.01 업로드 우선, 월 1편)"
+              ]
+            },
+            {
+              "badge": "C",
+              "tone": "gray",
+              "title": "나머지 7개 동결",
+              "meta": "0분 · 3/31까지",
+              "lines": [
+                "인천 BPS 3번(비공개 메모) · @bmwminiguide 4번(2월 반응 후)",
+                "@softhourfm 5·7번(신규 제작 중단) · /hub/ 9번(개인 작곡 씨앗 녹음만) · @lifehour 10번(1호 공개 유지)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "green",
+          "label": "1/24 게이트",
+          "text": "30곳에 보내 사진 수령 3곳(추정 기준) 이상이면 1·2번 확대, 0곳이면 문구·샘플부터 교체. 취향 주제(5·7번)는 그전까지 새 제작 0분."
+        },
+        {
+          "type": "kv",
+          "title": "주간 시간표 (1/11~24 · 210분)",
+          "items": [
+            { "k": "채널", "v": "Clipko Biz 120분 + @bmwminiguide 30분 + @abidehour 30분 = 180분", "tone": "green" },
+            { "k": "여유", "v": "남는 30분은 샘플 수정·답장", "tone": "gray" }
+          ]
+        },
+        {
+          "type": "notes",
+          "title": "안 할 것",
+          "items": [
+            "새 채널·앱·유료 도구 늘리기 — 3/31까지 10개를 다 만들지 않는다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "tab": "4채널",
+      "kicker": "2027년 1~3월 운영 계획",
+      "title": "4개 채널 — mini 주 2편 · abide 주 1편 · 나머지 재고만",
+      "lead": "제작 시간은 mini와 Clipko·시공점에 먼저 배정한다. softhour·lifehour는 신규 제작 0.",
+      "blocks": [
+        {
+          "type": "channels",
+          "items": [
+            {
+              "name": "@bmwminiguide",
+              "rank": "1순위",
+              "rhythm": "주 2편",
+              "when": "수 19:00 · 금 18:00",
+              "role": "BPS 영업·신뢰 — 클립코·시공점과 시간 우선 배정",
+              "note": "1/6 EP.02 · 1/8 EP.03 예약분 확인 + 댓글 답. 48초 · 4탭 진행바 · 저장 유도 1문장 · 상식 반전 + 숫자 소품화 이식",
+              "gate": "1/15 판정 — EP.01~03 48시간 조회·저장률·평균 시청 비교. EP.02·03 둘 다 650회+면 유지, 아니면 훅 교체. 증량(주 3편)은 1/31에 무결석·저장률 상승·제작시간 여유 확인 때만",
+              "tone": "green"
+            },
+            {
+              "name": "@abidehour",
+              "rank": "2순위",
+              "rhythm": "주 1편",
+              "when": "일요일 (입사 주에도 유지)",
+              "role": "찬양 꿈 담당 — 말씀·찬양 중심",
+              "note": "숫자 반전 공식 제외 (억지 이식 금지)",
+              "tone": "navy"
+            },
+            {
+              "name": "@softhourfm",
+              "rank": "3순위",
+              "rhythm": "신규 제작 0",
+              "when": "기존 재고 예약만",
+              "role": "동면 후보",
+              "note": "캐러셀·AEO 질문형 블로그 중단",
+              "tone": "gray"
+            },
+            {
+              "name": "@lifehour",
+              "rank": "4순위",
+              "rhythm": "신규 제작 0",
+              "when": "기존 재고 예약만",
+              "role": "먼저 버릴 것",
+              "note": "1호 공개는 유지 · 캐러셀·AEO 질문형 블로그 중단",
+              "tone": "gray"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "green",
+          "label": "오늘 첫 행동",
+          "text": "Google 시트에 EP.01~03 판정표 만들기 — 1/15, EP.02·03 각 650회+"
+        },
+        {
+          "type": "notes",
+          "title": "먼저 버릴 것",
+          "items": [
+            "lifehour부터 동면 → softhour도 신규 제작 0 (재고 예약만)",
+            "3채널(abidehour·softhour·lifehour) 캐러셀·AEO 질문형 블로그 중단",
+            "찬양(@abidehour)에 숫자 반전 공식 금지"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "gray",
+          "label": "주의",
+          "text": "EP.01 1,295회+는 표본 1개 — 4채널에 같은 공식을 획일 복사하면 입사 주간에 전부 동사할 수 있다. @abidehour·@softhourfm·@lifehour 성과는 미확인."
+        }
+      ]
+    },
+    {
+      "id": "bps",
+      "tab": "인천 BPS",
+      "kicker": "현황 · 3대 레버",
+      "title": "인천 BPS — 다음 주 면접 유력, 레버 3개는 0원",
+      "lead": "면접엔 가상 고객 1명의 흐름만 보여준다. 회사 승인 전에는 실제 고객정보를 어디에도 넣지 않는다.",
+      "blocks": [
+        {
+          "type": "kv",
+          "title": "현황",
+          "items": [
+            { "k": "면접", "v": "팀장 통화 완료 — 다음 주 면접 유력 · 급여 협상 불필요", "tone": "green" },
+            { "k": "규칙", "v": "승인 전 개인 DB에 실제 고객정보 입력 금지 — 가상 고객만", "tone": "coral" },
+            { "k": "전환", "v": "회사가 고객정보 저장처·겸업 범위를 승인하면 실데이터 입력, 미승인이면 앱은 가상 시연용 · KPI는 회사 시스템에서 집계", "tone": "gray" }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "3대 레버 (0원 · 규정 준수)",
+          "items": [
+            { "n": "1", "title": "24시간 내 재컨택", "desc": "CRM ‘다음 연락일’ 지정 + A4 1장 제안서 발송", "kpi": "후속 연락률 90% (목표·추정) · 방문 예약 수" },
+            { "n": "2", "title": "대차 게이트", "desc": "모든 판매 상담에서 보유차 확인 → 대차 매입 견적 연결", "kpi": "확인률 80% (목표·추정) · 매입 견적 건수" },
+            { "n": "3", "title": "소개·재고 홍보", "desc": "출고 고객 소개 요청 — 회사가 승인한 문안·채널만", "kpi": "승인 후 시작 · 소개·문의 수" }
+          ]
+        },
+        {
+          "type": "quote",
+          "label": "면접 겸업 질문 1문장",
+          "text": "“개인적으로 운영하는 자동차 정보 채널과 직접 만든 업무 보조 도구가 있는데, 겸업·사용 허용 범위를 어디서 확인하면 될까요?”"
+        },
+        {
+          "type": "notes",
+          "title": "면접 전 준비",
+          "items": [
+            "면접엔 가상 고객 1명의 제안서 → 24h 재연락 → 대차 흐름만 보여준다",
+            "승인 전 실데이터 입력 없음 · 개인 채널 조회수는 매출 근거로 쓰지 않음"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "tab": "앱 6종",
+      "kicker": "라이브 앱 전수검수 · 우선순위",
+      "title": "앱 6종 검수 — 송도New P0만 오늘, 나머지는 1/4 이후",
+      "lead": "점수는 실측·파일 근거(모바일 30 · 신선도 25 · 신뢰표기 15 · 경량 15 · 정리 15 · 역할적합 15)로 매긴 검수점.",
+      "blocks": [
+        {
+          "type": "scores",
+          "items": [
+            { "name": "My Desk", "score": 91, "tone": "green", "tag": "동결·유지", "tagTone": "green", "note": "오늘 /hub/ v4.0 — ?v=dj14 전략·결정 보드 추가" },
+            { "name": "Clipko", "score": 87, "tone": "green", "tag": "P1 · 1/9 전", "tagTone": "green", "note": "390 흐름 1회 점검(사진 선택→렌더→저장) · 폴더 통합 금지" },
+            { "name": "송도 운영", "score": 83, "tone": "navy", "tag": "동결·베타", "tagTone": "navy", "note": "20270101-newexec12 · 전부 샘플 · 지점장 베타" },
+            { "name": "인천 BPS", "score": 67, "tone": "coral", "tag": "P1 · 1/4 후", "tagTone": "coral", "note": "자주 쓰는 버튼 44px (32px 미만 탭 타깃 11/18)" },
+            { "name": "BPS 운영", "score": 59, "tone": "coral", "tag": "P1 · 1/4 후", "tagTone": "coral", "note": "결재·예약 버튼 44px(13/18) · 테마·홈 화면 추가 pill → 프로필 메뉴" },
+            { "name": "송도New", "score": 55, "tone": "green", "tag": "P0 배포 완료", "tagTone": "green", "note": "e10ba67 · 12월 만료 트레이드인 조건·금액·시세 비노출 · ‘2027년 1월 조건 · 상담 시 확인’" }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "gray",
+          "label": "의장 결정",
+          "text": "오늘은 송도New 만료 조건만 P0로 고치고, 인천 2앱은 1/4 서면 확정 뒤 손본다."
+        },
+        {
+          "type": "quote",
+          "label": "비판자 Gemini 한 줄",
+          "text": "“입사 코앞에 6앱 대수술을 벌이다간 본업과 1월 스프린트 전부 날린다.”"
+        },
+        {
+          "type": "notes",
+          "title": "안 할 것",
+          "items": [
+            "1/15 전 6앱 전면 개편 · Clipko 폴더 통합 · 색·타이포 통일"
+          ]
+        },
+        {
+          "type": "notes",
+          "title": "다음 배치 (0원)",
+          "items": [
+            "Clipko Biz 390 흐름 1회 점검 (1/9 전)",
+            "인천 BPS · BPS 운영 자주 쓰는 버튼 44px · 상단 pill → 프로필 메뉴 (1/4 서면 후)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "tab": "결정 로그",
+      "kicker": "2027-01-02",
+      "title": "결정 로그 — 오늘 내린 것과 미룬 것",
+      "lead": "확정한 것만 실행하고, 나머지는 날짜와 조건을 붙여 대기시킨다.",
+      "blocks": [
+        {
+          "type": "log",
+          "items": [
+            { "status": "확정", "tone": "green", "title": "AI 회의실 2모델 정착", "desc": "Claude Sonnet 5.6 × Gemini 3.5 Flash-Lite · 5턴 회당 ₩82~125 · Gemini 비판자 무료 티어(HTTP 200) · 폴백 0" },
+            { "status": "대기", "tone": "amber", "title": "BYD 견적 독립앱 — 보류", "desc": "1/4 서면 8개 확인 후 결정. 착수 3조건: BYD 잔류 확정 + 실견적 병목 실측 + 동결 예외 승인. 그전엔 코딩·화면 설계 없음" },
+            { "status": "완료", "tone": "navy", "title": "LinkedIn 이메일 알림 15/15 OFF", "desc": "알림만 끔 — 계정은 삭제하지 않음" },
+            { "status": "완료", "tone": "navy", "title": "인스타 @bmwmini.guide 정리", "desc": "추천 ON 동기화 · 연락처 494개 삭제 완료" }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "coral",
+          "label": "다음 결정일",
+          "text": "1/4(월) 인천 BPS 입사조건 서면 8개 — 겸업·채널·도구 허용 범위 확인 문항 포함."
+        }
+      ]
+    }
+  ]
+}
