@@ -758,3 +758,19 @@ html:has(.news-dlg[open]){overflow:hidden}
   .f-row{height:29px}
   .acc-h{height:28px}
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   v3.6 (2027-01-02 · ?v=dj10) — 유튜브 숏컷 2버튼: 행 = 공개 채널 · 우측 Studio 칩 = YouTube Studio
+   · 좌측 자주 쓰는(f-row) · 아코디언 채널 · 전체 숏컷 시트 (모바일 하단 칩 바에는 넣지 않음)
+   ════════════════════════════════════════════════════════════════════════ */
+.f-item{display:flex;align-items:center;min-width:0}
+.f-item>.f-row{flex:1 1 auto;min-width:0}
+.f-item.has-studio>.f-row{gap:3px;padding:0 0 0 4px}
+.f-item.has-studio .f-lab{font-size:12.5px;letter-spacing:-.02em}
+.yt-studio{flex:none;display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 4px;border:1px solid #D5DDE5;border-radius:999px;background:#FFFFFF;font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1;color:#4E5661;white-space:nowrap;text-decoration:none}
+.yt-studio:hover{color:#1D3152;border-color:#AEBDCC;background:#F1F5F9}
+.yt-studio:active{filter:brightness(.97)}
+.yt-studio:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.f-item>.yt-studio{margin:0}
+.sheet-list li.has-studio{grid-template-columns:minmax(0,1fr) auto 36px 60px;column-gap:4px}
+.sheet-list li.has-studio .yt-studio{height:22px;margin-right:2px}

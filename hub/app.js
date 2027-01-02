@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3.5 · 2027-01-02 — + 📰 오늘의 신문(morning-news.json · 1면 업무 · 2면 취향 & 결재) · 숏컷 이름 수정(hub.shortcutLabels.v1) · 주간 스트립 토 #124E3B·일/공휴일 #D9411E · v3.4: 집중·휴식 · 찬양 콘티 시트 · v3.3: 숏컷 A안 · 주간 스트립 A안 · 오늘의 말씀 · 코랄 경보 전용)
+   DaniL.J · 단 12:3 — app.js  (v3.6 · 2027-01-02 — + 유튜브 숏컷 2버튼: 행 = 공개 채널 · Studio 칩 = YouTube Studio(studioUrl) · v3.5: 📰 오늘의 신문 · 숏컷 이름 수정(hub.shortcutLabels.v1) · 주간 스트립 3색 · v3.4: 집중·휴식 · 찬양 콘티 시트 · v3.3: 숏컷 A안)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -69,6 +69,20 @@
     if (el.parentNode !== host) host.appendChild(el);
     el.textContent = msg; el.classList.add('on');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2400);
+  }
+
+  /* 모달 백드롭 닫기 가드 — 입력칸·모달 안에서 누른 채 바깥(백드롭)으로 끌어 놓아도 닫히지 않게
+     pointerdown 이 백드롭에서 시작해 pointerup 도 백드롭에서 끝난 클릭만 "바깥 클릭"으로 인정한다. */
+  function backdropGuard(host, backdropSel) {
+    var isBd = function (t) { return backdropSel ? !!(t && t.closest && t.closest(backdropSel)) : (t === host); };
+    var downOnBackdrop = false;
+    host.addEventListener('pointerdown', function (ev) { downOnBackdrop = isBd(ev.target); });
+    host.addEventListener('pointerup', function (ev) { if (!downOnBackdrop || !isBd(ev.target)) downOnBackdrop = false; });
+    return function (ev) {
+      var close = downOnBackdrop && isBd(ev.target);
+      downOnBackdrop = false;
+      return close;
+    };
   }
 
   /* ── 날짜 (모두 Asia/Seoul 기준 · YYYY-MM-DD 문자열) ────────────────── */
@@ -1043,6 +1057,7 @@
   function rowToShortcut(r) {
     return {
       id: String(r.id), label: String(r.label || ''), group: r.grp || 'work', href: String(r.href || ''),
+      studioUrl: String(r.studio_url || ''),
       icon: r.icon || '·', pinned: !!r.pinned, order: Number(r.sort_order || 100), badge: r.badge || null
     };
   }
@@ -1130,11 +1145,20 @@
       '<span class="chip-face"><span class="chip-ic">' + iconHtml(s) + '</span><span class="chip-label">' + esc(lab) + '</span>' + dot + '</span></a>';
   }
 
+  /* 유튜브 숏컷 보조 버튼 — 행(공개 채널)과 별개로 YouTube Studio 1탭 (우측 컴팩트 pill · stopPropagation) */
+  function studioChipHtml(s) {
+    if (!s || !s.studioUrl) return '';
+    var lab = shortLabel(s);
+    return '<a class="yt-studio" href="' + esc(s.studioUrl) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="' + esc(lab) + ' YouTube Studio 열기" title="YouTube Studio">Studio</a>';
+  }
+
   function rowHtml(s, withDot) {
     var dot = withDot ? '<b class="f-dot" aria-hidden="true"></b>' : '';
     var lab = shortLabel(s);
-    return '<a class="f-row" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(lab) + ', 새 탭에서 열림">' +
+    var row = '<a class="f-row" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(lab) + ', 새 탭에서 열림">' +
       '<span class="f-ic">' + iconHtml(s) + '</span><span class="f-lab">' + esc(lab) + '</span>' + dot + '</a>';
+    if (!s || !s.studioUrl) return row;
+    return '<div class="f-item has-studio">' + row + studioChipHtml(s) + '</div>';
   }
 
   function accItems(group) {
@@ -1199,7 +1223,7 @@
           '<button type="submit" data-rename-save>저장</button>' +
           '<button type="button" data-rename-cancel>취소</button></form></li>';
       }
-      return '<li>' + chipHtml(s, s.badge === 'blog' && blogDue(t)) +
+      return '<li' + (s.studioUrl ? ' class="has-studio"' : '') + '>' + chipHtml(s, s.badge === 'blog' && blogDue(t)) + studioChipHtml(s) +
         '<button type="button" class="' + (isCustomLabel(s) ? 'is-custom' : '') + '" data-rename="' + esc(s.id) + '" aria-label="' + esc(lab) + ' 이름 수정" title="이름 수정">' + ICON_PENCIL + '</button>' +
         '<button type="button" data-pin="' + esc(s.id) + '" aria-pressed="' + (isPin ? 'true' : 'false') + '" aria-label="' + esc(lab) + (isPin ? ' 고정 해제' : ' 고정') + '">' + (isPin ? '고정됨' : '고정') + '</button></li>';
     }).join('');
@@ -2308,8 +2332,9 @@
     });
 
     /* 숏컷 시트 */
+    var dockBackdrop = backdropGuard($('dockSheet'));
     $('dockSheet').addEventListener('click', function (ev) {
-      if (ev.target === $('dockSheet')) { $('dockSheet').close(); return; }
+      if (dockBackdrop(ev)) { $('dockSheet').close(); return; }
       if (ev.target.closest('[data-sheet-close]')) { $('dockSheet').close(); return; }
       var g = ev.target.closest('[data-sheet-group]'); if (g) { dock.renaming = null; dock.sheetGroup = g.getAttribute('data-sheet-group'); renderSheetDock(); return; }
       var rn = ev.target.closest('[data-rename]'); if (rn) { dock.renaming = rn.getAttribute('data-rename'); renderSheetDock(); return; }
@@ -2334,8 +2359,9 @@
 
     /* 회사 보고 모달 (문구 · 이미지 복사/저장/공유) */
     var rdlg = $('reportDlg');
+    var rdBackdrop = backdropGuard(rdlg);
     rdlg.addEventListener('click', function (ev) {
-      if (ev.target === rdlg) { rdlg.close(); return; }
+      if (rdBackdrop(ev)) { rdlg.close(); return; }
       if (ev.target.closest('[data-report-close]')) { rdlg.close(); return; }
       if (ev.target.closest('#rdCopy')) { actReportCopyText(); return; }
       if (ev.target.closest('#rdImgCopy')) { actReportCopyImage(); return; }
@@ -2363,8 +2389,9 @@
     /* AI 드로어 */
     $('aiOpen').addEventListener('click', openAiDrawer);
     $('aiBtnMobile').addEventListener('click', openAiDrawer);
+    var aiBackdrop = backdropGuard($('aiDrawer'));
     $('aiDrawer').addEventListener('click', function (ev) {
-      if (ev.target === $('aiDrawer')) { $('aiDrawer').close(); return; }
+      if (aiBackdrop(ev)) { $('aiDrawer').close(); return; }
       if (ev.target.closest('[data-ai-close]')) { $('aiDrawer').close(); return; }
     });
     $('aiQ').addEventListener('input', function () { ai.q = this.value; saveAi(); });
@@ -2397,8 +2424,9 @@
       if (at) { renderAudio(at.getAttribute('data-audio-tab')); return; }
     });
     var adlg = $('audioDlg');
+    var audioBackdrop = backdropGuard(adlg);
     if (adlg) adlg.addEventListener('click', function (ev) {
-      if (ev.target === adlg) { adlg.close(); return; }
+      if (audioBackdrop(ev)) { adlg.close(); return; }
       if (ev.target.closest('[data-audio-close]')) { adlg.close(); return; }
     });
 
@@ -2408,8 +2436,9 @@
       if (no) { openNews(); return; }
     });
     var ndlg = $('newsDlg');
+    var newsBackdrop = backdropGuard(ndlg);
     if (ndlg) ndlg.addEventListener('click', function (ev) {
-      if (ev.target === ndlg) { ndlg.close(); return; }
+      if (newsBackdrop(ev)) { ndlg.close(); return; }
       if (ev.target.closest('[data-news-close]')) { ndlg.close(); return; }
       var tab = ev.target.closest('[data-news-tab]');
       if (tab) { news.tab = tab.getAttribute('data-news-tab'); renderNews(); return; }
@@ -2428,7 +2457,9 @@
 
     /* 동기화 시트 */
     $('syncBtn').addEventListener('click', openSheet);
+    var sheetBackdrop = backdropGuard($('sheet'), '.sheet-bg');
     $('sheet').addEventListener('click', function (ev) {
+      if (ev.target.closest('.sheet-bg')) { if (sheetBackdrop(ev)) closeSheet(); return; }
       if (ev.target.closest('[data-close]')) { closeSheet(); return; }
       var t = ev.target.closest('#syncNow, #signOut'); if (!t) return;
       if (t.id === 'syncNow') { setSheetMsg('동기화 중…', ''); fullSync().then(function () { renderSheet(); }); }
