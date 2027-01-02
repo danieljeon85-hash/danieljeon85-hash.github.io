@@ -1,33 +1,33 @@
 {
- "version": 2,
+ "version": 3,
  "updated_at": "2027-01-02",
- "note": "원클릭 업무 숏컷(공개) — 회사 내부 링크 4개는 로그인 뒤 Supabase hub_shortcuts(소유자 RLS)에서만 불러옵니다. 편집은 이 파일 한 줄 추가 · 기본 고정은 pinned, 순서는 order · 아이콘은 ikey(18px 브랜드 심볼). 개인 핀은 브라우저 hub.pins.v1. 유튜브 5개는 href=공개 채널 · studioUrl=YouTube Studio.",
+ "note": "원클릭 업무 숏컷(공개) — 회사 내부 링크 4개는 로그인 뒤 Supabase hub_shortcuts(소유자 RLS)에서만 불러옵니다. 편집은 이 파일 한 줄 추가 · 기본 고정 6개는 app.js DEFAULT_PINS(blog-write·yt-bmw·ig-bmw·bps-desk·clipko·yt-abide 순서)이고 pinned 는 그 폴백 · 순서는 order · 아이콘은 ikey(18px 브랜드 심볼). 기본 이름(label)은 2027-01-02 사용자 확정: Naver Blog / BMW.MINI / BMW.MINI / 인천 BPS / Clipko / abidehour(asmr) / softhour / lifehour / Danilj.studio / softhourfm / lifehour.mag. 바꾼 이름·고정 순서는 로그인 시 Supabase hub_prefs(소유자 RLS)로 PC·아이패드·아이폰에 동기화되고, 비로그인·오프라인에선 브라우저 hub.pins.v1·hub.shortcutLabels.v1. 유튜브 5개는 href=공개 채널 · studioUrl=YouTube Studio.",
  "shortcuts": [
   {
    "id": "blog-write",
-   "label": "블로그 글쓰기",
+   "label": "Naver Blog",
    "group": "channel",
    "href": "https://m.blog.naver.com/PostWriteForm.naver?blogId=danieljeon-",
    "icon": "N",
    "ikey": "blog",
    "pinned": true,
-   "order": 30,
+   "order": 10,
    "badge": "blog"
   },
   {
    "id": "yt-bmw",
-   "label": "YT @bmwminiguide",
+   "label": "BMW.MINI",
    "group": "channel",
    "href": "https://www.youtube.com/@bmwminiguide",
    "studioUrl": "https://studio.youtube.com/channel/UCGPyj3GkCXX0FtLnPBxzfQw/",
    "icon": "Y",
    "ikey": "yt",
    "pinned": true,
-   "order": 60
+   "order": 20
   },
   {
    "id": "yt-softhour",
-   "label": "YT @softhourfm",
+   "label": "softhour",
    "group": "channel",
    "href": "https://www.youtube.com/@softhourfm",
    "studioUrl": "https://studio.youtube.com/channel/UCMPRt2WA-8WA9cAkIl3hWKg/",
@@ -38,18 +38,18 @@
   },
   {
    "id": "yt-abide",
-   "label": "YT @abidehour",
+   "label": "abidehour(asmr)",
    "group": "channel",
    "href": "https://www.youtube.com/@abidehour",
    "studioUrl": "https://studio.youtube.com/channel/UCJP7cl36jSDegWBO1Pjxypg/",
    "icon": "Y",
    "ikey": "yt",
-   "pinned": false,
-   "order": 80
+   "pinned": true,
+   "order": 60
   },
   {
    "id": "yt-lifehour",
-   "label": "YT @lifehour",
+   "label": "lifehour",
    "group": "channel",
    "href": "https://www.youtube.com/@lifehour",
    "studioUrl": "https://studio.youtube.com/channel/UCHS0K9p6QLgcSnlfvo2_CUw/",
@@ -60,7 +60,7 @@
   },
   {
    "id": "yt-danilj",
-   "label": "YT @danilj.studio",
+   "label": "Danilj.studio",
    "group": "channel",
    "href": "https://www.youtube.com/@danilj.studio",
    "studioUrl": "https://studio.youtube.com/channel/UCx6R64xvt0p8L1t-ERVQChg/",
@@ -71,17 +71,17 @@
   },
   {
    "id": "ig-bmw",
-   "label": "IG @bmwmini.guide",
+   "label": "BMW.MINI",
    "group": "channel",
    "href": "https://www.instagram.com/bmwmini.guide/",
    "icon": "I",
    "ikey": "ig",
    "pinned": true,
-   "order": 110
+   "order": 30
   },
   {
    "id": "ig-softhour",
-   "label": "IG @softhourfm",
+   "label": "softhourfm",
    "group": "channel",
    "href": "https://www.instagram.com/softhourfm/",
    "icon": "I",
@@ -91,7 +91,7 @@
   },
   {
    "id": "ig-lifehour",
-   "label": "IG @lifehour.mag",
+   "label": "lifehour.mag",
    "group": "channel",
    "href": "https://www.instagram.com/lifehour.mag/",
    "icon": "I",
@@ -101,13 +101,13 @@
   },
   {
    "id": "bps-desk",
-   "label": "인천 BPS 데스크",
+   "label": "인천 BPS",
    "group": "bps",
    "href": "../bps-tools/",
    "icon": "D",
    "ikey": "bps",
-   "pinned": false,
-   "order": 150
+   "pinned": true,
+   "order": 40
   },
   {
    "id": "bps-exec",
@@ -206,8 +206,8 @@
    "href": "https://danieljeon85-hash.github.io/clipko-biz/",
    "icon": "C",
    "ikey": "clipko",
-   "pinned": false,
-   "order": 245
+   "pinned": true,
+   "order": 50
   },
   {
    "id": "objist",

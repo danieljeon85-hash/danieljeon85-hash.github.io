@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v4.1 · 2027-01-02 — + 📰 오늘의 신문 2면 결재 Supabase 1탭 자동 저장(hub_news_votes · ✓ 자동 저장됨 · ?v=dj15) · v4.0: 🧠 전략·결정 보드(strategy-board.json 5탭 · 탑바 1버튼 · ?v=dj14) · v3.9: 📖 성경 통독(개역한글 1961 · bible/*.json 지연 로딩 · 책갈피·읽음·3색 형광펜) · v3.8: 상단 말씀 에디토리얼 · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
+   DaniL.J · 단 12:3 — app.js  (v4.3 · 2027-01-02 — + 🔄 숏컷 기본값(이름 11 · 고정 6 순서) 코드 고정 + 개인 설정 Supabase 동기화(hub_prefs · PC·아이패드·아이폰 · ?v=dj17) · v4.1: 📰 오늘의 신문 2면 결재 Supabase 1탭 자동 저장(hub_news_votes · ✓ 자동 저장됨 · ?v=dj15) · v4.0: 🧠 전략·결정 보드(strategy-board.json 5탭 · 탑바 1버튼 · ?v=dj14) · v3.9: 📖 성경 통독(개역한글 1961 · bible/*.json 지연 로딩 · 책갈피·읽음·3색 형광펜) · v3.8: 상단 말씀 에디토리얼 · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
-     hub_proposals · hub_public_summary · hub_shortcuts · hub_news_votes (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
+     hub_proposals · hub_public_summary · hub_shortcuts · hub_news_votes · hub_prefs (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
    · 브라우저에는 anon 공개 키만 사용 (service_role · ANTHROPIC_API_KEY 없음)
    · 고객 실명·전화번호·계약 금액·개인 잔고는 어디에도 저장하지 않습니다.
    ════════════════════════════════════════════════════════════════════════ */
@@ -18,13 +18,14 @@
     shortcuts: './shortcuts.json',
     shortcutsRest: '/rest/v1/hub_shortcuts?select=*&order=sort_order.asc',
     newsVotesRest: '/rest/v1/hub_news_votes',
+    prefsRest: '/rest/v1/hub_prefs',
     sqlFile: './001_hub_tables_rls.sql'
   };
 
   var LS = {
     session: 'hub.session.v1', ai: 'hub.ai.v1', ui: 'hub.ui.v1', dirty: 'hub.dirty.v1', email: 'hub.email.v1',
     cache: 'hub.cache.v1', pins: 'hub.pins.v1', dockGroup: 'hub.dock.group', dockOpen: 'hub.dock.open',
-    report: 'hub.report.v1', labels: 'hub.shortcutLabels.v1', newsVotes: 'hub.news.votes.v1',
+    report: 'hub.report.v1', labels: 'hub.shortcutLabels.v1', newsVotes: 'hub.news.votes.v1', prefsPending: 'hub.prefs.pending.v1',
     bibleBookmark: 'hub.bible.bookmark.v1', bibleRead: 'hub.bible.read.v1', bibleHighlights: 'hub.bible.highlights.v1', bibleFont: 'hub.bible.font.v1'
   };
 
@@ -54,6 +55,9 @@
   var sync = { state: 'signedout', error: '', lastSync: null, busy: false };
   var syncTimer = null, toastTimer = null, clockTimer = null;
   var sheetMsg = { text: '', cls: '' };
+  /* 숏컷 개인 설정(hub_prefs) 동기화 상태 — pending 은 이 기기에 바꿔 두고 아직 서버에 못 올린 키 */
+  var prefsState = { fetching: false, mode: 'local' };
+  var prefsPending = {};
 
   /* ── 작은 도구 ─────────────────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
@@ -471,6 +475,7 @@
     paintAll();
     loadShortcuts();
     loadNews();
+    prefsFetch();
     fullSync().then(function (ok) {
       if (freshLogin && ok) toast('로그인 완료 — ' + (session.email || '') + ' 동기화됐어요');
       else if (!ok && sync.state === 'synced') paintAll();
@@ -1004,8 +1009,8 @@
     { id: 'channel', label: '채널' }, { id: 'bps', label: 'BPS' },
     { id: 'tools', label: '도구·사업' }, { id: 'work', label: '보관' }
   ];
-  /* 1/2~1/9 NOW 기본 핀 — 저장된 hub.pins.v1 이 있으면 그 값을 우선 사용한다 */
-  var DEFAULT_PINS = ['blog-write', 'yt-bmw', 'ig-bmw', 'byd-crm', 'groupware', 'songdo-shift'];
+  /* 기본 고정 6 · 순서 (2027-01-02 사용자 확정 · 새 기기·로그아웃에서도 이 순서) — 저장된 hub.pins.v1 · 서버 hub_prefs 값이 있으면 그 값을 우선 사용한다 */
+  var DEFAULT_PINS = ['blog-write', 'yt-bmw', 'ig-bmw', 'bps-desk', 'clipko', 'yt-abide'];
   var ICON_UID = 0;
   var ICONS = {
     bydcrm: '<rect width="18" height="18" rx="5" fill="#0A1628"/><circle cx="9" cy="6.6" r="2.35" fill="none" stroke="#fff" stroke-width="1.45"/><path d="M4.7 14.2c0-2.55 1.9-4.05 4.3-4.05s4.3 1.5 4.3 4.05" fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round"/>',
@@ -1107,8 +1112,12 @@
     });
   }
 
-  /* ── 숏컷 이름 커스텀 (hub.shortcutLabels.v1 · 이 기기 localStorage 전용 · shortcuts.json 무변경) ── */
-  var SHORTCUT_LABEL_DEFAULT = { 'bps-desk': '인천 BPS' };
+  /* ── 숏컷 이름 커스텀 (hub.shortcutLabels.v1 · 기기 캐시 + 로그인 시 Supabase hub_prefs 와 동기화 · shortcuts.json 의 기본 이름도 동일) ── */
+  var SHORTCUT_LABEL_DEFAULT = {
+    'blog-write': 'Naver Blog', 'yt-bmw': 'BMW.MINI', 'ig-bmw': 'BMW.MINI', 'bps-desk': '인천 BPS',
+    'clipko': 'Clipko', 'yt-abide': 'abidehour(asmr)', 'yt-softhour': 'softhour', 'yt-lifehour': 'lifehour',
+    'yt-danilj': 'Danilj.studio', 'ig-softhour': 'softhourfm', 'ig-lifehour': 'lifehour.mag'
+  };
   var ICON_PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
   function shortcutLabels() {
     var o = lsGet(LS.labels, null);
@@ -1137,7 +1146,105 @@
     if (!raw || raw === base) delete all[id]; else all[id] = raw;
     lsSet(LS.labels, Object.keys(all).length ? all : null);
     dock.labels = all;
+    prefsPush('shortcutLabels');
     return (raw && raw !== base) ? raw : '';
+  }
+
+  /* ── 숏컷 개인 설정 Supabase 동기화 (v4.3 · dj17 · public.hub_prefs · 소유자 RLS) ──
+     · 'pins' ↔ hub.pins.v1 (고정 6 · 순서) / 'shortcutLabels' ↔ hub.shortcutLabels.v1 (바꾼 이름만)
+     · 로그인하면 불러와 이 기기 캐시 위에 덮어쓰고(서버 우선), 바꾸는 즉시 로컬 저장 → 서버 upsert.
+     · 비로그인·오프라인·실패는 이 기기 저장으로 조용히 폴백하고 pending 을 기억해 두었다가 다음에 올립니다. */
+  var PREF_KEYS = ['pins', 'shortcutLabels'];
+  function prefCleanPins(v) {
+    if (!Array.isArray(v)) return null;
+    var out = [], seen = {};
+    v.forEach(function (id) {
+      id = String(id == null ? '' : id);
+      if (id && !seen[id] && out.length < 6) { seen[id] = true; out.push(id); }
+    });
+    return out.length ? out : null;
+  }
+  function prefCleanLabels(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    var out = {};
+    Object.keys(v).forEach(function (k) {
+      var s = v[k];
+      if (typeof s === 'string' && s.trim()) out[k] = s.trim().replace(/\s+/g, ' ').slice(0, 24);
+    });
+    return out;
+  }
+  function prefLocalValue(key) {
+    if (key === 'pins') {
+      var p = Array.isArray(dock.pinIds) ? dock.pinIds : lsGet(LS.pins, null);
+      return prefCleanPins(p) || DEFAULT_PINS.slice();
+    }
+    if (key === 'shortcutLabels') {
+      var all = shortcutLabels(), out = {};
+      Object.keys(all).forEach(function (id) {
+        var s = dock.all.filter(function (x) { return x.id === id; })[0];
+        if (s && all[id] === shortcutBaseLabel(s)) return; /* 기본 이름과 같으면 저장하지 않음 */
+        out[id] = all[id];
+      });
+      return out;
+    }
+    return null;
+  }
+  function prefsApply(key, value) {
+    if (key === 'pins') {
+      var pins = prefCleanPins(value); if (!pins) return false;
+      dock.pinIds = pins;
+      lsSet(LS.pins, pins);
+      return true;
+    }
+    if (key === 'shortcutLabels') {
+      var labels = prefCleanLabels(value); if (!labels) return false;
+      lsSet(LS.labels, Object.keys(labels).length ? labels : null);
+      dock.labels = labels;
+      return true;
+    }
+    return false;
+  }
+  function prefsMarkPending() { lsSet(LS.prefsPending, Object.keys(prefsPending).length ? prefsPending : null); }
+  function prefsFetch() {
+    if (!isLoggedIn()) { prefsState.mode = 'local'; return Promise.resolve(false); }
+    if (prefsState.fetching) return Promise.resolve(false);
+    prefsState.fetching = true;
+    return api(CFG.prefsRest + '?select=pref_key,value,updated_at')
+      .then(function (rows) {
+        prefsState.fetching = false;
+        prefsState.mode = 'cloud';
+        var changed = false;
+        (Array.isArray(rows) ? rows : []).forEach(function (r) {
+          if (!r || PREF_KEYS.indexOf(r.pref_key) < 0) return;
+          if (prefsPending[r.pref_key]) return; /* 이 기기에 아직 안 올라간 변경이 우선 */
+          if (prefsApply(r.pref_key, r.value)) changed = true;
+        });
+        if (changed && dock.all.length) {
+          renderDock();
+          if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
+        }
+        prefsFlush();
+        return true;
+      })
+      .catch(function () { prefsState.fetching = false; prefsState.mode = 'local'; return false; });
+  }
+  function prefsPush(key) {
+    if (PREF_KEYS.indexOf(key) < 0) return Promise.resolve(false);
+    prefsPending[key] = true; prefsMarkPending();
+    if (!isLoggedIn()) { prefsState.mode = 'local'; return Promise.resolve(false); }
+    return api(CFG.prefsRest + '?on_conflict=pref_key', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: { pref_key: key, value: prefLocalValue(key) }
+    }).then(function () {
+      delete prefsPending[key]; prefsMarkPending();
+      prefsState.mode = 'cloud';
+      return true;
+    }).catch(function () { prefsState.mode = 'local'; return false; });
+  }
+  function prefsFlush() {
+    if (!isLoggedIn()) return;
+    PREF_KEYS.forEach(function (key) { if (prefsPending[key]) prefsPush(key); });
   }
 
   function chipHtml(s, withDot) {
@@ -1252,6 +1359,7 @@
     }
     dock.pinIds = pins;
     lsSet(LS.pins, pins);
+    prefsPush('pins');
     renderDock();
     if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
   }
@@ -1279,6 +1387,7 @@
     ids.splice(toIndex, 0, id);
     dock.pinIds = ids.slice(0, 6);
     lsSet(LS.pins, dock.pinIds);
+    prefsPush('pins');
     renderDock();
     return true;
   }
@@ -3432,8 +3541,8 @@
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && isLoggedIn()) fullSync(); });
-    window.addEventListener('online', function () { if (isLoggedIn()) { fullSync(); newsFlushPending(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && isLoggedIn()) { fullSync(); prefsFetch(); } });
+    window.addEventListener('online', function () { if (isLoggedIn()) { fullSync(); newsFlushPending(); prefsFetch(); } });
   }
 
   /* ── 시작 ──────────────────────────────────────────────────────────── */
@@ -3449,6 +3558,7 @@
       ai.answers = Object.assign({ chatgpt: '', perplexity: '', gemini: '', claude: '' }, savedAi.answers || {});
     }
     var d0 = lsGet(LS.dirty, null); if (d0) dirty = { done: d0.done || {}, prop: d0.prop || {} };
+    var pp0 = lsGet(LS.prefsPending, null); if (pp0 && typeof pp0 === 'object' && !Array.isArray(pp0)) prefsPending = pp0;
     report = loadReport();
     dock.labels = shortcutLabels();
 
