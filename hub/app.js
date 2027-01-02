@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3.7 · 2027-01-02 — + 좌측 숏컷 드래그 순서 변경(hub.pins.v1 · 포인터 드래그 · 드롭 바 · ↑↓ 키 · 모바일 칩 바 동기화) · 아이콘 20×20 1자 정렬 · v3.6: 유튜브 숏컷 2버튼: 행 = 공개 채널 · Studio 칩 = YouTube Studio(studioUrl) · v3.5: 📰 오늘의 신문 · 숏컷 이름 수정(hub.shortcutLabels.v1) · 주간 스트립 3색 · v3.4: 집중·휴식 · 찬양 콘티 시트 · v3.3: 숏컷 A안)
+   DaniL.J · 단 12:3 — app.js  (v3.9 · 2027-01-02 — + 📖 성경 통독(개역한글 1961 · 66권 1,189장 · bible/*.json 지연 로딩 · 책갈피 hub.bible.bookmark.v1 · 읽음 hub.bible.read.v1 · 3색 형광펜 hub.bible.highlights.v1 · 찬양 소재 복사) · v3.8: 상단 말씀 에디토리얼(?v=dj12) · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · 아이콘 20×20 1자 정렬 · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -23,7 +23,8 @@
   var LS = {
     session: 'hub.session.v1', ai: 'hub.ai.v1', ui: 'hub.ui.v1', dirty: 'hub.dirty.v1', email: 'hub.email.v1',
     cache: 'hub.cache.v1', pins: 'hub.pins.v1', dockGroup: 'hub.dock.group', dockOpen: 'hub.dock.open',
-    report: 'hub.report.v1', labels: 'hub.shortcutLabels.v1', newsVotes: 'hub.news.votes.v1'
+    report: 'hub.report.v1', labels: 'hub.shortcutLabels.v1', newsVotes: 'hub.news.votes.v1',
+    bibleBookmark: 'hub.bible.bookmark.v1', bibleRead: 'hub.bible.read.v1', bibleHighlights: 'hub.bible.highlights.v1', bibleFont: 'hub.bible.font.v1'
   };
 
   var DOMAIN_LABEL = { work: '업무', content: '콘텐츠', project: '프로젝트', life: '생활' };
@@ -2220,6 +2221,542 @@
     });
   }
 
+  /* ── 📖 성경 통독 (개역한글 1961 · 66권 1,189장 · bible/*.json 지연 로딩 · dj13) ──
+     · 책갈피 hub.bible.bookmark.v1 = { book, chapter, verse, scrollY, at }
+     · 읽음   hub.bible.read.v1     = { "1:1": true, ... }  (전체 1,189장)
+     · 형광펜 hub.bible.highlights.v1 = [{ id, book, bookName, chapter, verse, text, color, savedAt }]
+     · 글자 크기 hub.bible.font.v1 = 16 (13~24px) */
+  var BB_FS_MIN = 13, BB_FS_MAX = 24, BB_FS_DEF = 16;
+  var BB_COLORS = { green: '그린', coral: '코랄', amber: '앰버' };
+  var bible = {
+    idx: null, idxPromise: null, idxError: '',
+    books: {}, loading: {}, loadSeq: 0,
+    tab: 'read', book: 1, chapter: 1, chapterData: null,
+    activeVerse: 0, filter: 'all', font: BB_FS_DEF,
+    err: '', scrollTimer: 0
+  };
+
+  function bibleIndex() {
+    if (bible.idx) return Promise.resolve(bible.idx);
+    if (bible.idxPromise) return bible.idxPromise;
+    bible.idxError = '';
+    bible.idxPromise = fetch('./bible/index.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { bible.idx = d; bible.idxPromise = null; return d; })
+      .catch(function (e) { bible.idxPromise = null; bible.idxError = '성경 목록을 불러오지 못했어요'; throw e; });
+    return bible.idxPromise;
+  }
+
+  function bibleMeta(id) {
+    var idx = bible.idx; if (!idx) return null;
+    for (var i = 0; i < idx.books.length; i++) if (idx.books[i].id === id) return idx.books[i];
+    return null;
+  }
+
+  function bibleBook(id) {
+    if (bible.books[id]) return Promise.resolve(bible.books[id]);
+    if (bible.loading[id]) return bible.loading[id];
+    return bibleIndex().then(function (idx) {
+      var meta = null;
+      for (var i = 0; i < idx.books.length; i++) if (idx.books[i].id === id) meta = idx.books[i];
+      if (!meta) throw new Error('book ' + id);
+      if (!bible.loading[id]) {
+        bible.loading[id] = fetch('./bible/' + meta.file)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (d) { bible.books[id] = d; delete bible.loading[id]; return d; })
+          .catch(function (e) { delete bible.loading[id]; throw e; });
+      }
+      return bible.loading[id];
+    });
+  }
+
+  /* 책갈피 */
+  function bibleMarkGet() {
+    var m = lsGet(LS.bibleBookmark, null);
+    if (!m || typeof m.book !== 'number' || typeof m.chapter !== 'number') return null;
+    if (!isFinite(m.book) || !isFinite(m.chapter)) return null;
+    return {
+      book: Math.round(m.book), chapter: Math.round(m.chapter),
+      verse: Math.round(Number(m.verse) || 0), scrollY: Math.max(0, Number(m.scrollY) || 0), at: m.at || ''
+    };
+  }
+  function bibleMarkSet(bookId, chapter, verse, scrollY) {
+    lsSet(LS.bibleBookmark, {
+      book: bookId, chapter: chapter, verse: verse || 0,
+      scrollY: Math.max(0, Math.round(scrollY || 0)), at: new Date().toISOString()
+    });
+  }
+  function bibleOnScroll() {
+    if (bible.tab !== 'read' || !bible.chapterData) return;
+    if (bible.scrollTimer) clearTimeout(bible.scrollTimer);
+    bible.scrollTimer = setTimeout(bibleSyncBookmarkFromScroll, 160);
+  }
+  function bibleSyncBookmarkFromScroll() {
+    bible.scrollTimer = 0;
+    if (bible.tab !== 'read' || !bible.chapterData) return;
+    var body = $('bibleBody'); if (!body) return;
+    var top = body.getBoundingClientRect().top + 88; /* 스티키 도구 아래 첫 구절 */
+    var vs = body.querySelectorAll('.bb-v');
+    var v = 0;
+    for (var i = 0; i < vs.length; i++) {
+      var r = vs[i].getBoundingClientRect();
+      if (r.bottom > top) { v = Number(vs[i].getAttribute('data-v')); break; }
+    }
+    if (!v && vs.length) v = Number(vs[vs.length - 1].getAttribute('data-v'));
+    var last = bibleMarkGet();
+    if (last && last.book === bible.book && last.chapter === bible.chapter && last.verse === v && Math.abs(last.scrollY - body.scrollTop) < 2) return;
+    bibleMarkSet(bible.book, bible.chapter, v, body.scrollTop);
+  }
+
+  /* 읽음 진행률 (1,189장) */
+  function bibleReadMap() {
+    var m = lsGet(LS.bibleRead, null);
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return {};
+    return m;
+  }
+  function bibleReadKey(b, c) { return b + ':' + c; }
+  function bibleReadCount(map) {
+    var n = 0; for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k) && map[k]) n++;
+    return n;
+  }
+
+  /* 3색 형광펜 */
+  function bibleHlAll() { var a = lsGet(LS.bibleHighlights, null); return Array.isArray(a) ? a : []; }
+  function bibleHlById(id) {
+    var a = bibleHlAll();
+    for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+    return null;
+  }
+  function bibleHlMap() {
+    var a = bibleHlAll(), m = {};
+    for (var i = 0; i < a.length; i++) if (a[i] && a[i].id) m[a[i].id] = a[i];
+    return m;
+  }
+  function bibleHlSave(a) { lsSet(LS.bibleHighlights, a); paintBibleTabCount(); }
+  function paintBibleTabCount() {
+    var el = $('bbMarkCount'); if (!el) return;
+    var n = bibleHlAll().length;
+    el.textContent = n ? String(n) : '';
+    el.hidden = !n;
+  }
+  function bibleHlSorted() {
+    var a = bibleHlAll();
+    return a.slice().sort(function (x, y) {
+      var tx = Date.parse(x.savedAt) || 0, ty = Date.parse(y.savedAt) || 0;
+      if (ty !== tx) return ty - tx;
+      return x.id < y.id ? 1 : x.id > y.id ? -1 : 0;
+    });
+  }
+  function bibleFiltered() {
+    var a = bibleHlSorted();
+    if (bible.filter === 'all') return a;
+    return a.filter(function (h) { return h.color === bible.filter; });
+  }
+  function bibleSavedLabel(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    var p = kstDate(d).split('-');
+    return (+p[0]) + '.' + (+p[1]) + '.' + (+p[2]) + '. ' + kstHM(d);
+  }
+
+  /* 본문 열기 · 렌더 */
+  function bibleAfterChapter(opts) {
+    var body = $('bibleBody'); if (!body) return;
+    var rest = opts && opts.restore;
+    if (opts && opts.jump) {
+      bibleScrollToVerse(opts.jump, true);
+      bibleMarkSet(bible.book, bible.chapter, opts.jump, body.scrollTop);
+    } else if (rest && rest.book === bible.book && rest.chapter === bible.chapter) {
+      body.scrollTop = rest.scrollY || 0;
+    } else {
+      body.scrollTop = 0;
+      bibleMarkSet(bible.book, bible.chapter, 0, 0);
+    }
+  }
+  function bibleScrollToVerse(v, flash) {
+    var body = $('bibleBody'); if (!body) return;
+    var btn = body.querySelector('.bb-v[data-v="' + v + '"]'); if (!btn) return;
+    var b = body.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    body.scrollTop += (r.top - b.top - 90);
+    if (flash) {
+      btn.classList.remove('flash');
+      void btn.offsetWidth;
+      btn.classList.add('flash');
+    }
+  }
+  function bibleOpenChapter(bookId, chapter, opts) {
+    opts = opts || {};
+    var seq = ++bible.loadSeq;
+    var bid = Number(bookId) || 1;
+    var ch = Number(chapter) || 1;
+    var idx = bible.idx;
+    if (idx) {
+      if (!bibleMeta(bid)) bid = idx.books[0].id;
+      var m0 = bibleMeta(bid);
+      if (m0) ch = Math.max(1, Math.min(ch, m0.chapters));
+    }
+    bible.book = bid; bible.chapter = ch;
+    bible.err = '';
+    bible.activeVerse = 0;
+    bibleCloseHlBarDom();
+    var cached = bible.books[bid];
+    if (cached) {
+      bible.chapter = Math.max(1, Math.min(ch, cached.chapters.length));
+      bible.chapterData = cached.chapters[bible.chapter - 1] || [];
+      renderBible();
+      bibleAfterChapter(opts);
+      return;
+    }
+    bible.chapterData = null;
+    renderBible();
+    bibleBook(bid).then(function (bk) {
+      if (seq !== bible.loadSeq) return;
+      bible.chapter = Math.max(1, Math.min(ch, bk.chapters.length));
+      bible.chapterData = bk.chapters[bible.chapter - 1] || [];
+      renderBible();
+      bibleAfterChapter(opts);
+    }).catch(function () {
+      if (seq !== bible.loadSeq) return;
+      bible.chapterData = null; bible.err = '본문을 불러오지 못했어요';
+      renderBible();
+      toast('성경 본문을 불러오지 못했어요');
+    });
+  }
+  function bibleGoChapter(d) {
+    var idx = bible.idx; if (!idx) return;
+    var b = bible.book, c = bible.chapter;
+    var meta = bibleMeta(b);
+    if (d < 0) {
+      if (c > 1) { bibleOpenChapter(b, c - 1, {}); return; }
+      if (b > idx.books[0].id) { var pm = bibleMeta(b - 1); if (pm) bibleOpenChapter(b - 1, pm.chapters, {}); }
+      return;
+    }
+    if (meta && c < meta.chapters) { bibleOpenChapter(b, c + 1, {}); return; }
+    if (b < idx.books[idx.books.length - 1].id) bibleOpenChapter(b + 1, 1, {});
+  }
+
+  function bibleBookOptions(idx, cur) {
+    var ot = '', nt = '';
+    for (var i = 0; i < idx.books.length; i++) {
+      var b = idx.books[i];
+      var o = '<option value="' + b.id + '"' + (b.id === cur ? ' selected' : '') + '>' + esc(b.name) + '</option>';
+      if (b.testament === 'OT') ot += o; else nt += o;
+    }
+    return '<optgroup label="구약 · 39권">' + ot + '</optgroup><optgroup label="신약 · 27권">' + nt + '</optgroup>';
+  }
+  function bibleChOptions(n, cur) {
+    var s = '';
+    for (var i = 1; i <= n; i++) s += '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + i + '장</option>';
+    return s;
+  }
+
+  function bibleReadHtml() {
+    var idx = bible.idx;
+    if (!idx) {
+      if (bible.idxError) return '<div class="bb-load"><p>' + esc(bible.idxError) + '</p><button type="button" data-bb-retry>다시 불러오기</button></div>';
+      return '<div class="bb-load"><span class="bb-spin" aria-hidden="true"></span><p>성경 목록을 불러오는 중…</p></div>';
+    }
+    var meta = bibleMeta(bible.book) || idx.books[0];
+    var bk = bible.books[bible.book];
+    var chCount = bk ? bk.chapters.length : meta.chapters;
+    var ch = Math.max(1, Math.min(bible.chapter, chCount));
+    var map = bibleReadMap(), readN = bibleReadCount(map);
+    var total = idx.totalChapters || 1189;
+    var pct = (readN * 100 / total).toFixed(1);
+    var fillW = readN ? Math.max(1.5, readN * 100 / total) : 0;
+
+    var html = '<div class="bb-tools">';
+    html += '<div class="bb-pick">';
+    html += '<label class="bb-sel bb-sel-book"><span class="sr-only">성경 책</span><select id="bbBook" aria-label="성경 책">' + bibleBookOptions(idx, bible.book) + '</select></label>';
+    html += '<label class="bb-sel bb-sel-ch"><span class="sr-only">장</span><select id="bbCh" aria-label="장">' + bibleChOptions(chCount, ch) + '</select></label>';
+    html += '<div class="bb-fonts" role="group" aria-label="글자 크기">'
+      + '<button type="button" data-bb-font="-1" aria-label="글자 작게"' + (bible.font <= BB_FS_MIN ? ' disabled' : '') + '>A−</button>'
+      + '<button type="button" data-bb-font="1" aria-label="글자 크게"' + (bible.font >= BB_FS_MAX ? ' disabled' : '') + '>A+</button></div>';
+    html += '</div>';
+    html += '<div class="bb-prog"><div class="bb-bar" aria-hidden="true"><i id="bbProgFill" style="width:' + fillW + '%"></i></div>'
+      + '<span class="bb-prog-txt en" id="bbProgTxt">' + readN.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US') + '장 · ' + pct + '%</span></div>';
+    html += '</div>';
+
+    if (!bible.chapterData) {
+      if (bible.err) {
+        html += '<div class="bb-load"><p>' + esc(meta.name) + ' ' + ch + '장 — ' + esc(bible.err) + '</p><button type="button" data-bb-retry>다시 불러오기</button></div>';
+      } else {
+        html += '<div class="bb-load"><span class="bb-spin" aria-hidden="true"></span><p>' + esc(meta.name) + ' ' + ch + '장을 불러오는 중…</p></div>';
+      }
+      return html;
+    }
+
+    var isRead = !!map[bibleReadKey(bible.book, ch)];
+    var verses = bible.chapterData;
+    var hlMap = bibleHlMap();
+    html += '<article class="bb-ch">';
+    html += '<div class="bb-ch-k">' + (meta.testament === 'NT' ? '신약' : '구약') + ' · 개역한글</div>';
+    html += '<div class="bb-ch-h"><h3>' + esc(meta.name) + '</h3><b>' + ch + '장</b></div>';
+    html += '<div class="bb-text" id="bbText" role="group" aria-label="' + esc(meta.name) + ' ' + ch + '장 본문 — 구절을 누르면 형광펜">';
+    for (var i = 0; i < verses.length; i++) {
+      var vn = i + 1;
+      var hl = hlMap[bible.book + ':' + ch + ':' + vn];
+      html += '<button type="button" class="bb-v' + (hl && BB_COLORS[hl.color] ? ' hl-' + hl.color : '') + '" data-v="' + vn + '" aria-label="' + vn + '절">'
+        + '<span class="bb-vn" aria-hidden="true">' + vn + '</span>'
+        + '<span class="bb-vt">' + esc(verses[i]) + '</span></button>';
+    }
+    html += '</div>';
+    html += '<div class="bb-foot">';
+    html += '<div class="bb-nav" role="group" aria-label="장 이동">'
+      + '<button type="button" data-bb-nav="-1"' + (bible.book <= idx.books[0].id && ch <= 1 ? ' disabled' : '') + '>‹ 이전 장</button>'
+      + '<button type="button" data-bb-nav="1"' + (bible.book >= idx.books[idx.books.length - 1].id && ch >= chCount ? ' disabled' : '') + '>다음 장 ›</button></div>';
+    html += '<button type="button" class="bb-readbtn' + (isRead ? ' on' : '') + '" id="bbReadBtn" aria-pressed="' + (isRead ? 'true' : 'false') + '">' + (isRead ? '✓ 읽음 완료 · 되돌리기' : '✓ 이 장 읽음 완료') + '</button>';
+    html += '<p class="bb-note">개역한글판 1961 · 대한성서공회 · 책갈피·형광펜은 이 기기에만 저장됩니다</p>';
+    html += '</div></article>';
+    return html;
+  }
+
+  function bibleMarksHtml() {
+    var all = bibleHlSorted();
+    var list = bibleFiltered();
+    var counts = { all: all.length, green: 0, coral: 0, amber: 0 };
+    for (var i = 0; i < all.length; i++) if (counts[all[i].color] !== undefined) counts[all[i].color]++;
+    var filters = [['all', '전체'], ['green', '그린'], ['coral', '코랄'], ['amber', '앰버']];
+    var html = '<div class="bb-marks">';
+    html += '<div class="bb-filters" role="group" aria-label="형광펜 색 필터">';
+    for (var f = 0; f < filters.length; f++) {
+      var key = filters[f][0];
+      html += '<button type="button" class="bb-f' + (bible.filter === key ? ' on' : '') + '" data-bb-filter="' + key + '" aria-pressed="' + (bible.filter === key ? 'true' : 'false') + '">'
+        + (key === 'all' ? '' : '<i class="' + key + '"></i>') + filters[f][1] + ' <b>' + counts[key] + '</b></button>';
+    }
+    html += '</div>';
+    if (!all.length) {
+      html += '<div class="bb-empty"><span class="bb-empty-ic" aria-hidden="true">✨</span><p>아직 형광펜 친 말씀이 없어요.<br>읽기 탭에서 마음에 남는 구절을 눌러<br>그린 · 코랄 · 앰버로 표시해 보세요.</p>'
+        + '<button type="button" data-bb-go-read>📖 읽으러 가기</button></div></div>';
+      return html;
+    }
+    html += '<p class="bb-m-lead">마음에 남은 말씀을 색으로 모아 두었어요. <b>🎵 찬양 소재 복사</b>로 지금 목록을 복사해 피클·Suno에 붙여넣어 보세요.</p>';
+    html += '<button type="button" class="bb-song" id="bbSongCopy"' + (list.length ? '' : ' disabled') + '>🎵 찬양 소재 복사 <span class="en">(' + list.length + ')</span></button>';
+    if (!list.length) {
+      html += '<div class="bb-empty"><p>이 색의 형광펜은 아직 없어요.<br>다른 색을 골라 보세요.</p></div></div>';
+      return html;
+    }
+    html += '<ul class="bb-cards">';
+    for (var j = 0; j < list.length; j++) {
+      var h = list[j];
+      var cname = BB_COLORS[h.color] || '그린';
+      html += '<li class="bb-card" data-id="' + esc(h.id) + '">'
+        + '<div class="bb-card-top"><span class="bb-chip ' + esc(h.color) + '"><i></i>' + cname + '</span>'
+        + '<span class="bb-card-ref">' + esc(h.bookName || '') + ' ' + h.chapter + ':' + h.verse + '</span>'
+        + '<span class="bb-card-date en">' + esc(bibleSavedLabel(h.savedAt)) + '</span></div>'
+        + '<p class="bb-card-txt">' + esc(h.text) + '</p>'
+        + '<div class="bb-card-acts">'
+        + '<button type="button" class="bb-jump" data-bb-jump="' + esc(h.id) + '">본문으로 이동 ↗</button>'
+        + '<button type="button" data-bb-copy="' + esc(h.id) + '">복사</button>'
+        + '<button type="button" class="bb-del" data-bb-del="' + esc(h.id) + '">삭제</button>'
+        + '</div></li>';
+    }
+    html += '</ul></div>';
+    return html;
+  }
+
+  function renderBible() {
+    var dlg = $('bibleDlg'); if (!dlg) return;
+    paintBibleTabCount();
+    Array.prototype.forEach.call(dlg.querySelectorAll('[data-bb-tab]'), function (b) {
+      var on = b.getAttribute('data-bb-tab') === bible.tab;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var body = $('bibleBody'); if (!body) return;
+    body.style.setProperty('--bb-fs', bible.font + 'px');
+    if (bible.tab === 'marks') {
+      body.setAttribute('aria-labelledby', 'bbTabMarks');
+      body.innerHTML = bibleMarksHtml();
+    } else {
+      body.setAttribute('aria-labelledby', 'bbTabRead');
+      body.innerHTML = bibleReadHtml();
+    }
+  }
+
+  /* 형광펜 바 (구절 바로 아래 인라인) */
+  function bibleCloseHlBarDom() {
+    var bar = $('bbHlBar'); if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    Array.prototype.forEach.call(document.querySelectorAll('#bbText .bb-v.sel'), function (b) { b.classList.remove('sel'); });
+    bible.activeVerse = 0;
+  }
+  function bibleSetVerseClass(v) {
+    var btn = document.querySelector('#bbText .bb-v[data-v="' + v + '"]'); if (!btn) return;
+    btn.classList.remove('hl-green', 'hl-coral', 'hl-amber');
+    var h = bibleHlById(bible.book + ':' + bible.chapter + ':' + v);
+    if (h && BB_COLORS[h.color]) btn.classList.add('hl-' + h.color);
+  }
+  function bibleTapVerse(v) {
+    if (!v || !bible.chapterData) return;
+    if (bible.activeVerse === v) { bibleCloseHlBarDom(); return; }
+    bibleCloseHlBarDom();
+    var btn = document.querySelector('#bbText .bb-v[data-v="' + v + '"]'); if (!btn) return;
+    bible.activeVerse = v;
+    btn.classList.add('sel');
+    var cur = bibleHlById(bible.book + ':' + bible.chapter + ':' + v);
+    var colors = ['green', 'coral', 'amber'];
+    var html = '<div class="bb-hlbar" id="bbHlBar" role="group" aria-label="형광펜 색 선택">';
+    for (var i = 0; i < colors.length; i++) {
+      var c = colors[i], on = !!(cur && cur.color === c);
+      html += '<button type="button" class="bb-sw ' + c + (on ? ' on' : '') + '" data-bb-hl="' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i>' + BB_COLORS[c] + '</button>';
+    }
+    html += '<span class="bb-hl-sep"></span>';
+    html += '<button type="button" class="bb-hl-t" data-bb-hl="copy">복사</button>';
+    html += '<button type="button" class="bb-hl-t danger" data-bb-hl="clear"' + (cur ? '' : ' disabled') + '>해제</button>';
+    html += '</div>';
+    btn.insertAdjacentHTML('afterend', html);
+    var bar = $('bbHlBar');
+    if (bar && bar.scrollIntoView) { try { bar.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+  function bibleHlSet(color) {
+    var v = bible.activeVerse; if (!v || !bible.chapterData) return;
+    var meta = bibleMeta(bible.book); if (!meta) return;
+    var text = bible.chapterData[v - 1] || '';
+    var id = bible.book + ':' + bible.chapter + ':' + v;
+    var arr = bibleHlAll(), found = null;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) found = arr[i];
+    var now = new Date().toISOString();
+    if (found) { found.color = color; found.text = text; found.bookName = meta.name; found.savedAt = now; }
+    else arr.push({ id: id, book: bible.book, bookName: meta.name, chapter: bible.chapter, verse: v, text: text, color: color, savedAt: now });
+    bibleHlSave(arr);
+    bibleSetVerseClass(v);
+    bibleCloseHlBarDom();
+    toast(BB_COLORS[color] + ' 형광펜 — 저장했어요');
+  }
+  function bibleHlClear() {
+    var v = bible.activeVerse; if (!v) return;
+    var id = bible.book + ':' + bible.chapter + ':' + v;
+    var arr = bibleHlAll().filter(function (h) { return h.id !== id; });
+    bibleHlSave(arr);
+    bibleSetVerseClass(v);
+    bibleCloseHlBarDom();
+    toast('형광펜을 지웠어요');
+  }
+  function bibleCopyLine(bookName, chapter, verse, text) {
+    return (bookName || '') + ' ' + chapter + ':' + verse + ' — ' + (text || '');
+  }
+  function bibleCopyVerse(bookId, chapter, verse) {
+    var meta = bibleMeta(bookId);
+    var text = '';
+    if (bible.chapterData && bible.book === bookId && bible.chapter === chapter) text = bible.chapterData[verse - 1] || '';
+    var h = bibleHlById(bookId + ':' + chapter + ':' + verse);
+    if (!text && h) text = h.text || '';
+    if (!text) return;
+    var name = (meta && meta.name) || (h && h.bookName) || '';
+    var line = bibleCopyLine(name, chapter, verse, text);
+    copyText(line).then(function (ok) { toast(ok ? '복사했어요 — ' + name + ' ' + chapter + ':' + verse : '복사하지 못했어요'); });
+  }
+  function bibleCopySong() {
+    var list = bibleFiltered();
+    if (!list.length) { toast('복사할 형광펜 구절이 없어요'); return; }
+    var sorted = list.slice().sort(function (a, b) { return (a.book - b.book) || (a.chapter - b.chapter) || (a.verse - b.verse); });
+    var lines = ['🎵 찬양 소재 · 개역한글 성경 구절 (' + sorted.length + '구절)'];
+    for (var i = 0; i < sorted.length; i++) {
+      var h = sorted[i];
+      lines.push('• ' + h.bookName + ' ' + h.chapter + ':' + h.verse + ' — ' + h.text);
+    }
+    var text = lines.join('\n');
+    copyText(text).then(function (ok) {
+      toast(ok ? '찬양 소재로 ' + sorted.length + '구절을 복사했어요 — 피클 채팅에 붙여넣기' : '복사하지 못했어요');
+    });
+  }
+  function bibleDelHighlight(id) {
+    var arr = bibleHlAll().filter(function (h) { return h.id !== id; });
+    bibleHlSave(arr);
+    var body = $('bibleBody'); var st = body ? body.scrollTop : 0;
+    renderBible();
+    if (body) body.scrollTop = st;
+    toast('형광펜을 삭제했어요');
+  }
+  function bibleJump(id) {
+    var h = bibleHlById(id); if (!h) return;
+    bible.tab = 'read';
+    bibleCloseHlBarDom();
+    if (bible.book === h.book && bible.chapter === h.chapter && bible.chapterData) {
+      renderBible();
+      bibleScrollToVerse(h.verse, true);
+      bibleMarkSet(bible.book, bible.chapter, h.verse, ($('bibleBody') || {}).scrollTop || 0);
+      return;
+    }
+    bibleOpenChapter(h.book, h.chapter, { jump: h.verse });
+  }
+
+  function bibleSetTab(t) {
+    if (t !== 'marks' && t !== 'read') return;
+    bible.tab = t;
+    bibleCloseHlBarDom();
+    renderBible();
+    var body = $('bibleBody'); if (body) body.scrollTop = 0;
+  }
+  function bibleSetFont(n) {
+    n = Math.max(BB_FS_MIN, Math.min(BB_FS_MAX, Math.round(Number(n) || BB_FS_DEF)));
+    if (n === bible.font) return;
+    bible.font = n;
+    lsSet(LS.bibleFont, n);
+    var body = $('bibleBody'); if (body) body.style.setProperty('--bb-fs', n + 'px');
+    Array.prototype.forEach.call(document.querySelectorAll('#bibleBody [data-bb-font]'), function (b) {
+      var d = Number(b.getAttribute('data-bb-font'));
+      b.disabled = (d < 0 && n <= BB_FS_MIN) || (d > 0 && n >= BB_FS_MAX);
+    });
+  }
+  function bibleToggleRead() {
+    if (!bible.chapterData) return;
+    var map = bibleReadMap(), k = bibleReadKey(bible.book, bible.chapter);
+    var was = !!map[k];
+    if (was) delete map[k]; else map[k] = true;
+    lsSet(LS.bibleRead, map);
+    var n = bibleReadCount(map), total = (bible.idx && bible.idx.totalChapters) || 1189;
+    var pct = (n * 100 / total).toFixed(1);
+    var btn = $('bbReadBtn');
+    if (btn) {
+      btn.classList.toggle('on', !was);
+      btn.setAttribute('aria-pressed', !was ? 'true' : 'false');
+      btn.textContent = !was ? '✓ 읽음 완료 · 되돌리기' : '✓ 이 장 읽음 완료';
+    }
+    var fill = $('bbProgFill'), txt = $('bbProgTxt');
+    if (fill) fill.style.width = (n ? Math.max(1.5, n * 100 / total) : 0) + '%';
+    if (txt) txt.textContent = n.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US') + '장 · ' + pct + '%';
+    var bname = (bibleMeta(bible.book) || {}).name || '';
+    toast(was ? '읽음 표시를 되돌렸어요' : '✓ ' + bname + ' ' + bible.chapter + '장 읽음 완료 — 저장했어요');
+  }
+
+  function bibleRetry() {
+    if (!bible.idx) {
+      bible.idxError = '';
+      renderBible();
+      bibleIndex().then(function () {
+        var m = bibleMarkGet() || { book: 1, chapter: 1, scrollY: 0 };
+        bibleOpenChapter(m.book, m.chapter, { restore: m });
+      }).catch(function () { renderBible(); });
+      return;
+    }
+    bibleOpenChapter(bible.book, bible.chapter, {});
+  }
+
+  function openBible() {
+    var dlg = $('bibleDlg'); if (!dlg) return;
+    var f = Number(lsGet(LS.bibleFont, BB_FS_DEF));
+    bible.font = (isFinite(f) && f >= BB_FS_MIN && f <= BB_FS_MAX) ? Math.round(f) : BB_FS_DEF;
+    bible.activeVerse = 0; bible.tab = 'read'; bible.filter = 'all'; bible.err = '';
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    paintBibleTabCount();
+    var mark = bibleMarkGet();
+    if (!bible.idx) {
+      renderBible();
+      bibleIndex().then(function () {
+        if (!dlg.open) return;
+        var m = mark || { book: 1, chapter: 1, verse: 0, scrollY: 0 };
+        bibleOpenChapter(m.book, m.chapter, { restore: m });
+      }).catch(function () { if (dlg.open) renderBible(); });
+      return;
+    }
+    var m2 = mark || { book: bible.book, chapter: bible.chapter, scrollY: 0 };
+    if (bible.chapterData && m2.book === bible.book && m2.chapter === bible.chapter) {
+      renderBible();
+      bibleAfterChapter({ restore: m2 });
+    } else {
+      bibleOpenChapter(m2.book, m2.chapter, { restore: m2 });
+    }
+  }
+
   function openNews() {
     var dlg = $('newsDlg'); if (!dlg) return;
     if (!news.data) loadNews();
@@ -2584,6 +3121,75 @@
       }
       if (ev.target.closest('[data-news-copy]')) { copyNewsVotes(); return; }
     });
+
+    /* 성경 통독 (말씀 줄 📖 통독 · 읽기/형광펜 2탭 · bible/*.json 지연 로딩 · dj13) */
+    var bdlg = $('bibleDlg');
+    if ($('bibleOpen')) $('bibleOpen').addEventListener('click', openBible);
+    if (bdlg) {
+      var bibleBackdrop = backdropGuard(bdlg);
+      bdlg.addEventListener('click', function (ev) {
+        if (bibleBackdrop(ev)) { bdlg.close(); return; }
+        if (ev.target.closest('[data-bible-close]')) { bdlg.close(); return; }
+        var tb = ev.target.closest('[data-bb-tab]');
+        if (tb) { bibleSetTab(tb.getAttribute('data-bb-tab')); return; }
+        var fb = ev.target.closest('[data-bb-font]');
+        if (fb) { bibleSetFont(bible.font + Number(fb.getAttribute('data-bb-font'))); return; }
+        var nav = ev.target.closest('[data-bb-nav]');
+        if (nav) { bibleGoChapter(Number(nav.getAttribute('data-bb-nav'))); return; }
+        if (ev.target.closest('#bbReadBtn')) { bibleToggleRead(); return; }
+        if (ev.target.closest('[data-bb-retry]')) { bibleRetry(); return; }
+        if (ev.target.closest('[data-bb-go-read]')) { bibleSetTab('read'); return; }
+        var hl = ev.target.closest('[data-bb-hl]');
+        if (hl) {
+          var act = hl.getAttribute('data-bb-hl');
+          if (act === 'copy') {
+            var cv = bible.activeVerse;
+            if (cv) bibleCopyVerse(bible.book, bible.chapter, cv);
+            bibleCloseHlBarDom();
+            return;
+          }
+          if (act === 'clear') { bibleHlClear(); return; }
+          if (BB_COLORS[act]) { bibleHlSet(act); return; }
+          return;
+        }
+        var vbtn = ev.target.closest('.bb-v');
+        if (vbtn) { bibleTapVerse(Number(vbtn.getAttribute('data-v'))); return; }
+        var flt = ev.target.closest('[data-bb-filter]');
+        if (flt) {
+          bible.filter = flt.getAttribute('data-bb-filter') || 'all';
+          renderBible();
+          var b1 = $('bibleBody'); if (b1) b1.scrollTop = 0;
+          return;
+        }
+        var jmp = ev.target.closest('[data-bb-jump]');
+        if (jmp) { bibleJump(jmp.getAttribute('data-bb-jump')); return; }
+        var cpy = ev.target.closest('[data-bb-copy]');
+        if (cpy) {
+          var hc = bibleHlById(cpy.getAttribute('data-bb-copy'));
+          if (hc) {
+            copyText(bibleCopyLine(hc.bookName, hc.chapter, hc.verse, hc.text)).then(function (ok) {
+              toast(ok ? '복사했어요 — ' + hc.bookName + ' ' + hc.chapter + ':' + hc.verse : '복사하지 못했어요');
+            });
+          }
+          return;
+        }
+        var del = ev.target.closest('[data-bb-del]');
+        if (del) { bibleDelHighlight(del.getAttribute('data-bb-del')); return; }
+        if (ev.target.closest('#bbSongCopy')) { bibleCopySong(); return; }
+        if ($('bbHlBar')) bibleCloseHlBarDom();
+      });
+      bdlg.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (!t || !t.id) return;
+        if (t.id === 'bbBook') { bibleOpenChapter(Number(t.value), 1, {}); return; }
+        if (t.id === 'bbCh') { bibleOpenChapter(bible.book, Number(t.value), {}); return; }
+      });
+      bdlg.addEventListener('close', function () {
+        bibleCloseHlBarDom();
+        if (bible.tab === 'read' && bible.chapterData) bibleSyncBookmarkFromScroll();
+      });
+    }
+    if ($('bibleBody')) $('bibleBody').addEventListener('scroll', bibleOnScroll);
 
     /* 동기화 시트 */
     $('syncBtn').addEventListener('click', openSheet);

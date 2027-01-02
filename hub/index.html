@@ -18,7 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=v5">
 <link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=dj12">
+<link rel="stylesheet" href="./styles.css?v=dj13">
 </head>
 <body>
 
@@ -102,12 +102,15 @@
 
       <!-- MAIN -->
       <main id="main">
-        <!-- 말씀 — 날짜별 1구절 · 누르면 다른 말씀 (에디토리얼: 구절 먼저 → 장절 바로 뒤 · dj12) -->
-        <button type="button" class="verse" id="verseBar" title="다른 말씀 보기">
-          <span class="v-txt" id="verseText"></span>
-          <span class="v-ref en" id="verseRef"></span>
-          <svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
-        </button>
+        <!-- 말씀 — 날짜별 1구절 · 누르면 다른 말씀 (에디토리얼: 구절 먼저 → 장절 바로 뒤 · dj12) + 📖 통독 (dj13) -->
+        <div class="verse-row">
+          <button type="button" class="verse" id="verseBar" title="다른 말씀 보기">
+            <span class="v-txt" id="verseText"></span>
+            <span class="v-ref en" id="verseRef"></span>
+            <svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+          </button>
+          <button type="button" class="verse-read" id="bibleOpen" aria-haspopup="dialog" aria-label="성경 통독 열기 — 개역한글"><span class="vr-ic" aria-hidden="true">📖</span><span class="vr-tx">통독</span></button>
+        </div>
 
         <!-- 모바일 전용: 오늘의 신문 | 집중·휴식 | 찬양 콘티 1줄 (데스크톱은 좌측 AI 질문 아래) -->
         <div class="nw-pair nw-pair-m" role="group" aria-label="오늘의 신문 · 집중·휴식 · 찬양 콘티">
@@ -345,6 +348,23 @@
   </div>
 </dialog>
 
+<!-- ══════════ 📖 성경 통독 (개역한글 1961 · 책갈피 자동 · 3색 형광펜 · bible/*.json 지연 로딩) ══════════ -->
+<dialog class="bible-dlg" id="bibleDlg" aria-labelledby="bibleTitle">
+  <div class="bb-in">
+    <header class="bb-head">
+      <div class="bb-head-top">
+        <h2 id="bibleTitle"><span aria-hidden="true">📖</span> 성경 통독 <em>개역한글</em></h2>
+        <button class="icon-btn" type="button" data-bible-close aria-label="닫기">×</button>
+      </div>
+      <div class="bb-tabs" role="tablist" aria-label="성경 통독 탭">
+        <button class="bb-tab on" type="button" role="tab" id="bbTabRead" data-bb-tab="read" aria-selected="true" aria-controls="bibleBody">📖 읽기</button>
+        <button class="bb-tab" type="button" role="tab" id="bbTabMarks" data-bb-tab="marks" aria-selected="false" aria-controls="bibleBody">✨ 형광펜 <i class="bb-tab-n" id="bbMarkCount" hidden>0</i></button>
+      </div>
+    </header>
+    <div class="bb-body" id="bibleBody" role="tabpanel" aria-labelledby="bbTabRead"></div>
+  </div>
+</dialog>
+
 <!-- ══════════ 연결 · 동기화 시트 ══════════ -->
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" data-close="1"></div>
@@ -359,8 +379,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./verses.js?v=dj12"></script>
-<script src="./audio-links.js?v=dj12"></script>
-<script src="./app.js?v=dj12"></script>
+<script src="./verses.js?v=dj13"></script>
+<script src="./audio-links.js?v=dj13"></script>
+<script src="./app.js?v=dj13"></script>
 </body>
 </html>
