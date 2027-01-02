@@ -631,6 +631,12 @@ html:has(.audio-dlg[open]){overflow:hidden}
 }
 
 /* ════════════════════════════════════════════════════════════════════════
+   v4.1 (2027-01-02 · ?v=dj15) — 📰 오늘의 신문 2면 결재 Supabase 1탭 자동 저장
+   · [결재 결과 복사] 버튼 → 잔잔한 상태 알약(.nw-saved · ✓ 자동 저장됨 #124E3B / 기기에 저장됨 슬레이트)
+   · 결재 버튼 3색·모달 레이아웃은 v3.5 그대로
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════════════════
    v3.5 (2027-01-02 · ?v=dj9) — 📰 오늘의 신문 (1면 업무 브리핑 · 2면 취향 & 결재)
    · 좌측 AI 질문 아래 1줄 강조 버튼(모바일은 말씀 아래 3버튼 1줄) · 640px 센터 모달 / 92dvh 바텀시트
    · 딥그린 #124E3B = 좋음·미결재 칩 · 슬레이트 #3A414A = 보류 · 연회색 = 싫음 · 코랄 0건
@@ -702,7 +708,10 @@ html:has(.news-dlg[open]){overflow:hidden}
 .nw-lead{margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--text-sub);word-break:keep-all}
 .nw-p2-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
 .nw-cnt{font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap}
-.nw-copy{height:40px;padding:0 14px;border-radius:11px;font-size:13px}
+.nw-saved{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;border:1px solid #DDE3EA;background:#F5F7F9;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#5F6A78;white-space:nowrap}
+.nw-saved i{font-style:normal;font-size:11px;line-height:1;font-weight:800;color:#8A94A1}
+.nw-saved.on{border-color:#CBE0D6;background:#EEF5F1;color:#124E3B}
+.nw-saved.on i{color:#124E3B}
 .nw-picks{display:grid;gap:10px}
 .nw-pick{display:grid;grid-template-columns:1fr;border:1px solid #DDE3EA;border-radius:14px;background:#FFFFFF;overflow:hidden}
 .nw-pick-media{position:relative;background:#F1F4F7;aspect-ratio:16/9;overflow:hidden}
@@ -732,9 +741,6 @@ html:has(.news-dlg[open]){overflow:hidden}
 .nw-note{font-size:11px;line-height:1.55;color:#8A94A1;word-break:keep-all}
 .nw-note b{color:#5F6A78;font-weight:800}
 .nw-empty{display:grid;justify-items:center;gap:10px;padding:40px 12px;font-size:13px;color:var(--text-sub);text-align:center}
-.nw-fallback{margin-top:2px;border:1px solid var(--line);border-radius:11px;background:#FAFCFB}
-.nw-fallback summary{padding:9px 11px;font-size:12px;font-weight:700;color:var(--text-sub);cursor:pointer}
-.nw-fallback pre{margin:0;padding:10px 11px;border-top:1px solid var(--line);font-family:var(--font-kr);font-size:12px;line-height:1.6;color:var(--ink2);white-space:pre-wrap;word-break:keep-all;overflow:auto;max-height:30dvh}
 
 @media (max-width:767px){
   .nw-pair-m{grid-template-columns:1.16fr 1fr 1fr}
@@ -1089,4 +1095,10 @@ html:has(.strategy-dlg[open]){overflow:hidden}
   .st-body{padding:18px 24px 26px}
   .st-tab{font-size:13px}
   .st-title{font-size:23px}
+}
+
+/* v4.1 (2027-01-02 · ?v=dj15) — 2면 결재 상태 알약: 좁은 화면에서도 한 줄 유지 */
+@media (max-width:359px){
+  .nw-p2-acts{gap:6px}
+  .nw-saved{height:28px;padding:0 8px;font-size:11px}
 }

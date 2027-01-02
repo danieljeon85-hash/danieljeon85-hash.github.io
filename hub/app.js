@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v4.0 · 2027-01-02 — + 🧠 전략·결정 보드(strategy-board.json 5탭 · 탑바 1버튼 · ?v=dj14) · v3.9: 📖 성경 통독(개역한글 1961 · bible/*.json 지연 로딩 · 책갈피·읽음·3색 형광펜) · v3.8: 상단 말씀 에디토리얼 · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
+   DaniL.J · 단 12:3 — app.js  (v4.1 · 2027-01-02 — + 📰 오늘의 신문 2면 결재 Supabase 1탭 자동 저장(hub_news_votes · ✓ 자동 저장됨 · ?v=dj15) · v4.0: 🧠 전략·결정 보드(strategy-board.json 5탭 · 탑바 1버튼 · ?v=dj14) · v3.9: 📖 성경 통독(개역한글 1961 · bible/*.json 지연 로딩 · 책갈피·읽음·3색 형광펜) · v3.8: 상단 말씀 에디토리얼 · v3.7: 좌측 숏컷 드래그 순서 변경(hub.pins.v1) · v3.6: 유튜브 숏컷 2버튼 · v3.5: 📰 오늘의 신문 · v3.4: 집중·휴식 · 찬양 콘티 시트)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
-     hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
+     hub_proposals · hub_public_summary · hub_shortcuts · hub_news_votes (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
    · 브라우저에는 anon 공개 키만 사용 (service_role · ANTHROPIC_API_KEY 없음)
    · 고객 실명·전화번호·계약 금액·개인 잔고는 어디에도 저장하지 않습니다.
    ════════════════════════════════════════════════════════════════════════ */
@@ -17,6 +17,7 @@
     ownerEmail: 'daniel.jeon85@gmail.com',
     shortcuts: './shortcuts.json',
     shortcutsRest: '/rest/v1/hub_shortcuts?select=*&order=sort_order.asc',
+    newsVotesRest: '/rest/v1/hub_news_votes',
     sqlFile: './001_hub_tables_rls.sql'
   };
 
@@ -2001,11 +2002,14 @@
 
   /* ── 📰 오늘의 신문 (hub/morning-news.json · 1면 업무 브리핑 / 2면 취향 & 결재) ──
      · 데이터: ./morning-news.json 매일 06:02 갱신 (0원 정적 JSON)
-     · 결재: localStorage hub.news.votes.v1 = { "YYYY-MM-DD": { [pickId]: "good"|"hold"|"bad" } }
-     · Supabase 쓰기 없음 — [결재 결과 복사]로 채팅에 붙여넣기 */
-  var news = { data: null, error: '', loading: false, tab: 'p1' };
+     · 결재: Supabase public.hub_news_votes (소유자 RLS · vote up/hold/down) — 1탭 즉시 upsert/delete
+     · 캐시·폴백: localStorage hub.news.votes.v1 = { "YYYY-MM-DD": { [pickId]: "good"|"hold"|"bad" } }
+     · 모달을 열 때마다 서버 결재를 다시 읽어 로컬 캐시 위에 덮어쓴다 (?v=dj15) */
+  var news = { data: null, error: '', loading: false, tab: 'p1', votesMode: 'local', votesFetching: false, pending: {} };
   var NEWS_VOTE_LABEL = { good: '👍 좋음', hold: '🤔 보류', bad: '👎 싫음' };
   var NEWS_VOTE_ORDER = ['good', 'hold', 'bad'];
+  var NEWS_VOTE_DB = { good: 'up', hold: 'hold', bad: 'down' };
+  var NEWS_VOTE_FROM_DB = { up: 'good', hold: 'hold', down: 'bad' };
 
   function newsSafeUrl(u) { u = String(u || ''); return /^https:\/\//i.test(u) ? u : ''; }
   function newsSafeAsset(u) { u = String(u || ''); return /^\.\/assets\//.test(u) ? u : ''; }
@@ -2019,6 +2023,38 @@
     lsSet(LS.newsVotes, Object.keys(all).length ? all : null);
   }
   function newsPicks() { return (news.data && news.data.page2 && Array.isArray(news.data.page2.items)) ? news.data.page2.items : []; }
+  function newsItemById(id) {
+    var ps = newsPicks();
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].id === id) return ps[i];
+    return null;
+  }
+  function newsMergeRows(rows, skip) {
+    var all = newsVotesAll(); var n = 0;
+    (Array.isArray(rows) ? rows : []).forEach(function (r) {
+      if (!r || !r.item_id || !r.news_date) return;
+      if (skip && skip[r.item_id]) return;
+      var k = NEWS_VOTE_FROM_DB[r.vote]; if (!k) return;
+      var dd = (all[r.news_date] && typeof all[r.news_date] === 'object') ? all[r.news_date] : {};
+      dd[r.item_id] = k; all[r.news_date] = dd; n++;
+    });
+    if (n) lsSet(LS.newsVotes, all);
+    return n;
+  }
+  function newsSavedTitle() {
+    return news.votesMode === 'cloud'
+      ? '내 My Desk 계정에 자동 저장됩니다'
+      : '아직 계정에 연결되지 않아 이 기기에만 저장됩니다 — 연결되면 자동으로 올라갑니다';
+  }
+  function newsSavedHtml() {
+    return '<span class="nw-saved' + (news.votesMode === 'cloud' ? ' on' : '') + '" id="newsSaved" role="status" aria-live="polite" title="' + newsSavedTitle() + '"><i aria-hidden="true">✓</i> ' + (news.votesMode === 'cloud' ? '자동 저장됨' : '기기에 저장됨') + '</span>';
+  }
+  function newsSavedPaint() {
+    var el = $('newsSaved'); if (!el) return;
+    var cloud = news.votesMode === 'cloud';
+    el.classList.toggle('on', cloud);
+    el.setAttribute('title', newsSavedTitle());
+    el.innerHTML = '<i aria-hidden="true">✓</i> ' + (cloud ? '자동 저장됨' : '기기에 저장됨');
+  }
   function newsPending() {
     if (!news.data) return 0;
     var v = newsVotesFor(news.data.date);
@@ -2124,7 +2160,7 @@
       '<h3 class="nw-h3">' + esc(p.title || '취향 & 세컨 비즈니스 픽') + '</h3>' +
       (p.lead ? '<p class="nw-lead">' + esc(p.lead) + '</p>' : '') + '</div>' +
       '<div class="nw-p2-acts"><p class="nw-cnt" id="newsVoteStatus">' + voted + ' / ' + items.length + ' 결재</p>' +
-      '<button class="btn-fill nw-copy" type="button" data-news-copy>결재 결과 복사</button></div></div>';
+      newsSavedHtml() + '</div></div>';
     h += '<ul class="nw-picks">';
     items.forEach(function (it) {
       var v = (it && it.id && votes[it.id]) || '';
@@ -2151,8 +2187,7 @@
         '</div></li>';
     });
     h += '</ul>';
-    h += '<p class="nw-note">결재는 이 기기에만 저장돼요(localStorage). 피클에게 보내려면 <b>결재 결과 복사</b> 후 채팅에 붙여넣으세요.</p>';
-    h += '<details class="nw-fallback" id="newsFallback" hidden><summary>복사가 안 될 때 — 직접 복사용</summary><pre id="newsFallbackText"></pre></details>';
+    h += '<p class="nw-note">결재는 누르는 즉시 <b>내 계정에 자동 저장</b>돼요 — 내일 06:02 아침 브리핑이 이 결과를 그대로 읽어요. 연결 전·오프라인일 때는 이 기기에만 저장되고, 연결되면 자동으로 올라가요.</p>';
     h += '</div>';
     return h;
   }
@@ -2192,32 +2227,61 @@
       });
     });
     var st = $('newsVoteStatus'); if (st) st.textContent = n + ' / ' + items.length + ' 결재';
+    newsSavedPaint();
     paintNewsNav();
   }
 
-  function newsVoteText() {
-    var d = news.data; if (!d) return '';
-    var votes = newsVotesFor(d.date); var items = newsPicks();
-    var lines = ['[오늘의 신문 결재 · ' + newsFmtDate(d.date, d.weekday) + ']'];
-    NEWS_VOTE_ORDER.forEach(function (k) {
-      var names = items.filter(function (it) { return votes[it.id] === k; }).map(function (it) {
-        return (it.title || '') + (it.price ? ' (' + it.price + ')' : '');
+  /* 결재 → Supabase (hub_news_votes) · 모달 열 때 서버 → 로컬 캐시 병합 · 실패는 조용히 localStorage 폴백 */
+  function newsVotesFetch() {
+    if (!isLoggedIn()) { news.votesMode = 'local'; newsSavedPaint(); return; }
+    if (news.votesFetching) return;
+    news.votesFetching = true;
+    api(CFG.newsVotesRest + '?select=item_id,news_date,title,vote,updated_at&order=updated_at.desc&limit=500')
+      .then(function (rows) {
+        news.votesFetching = false;
+        news.votesMode = 'cloud';
+        newsMergeRows(rows, news.pending);
+        if (news.data && $('newsDlg') && $('newsDlg').open) paintNewsVotes(); else paintNewsNav();
+        newsFlushPending();
+      })
+      .catch(function () {
+        news.votesFetching = false;
+        news.votesMode = 'local';
+        newsSavedPaint();
       });
-      if (names.length) lines.push(NEWS_VOTE_LABEL[k] + ': ' + names.join(' / '));
-    });
-    var none = items.filter(function (it) { return NEWS_VOTE_ORDER.indexOf(votes[it.id]) < 0; }).map(function (it) { return it.title || ''; });
-    if (none.length) lines.push('· 미결재: ' + none.join(' / '));
-    return lines.join('\n');
   }
-
-  function copyNewsVotes() {
-    var text = newsVoteText();
-    if (!text) { toast('오늘의 신문이 아직 없어요'); return; }
-    copyText(text).then(function (ok) {
-      if (ok) { toast('결재 결과를 복사했어요 — 피클 채팅에 붙여넣기'); return; }
-      var fb = $('newsFallback'), tx = $('newsFallbackText');
-      if (fb && tx) { tx.textContent = text; fb.hidden = false; fb.open = true; }
-      toast('복사하지 못했어요. 아래 직접 복사용 글을 길게 눌러 복사해 주세요');
+  function newsVotePush(date, id) {
+    if (!isLoggedIn()) { news.votesMode = 'local'; newsSavedPaint(); return Promise.resolve(false); }
+    var vote = newsVotesFor(date)[id] || '';
+    var req;
+    if (!vote) {
+      req = api(CFG.newsVotesRest + '?item_id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
+    } else {
+      var it = newsItemById(id);
+      req = api(CFG.newsVotesRest + '?on_conflict=item_id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: { item_id: id, news_date: date, title: it && it.title ? String(it.title).slice(0, 300) : null, vote: NEWS_VOTE_DB[vote] }
+      });
+    }
+    return req.then(function () {
+      delete news.pending[id];
+      news.votesMode = 'cloud';
+      newsSavedPaint();
+      return true;
+    }).catch(function () {
+      news.pending[id] = { date: date, id: id };
+      news.votesMode = 'local';
+      newsSavedPaint();
+      return false;
+    });
+  }
+  function newsFlushPending() {
+    if (!isLoggedIn()) return;
+    Object.keys(news.pending).forEach(function (id) {
+      var p = news.pending[id]; if (!p) return;
+      if (newsVotesFor(p.date)[id] === undefined) { delete news.pending[id]; return; }
+      newsVotePush(p.date, id);
     });
   }
 
@@ -2760,8 +2824,10 @@
   function openNews() {
     var dlg = $('newsDlg'); if (!dlg) return;
     if (!news.data) loadNews();
+    news.votesMode = isLoggedIn() ? 'cloud' : 'local';
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
     renderNews();
+    newsVotesFetch();
   }
 
   /* ── 🧠 전략·결정 보드 (strategy-board.json 5탭 · 상단 바 1버튼 · dj14) ──
@@ -3263,9 +3329,9 @@
         var cur = newsVotesFor(news.data.date)[pid] || '';
         newsSetVote(news.data.date, pid, cur === k ? '' : k);
         paintNewsVotes();
+        newsVotePush(news.data.date, pid);
         return;
       }
-      if (ev.target.closest('[data-news-copy]')) { copyNewsVotes(); return; }
     });
 
     /* 🧠 전략·결정 보드 (탑바 🧠 버튼 · strategy-board.json 5탭 · dj14) */
@@ -3367,7 +3433,7 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 
     document.addEventListener('visibilitychange', function () { if (!document.hidden && isLoggedIn()) fullSync(); });
-    window.addEventListener('online', function () { if (isLoggedIn()) fullSync(); });
+    window.addEventListener('online', function () { if (isLoggedIn()) { fullSync(); newsFlushPending(); } });
   }
 
   /* ── 시작 ──────────────────────────────────────────────────────────── */
