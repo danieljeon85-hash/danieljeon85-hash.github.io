@@ -92,7 +92,7 @@
   function stopPreview() { if (B.raf) { cancelAnimationFrame(B.raf); B.raf = 0; } }
   function stopResultVideo() { var v = $('#bizResultVideo'); if (v && !v.hidden) { try { v.pause(); } catch (e) {} } }
 
-  /* ── 실제로 올린 영상: BMW 620d GT 예시 영상 — 9:16 모달에서 소리와 함께 바로 재생 ── */
+  /* ── 실제로 올린 영상: BMW·MINI 경고등 색부터 EP.01 (실제 유튜브 업로드 · 29초) — 9:16 모달에서 소리와 함께 바로 재생 ── */
   function openProofModal() {
     var m = $('#bizProofModal'), v = $('#bizProofVideo'); if (!m || !v) return;
     CK.stopAllMedia();   /* 뒤에 떠 있던 다른 미리보기의 소리를 먼저 끊는다 */

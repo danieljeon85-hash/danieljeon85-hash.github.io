@@ -1,6 +1,6 @@
 /* Clipko v2 · 서비스워커 — 페이지는 네트워크 우선, 자산은 캐시 우선(뒤에서 갱신) */
-const V = 'clipko-20270102-v21j';
-const Q = '?v=v21j';
+const V = 'clipko-20270102-v21k';
+const Q = '?v=v21k';
 const CORE = [
   './',
   'index.html',
