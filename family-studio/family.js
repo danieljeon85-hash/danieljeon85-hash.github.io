@@ -511,7 +511,7 @@
     CK.go('scrFamHome');
   }
 
-  /* ── (?family=1 전용 · v21m) 실제 편집 샘플 2개 ──
+  /* ── (?family=1 전용 · v21n) 실제 편집 샘플 2개 ──
      · 아이들 영상은 이 저장소(git)에 없다 — Drive 비공개 폴더의 '링크가 있는 사용자 보기' 파일을 /preview 로만 띄운다
      · 주소에 ?family=1 이 있을 때만 보이고, 이 탭 세션(sessionStorage) 안에서만 유지된다. 일반 방문자에게는 절대 켜지지 않는다 */
   var SMP = { on: false, idx: -1, down: null, lastFocus: null };
