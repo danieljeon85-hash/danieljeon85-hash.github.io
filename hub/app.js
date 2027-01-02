@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3.6 · 2027-01-02 — + 유튜브 숏컷 2버튼: 행 = 공개 채널 · Studio 칩 = YouTube Studio(studioUrl) · v3.5: 📰 오늘의 신문 · 숏컷 이름 수정(hub.shortcutLabels.v1) · 주간 스트립 3색 · v3.4: 집중·휴식 · 찬양 콘티 시트 · v3.3: 숏컷 A안)
+   DaniL.J · 단 12:3 — app.js  (v3.7 · 2027-01-02 — + 좌측 숏컷 드래그 순서 변경(hub.pins.v1 · 포인터 드래그 · 드롭 바 · ↑↓ 키 · 모바일 칩 바 동기화) · 아이콘 20×20 1자 정렬 · v3.6: 유튜브 숏컷 2버튼: 행 = 공개 채널 · Studio 칩 = YouTube Studio(studioUrl) · v3.5: 📰 오늘의 신문 · 숏컷 이름 수정(hub.shortcutLabels.v1) · 주간 스트립 3색 · v3.4: 집중·휴식 · 찬양 콘티 시트 · v3.3: 숏컷 A안)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -1011,7 +1011,7 @@
     sheets: '<rect x="2.3" y="0.9" width="13.4" height="16.2" rx="2.4" fill="#0F9D58"/><path d="M5.4 4.7h7.2v8.7H5.4z" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"/><path d="M5.4 7.6h7.2M5.4 10.5h7.2M9 4.7v8.7" stroke="#fff" stroke-width="1.15"/>',
     autocrm: '<rect width="18" height="18" rx="5" fill="#B45309"/><path d="M4.1 10.3 5.2 8.2c.3-.6.85-.95 1.55-.95h4.5c.7 0 1.25.35 1.55.95l1.1 2.1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9.9" width="10" height="2.9" rx="1.2" fill="#fff"/><circle cx="6.4" cy="12.9" r="1.25" fill="#fff"/><circle cx="11.6" cy="12.9" r="1.25" fill="#fff"/>',
     blog: '<rect width="18" height="18" rx="5" fill="#03C75A"/><text x="9" y="13.35" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="13.2" fill="#fff">b</text>',
-    yt: '<rect x="0" y="2.55" width="18" height="12.9" rx="3.5" fill="#FF0000"/><path d="M7.25 5.95 12.1 9l-4.85 3.05z" fill="#fff"/>',
+    yt: '<rect x="0" y="2.5" width="18" height="13" rx="3.5" fill="#FF0000"/><path d="M7.25 5.95 12.1 9l-4.85 3.05z" fill="#fff"/>',
     ig: function (uid) {
       return '<defs><linearGradient id="igg' + uid + '" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F58529"/><stop offset=".55" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs>' +
         '<rect width="18" height="18" rx="5" fill="url(#igg' + uid + ')"/><rect x="4.05" y="4.05" width="9.9" height="9.9" rx="2.9" fill="none" stroke="#fff" stroke-width="1.45"/><circle cx="9" cy="9" r="2.3" fill="none" stroke="#fff" stroke-width="1.45"/><circle cx="12.65" cy="5.4" r=".9" fill="#fff"/>';
@@ -1155,10 +1155,11 @@
   function rowHtml(s, withDot) {
     var dot = withDot ? '<b class="f-dot" aria-hidden="true"></b>' : '';
     var lab = shortLabel(s);
-    var row = '<a class="f-row" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(lab) + ', 새 탭에서 열림">' +
+    var sid = esc((s && s.id) || '');
+    var row = '<a class="f-row" data-sid="' + sid + '" draggable="false" href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(lab) + ', 새 탭에서 열림">' +
       '<span class="f-ic">' + iconHtml(s) + '</span><span class="f-lab">' + esc(lab) + '</span>' + dot + '</a>';
     if (!s || !s.studioUrl) return row;
-    return '<div class="f-item has-studio">' + row + studioChipHtml(s) + '</div>';
+    return '<div class="f-item has-studio" data-sid="' + sid + '">' + row + studioChipHtml(s) + '</div>';
   }
 
   function accItems(group) {
@@ -1251,6 +1252,134 @@
     lsSet(LS.pins, pins);
     renderDock();
     if ($('dockSheet') && $('dockSheet').open) renderSheetDock();
+  }
+
+  /* ── 좌측 숏컷 고정 순서 — 포인터 드래그 재정렬 (v3.7 · dj11 · hub.pins.v1 그대로 저장 · 이름·핀 유지) ── */
+  var pinDrag = { id: '', el: null, pid: null, x0: 0, y0: 0, active: false, slot: -1, from: -1, others: null, rects: null, panelRect: null, line: null, justDragged: false, mouse: false };
+
+  function pinEls() {
+    var host = $('dockNavPins'); if (!host) return [];
+    return Array.prototype.slice.call(host.children).filter(function (el) { return el.hasAttribute && el.hasAttribute('data-sid'); });
+  }
+  function pinItemOf(node) {
+    var row = node && node.closest ? node.closest('.f-row') : null;
+    if (!row) return null;
+    var host = $('dockNavPins');
+    var el = (row.parentNode && row.parentNode.classList && row.parentNode.classList.contains('f-item')) ? row.parentNode : row;
+    return (el && el.parentNode === host) ? { el: el, row: row } : null;
+  }
+  function movePinId(id, toIndex) {
+    var ids = dockPins().map(function (s) { return s.id; });
+    var from = ids.indexOf(id);
+    if (from < 0) return false;
+    ids.splice(from, 1);
+    toIndex = Math.max(0, Math.min(ids.length, toIndex));
+    ids.splice(toIndex, 0, id);
+    dock.pinIds = ids.slice(0, 6);
+    lsSet(LS.pins, dock.pinIds);
+    renderDock();
+    return true;
+  }
+
+  function initPinReorder() {
+    var host = $('dockNavPins'); if (!host) return;
+
+    function clearDrag() {
+      if (pinDrag.el) pinDrag.el.classList.remove('is-dragging');
+      document.body.classList.remove('pin-reordering');
+      host.classList.remove('is-reordering');
+      if (pinDrag.line) pinDrag.line.style.display = 'none';
+    }
+    function resetDrag() {
+      clearDrag();
+      pinDrag.id = ''; pinDrag.el = null; pinDrag.pid = null; pinDrag.active = false; pinDrag.slot = -1; pinDrag.from = -1; pinDrag.others = null; pinDrag.rects = null; pinDrag.panelRect = null;
+    }
+    function ensureLine() {
+      if (pinDrag.line && pinDrag.line.parentNode === host) return pinDrag.line;
+      var l = document.createElement('div');
+      l.className = 'f-drop-line'; l.setAttribute('aria-hidden', 'true');
+      host.appendChild(l); pinDrag.line = l; return l;
+    }
+
+    host.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+
+    host.addEventListener('pointerdown', function (ev) {
+      pinDrag.mouse = true;
+      if (ev.pointerType === 'touch' || ev.button !== 0 || pinDrag.id) return;
+      if (ev.target.closest && ev.target.closest('.yt-studio')) return; /* Studio 칩에서 시작한 드래그는 무시 */
+      var hit = pinItemOf(ev.target); if (!hit) return;
+      pinDrag.id = hit.el.getAttribute('data-sid');
+      pinDrag.el = hit.el;
+      pinDrag.pid = ev.pointerId;
+      pinDrag.x0 = ev.clientX; pinDrag.y0 = ev.clientY;
+      pinDrag.active = false; pinDrag.slot = -1;
+      pinDrag.from = pinEls().indexOf(hit.el);
+    });
+
+    document.addEventListener('pointermove', function (ev) {
+      if (!pinDrag.id || ev.pointerId !== pinDrag.pid) return;
+      var dy = ev.clientY - pinDrag.y0, dx = ev.clientX - pinDrag.x0;
+      if (!pinDrag.active) {
+        if (Math.abs(dy) < 5 && Math.abs(dx) < 5) return;
+        if (Math.abs(dx) > Math.abs(dy)) { resetDrag(); return; }
+        pinDrag.active = true;
+        pinDrag.el.classList.add('is-dragging');
+        host.classList.add('is-reordering');
+        document.body.classList.add('pin-reordering');
+        pinDrag.others = pinEls().filter(function (e) { return e !== pinDrag.el; });
+        pinDrag.rects = pinDrag.others.map(function (e) { return e.getBoundingClientRect(); });
+        pinDrag.panelRect = host.getBoundingClientRect();
+        ensureLine();
+      }
+      ev.preventDefault();
+      var y = ev.clientY, slot = pinDrag.others.length;
+      for (var i = 0; i < pinDrag.others.length; i++) {
+        var r = pinDrag.rects[i];
+        if (y < r.top + r.height / 2) { slot = i; break; }
+      }
+      pinDrag.slot = slot;
+      if (slot === pinDrag.from) { pinDrag.line.style.display = 'none'; return; }
+      var top;
+      if (slot < pinDrag.others.length) top = pinDrag.rects[slot].top - pinDrag.panelRect.top - 1;
+      else { var last = pinDrag.rects[pinDrag.others.length - 1]; top = last.bottom - pinDrag.panelRect.top - 1; }
+      pinDrag.line.style.top = Math.round(top) + 'px';
+      pinDrag.line.style.display = 'block';
+    }, { passive: false });
+
+    document.addEventListener('pointerup', function (ev) {
+      if (!pinDrag.id || ev.pointerId !== pinDrag.pid) return;
+      if (pinDrag.active) {
+        ev.preventDefault();
+        var id = pinDrag.id, slot = pinDrag.slot, from = pinDrag.from;
+        pinDrag.justDragged = true;
+        setTimeout(function () { pinDrag.justDragged = false; }, 350);
+        resetDrag();
+        if (slot >= 0 && slot !== from && movePinId(id, slot)) toast('순서를 바꿨어요');
+      } else resetDrag();
+    });
+    document.addEventListener('pointercancel', function (ev) { if (pinDrag.id && ev.pointerId === pinDrag.pid) resetDrag(); });
+
+    /* 드래그 직후의 click 은 링크 열림을 막고, 일반 마우스 클릭 뒤에는 포커스 링이 남지 않게 blur */
+    host.addEventListener('click', function (ev) {
+      if (pinDrag.justDragged) { pinDrag.justDragged = false; ev.preventDefault(); ev.stopPropagation(); return; }
+      var row = ev.target.closest ? ev.target.closest('.f-row') : null;
+      if (row && pinDrag.mouse) setTimeout(function () { try { row.blur(); } catch (e) {} }, 0);
+    }, true);
+
+    /* 키보드: 행에 포커스한 채 ↑/↓ 로 한 칸씩 이동 */
+    host.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+      var hit = pinItemOf(ev.target); if (!hit) return;
+      var id = hit.el.getAttribute('data-sid'), ids = dockPins().map(function (s) { return s.id; });
+      var i = ids.indexOf(id); if (i < 0) return;
+      var j = ev.key === 'ArrowUp' ? i - 1 : i + 1;
+      if (j < 0 || j >= ids.length) return;
+      ev.preventDefault();
+      movePinId(id, j);
+      var nxt = pinItemOf(host.querySelector('[data-sid="' + id + '"]'));
+      if (nxt && nxt.row) { try { nxt.row.focus(); } catch (e) {} }
+      toast('순서를 바꿨어요');
+    });
   }
 
   /* ── 회사 보고 (KPI 8칸 · 문구 복사 + 1080×1350 리포트 이미지 · localStorage 자동 저장) ── */
@@ -2317,6 +2446,7 @@
       renderDock();
     });
     $('dockToggle').addEventListener('click', function () { setDockOpen(!(dock.open !== false)); });
+    initPinReorder();
 
     /* 오늘의 말씀 — 누르면 다른 말씀 1개씩 */
     if ($('verseBar')) $('verseBar').addEventListener('click', function () {
