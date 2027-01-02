@@ -955,12 +955,14 @@ html:has(.bible-dlg[open]){overflow:hidden}
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   v4.0 (2027-01-02 · ?v=dj14) — 🧠 전략·결정 보드 (상단 바 1버튼 · strategy-board.json 5탭 모달)
-   · 데스크톱 = 탑바 알약 '🧠 전략·결정' / 모바일 = 탑바 원형 🧠 40px (글자 숨김 · 넘침 0)
+   v4.0 (2027-01-02 · ?v=dj14) — 전략·결정 보드 (상단 바 1버튼 · strategy-board.json 5탭 모달)
+   · 데스크톱 = 탑바 알약 '나침반 + 전략·결정' / 모바일 = 탑바 원형 나침반 40px (글자 숨김 · 넘침 0)
+   · dj18: 뇌 이모지 → 단색 라인 나침반 SVG (18px · stroke currentColor 1.7)
    · 5탭: 큰그림 · 4채널 · 인천 BPS · 앱 6종 · 결정 로그 — 데이터는 strategy-board.json만 갱신
    ════════════════════════════════════════════════════════════════════════ */
 .strategy-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid #D8E2DE;background:#FFFFFF;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--navy-deep);white-space:nowrap}
-.strategy-btn .st-ic{flex:none;font-size:14px;line-height:1}
+.strategy-btn .st-ic{flex:none;display:inline-grid;place-items:center;font-size:14px;line-height:1}
+.strategy-btn .st-ic svg{display:block;width:18px;height:18px}
 .strategy-btn:hover{background:#F4F7F9;border-color:#C9D6D1}
 .strategy-btn:active{filter:brightness(.97)}
 .strategy-btn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
@@ -971,6 +973,7 @@ html:has(.bible-dlg[open]){overflow:hidden}
 .st-head{flex:none;padding:11px 12px 10px 16px;border-bottom:1px solid var(--line);background:#FFFFFF}
 .st-head-top{display:flex;align-items:center;gap:8px;min-width:0}
 .st-head h2{flex:1 1 auto;display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--navy-deep);white-space:nowrap}
+.st-head h2 .st-h2-ic{flex:none;display:block;width:18px;height:18px}
 .st-head h2 em{font-style:normal;font-family:var(--font-en);font-variant-numeric:tabular-nums;font-size:10.5px;font-weight:800;letter-spacing:0;color:var(--green);background:var(--green-tint);border-radius:999px;padding:1px 6px}
 .st-head .icon-btn{flex:none;width:34px;height:34px;font-size:15px}
 .st-tabs{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:11px;background:#EEF2F6;overflow-x:auto;scrollbar-width:none}
