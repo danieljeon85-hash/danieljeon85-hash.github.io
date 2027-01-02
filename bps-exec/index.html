@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20270102-bpsexec12" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20270102-bpsexec13" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3065,9 +3065,10 @@ body.pptb-open .toast{ z-index:1200; }
 </style>
 <style id="p1-mobile-20270102">
 /* ═══════════════════════════════════════════════════════════════════════════
-   20270102-bpsexec12 · P1 모바일 UX — 44px 탭 타깃 · 슬림 헤더
+   20270102-bpsexec13 · P1 모바일 UX — 44px 탭 타깃 · 슬림 헤더
    · 상단 바: 로고·이름 · 검색(44×44) · 프로필(44px) — 테마 토글·홈 화면 추가는 프로필 메뉴 안 '화면 · 설치'
-   · 히어로 월/범위 · [현황|결재|지점] · PPT·보고서·예약 · 목표 설정 · 알림 미리보기 · 모달 버튼 44px
+   · 히어로 글래스 칩(‹ 2026.12 › · 인천|전체)은 P1 44px 확대를 되돌려 bcb1e20 슬림 크기 그대로 — 배경 사진 노출(20270102-bpsexec13)
+   · [현황|결재|지점] · PPT·보고서·예약 · 목표 설정 · 알림 미리보기 · 모달 버튼 44px
    · 16섹션 다이어트: 보조 무거운 섹션은 기존처럼 <details class="acc"> 기본 접힘 유지(광고 현황·상품화 병목·담당자별 실적 등)
    · 가로 넘침 0 · 기존 기능·로직·섹션 무변경
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -3088,18 +3089,9 @@ body.pptb-open .toast{ z-index:1200; }
   .xbar .xb-prof .xb-pn{ max-width:74px; }
 }
 
-/* ── ② 히어로 하단 글래스 칩 — 월 이동 ‹ › 44×44 · 인천|전체 44px ── */
-.hero-foot .mnav, .hero-foot .seg.scope{ height:44px !important; }
-.hero-foot .mnav{ padding:0 2px !important; }
-.hero-foot .mnav button{ width:44px !important; height:44px !important; }
-.hero-foot .mnav svg{ width:14px !important; height:14px !important; }
-.mnav .ym-txt{ font-size:12px; padding:0 6px; }
-.hero-foot .seg.scope button{ height:44px !important; padding:0 12px !important; font-size:11.5px !important; }
-@media (min-width:641px){
-  .hero-foot .mnav, .hero-foot .seg.scope{ height:44px !important; }
-  .hero-foot .mnav button{ width:44px !important; height:44px !important; }
-  .hero-foot .seg.scope button{ height:40px !important; padding:0 12px !important; }
-}
+/* ── ② 히어로 하단 글래스 칩 — 20270102-bpsexec13: P1의 44px 확대를 되돌림 ──
+   bcb1e20의 슬림 글래스 칩 그대로(모바일 칩 24px·버튼 20px / 641px+ 28px·24px) — 배경 사진을 가리지 않는다.
+   여기 있던 44px 오버라이드 규칙을 제거해 기존 .hero-foot 규칙이 다시 적용되게 한다. */
 
 /* ── ③ 실무 가이드 바 — [현황|결재|지점] + PPT·보고서·예약 44px ── */
 .xbctl{ height:56px; }
@@ -4049,7 +4041,7 @@ details.acc > summary{ min-height:44px; }
 (function(){
 'use strict';
 
-var BUILD = '20270102-bpsexec12';
+var BUILD = '20270102-bpsexec13';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
