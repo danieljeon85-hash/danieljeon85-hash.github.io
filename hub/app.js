@@ -2308,7 +2308,7 @@
     else el.innerHTML = renderDomain(tab);
   }
 
-  /* ── 오늘의 말씀 (KST 날짜별 1구절 · 누르면 다른 말씀으로 넘기기) ── */
+  /* ── 말씀 (KST 날짜별 1구절 · 누르면 다른 말씀으로 넘기기 · dj12: 구절 → 장절) ── */
   function renderVerse() {
     var V = window.HUB_VERSES || [];
     var bar = $('verseBar'), txt = $('verseText'), ref = $('verseRef');
@@ -2321,7 +2321,7 @@
     var v = V[i] || {};
     if (txt.textContent !== v.t) txt.textContent = v.t || '';
     if (ref.textContent !== v.r) ref.textContent = v.r || '';
-    bar.setAttribute('aria-label', '오늘의 말씀, ' + (v.r || '') + ', ' + (v.t || '') + ' — 누르면 다른 말씀 보기');
+    bar.setAttribute('aria-label', (v.t || '') + ' — ' + (v.r || '') + '. 다른 말씀 보기');
   }
 
   function paintClock() {
@@ -2448,7 +2448,7 @@
     $('dockToggle').addEventListener('click', function () { setDockOpen(!(dock.open !== false)); });
     initPinReorder();
 
-    /* 오늘의 말씀 — 누르면 다른 말씀 1개씩 */
+    /* 말씀 — 누르면 다른 말씀 1개씩 */
     if ($('verseBar')) $('verseBar').addEventListener('click', function () {
       var V = window.HUB_VERSES || []; if (!V.length) return;
       dock.verseShift = (dock.verseShift || 0) + 1;
