@@ -18,7 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=v5">
 <link rel="preload" href="./assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/PlusJakartaSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=dj7">
+<link rel="stylesheet" href="./styles.css?v=dj8">
 </head>
 <body>
 
@@ -77,6 +77,10 @@
           <button class="nav-item" type="button" data-tab="project"><span>프로젝트</span><span class="n" data-count="project"></span></button>
           <button class="nav-item" type="button" data-tab="proposal"><span>제안</span><span class="n" data-count="proposal"></span></button>
           <button class="nav-ai" id="aiOpen" type="button" aria-haspopup="dialog"><span class="star" aria-hidden="true">✦</span>AI 질문</button>
+          <div class="nw-pair" role="group" aria-label="집중·휴식 · 찬양 콘티">
+            <button class="nw-btn" type="button" data-audio="focus" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg><span>집중·휴식</span></button>
+            <button class="nw-btn" type="button" data-audio="worship" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg><span>찬양 콘티</span></button>
+          </div>
         </div>
 
         <section class="dock-nav" aria-label="업무 숏컷">
@@ -100,6 +104,12 @@
           <span class="v-ref en" id="verseRef"></span>
           <svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
         </button>
+
+        <!-- 모바일 전용: 집중·휴식 | 찬양 콘티 1줄 (데스크톱은 좌측 AI 질문 아래) -->
+        <div class="nw-pair nw-pair-m" role="group" aria-label="집중·휴식 · 찬양 콘티">
+          <button class="nw-btn" type="button" data-audio="focus" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg><span>집중·휴식</span></button>
+          <button class="nw-btn" type="button" data-audio="worship" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg><span>찬양 콘티</span></button>
+        </div>
 
         <!-- 주간 캘린더 스트립 A안 (월~일 · 평일/토/일·공휴일 색 · 오늘 네이비 채움 · 할 일 배지 · 날짜 클릭 = 그 날만 보기) + [캘린더 ↗] -->
         <div class="wk-strip" id="wkStrip">
@@ -222,6 +232,21 @@
   </div>
 </dialog>
 
+<!-- ══════════ 집중·휴식 · 찬양 콘티 시트 (audio-links.js 데이터로 렌더) ══════════ -->
+<dialog class="audio-dlg" id="audioDlg" aria-labelledby="audioTitle">
+  <div class="au-in">
+    <header class="au-head">
+      <h2 class="sr-only" id="audioTitle">집중·휴식</h2>
+      <div class="au-tabs" role="group" aria-label="집중·휴식 · 찬양 콘티 전환">
+        <button class="au-tab on" type="button" data-audio-tab="focus" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg><span>집중·휴식</span></button>
+        <button class="au-tab" type="button" data-audio-tab="worship" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg><span>찬양 콘티</span></button>
+      </div>
+      <button class="icon-btn" type="button" data-audio-close aria-label="닫기">×</button>
+    </header>
+    <div class="au-body" id="audioBody"></div>
+  </div>
+</dialog>
+
 <!-- ══════════ 회사 보고 (KPI 8칸 · 문구 복사 + 1080×1350 리포트 이미지 · localStorage 자동 저장) ══════════ -->
 <dialog class="report-dlg" id="reportDlg" aria-labelledby="reportTitle">
   <div class="rd-in">
@@ -307,7 +332,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./verses.js?v=dj7"></script>
-<script src="./app.js?v=dj7"></script>
+<script src="./verses.js?v=dj8"></script>
+<script src="./audio-links.js?v=dj8"></script>
+<script src="./app.js?v=dj8"></script>
 </body>
 </html>

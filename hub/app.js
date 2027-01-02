@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   DaniL.J · 단 12:3 — app.js  (v3.3 · 2027-01-02 — 숏컷 A안(18px 브랜드 심볼 + 자주 쓰는 6 + 아코디언 4) · 주간 스트립 A안(오늘 네이비 채움 · 공휴일 · 밀림 배지) · 오늘의 말씀 · 코랄 경보 전용)
+   DaniL.J · 단 12:3 — app.js  (v3.4 · 2027-01-02 — + 집중·휴식 · 찬양 콘티 시트(audio-links.js) · v3.3: 숏컷 A안 · 주간 스트립 A안 · 오늘의 말씀 · 코랄 경보 전용)
    · 비로그인 = 구글 원클릭 로그인 게이트만 (정적 파일에 개인·회사 URL 없음)
    · 로그인(Google OAuth · 본인 이메일만) 후 Supabase bps-incheon-free 의 hub_tasks · hub_done ·
      hub_proposals · hub_public_summary · hub_shortcuts (소유자 auth.uid() RLS) 에서만 실제 데이터를 읽고 씁니다.
@@ -1758,6 +1758,46 @@
     return lines.join('\n');
   }
 
+  /* ── 집중·휴식 · 찬양 콘티 시트 (hub/audio-links.js 데이터로 렌더) ───── */
+  var AUDIO_ICON = {
+    app: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg>',
+    like: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4 4 0 0 1 12 8a4 4 0 0 1 7 2.6C19 15.6 12 20 12 20Z"/></svg>'
+  };
+  function renderAudio(kind, keepScroll) {
+    var pack = (window.HUB_AUDIO || {})[kind]; if (!pack) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-audio-tab]'), function (b) {
+      var on = b.getAttribute('data-audio-tab') === kind;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if ($('audioTitle')) $('audioTitle').textContent = pack.title || '';
+    var host = $('audioBody'); if (!host) return;
+    var h = '<p class="au-lead">' + esc(pack.lead || '') + '</p>';
+    if (pack.top && pack.top.length) {
+      h += '<div class="au-top">' + pack.top.map(function (it) {
+        return '<a class="au-cta' + (it.primary ? ' primary' : '') + '" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="au-cta-ic" aria-hidden="true">' + (AUDIO_ICON[it.ic] || AUDIO_ICON.like) + '</span>' +
+          '<span class="au-cta-tx"><b>' + esc(it.n) + '</b>' + (it.s ? '<em>' + esc(it.s) + '</em>' : '') + '</span>' +
+          '<span class="au-go" aria-hidden="true">↗</span></a>';
+      }).join('') + '</div>';
+    }
+    (pack.groups || []).forEach(function (g) {
+      h += '<section class="au-grp"><h3 class="au-grp-h">' + (g.rank ? '<i class="au-rank">' + esc(g.rank) + '</i>' : '') + esc(g.label || '') + '</h3><ul class="au-list">' +
+        (g.items || []).map(function (it) {
+          return '<li><a class="au-row" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="au-row-main"><span class="au-name">' + esc(it.n) + '</span>' + (it.s ? '<span class="au-sub">' + esc(it.s) + '</span>' : '') + '</span>' +
+            '<span class="au-go" aria-hidden="true">↗</span></a></li>';
+        }).join('') + '</ul></section>';
+    });
+    host.innerHTML = h;
+    if (!keepScroll) host.scrollTop = 0;
+  }
+  function openAudio(kind) {
+    var dlg = $('audioDlg'); if (!dlg) return;
+    renderAudio(kind);
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  }
+
   /* ── 이벤트 ────────────────────────────────────────────────────────── */
   function setPeriod(p) {
     ui.period = p; lsSet(LS.ui, ui);
@@ -2058,6 +2098,19 @@
       copyText(picklePrompt()).then(function (ok) {
         toast(ok ? '피클에게 보낼 맥락을 복사했어요 — 피클 앱에 붙여넣기' : '복사하지 못했어요');
       });
+    });
+
+    /* 집중·휴식 · 찬양 콘티 시트 (좌측 버튼 · 모바일 1줄 · 시트 안 탭 전환) */
+    document.addEventListener('click', function (ev) {
+      var ab = ev.target.closest && ev.target.closest('[data-audio]');
+      if (ab) { openAudio(ab.getAttribute('data-audio')); return; }
+      var at = ev.target.closest && ev.target.closest('[data-audio-tab]');
+      if (at) { renderAudio(at.getAttribute('data-audio-tab')); return; }
+    });
+    var adlg = $('audioDlg');
+    if (adlg) adlg.addEventListener('click', function (ev) {
+      if (ev.target === adlg) { adlg.close(); return; }
+      if (ev.target.closest('[data-audio-close]')) { adlg.close(); return; }
     });
 
     /* 동기화 시트 */
