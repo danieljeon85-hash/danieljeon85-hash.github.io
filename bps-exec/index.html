@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="20270101-bpsexec11" data-scope="inc" data-role="exec" data-theme="atelier">
+<html lang="ko" data-build="20270102-bpsexec12" data-scope="inc" data-role="exec" data-theme="atelier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3063,6 +3063,94 @@ body.pptb-open .toast{ z-index:1200; }
   #pptbOpen svg{ display:none; }
 }
 </style>
+<style id="p1-mobile-20270102">
+/* ═══════════════════════════════════════════════════════════════════════════
+   20270102-bpsexec12 · P1 모바일 UX — 44px 탭 타깃 · 슬림 헤더
+   · 상단 바: 로고·이름 · 검색(44×44) · 프로필(44px) — 테마 토글·홈 화면 추가는 프로필 메뉴 안 '화면 · 설치'
+   · 히어로 월/범위 · [현황|결재|지점] · PPT·보고서·예약 · 목표 설정 · 알림 미리보기 · 모달 버튼 44px
+   · 16섹션 다이어트: 보조 무거운 섹션은 기존처럼 <details class="acc"> 기본 접힘 유지(광고 현황·상품화 병목·담당자별 실적 등)
+   · 가로 넘침 0 · 기존 기능·로직·섹션 무변경
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 바 — 56px 한 줄 · 검색 44×44 · 프로필 44px ── */
+.xbar{ min-height:56px; }
+.xbar .xb-l{ min-height:44px; }
+.xbar .gs-btn{ width:44px !important; height:44px !important; border-radius:14px !important; }
+.xbar .gs-btn svg{ width:18px !important; height:18px !important; }
+.xbar .xb-prof{ height:44px !important; min-height:44px; padding:0 12px 0 5px; gap:6px; }
+.xbar .xb-prof .xb-av{ width:30px; height:30px; font-size:11.5px; }
+.xbar .xb-prof .xb-pn{ font-size:12px; }
+.xbar .xb-auto{ height:44px !important; min-height:44px; }
+@media (max-width:640px){
+  .xbar{ min-height:56px; padding:0 6px 0 8px; }
+  .xbar .xb-prof{ padding:0 10px 0 4px; }
+  .xbar .xb-pn{ max-width:74px !important; font-size:11px; }
+  .xbar .xb-prof .xb-pn{ max-width:74px; }
+}
+
+/* ── ② 히어로 하단 글래스 칩 — 월 이동 ‹ › 44×44 · 인천|전체 44px ── */
+.hero-foot .mnav, .hero-foot .seg.scope{ height:44px !important; }
+.hero-foot .mnav{ padding:0 2px !important; }
+.hero-foot .mnav button{ width:44px !important; height:44px !important; }
+.hero-foot .mnav svg{ width:14px !important; height:14px !important; }
+.mnav .ym-txt{ font-size:12px; padding:0 6px; }
+.hero-foot .seg.scope button{ height:44px !important; padding:0 12px !important; font-size:11.5px !important; }
+@media (min-width:641px){
+  .hero-foot .mnav, .hero-foot .seg.scope{ height:44px !important; }
+  .hero-foot .mnav button{ width:44px !important; height:44px !important; }
+  .hero-foot .seg.scope button{ height:40px !important; padding:0 12px !important; }
+}
+
+/* ── ③ 실무 가이드 바 — [현황|결재|지점] + PPT·보고서·예약 44px ── */
+.xbctl{ height:56px; }
+#execNav.xbseg{ height:50px; }
+#execNav.xbseg .hero-tab{ height:44px; min-height:44px; }
+.xbctl .hbtn{ height:44px; min-height:44px; }
+@media (min-width:641px){
+  .xbctl{ height:58px; }
+  #execNav.xbseg{ height:50px; }
+  #execNav.xbseg .hero-tab{ height:44px; }
+  .xbctl .hbtn{ height:44px; }
+}
+
+/* ── ④ 핵심 KPI 목표 설정 · 결재 알림 미리보기 — 44px ── */
+.kpi-goal{ height:44px; min-height:44px; padding:0 14px; font-size:12px; }
+.notify-btn{ height:44px; min-height:44px; padding:0 12px; font-size:11.5px; }
+
+/* ── ⑤ 결재 · 예약 · 보고서 · PPT 모달 버튼 — 44px ── */
+.m-btn{ height:44px; min-height:44px; }
+.m-x{ width:44px; height:44px; }
+.ps-x{ width:44px; height:44px; right:8px; top:8px; font-size:20px; }
+.lg-save{ height:44px; min-height:44px; }
+.rp-aud button{ height:44px; min-height:44px; }
+.pptb-close{ height:44px; min-height:44px; }
+.pptb-modebtn{ height:44px; min-height:44px; }
+.pptb-th{ height:44px; min-height:44px; }
+
+/* ── ⑥ 아코디언 내부 보조 버튼 — 44px ── */
+.seg.iv-freq button{ height:44px; min-height:44px; }
+.ivm-copy{ height:44px; min-height:44px; }
+details.acc > summary{ min-height:44px; }
+
+/* ── ⑦ 프로필 메뉴 안 '화면 · 설치' (테마 토글 · 홈 화면 추가) ── */
+.lg-pref{ margin-top:13px; padding-top:12px; border-top:1px solid #EEF1F5; }
+.lg-pref-list{ display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+.lg-pref-btn{ display:flex; align-items:center; gap:9px; width:100%; height:48px; min-height:48px; padding:0 12px;
+  border-radius:13px; border:1px solid #E5E7EB; background:#fff; cursor:pointer; font-family:inherit; text-align:left;
+  transition:border-color .15s, background .15s, transform .1s; }
+.lg-pref-btn:hover{ border-color:#C9D7EA; background:#F8FAFD; }
+.lg-pref-btn:active{ transform:scale(.99); }
+.lg-pref-btn:focus-visible{ outline:2px solid #1D4ED8; outline-offset:2px; }
+.lg-pref-ic{ width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:#EFF4FD; font-size:13px; flex:none; }
+.lg-pref-btn b{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:#111827; white-space:nowrap; }
+.lg-pref-chip{ margin-left:auto; font-size:10.5px; font-weight:800; color:#163AA8; background:#EEF3FD; border-radius:999px; padding:4px 9px; white-space:nowrap; }
+.lg-pref-go{ margin-left:auto; width:16px; height:16px; color:#94A3B8; flex:none; }
+@media (max-width:640px){
+  .lg-pref-chip{ color:#163AA8; }
+}
+
+@media print{ .m-btn{ height:auto; } .ps-x{ width:32px; height:32px; } }
+</style>
 </head>
 <body>
 
@@ -3080,8 +3168,7 @@ body.pptb-open .toast{ z-index:1200; }
       <!-- 20261230-bpspolish02 · [내 자동화 ●] = master 전용 (기본 숨김 · 2027-01-12 Supabase role==="master" 시 자동 표시) -->
       <a class="xb-pill xb-auto" href="#automationCard" id="autoPill" data-role-only="master" hidden aria-label="내 자동화 신호등 보기"><span>내 자동화</span><i aria-hidden="true"></i></a>
       <button type="button" class="gs-btn" id="gsOpen" aria-label="통합 검색" title="통합 검색 (⌘K / Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
-      <button type="button" class="xb-pill xb-theme" id="themeBtn" aria-label="테마 전환 (아틀리에 ↔ 클래식)"><span id="themeShort">아틀리에</span><span class="th-sep" aria-hidden="true">·</span><span id="themeLong" class="th-long">아틀리에</span></button>
-      <button type="button" class="xb-pill xb-install" id="installBtn"><span aria-hidden="true">📲</span><b>홈 화면 추가</b></button>
+      <!-- 20270102-bpsexec12 · 테마 토글 · 홈 화면 추가는 프로필 메뉴(#authModal .lg-pref) 안으로 이동 — 상단 pill 2개(검색·프로필) -->
       <button type="button" class="xb-prof" id="profBtn" aria-label="내 프로필 · 로그인"><span class="xb-av" id="profAv">전</span><span class="xb-pn" id="profNm">전영진 · 팀장</span></button>
     </div>
   </header>
@@ -3879,6 +3966,14 @@ body.pptb-open .toast{ z-index:1200; }
       <span class="lg-av" id="authAv">전</span>
       <div class="lg-pinfo"><b id="authName">전영진</b><span id="authRole">팀장 · 인천 BPS</span></div>
     </div>
+    <!-- 20270102-bpsexec12 · 화면 · 설치 — 상단 바에서 옮긴 테마 토글 · 홈 화면 추가 -->
+    <div class="lg-pref" role="group" aria-label="화면 · 설치">
+      <div class="lg-edit-h">화면 · 설치</div>
+      <div class="lg-pref-list">
+        <button type="button" class="lg-pref-btn" id="themeBtn" aria-label="테마 전환 (아틀리에 ↔ 클래식)"><span class="lg-pref-ic" aria-hidden="true">🎨</span><b>테마</b><span class="lg-pref-chip" id="themeShort">아틀리에</span></button>
+        <button type="button" class="lg-pref-btn" id="installBtn"><span class="lg-pref-ic" aria-hidden="true">📲</span><b>홈 화면 추가</b><svg class="lg-pref-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
     <p class="ps-sub">한 번만 로그인하면 30~90일 자동 유지 · 권한별 화면으로 바로 이동합니다. 이메일 매직링크로 비밀번호 없이 로그인합니다.</p>
     <div class="lg-methods" role="group" aria-label="로그인 방법 3종">
       <button type="button" class="lg-m kakao" data-method="kakao"><i class="lg-mi" aria-hidden="true">TALK</i><b>카카오로 계속하기</b><span>추후</span></button>
@@ -3954,7 +4049,7 @@ body.pptb-open .toast{ z-index:1200; }
 (function(){
 'use strict';
 
-var BUILD = '20270101-bpsexec11';
+var BUILD = '20270102-bpsexec12';
 var MONTHS = ['2026-11','2026-12'];
 var TEAM_KEY = 'fdp:exec:team:v1';
 var SAMPLE_NOW = new Date('2026-12-29T10:00:00+09:00').getTime();
@@ -7536,6 +7631,8 @@ html.ip-lock, html.ip-lock body{ overflow:hidden !important; }
         } catch(e){ deferredPrompt = null; }
         return;
       }
+      /* 20270102-bpsexec12 · 프로필 메뉴 안에서 누르면 프로필 시트를 닫고 홈 화면 추가 안내를 연다 */
+      if (authModal && !authModal.hidden){ closeSheet(authModal); setTimeout(function(){ openSheet(installSheet); }, 200); return; }
       openSheet(installSheet);
     });
   }
